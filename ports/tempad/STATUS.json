@@ -3,9 +3,9 @@
   "pkg_id": "tempad",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 68,
-  "tests_summary": "10/10 logic tests, 5/5 FakeHost SDK tests, 0 warnings, tempad.hmod built & checked (56882 bytes, portable)",
+  "status": "approved",
+  "parity_pct": 74,
+  "tests_summary": "12/12 logic tests, 9/9 FakeHost SDK tests, 0 warnings, tempad.hmod rebuilt & checked (70595 bytes, portable, tex=100% ok=True, screening short_id fix), headless 44/44 passed (screening minecraft: prefix fixed), visual PASS 6/6",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/tempad.hmod",
   "gaps": [
@@ -13,8 +13,8 @@
     "Custom GUI screens/menus (Tempad apps, Wallet, Metronome, Marker/Chronomark, Time Twister, Knowledge Projector) replaced by /tempad commands and right-click/sneak-click interactions",
     "Curios slots (belt, bracelet, charm) not available on Horizon 0342a42; passive generators/chronometers run from standard player inventory",
     "World-save NBT/attachment persistence not yet wired: locations, history, markers, projectors, metronomes, workstations, and item chronons live in session WorldState",
-    "create:mixing alternate Time Steel recipe, neoforge:loot_modifiers global loot modifier, and advancements omitted; 3 tempad:upgrade recipes are implemented in Rust on Workstation",
+    "create:mixing alternate Time Steel recipe (requires Create), neoforge:loot_modifiers global loot modifier, and he_who_remains advancement (absent item in upstream 3.0.4) omitted; 3 tempad:upgrade recipes are implemented in Rust on Workstation",
     "Custom per-state collision shapes use minecraft:iron_block template collision (with occludes:false for non-full blocks) while matching upstream state_properties for [[jar]] blockstates",
-    "Live headless run awaits orchestrator wave-level horizon-launcher native-build"
+    "Workstation child terminal auto-links on player entity_place and delegates clicks to parent, but /setblock does not auto-place the adjacent child block"
   ]
 }

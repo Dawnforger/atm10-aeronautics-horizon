@@ -1,6 +1,6 @@
 {
   "mod_id": "ars_polymorphia",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-63763876b8c0/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-c31527598193/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":25,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='ars_polymorphia:' matched=True seen=['ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+      "detail": "needle='ars_polymorphia: selected=(default)' matched=True seen=['ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
     },
     {
       "step": "2:command",
@@ -28,40 +28,70 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='ars_polymorphia:' matched=True seen=['ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+      "detail": "needle='no active recipe conflicts' matched=True seen=['ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"ars_polymorphia: set preferred recipe to minecraft:oak_planks\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"ars_polymorphia: no active recipe conflict to cycle\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:oak_planks' matched=True seen=['ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+      "detail": "needle='no active recipe conflict to cycle' matched=True seen=['ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: no active recipe conflict to cycle', 'ars_polymorphia: no active recipe conflict to cycle', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"ars_polymorphia: re-applied crafting result (selected=minecraft:oak_planks, matches=0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"ars_polymorphia: set preferred recipe to minecraft:oak_planks\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:oak_planks' matched=True seen=['ars_polymorphia: re-applied crafting result (selected=minecraft:oak_planks, matches=0)', 'ars_polymorphia: re-applied crafting result (selected=minecraft:oak_planks, matches=0)', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+      "detail": "needle='minecraft:oak_planks' matched=True seen=['ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflict to cycle', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"ars_polymorphia: cleared recipe selection back to default\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"ars_polymorphia: selected=minecraft:oak_planks active=0 overrides=0 menu=none resets=0\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='cleared' matched=True seen=['ars_polymorphia: cleared recipe selection back to default', 'ars_polymorphia: re-applied crafting result (selected=minecraft:oak_planks, matches=0)', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+      "detail": "needle='selected=minecraft:oak_planks' matched=True seen=['ars_polymorphia: selected=minecraft:oak_planks active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflict to cycle', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ars_polymorphia: re-applied crafting result (selected=minecraft:oak_planks, matches=0)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:oak_planks' matched=True seen=['ars_polymorphia: selected=minecraft:oak_planks active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflict to cycle', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ars_polymorphia: cleared recipe selection back to default\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='cleared' matched=True seen=['ars_polymorphia: selected=minecraft:oak_planks active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflict to cycle', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=2\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='selected=(default)' matched=True seen=['ars_polymorphia: selected=minecraft:oak_planks active=0 overrides=0 menu=none resets=0', 'ars_polymorphia: set preferred recipe to minecraft:oak_planks', 'ars_polymorphia: no active recipe conflict to cycle', 'ars_polymorphia: no active recipe conflicts', 'ars_polymorphia: selected=(default) active=0 overrides=0 menu=none resets=0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/115ba968e4bfee28\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4846 images in 4649 places (197 repeats share one)\nHorizon: block sprites: 1329 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.62s\nload items: 0.78s\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: resources loaded in 0.8s; 41832 block states, 2073 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ars_polymorphia-883050-83957.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 373.062643ms\nHorizon: network recipes key: mods=8b360d features=9e5aa0 packs=f0b36d resources=6009d0 defaults=74f2df recipes=e7163f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 435.296158ms\nmod livingthings: invalid data file data/livingthings/loot_table/entities/seahorse.json skipped: .pools[2].rolls: No key type in minecraft:context_int_provider_type {\"max\":1,\"min\":0}\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: network recipes key: mods=49fc71 features=cb42a7 packs=2fbeb7 resources=8f5673 defaults=093083 recipes=4028af\nHorizon: the network recipes are built (137 pack files, inert packs: false)\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 4.71
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c67888fae35521b9\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4842 images in 4651 places (191 repeats share one)\nHorizon: block sprites: 1445 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.70s\nload pack tables: 0.81s\nload items: 1.05s\nHorizon: resources loaded in 1.1s; 39634 block states, 3480 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ars_polymorphia-451838-81800.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 361.528161ms\nHorizon: network recipes key: mods=e60717 features=778752 packs=c95687 resources=f2dddf defaults=536ca6 recipes=f9b72f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 428.094651ms\nHorizon: network recipes key: mods=701f87 features=54bdf6 packs=47dd3d resources=78075d defaults=9311f5 recipes=985da9\nHorizon: the network recipes are built (5242 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 4.76
 }

@@ -148,4 +148,119 @@ mod tests {
         assert!(!rules::should_broadcast(true));
         assert!(rules::should_broadcast(false));
     }
+
+    #[test]
+    fn has_witsop_permission_enforces_level_two() {
+        assert!(!rules::has_witsop_permission(0));
+        assert!(!rules::has_witsop_permission(1));
+        assert!(rules::has_witsop_permission(2));
+        assert!(rules::has_witsop_permission(3));
+        assert!(rules::has_witsop_permission(4));
+    }
+
+    #[test]
+    fn resolve_wits_pos_matches_vanilla_executor_rule() {
+        assert_eq!(
+            rules::resolve_wits_pos(Some([10, 64, -5]), [99.9, 100.0, 99.9], true),
+            Some([10, 64, -5])
+        );
+        assert_eq!(
+            rules::resolve_wits_pos(None, [12.9, 64.0, -0.2], true),
+            Some([12, 64, -1])
+        );
+        assert_eq!(
+            rules::resolve_wits_pos(Some([10, 64, -5]), [99.9, 100.0, 99.9], false),
+            Some([0, 0, 0])
+        );
+        assert_eq!(
+            rules::resolve_wits_pos(None, [f64::NAN, 0.0, 0.0], true),
+            None
+        );
+    }
+
+    #[test]
+    fn block_pos_from_vec3_handles_i32_bounds_and_neg_zero() {
+        assert_eq!(
+            rules::block_pos_from_vec3([-0.0, 0.0, -0.0]),
+            Some([0, 0, 0])
+        );
+        assert_eq!(
+            rules::block_pos_from_vec3([f64::from(i32::MIN), f64::from(i32::MAX), 0.9]),
+            Some([i32::MIN, i32::MAX, 0])
+        );
+        assert_eq!(
+            rules::block_pos_from_vec3([f64::from(i32::MIN) - 0.1, 0.0, 0.0]),
+            None
+        );
+        assert_eq!(
+            rules::block_pos_from_vec3([f64::from(i32::MAX) + 1.0, 0.0, 0.0]),
+            None
+        );
+        assert_eq!(
+            rules::block_pos_from_vec3([f64::NEG_INFINITY, 0.0, 0.0]),
+            None
+        );
+    }
+
+    #[test]
+    fn chunk_pos_from_block_pos_handles_i32_extremes() {
+        assert_eq!(
+            rules::chunk_pos_from_block_pos([i32::MIN, 0, i32::MAX]),
+            [i32::MIN >> 4, i32::MAX >> 4]
+        );
+        assert_eq!(rules::chunk_pos_from_block_pos([-15, 0, -16]), [-1, -1]);
+        assert_eq!(rules::chunk_pos_from_block_pos([-17, 0, 16]), [-2, 1]);
+    }
+
+    #[test]
+    fn filter_structures_preserves_duplicates_and_order() {
+        let entries = vec![
+            StructureEntry {
+                id: "minecraft:village_plains".into(),
+                in_box: true,
+                in_piece: true,
+            },
+            StructureEntry {
+                id: "minecraft:village_plains".into(),
+                in_box: true,
+                in_piece: false,
+            },
+            StructureEntry {
+                id: "minecraft:mineshaft".into(),
+                in_box: false,
+                in_piece: true,
+            },
+        ];
+        assert_eq!(
+            rules::filter_structures_in_box(&entries),
+            vec!["minecraft:village_plains", "minecraft:village_plains"]
+        );
+    }
+
+    #[test]
+    fn vanilla_constants_and_unavailable_messages_exact() {
+        assert_eq!(rules::USAGE_WITS, "wits");
+        assert_eq!(
+            rules::USAGE_WITSOP,
+            "witsop <dimension:dimension> <location:vec3>"
+        );
+        assert_eq!(rules::WITSOP_PERMISSION_LEVEL, 2);
+        assert_eq!(rules::COORDS_TRANSLATION_KEY, "chat.coordinates");
+        assert_eq!(rules::COORDS_FALLBACK, "%s, %s, %s");
+        assert_eq!(rules::COPY_CLICK_TRANSLATION_KEY, "chat.copy.click");
+        assert_eq!(rules::COPY_CLICK_FALLBACK, "Click to Copy to Clipboard");
+        assert_eq!(rules::ENTRY_COLOR, "gold");
+
+        let unavail_self = WitsReport::Unavailable {
+            caller_position: true,
+            pos: [0, 0, 0],
+        };
+        let unavail_at = WitsReport::Unavailable {
+            caller_position: false,
+            pos: [10, 64, 10],
+        };
+        assert_eq!(unavail_self.format_plain(), rules::MSG_UNAVAILABLE_SELF);
+        assert_eq!(unavail_at.format_plain(), rules::MSG_UNAVAILABLE_AT);
+        assert_ne!(unavail_self.format_plain(), unavail_at.format_plain());
+    }
 }

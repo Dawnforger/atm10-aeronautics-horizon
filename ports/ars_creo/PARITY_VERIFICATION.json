@@ -1,0 +1,18 @@
+{
+  "port_id": "ars_creo",
+  "verdict": "APPROVED",
+  "parity_pct": 70,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Cross-mod recipe (recipe/ars_creo:starbuncle_wheel requiring ars_nouveau:starbuncle_charm and create:water_wheel) is gated via Hooks::data_pack_files + inline mod/src/optional_data.rs until both ars_nouveau and create are loaded.",
+    "Horizon 0342a42 content namespace fence forbids writing data/create/tags/block/brittle.json without owning create, which collides with the create mod itself; omitted from .hmod and create omitted from horizon-mod.toml.",
+    "Live Create kinetic shaft attachment (BlockStressValues.CAPACITIES / GeneratingKineticBlockEntity network injection) awaits the create port exposing a cross-mod capability.",
+    "Live Ars Nouveau contraption behaviors (Basic/Timer/Enchanted Spell Turrets, SourceJarBehavior, PortalBehavior, RitualBehavior), DisplaySources (SourceJarDisplaySource, TurretDisplaySource), and PotionTank fluid capability on PotionJarTile await both ars_nouveau and create ports exposing cross-mod registries/capabilities; exact domain rules are implemented and unit-tested in mod/src/rules.rs and inspected via ars_creo source / ars_creo display turret.",
+    "SourceUtilMixin (bytecode mixin for infinite contraption source short-circuit) and GeoEntityRendererMixin (Create train hats on GeckoLib entities) have no Horizon 0342a42 mod-API equivalents.",
+    "GeckoLib runtime skeletal animation (starbuncle_wheel_animation.json) is not natively supported in Horizon 0342a42; replaced with a static 27-element converted 3D block/item model using the extracted starbuncle_wheel.png texture."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 1 declared block ars_creo:starbuncle_wheel). Verified dist/ars_creo.hmod (36,060 B, 24 entries, SHA-256 ef42b183d496fe7cd2dc181b71facdd37af9684a219c9176e1b987de71a8c8b5, texture_audit 100% ok=True, STATIC_OK #364). Live wave_verify.py passed 30/30 steps in 7.32s with 0 log_errors (base 16 RPM / 256 SU, clockwise gold 24 RPM / 384 SU, vertical ignores boost, loot dropped [Starbuncle Wheel]). Visual check PASS 1/1 in ars_creo_blocks.png, 0 missing textures, 0 texture warnings."
+}

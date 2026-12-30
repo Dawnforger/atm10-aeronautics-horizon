@@ -1,9 +1,7 @@
 {
   "mod_id": "advanced_ae",
   "namespaces": [
-    "advanced_ae",
-    "ae2",
-    "curios"
+    "advanced_ae"
   ],
   "steps": [
     {
@@ -16,11 +14,27 @@
     },
     {
       "action": "command",
+      "cmd": "aae status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AAE status:"
+    },
+    {
+      "action": "command",
       "cmd": "aae reaction list"
     },
     {
       "action": "assert_message",
       "contains": "quantum_alloy"
+    },
+    {
+      "action": "command",
+      "cmd": "aae reaction info quantum_infusion"
+    },
+    {
+      "action": "assert_message",
+      "contains": "20000 AE"
     },
     {
       "action": "command",
@@ -32,6 +46,38 @@
     },
     {
       "action": "command",
+      "cmd": "aae armor charge"
+    },
+    {
+      "action": "assert_message",
+      "contains": "charged to full"
+    },
+    {
+      "action": "command",
+      "cmd": "aae armor install lava_immunity"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Installed `lava_immunity`"
+    },
+    {
+      "action": "command",
+      "cmd": "aae armor toggle lava_immunity"
+    },
+    {
+      "action": "assert_message",
+      "contains": "OFF"
+    },
+    {
+      "action": "command",
+      "cmd": "aae crafter status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Quantum Crafters:"
+    },
+    {
+      "action": "command",
       "cmd": "give @p advanced_ae:quantum_alloy 4"
     },
     {
@@ -40,11 +86,121 @@
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 advanced_ae:quantum_core"
+      "cmd": "fill 0 100 0 15 102 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 advanced_ae:adv_pattern_provider"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 advanced_ae:data_entangler"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 advanced_ae:quantum_accelerator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 advanced_ae:quantum_alloy_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 advanced_ae:quantum_alloy_slab[type=bottom]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 advanced_ae:quantum_alloy_slab[type=double]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 advanced_ae:quantum_alloy_stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 advanced_ae:quantum_alloy_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 advanced_ae:quantum_core"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 advanced_ae:quantum_crafter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 advanced_ae:quantum_multi_threader"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 advanced_ae:quantum_storage_128"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 advanced_ae:quantum_storage_256"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 advanced_ae:quantum_structure"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 advanced_ae:quantum_unit"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 0 advanced_ae:reaction_chamber"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 advanced_ae:small_adv_pattern_provider"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Quantum Computer Core"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 15 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reaction Chamber"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Quantum Alloy Slab"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Advanced Extended Pattern Provider"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 13 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Quantum Computer Structural Glass"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*advanced_ae",
-    "panicked at.*advanced_ae"
+    "panicked at.*advanced_ae",
+    "invalid data file.*advanced_ae",
+    "recipes: advanced_ae:.*skipped:"
   ]
 }

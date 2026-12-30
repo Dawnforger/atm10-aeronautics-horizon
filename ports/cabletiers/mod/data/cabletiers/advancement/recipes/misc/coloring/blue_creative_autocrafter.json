@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/blue_creative_autocrafter"
+        "recipes": "cabletiers:coloring/blue_creative_autocrafter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -50,7 +50,8 @@ def write_clean_room_content() -> None:
         },
     )
 
-    # Horizon 26.4.1 shapeless recipe: 1 book + 1 bookshelf (#c:bookshelves) -> tome.
+    # Horizon 26.4.1 shapeless recipe: 1 book + 1 bookshelf -> tome.
+    # Uses minecraft:bookshelf directly because #c:bookshelves is not defined in standalone 26.4.1.
     cc.write_json(
         MOD_DIR / "data" / NS / "recipe" / "tome.json",
         {
@@ -58,7 +59,7 @@ def write_clean_room_content() -> None:
             "category": "misc",
             "ingredients": [
                 "minecraft:book",
-                "#c:bookshelves",
+                "minecraft:bookshelf",
             ],
             "result": {
                 "id": "akashictome:tome",

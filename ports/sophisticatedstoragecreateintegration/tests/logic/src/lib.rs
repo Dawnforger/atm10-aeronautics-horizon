@@ -55,24 +55,54 @@ mod tests {
 
     #[test]
     fn movement_allowed_check_matches_storage_blocks() {
+        assert_eq!(KNOWN_STORAGE_BLOCKS.len(), 42);
         for block in KNOWN_STORAGE_BLOCKS {
             assert_eq!(check_movement_allowed(block), MovementCheckResult::Success, "{block}");
             assert!(StorageKind::from_block_id(block).is_some(), "{block}");
         }
+        // Real upstream tiered limited barrel ID order: limited_<tier>_barrel_<1..=4>.
         assert_eq!(
-            check_movement_allowed("sophisticatedstorage:netherite_limited_barrel_4"),
+            check_movement_allowed("sophisticatedstorage:limited_netherite_barrel_4"),
             MovementCheckResult::Success
         );
+        assert_eq!(
+            StorageKind::from_block_id("sophisticatedstorage:limited_copper_barrel_1"),
+            Some(StorageKind::LimitedBarrel)
+        );
+        assert_eq!(limited_barrel_slots("sophisticatedstorage:limited_barrel_1"), Some(1));
+        assert_eq!(limited_barrel_slots("sophisticatedstorage:limited_iron_barrel_3"), Some(3));
+        assert_eq!(
+            limited_barrel_slots("sophisticatedstorage:limited_diamond_barrel_4"),
+            Some(4)
+        );
+        // Reversed (wrong) order and out-of-range suffixes must NOT match.
         assert_eq!(
             check_movement_allowed("sophisticatedstorage:copper_limited_barrel_1"),
-            MovementCheckResult::Success
-        );
-        assert_eq!(
-            check_movement_allowed("sophisticatedstorage:iron_limited_barrel_5"),
             MovementCheckResult::Pass
         );
-        assert_eq!(check_movement_allowed("minecraft:chest"), MovementCheckResult::Pass);
-        assert_eq!(check_movement_allowed("create:depot"), MovementCheckResult::Pass);
+        assert_eq!(
+            check_movement_allowed("sophisticatedstorage:limited_iron_barrel_5"),
+            MovementCheckResult::Pass
+        );
+        // Non-StorageBlockBase blocks in sophisticatedstorage must return Pass.
+        for non_storage in [
+            "sophisticatedstorage:controller",
+            "sophisticatedstorage:storage_io",
+            "sophisticatedstorage:storage_input",
+            "sophisticatedstorage:storage_output",
+            "sophisticatedstorage:storage_link",
+            "sophisticatedstorage:decoration_table",
+            "sophisticatedstorage:oak_storage_connector",
+            "minecraft:chest",
+            "create:depot",
+        ] {
+            assert_eq!(
+                check_movement_allowed(non_storage),
+                MovementCheckResult::Pass,
+                "{non_storage}"
+            );
+            assert_eq!(StorageKind::from_block_id(non_storage), None, "{non_storage}");
+        }
     }
 
     #[test]
@@ -140,6 +170,107 @@ mod tests {
 
         let single_north = ChestState { facing: Direction::North, chest_type: ChestType::Single };
         assert_eq!(connected_chest_pos(pos, single_north), pos);
+
+        // Partner lookup matches unmount: LEFT -> CW, RIGHT -> CCW, SINGLE -> self.
+        assert_eq!(double_chest_partner_pos(pos, Direction::North, ChestType::Left), [11, 64, 20]);
+        assert_eq!(double_chest_partner_pos(pos, Direction::North, ChestType::Right), [9, 64, 20]);
+        assert_eq!(double_chest_partner_pos(pos, Direction::East, ChestType::Left), [10, 64, 21]);
+        assert_eq!(double_chest_partner_pos(pos, Direction::East, ChestType::Right), [10, 64, 19]);
+        assert_eq!(double_chest_partner_pos(pos, Direction::South, ChestType::Single), pos);
+    }
+
+    #[test]
+    fn transform_mirror_none_option_vs_some_none_matches_upstream_bytecode() {
+        let left_north = ChestState { facing: Direction::North, chest_type: ChestType::Left };
+        // transform.mirror == null -> does NOT flip ChestType.
+        assert_eq!(
+            transform_chest_state(
+                left_north,
+                StructureTransform {
+                    mirror: None,
+                    rotation_axis: Axis::Y,
+                    rotation: Some(Rotation::None),
+                },
+            ),
+            left_north
+        );
+        // transform.mirror != null (even Mirror.NONE) -> flips LEFT <-> RIGHT per bytecode.
+        assert_eq!(
+            transform_chest_state(
+                left_north,
+                StructureTransform {
+                    mirror: Some(Mirror::None),
+                    rotation_axis: Axis::Y,
+                    rotation: Some(Rotation::None),
+                },
+            ),
+            ChestState { facing: Direction::North, chest_type: ChestType::Right }
+        );
+    }
+
+    #[test]
+    fn apply_components_to_nbt_removes_absent_keys() {
+        let mut nbt = BTreeMap::new();
+        nbt.insert("locked".into(), TagValue::Bool(true));
+        nbt.insert("displayName".into(), TagValue::String("Old".into()));
+        nbt.insert("woodType".into(), TagValue::String("spruce".into()));
+        nbt.insert("unrelatedTag".into(), TagValue::Bool(true));
+
+        let mut components = BTreeMap::new();
+        components.insert("sophisticatedstorage:wood_type".into(), TagValue::String("birch".into()));
+
+        apply_components_to_nbt(StorageKind::Chest, &mut nbt, &components);
+        assert!(!nbt.contains_key("locked"));
+        assert!(!nbt.contains_key("displayName"));
+        assert_eq!(nbt.get("woodType"), Some(&TagValue::String("birch".into())));
+        // Non-mapper tags are untouched.
+        assert_eq!(nbt.get("unrelatedTag"), Some(&TagValue::Bool(true)));
+    }
+
+    #[test]
+    fn auxiliary_double_chest_half_and_contraption_destroyed_lifecycle() {
+        let mut reg = MountedStorageRegistry::default();
+        let aux_key = MountedKey { contraption_entity_id: 9, local_pos: [0, 0, 0] };
+        let main_key = MountedKey { contraption_entity_id: 9, local_pos: [1, 0, 0] };
+
+        reg.mount_with_options(
+            aux_key,
+            "sophisticatedstorage:chest",
+            true,
+            Some("should-not-stick".into()),
+        )
+        .unwrap();
+        let aux = reg.get(aux_key).unwrap();
+        assert!(!aux.has_external_item_handler());
+        assert!(aux.storage_uuid.is_none());
+
+        reg.mount_with_options(
+            main_key,
+            "sophisticatedstorage:limited_gold_barrel_2",
+            false,
+            Some("uuid-main".into()),
+        )
+        .unwrap();
+        let main = reg.get_mut(main_key).unwrap();
+        assert!(main.has_external_item_handler());
+        assert_eq!(main.slot_count, 2);
+        assert!(main.is_linked_link_candidate(true));
+        assert!(!main.is_linked_link_candidate(false));
+        main.is_packed = true;
+        assert!(!main.is_linked_link_candidate(true));
+        main.is_packed = false;
+
+        let (detached, removed) = main.on_contraption_destroyed();
+        assert!(detached.is_none());
+        assert_eq!(removed.as_deref(), Some("uuid-main"));
+        assert!(main.storage_uuid.is_none());
+
+        assert_eq!(reg.entries().count(), 2);
+        assert_eq!(HeldItemAction::parse("packing_tape"), Some(HeldItemAction::PackingTape));
+        assert_eq!(HeldItemAction::parse("tool_lock"), Some(HeldItemAction::StorageTool(StorageToolMode::Lock)));
+        assert_eq!(HeldItemAction::parse("unknown"), None);
+        let summary = InteractionOutcome::DeniedPacked.as_summary();
+        assert_eq!(summary, "DeniedPacked");
     }
 
     #[test]

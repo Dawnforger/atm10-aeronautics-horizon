@@ -1,0 +1,67 @@
+{
+  "port_id": "reliquary",
+  "pkg_id": "reliquary",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 94,
+  "ok": true,
+  "namespaces": [
+    "reliquary"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 158,
+  "blocks": {
+    "total": 39,
+    "blockstates_present": 39,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 1,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 122,
+    "item_defs_present": 122,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 1,
+    "samples": [
+      {
+        "path": "assets/reliquary/models/item/xp_bucket.json",
+        "loader": "neoforge:fluid_container"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/reliquary/lang/en_us.json",
+      "mod:assets/reliquary/lang/en_us.json"
+    ],
+    "creative_tabs_total": 0,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 6,
+    "missing_item_keys": 62
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

@@ -106,9 +106,13 @@ mod tests {
         assert!(!can_toggle_lit(LightKind::Slab, None, false));
         assert!(!can_toggle_lit(LightKind::Chain, None, false));
 
-        // Candles always toggle even when holding same item (not redstone/stackable).
+        // Candles also pass through when holding the same block item (LowCandleHolder.useItemOn).
         assert!(can_toggle_lit(LightKind::CandleHolder, None, false));
-        assert!(can_toggle_lit(LightKind::CandleHolder, None, true));
+        assert!(!can_toggle_lit(LightKind::CandleHolder, None, true));
+        assert!(can_toggle_lit(LightKind::WallCandle, None, false));
+        assert!(!can_toggle_lit(LightKind::WallCandle, None, true));
+        assert!(can_toggle_lit(LightKind::Chandelier, None, false));
+        assert!(!can_toggle_lit(LightKind::Chandelier, None, true));
     }
 
     #[test]
@@ -197,11 +201,73 @@ mod tests {
         assert!(tiki_can_survive(true, true));
         assert!(!tiki_can_survive(true, false));
 
+        assert!(torch_can_survive(AttachFace::Floor));
+        assert!(torch_can_survive(AttachFace::Wall));
+        assert!(!torch_can_survive(AttachFace::Ceiling));
+
         assert_eq!(torch_placement("up", Facing::East), (AttachFace::Floor, Facing::East));
         assert_eq!(torch_placement("down", Facing::West), (AttachFace::Ceiling, Facing::West));
         assert_eq!(torch_placement("north", Facing::South), (AttachFace::Wall, Facing::North));
+        assert_eq!(AttachFace::Floor.as_str(), "floor");
+        assert_eq!(AttachFace::Wall.as_str(), "wall");
+        assert_eq!(AttachFace::Ceiling.as_str(), "ceiling");
 
-        assert_eq!(wall_facing("east", Facing::South), Facing::East);
-        assert_eq!(wall_facing("up", Facing::South), Facing::North);
+        // Wall-mounted lights match Java getHorizontalDirection().getOpposite().
+        assert_eq!(wall_facing(Facing::South), Facing::North);
+        assert_eq!(wall_facing(Facing::North), Facing::South);
+        assert_eq!(wall_facing(Facing::East), Facing::West);
+        assert_eq!(wall_facing(Facing::West), Facing::East);
+        assert_eq!(Facing::North.as_str(), "north");
+        assert_eq!(Facing::South.as_str(), "south");
+        assert_eq!(Facing::East.as_str(), "east");
+        assert_eq!(Facing::West.as_str(), "west");
+    }
+
+    #[test]
+    fn facing_counter_clockwise_matches_double_street() {
+        assert_eq!(Facing::North.counter_clockwise(), Facing::West);
+        assert_eq!(Facing::West.counter_clockwise(), Facing::South);
+        assert_eq!(Facing::South.counter_clockwise(), Facing::East);
+        assert_eq!(Facing::East.counter_clockwise(), Facing::North);
+        assert_eq!(Facing::parse("north"), Some(Facing::North));
+        assert_eq!(Facing::parse("up"), None);
+    }
+
+    #[test]
+    fn all_140_blocks_satisfy_structural_invariants() {
+        assert_eq!(toggleable_count(), 114);
+        for def in ALL_BLOCKS {
+            let is_soul = def.path.starts_with("soul_");
+            if def.kind == LightKind::Chain {
+                assert_eq!(def.max_light, 0, "{}", def.path);
+            } else if is_soul {
+                assert_eq!(def.max_light, 10, "{}", def.path);
+            } else {
+                assert_eq!(def.max_light, 15, "{}", def.path);
+            }
+            assert_eq!(def.has_part, def.kind.is_tall(), "{}", def.path);
+            assert_eq!(def.has_dye_color, def.kind.is_dyeable(), "{}", def.path);
+            assert_eq!(def.has_powered, def.kind.supports_redstone(), "{}", def.path);
+            assert_eq!(def.has_lit, def.kind.is_toggleable(), "{}", def.path);
+            if def.burn_time.is_some() {
+                assert_eq!(def.burn_time, Some(FUEL_BURN_TIME_TICKS), "{}", def.path);
+                assert!(
+                    def.kind == LightKind::PaperLamp || def.kind.is_tiki(),
+                    "unexpected fuel block: {}",
+                    def.path
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn dye_round_trip_and_toggle_sound_events() {
+        assert_eq!(ToggleSound::LeverClick.sound_event(), Some("minecraft:block.lever.click"));
+        assert_eq!(ToggleSound::FlintAndSteel.sound_event(), Some("minecraft:item.flintandsteel.use"));
+        assert_eq!(ToggleSound::FireExtinguish.sound_event(), Some("minecraft:block.fire.extinguish"));
+        assert_eq!(ToggleSound::None.sound_event(), None);
+        assert_eq!(DyeColor::from_dye_item_id("cyan_dye"), Some(DyeColor::Cyan));
+        assert_eq!(DyeColor::from_dye_item_id("minecraft:light_blue_dye"), Some(DyeColor::LightBlue));
+        assert_eq!(DyeColor::from_dye_item_id("minecraft:invalid_dye"), None);
     }
 }

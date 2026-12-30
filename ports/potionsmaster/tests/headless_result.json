@@ -1,6 +1,6 @@
 {
   "mod_id": "potionsmaster",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-26d18dd36978/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -33,35 +33,110 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Diamond OreSight Powder] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Netherite (netherite_scrap) tag=#c:ores/netherite_scrap color=#FFA500 duration=2500t (125s) powder=potionsmaster:netherite_scrap_oresight_powder calcinated=potionsmaster:calcinated_netherite_scrap_oresight_powder potion=potionsmaster:netherite_scrap_sight_potion\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Mortar] to Player93151\"],\"ok\":true}"
+      "detail": "needle='#FFA500' matched=True seen=['PotionsMaster OreSight entries (22): coal, copper, iron, gold, redstone, lapis, emerald, diamond, quartz, netherite_scrap, allthemodium, aluminum, lead, nickel, osmium, platinum, silver, tin, unobtainium, uranium, vibranium, zinc', 'Netherite (netherite_scrap) tag=#c:ores/netherite_scrap color=#FFA500 duration=2500t (125s) powder=potionsmaster:netherite_scrap_oresight_powder calcinated=potionsmaster:calcinated_netherite_scrap_oresight_powder potion=potionsmaster:netherite_scrap_sight_potion', 'Netherite (netherite_scrap) tag=#c:ores/netherite_scrap color=#FFA500 duration=2500t (125s) powder=potionsmaster:netherite_scrap_oresight_powder calcinated=potionsmaster:calcinated_netherite_scrap_oresight_powder potion=potionsmaster:netherite_scrap_sight_potion', 'Diamond (diamond) tag=#c:ores/diamond color=#3DDBE3 duration=2500t (125s) powder=potionsmaster:diamond_oresight_powder calcinated=potionsmaster:calcinated_diamond_oresight_powder potion=potionsmaster:diamond_sight_potion', 'PotionsMaster OreSight entries (22): coal, copper, iron, gold, redstone, lapis, emerald, diamond, quartz, netherite_scrap, allthemodium, aluminum, lead, nickel, osmium, platinum, silver, tin, unobtainium, uranium, vibranium, zinc']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Unknown PotionsMaster ore: minecraft:nonexistent_ore\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+      "detail": "needle='Unknown PotionsMaster ore' matched=True seen=['Unknown PotionsMaster ore: minecraft:nonexistent_ore', 'Unknown PotionsMaster ore: minecraft:nonexistent_ore', 'Netherite (netherite_scrap) tag=#c:ores/netherite_scrap color=#FFA500 duration=2500t (125s) powder=potionsmaster:netherite_scrap_oresight_powder calcinated=potionsmaster:calcinated_netherite_scrap_oresight_powder potion=potionsmaster:netherite_scrap_sight_potion', 'Diamond (diamond) tag=#c:ores/diamond color=#3DDBE3 duration=2500t (125s) powder=potionsmaster:diamond_oresight_powder calcinated=potionsmaster:calcinated_diamond_oresight_powder potion=potionsmaster:diamond_sight_potion', 'PotionsMaster OreSight entries (22): coal, copper, iron, gold, redstone, lapis, emerald, diamond, quartz, netherite_scrap, allthemodium, aluminum, lead, nickel, osmium, platinum, silver, tin, unobtainium, uranium, vibranium, zinc']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Found 0 Diamond ore blocks within 24 blocks.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Diamond OreSight Powder] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:command",
       "ok": true,
-      "detail": "needle='Diamond ore block' matched=True seen=['Changed the block at 0, 64, 0', 'Gave 1 [Mortar] to Player93151', 'Gave 1 [Diamond OreSight Powder] to Player93151', 'Diamond (diamond) tag=#c:ores/diamond color=#3DDBE3 duration=2500t (125s) powder=potionsmaster:diamond_oresight_powder calcinated=potionsmaster:calcinated_diamond_oresight_powder potion=potionsmaster:diamond_sight_potion', 'PotionsMaster OreSight entries (22): coal, copper, iron, gold, redstone, lapis, emerald, diamond, quartz, netherite_scrap, allthemodium, aluminum, lead, nickel, osmium, platinum, silver, tin, unobtainium, uranium, vibranium, zinc']"
+      "detail": "{\"chat\":[\"Gave 1 [Calcinated Diamond OreSight Powder] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Pestle] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Ender Powder] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Bezoar] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Polar Bear Gall Bladder] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Activated Charcoal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Mortar] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of DiamondSight] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Teleported Player93151 to 0.500000, 101.000000, 0.500000\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 Diamond ore block(s) within 24 blocks. Nearest: [2, 100, 0] (2.0m)\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1 Diamond ore block' matched=True seen=['Gave 1 [Diamond OreSight Powder] to Player93151', 'Unknown PotionsMaster ore: minecraft:nonexistent_ore', 'Netherite (netherite_scrap) tag=#c:ores/netherite_scrap color=#FFA500 duration=2500t (125s) powder=potionsmaster:netherite_scrap_oresight_powder calcinated=potionsmaster:calcinated_netherite_scrap_oresight_powder potion=potionsmaster:netherite_scrap_sight_potion', 'Diamond (diamond) tag=#c:ores/diamond color=#3DDBE3 duration=2500t (125s) powder=potionsmaster:diamond_oresight_powder calcinated=potionsmaster:calcinated_diamond_oresight_powder potion=potionsmaster:diamond_sight_potion', 'PotionsMaster OreSight entries (22): coal, copper, iron, gold, redstone, lapis, emerald, diamond, quartz, netherite_scrap, allthemodium, aluminum, lead, nickel, osmium, platinum, silver, tin, unobtainium, uranium, vibranium, zinc']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.81
+  "log_tail": "Horizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sulfur_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: worldgen data loaded in 120.203382ms\nHorizon: live features ready in 161.31644ms\nHorizon: network recipes key: mods=301ef1 features=59a887 packs=364457 resources=09b3d1 defaults=2216b9 recipes=693ed1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=f283d0 features=2f61e3 packs=6645be resources=693f9f defaults=02d0d0 recipes=2df610\nHorizon: the network recipes are built (1455 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.12
 }

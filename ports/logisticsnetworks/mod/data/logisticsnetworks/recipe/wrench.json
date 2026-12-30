@@ -7,18 +7,10 @@
     "PPP"
   ],
   "key": {
-    "T": {
-      "item": "minecraft:redstone_torch"
-    },
-    "B": {
-      "item": "minecraft:stone_button"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "P": {
-      "item": "minecraft:polished_blackstone"
-    }
+    "T": "minecraft:redstone_torch",
+    "B": "minecraft:stone_button",
+    "G": "minecraft:glass_pane",
+    "P": "minecraft:polished_blackstone"
   },
   "result": {
     "id": "logisticsnetworks:wrench",

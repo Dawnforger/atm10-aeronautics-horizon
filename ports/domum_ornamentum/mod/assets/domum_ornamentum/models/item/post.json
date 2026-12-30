@@ -1,5 +1,5 @@
 {
-  "parent": "domum_ornamentum:item/post_spec",
+  "parent": "domum_ornamentum:block/post/post_plain_spec",
   "display": {
     "firstperson_lefthand": {
       "rotation": [

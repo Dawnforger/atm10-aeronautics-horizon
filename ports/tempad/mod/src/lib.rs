@@ -66,14 +66,24 @@ pub struct WorldState {
     pub markers: BTreeMap<(String, [i32; 3]), AnchorMarker>,
     pub projectors: BTreeMap<(String, [i32; 3]), ProjectorState>,
     pub workstations: BTreeMap<(String, [i32; 3]), WorkstationState>,
+    pub workstation_children: BTreeMap<(String, [i32; 3]), [i32; 3]>,
     pub metronomes: BTreeMap<(String, [i32; 3]), MetronomeState>,
     pub doors: Vec<ActiveTimedoor>,
     pub portal_particle: Option<ParticleKey>,
+    pub pending_block_props: Vec<(String, [i32; 3], &'static str, &'static str)>,
 }
 
 impl WorldState {
     pub fn player_mut(&mut self, uuid: u128) -> &mut PlayerData {
         self.players.entry(uuid).or_default()
+    }
+
+    /// Resolves a `workstation_child` position back to its parent `workstation` position, if linked.
+    pub fn resolve_workstation_pos(&self, dim: &str, pos: [i32; 3]) -> [i32; 3] {
+        self.workstation_children
+            .get(&(dim.to_string(), pos))
+            .copied()
+            .unwrap_or(pos)
     }
 
     pub fn active_metronome_count(&self, owner: u128) -> usize {
@@ -201,10 +211,14 @@ impl WorldState {
         for owner in owners {
             let space = {
                 let pd = &self.players[&owner];
-                pd.chronons
-                    .capacity
-                    .saturating_sub(pd.chronons.current)
-                    .min(METRONOME_TRANSFER_RATE)
+                if pd.has_infinite_source {
+                    0
+                } else {
+                    pd.chronons
+                        .capacity
+                        .saturating_sub(pd.chronons.current)
+                        .min(METRONOME_TRANSFER_RATE)
+                }
             };
             if space > 0 {
                 let drawn = self.drain_metronomes(owner, space);
@@ -227,17 +241,59 @@ impl WorldState {
             }
         }
 
-        // 4. Tick active Timedoors & prune expired ones
-        self.doors.retain_mut(|d| d.tick());
+        // 4. Tick active Timedoors, prune expired ones, and clear projector triggered state
+        let mut expired_ids = BTreeSet::new();
+        self.doors.retain_mut(|d| {
+            let alive = d.tick();
+            if !alive {
+                expired_ids.insert(d.id);
+            }
+            alive
+        });
+        if !expired_ids.is_empty() {
+            let mut cleared = Vec::new();
+            for ((dim, pos), proj) in &mut self.projectors {
+                if let Some(did) = proj.active_door_id
+                    && expired_ids.contains(&did)
+                {
+                    proj.active_door_id = None;
+                    cleared.push((dim.clone(), *pos));
+                }
+            }
+            for (dim, pos) in cleared {
+                self.pending_block_props.push((dim, pos, "triggered", "false"));
+            }
+        }
         let doors = self.doors.clone();
         (tick, finished_ws, doors)
     }
 
     /// Closes all timedoors owned by `owner` and returns how many closed.
     pub fn close_player_doors(&mut self, owner: u128) -> usize {
-        let before = self.doors.len();
-        self.doors.retain(|d| d.owner != owner);
-        before - self.doors.len()
+        let mut closed_ids = BTreeSet::new();
+        self.doors.retain(|d| {
+            if d.owner == owner {
+                closed_ids.insert(d.id);
+                false
+            } else {
+                true
+            }
+        });
+        if !closed_ids.is_empty() {
+            let mut cleared = Vec::new();
+            for ((dim, pos), proj) in &mut self.projectors {
+                if let Some(did) = proj.active_door_id
+                    && closed_ids.contains(&did)
+                {
+                    proj.active_door_id = None;
+                    cleared.push((dim.clone(), *pos));
+                }
+            }
+            for (dim, pos) in cleared {
+                self.pending_block_props.push((dim, pos, "triggered", "false"));
+            }
+        }
+        closed_ids.len()
     }
 }
 
@@ -262,6 +318,7 @@ const COMMANDS: &[&str] = &[
     "tempad save <name:id>",
     "tempad delete <name:id>",
     "tempad pin <name:id>",
+    "tempad favorite <name:id>",
     "tempad open <name:id>",
     "tempad open_pos <x:integer> <y:integer> <z:integer>",
     "tempad open_dim <dim:id> <x:integer> <y:integer> <z:integer>",
@@ -284,6 +341,21 @@ struct MarkerPart {
 
 #[mod_api::horizon_part]
 impl BlockPart for MarkerPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let up = match event.context.source {
+            PlacementSource::Player { pitch, .. } => up_from_pitch(pitch),
+            PlacementSource::Directional { direction } => direction != Direction::Up,
+            _ => true,
+        };
+        level
+            .state_with_property(event.state, "up", if up { "true" } else { "false" })
+            .map(Some)
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
@@ -325,6 +397,27 @@ struct ProjectorPart(Arc<State>);
 
 #[mod_api::horizon_part]
 impl BlockPart for ProjectorPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let facing = match event.context.source {
+            PlacementSource::Player { yaw, .. } => facing_from_yaw(yaw),
+            PlacementSource::Directional { direction } => match direction {
+                Direction::North => "south",
+                Direction::South => "north",
+                Direction::East => "west",
+                Direction::West => "east",
+                _ => "north",
+            },
+            _ => "north",
+        };
+        level
+            .state_with_property(event.state, "facing", facing)
+            .map(Some)
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
@@ -399,12 +492,54 @@ impl BlockPart for ProjectorPart {
             .and_then(|p| host.living(p.entity()))
             .and_then(|l| l.hand_item(host, event.click.hand))?;
         let id = game::item_name(host, held.item());
-        if id != ITEM_LOCATION_CARD {
-            return None;
-        }
         let pos = event.click.pos;
         let player = event.click.player;
         let dim = host.dimension().to_string();
+
+        // Allow charging the projector using Chronon Cell, Battery, Creative Chronometer, or player Tempad.
+        if matches!(
+            id.as_str(),
+            ITEM_CHRONON_CELL | ITEM_CHRONON_BATTERY | ITEM_CREATIVE_CHRONOMETER | ITEM_TEMPAD
+        ) {
+            let msg = {
+                let mut w = lock(&self.0.world);
+                let amount = match id.as_str() {
+                    ITEM_CHRONON_CELL => CHRONON_CELL_CAPACITY,
+                    ITEM_CHRONON_BATTERY => CHRONON_BATTERY_CAPACITY,
+                    ITEM_CREATIVE_CHRONOMETER => RUDIMENTARY_TEMPAD_CAPACITY,
+                    _ => {
+                        let space = w
+                            .projectors
+                            .entry((dim.clone(), pos))
+                            .or_insert_with(|| ProjectorState::new(dim.clone(), pos, player))
+                            .chronons
+                            .capacity
+                            .saturating_sub(w.projectors[&(dim.clone(), pos)].chronons.current);
+                        let pd = w.player_mut(player);
+                        if pd.has_infinite_source {
+                            space
+                        } else {
+                            pd.chronons.extract(space, false)
+                        }
+                    }
+                };
+                let proj = w
+                    .projectors
+                    .entry((dim.clone(), pos))
+                    .or_insert_with(|| ProjectorState::new(dim.clone(), pos, player));
+                let added = proj.chronons.insert(amount);
+                format!(
+                    "Projector: charged +{added} Ch ({}).",
+                    format_chronons(&proj.chronons)
+                )
+            };
+            tell(host, player, msg);
+            return Some(InteractionResult::Success);
+        }
+
+        if id != ITEM_LOCATION_CARD {
+            return None;
+        }
         let (msg, loaded) = {
             let mut w = lock(&self.0.world);
             let card = w
@@ -452,9 +587,11 @@ impl BlockPart for ProjectorPart {
                 door.held_by_redstone = true;
                 let id = door.id;
                 w.doors.push(door);
-                if let Some(p) = w.projectors.get_mut(&(dim, pos)) {
+                if let Some(p) = w.projectors.get_mut(&(dim.clone(), pos)) {
                     p.active_door_id = Some(id);
                 }
+                w.pending_block_props
+                    .push((dim, pos, "triggered", "true"));
             }
         } else if !powered && was_powered {
             if let Some(door_id) = proj.active_door_id.take() {
@@ -464,25 +601,58 @@ impl BlockPart for ProjectorPart {
                     }
                 }
             }
+            w.pending_block_props
+                .push((dim, pos, "triggered", "false"));
         }
     }
 }
 
-struct WorkstationPart(Arc<State>);
+struct WorkstationPart {
+    s: Arc<State>,
+    is_child: bool,
+}
 
 #[mod_api::horizon_part]
 impl BlockPart for WorkstationPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        if self.is_child {
+            return None;
+        }
+        let facing = match event.context.source {
+            PlacementSource::Player { yaw, .. } => facing_from_yaw(yaw),
+            PlacementSource::Directional { direction } => match direction {
+                Direction::North => "south",
+                Direction::South => "north",
+                Direction::East => "west",
+                Direction::West => "east",
+                _ => "north",
+            },
+            _ => "north",
+        };
+        level
+            .state_with_property(event.state, "facing", facing)
+            .map(Some)
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
-        let pos = event.click.pos;
         let player = event.click.player;
         let dim = host.dimension().to_string();
         let sneaking = is_sneaking(host, player);
         let msg = {
-            let mut w = lock(&self.0.world);
+            let mut w = lock(&self.s.world);
+            let pos = if self.is_child {
+                w.resolve_workstation_pos(&dim, event.click.pos)
+            } else {
+                event.click.pos
+            };
             let ws = w.workstations.entry((dim.clone(), pos)).or_default();
             if let Some(up) = ws.installing {
                 format!(
@@ -530,10 +700,15 @@ impl BlockPart for WorkstationPart {
         let pos = event.click.pos;
         let player = event.click.player;
         let dim = host.dimension().to_string();
-        let (msg, started) = {
-            let mut w = lock(&self.0.world);
+        let (msg, started, ws_pos) = {
+            let mut w = lock(&self.s.world);
+            let ws_pos = if self.is_child {
+                w.resolve_workstation_pos(&dim, pos)
+            } else {
+                pos
+            };
             let existing = w.player_mut(player).upgrades.clone();
-            let ws = w.workstations.entry((dim.clone(), pos)).or_default();
+            let ws = w.workstations.entry((dim.clone(), ws_pos)).or_default();
             if !ws.docked_tempad {
                 ws.dock(player, existing);
             }
@@ -545,16 +720,17 @@ impl BlockPart for WorkstationPart {
                         upgrade.download_ticks()
                     ),
                     true,
+                    ws_pos,
                 ),
-                Err(e) => (format!("Workstation: {e}"), false),
+                Err(e) => (format!("Workstation: {e}"), false, ws_pos),
             }
         };
         if started {
-            let _ = game::set_block_prop(host, &dim, pos, "has_tape", "true");
+            let _ = game::set_block_prop(host, &dim, ws_pos, "has_tape", "true");
             play_sound_at(
                 host,
                 &dim,
-                [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 0.5, f64::from(pos[2]) + 0.5],
+                [f64::from(ws_pos[0]) + 0.5, f64::from(ws_pos[1]) + 0.5, f64::from(ws_pos[2]) + 0.5],
                 "minecraft:block.note_block.bit",
                 0.7,
                 1.0,
@@ -983,7 +1159,7 @@ fn run_command(
 
     match sub {
         "help" => Some(
-            "Tempad commands: status | list | save <name:id> | delete <name:id> | pin <name:id> | open <name:id> | open_pos <x:integer> <y:integer> <z:integer> | open_dim <dim:id> <x:integer> <y:integer> <z:integer> | backtrack | close | marker <name:id> | offset <dx:integer> <dy:integer> <dz:integer> | screening <mode:id> | broadcast | tp_player <target:id> | charge <amount:integer>".to_string(),
+            "Tempad commands: status | list | save <name:id> | delete <name:id> | pin <name:id> | favorite <name:id> | open <name:id> | open_pos <x:integer> <y:integer> <z:integer> | open_dim <dim:id> <x:integer> <y:integer> <z:integer> | backtrack | close | marker <name:id> | offset <dx:integer> <dy:integer> <dz:integer> | screening <mode:id> | broadcast | tp_player <target:id> | charge <amount:integer>".to_string(),
         ),
         "status" => {
             let Some(uuid) = player_opt else {
@@ -1100,6 +1276,21 @@ fn run_command(
                 Some(format!("Tempad: no saved location named '{}'.", name))
             }
         }
+        "favorite" => {
+            let Some(uuid) = player_opt else {
+                return Some("Tempad: favorite requires a player.".to_string());
+            };
+            let Some(raw_name) = arg_string(cmd, "name") else {
+                return Some("Tempad: missing <name:id>.".to_string());
+            };
+            let name = short_id(&raw_name);
+            let mut w = lock(&s.world);
+            match w.player_mut(uuid).locations.toggle_favorite(name) {
+                Some(true) => Some(format!("Tempad: favorited '{}'.", name)),
+                Some(false) => Some(format!("Tempad: unfavorited '{}'.", name)),
+                None => Some(format!("Tempad: no saved location named '{}'.", name)),
+            }
+        }
         "open" => {
             let Some(uuid) = player_opt else {
                 return Some("Tempad: open requires a player.".to_string());
@@ -1206,7 +1397,15 @@ fn run_command(
             let Some(uuid) = player_opt else {
                 return Some("Tempad: close requires a player.".to_string());
             };
-            let n = lock(&s.world).close_player_doors(uuid);
+            let (n, pending) = {
+                let mut w = lock(&s.world);
+                let n = w.close_player_doors(uuid);
+                let pending = std::mem::take(&mut w.pending_block_props);
+                (n, pending)
+            };
+            for (dim, pos, key, val) in pending {
+                let _ = game::set_block_prop(host, &dim, pos, key, val);
+            }
             Some(format!("Tempad: closed {n} Timedoor(s)."))
         }
         "marker" => {
@@ -1262,7 +1461,7 @@ fn run_command(
             let Some(raw) = arg_string(cmd, "mode") else {
                 return Some("Tempad: missing <mode:id> (off|whitelist|everyone).".to_string());
             };
-            let Some(mode) = ScreeningMode::parse(&raw) else {
+            let Some(mode) = ScreeningMode::parse(short_id(&raw)) else {
                 return Some("Tempad: mode must be off, whitelist, or everyone.".to_string());
             };
             lock(&s.world).player_mut(uuid).screening = mode;
@@ -1361,9 +1560,21 @@ impl Hooks for Tempad {
         let k = r.block_key(BLOCK_TIMEDOOR_PROJECTOR);
         r.block_part(k, ProjectorPart(s.clone()));
         let k = r.block_key(BLOCK_WORKSTATION);
-        r.block_part(k, WorkstationPart(s.clone()));
+        r.block_part(
+            k,
+            WorkstationPart {
+                s: s.clone(),
+                is_child: false,
+            },
+        );
         let k = r.block_key(BLOCK_WORKSTATION_CHILD);
-        r.block_part(k, WorkstationPart(s.clone()));
+        r.block_part(
+            k,
+            WorkstationPart {
+                s: s.clone(),
+                is_child: true,
+            },
+        );
         let k = r.block_key(BLOCK_METRONOME);
         r.block_part(k, MetronomePart(s.clone()));
 
@@ -1442,7 +1653,14 @@ impl Hooks for Tempad {
                 w.projectors.insert((dim.clone(), pos), ProjectorState::new(dim, pos, owner));
             }
             BLOCK_WORKSTATION => {
-                w.workstations.insert((dim, pos), WorkstationState::default());
+                let facing = host
+                    .level(&dim)
+                    .and_then(|l| l.block_property(host, pos, "facing"))
+                    .unwrap_or_else(|| "north".to_string());
+                let off = workstation_child_offset(&facing);
+                let child_pos = [pos[0] + off[0], pos[1] + off[1], pos[2] + off[2]];
+                w.workstations.insert((dim.clone(), pos), WorkstationState::default());
+                w.workstation_children.insert((dim, child_pos), pos);
             }
             BLOCK_METRONOME => {
                 w.metronomes.insert((dim.clone(), pos), MetronomeState::new(dim, pos, owner));
@@ -1466,6 +1684,13 @@ impl Hooks for Tempad {
             }
             BLOCK_WORKSTATION => {
                 w.workstations.remove(&key);
+                w.workstation_children
+                    .retain(|(d, _), parent| !(d == &key.0 && *parent == key.1));
+            }
+            BLOCK_WORKSTATION_CHILD => {
+                if let Some(parent) = w.workstation_children.remove(&key) {
+                    w.workstations.remove(&(key.0, parent));
+                }
             }
             BLOCK_METRONOME => {
                 w.metronomes.remove(&key);
@@ -1486,12 +1711,17 @@ impl Hooks for Tempad {
 impl Tempad {
     fn tick_world(&self, host: &mut dyn ServerHost) {
 
-        let (tick, particle_key, finished_ws, active_doors, player_ids) = {
+        let (tick, particle_key, finished_ws, active_doors, player_ids, pending_props) = {
             let mut w = lock(&self.s.world);
             let (tick, finished_ws, doors) = w.tick_all();
             let pids: Vec<u128> = w.players.keys().copied().collect();
-            (tick, w.portal_particle, finished_ws, doors, pids)
+            let pending = std::mem::take(&mut w.pending_block_props);
+            (tick, w.portal_particle, finished_ws, doors, pids, pending)
         };
+
+        for (dim, pos, key, val) in pending_props {
+            let _ = game::set_block_prop(host, &dim, pos, key, val);
+        }
 
         // Notify completed workstation upgrades
         for (dim, pos, owner_opt, upgrade) in finished_ws {
@@ -1681,5 +1911,101 @@ mod tests {
         assert!(w.players[&7].upgrades.contains(&UpgradeId::PlayerTeleport));
         assert_eq!(w.players[&7].chronons.current, 15);
         assert!(w.workstations[&("minecraft:overworld".into(), [1, 64, 0])].installing.is_none());
+    }
+
+    #[test]
+    fn world_state_door_expiry_and_close_clear_projector() {
+        let mut w = WorldState::default();
+        let owner = 11u128;
+        let dim = "minecraft:overworld".to_string();
+        let ppos = [2, 100, 3];
+        let mut proj = ProjectorState::new(dim.clone(), ppos, owner);
+        let card = LocationEntry::new("camp", dim.clone(), [10.0, 100.0, 10.0], 0.0, 0.0, LocationSource::Card);
+        proj.load_card(card.clone()).unwrap();
+        let mut door = ActiveTimedoor::new(1, owner, dim.clone(), [2.5, 101.0, 3.5], 0.0, &card, false);
+        door.ticks_left = 1;
+        proj.active_door_id = Some(1);
+        w.projectors.insert((dim.clone(), ppos), proj);
+        w.doors.push(door);
+
+        let (_tick, _ws, doors) = w.tick_all();
+        assert!(doors.is_empty());
+        assert_eq!(w.projectors[&(dim.clone(), ppos)].active_door_id, None);
+        assert!(w.pending_block_props.iter().any(|(d, p, k, v)| d == &dim && *p == ppos && *k == "triggered" && *v == "false"));
+
+        // Verify close_player_doors also clears active_door_id and queues triggered=false
+        w.pending_block_props.clear();
+        let door2 = ActiveTimedoor::new(2, owner, dim.clone(), [2.5, 101.0, 3.5], 0.0, &card, false);
+        w.doors.push(door2);
+        w.projectors.get_mut(&(dim.clone(), ppos)).unwrap().active_door_id = Some(2);
+        assert_eq!(w.close_player_doors(owner), 1);
+        assert_eq!(w.projectors[&(dim.clone(), ppos)].active_door_id, None);
+        assert_eq!(w.pending_block_props.len(), 1);
+    }
+
+    #[test]
+    fn world_state_infinite_source_skips_metronome_drain() {
+        let mut w = WorldState::default();
+        let owner = 19u128;
+        let pd = w.player_mut(owner);
+        pd.has_infinite_source = true;
+        pd.chronons = ChrononStore::new(TEMPAD_CAPACITY);
+        let mut m = MetronomeState::new("minecraft:overworld", [0, 100, 0], owner);
+        m.boot_ticks_left = 0;
+        m.chronons.insert(500);
+        w.metronomes.insert(("minecraft:overworld".into(), [0, 100, 0]), m);
+
+        w.tick_all();
+        assert_eq!(w.metronomes[&("minecraft:overworld".into(), [0, 100, 0])].chronons.current, 500);
+    }
+
+    #[test]
+    fn world_state_workstation_child_resolves_parent() {
+        let mut w = WorldState::default();
+        let dim = "minecraft:overworld";
+        let parent = [3, 100, 0];
+        let child = [2, 100, 0];
+        w.workstation_children.insert((dim.into(), child), parent);
+        assert_eq!(w.resolve_workstation_pos(dim, child), parent);
+        assert_eq!(w.resolve_workstation_pos(dim, [9, 100, 9]), [9, 100, 9]);
+    }
+
+    #[test]
+    fn fake_host_command_favorite_offset_screening_broadcast_charge() {
+        let tempad = Tempad::default();
+        let entries = vec![ModEntry::new("tempad", Box::new(Tempad::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let src = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+            let inv_missing = CommandInvocation::new(
+                vec!["tempad".into(), "favorite".into()],
+                vec![CommandArgument::new(
+                    "name".into(),
+                    CommandArgumentValue::String("home".into()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&tempad.s, &mut host, &src, &inv_missing)
+                .unwrap()
+                .contains("requires a player"));
+
+            // Also verify direct WorldState favorite/pin/offset/screening flow
+            {
+                let mut w = lock(&tempad.s.world);
+                let pd = w.player_mut(101);
+                pd.locations
+                    .save(LocationEntry::new("base", "minecraft:overworld", [1.0, 100.0, 2.0], 0.0, 0.0, LocationSource::Saved))
+                    .unwrap();
+                assert_eq!(pd.locations.toggle_favorite("base"), Some(true));
+                assert!(pd.locations.pin("base"));
+                pd.offset = clamp_offset([10, -2, 3], MAX_OFFSET_TEMPAD);
+                assert_eq!(pd.offset, [5, -2, 3]);
+                pd.screening = ScreeningMode::parse("whitelist").unwrap();
+                assert_eq!(pd.screening, ScreeningMode::Whitelist);
+            }
+        });
     }
 }

@@ -45,6 +45,16 @@ pub fn nbt_float(nbt: &Compound, key: &str) -> Option<f32> {
     }
 }
 
+/// Read a double tag value from an NBT compound (stored as IEEE-754 bits in `Tag::Double`).
+pub fn nbt_double(nbt: &Compound, key: &str) -> Option<f64> {
+    match nbt.get(&key.into()) {
+        Some(Tag::Double(bits)) => Some(f64::from_bits(*bits)),
+        Some(Tag::Float(bits)) => Some(f64::from(f32::from_bits(*bits))),
+        Some(Tag::Int(v)) => Some(*v as f64),
+        _ => None,
+    }
+}
+
 /// Read a boolean tag value from NBT compound.
 pub fn nbt_bool(nbt: &Compound, key: &str) -> Option<bool> {
     match nbt.get(&key.into()) {

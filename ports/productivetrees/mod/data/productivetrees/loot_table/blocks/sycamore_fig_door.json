@@ -3,18 +3,23 @@
   "pools": [
     {
       "rolls": 1,
-      "bonus_rolls": 0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:sycamore_fig_door"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
+          "name": "productivetrees:sycamore_fig_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "productivetrees:sycamore_fig_door",
+            "state": {
+              "half": "lower"
+            }
+          }
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/sycamore_fig_door"
 }

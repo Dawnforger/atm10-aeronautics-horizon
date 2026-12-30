@@ -30,6 +30,22 @@
     },
     {
       "action": "command",
+      "cmd": "de_fusion awakened_core"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1.00M OP"
+    },
+    {
+      "action": "command",
+      "cmd": "de_reactor status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reactor:"
+    },
+    {
+      "action": "command",
       "cmd": "de_reactor charge"
     },
     {
@@ -54,11 +70,27 @@
     },
     {
       "action": "command",
+      "cmd": "de_dislocator blink 50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "clamped=32m"
+    },
+    {
+      "action": "command",
       "cmd": "de_kaboom 5"
     },
     {
       "action": "assert_message",
       "contains": "radius=10"
+    },
+    {
+      "action": "command",
+      "cmd": "de_respawn_guardian"
+    },
+    {
+      "action": "assert_message",
+      "contains": "crystals=14"
     },
     {
       "action": "command",
@@ -71,16 +103,700 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 90 2 draconicevolution:energy_core replace"
+      "cmd": "fill 0 99 2 8 99 7 minecraft:stone replace"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 2 8 100 7 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 draconicevolution:awakened_crafting_injector replace"
     },
     {
       "action": "assert_block",
-      "pos": [0, 90, 2],
+      "pos": [
+        0,
+        100,
+        2
+      ],
+      "block": "draconicevolution:awakened_crafting_injector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 2 draconicevolution:awakened_draconium_block replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        2
+      ],
+      "block": "draconicevolution:awakened_draconium_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 draconicevolution:basic_crafting_injector replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        2
+      ],
+      "block": "draconicevolution:basic_crafting_injector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 draconicevolution:basic_io_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        2
+      ],
+      "block": "draconicevolution:basic_io_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 draconicevolution:basic_relay_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        2
+      ],
+      "block": "draconicevolution:basic_relay_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 draconicevolution:basic_wireless_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        2
+      ],
+      "block": "draconicevolution:basic_wireless_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 draconicevolution:celestial_manipulator replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        2
+      ],
+      "block": "draconicevolution:celestial_manipulator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 2 draconicevolution:chaos_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        2
+      ],
+      "block": "draconicevolution:chaos_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 2 draconicevolution:chaos_crystal_part replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        2
+      ],
+      "block": "draconicevolution:chaos_crystal_part"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 3 draconicevolution:chaotic_crafting_injector replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        3
+      ],
+      "block": "draconicevolution:chaotic_crafting_injector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 3 draconicevolution:comet_spawner replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        3
+      ],
+      "block": "draconicevolution:comet_spawner"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 3 draconicevolution:crafting_core replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        3
+      ],
+      "block": "draconicevolution:crafting_core"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 3 draconicevolution:creative_op_capacitor replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        3
+      ],
+      "block": "draconicevolution:creative_op_capacitor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 3 draconicevolution:deepslate_draconium_ore replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        3
+      ],
+      "block": "draconicevolution:deepslate_draconium_ore"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 3 draconicevolution:disenchanter replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        3
+      ],
+      "block": "draconicevolution:disenchanter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 3 draconicevolution:dislocation_inhibitor replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        3
+      ],
+      "block": "draconicevolution:dislocation_inhibitor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 3 draconicevolution:dislocator_pedestal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        3
+      ],
+      "block": "draconicevolution:dislocator_pedestal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 3 draconicevolution:dislocator_receptacle replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        3
+      ],
+      "block": "draconicevolution:dislocator_receptacle"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 4 draconicevolution:draconic_io_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        4
+      ],
+      "block": "draconicevolution:draconic_io_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 4 draconicevolution:draconic_relay_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        4
+      ],
+      "block": "draconicevolution:draconic_relay_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 4 draconicevolution:draconic_wireless_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        4
+      ],
+      "block": "draconicevolution:draconic_wireless_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 4 draconicevolution:draconium_block replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        4
+      ],
+      "block": "draconicevolution:draconium_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 4 draconicevolution:draconium_chest replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        4
+      ],
+      "block": "draconicevolution:draconium_chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 4 draconicevolution:end_draconium_ore replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        4
+      ],
+      "block": "draconicevolution:end_draconium_ore"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 4 draconicevolution:energy_core replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        4
+      ],
       "block": "draconicevolution:energy_core"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 4 draconicevolution:energy_core_stabilizer replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        4
+      ],
+      "block": "draconicevolution:energy_core_stabilizer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 4 draconicevolution:energy_pylon replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        4
+      ],
+      "block": "draconicevolution:energy_pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 5 draconicevolution:energy_transfuser replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        5
+      ],
+      "block": "draconicevolution:energy_transfuser"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 5 draconicevolution:entity_detector replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        5
+      ],
+      "block": "draconicevolution:entity_detector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 5 draconicevolution:entity_detector_advanced replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        5
+      ],
+      "block": "draconicevolution:entity_detector_advanced"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 5 draconicevolution:fluid_gate replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        5
+      ],
+      "block": "draconicevolution:fluid_gate"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 5 draconicevolution:flux_gate replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        5
+      ],
+      "block": "draconicevolution:flux_gate"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 5 draconicevolution:generator replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        5
+      ],
+      "block": "draconicevolution:generator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 5 draconicevolution:grinder replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        5
+      ],
+      "block": "draconicevolution:grinder"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 5 draconicevolution:infused_obsidian replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        5
+      ],
+      "block": "draconicevolution:infused_obsidian"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 5 draconicevolution:nether_draconium_ore replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        5
+      ],
+      "block": "draconicevolution:nether_draconium_ore"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 6 draconicevolution:overworld_draconium_ore replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        6
+      ],
+      "block": "draconicevolution:overworld_draconium_ore"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 6 draconicevolution:particle_generator replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        6
+      ],
+      "block": "draconicevolution:particle_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 6 draconicevolution:placed_item replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        6
+      ],
+      "block": "draconicevolution:placed_item"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 6 draconicevolution:portal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        6
+      ],
+      "block": "draconicevolution:portal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 6 draconicevolution:potentiometer replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        6
+      ],
+      "block": "draconicevolution:potentiometer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 6 draconicevolution:rain_sensor replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        6
+      ],
+      "block": "draconicevolution:rain_sensor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 6 draconicevolution:reactor_core replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        6
+      ],
+      "block": "draconicevolution:reactor_core"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 6 draconicevolution:reactor_injector replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        6
+      ],
+      "block": "draconicevolution:reactor_injector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 6 draconicevolution:reactor_stabilizer replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        6
+      ],
+      "block": "draconicevolution:reactor_stabilizer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 7 draconicevolution:stabilized_spawner replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        7
+      ],
+      "block": "draconicevolution:stabilized_spawner"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 7 draconicevolution:structure_block replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        7
+      ],
+      "block": "draconicevolution:structure_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 7 draconicevolution:wyvern_crafting_injector replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        7
+      ],
+      "block": "draconicevolution:wyvern_crafting_injector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 7 draconicevolution:wyvern_io_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        7
+      ],
+      "block": "draconicevolution:wyvern_io_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 7 draconicevolution:wyvern_relay_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        7
+      ],
+      "block": "draconicevolution:wyvern_relay_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 7 draconicevolution:wyvern_wireless_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        7
+      ],
+      "block": "draconicevolution:wyvern_wireless_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 4 minecraft:netherite_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "draconicevolution:draconium_block",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 6 minecraft:netherite_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "draconicevolution:draconium_dust",
+      "min_count": 4
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*draconicevolution",
-    "panicked at.*draconicevolution"
+    "panicked at.*draconicevolution",
+    "using the missing texture for draconicevolution:(?!block/(?:crafting/|energy_core/|parts/|reactor/|draconium_block|infused_obsidian|stabilized_spawner|portal|energy_core_stabilizer))",
+    "missing model.*draconicevolution",
+    "invalid data file.*draconicevolution",
+    "skipped.*draconicevolution"
   ]
 }

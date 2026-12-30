@@ -178,8 +178,101 @@ mod tests {
         let toggle_on = sink_interaction(false, None, false);
         assert!(toggle_on.new_water);
         assert!(!toggle_on.consume_held);
+        assert!(toggle_on.emit_particles);
         let toggle_off = sink_interaction(true, None, false);
         assert!(!toggle_off.new_water);
+        assert!(!toggle_off.emit_particles);
+        assert!(!fill.emit_particles);
+        assert!(!empty.emit_particles);
+        assert!(!bottle.emit_particles);
+        assert!(!creative_fill.emit_particles);
+    }
+
+    #[test]
+    fn sink_spout_pos_matches_cardinal_offsets() {
+        assert_eq!(sink_spout_pos([10, 100, 20], Dir::North), [10.5, 101.0, 20.4]);
+        assert_eq!(sink_spout_pos([10, 100, 20], Dir::South), [10.5, 101.0, 20.6]);
+        assert_eq!(sink_spout_pos([10, 100, 20], Dir::East), [10.6, 101.0, 20.5]);
+        assert_eq!(sink_spout_pos([10, 100, 20], Dir::West), [10.4, 101.0, 20.5]);
+    }
+
+    #[test]
+    fn blocks_partition_into_disjoint_behavior_buckets() {
+        let blocks = all_blocks();
+        let mut cabinets = 0;
+        let mut drawers = 0;
+        let mut sinks = 0;
+        let mut seats = 0;
+        let mut connect = 0;
+        for b in &blocks {
+            let k = b.kind;
+            match (k.storage, k.is_sink, k.seat_height) {
+                (Some(StorageSound::Cabinet), false, None) => cabinets += 1,
+                (Some(StorageSound::Drawer), false, None) => drawers += 1,
+                (None, true, None) => sinks += 1,
+                (None, false, Some(_)) => seats += 1,
+                (None, false, None) => connect += 1,
+                other => panic!("unexpected overlapping behavior for {}: {other:?}", b.id),
+            }
+        }
+        assert_eq!(cabinets, 180);
+        assert_eq!(drawers, 180);
+        assert_eq!(sinks, 20);
+        assert_eq!(seats, 112);
+        assert_eq!(connect, 160);
+        assert_eq!(cabinets + drawers + sinks + seats + connect, 652);
+    }
+
+    #[test]
+    fn all_woods_stripped_and_colors_present() {
+        let ids: HashSet<String> = all_blocks().into_iter().map(|b| b.id).collect();
+        for wood in WOODS {
+            for prefix in [wood.to_string(), format!("stripped_{wood}")] {
+                for kind in WOOD_KINDS {
+                    let expected = format!("mcwfurnitures:{prefix}_{}", kind.suffix);
+                    assert!(ids.contains(&expected), "missing {expected}");
+                }
+            }
+        }
+        for color in COLORS {
+            assert!(ids.contains(&format!("mcwfurnitures:{color}_couch")));
+            assert!(ids.contains(&format!("mcwfurnitures:{color}_chaise")));
+        }
+    }
+
+    #[test]
+    fn dir_yaw_wraps_and_handles_boundaries() {
+        assert_eq!(Dir::from_yaw(360.0), Dir::South);
+        assert_eq!(Dir::from_yaw(-360.0), Dir::South);
+        assert_eq!(Dir::from_yaw(-180.0), Dir::North);
+        assert_eq!(Dir::from_yaw(450.0), Dir::West);
+        assert_eq!(Dir::from_yaw(44.9), Dir::South);
+        assert_eq!(Dir::from_yaw(45.0), Dir::West);
+        assert_eq!(Dir::from_yaw(135.0), Dir::North);
+        assert_eq!(Dir::from_yaw(225.0), Dir::East);
+        assert_eq!(Dir::from_yaw(315.0), Dir::South);
+    }
+
+    #[test]
+    fn couch_shapes_all_four_facings_and_corners() {
+        assert_eq!(couch_shape(Dir::East, false, true, false, false), "right");
+        assert_eq!(couch_shape(Dir::East, false, false, false, true), "left");
+        assert_eq!(couch_shape(Dir::East, false, true, true, false), "left_corner");
+        assert_eq!(couch_shape(Dir::East, false, false, true, true), "right_corner");
+        assert_eq!(couch_shape(Dir::South, true, false, false, false), "left");
+        assert_eq!(couch_shape(Dir::South, false, false, true, true), "left_corner");
+        assert_eq!(couch_shape(Dir::South, true, false, false, true), "right_corner");
+        assert_eq!(couch_shape(Dir::West, false, false, false, true), "right");
+        assert_eq!(couch_shape(Dir::West, true, false, false, true), "left_corner");
+        assert_eq!(couch_shape(Dir::West, true, true, false, false), "right_corner");
+    }
+
+    #[test]
+    fn valid_id_rejects_bad_chars_and_empty() {
+        assert!(!is_valid_id(""));
+        assert!(!is_valid_id("mcwfurnitures:Oak_Chair"));
+        assert!(!is_valid_id("mcwfurnitures:oak chair"));
+        assert!(is_valid_id("mcwfurnitures:stripped_dark_oak_lower_bookshelf_drawer"));
     }
 
     #[test]

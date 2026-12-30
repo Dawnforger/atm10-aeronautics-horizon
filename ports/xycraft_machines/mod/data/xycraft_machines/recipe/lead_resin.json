@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS ",
+    "SR ",
+    "  S"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "R": "xycraft_machines:resin_ball"
+  },
+  "result": {
+    "id": "minecraft:lead",
+    "count": 2
+  }
+}

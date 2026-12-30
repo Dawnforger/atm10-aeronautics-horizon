@@ -38,6 +38,38 @@
     },
     {
       "action": "command",
+      "cmd": "integratedterminals network sort 1 id asc"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sort set to id (ascending)"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals network filter 1 storage"
+    },
+    {
+      "action": "assert_message",
+      "contains": "filter set to storage"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals network fluid deposit 1 minecraft:water 1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deposited 1000 mB minecraft:water"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals network fluids 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:water 1000 mB"
+    },
+    {
+      "action": "command",
       "cmd": "integratedterminals job start 1 integratedterminals:menril_glass 2"
     },
     {
@@ -46,27 +78,130 @@
     },
     {
       "action": "command",
-      "cmd": "setblock ~2 ~ ~ integratedterminals:chorus_glass"
+      "cmd": "integratedterminals jobs 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "integratedterminals:menril_glass x2"
     },
     {
       "action": "command",
-      "cmd": "setblock ~3 ~ ~ integratedterminals:menril_glass"
+      "cmd": "integratedterminals job cancel 1 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cancelled job #1"
     },
     {
       "action": "command",
-      "cmd": "setblock ~4 ~ ~ integratedterminals:part_terminal_storage"
+      "cmd": "integratedterminals network extract 1 minecraft:iron_ingot 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Extracted 4x minecraft:iron_ingot"
     },
     {
       "action": "command",
-      "cmd": "setblock ~5 ~ ~ integratedterminals:part_terminal_crafting_job"
+      "cmd": "setblock 2 100 0 integratedterminals:chorus_glass"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 2, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p integratedterminals:chorus_glass 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 integratedterminals:menril_glass"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 3, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p integratedterminals:menril_glass 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 integratedterminals:part_terminal_storage[facing=north]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 4, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p integratedterminals:part_terminal_storage 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 integratedterminals:part_terminal_crafting_job[facing=east]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 5, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p integratedterminals:part_terminal_crafting_job 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
     },
     {
       "action": "command",
       "cmd": "give @s integratedterminals:terminal_storage_portable 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Portable Storage Terminal]"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals ender"
+    },
+    {
+      "action": "assert_message",
+      "contains": "IntegratedTerminals"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*integratedterminals",
-    "panicked at.*integratedterminals"
+    "panicked at.*integratedterminals",
+    "invalid data file.*integratedterminals",
+    "Couldn't parse data file 'integratedterminals:",
+    "using the missing texture for integratedterminals:"
   ]
 }

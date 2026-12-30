@@ -160,6 +160,17 @@ impl Side {
         }
     }
 
+    /// Counter-clockwise horizontal rotation (`Direction.getCounterClockWise()`).
+    pub fn counter_clockwise(self) -> Side {
+        match self {
+            Side::North => Side::West,
+            Side::West => Side::South,
+            Side::South => Side::East,
+            Side::East => Side::North,
+            other => other,
+        }
+    }
+
     pub fn from_name(name: &str) -> Option<Side> {
         match short_id(name).to_ascii_lowercase().as_str() {
             "down" => Some(Side::Down),
@@ -182,6 +193,25 @@ impl Side {
             Side::East => "east",
         }
     }
+}
+
+/// Compute the partner cell position for a two-cell block (`TwoCellBlock.partnerPos`).
+///
+/// `computer` extends counter-clockwise from `facing`; `server_rack` extends upward.
+pub fn two_cell_partner_pos(
+    pos: [i32; 3],
+    facing: Side,
+    main: bool,
+    vertical: bool,
+) -> [i32; 3] {
+    let ext = if vertical {
+        Side::Up
+    } else {
+        facing.counter_clockwise()
+    };
+    let dir = if main { ext } else { ext.opposite() };
+    let off = dir.offset();
+    [pos[0] + off[0], pos[1] + off[1], pos[2] + off[2]]
 }
 
 /// Channel direction (`ChannelMode.java`).
@@ -602,7 +632,13 @@ impl FilterRule {
                 if *blacklist { !hit } else { hit }
             }
             FilterRule::Tag { blacklist, tags } => {
-                let hit = tags.iter().any(|t| candidate.tags.iter().any(|ct| ct == t));
+                let hit = tags.iter().any(|t| {
+                    let t = t.strip_prefix('#').unwrap_or(t);
+                    candidate
+                        .tags
+                        .iter()
+                        .any(|ct| ct.strip_prefix('#').unwrap_or(ct) == t)
+                });
                 if *blacklist { !hit } else { hit }
             }
             FilterRule::Name { blacklist, substring, .. } => {

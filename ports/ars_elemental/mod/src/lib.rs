@@ -621,4 +621,89 @@ mod tests {
         assert!(pre_event.container.new_damage() < 6.0);
         assert!(state.player_mana(player).current < 100.0);
     }
+
+    #[test]
+    fn command_dispatch_covers_all_subcommands_and_console() {
+        let mod_inst = ArsElemental::default();
+        let state = mod_inst.state();
+        let player = 101u128;
+
+        assert!(state.exec_command(None, rules::CommandAction::Status).contains("n/a (console)"));
+        assert!(state.exec_command(None, rules::CommandAction::ManaShow).contains("requires a player"));
+        assert!(state.exec_command(None, rules::CommandAction::ManaAdd(10.0)).contains("requires a player"));
+
+        state.set_armor_piece_count(player, 2);
+        let added = state.exec_command(Some(player), rules::CommandAction::ManaAdd(50.0));
+        assert!(added.contains("150.0/300.0"), "unexpected mana add: {added}");
+        let shown = state.exec_command(Some(player), rules::CommandAction::ManaShow);
+        assert!(shown.contains("150.0/300.0"), "unexpected mana show: {shown}");
+
+        // Regen ticks every 20 ticks
+        state.regen_all_mana();
+        let after = state.player_mana(player);
+        assert!((after.current - 168.0).abs() < 1e-6);
+
+        let siren = state.exec_command(Some(player), rules::CommandAction::SirenInfo { score: 50 });
+        assert!(siren.contains("treasure=10.00%") && siren.contains("extra_rolls=2"), "unexpected siren: {siren}");
+
+        let lens = state.exec_command(
+            Some(player),
+            rules::CommandAction::LensInfo { lens: rules::PrismLens::Piercing },
+        );
+        assert!(lens.contains("piercing_prism_lens") && lens.contains("limit=10"), "unexpected lens: {lens}");
+
+        let shield0 = state.exec_command(
+            Some(player),
+            rules::CommandAction::ShieldInfo { level: 0, resolve_cost: 50.0 },
+        );
+        assert!(shield0.contains("disabled"));
+
+        // Verify COMMANDS list contains no syntax bugs (no <x:greedy>, valid <name:kind>)
+        for usage in COMMANDS {
+            assert!(usage.starts_with("ars_elemental "), "bad command prefix: {usage}");
+            assert!(!usage.contains(":greedy"), "forbidden greedy kind: {usage}");
+        }
+    }
+
+    #[test]
+    fn hellfire_armor_bypass_stacks_with_mana_shield() {
+        struct FakeLevel;
+        impl LevelHost for FakeLevel {}
+        impl LevelRandomHost for FakeLevel {}
+
+        let mod_inst = ArsElemental::default();
+        let state = mod_inst.state();
+        let player = 11u128;
+        let entity_id = 55i32;
+
+        state.track_player_entity(entity_id, player);
+        state.set_hellfire(entity_id, true);
+        state.set_mana_shield(entity_id, Some(0)); // absorbs up to 5 HP at 20 mana/HP
+        state.add_mana(player, 100.0); // already at 100 max
+
+        // Verify hellfire restores 50% of armor reduction (4.0 + 0.5 * 6.0 = 7.0).
+        let after_hellfire = rules::apply_hellfire_armor_bypass(4.0, 6.0, true);
+        assert!((after_hellfire - 7.0).abs() < 1e-4);
+
+        let mut container = DamageContainer::new(after_hellfire);
+        let fire_src = HurtSource {
+            damage_type: "ars_elemental:hellfire",
+            causing: 0,
+            direct: 0,
+            position: None,
+        };
+        let mut pre_event = LivingDamagePreEvent {
+            entity: entity_id,
+            kind: "minecraft:player",
+            source: &fire_src,
+            container: &mut container,
+        };
+        let mut fake = FakeLevel;
+        mod_inst.living_damage_pre(&mut fake, &mut pre_event);
+        // Mana shield lvl 0 absorbs 5.0 HP -> 2.0 remaining, draining all 100 mana.
+        assert!((pre_event.container.new_damage() - 2.0).abs() < 1e-4);
+        assert!(state.player_mana(player).current <= 0.001);
+        // Shield should be removed once mana is depleted.
+        assert!(!game::lock(&state.mana_shield_active).contains_key(&entity_id));
+    }
 }

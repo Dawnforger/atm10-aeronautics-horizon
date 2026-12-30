@@ -6,6 +6,22 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "shrink help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "shrink commands: help | status | device"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "shrink: scale=1.0000 shrunk=false"
+    },
+    {
+      "action": "command",
       "cmd": "give @p shrink:shrinking_device"
     },
     {
@@ -19,7 +35,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "shrink: scale="
+      "contains": "device=0.00 (0 / 100000 RF)"
     },
     {
       "action": "command",
@@ -28,6 +44,22 @@
     {
       "action": "assert_message",
       "contains": "100000 / 100000 RF"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink device 99"
+    },
+    {
+      "action": "assert_message",
+      "contains": "10.00"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink device -99"
+    },
+    {
+      "action": "assert_message",
+      "contains": "-1.00"
     },
     {
       "action": "command",
@@ -51,7 +83,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "shrunk=true"
+      "contains": "scale=0.5000 shrunk=true"
     },
     {
       "action": "command",
@@ -60,6 +92,14 @@
     {
       "action": "assert_message",
       "contains": "restored normal scale"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "scale=1.0000 shrunk=false"
     },
     {
       "action": "command",
@@ -73,6 +113,9 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*shrink",
-    "panicked at.*shrink"
+    "panicked at.*shrink",
+    "recipes: invalid ingredient.*shrink",
+    "invalid data file.*shrink",
+    "using the missing texture for shrink:"
   ]
 }

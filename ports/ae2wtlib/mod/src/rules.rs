@@ -10,6 +10,8 @@ use std::fmt::Write as _;
 
 /// Mod identifier used in Horizon namespaces.
 pub const MOD_ID: &str = "ae2wtlib";
+/// Optional upstream companion mod ID used for recipe/advancement gating.
+pub const AE2_MOD_ID: &str = "ae2";
 
 // --- Registered AE2WTLib items ---
 pub const ITEM_MAGNET_CARD: &str = "ae2wtlib:magnet_card";
@@ -58,8 +60,10 @@ pub const QUANTUM_POWER_DRAIN_PER_TICK: f64 = 22.5;
 pub const BASE_POWER_DRAIN_PER_TICK: f64 = 0.5;
 /// Default internal terminal energy buffer matching AE2 `WirelessTerminalItem`.
 pub const DEFAULT_TERMINAL_MAX_POWER: f64 = 1_600_000.0;
-/// Default energy charge rate per operation.
-pub const DEFAULT_TERMINAL_CHARGE_RATE: f64 = 8_000.0;
+/// Base energy charge rate matching `ItemWUT.getChargeRate`: `800.0 * (1 + installed + energyCards)`.
+pub const DEFAULT_TERMINAL_CHARGE_RATE: f64 = 800.0;
+/// Upgrade card stack size matching `AE2wtlibItems` (`new Item.Properties().stacksTo(1)`).
+pub const UPGRADE_CARD_MAX_STACK: u8 = 1;
 /// Maximum upgrade card count per terminal (1 Quantum Bridge Card + 1 Magnet Card).
 pub const MAX_UPGRADE_CARDS: usize = 2;
 /// Item tag blocking automatic restocking (`data/ae2wtlib/tags/item/no_restock.json`).
@@ -767,6 +771,35 @@ impl TerminalState {
         usize::from(self.has_quantum_card) + usize::from(self.has_magnet_card)
     }
 
+    /// Upgrade inventory slot count matching `ItemWUT.getUpgrades` (`2 * countInstalledTerminals`).
+    pub fn upgrade_slot_count(&self) -> usize {
+        self.installed.count().max(1) * MAX_UPGRADE_CARDS
+    }
+
+    /// Charge rate matching `ItemWUT.getChargeRate`: `800.0 * (1 + installed + energyCards)`.
+    pub fn charge_rate(&self, energy_cards: usize) -> f64 {
+        DEFAULT_TERMINAL_CHARGE_RATE * ((1 + self.installed.count() + energy_cards) as f64)
+    }
+
+    /// Scaled maximum AE power matching `ItemWUT.onUpgradesChanged`.
+    pub fn max_energy_for_cards(&self, energy_cards: usize) -> f64 {
+        DEFAULT_TERMINAL_MAX_POWER * ((self.installed.count().max(1) + energy_cards) as f64)
+    }
+
+    /// Format the pickup or insert filter list for chat/command output.
+    pub fn format_filter_list(&self, pickup: bool) -> String {
+        let (mode, list) = if pickup {
+            (self.pickup_mode, &self.pickup_filter)
+        } else {
+            (self.insert_mode, &self.insert_filter)
+        };
+        if list.is_empty() {
+            format!("{} ([empty])", mode.display_name())
+        } else {
+            format!("{} ({})", mode.display_name(), list.join(", "))
+        }
+    }
+
     /// Merge another terminal into this universal terminal (`Common.mergeTerminal`).
     pub fn merge_terminal(&mut self, other: &TerminalState, def: TerminalType) {
         self.installed.insert(def);
@@ -797,8 +830,10 @@ impl TerminalState {
         self.restock |= other.restock;
         self.pick_block |= other.pick_block;
         self.craft_if_missing |= other.craft_if_missing;
-        self.max_energy = self.max_energy.max(other.max_energy);
-        self.energy = (self.energy.min(other.energy) + (self.energy - other.energy).abs() * 0.5).clamp(0.0, self.max_energy);
+        let scaled_max = DEFAULT_TERMINAL_MAX_POWER * (self.installed.count().max(1) as f64);
+        self.max_energy = self.max_energy.max(other.max_energy).max(scaled_max);
+        // Matches Common.mergeTerminal: inject incoming terminal energy into the WUT buffer.
+        self.energy = (self.energy + other.energy).clamp(0.0, self.max_energy);
     }
 
     /// Evaluate the terminal's current link status (with optional live AE2 network ids).

@@ -1,8 +1,12 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "ingredients": [
-    "minecraft:copper_ingot"
+  "key": {
+    "n": "everythingcopper:copper_nugget"
+  },
+  "pattern": [
+    "nnn",
+    "nnn"
   ],
   "result": {
     "id": "everythingcopper:copper_button",

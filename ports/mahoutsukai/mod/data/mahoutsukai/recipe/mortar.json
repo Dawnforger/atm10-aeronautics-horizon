@@ -6,7 +6,7 @@
   ],
   "key": {
     "A": "minecraft:brick",
-    "B": "minecraft:diamond"
+    "B": "minecraft:diamond_block"
   },
   "result": {
     "id": "mahoutsukai:mortar"

@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:phantom_membrane"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.ghostbuster"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.ghostbuster.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "aeronautics:heavier_artillery",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

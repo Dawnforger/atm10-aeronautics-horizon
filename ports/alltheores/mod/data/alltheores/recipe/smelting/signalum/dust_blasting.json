@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/signalum"
-  },
+  "ingredient": "#c:dusts/signalum",
   "result": {
     "id": "alltheores:signalum_ingot",
     "count": 1

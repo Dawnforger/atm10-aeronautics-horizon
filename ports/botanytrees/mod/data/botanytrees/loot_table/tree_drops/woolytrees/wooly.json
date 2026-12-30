@@ -8,7 +8,6 @@
           "name": "minecraft:white_wool",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,
@@ -28,7 +27,6 @@
           "name": "minecraft:green_wool",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,

@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:oak_fence",
+  "template": "minecraft:oak_planks",
   "item": true,
   "properties": {
     "hardness": 1.0,

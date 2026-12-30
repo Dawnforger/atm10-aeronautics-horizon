@@ -3,14 +3,14 @@
   "pkg_id": "betteradvancements",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 70,
-  "tests_summary": "13 logic tests passed, 7 FakeHost SDK tests passed, cargo-horizon-mod build + check OK (portable, 37,967 bytes, 0 warnings)",
+  "status": "approved",
+  "parity_pct": 78,
+  "tests_summary": "16/16 logic tests, 11/11 FakeHost SDK tests, 30/30 headless (5.2s, 0 log errors), texture_audit 100% (0 blocks, 0 ARR leaks), dist/betteradvancements.hmod 42,202 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/betteradvancements.hmod",
   "gaps": [
     "Horizon 0342a42 lacks AdvancementsClientHost::tree() and AdvancementsServerHost::list_advancements() to enumerate all loaded advancement definitions and DisplayInfo (title, description, icon, frame, parent, background, coordinates). Vanilla 'advancements' screen is preserved with a live toolbar/overlay/debug-coords layer, while the clean-room Screen::Mod viewer renders tracked progress and criteria.",
-    "Horizon 0342a42 lacks ClientHost::open_screen(ScreenTarget::Advancements) outside screen_opening; the optional inventory 'BA' button opens the clean-room Better Advancements Screen::Mod viewer.",
+    "Horizon 0342a42 lacks ClientHost::open_screen(ScreenTarget::Advancements) outside screen_opening; the optional inventory 'BA' button (now exact upstream 28x32 at guiLeft+xSize, guiTop) opens the clean-room Better Advancements Screen::Mod viewer.",
     "Hooks::data_pack_files is write-only (mods push JSON overlays rather than reading other packs' advancement JSONs), so third-party better_display JSON overrides cannot be auto-scanned at reload time (parser is implemented in rules.rs).",
     "Dedicated-server remote-client progress sync payload is not yet wired; singleplayer/integrated server shares in-process ModState.",
     "Upstream NeoForge bytecode/API hooks (AdvancementDrawConnectionsEvent, AdvancementMovedEvent, IBetterDisplayInfo mixin, publicguiannouncement compat) have no direct Horizon equivalent."

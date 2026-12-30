@@ -1,0 +1,16 @@
+{
+  "port_id": "botanytrees",
+  "verdict": "APPROVED",
+  "parity_pct": 80,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Live in-pot growing does not work yet: botanypots Horizon port (v0.2.43) uses a hardcoded vanilla crop list and does not yet expose dynamic botanypots:block_derived_crop loading or crop rendering.",
+    "360 of 368 loot tables reference items from ATM10A mods not yet ported to Horizon and are cleanly logged/skipped by Horizon's data validator; all 8 vanilla Minecraft tree loot tables and recipes are active.",
+    "Upstream bookshelf:load_conditions are stripped from JSON data because Horizon does not evaluate them; gating is done in Rust via host.block_state_id.",
+    "Upstream recipe filename typo malum/azurre_runewood.json is preserved for id parity (its block and loot table are malum:azure_runewood_sapling / botanytrees:tree_drops/malum/azure_runewood)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (df2a3989987e...5335a) and dist/botanytrees.hmod (350,443 B, 749 entries, LGPL-2.1 LICENSE/NOTICE bundled at root and data/botanytrees/license/). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 11/11 logic tests and 6/6 FakeHost tests reviewed; wave_verify.py passed 32/32 steps (6.88s, 0 log errors) including live /botanytrees status/list/info/soils/roll commands and /loot give for vanilla oak and spruce (assert_inventory >= 1, 4 logs each). Parity graded 80% (adjusted from 85%) because live in-pot growing and 360/368 modded loot tables depend on unported external mods/botanypots registry hooks. visual: n/a (0 declared blocks)."
+}

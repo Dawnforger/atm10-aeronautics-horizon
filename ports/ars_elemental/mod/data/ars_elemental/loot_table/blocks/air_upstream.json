@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ars_elemental:air_upstream"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "ars_elemental:blocks/air_upstream"
+}

@@ -219,9 +219,9 @@ impl BlockEntityPart for MachinePart {
             let mut rng = game::lock(&self.0.rng);
             State::tick_chamber(&mut state, tick, &cfg, &mut rng)
         };
-        if dirty {
-            self.0.put(&dim, event.pos, state.clone());
-            game::save_chamber_nbt(&mut event.entity.nbt, &state);
+        let nbt_changed = game::save_chamber_nbt_if_changed(&mut event.entity.nbt, &state);
+        if dirty || nbt_changed {
+            self.0.put(&dim, event.pos, state);
             *event.reply = BlockEntityTickReply::Changed;
         } else {
             *event.reply = BlockEntityTickReply::Unchanged;
@@ -568,12 +568,25 @@ fn run_command(
     source: &CommandSource,
     cmd: &CommandInvocation,
 ) -> Option<Option<String>> {
+    run_command_in_dim(s, host, source, cmd, None)
+}
+
+fn run_command_in_dim(
+    s: &State,
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    cmd: &CommandInvocation,
+    dim_override: Option<&str>,
+) -> Option<Option<String>> {
     let words: Vec<&str> = cmd.literals.iter().map(String::as_str).collect();
     if words.first() != Some(&"easyvillagers") {
         return None;
     }
     let cfg = s.cfg();
-    let resolve_dim = || -> String {
+    let resolve_dim = |host: &dyn ServerHost| -> String {
+        if let Some(d) = dim_override {
+            return d.to_string();
+        }
         cmd.dimension
             .id(host)
             .unwrap_or_else(|| "minecraft:overworld".into())
@@ -624,7 +637,7 @@ fn run_command(
                 return Some(Some("Usage: /easyvillagers status <x> <y> <z>".into()));
             };
             let pos = [x, y, z];
-            let dim = resolve_dim();
+            let dim = resolve_dim(host);
             let entry = game::lock(&s.chambers).get(&(dim, pos)).cloned();
             match entry {
                 Some(st) => Some(Some(st.describe(&cfg))),
@@ -636,7 +649,7 @@ fn run_command(
                 return Some(Some("Usage: /easyvillagers cycle <x> <y> <z>".into()));
             };
             let pos = [x, y, z];
-            let dim = resolve_dim();
+            let dim = resolve_dim(host);
             let mut map = game::lock(&s.chambers);
             let Some(st) = map.get_mut(&(dim, pos)) else {
                 return Some(Some(format!("No loaded chamber at {x} {y} {z}.")));
@@ -657,7 +670,7 @@ fn run_command(
                 return Some(Some("Usage: /easyvillagers next_trade <x> <y> <z>".into()));
             };
             let pos = [x, y, z];
-            let dim = resolve_dim();
+            let dim = resolve_dim(host);
             let mut map = game::lock(&s.chambers);
             let Some(ChamberState::AutoTrader(a)) = map.get_mut(&(dim, pos)) else {
                 return Some(Some(format!("No Auto Trader at {x} {y} {z}.")));
@@ -676,7 +689,7 @@ fn run_command(
             };
             let steps = ticks.clamp(1, 20_000) as u64;
             let pos = [x, y, z];
-            let dim = resolve_dim();
+            let dim = resolve_dim(host);
             let mut map = game::lock(&s.chambers);
             let Some(st) = map.get_mut(&(dim, pos)) else {
                 return Some(Some(format!("No loaded chamber at {x} {y} {z}.")));
@@ -715,7 +728,7 @@ mod tests {
             let mut st = ChamberState::default_for(kind);
             assert!(insert_villager_into(&mut st, VillagerInfo::adult("minecraft:librarian")));
             let mut nbt = Compound::new();
-            game::save_chamber_nbt(&mut nbt, &st);
+            assert!(game::save_chamber_nbt_if_changed(&mut nbt, &st));
             let loaded = game::load_chamber_nbt(kind, &nbt);
             assert_eq!(st.kind(), loaded.kind());
             assert_eq!(st.to_nbt(), loaded.to_nbt());
@@ -772,5 +785,200 @@ mod tests {
             assert!(cfg_out.contains("breed=1200t"));
             assert!(cfg_out.contains("golem=4800t"));
         });
+    }
+
+    #[test]
+    fn command_status_cycle_next_trade_and_advance() {
+        let entries = vec![ModEntry::new("easy_villagers", Box::new(EasyVillagers::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let s = State::default();
+            let src = CommandSource::Console { permission: PermissionLevel::Owners };
+            let dim = DimensionKey::OVERWORLD;
+
+            // Missing chamber returns descriptive message.
+            let pos_arg = |x: i32, y: i32, z: i32| {
+                vec![
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(x)),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(y)),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(z)),
+                ]
+            };
+            let missing = CommandInvocation::new(
+                vec!["easyvillagers".into(), "status".into()],
+                pos_arg(1, 100, 2),
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(
+                run_command_in_dim(&s, &mut host, &src, &missing, Some("minecraft:overworld"))
+                    .flatten()
+                    .unwrap()
+                    .contains("No loaded")
+            );
+
+            // Seed an Auto Trader with a villager + workstation.
+            let mut auto = ChamberState::default_for(BlockKind::AutoTrader);
+            assert!(try_insert_catalyst(&mut auto, "minecraft:lectern").is_some());
+            assert!(insert_villager_into(&mut auto, VillagerInfo::adult("none")));
+            s.put("minecraft:overworld", [1, 100, 2], auto);
+
+            let status_cmd = CommandInvocation::new(
+                vec!["easyvillagers".into(), "status".into()],
+                pos_arg(1, 100, 2),
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let out = run_command_in_dim(&s, &mut host, &src, &status_cmd, Some("minecraft:overworld"))
+                .flatten()
+                .unwrap();
+            assert!(out.contains("Auto Trader"));
+            assert!(out.contains("Librarian"));
+
+            let cycle_cmd = CommandInvocation::new(
+                vec!["easyvillagers".into(), "cycle".into()],
+                pos_arg(1, 100, 2),
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            assert_eq!(
+                run_command_in_dim(&s, &mut host, &src, &cycle_cmd, Some("minecraft:overworld"))
+                    .flatten()
+                    .unwrap(),
+                "Cycled trades."
+            );
+
+            let next_cmd = CommandInvocation::new(
+                vec!["easyvillagers".into(), "next_trade".into()],
+                pos_arg(1, 100, 2),
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(
+                run_command_in_dim(&s, &mut host, &src, &next_cmd, Some("minecraft:overworld"))
+                    .flatten()
+                    .unwrap()
+                    .contains("index 1")
+            );
+
+            // Seed a Breeder and advance 1200 ticks via command.
+            let mut breeder = ChamberState::default_for(BlockKind::Breeder);
+            assert!(insert_villager_into(&mut breeder, VillagerInfo::adult("farmer")));
+            assert!(insert_villager_into(&mut breeder, VillagerInfo::adult("cleric")));
+            for _ in 0..6 {
+                assert!(try_insert_catalyst(&mut breeder, "minecraft:bread").is_some());
+            }
+            s.put("minecraft:overworld", [3, 100, 4], breeder);
+            let mut adv_args = pos_arg(3, 100, 4);
+            adv_args.push(CommandArgument::new("ticks".into(), CommandArgumentValue::Integer(1200)));
+            let adv_cmd = CommandInvocation::new(
+                vec!["easyvillagers".into(), "advance".into()],
+                adv_args,
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let adv_out = run_command_in_dim(&s, &mut host, &src, &adv_cmd, Some("minecraft:overworld"))
+                .flatten()
+                .unwrap();
+            assert!(adv_out.contains("babies=1"), "unexpected advance output: {adv_out}");
+
+            // Console cannot run give_villager.
+            let gv_cmd = CommandInvocation::new(
+                vec!["easyvillagers".into(), "give_villager".into()],
+                vec![CommandArgument::new("profession".into(), CommandArgumentValue::String("librarian".into()))],
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(
+                run_command_in_dim(&s, &mut host, &src, &gv_cmd, Some("minecraft:overworld"))
+                    .flatten()
+                    .unwrap()
+                    .contains("player")
+            );
+        });
+    }
+
+    #[test]
+    fn command_literals_do_not_shadow_each_other() {
+        let mut seen = std::collections::HashSet::new();
+        for usage in COMMANDS {
+            let lits: Vec<&str> = usage.split_whitespace().take_while(|t| !t.starts_with('<')).collect();
+            assert!(seen.insert(lits.clone()), "duplicate literal prefix: {lits:?}");
+        }
+    }
+
+    #[test]
+    fn insert_extract_and_catalysts_cover_all_chambers() {
+        // Trader workstation + villager insert/extract.
+        let mut trader = ChamberState::default_for(BlockKind::Trader);
+        assert!(try_insert_catalyst(&mut trader, "minecraft:lectern").is_some());
+        assert!(try_insert_catalyst(&mut trader, "minecraft:dirt").is_none());
+        assert!(insert_villager_into(&mut trader, VillagerInfo::adult("none")));
+        assert!(!insert_villager_into(&mut trader, VillagerInfo::adult("farmer")));
+        let v = extract_villager_from(&mut trader).unwrap();
+        assert_eq!(v.profession, "minecraft:librarian");
+
+        // Converter catalysts.
+        let mut conv = ChamberState::default_for(BlockKind::Converter);
+        assert!(insert_villager_into(&mut conv, VillagerInfo::adult("librarian")));
+        assert!(try_insert_catalyst(&mut conv, "minecraft:golden_apple").is_some());
+        assert!(try_insert_catalyst(&mut conv, "minecraft:golden_apple").is_none());
+        assert!(try_insert_catalyst(&mut conv, "minecraft:splash_potion").is_some());
+        assert!(try_insert_catalyst(&mut conv, "minecraft:splash_potion").is_none());
+        assert!(extract_villager_from(&mut conv).is_some());
+
+        // Farmer crop insertion.
+        let mut farmer = ChamberState::default_for(BlockKind::Farmer);
+        assert!(insert_villager_into(&mut farmer, VillagerInfo::adult("farmer")));
+        assert!(try_insert_catalyst(&mut farmer, "minecraft:carrot").is_some());
+        assert!(try_insert_catalyst(&mut farmer, "minecraft:stone").is_none());
+
+        // Iron farm, Incubator, InventoryViewer single-slot/queue rules.
+        let mut iron = ChamberState::default_for(BlockKind::IronFarm);
+        assert!(insert_villager_into(&mut iron, VillagerInfo::adult("none")));
+        assert!(!insert_villager_into(&mut iron, VillagerInfo::adult("none")));
+        assert!(extract_villager_from(&mut iron).is_some());
+
+        let mut inc = ChamberState::default_for(BlockKind::Incubator);
+        assert!(insert_villager_into(&mut inc, VillagerInfo::baby()));
+        assert!(insert_villager_into(&mut inc, VillagerInfo::adult("mason")));
+        assert!(extract_villager_from(&mut inc).is_some()); // output preferred
+        assert!(extract_villager_from(&mut inc).is_some()); // then active
+
+        let mut iv = ChamberState::default_for(BlockKind::InventoryViewer);
+        assert!(insert_villager_into(&mut iv, VillagerInfo::adult("farmer")));
+        assert!(!insert_villager_into(&mut iv, VillagerInfo::adult("farmer")));
+        assert!(extract_villager_from(&mut iv).is_some());
+    }
+
+    #[test]
+    fn id_arg_accepts_both_id_and_string() {
+        let dim = DimensionKey::OVERWORLD;
+        let id = Identifier::from_parts("minecraft", "farmer").unwrap();
+        let cmd_id = CommandInvocation::new(
+            vec!["easyvillagers".into(), "give_villager".into()],
+            vec![CommandArgument::new("profession".into(), CommandArgumentValue::Id(id))],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let cmd_str = CommandInvocation::new(
+            vec!["easyvillagers".into(), "give_villager".into()],
+            vec![CommandArgument::new("profession".into(), CommandArgumentValue::String("librarian".into()))],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(id_arg(&cmd_id, "profession").as_deref(), Some("minecraft:farmer"));
+        assert_eq!(id_arg(&cmd_str, "profession").as_deref(), Some("librarian"));
+    }
+
+    #[test]
+    fn nbt_diff_detects_in_memory_chamber_updates() {
+        let mut chamber = ChamberState::default_for(BlockKind::InventoryViewer);
+        let mut host_nbt = Compound::new();
+        assert!(game::save_chamber_nbt_if_changed(&mut host_nbt, &chamber));
+        assert!(!game::save_chamber_nbt_if_changed(&mut host_nbt, &chamber));
+        assert!(insert_villager_into(&mut chamber, VillagerInfo::adult("cleric")));
+        assert!(game::save_chamber_nbt_if_changed(&mut host_nbt, &chamber));
+        assert!(!game::save_chamber_nbt_if_changed(&mut host_nbt, &chamber));
     }
 }

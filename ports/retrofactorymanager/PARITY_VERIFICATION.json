@@ -1,0 +1,16 @@
+{
+  "port_id": "retrofactorymanager",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Depends on Super Factory Manager (sfm) client registry (SFMTextEditors/ISFMTextEditorRegistration/SFMConfig), absent in Horizon 0342a42.",
+    "Horizon 0342a42 lacks standalone non-menu client Screen hooks for visual drag-and-drop canvas editor, autocomplete popup, and editor switcher picker (replaced by 23 /rfm commands).",
+    "SfmlImporter uses a clean-room Rust tokenizer/parser instead of ProgramBuilder.",
+    "FakeHost SDK tests live in tests/fake_host/ due to cargo-horizon-mod dev.rs:800 staging."
+  ],
+  "notes": "Verified SHA-512, dist/retrofactorymanager.hmod (40,636 B, 10 entries, MIT NOTICE bundled, 0 foreign namespaces), texture_audit 100% ok=True blk=0/0 itm=0/0 arr=0, 14/14 logic + 7/7 FakeHost, and wave_verify.py 33/33 (5.98s, 0 log errors; exact INPUT->OUTPUT insertion order, loop detection, rename/disconnect/undo/remove/validate/editor sfm:v1 all verified live)."
+}

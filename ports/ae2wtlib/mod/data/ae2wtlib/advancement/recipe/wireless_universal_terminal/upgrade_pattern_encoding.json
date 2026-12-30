@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "ae2wtlib:wireless_universal_terminal/upgrade_pattern"
+      "ae2wtlib:wireless_universal_terminal/upgrade_pattern_encoding"
     ]
   },
   "criteria": {
@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "item": "ae2wtlib:wireless_pattern_encoding_terminal"
+            "items": "ae2wtlib:wireless_pattern_encoding_terminal"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "ae2wtlib:wireless_universal_terminal/upgrade_pattern"
+        "recipes": "ae2wtlib:wireless_universal_terminal/upgrade_pattern_encoding"
       }
     }
   },

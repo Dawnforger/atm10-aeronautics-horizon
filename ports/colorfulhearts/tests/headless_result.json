@@ -1,6 +1,6 @@
 {
   "mod_id": "colorfulhearts",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-2403e08ae7f9/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -33,25 +33,45 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Colorful Hearts enabled = false\",\"Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \\\"health\\\", index: 2 }, top=BakedSprite { slug: \\\"health\\\", index: 3 }, over20=5\",\"Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, he"
+      "detail": "{\"chat\":[\"Colorful Hearts health.vanillaHearts = false\",\"Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \\\"health\\\", index: 2 }, top=BakedSprite { slug: \\\"health\\\", index: 3 }, over20=5\",\"Colorful Hearts: enabled=true, healthVanilla=true, absorptionVan"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='enabled = false' matched=True seen=['Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10', 'Colorful Hearts enabled = false', 'Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10']"
+      "detail": "needle='health.vanillaHearts = false' matched=True seen=['Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10', 'Colorful Hearts health.vanillaHearts = false', 'Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Colorful Hearts config reset to defaults.\",\"Colorful Hearts enabled = false\",\"Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \\\"health\\\", index: 2 }, top=BakedSprite { slug: \\\"health\\\", index: 3 }, over20=5\",\"Colorful Hearts: enabled=true, he"
+      "detail": "{\"chat\":[\"Set health normal color #1 to #112233\",\"Colorful Hearts health.vanillaHearts = false\",\"Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \\\"health\\\", index: 2 }, top=BakedSprite { slug: \\\"health\\\", index: 3 }, over20=5\",\"Colorful Hearts: enabled"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='reset to defaults' matched=True seen=['Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10', 'Colorful Hearts config reset to defaults.', 'Colorful Hearts enabled = false', 'Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10']"
+      "detail": "needle='Set health normal color #1 to #112233' matched=True seen=['Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10', 'Set health normal color #1 to #112233', 'Colorful Hearts health.vanillaHearts = false', 'Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Colorful Hearts enabled = false\",\"Set health normal color #1 to #112233\",\"Colorful Hearts health.vanillaHearts = false\",\"Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \\\"health\\\", index: 2 }, top=BakedSprite { slug: \\\"health\\\", index: 3 }, o"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='enabled = false' matched=True seen=['Colorful Hearts enabled = false', 'Set health normal color #1 to #112233', 'Colorful Hearts health.vanillaHearts = false', 'Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Colorful Hearts config reset to defaults.\",\"Colorful Hearts enabled = false\",\"Set health normal color #1 to #112233\",\"Colorful Hearts health.vanillaHearts = false\",\"Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \\\"health\\\", index: 2 }, top=B"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='reset to defaults' matched=True seen=['Colorful Hearts enabled = false', 'Set health normal color #1 to #112233', 'Colorful Hearts health.vanillaHearts = false', 'Preview 85 HP / 100 max / 16 abs (normal): rows=2, slots=18, tier=3, bottom=BakedSprite { slug: \"health\", index: 2 }, top=BakedSprite { slug: \"health\", index: 3 }, over20=5', 'Colorful Hearts: enabled=true, healthVanilla=true, absorptionVanilla=true, healthColors=10, absorptionColors=10']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/2bed550f8e244f59\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.70s\nload pack tables: 5.95s\nload items: 6.39s\nHorizon: resources loaded in 6.5s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-colorfulhearts-935597-30603.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=a2070e defaults=42fe72 recipes=f96cc6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 741.382189ms\nHorizon: live features ready in 907.138762ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=14d6c3 defaults=219280 recipes=1dc6d6\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 11.05
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/ab10c6943d0913d4\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4949 images in 4696 places (253 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.46s\nload pack tables: 0.55s\nload items: 0.69s\nHorizon: resources loaded in 0.7s; 37856 block states, 1691 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-colorfulhearts-265192-3910.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=f57330 features=1988d7 packs=3000dd resources=1250e6 defaults=e8872e recipes=838531\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 346.863709ms\nHorizon: live features ready in 404.659844ms\nHorizon: network recipes key: mods=2cf50b features=e1edc6 packs=24f789 resources=b23257 defaults=4d469a recipes=d7c2b2\nHorizon: the network recipes are built (87 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.34
 }

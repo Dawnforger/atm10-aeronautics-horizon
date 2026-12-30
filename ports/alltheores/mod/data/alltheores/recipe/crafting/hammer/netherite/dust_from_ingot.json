@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "item": "minecraft:netherite_ingot"
-    }
+    "#alltheores:ore_hammers",
+    "minecraft:netherite_ingot"
   ],
   "result": {
     "id": "alltheores:netherite_dust",

@@ -126,7 +126,12 @@ impl DyeColor {
         format!("minecraft:{}_stained_glass_pane", self.name())
     }
 
-    /// Common NeoForge/Horizon dye tag (`#c:dyes/<color>`).
+    /// Vanilla dye item ID used in standalone 26.4.1 recipes (`minecraft:<color>_dye`).
+    pub fn dye_item(self) -> String {
+        format!("minecraft:{}_dye", self.name())
+    }
+
+    /// Common NeoForge dye tag used upstream (`#c:dyes/<color>`).
     pub fn dye_tag(self) -> String {
         format!("#c:dyes/{}", self.name())
     }

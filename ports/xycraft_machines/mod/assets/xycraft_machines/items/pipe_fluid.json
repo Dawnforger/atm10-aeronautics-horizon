@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/pipe_fluid"
+    "model": "xycraft_machines:block/pipe_fluid"
   }
 }

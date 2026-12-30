@@ -22,6 +22,50 @@
     },
     {
       "action": "command",
+      "cmd": "weather clear"
+    },
+    {
+      "action": "command",
+      "cmd": "time set 6000"
+    },
+    {
+      "action": "command",
+      "cmd": "solargen sun"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ultimate=262144 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "time set 18000"
+    },
+    {
+      "action": "command",
+      "cmd": "solargen sun"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ultimate=0 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "time set 6000"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p solargeneration:lapis_shard 4"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p solargeneration:photovoltaic_cell 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p solargeneration:solar_core_ultimate 1"
+    },
+    {
+      "action": "command",
       "cmd": "give @p solargeneration:solar_panel_leadstone 1"
     },
     {
@@ -30,7 +74,41 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 100 0 solargeneration:solar_panel_hardened"
+      "cmd": "setblock 0 100 0 solargeneration:solar_panel_leadstone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 solargeneration:solar_panel_hardened"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 solargeneration:solar_panel_redstone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 solargeneration:solar_panel_signalum"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 solargeneration:solar_panel_resonant"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 solargeneration:solar_panel_advanced"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 solargeneration:solar_panel_ultimate"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "is": "solargeneration:solar_panel_leadstone"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "is": "solargeneration:solar_panel_ultimate"
     },
     {
       "action": "command",
@@ -38,20 +116,62 @@
     },
     {
       "action": "assert_message",
+      "contains": "Leadstone Solar Panel"
+    },
+    {
+      "action": "command",
+      "cmd": "solargen panel 1 100 0"
+    },
+    {
+      "action": "assert_message",
       "contains": "Hardened Solar Panel"
     },
     {
       "action": "command",
-      "cmd": "solargen sun"
+      "cmd": "solargen panel 6 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "Sun @"
+      "contains": "Ultimate Solar Panel"
+    },
+    {
+      "action": "command",
+      "cmd": "solargen panel 0 99 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "not a solar panel"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Leadstone Solar Panel]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 1 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Hardened Solar Panel]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 6 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Ultimate Solar Panel]"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*solargeneration",
     "panicked at.*solargeneration",
-    "refused.*solargeneration"
+    "refused.*solargeneration",
+    "invalid data file.*solargeneration",
+    "using the missing texture.*solargeneration"
   ]
 }

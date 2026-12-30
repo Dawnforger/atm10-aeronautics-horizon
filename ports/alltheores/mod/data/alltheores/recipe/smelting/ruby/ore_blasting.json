@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/ruby"
-  },
+  "ingredient": "#c:ores/ruby",
   "result": {
     "id": "alltheores:ruby",
     "count": 1

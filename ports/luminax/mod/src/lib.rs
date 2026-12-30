@@ -14,11 +14,14 @@ mod game;
 use mod_api::*;
 
 /// Registered `/luminax` command usages.
+///
+/// Uses `<id:text>` (greedy string) for `luminax block` because Brigadier's `word` kind rejects
+/// `:` in namespaced identifiers like `luminax:white_luminax_block`.
 const COMMANDS: [&str; 4] = [
     "luminax info",
     "luminax list",
     "luminax list <color:word>",
-    "luminax block <id:word>",
+    "luminax block <id:text>",
 ];
 
 #[derive(Default)]
@@ -127,6 +130,8 @@ mod tests {
             };
             Luminax::default().register_commands(&mut host, &mut event);
             assert_eq!(commands.len(), COMMANDS.len());
+            assert!(COMMANDS.contains(&"luminax block <id:text>"));
+            assert!(!COMMANDS.iter().any(|u| u.contains("<id:word>")));
         });
     }
 
@@ -146,6 +151,40 @@ mod tests {
             let mut ev = RunModCommandEvent {
                 source: &source,
                 command: &foreign,
+                cancelled: false,
+            };
+            assert_eq!(
+                Luminax::default().run_mod_command(&mut host, &mut ev),
+                Flow::Continue
+            );
+            assert!(host.commands.feedback.is_empty());
+
+            let unknown_sub = CommandInvocation::new(
+                vec!["luminax".into(), "bogus".into()],
+                Vec::new(),
+                overworld,
+                [0.0; 3],
+            );
+            let mut ev = RunModCommandEvent {
+                source: &source,
+                command: &unknown_sub,
+                cancelled: false,
+            };
+            assert_eq!(
+                Luminax::default().run_mod_command(&mut host, &mut ev),
+                Flow::Continue
+            );
+            assert!(host.commands.feedback.is_empty());
+
+            let missing_block_arg = CommandInvocation::new(
+                vec!["luminax".into(), "block".into()],
+                Vec::new(),
+                overworld,
+                [0.0; 3],
+            );
+            let mut ev = RunModCommandEvent {
+                source: &source,
+                command: &missing_block_arg,
                 cancelled: false,
             };
             assert_eq!(
@@ -194,7 +233,97 @@ mod tests {
             assert!(out.contains("luminax:cyan_luminax_block"));
             assert!(out.contains("luminax:dim_cyan_luminax_button"));
             assert!(out.contains("(12)"));
+
+            let list_bad = CommandInvocation::new(
+                vec!["luminax".into(), "list".into()],
+                vec![CommandArgument::new(
+                    "color".into(),
+                    CommandArgumentValue::String("ultraviolet".into()),
+                )],
+                overworld,
+                [0.0; 3],
+            );
+            let mut ev = RunModCommandEvent {
+                source: &source,
+                command: &list_bad,
+                cancelled: false,
+            };
+            assert_eq!(
+                Luminax::default().run_mod_command(&mut host, &mut ev),
+                Flow::Cancel
+            );
+            assert!(
+                format!("{:?}", host.commands.feedback[2])
+                    .contains("Unknown Luminax color 'ultraviolet'")
+            );
         });
+    }
+
+    #[test]
+    fn command_block_handles_all_six_kinds_and_invalid_ids() {
+        let cases = [
+            (
+                "luminax:white_luminax_block",
+                true,
+                "template=minecraft:stone",
+                "light=15",
+                "pickaxe=yes",
+                "tag=luminax:blocks",
+            ),
+            (
+                "luminax:orange_luminax_slab",
+                true,
+                "template=minecraft:stone_slab",
+                "light=15",
+                "pickaxe=yes",
+                "tag=luminax:slabs",
+            ),
+            (
+                "luminax:dim_blue_luminax_stairs",
+                true,
+                "template=minecraft:stone_stairs",
+                "light=0",
+                "pickaxe=yes",
+                "tag=luminax:dim_stairs",
+            ),
+            (
+                "luminax:lime_luminax_wall",
+                true,
+                "template=minecraft:stone_brick_wall",
+                "light=15",
+                "pickaxe=yes",
+                "tag=luminax:walls",
+            ),
+            (
+                "luminax:dim_purple_luminax_pressure_plate",
+                true,
+                "template=minecraft:stone_pressure_plate",
+                "light=0",
+                "pickaxe=yes",
+                "tag=luminax:dim_pressure_plates",
+            ),
+            (
+                "dim_yellow_luminax_button",
+                false,
+                "template=minecraft:stone_button",
+                "light=0",
+                "pickaxe=no",
+                "tag=luminax:dim_buttons",
+            ),
+        ];
+        for (raw, present, tpl, light, pickaxe, tag) in cases {
+            let out = format!(
+                "{:?}",
+                Luminax::execute_command(rules::LuminaxCommand::Block(raw.into()), |_| present)
+            );
+            let status = if present { "[registered]" } else { "[missing]" };
+            assert!(out.contains(status), "{raw}: {out}");
+            assert!(out.contains(tpl), "{raw}: {out}");
+            assert!(out.contains(light), "{raw}: {out}");
+            assert!(out.contains(pickaxe), "{raw}: {out}");
+            assert!(out.contains(tag), "{raw}: {out}");
+            assert!(out.contains("fullbright_model=true"), "{raw}: {out}");
+        }
     }
 
     #[test]

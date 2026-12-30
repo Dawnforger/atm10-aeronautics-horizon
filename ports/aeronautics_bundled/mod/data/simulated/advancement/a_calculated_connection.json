@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:docking_connector"
+    },
+    "title": {
+      "translate": "advancement.simulated.a_calculated_connection"
+    },
+    "description": {
+      "translate": "advancement.simulated.a_calculated_connection.desc"
+    }
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:opposite_attract",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

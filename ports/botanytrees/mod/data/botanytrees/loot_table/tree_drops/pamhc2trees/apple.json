@@ -8,7 +8,6 @@
           "name": "minecraft:apple",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,

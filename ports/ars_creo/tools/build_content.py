@@ -194,6 +194,23 @@ def convert_starbuncle_geo_to_block_model(geo: dict) -> dict:
     }
 
 
+def write_optional_data_rs(out_path: Path, recipe_key: str, recipe_obj: dict) -> None:
+    """Emit inline cross-mod gated data into `mod/src/optional_data.rs` (no include_bytes!)."""
+    recipe_json = json.dumps(recipe_obj, indent=2, ensure_ascii=False) + "\n"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    content = (
+        "//! Cross-mod gated data pack entries emitted by `tools/build_content.py`.\n"
+        "//!\n"
+        "//! Injected via `Hooks::data_pack_files` only when both `ars_nouveau` and `create` are loaded.\n"
+        "\n"
+        f'pub const STARBUNCLE_WHEEL_RECIPE_KEY: &str = "{recipe_key}";\n'
+        "pub const STARBUNCLE_WHEEL_RECIPE: &[u8] = r##\""
+        + recipe_json
+        + "\"##.as_bytes();\n"
+    )
+    out_path.write_text(content, encoding="utf-8")
+
+
 def clean_generated_dirs() -> None:
     for sub in ("assets", "data"):
         p = MOD_DIR / sub
@@ -206,7 +223,13 @@ def main() -> None:
     clean_generated_dirs()
 
     # 1. Extract data/<ns>/ and normalize recipes & loot tables (omit data/create/ to avoid collision)
-    counts = cc.extract_filtered_data(JAR_PATH, MOD_DIR, NAMESPACES, convert_loot=True)
+    counts = cc.extract_filtered_data(
+        JAR_PATH,
+        MOD_DIR,
+        NAMESPACES,
+        convert_loot=True,
+        allowed_folders={"loot_table"},
+    )
     # Also include vanilla mineable tags from the jar
     with zipfile.ZipFile(JAR_PATH) as z:
         for name in z.namelist():
@@ -215,12 +238,38 @@ def main() -> None:
                 cc.write_json(MOD_DIR / name, obj)
                 counts["copied"] += 1
 
-    # Re-normalize shapeless recipe ingredients to Horizon 26.4.1 string format
-    recipe_dir = MOD_DIR / "data" / "ars_creo" / "recipe"
-    if recipe_dir.exists():
-        for rf in recipe_dir.glob("*.json"):
-            obj = json.loads(rf.read_text(encoding="utf-8"))
-            cc.write_json(rf, normalize_recipe(obj))
+        # Cross-mod recipe requires both `ars_nouveau` and `create`; inline into optional_data.rs
+        # so standalone Horizon logs zero `recipes: invalid ingredient` warnings.
+        raw_recipe = json.loads(z.read("data/ars_creo/recipe/starbuncle_wheel.json").decode("utf-8"))
+    write_optional_data_rs(
+        MOD_DIR / "src" / "optional_data.rs",
+        "recipe/ars_creo:starbuncle_wheel",
+        normalize_recipe(raw_recipe),
+    )
+
+    # Convert block loot table to Horizon 26.4.1 schema:
+    # integer `rolls`, no `bonus_rolls`, pool-level singular `condition: {"type": ...}`.
+    cc.write_json(
+        MOD_DIR / "data" / "ars_creo" / "loot_table" / "blocks" / "starbuncle_wheel.json",
+        {
+            "type": "minecraft:block",
+            "pools": [
+                {
+                    "rolls": 1,
+                    "condition": {
+                        "type": "minecraft:survives_explosion",
+                    },
+                    "entries": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "ars_creo:starbuncle_wheel",
+                        }
+                    ],
+                }
+            ],
+            "random_sequence": "ars_creo:blocks/starbuncle_wheel",
+        },
+    )
 
     # 2. Declare Horizon 26.4.1 block definition for ars_creo:starbuncle_wheel
     # Properties from ModBlockRegistry.defaultProperties + StarbuncleWheelBlock:
@@ -249,6 +298,19 @@ def main() -> None:
 
     # 3. Extract permissive assets from jar (textures, lang, geo, animations)
     assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
+
+    # 3b. Register block texture in Horizon 26.4.1 block atlas
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {
+                    "type": "single",
+                    "resource": "ars_creo:block/starbuncle_wheel",
+                }
+            ]
+        },
+    )
 
     # 4. Replace empty builtin/entity GeckoLib models with a real converted static 3D model
     with zipfile.ZipFile(JAR_PATH) as z:
@@ -287,8 +349,11 @@ def main() -> None:
     )
     cc.write_item_definition(MOD_DIR, "ars_creo", "starbuncle_wheel")
 
-    # 7. Copy upstream LICENSE / NOTICE files if present in jar
+    # 7. Copy upstream LICENSE / NOTICE files if present in jar, and bundle port NOTICE in mod/
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    port_notice = PORT_DIR / "NOTICE"
+    if port_notice.exists():
+        shutil.copy2(port_notice, MOD_DIR / "NOTICE")
 
     print(f"[PERMISSIVE] data={counts} assets={assets} licenses={licenses}")
 

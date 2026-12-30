@@ -81,12 +81,6 @@
           "cullface": "up",
           "shade": false,
           "light_emission": 15
-        },
-        "down": {
-          "texture": "#cutout_down",
-          "cullface": "down",
-          "shade": false,
-          "light_emission": 15
         }
       }
     }

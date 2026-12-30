@@ -1,6 +1,6 @@
 {
   "mod_id": "immersiveengineering",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-af7f4d2ec629/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -13,60 +13,200 @@
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "1:command",
       "ok": true,
-      "detail": "needle='Immersive Engineering Horizon Port' matched=True seen=['[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types']"
+      "detail": "{\"chat\":[\"Successfully filled 65 block(s)\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types\"],\"ok\":true}"
+    },
+    {
+      "step": "4:assert_message",
+      "ok": true,
+      "detail": "needle='Immersive Engineering Horizon Port' matched=True seen=['[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', 'No blocks were filled', 'Successfully filled 65 block(s)', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
       "detail": "{\"chat\":[\"[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='[IE Energy]' matched=True seen=['[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', '[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types']"
+      "detail": "needle='[IE Energy]' matched=True seen=['[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', 'No blocks were filled', 'Successfully filled 65 block(s)', 'No items were found on player Player93151']"
     },
     {
-      "step": "4:command",
+      "step": "7:command",
       "ok": true,
       "detail": "{\"chat\":[\"[IE Minerals] 23 veins: immersiveengineering:alluvial_sift, immersiveengineering:amethyst_crevasse, immersiveengineering:ancient_debris, immersiveengineering:ancient_seabed, immersiveengineering:auricupride, immersiveengineering:banded_iron, immersiveengineering:beryl, immersiveengineering"
     },
     {
-      "step": "5:assert_message",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='immersiveengineering:banded_iron' matched=True seen=['[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', '[IE Minerals] 23 veins: immersiveengineering:alluvial_sift, immersiveengineering:amethyst_crevasse, immersiveengineering:ancient_debris, immersiveengineering:ancient_seabed, immersiveengineering:auricupride, immersiveengineering:banded_iron, immersiveengineering:beryl, immersiveengineering:bituminous_coal, immersiveengineering:chalcopyrite, immersiveengineering:cinnabar, immersiveengineering:cooled_lava_tube, immersiveengineering:galena, immersiveengineering:hardened_clay_pan, immersiveengineering:igneous_rock, immersiveengineering:laterite, immersiveengineering:lazulitic_intrusion, immersiveengineering:mephitic_quarzite, immersiveengineering:nether_silt, immersiveengineering:pentlandite, immersiveengineering:rich_auricupride, immersiveengineering:silt, immersiveengineering:uraninite, immersiveengineering:wolframite', '[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types']"
-    },
-    {
-      "step": "6:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"[IE Mineral] Set chunk (0, 0) to Laterite (immersiveengineering:laterite)\"],\"ok\":true}"
-    },
-    {
-      "step": "7:assert_message",
-      "ok": true,
-      "detail": "needle='Laterite' matched=True seen=['[IE Mineral] Set chunk (0, 0) to Laterite (immersiveengineering:laterite)', '[IE Mineral] Set chunk (0, 0) to Laterite (immersiveengineering:laterite)', '[IE Minerals] 23 veins: immersiveengineering:alluvial_sift, immersiveengineering:amethyst_crevasse, immersiveengineering:ancient_debris, immersiveengineering:ancient_seabed, immersiveengineering:auricupride, immersiveengineering:banded_iron, immersiveengineering:beryl, immersiveengineering:bituminous_coal, immersiveengineering:chalcopyrite, immersiveengineering:cinnabar, immersiveengineering:cooled_lava_tube, immersiveengineering:galena, immersiveengineering:hardened_clay_pan, immersiveengineering:igneous_rock, immersiveengineering:laterite, immersiveengineering:lazulitic_intrusion, immersiveengineering:mephitic_quarzite, immersiveengineering:nether_silt, immersiveengineering:pentlandite, immersiveengineering:rich_auricupride, immersiveengineering:silt, immersiveengineering:uraninite, immersiveengineering:wolframite', '[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types']"
-    },
-    {
-      "step": "8:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.immersiveengineering.hammer] to Player93151\"],\"ok\":true}"
+      "detail": "needle='immersiveengineering:banded_iron' matched=True seen=['[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', 'No blocks were filled', 'Successfully filled 65 block(s)', 'No items were found on player Player93151']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[IE Mineral] Set chunk (0, 0) to Laterite (immersiveengineering:laterite)\"],\"ok\":true}"
     },
     {
-      "step": "10:command",
+      "step": "10:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 69, 2\"],\"ok\":true}"
+      "detail": "needle='Laterite' matched=True seen=['[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', 'No blocks were filled', 'Successfully filled 65 block(s)', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IE Mineral] Set chunk (0, 0) depletion to 100\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='depletion to 100' matched=True seen=['[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', 'No blocks were filled', 'Successfully filled 65 block(s)', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IE Mineral] Chunk (0, 0): Laterite (immersiveengineering:laterite) | depletion 100/38400\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='100/38400' matched=True seen=['[IE Energy] Dim minecraft:overworld: 0 nodes, 0 wires, 0 capacitors | last tick moved 0 IF (loss 0 IF)', '[IE] Immersive Engineering Horizon Port | 17 multiblocks | 23 mineral veins | 28 damage types | 20 recipe types', 'No blocks were filled', 'Successfully filled 65 block(s)', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"immersiveengineering:capacitor_lv\",\"loaded\":true,\"pos\":[1,100,1],\"state\":\"immersiveengineering:capacitor_lv\"}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"immersiveengineering:conveyor_basic\",\"loaded\":true,\"pos\":[3,100,1],\"state\":\"immersiveengineering:conveyor_basic\"}"
+    },
+    {
+      "step": "28:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"immersiveengineering:fluid_pipe\",\"loaded\":true,\"pos\":[5,100,1],\"state\":\"immersiveengineering:fluid_pipe[east=true,north=false,south=false,waterlogged=false,west=true]\"}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"immersiveengineering:razor_wire\",\"loaded\":true,\"pos\":[7,100,1],\"state\":\"immersiveengineering:razor_wire[facing=north]\"}"
+    },
+    {
+      "step": "30:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"immersiveengineering:craftingtable\",\"loaded\":true,\"pos\":[10,100,1],\"state\":\"immersiveengineering:craftingtable[facing=north]\"}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.immersiveengineering.capacitor_lv] from loot table immersiveengineering:blocks/capacitor_lv\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_inventory",
+      "ok": true,
+      "detail": "immersiveengineering:capacitor_lv count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"immers"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [item.immersiveengineering.raw_aluminum] from loot table immersiveengineering:blocks/ore_aluminum\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_inventory",
+      "ok": true,
+      "detail": "immersiveengineering:raw_aluminum count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"immers"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.immersiveengineering.hammer] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_inventory",
+      "ok": true,
+      "detail": "immersiveengineering:hammer count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"immers"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.immersiveengineering.faraday_suit_head] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_inventory",
+      "ok": true,
+      "detail": "immersiveengineering:faraday_suit_head count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"immers"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.56s\nload pack tables: 0.66s\nload items: 0.83s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.9s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-immersiveengineering-1052808-70408.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 358.859417ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 422.603214ms\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.64
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/707e96b118f23054\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.32s\nload pack tables: 2.42s\nload items: 2.56s\nHorizon: resources loaded in 2.6s; 38414 block states, 1970 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-immersiveengineering-604233-66973.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=bba0e9 features=a54b07 packs=90aa7b resources=2e906a defaults=7a900b recipes=d22256\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 702.334633ms\nHorizon: live features ready in 762.40216ms\nHorizon: network recipes key: mods=609abf features=98c299 packs=ccafe8 resources=4b1b52 defaults=61edbb recipes=8c4732\nHorizon: the network recipes are built (146 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.07
 }

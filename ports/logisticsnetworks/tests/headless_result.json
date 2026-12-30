@@ -1,6 +1,6 @@
 {
   "mod_id": "logisticsnetworks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-bc3d5ad87b30/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,75 +8,205 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
       "detail": "{\"chat\":[\"[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "2:assert_message",
       "ok": true,
-      "detail": "needle='[LogisticsNetworks]' matched=True seen=['[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)']"
+      "detail": "needle='[LogisticsNetworks]' matched=True seen=['No blocks were filled', '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
     },
     {
-      "step": "2:command",
+      "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=1)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='created network' matched=True seen=['[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=1)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)']"
+      "detail": "needle='created network' matched=True seen=['No blocks were filled', \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
     },
     {
-      "step": "4:command",
+      "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[LogisticsNetworks] attached node #1 at (0, 64, 0) to 'logisticsnetworks:smoke_net'\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='attached node' matched=True seen=['[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', \"[LogisticsNetworks] attached node #1 at (0, 64, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] attached node #1 at (0, 64, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=1)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)']"
+      "detail": "needle='attached node' matched=True seen=[\"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
     },
     {
-      "step": "6:command",
+      "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[LogisticsNetworks] logisticsnetworks:smoke_net id=1 color=#99CC00 nodes=1 active_channels=0 moved=(0/0/0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='nodes=1' matched=True seen=['[LogisticsNetworks] logisticsnetworks:smoke_net id=1 color=#99CC00 nodes=1 active_channels=0 moved=(0/0/0)', '[LogisticsNetworks] logisticsnetworks:smoke_net id=1 color=#99CC00 nodes=1 active_channels=0 moved=(0/0/0)', \"[LogisticsNetworks] attached node #1 at (0, 64, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=1)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)']"
-    },
-    {
-      "step": "8:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Logistics Wrench] to Player93151\"],\"ok\":true}"
+      "detail": "needle='export item' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 64, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[LogisticsNetworks] installed 'diamond_upgrade' on (0, 100, 0) -> tier=diamond (minTicks=1)\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_block",
+      "step": "10:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"logisticsnetworks:computer\",\"loaded\":true,\"pos\":[2,64,2],\"state\":\"logisticsnetworks:computer[facing=north,main=true]\"}"
+      "detail": "needle='tier=diamond' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[LogisticsNetworks] culled network 'logisticsnetworks:smoke_net' (1 nodes detached)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[LogisticsNetworks] wrench mode = copy_paste\"],\"ok\":true}"
     },
     {
       "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='culled network' matched=True seen=['Gave 1 [Logistics Wrench] to Player93151', '[LogisticsNetworks] logisticsnetworks:smoke_net id=1 color=#99CC00 nodes=1 active_channels=0 moved=(0/0/0)', \"[LogisticsNetworks] attached node #1 at (0, 64, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=1)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)']"
+      "detail": "needle='wrench mode = copy_paste' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LogisticsNetworks] created network 'logisticsnetworks:smoke_b' (id=1)\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='created network' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LogisticsNetworks] rack (4, 100, 0) bridging 'logisticsnetworks:smoke_net' <-> 'logisticsnetworks:smoke_b'\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='bridging' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LogisticsNetworks] logisticsnetworks:smoke_net id=0 color=#33B5E5 nodes=1 active_channels=1 moved=(0/0/0)\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='nodes=1' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LogisticsNetworks] logisticsnetworks:smoke_net(1 nodes, #33B5E5), logisticsnetworks:smoke_b(0 nodes, #99CC00)\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='smoke_net' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Logistics Wrench] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Logistics Node] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Diamond Upgrade] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Small Filter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"logisticsnetworks:computer\",\"loaded\":true,\"pos\":[2,100,2],\"state\":\"logisticsnetworks:computer[facing=north,main=true]\"}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"logisticsnetworks:computer\",\"loaded\":true,\"pos\":[1,100,2],\"state\":\"logisticsnetworks:computer[facing=north,main=false]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Logistics Computer] from loot table logisticsnetworks:blocks/computer\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"logisticsnetworks:server_rack\",\"loaded\":true,\"pos\":[4,100,2],\"state\":\"logisticsnetworks:server_rack[facing=north,main=true]\"}"
+    },
+    {
+      "step": "32:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"logisticsnetworks:server_rack\",\"loaded\":true,\"pos\":[4,101,2],\"state\":\"logisticsnetworks:server_rack[facing=north,main=false]\"}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Logistics Server] from loot table logisticsnetworks:blocks/server_rack\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LogisticsNetworks] culled network 'logisticsnetworks:smoke_net' (1 nodes detached)\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='culled network' matched=True seen=['[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)', 'No blocks were filled']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LogisticsNetworks] removed 1 nodes\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='removed' matched=True seen=[\"[LogisticsNetworks] installed 'diamond_upgrade' on (0, 100, 0) -> tier=diamond (minTicks=1)\", '[LogisticsNetworks] node (0, 100, 0) ch[0] = export item prio=5 batch=16 delay=10', \"[LogisticsNetworks] attached node #0 at (0, 100, 0) to 'logisticsnetworks:smoke_net'\", \"[LogisticsNetworks] created network 'logisticsnetworks:smoke_net' (id=0)\", '[LogisticsNetworks] networks=0 nodes=0 racks=0 moved(items=0, fluids=0mB, energy=0FE)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.63s\nload pack tables: 0.73s\nload items: 0.89s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 1.0s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-logisticsnetworks-796622-8163.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 116.882552ms\nHorizon: live features ready in 157.011616ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade",
-  "elapsed_s": 4.39
+  "log_tail": "Horizon: live features ready in 352.942146ms\nHorizon: network recipes key: mods=2d87cb features=f00a0f packs=9e888a resources=ca49e6 defaults=09c4f0 recipes=b3ee71\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=d2b5ab features=d23d36 packs=8734e9 resources=f3452b defaults=d418e4 recipes=0c9805\nHorizon: the network recipes are built (71 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:plates/iron\"\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#c:nuggets/brass\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.28
 }

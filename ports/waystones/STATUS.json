@@ -3,19 +3,18 @@
   "pkg_id": "waystones",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "10/10 logic tests + 3/3 FakeHost SDK tests passed; check.sh built & verified dist/waystones.hmod (110936 bytes, 231 entries, jar waystones 21.1.46 verified, zero warnings)",
+  "status": "approved",
+  "parity_pct": 70,
+  "tests_summary": "11/11 logic tests + 3/3 expanded FakeHost SDK tests passed; check.sh built & verified dist/waystones.hmod (138781 bytes, 290 entries, NOTICE bundled, atlas=35, adv=54 plural recipes, jar waystones 21.1.46 verified, zero warnings); texture_audit 100% ok=True arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/waystones.hmod",
   "gaps": [
-    "Custom Waystones client GUI screens/widgets (selection, edit, groups, modifiers, personal settings, inventory button) are replaced by chat destination listing + /waystones teleport <id>",
-    "Attuned target state for bound_scroll, attuned_shard, and crumbling_attuned_shard is stored per-player in PlayerWaystoneData rather than inside individual ItemStack custom data components",
-    "Worldgen village/wild waystone structures (worldgen/, structure/, rs_pool_additions/, lithostitched/) and 54 advancements are not yet ported ([[jar]] takes only client assets/waystones)",
+    "Custom Waystones client GUI screens/widgets (selection, edit, groups, modifiers, personal settings, inventory button) are replaced by chat destination listing + /waystones commands",
+    "Attuned target state for bound_scroll, attuned_shard, and crumbling_attuned_shard is stored per-player in PlayerWaystoneData (now persisted across restarts) rather than inside individual ItemStack custom data components",
+    "Worldgen village/wild waystone structures (worldgen/, structure/, rs_pool_additions/, lithostitched/) and biome has_structure tags are not yet ported ([[jar]] takes only client assets/waystones)",
     "Cross-teleport transport of pets/leashed entities is not yet implemented",
     "Warp stone / scroll 32-tick charge-up, reset-on-damage, FOV zoom, and warp portal/stone swirl particles are not yet implemented",
-    "Two-block companion upper-half placement (half=upper) is declared in state_properties for [[jar]] blockstate compatibility, but placement currently sets only the lower block",
-    "Curios/trinkets slot integration, BlueMap compat, and multi-target admin command variants (activate/forget/twinbound with player selectors) are not yet implemented",
-    "Live headless spec (tests/headless_spec.json) awaits orchestrator wave-level native-build"
+    "Curios/trinkets slot integration and BlueMap compat are not yet implemented",
+    "Expanded live headless spec (tests/headless_spec.json, y=100 open-air, loot give @p mine, new commands) awaits verifier live re-run"
   ]
 }

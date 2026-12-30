@@ -1,6 +1,6 @@
 {
   "itemGroup.cobblegengalore.cobblegengalore": "Cobblegen Galore",
-  "tooltip.cobblegengalore.rate": "Generates %sx per cycle",
+  "block_gen.tooltip": "Speed modifier: %s",
   "block.cobblegengalore.block_gen_stone": "Stone Block Generator",
   "item.cobblegengalore.block_gen_stone": "Stone Block Generator",
   "block.cobblegengalore.block_gen_copper": "Copper Block Generator",

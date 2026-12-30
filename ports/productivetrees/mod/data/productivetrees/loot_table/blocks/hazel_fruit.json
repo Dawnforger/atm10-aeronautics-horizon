@@ -9,35 +9,32 @@
           "name": "productivetrees:hazel_leaves"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     },
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "productivetrees:hazel_fruit",
+        "state": {
+          "age": "7"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:hazelnut",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 3
-            }
-          ]
+          "name": "productivetrees:hazelnut"
         }
       ],
-      "conditions": [
+      "modifier": [
         {
-          "condition": "minecraft:match_block",
-          "block": "productivetrees:hazel_fruit",
-          "properties": {
-            "age": "7"
-          }
+          "type": "minecraft:set_count",
+          "count": 3
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/hazel_fruit"
 }

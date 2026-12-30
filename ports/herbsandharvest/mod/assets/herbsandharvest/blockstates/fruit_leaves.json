@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/fruit_leaves"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/fruit_leaves"
+      }
     }
-  }
+  ]
 }

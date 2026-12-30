@@ -1,0 +1,18 @@
+{
+  "port_id": "ftbranks",
+  "verdict": "APPROVED",
+  "parity_pct": 94,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Persists canonical JSON (ranks.json/players.json/README.txt) via world_data_files() instead of FTB Library SNBT files (ftblibrary is not present on Horizon).",
+    "No cross-mod Architectury RankEvent bus or external RegisterConditionsEvent; other Horizon mods consume ranks via Horizon's native permission handler 'ftbranks:ranks'.",
+    "/ftbranks add, remove, and list_ranks_of take a single <player:word> name (online, profile-lookup, or deterministic offline UUID) instead of multi-target GameProfile selectors.",
+    "spawn condition reads spawn-protection from instance_dir()/server.properties (defaults to 16 if absent).",
+    "TextComponentParser unknown &<char> codes are preserved literally instead of throwing BrokenFormatting, and {name} substitutes plain username text rather than pre-existing displayname styles.",
+    "horizon-mod-api 0342a42 FakeHost defaults to ModPhase::Packages for external mod unit tests, so WorldOnly host paths (permission_handler_query, player_command, player_commands_sent, server_chat, world_data_files) require live headless verification."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 0 items, 0 data, 0 assets, 14 /ftbranks subcommands). Verified dist/ftbranks.hmod (40,067 B, 7 entries, SHA-256 595f2ea1..., texture_audit 100% ok=True, STATIC_OK #553). Live wave_verify.py passed 32/32 steps in 7.61s (0 log_errors), verifying list, create/MVP+ normalize, node add/list/remove, condition, show, player add/remove/list, refresh_readme (83 commands), transactional reload, and delete. Visual check n/a (0 declared blocks)."
+}

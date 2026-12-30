@@ -1,6 +1,6 @@
 {
   "mod_id": "dyenamics",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-065217adfc49/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-32be4ee7d6bc/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -43,35 +43,260 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [item.dyenamics.peach_dye] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"dyenamics:fluorescent (id=18, rgb=#EEE9B6, analogue=yellow, light=15)\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_inventory",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "dyenamics:peach_dye count=4 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+      "detail": "needle='light=15' matched=True seen=['dyenamics:fluorescent (id=18, rgb=#EEE9B6, analogue=yellow, light=15)', 'dyenamics:fluorescent (id=18, rgb=#EEE9B6, analogue=yellow, light=15)', 'dyenamics:cherenkov (id=24, rgb=#0198CF, analogue=light_blue, light=8)', 'Dyenamics: 18 colors, 270 blocks, 252 items', 'Dyenamics (18 colors): peach, aquamarine, fluorescent, mint, maroon, bubblegum, lavender, persimmon, cherenkov, amber, honey, ultramarine, spring_green, rose, navy, icy_blue, wine, conifer']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 90, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"dyenamics:peach (id=16, rgb=#BF9873, analogue=orange)\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_block",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"dyenamics:fluorescent_wool\",\"loaded\":true,\"pos\":[0,90,2],\"state\":\"dyenamics:fluorescent_wool\"}"
+      "detail": "needle='id=16' matched=True seen=['dyenamics:peach (id=16, rgb=#BF9873, analogue=orange)', 'dyenamics:fluorescent (id=18, rgb=#EEE9B6, analogue=yellow, light=15)', 'dyenamics:cherenkov (id=24, rgb=#0198CF, analogue=light_blue, light=8)', 'Dyenamics: 18 colors, 270 blocks, 252 items', 'Dyenamics (18 colors): peach, aquamarine, fluorescent, mint, maroon, bubblegum, lavender, persimmon, cherenkov, amber, honey, ultramarine, spring_green, rose, navy, icy_blue, wine, conifer']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 90, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 4 [item.dyenamics.peach_dye] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_block",
+      "step": "11:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"dyenamics:cherenkov_stained_glass\",\"loaded\":true,\"pos\":[1,90,2],\"state\":\"dyenamics:cherenkov_stained_glass\"}"
+      "detail": "dyenamics:peach_dye count=4 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [item.dyenamics.cherenkov_dye] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:cherenkov_dye count=2 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.dyenamics.fluorescent_bed] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:fluorescent_bed count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.dyenamics.aquamarine_banner] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:aquamarine_banner count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.dyenamics.lavender_shulker_box] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:lavender_shulker_box count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 24 block(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:fluorescent_wool\",\"loaded\":true,\"pos\":[0,100,2],\"state\":\"dyenamics:fluorescent_wool\"}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:cherenkov_stained_glass\",\"loaded\":true,\"pos\":[1,100,2],\"state\":\"dyenamics:cherenkov_stained_glass\"}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:peach_concrete\",\"loaded\":true,\"pos\":[2,100,2],\"state\":\"dyenamics:peach_concrete\"}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:navy_concrete_powder\",\"loaded\":true,\"pos\":[3,100,2],\"state\":\"dyenamics:navy_concrete_powder\"}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:rose_terracotta\",\"loaded\":true,\"pos\":[4,100,2],\"state\":\"dyenamics:rose_terracotta\"}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:amber_glazed_terracotta\",\"loaded\":true,\"pos\":[5,100,2],\"state\":\"dyenamics:amber_glazed_terracotta[facing=north]\"}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:mint_rockwool\",\"loaded\":true,\"pos\":[6,100,2],\"state\":\"dyenamics:mint_rockwool\"}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:honey_stained_glass_pane\",\"loaded\":true,\"pos\":[7,100,2],\"state\":\"dyenamics:honey_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=true]\"}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:cherenkov_candle\",\"loaded\":true,\"pos\":[8,100,2],\"state\":\"dyenamics:cherenkov_candle[candles=3,lit=true,waterlogged=false]\"}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:lavender_shulker_box\",\"lid\":0.0,\"loaded\":true,\"pos\":[9,100,2],\"state\":\"dyenamics:lavender_shulker_box[facing=up]\"}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:fluorescent_bed\",\"loaded\":true,\"pos\":[10,100,2],\"state\":\"dyenamics:fluorescent_bed[facing=north,occupied=false,part=head]\"}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"dyenamics:aquamarine_banner\",\"loaded\":true,\"pos\":[11,100,2],\"state\":\"dyenamics:aquamarine_banner[rotation=8]\"}"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.dyenamics.fluorescent_wool] from loot table dyenamics:blocks/fluorescent_wool\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:fluorescent_wool count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.dyenamics.peach_concrete] from loot table dyenamics:blocks/peach_concrete\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:peach_concrete count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.dyenamics.rose_terracotta] from loot table dyenamics:blocks/rose_terracotta\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:rose_terracotta count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 3 [block.dyenamics.cherenkov_candle] from loot table dyenamics:blocks/cherenkov_candle\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:cherenkov_candle count=3 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.dyenamics.fluorescent_bed] from loot table dyenamics:blocks/fluorescent_bed\"],\"ok\":true}"
+    },
+    {
+      "step": "54:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:fluorescent_bed count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
+    },
+    {
+      "step": "55:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.dyenamics.lavender_shulker_box] from loot table dyenamics:blocks/lavender_shulker_box\"],\"ok\":true}"
+    },
+    {
+      "step": "56:assert_inventory",
+      "ok": true,
+      "detail": "dyenamics:lavender_shulker_box count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dyenam"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: worldgen data loaded in 412.912611ms\nHorizon: live features ready in 484.060101ms\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=20e1dd features=77cfa2 packs=31b6c5 resources=0a3130 defaults=e710c9 recipes=286560\nHorizon: the network recipes are built (1328 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.17
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/82f2ceaab4f6d282\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17024 images in 16016 places (1008 repeats share one)\nHorizon: using the missing texture for dyenamics:block/amber_wool: assets/dyenamics/textures/block/amber_wool.png\nHorizon: using the missing texture for dyenamics:block/aquamarine_wool: assets/dyenamics/textures/block/aquamarine_wool.png\nHorizon: using the missing texture for dyenamics:block/bubblegum_wool: assets/dyenamics/textures/block/bubblegum_wool.png\nHorizon: using the missing texture for dyenamics:block/cherenkov_wool: assets/dyenamics/textures/block/cherenkov_wool.png\nHorizon: using the missing texture for dyenamics:block/conifer_wool: assets/dyenamics/textures/block/conifer_wool.png\nHorizon: using the missing texture for dyenamics:block/fluorescent_wool: assets/dyenamics/textures/block/fluorescent_wool.png\nHorizon: using the missing texture for dyenamics:block/honey_wool: assets/dyenamics/textures/block/honey_wool.png\nHorizon: using the missing texture for dyenamics:block/icy_blue_wool: assets/dyenamics/textures/block/icy_blue_wool.png\nHorizon: using the missing texture for dyenamics:block/lavender_wool: assets/dyenamics/textures/block/lavender_wool.png\nHorizon: using the missing texture for dyenamics:block/maroon_wool: assets/dyenamics/textures/block/maroon_wool.png\nHorizon: using the missing texture for dyenamics:block/mint_wool: assets/dyenamics/textures/block/mint_wool.png\nHorizon: using the missing texture for dyenamics:block/navy_wool: assets/dyenamics/textures/block/navy_wool.png\nHorizon: using the missing texture for dyenamics:block/peach_wool: assets/dyenamics/textures/block/peach_wool.png\nHorizon: using the missing texture for dyenamics:block/persimmon_wool: assets/dyenamics/textures/block/persimmon_wool.png\nHorizon: using the missing texture for dyenamics:block/rose_wool: assets/dyenamics/textures/block/rose_wool.png\nHorizon: using the missing texture for dyenamics:block/spring_green_wool: assets/dyenamics/textures/block/spring_green_wool.png\nHorizon: using the missing texture for dyenamics:block/ultramarine_wool: assets/dyenamics/textures/block/ultramarine_wool.png\nHorizon: using the missing texture for dyenamics:block/wine_wool: assets/dyenamics/textures/block/wine_wool.png\nHorizon: block sprites: 8245 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.94s\nload pack tables: 5.17s\nload items: 5.65s\nHorizon: resources loaded in 5.7s; 87448 block states, 9020 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-dyenamics-322971-42290.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=3a7057 features=c64e35 packs=b4d6d6 resources=ee6db2 defaults=b81285 recipes=1f0b69\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 664.919381ms\nHorizon: live features ready in 812.405738ms\nHorizon: network recipes key: mods=81c057 features=cd0cce packs=7fd122 resources=afc385 defaults=e113a8 recipes=e7cf0e\nHorizon: the network recipes are built (8433 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 18.64
 }

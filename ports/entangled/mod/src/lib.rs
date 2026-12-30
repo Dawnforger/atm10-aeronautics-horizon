@@ -65,7 +65,10 @@ impl EntangledBlockPart {
         if !binding.is_bound_and_valid() {
             return None;
         }
-        let idx = game::dir_to_idx(face);
+        // `BlockSignalEvent::face` is the side touching the reading block, which is the
+        // opposite of vanilla's `SignalGetter.getSignal(pos, dir)` convention used by
+        // `LevelRef::signal` / `LevelRef::direct_signal`.
+        let idx = game::dir_to_idx(face.opposite());
         Some(if direct {
             binding.redstone.direct_signal(idx).into()
         } else {
@@ -230,12 +233,22 @@ impl BlockEntityPart for EntangledBlockPart {
             );
         }
 
-        // Prevent infinite recursion when inspecting a target that is itself an entangled block.
-        let analog = if DepthGuard::enter(&self.0.call_depths, &target_dim, target_pos).is_some() {
+        // Prevent infinite recursion when inspecting a target that is itself an entangled block
+        // (and skip direct self-reference if corrupt NBT binds a block to itself).
+        let self_ref = target_dim == dim && target_pos == pos;
+        let analog = if self_ref {
+            0
+        } else if DepthGuard::enter(&self.0.call_depths, &target_dim, target_pos).is_some() {
             i32::from(game::compute_target_analog(host, target_level, target_pos))
         } else {
             i32::from(binding.redstone.analog_signal())
         };
+
+        let prev_weak = binding.redstone.weak;
+        let prev_direct = binding.redstone.direct;
+        let prev_analog = binding.redstone.analog;
+        let prev_valid = binding.valid;
+        let prev_block_id = binding.cached_block_id.clone();
 
         if binding.apply_refresh(target_block_id, valid, weak, direct, analog) {
             event.entity.nbt = game::write_binding(&binding);
@@ -243,6 +256,14 @@ impl BlockEntityPart for EntangledBlockPart {
             let current_val = level.block_property(host, pos, "state");
             if current_val.as_deref() != Some(desired.as_str()) {
                 game::set_visual_state(host, level, pos, desired);
+            } else {
+                let target_changed =
+                    prev_valid != binding.valid || prev_block_id != binding.cached_block_id;
+                let redstone_changed = target_changed
+                    || prev_weak != binding.redstone.weak
+                    || prev_direct != binding.redstone.direct;
+                let analog_changed = target_changed || prev_analog != binding.redstone.analog;
+                game::notify_neighbors(host, level, pos, redstone_changed, analog_changed);
             }
             host.block_entity_sync(pos);
         }
@@ -268,9 +289,14 @@ impl ItemPart for EntangledBinderPart {
         let dim = host.dimension();
         let level = host.level(dim)?;
 
-        // Clicking an entangled block is handled by EntangledBlockPart::use_item_on;
-        // if we get here, skip re-selecting it.
-        if game::is_entangled_block_at(host, level, event.pos) {
+        // Normal right-click on an entangled block is handled by EntangledBlockPart::use_item_on
+        // (binding it). Shift-right-click bypasses block interaction in vanilla MC so players can
+        // select an entangled block as a target to chain blocks (bounded by MAX_CALL_DEPTH).
+        let sneaking = host
+            .player(event.player)
+            .and_then(|p| p.entity().is_shift_key_down(&*host))
+            == Some(true);
+        if game::is_entangled_block_at(host, level, event.pos) && !sneaking {
             return None;
         }
 
@@ -595,6 +621,20 @@ impl LongEnergyHandler for ProxyEnergyLong {
 // Hooks Implementation
 // ---------------------------------------------------------------------------
 
+fn push_component_types(types: &mut Vec<String>) {
+    types.push(rules::BINDER_TARGET_COMPONENT.to_string());
+    types.push(rules::BLOCK_BINDING_COMPONENT.to_string());
+}
+
+fn creative_tab_item(tab: &str) -> Option<&'static str> {
+    // Matches upstream: Entangled Block in Functional Blocks, Entangled Binder in Tools & Utilities.
+    match tab {
+        "minecraft:functional_blocks" => Some(rules::BLOCK_ID),
+        "minecraft:tools_and_utilities" => Some(rules::BINDER_ID),
+        _ => None,
+    }
+}
+
 #[mod_api::horizon_mod]
 impl Hooks for Entangled {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
@@ -633,8 +673,7 @@ impl Hooks for Entangled {
     }
 
     fn component_types(&self, _ctx: &RegistrationContext, event: &mut ComponentTypesEvent<'_>) {
-        event.types.push(rules::BINDER_TARGET_COMPONENT.to_string());
-        event.types.push(rules::BLOCK_BINDING_COMPONENT.to_string());
+        push_component_types(event.types);
     }
 
     fn build_creative_mode_tab_contents(
@@ -642,14 +681,13 @@ impl Hooks for Entangled {
         host: &mut dyn ClientHost,
         event: &mut BuildCreativeModeTabContentsEvent<'_>,
     ) {
-        if event.tab == "minecraft:tools_and_utilities" {
-            for id in [rules::BLOCK_ID, rules::BINDER_ID] {
-                if let Some(key) = game::find_item_key(&*host, id)
-                    && let Some(stack) = ItemStack::new(key, 1)
-                {
-                    event.items.push(stack);
-                }
-            }
+        let Some(id) = creative_tab_item(event.tab) else {
+            return;
+        };
+        if let Some(key) = game::find_item_key(&*host, id)
+            && let Some(stack) = ItemStack::new(key, 1)
+        {
+            event.items.push(stack);
         }
     }
 
@@ -715,11 +753,14 @@ fn run_command(
             let Some(CommandArgumentValue::BlockPos(to)) = cmd.argument("to") else {
                 return Some("Missing 'to' block position".to_string());
             };
+            let cfg = state.config_snapshot();
+            if from == to {
+                return Some(rules::BindError::SelfBind.message());
+            }
             let dim = host.dimension().to_string();
             let Some(level) = host.level(&dim) else {
                 return Some("Level unavailable".to_string());
             };
-            let cfg = state.config_snapshot();
             if let Err(err) = rules::can_bind_to(&cfg, true, &dim, *from, &dim, *to) {
                 return Some(err.message());
             }
@@ -878,6 +919,32 @@ mod tests {
 
     #[test]
     fn component_types_hook_registers_both_components() {
+        let mut types = Vec::new();
+        push_component_types(&mut types);
+        assert_eq!(
+            types,
+            vec![
+                rules::BINDER_TARGET_COMPONENT.to_string(),
+                rules::BLOCK_BINDING_COMPONENT.to_string(),
+            ]
+        );
+    }
+
+    #[test]
+    fn creative_tabs_match_upstream_placement() {
+        assert_eq!(
+            creative_tab_item("minecraft:functional_blocks"),
+            Some(rules::BLOCK_ID)
+        );
+        assert_eq!(
+            creative_tab_item("minecraft:tools_and_utilities"),
+            Some(rules::BINDER_ID)
+        );
+        assert_eq!(creative_tab_item("minecraft:building_blocks"), None);
+    }
+
+    #[test]
+    fn register_commands_exposes_all_seven_commands() {
         let entries = vec![ModEntry::new("entangled", Box::new(Entangled::default()))];
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
@@ -886,6 +953,7 @@ mod tests {
                 commands: &mut commands,
             };
             Entangled::default().register_commands(&mut host, &mut event);
+            assert_eq!(commands.len(), 7);
             assert!(commands.iter().any(|c| c.usage == "entangled info"));
             assert!(commands.iter().any(|c| c.usage.starts_with("entangled bind")));
             assert!(commands.iter().any(|c| c.usage.starts_with("entangled unbind")));
@@ -915,25 +983,44 @@ mod tests {
     }
 
     #[test]
-    fn block_part_reports_signal_and_analog_from_cached_nbt() {
+    fn block_part_reports_signal_with_opposite_face_mapping_and_analog() {
         let mut binding = rules::BindingState::default();
         binding.bind("minecraft:overworld".to_string(), [0, 64, 0]);
+        // Vanilla direction indices: 0=Down, 1=Up, 2=North, 3=South, 4=West, 5=East.
+        // Stored values come from `LevelRef::signal(target, dir)` (vanilla convention),
+        // so `BlockSignalEvent::face` must look up `face.opposite()`.
         binding.apply_refresh(
             Some("minecraft:chest".to_string()),
             true,
             [1, 2, 3, 4, 5, 12],
-            [0, 15, 0, 7, 0, 9],
+            [6, 15, 7, 8, 9, 10],
             13,
         );
         let level_host = DummyLevelHost {
             be_data: Some(game::write_binding(&binding)),
         };
+        // face=East -> opposite=West (idx 4) -> weak=5, direct=9.
         assert_eq!(
             EntangledBlockPart::cached_signal(&level_host, [4, 64, 0], Direction::East, false),
-            Some(12)
+            Some(5)
         );
         assert_eq!(
-            EntangledBlockPart::cached_signal(&level_host, [4, 64, 0], Direction::Up, true),
+            EntangledBlockPart::cached_signal(&level_host, [4, 64, 0], Direction::East, true),
+            Some(9)
+        );
+        // face=West -> opposite=East (idx 5) -> weak=12, direct=10.
+        assert_eq!(
+            EntangledBlockPart::cached_signal(&level_host, [4, 64, 0], Direction::West, false),
+            Some(12)
+        );
+        // face=North -> opposite=South (idx 3) -> weak=4, direct=8.
+        assert_eq!(
+            EntangledBlockPart::cached_signal(&level_host, [4, 64, 0], Direction::North, false),
+            Some(4)
+        );
+        // face=Down -> opposite=Up (idx 1) -> direct=15.
+        assert_eq!(
+            EntangledBlockPart::cached_signal(&level_host, [4, 64, 0], Direction::Down, true),
             Some(15)
         );
         assert_eq!(
@@ -952,6 +1039,129 @@ mod tests {
             EntangledBlockPart::cached_analog(&unbound_host, [4, 64, 0]),
             None
         );
+    }
+
+    #[test]
+    fn depth_guard_isolates_distinct_positions_and_dimensions() {
+        let depths = Mutex::new(HashMap::new());
+        let mut guards_a = Vec::new();
+        for _ in 0..rules::MAX_CALL_DEPTH {
+            guards_a.push(DepthGuard::enter(&depths, "minecraft:overworld", [0, 100, 0]).unwrap());
+        }
+        assert!(DepthGuard::enter(&depths, "minecraft:overworld", [0, 100, 0]).is_none());
+        // Different position and different dimension have independent budgets.
+        let g_pos = DepthGuard::enter(&depths, "minecraft:overworld", [1, 100, 0]);
+        assert!(g_pos.is_some());
+        let g_dim = DepthGuard::enter(&depths, "minecraft:the_nether", [0, 100, 0]);
+        assert!(g_dim.is_some());
+        drop(g_pos);
+        drop(g_dim);
+        drop(guards_a);
+        assert!(lock(&depths).is_empty());
+    }
+
+    #[test]
+    fn item_binding_and_legacy_binder_keys_behave_safely() {
+        let entries = vec![ModEntry::new("entangled", Box::new(Entangled::default()))];
+        testing::with_mods(entries.into(), || {
+            let host = FakeHost::new();
+            let Some(key) = game::find_item_key(&host, "minecraft:stick") else {
+                return;
+            };
+            let Some(mut stack) = ItemStack::new(key, 1) else {
+                return;
+            };
+
+            // Unbound or missing-dimension binding is rejected.
+            let unbound = game::write_binding(&rules::BindingState::default());
+            game::set_compound_component(&mut stack, rules::BLOCK_BINDING_COMPONENT, unbound);
+            assert!(game::read_item_binding(&stack).is_none());
+
+            // Valid binding round-trips cleanly.
+            let mut valid = rules::BindingState::default();
+            valid.bind("minecraft:overworld".to_string(), [5, 100, -3]);
+            game::set_compound_component(
+                &mut stack,
+                rules::BLOCK_BINDING_COMPONENT,
+                game::write_binding(&valid),
+            );
+            let read = game::read_item_binding(&stack).expect("valid carried binding");
+            assert_eq!(read.target_dimension.as_deref(), Some("minecraft:overworld"));
+            assert_eq!(read.target_pos, Some([5, 100, -3]));
+
+            // Legacy boundx/boundy/boundz keys in binder target decode properly.
+            let mut legacy = Compound::new();
+            legacy.insert(
+                rules::nbt_keys::DIMENSION.into(),
+                game::tag_str("minecraft:the_end"),
+            );
+            legacy.insert(rules::nbt_keys::BOUND_X.into(), Tag::Int(11));
+            legacy.insert(rules::nbt_keys::BOUND_Y.into(), Tag::Int(72));
+            legacy.insert(rules::nbt_keys::BOUND_Z.into(), Tag::Int(-4));
+            game::set_compound_component(&mut stack, rules::BINDER_TARGET_COMPONENT, legacy);
+            let lt = game::read_binder_target(&stack).expect("legacy binder target");
+            assert_eq!(lt.dimension, "minecraft:the_end");
+            assert_eq!(lt.pos, [11, 72, -4]);
+            assert!(lt.block_id.is_none());
+        });
+    }
+
+    #[test]
+    fn command_validation_rejects_self_bind_and_negative_distance() {
+        let entries = vec![ModEntry::new("entangled", Box::new(Entangled::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = EntangledState::default();
+            let dim = DimensionKey::OVERWORLD;
+
+            let self_bind = CommandInvocation::new(
+                vec!["entangled".into(), "bind".into()],
+                vec![
+                    CommandArgument::new("from".into(), CommandArgumentValue::BlockPos([4, 100, 0])),
+                    CommandArgument::new("to".into(), CommandArgumentValue::BlockPos([4, 100, 0])),
+                ],
+                dim.clone(),
+                [0.0, 100.0, 0.0],
+            );
+            assert_eq!(
+                run_command(&state, &mut host, &self_bind).as_deref(),
+                Some("Can't bind a block to itself!")
+            );
+
+            let bad_dist = CommandInvocation::new(
+                vec!["entangled".into(), "config".into(), "max_distance".into()],
+                vec![CommandArgument::new(
+                    "value".into(),
+                    CommandArgumentValue::Integer(-2),
+                )],
+                dim.clone(),
+                [0.0, 100.0, 0.0],
+            );
+            assert_eq!(
+                run_command(&state, &mut host, &bad_dist).as_deref(),
+                Some("max_distance must be -1 (infinite) or >= 0")
+            );
+            assert_eq!(state.config_snapshot().max_distance, -1);
+
+            let missing_pos = CommandInvocation::new(
+                vec!["entangled".into(), "inspect".into()],
+                Vec::new(),
+                dim.clone(),
+                [0.0, 100.0, 0.0],
+            );
+            assert_eq!(
+                run_command(&state, &mut host, &missing_pos).as_deref(),
+                Some("Missing block position")
+            );
+
+            let foreign = CommandInvocation::new(
+                vec!["other".into(), "info".into()],
+                Vec::new(),
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &foreign).is_none());
+        });
     }
 
     #[test]

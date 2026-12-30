@@ -14,11 +14,35 @@
     },
     {
       "action": "command",
+      "cmd": "trophymanager list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Entity trophies (78):"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "defaults: base=minecraft:smooth_stone_slab"
+    },
+    {
+      "action": "command",
       "cmd": "trophymanager droprate minecraft:ender_dragon"
     },
     {
       "action": "assert_message",
       "contains": "100.00%"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager droprate minecraft:wither"
+    },
+    {
+      "action": "assert_message",
+      "contains": "20.00%"
     },
     {
       "action": "command",
@@ -30,23 +54,81 @@
     },
     {
       "action": "command",
+      "cmd": "trophymanager give item minecraft:diamond_sword"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave Diamond Sword Trophy"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager give player Steve"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave Steve Trophy"
+    },
+    {
+      "action": "command",
       "cmd": "give @p trophymanager:trophy"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 trophymanager:trophy"
+      "cmd": "setblock 0 100 0 trophymanager:trophy"
     },
     {
       "action": "command",
-      "cmd": "trophymanager setblock 0 64 0 scale 2.5"
+      "cmd": "trophymanager setblock 0 100 0 scale 2.5"
     },
     {
       "action": "assert_message",
       "contains": "Scale = 2.50"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager setblock 0 100 0 base minecraft:oak_slab"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Base = minecraft:oak_slab"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager setblock 0 100 0 spin true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Spin = true"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager inspect 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "scale=2.50"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager setblock 0 101 0 scale 2.0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No trophymanager:trophy block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:air destroy"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 0, 100, 0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*trophymanager",
-    "panicked at.*trophymanager"
+    "panicked at.*trophymanager",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

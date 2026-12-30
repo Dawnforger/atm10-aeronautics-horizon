@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/cherry_log_9x"
+        "recipes": [
+          "allthecompressed:compress/cherry_log_9x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,0 +1,17 @@
+{
+  "port_id": "dyenamics",
+  "verdict": "APPROVED",
+  "parity_pct": 89,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "DyenamicSheep custom entity (18 sheep wool loot tables, custom Color 16..33 breeding/shearing, DyenamicSheepRenderer/FurLayer) not ported; sheep/wolf/cat dyeing maps to closest vanilla analogue DyeColor (0..15).",
+    "Mixin-based collar/decor tinting (MixinWolf, MixinCat, MixinWolfCollarLayer, MixinCatCollarLayer, MixinLlamaDecorLayer) not supported via clean-room Horizon 0342a42 API.",
+    "Dynamic block-entity/item renderers (patterned banners, animated shulker lids, vanilla pillowed bed entity textures) use clean-room static MC 26.4.1 models textured from the player jar (`dyenamics:block/<color>_wool` / `dyenamics:block/<color>_shulker_box`).",
+    "Optional third-party compat omitted: 36 Mystical Agriculture cucumber:shaped_no_mirror recipes, 18 thermal:centrifuge recipes, thermal rockwool tags, and DyenamicsJeiPlugin.",
+    "Benign Horizon 0342a42 pre-pack log warnings: 18 `using the missing texture for dyenamics:block/<color>_wool` lines appear only during the headless pre-pack pass (between HUD atlas packing and load pack tables); all 18 PNGs exist in the verified jar, are listed in `assets/minecraft/atlases/blocks.json`, trigger 0 `*_wool` warnings in GUI, and render authentically in `dyenamics_blocks.png` (PASS 12/12). 2 GUI-only `minecraft:block/bed` template warnings come from Horizon's vanilla bed template layer (0 `block/bed` refs in `dyenamics.hmod`)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 270 declared blocks, 252 items, 255 recipes, 270 loot tables, 122 tags, 220-source blocks.json atlas). Fixed creative tab missing textures + raw title ('itemGroup.dyenamics.dyenamics' -> 'Dyenamics', regenerated all 252 items/*.json + clean-room bed/shulker/banner overrides). Verified dist/dyenamics.hmod (413,446 B, 1,287 entries, SHA-256 4037f2db..., texture_audit 100% ok=True, STATIC_OK #572). Live wave_verify.py passed 57/57 steps in 18.64s (0 log_errors). Visual check PASS 12/12 in dyenamics_blocks.png (fluorescent_wool, amber_wool, cherenkov_stained_glass, peach_concrete, navy_concrete_powder, rose_terracotta, amber_glazed_terracotta, mint_rockwool, honey_stained_glass_pane, cherenkov_candle, lavender_shulker_box, fluorescent_bed), 0 checkerboards, 0 *_wool warnings in GUI."
+}

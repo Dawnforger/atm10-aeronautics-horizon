@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:gems/entro"
-    }
+    "C": "#c:gems/entro"
   },
   "pattern": [
     "CC",

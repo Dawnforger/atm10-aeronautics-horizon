@@ -26,7 +26,8 @@ pub const SCALE_MODIFIER_ID: &str = "shrink:e4388c41-4cf8-4631-98b4-b26eeaedcbdc
 pub const SCALE_ATTRIBUTE_ID: &str = "minecraft:scale";
 
 /// Data component storing the device's configured scale modifier (`f64`).
-pub const COMPONENT_SCALE: &str = "shrink:shrinking_device";
+/// Matches upstream `ShrinkComponentTypes.SHRINKING_DEVICE` registered as `shrink:scale`.
+pub const COMPONENT_SCALE: &str = "shrink:scale";
 
 /// Data component storing the captured entity's custom display name.
 pub const COMPONENT_ENTITY_NAME: &str = "shrink:entity_name";
@@ -304,10 +305,11 @@ pub fn can_capture_entity(is_player: bool, is_alive: bool, is_shrunk: bool, in_d
 }
 
 /// Tooltip text for `shrink:shrink_bottle`, matching `ItemShrinkBottle.appendHoverText`.
+/// Upstream passes `(customName, entityName)` to `"Contains : %s (%s)"`.
 pub fn format_bottle_tooltip(entity_display: Option<&str>, custom_name: Option<&str>) -> String {
     match (entity_display, custom_name) {
         (None, _) => "Right-click on a shrunken entity with a glass bottle to capture".to_string(),
-        (Some(entity), Some(name)) if !name.is_empty() => format!("Contains : {entity} ({name})"),
+        (Some(entity), Some(name)) if !name.is_empty() => format!("Contains : {name} ({entity})"),
         (Some(entity), _) => format!("Contains : {entity}"),
     }
 }

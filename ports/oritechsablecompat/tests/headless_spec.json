@@ -22,6 +22,14 @@
     },
     {
       "action": "command",
+      "cmd": "oritechsablecompat plot list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "plots (1): osc:ship"
+    },
+    {
+      "action": "command",
       "cmd": "oritechsablecompat project 1020.5 64 1050"
     },
     {
@@ -38,11 +46,43 @@
     },
     {
       "action": "command",
+      "cmd": "oritechsablecompat sound_params 8 1 1 1 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sound_params atten=0.500 vol=0.250 pitch=1.000"
+    },
+    {
+      "action": "command",
       "cmd": "oritechsablecompat nuke_plan 1020 64 1050 true"
     },
     {
       "action": "assert_message",
       "contains": "nuke_plan boring pos=(120.5,74.5,100.5) power=3.0 fire=true"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat nuke_plan 1020 64 1050 false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nuke_plan reactor block=oritech:reactor_explosion_medium at=(1020,64,1050)"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat plot remove osc:ship"
+    },
+    {
+      "action": "assert_message",
+      "contains": "plot removed osc:ship"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat plot add osc:temp 0 0 0 10 10 10 5 0 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "plot added osc:temp"
     },
     {
       "action": "command",
@@ -55,6 +95,8 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*oritechsablecompat",
-    "panicked at.*oritechsablecompat"
+    "panicked at.*oritechsablecompat",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

@@ -1,0 +1,130 @@
+{
+  "port_id": "createpropulsion",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-bdb277328573/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "createpropulsion:thruster",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:ion_thruster",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:liquid_burner",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:solid_burner",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:stirling_engine",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:coral_generator",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:platinum_ore",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:platinum_fluid_tank",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:redstone_transmission",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:tilt_adapter",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:cable",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "createpropulsion:cable_hub",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/createpropulsion_blocks.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

@@ -14,11 +14,19 @@
     },
     {
       "action": "command",
-      "cmd": "place template mes:1_21_9/monolith/monolith_1 0 100 16"
+      "cmd": "place template mes:1_21_0/decoration/ruined_pillar/ruined_pillar_1 16 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "Loaded template \"mes:1_21_9/monolith/monolith_1\""
+      "contains": "Loaded template \"mes:1_21_0/decoration/ruined_pillar/ruined_pillar_1\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mes:1_21_0/phantom_citadel 16 100 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mes:1_21_0/phantom_citadel\""
     },
     {
       "action": "command",
@@ -30,7 +38,47 @@
     },
     {
       "action": "command",
-      "cmd": "loot give @s loot mes:mega_ship_treasure"
+      "cmd": "place template mes:1_21_5/mega_ship/mega_ship_crashed_middle -16 100 -16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mes:1_21_5/mega_ship/mega_ship_crashed_middle\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mes:1_21_9/monolith/monolith_1 0 100 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mes:1_21_9/monolith/monolith_1\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mes:1_21_9/enderkeep_courtyard 0 100 -16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mes:1_21_9/enderkeep_courtyard\""
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:archaeology/end_sand"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:end_common"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:end_uncommon"
     },
     {
       "action": "assert_message",
@@ -46,7 +94,39 @@
     },
     {
       "action": "command",
-      "cmd": "loot give @s loot mes:archaeology/end_sand"
+      "cmd": "loot give @s loot mes:mega_ship_barrel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:mega_ship_barrel_empty"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:mega_ship_barrel_empty_rare"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:mega_ship_crate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:mega_ship_treasure"
     },
     {
       "action": "assert_message",
@@ -59,6 +139,12 @@
     "panicked at",
     "Missing.*mes:",
     "unknown structure.*mes:",
-    "cannot load.*mes:"
+    "cannot load.*mes:",
+    "Failed to load.*mes:",
+    "No such template.*mes:",
+    "Unknown block",
+    "Unknown item",
+    "Unknown entity",
+    "Unknown loot table.*mes:"
   ]
 }

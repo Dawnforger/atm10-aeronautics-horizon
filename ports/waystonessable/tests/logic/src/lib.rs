@@ -365,4 +365,101 @@ mod tests {
         assert_eq!(count_new_activations(&all, &mut players), 5);
         assert_eq!(count_new_activations(&all, &mut players), 0);
     }
+
+    #[test]
+    fn plot_coordinate_lookup_matches_upstream_rules() {
+        let mut grid = PlotGrid::new(10, -2, 4, 4, 3);
+        // local (0, 0) => chunk (160..175, -32..-17) => block x=(2560..2815), z=(-512..-257)
+        let in_plot = BlockPos::new(160 * 16 + 5, 64, -32 * 16 + 3);
+        let out_of_bounds = BlockPos::new(0, 64, 0);
+
+        // Unoccupied plot without active LevelPlot returns INVALID_PLOT_COORDINATE.
+        assert_eq!(grid.get_plot_coordinate(in_plot, false), INVALID_PLOT_COORDINATE);
+        // Active plot overrides occupancy bit.
+        assert_eq!(
+            grid.get_plot_coordinate(in_plot, true),
+            PlotGrid::pack_plot_coordinate(0, 0)
+        );
+        // Occupied plot returns packed local plot coordinate.
+        assert!(grid.set_occupied(0, 0, true));
+        assert_eq!(
+            grid.get_plot_coordinate(in_plot, false),
+            PlotGrid::pack_plot_coordinate(0, 0)
+        );
+        assert_eq!(
+            grid.get_plot_coordinate_at(in_plot.center(), false),
+            PlotGrid::pack_plot_coordinate(0, 0)
+        );
+        // Out-of-bounds and non-finite positions return INVALID_PLOT_COORDINATE.
+        assert_eq!(grid.get_plot_coordinate(out_of_bounds, true), INVALID_PLOT_COORDINATE);
+        assert_eq!(
+            grid.get_plot_coordinate_at(Vec3d::new(f64::NAN, 64.0, 0.0), true),
+            INVALID_PLOT_COORDINATE
+        );
+    }
+
+    #[test]
+    fn visible_teleport_and_menu_fallback_positions() {
+        let mut grid = PlotGrid::new(1, 1, 4, 2, 2); // blocks (256..767, 256..767)
+        grid.set_occupied(0, 0, true);
+        let pose = Pose3d::new(Vec3d::new(-200.0, 10.0, -200.0), Quat4d::IDENTITY);
+
+        // Containing sublevel transforms feet storage pos (-0.5 Y).
+        assert_eq!(
+            resolve_visible_teleport_pos(Vec3d::new(300.0, 70.5, 300.0), Some(pose), None, &grid),
+            Some(Vec3d::new(100.0, 80.0, 100.0))
+        );
+        // Stored sublevel target data also transforms feet storage pos.
+        assert_eq!(
+            resolve_visible_teleport_pos(Vec3d::new(300.0, 70.5, 300.0), None, Some(pose), &grid),
+            Some(Vec3d::new(100.0, 80.0, 100.0))
+        );
+        // Dangling internal plot position without pose is rejected.
+        assert_eq!(
+            resolve_visible_teleport_pos(Vec3d::new(300.0, 70.5, 300.0), None, None, &grid),
+            None
+        );
+        // Normal world position passes through unchanged.
+        assert_eq!(
+            resolve_visible_teleport_pos(Vec3d::new(10.0, 64.0, -5.0), None, None, &grid),
+            Some(Vec3d::new(10.0, 64.0, -5.0))
+        );
+
+        // Menu fallback: not in sublevel returns None.
+        assert_eq!(
+            resolve_visible_menu_fallback_pos(false, Some(Vec3d::new(10.0, 64.0, 10.0)), Some((0, 0)), 63, &grid),
+            None
+        );
+        // Valid placeholder outside plot grid wins.
+        assert_eq!(
+            resolve_visible_menu_fallback_pos(true, Some(Vec3d::new(10.0, 64.0, 10.0)), Some((0, 0)), 63, &grid),
+            Some(Vec3d::new(10.0, 64.0, 10.0))
+        );
+        // Placeholder inside internal plot grid is rejected without leaking.
+        assert_eq!(
+            resolve_visible_menu_fallback_pos(true, Some(Vec3d::new(300.0, 64.0, 300.0)), Some((0, 0)), 63, &grid),
+            None
+        );
+        // Last saved chunk center at sea level works when outside plot grid.
+        assert_eq!(
+            resolve_visible_menu_fallback_pos(true, None, Some((2, -1)), 63, &grid),
+            Some(Vec3d::new(40.5, 63.5, -7.5))
+        );
+        // Last saved chunk inside plot grid is rejected.
+        assert_eq!(
+            resolve_visible_menu_fallback_pos(true, None, Some((20, 20)), 63, &grid),
+            None
+        );
+
+        // Menu projection rejects a snapshot pointing back into internal plot space.
+        let mut snapshots = WaystonePositionSnapshotStore::new();
+        snapshots.put(9, Vec3d::new(300.0, 64.0, 300.0));
+        let entries = vec![MenuEntry {
+            waystone_uid: 9,
+            storage_pos: BlockPos::new(300, 64, 300),
+            is_on_sublevel: true,
+            visible_pos: None,
+        }];
+        assert!(filter_and_project_menu_entries(&entries, &grid, &snapshots).is_empty());
+    }
 }

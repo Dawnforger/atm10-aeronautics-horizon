@@ -188,12 +188,20 @@ pub fn safe_surface_y(host: &dyn Host, level: LevelRef, x: i32, z: i32, fallback
     fallback_y.clamp(end_y, start_y)
 }
 
-/// Extract a string argument from a [`CommandInvocation`].
+/// Extract a string/identifier/tag argument from a [`CommandInvocation`].
 pub fn cmd_str(cmd: &CommandInvocation, name: &str) -> Option<String> {
     cmd.arguments.iter().find_map(|arg| {
         if arg.name == name {
             match &arg.value {
                 CommandArgumentValue::String(s) => Some(s.clone()),
+                CommandArgumentValue::Id(id) => Some(id.to_string()),
+                CommandArgumentValue::ResourceOrTag { tag, id } => {
+                    if *tag {
+                        Some(format!("#{id}"))
+                    } else {
+                        Some(id.to_string())
+                    }
+                }
                 _ => None,
             }
         } else {

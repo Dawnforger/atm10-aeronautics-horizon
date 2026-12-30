@@ -8,7 +8,8 @@
     },
     "description": {
       "translate": "advancements.refinedstorage_mekanism_integration.storing_chemicals.description"
-    }
+    },
+    "background": "minecraft:gui/advancements/backgrounds/stone"
   },
   "criteria": {
     "chemical_storage_disk_in_inventory": {

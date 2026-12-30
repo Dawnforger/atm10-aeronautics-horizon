@@ -3,9 +3,9 @@
   "pkg_id": "stevescarts",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
+  "status": "approved",
   "parity_pct": 42,
-  "tests_summary": "12/12 pure-Rust logic tests passed; 5/5 FakeHost SDK tests passed; 30 blocks, 167 standalone items, 197 item defs, 30 loot tables, 196 recipes normalized; portable native .hmod built & audited clean (0 upstream assets in .hmod); check.sh exit 0 (note: Modrinth SHA-512 lookup skipped for CurseForge-only [[jar]]).",
+  "tests_summary": "12/12 logic + 5/5 FakeHost SDK tests; 56/56 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[]); tex=100% ok=True arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/stevescarts.hmod",
   "gaps": [
@@ -13,6 +13,7 @@
     "Horizon 0342a42 VehicleMovedEvent and VehicleDestroyEvent do not carry entity id/UUID, so tracked modular carts are matched by position proximity.",
     "Custom 3D modular cart rendering (EntityMinecartModular composite module geometry) and custom block/cart GUIs (Cart Assembler, Cargo/Liquid Manager, Distributor, Module Toggler) are not yet implemented; carts currently deploy as minecraft:minecart with component metadata and command/chat interactions.",
     "Autonomous in-world cart worker modules (drills, wood cutters, farmers, railers, bridge builder, shooters), Cargo/Liquid Manager transfer ticks, ModuleCommand, and Steves Arcade minigames are not yet ported.",
-    "cargo-horizon-mod check reports external Modrinth SHA-512 not found because stevescarts-1.21-1.2.18-neoforge.jar is CurseForge-only and has no pinned [[jar]] url (all local package/manifest/bundle/content checks pass)."
+    "cargo-horizon-mod check reports external Modrinth SHA-512 not found because stevescarts-1.21-1.2.18-neoforge.jar is CurseForge-only and has no pinned [[jar]] url (all local package/manifest/bundle/content checks pass).",
+    "Headless test log emits 3 benign pre-[[jar]] missing-texture lines for stevescarts:block/module_toggler_(top|bot|side) from clean-room activator.json before the [[jar]] asset layer mounts; visual_block_check renders blockactivator cleanly with 0 texture warnings."
   ]
 }

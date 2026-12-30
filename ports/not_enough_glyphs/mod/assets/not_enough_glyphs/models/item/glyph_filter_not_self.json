@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer1": "not_enough_glyphs:item/filter_base",
-    "layer2": "not_enough_glyphs:item/filter_deny"
+    "layer0": "not_enough_glyphs:item/filter_base",
+    "layer1": "not_enough_glyphs:item/filter_deny"
   }
 }

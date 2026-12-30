@@ -1,0 +1,147 @@
+{
+  "port_id": "connectedglass",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-0942c09a7f58/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "connectedglass:borderless_glass",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:borderless_glass_cyan",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:borderless_glass_red_pane",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:clear_glass",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:clear_glass_lime",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:clear_glass_red_pane",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:scratched_glass",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:scratched_glass_cyan",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:scratched_glass_cyan_pane",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:tinted_borderless_glass",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:tinted_borderless_glass_blue",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "connectedglass:tinted_borderless_glass_purple",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/connectedglass_blocks.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/chef_hat/frame: sprite relics:gui/tooltip/frame/chef_hat/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/chorus_staff/frame: sprite relics:gui/tooltip/frame/chorus_staff/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/experience_disperser/frame: sprite relics:gui/tooltip/frame/experience_disperser/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/ghostly_mantle/frame: sprite relics:gui/tooltip/frame/ghostly_mantle/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/glitchy_mantle/frame: sprite relics:gui/tooltip/frame/glitchy_mantle/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/hunting_belt/frame: sprite relics:gui/tooltip/frame/hunting_belt/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/jellyfish_necklace/frame: sprite relics:gui/tooltip/frame/jellyfish_necklace/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/kinetic_belt/frame: sprite relics:gui/tooltip/frame/kinetic_belt/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/leafy_mantle/frame: sprite relics:gui/tooltip/frame/leafy_mantle/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/midnight_mantle/frame: sprite relics:gui/tooltip/frame/midnight_mantle/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/piglin_mask/frame: sprite relics:gui/tooltip/frame/piglin_mask/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/reflective_necklace/frame: sprite relics:gui/tooltip/frame/reflective_necklace/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/rider_flute/frame: sprite relics:gui/tooltip/frame/rider_flute/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/roller_skate/frame: sprite relics:gui/tooltip/frame/roller_skate/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/shield_of_retaliation/frame: sprite relics:gui/tooltip/frame/shield_of_retaliation/frame has invalid frame dimensions",
+    "Horizon: using the missing texture for relics:gui/tooltip/frame/springy_boot/frame: sprite relics:gui/tooltip/frame/springy_boot/frame has invalid frame dimensions"
+  ],
+  "error": null
+}

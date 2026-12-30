@@ -1,6 +1,6 @@
 {
   "mod_id": "cataclysm",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-065217adfc49/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-05a75c5962e1/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,17 +8,17 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='bosses=12' matched=True seen=['Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0']"
+      "detail": "needle='bosses=12' matched=True seen=['Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0']"
     },
     {
       "step": "2:command",
@@ -28,7 +28,7 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='Cataclysm bosses [12]' matched=True seen=['Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0']"
+      "detail": "needle='Cataclysm bosses [12]' matched=True seen=['Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0']"
     },
     {
       "step": "4:command",
@@ -38,7 +38,7 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='burning_arena' matched=True seen=['Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0']"
+      "detail": "needle='burning_arena' matched=True seen=['Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0']"
     },
     {
       "step": "6:command",
@@ -48,7 +48,7 @@
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='sunken_city' matched=True seen=['cataclysm:abyss_eye guides toward cataclysm:sunken_city in minecraft:overworld (The Leviathan).', 'cataclysm:abyss_eye guides toward cataclysm:sunken_city in minecraft:overworld (The Leviathan).', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0']"
+      "detail": "needle='sunken_city' matched=True seen=['cataclysm:abyss_eye guides toward cataclysm:sunken_city in minecraft:overworld (The Leviathan).', 'cataclysm:abyss_eye guides toward cataclysm:sunken_city in minecraft:overworld (The Leviathan).', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0']"
     },
     {
       "step": "8:command",
@@ -58,30 +58,215 @@
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='brontes' matched=True seen=['Mechanical Fusion Anvil [8]: infernal_forge + astrape -> brontes; gauntlet_of_guard + bulwark_of_the_flame -> gauntlet_of_bulwark; gauntlet_of_guard + sandstorm_in_a_bottle -> gauntlet_of_maelstrom; ignitium_chestplate + minecraft:elytra -> ignitium_elytra_chestplate; the_annihilator + ignitium_ingot -> the_immolator; wither_assault_shoulder_weapon + void_core -> void_assault_shoulder_weapon; infernal_forge + void_core -> void_forge; cursed_bow + sandstorm_in_a_bottle -> wrath_of_the_desert | Altar of Amethyst: amethyst_crab_meat -> blessed_amethyst_crab_meat (120t)', 'cataclysm:abyss_eye guides toward cataclysm:sunken_city in minecraft:overworld (The Leviathan).', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=6 tracked_bosses=0 active_blessings=0']"
+      "detail": "needle='brontes' matched=True seen=['Mechanical Fusion Anvil [8]: infernal_forge + astrape -> brontes; gauntlet_of_guard + bulwark_of_the_flame -> gauntlet_of_bulwark; gauntlet_of_guard + sandstorm_in_a_bottle -> gauntlet_of_maelstrom; ignitium_chestplate + minecraft:elytra -> ignitium_elytra_chestplate; the_annihilator + ignitium_ingot -> the_immolator; wither_assault_shoulder_weapon + void_core -> void_assault_shoulder_weapon; infernal_forge + void_core -> void_forge; cursed_bow + sandstorm_in_a_bottle -> wrath_of_the_desert | Altar of Amethyst: amethyst_crab_meat -> blessed_amethyst_crab_meat (120t)', 'cataclysm:abyss_eye guides toward cataclysm:sunken_city in minecraft:overworld (The Leviathan).', 'Ignis (cataclysm:ignis): HP=450 Armor=10 Tough=0 Atk=14 Cap=20/hit DPS=14/20t Range=15 Struct=cataclysm:burning_arena Dim=minecraft:the_nether', 'Cataclysm bosses [12]: netherite_monstrosity (HP 600, dmg 25, cap 25/20dps) | ignis (HP 450, dmg 14, cap 20/14dps) | ancient_remnant (HP 450, dmg 25, cap 21/14dps) | maledictus (HP 420, dmg 13, cap 20/13dps) | the_leviathan (HP 400, dmg 15, cap 20/15dps) | the_harbinger (HP 390, dmg 9, cap 22/14dps) | scylla (HP 390, dmg 18, cap 21/13dps) | ender_guardian (HP 333, dmg 16, cap 22/13dps) | clawdian (HP 225, dmg 16, cap 21/12dps) | amethyst_crab (HP 200, dmg 13, cap 999999/999999dps) | ender_golem (HP 150, dmg 10, cap 999999/999999dps) | ignited_revenant (HP 80, dmg 6, cap 999999/999999dps)', 'Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses=12 weapons=16 effects=12 fusions=8 traps=8 tracked_bosses=0 active_blessings=0']"
     },
     {
       "step": "10:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Cleared your Cataclysm ability cooldowns.\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [item.cataclysm.the_incinerator] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_inventory",
+      "step": "12:assert_inventory",
       "ok": true,
       "detail": "cataclysm:the_incinerator count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"catacl"
     },
     {
-      "step": "12:command",
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.cataclysm.ravenous_fang] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_inventory",
+      "ok": true,
+      "detail": "cataclysm:ravenous_fang count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"catacl"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.cataclysm.abyss_eye] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_inventory",
+      "ok": true,
+      "detail": "cataclysm:abyss_eye count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"catacl"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.cataclysm.void_forge] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_inventory",
+      "ok": true,
+      "detail": "cataclysm:void_forge count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"catacl"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 36 block(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
       "ok": true,
       "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_block",
+      "step": "22:assert_block",
       "ok": true,
       "detail": "{\"block\":\"cataclysm:altar_of_fire\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"cataclysm:altar_of_fire\"}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:sandstone_poison_dart_trap\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"cataclysm:sandstone_poison_dart_trap[facing=south,lit=true]\"}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:sandstone_spear_trap\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"cataclysm:sandstone_spear_trap\"}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:spear_block\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"cataclysm:spear_block\"}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:melting_netherrack\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"cataclysm:melting_netherrack[age=2]\"}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:chiseled_azure_seastone_pillar\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"cataclysm:chiseled_azure_seastone_pillar[facing=north,top=true]\"}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:azure_seastone_mural_cindaria\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"cataclysm:azure_seastone_mural_cindaria[face=floor,facing=east]\"}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:mechanical_fusion_anvil\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"cataclysm:mechanical_fusion_anvil\"}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:azure_seastone_slab\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"cataclysm:azure_seastone_slab[type=double,waterlogged=false]\"}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:void_crystal\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"cataclysm:void_crystal\"}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:pointed_icicle\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"cataclysm:pointed_icicle[thickness=tip,vertical_direction=up,waterlogged=false]\"}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cataclysm:azure_seastone_bricks\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"cataclysm:azure_seastone_bricks\"}"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cataclysm.sandstone_poison_dart_trap] from loot table cataclysm:blocks/sandstone_poison_dart_trap\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_inventory",
+      "ok": true,
+      "detail": "cataclysm:sandstone_poison_dart_trap count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"catacl"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 [block.cataclysm.azure_seastone_slab] from loot table cataclysm:blocks/azure_seastone_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "cataclysm:azure_seastone_slab count=2 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"catacl"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cataclysm.azure_seastone_bricks] from loot table cataclysm:blocks/azure_seastone_bricks\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_inventory",
+      "ok": true,
+      "detail": "cataclysm:azure_seastone_bricks count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"catacl"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: network recipes key: mods=221915 features=54231e packs=f4c1f3 resources=1e95e2 defaults=e89a15 recipes=52b346\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=20e1dd features=77cfa2 packs=31b6c5 resources=0a3130 defaults=e710c9 recipes=286560\nHorizon: the network recipes are built (1328 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.53
+  "log_tail": "Horizon: HUD atlas packing: 4871 images in 4677 places (194 repeats share one)\nHorizon: block models incomplete (assets/excessive_utilities/models/block/dark_ineffable_glass.json); using the missing model\nHorizon: missing block model excessive_utilities:block/dark_ineffable_glass: assets/excessive_utilities/models/block/dark_ineffable_glass.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_8: assets/excessive_utilities/models/block/compressed_cobblestone_8.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_7: assets/excessive_utilities/models/block/compressed_cobblestone_7.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_6: assets/excessive_utilities/models/block/compressed_cobblestone_6.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_5: assets/excessive_utilities/models/block/compressed_cobblestone_5.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_4: assets/excessive_utilities/models/block/compressed_cobblestone_4.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_3: assets/excessive_utilities/models/block/compressed_cobblestone_3.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_2: assets/excessive_utilities/models/block/compressed_cobblestone_2.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_1: assets/excessive_utilities/models/block/compressed_cobblestone_1.json\nHorizon: missing block model aether:block/unstable_obsidian_0: assets/aether/models/block/unstable_obsidian_0.json\nHorizon: missing block model aether:block/treasure_chest: assets/aether/models/block/treasure_chest.json\nHorizon: missing block model aether:block/sentry_stone: assets/aether/models/block/sentry_stone.json\nHorizon: missing block model aether:block/pillar_top_horizontal: assets/aether/models/block/pillar_top_horizontal.json\nHorizon: missing block model aether:block/pillar_top: assets/aether/models/block/pillar_top.json\nHorizon: missing block model aether:block/light_hellfire_stone: assets/aether/models/block/light_hellfire_stone.json\nHorizon: missing block model aether:block/light_angelic_stone: assets/aether/models/block/light_angelic_stone.json\nHorizon: missing block model aether:block/hellfire_stone: assets/aether/models/block/hellfire_stone.json\nHorizon: missing block model aether:block/chest_mimic: assets/aether/models/block/chest_mimic.json\nHorizon: missing block model aether:block/carved_stone: assets/aether/models/block/carved_stone.json\nHorizon: missing block model aether:block/berry_bush_stem: assets/aether/models/block/berry_bush_stem.json\nHorizon: missing block model aether:block/angelic_stone: assets/aether/models/block/angelic_stone.json\nHorizon: using the missing texture for aether:block/construction/aerogel: assets/aether/textures/block/construction/aerogel.png\nHorizon: block sprites: 1412 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.64s\nload items: 0.80s\nHorizon: resources loaded in 0.9s; 51121 block states, 2491 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-cataclysm-595788-15770.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 374.303601ms\nHorizon: live features ready in 444.174562ms\nHorizon: network recipes key: mods=2d9386 features=9697cd packs=1c6f37 resources=3ab045 defaults=1ce65c recipes=cfb19e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=58df70 features=013658 packs=852242 resources=49429d defaults=4c641c recipes=48e082\nHorizon: the network recipes are built (938 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 11.7
 }

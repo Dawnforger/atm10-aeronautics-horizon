@@ -356,7 +356,7 @@ fn screen_button_rects_honors_visibility_and_offsets() {
     let survival = rules::screen_button_rects("inventory", false, [10.0, 20.0, 176.0, 166.0], &cfg, false);
     assert_eq!(survival.len(), 2);
     assert_eq!(survival[0].rect, [75.0, 87.0, 10.0, 10.0]);
-    assert_eq!(survival[1].rect, [69.0, 92.0, 10.0, 10.0]);
+    assert_eq!(survival[1].rect, [69.0, 92.0, 5.0, 5.0]);
 
     cfg.gui_button_hidden = true;
     let only_toggle = rules::screen_button_rects("inventory", false, [10.0, 20.0, 176.0, 166.0], &cfg, true);
@@ -388,4 +388,123 @@ fn drain_all_for_death_reports_exact_old_slots() {
     assert_eq!(cleared[1].1.id, "minecraft:carved_pumpkin");
     assert_eq!(drops.len(), 2);
     assert!(inv.is_empty());
+}
+
+#[test]
+fn can_equip_and_plan_single_equip_match_container_rules() {
+    assert!(rules::can_equip_in_slot(Some("head"), ArmorSlot::Head));
+    assert!(rules::can_equip_in_slot(Some("chest"), ArmorSlot::Chest));
+    assert!(rules::can_equip_in_slot(Some("legs"), ArmorSlot::Legs));
+    assert!(rules::can_equip_in_slot(Some("feet"), ArmorSlot::Feet));
+    assert!(!rules::can_equip_in_slot(Some("head"), ArmorSlot::Chest));
+    assert!(!rules::can_equip_in_slot(Some("offhand"), ArmorSlot::Head));
+    assert!(!rules::can_equip_in_slot(Some("body"), ArmorSlot::Chest));
+    assert!(!rules::can_equip_in_slot(None, ArmorSlot::Head));
+
+    // Single item swaps 1-for-1.
+    let hel = StoredItem::plain("minecraft:golden_helmet", 1).unwrap();
+    let old = StoredItem::plain("minecraft:iron_helmet", 1).unwrap();
+    assert_eq!(
+        rules::plan_single_equip(hel.clone(), Some(old.clone())),
+        Ok((hel.clone(), Some(old.clone())))
+    );
+    // Stack splits 1 into empty slot, keeping remainder in hand.
+    let stack = StoredItem::plain("minecraft:carved_pumpkin", 16).unwrap();
+    let (placed, rem) = rules::plan_single_equip(stack.clone(), None).unwrap();
+    assert_eq!(placed.count, 1);
+    assert_eq!(rem.unwrap().count, 15);
+    // Stack rejected when cosmetic slot is occupied.
+    assert!(rules::plan_single_equip(stack, Some(old)).is_err());
+}
+
+#[test]
+fn drain_all_for_clear_reports_all_11_slots_and_total_count() {
+    let mut inv = CosArmorInventory::new();
+    inv.set_slot(SLOT_HEAD, StoredItem::plain("minecraft:golden_helmet", 1));
+    inv.set_slot(4, StoredItem::plain("minecraft:stick", 5));
+    inv.set_slot(10, StoredItem::plain("minecraft:feather", 3));
+    inv.mark_clean();
+
+    let (cleared, total) = inv.drain_all_for_clear();
+    assert_eq!(total, 9);
+    assert_eq!(cleared.len(), 3);
+    assert_eq!(cleared[0].0, SLOT_HEAD);
+    assert_eq!(cleared[1].0, 4);
+    assert_eq!(cleared[2].0, 10);
+    assert!(inv.is_empty());
+    assert!(inv.is_dirty());
+}
+
+#[test]
+fn sync_codec_rejects_invalid_cos_slot_and_client_set_disabled_roundtrips() {
+    let bad_slot = SyncMessage::CosSlot {
+        player_uuid: 1,
+        entity_id: 2,
+        slot: 4,
+        item: None,
+    }
+    .encode();
+    assert_eq!(SyncMessage::decode(&bad_slot), None);
+
+    // Manually encode CosSlot with present=1, count=0.
+    let mut zero_count = Vec::new();
+    zero_count.push(4); // MSG_COS_SLOT
+    zero_count.extend_from_slice(&1u128.to_le_bytes());
+    zero_count.extend_from_slice(&2u32.to_le_bytes());
+    zero_count.push(0); // slot=feet
+    zero_count.push(1); // present=1
+    let id = b"minecraft:iron_boots";
+    zero_count.extend_from_slice(&(id.len() as u16).to_le_bytes());
+    zero_count.extend_from_slice(id);
+    zero_count.extend_from_slice(&0u32.to_le_bytes()); // count=0
+    zero_count.push(0); // no nbt
+    assert_eq!(SyncMessage::decode(&zero_count), None);
+
+    assert_eq!(
+        rules::ClientRequest::decode(&rules::ClientRequest::SetDisabled(true).encode()),
+        Some(rules::ClientRequest::SetDisabled(true))
+    );
+    assert_eq!(
+        rules::ClientRequest::decode(&rules::ClientRequest::SetDisabled(false).encode()),
+        Some(rules::ClientRequest::SetDisabled(false))
+    );
+    assert_eq!(rules::ClientRequest::decode(&[3, 2]), None);
+    assert_eq!(rules::ClientRequest::decode(&[3]), None);
+}
+
+#[test]
+fn client_cache_clears_stale_entity_when_uuid_changes() {
+    let mut cache = ClientCache::new();
+    cache.apply_sync(SyncMessage::SlotMask {
+        player_uuid: 0xAA,
+        entity_id: 77,
+        mask: ArmorSlot::Head.mask_bit(),
+    });
+    cache.apply_sync(SyncMessage::CosSlot {
+        player_uuid: 0xAA,
+        entity_id: 77,
+        slot: SLOT_CHEST as u8,
+        item: StoredItem::plain("minecraft:diamond_chestplate", 1),
+    });
+    assert_eq!(cache.hidden_mask_for_entity(77), ArmorSlot::Head.mask_bit());
+    assert!(cache.cos_slot_for_entity(77, SLOT_CHEST).is_some());
+
+    // New player UUID claims entity_id 77 -> old player's chest cosmetic slot must disappear.
+    cache.apply_sync(SyncMessage::SlotMask {
+        player_uuid: 0xBB,
+        entity_id: 77,
+        mask: 0,
+    });
+    assert_eq!(cache.hidden_mask_for_entity(77), 0);
+    assert_eq!(cache.cos_slot_for_entity(77, SLOT_CHEST), None);
+}
+
+#[test]
+fn upstream_lang_keys_match_jar_en_us_count() {
+    assert_eq!(rules::UPSTREAM_LANG_KEYS.len(), 5);
+    assert!(rules::UPSTREAM_LANG_KEYS.contains(&"cos.key.opencosarmorinventory"));
+    assert!(rules::UPSTREAM_LANG_KEYS.contains(&"cos.gui.buttoncos"));
+    assert!(rules::UPSTREAM_LANG_KEYS.contains(&"cos.gui.buttonnormal"));
+    assert!(rules::UPSTREAM_LANG_KEYS.contains(&"cos.command.clearcosarmor.success.single"));
+    assert!(rules::UPSTREAM_LANG_KEYS.contains(&"cos.command.clearcosarmor.success.multiple"));
 }

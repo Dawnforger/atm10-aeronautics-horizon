@@ -11,9 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:brown_wool"
-            ]
+            "items": "minecraft:brown_wool"
           }
         ]
       }
@@ -21,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "mcwholidays:bat_sleeping"
+        "recipes": "mcwholidays:bat_sleeping"
       }
     }
   },

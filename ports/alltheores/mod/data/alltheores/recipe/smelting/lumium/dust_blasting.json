@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/lumium"
-  },
+  "ingredient": "#c:dusts/lumium",
   "result": {
     "id": "alltheores:lumium_ingot",
     "count": 1

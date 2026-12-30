@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:raw_materials/zinc"
-  },
+  "ingredient": "#c:raw_materials/zinc",
   "result": {
     "id": "alltheores:zinc_ingot",
     "count": 1

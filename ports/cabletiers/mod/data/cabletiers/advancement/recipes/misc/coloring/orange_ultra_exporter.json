@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/orange_ultra_exporter"
+        "recipes": "cabletiers:coloring/orange_ultra_exporter"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

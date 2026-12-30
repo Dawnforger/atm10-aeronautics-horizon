@@ -238,4 +238,82 @@ mod tests {
         reg.get_mut(b).unwrap().crafting_terminals = 3;
         assert_eq!(reg.total_energy_rate(), 5);
     }
+
+    #[test]
+    fn crafting_job_dependency_state_machine_and_pct() {
+        let mut job = super::rules::CraftingJob {
+            id: 1,
+            output_id: "minecraft:diamond_pickaxe".into(),
+            target_count: 1,
+            crafted_count: 0,
+            status: CraftingJobStatus::Unstarted,
+            progress_ticks: 0,
+            duration_ticks: 40,
+            dependencies: vec!["minecraft:diamond".into()],
+        };
+        assert_eq!(job.completion_pct(), 0);
+        assert!(!job.tick(20));
+        assert_eq!(job.status, CraftingJobStatus::Queueing);
+        assert!(!job.tick(20));
+        assert_eq!(job.status, CraftingJobStatus::PendingDependencies);
+        assert!(!job.tick(20));
+        assert_eq!(job.status, CraftingJobStatus::Crafting);
+        assert!(!job.tick(20));
+        assert_eq!(job.completion_pct(), 50);
+        assert!(job.tick(20));
+        assert_eq!(job.status, CraftingJobStatus::Finished);
+        assert_eq!(job.completion_pct(), 100);
+        assert_eq!(job.crafted_count, 1);
+    }
+
+    #[test]
+    fn flatten_plan_rejects_cycles_and_oversized_trees() {
+        let mut cyc = BTreeMap::new();
+        cyc.insert("a".into(), vec![("b".into(), 1)]);
+        cyc.insert("b".into(), vec![("a".into(), 1)]);
+        assert_eq!(flatten_plan("a", 1, &cyc), Err("recursive_recipe"));
+
+        let mut wide = BTreeMap::new();
+        wide.insert(
+            "root".into(),
+            (0..=config::TERMINAL_STORAGE_MAX_TREE_PLAN_SIZE)
+                .map(|i| (format!("leaf_{i}"), 1))
+                .collect(),
+        );
+        assert_eq!(flatten_plan("root", 1, &wide), Err("plan_too_large"));
+    }
+
+    #[test]
+    fn extract_preserves_craftable_and_cancel_job() {
+        let mut net = NetworkState::new(1);
+        net.deposit_item("minecraft:glass", 4);
+        net.items.get_mut("minecraft:glass").unwrap().craftable = true;
+        assert_eq!(net.extract_item("minecraft:glass", 10), 4);
+        assert!(net.items.contains_key("minecraft:glass"));
+        assert_eq!(net.items.get("minecraft:glass").unwrap().quantity, 0);
+
+        net.deposit_item("minecraft:dirt", 3);
+        assert_eq!(net.extract_item("minecraft:dirt", 3), 3);
+        assert!(!net.items.contains_key("minecraft:dirt"));
+
+        let j1 = net.queue_job("minecraft:glass", 2, 20);
+        assert!(net.cancel_job(j1));
+        assert!(!net.cancel_job(j1));
+        assert!(net.crafting_jobs.is_empty());
+    }
+
+    #[test]
+    fn parse_cycles_and_query_edge_cases() {
+        assert_eq!(SortMode::parse("qty"), Some(SortMode::Quantity));
+        assert_eq!(SortMode::Id.next(), SortMode::Name);
+        assert_eq!(SortOrder::parse("desc"), Some(SortOrder::Descending));
+        assert_eq!(SortOrder::Ascending.flip(), SortOrder::Descending);
+        assert_eq!(CraftingFilter::parse("stored"), Some(CraftingFilter::Storage));
+        assert_eq!(CraftingFilter::parse("unknown"), None);
+
+        let iron = IngredientEntry::item("minecraft:iron_ingot", 1);
+        assert!(IngredientQuery::parse("- @ $ #").matches(&iron));
+        assert!(!IngredientQuery::parse("-@minecraft").matches(&iron));
+        assert!(IngredientQuery::parse("i??n_*").matches(&iron));
+    }
 }

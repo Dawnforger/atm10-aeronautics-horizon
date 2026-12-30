@@ -3,18 +3,20 @@
   "pkg_id": "wirelesschargers",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 80,
-  "tests_summary": "12/12 logic unit tests passed; 7/7 FakeHost SDK tests passed; cargo-horizon-mod build & check passed (portable native-1, 44008 bytes)",
+  "status": "approved",
+  "parity_pct": 86,
+  "declared_blocks": 4,
+  "tests_summary": "16/16 logic, 12/12 FakeHost, 38/38 headless (9.14s, 0 log errors; 4/4 assert_block, 3/3 advancements live, loot give mine dropped 1, charge/mode/highlight live), visual_block_check PASS (4/4 crisp chargers, 0 warnings), texture_audit 100% (4/4 blks/itms, 0 ARR leaks), dist/wirelesschargers.hmod 50,953 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/wirelesschargers.hmod",
+  "hmod_sha256": "fc25edb381a8969bddd3f3b7e4042c68331fb4ebd87f7aa2e5df9388bc909fc5",
   "gaps": [
     "Curios accessory slot charging not available on Horizon 0342a42 (main 0..36, armor 100..=103, and offhand -106 are charged via ITEM_ENERGY)",
     "Custom 3D rotating-ring block entity renderer (ChargerRenderer) and world-space wireframe highlight box overlay are not rendered (state machine and highlight flag are tracked and synced)",
     "Custom client GUI screen (ChargerScreen / EnergyBarWidget / buttons) replaced by right-click status readout, sneak+right-click redstone mode cycling, and /wirelesschargers commands",
     "Runtime TOML config reload (supermartijn642configlib) not wired; exact upstream default values and min/max clamping bounds are implemented in rules::ChargerConfig",
-    "Mined-block energy/redstoneMode NBT item persistence helper is implemented and unit-tested, but block-drop copy-components hook is not yet wired",
-    "WATERLOGGED blockstate property and custom partial VoxelShape collision boxes use minecraft:iron_block full-cube template in horizon/block JSON",
+    "Per Horizon 0342a42 SDK docs, BlockEntityPart::block_entity_collect_components runs on player break, explosion, and Ctrl+Pick Block, but not yet on /setblock destroy, piston, or /loot mine",
+    "WATERLOGGED blockstate property and partial pedestal VoxelShapes (7 collision / 21 outline boxes) remain full-cube so hitboxes match the clean-room cube_bottom_top models",
     "Recipes substitute equivalent vanilla item IDs for c: common tags so crafting works standalone without emitting foreign c namespace files"
   ]
 }

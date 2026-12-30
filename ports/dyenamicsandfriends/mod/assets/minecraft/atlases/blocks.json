@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "entity/comforts/hammock",
+      "prefix": "entity/comforts/hammock/"
+    },
+    {
+      "type": "directory",
+      "source": "entity/comforts/sleeping_bag",
+      "prefix": "entity/comforts/sleeping_bag/"
+    },
+    {
+      "type": "directory",
+      "source": "block/create",
+      "prefix": "block/create/"
+    },
+    {
+      "type": "directory",
+      "source": "block/elevatorid",
+      "prefix": "block/elevatorid/"
+    },
+    {
+      "type": "directory",
+      "source": "block/handcrafted",
+      "prefix": "block/handcrafted/"
+    },
+    {
+      "type": "directory",
+      "source": "block/productivebees",
+      "prefix": "block/productivebees/"
+    },
+    {
+      "type": "directory",
+      "source": "block/regions_unexplored",
+      "prefix": "block/regions_unexplored/"
+    }
+  ]
+}

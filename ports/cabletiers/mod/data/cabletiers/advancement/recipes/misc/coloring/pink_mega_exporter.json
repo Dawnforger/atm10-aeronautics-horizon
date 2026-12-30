@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/pink_mega_exporter"
+        "recipes": "cabletiers:coloring/pink_mega_exporter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,0 +1,18 @@
+{
+  "port_id": "waystonessable",
+  "verdict": "APPROVED",
+  "parity_pct": 66,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Upstream Waystones (`waystones`) native mod API (`WaystonesAPI`, `WaystoneGroup` events, `WaystoneBlockBase`, `WaystoneBlockEntityBase`, `WaystoneSyncManager`) is not yet present in Horizon 0342a42; `/waystonessable activateall` counts 0 activations until Waystones registers its API.",
+    "Upstream Sable (`sable`) native mod API (`SubLevelContainer`, `SubLevelObserver`, `EntityMovementExtension`, `EntityStickExtension`, `PlayerFreezeExtension`, `ClientboundFreezePlayerPacket`) is not yet present in Horizon 0342a42; snapshot persistence, guard state, plot-coordinate helpers, and payload codecs are live standalone.",
+    "Create (`create`) `BlockMovementChecks.registerAttachedCheck` API is not present in Horizon 0342a42; `create_attached_check` is implemented in pure Rust ready to wire.",
+    "Java Mixin bytecode hooks (`SubLevelAssemblyHelperMixin`, `WaystoneBlockBaseMixin`, `WaystoneBlockEntityBaseMixin`, `ClientboundStartTrackingSubLevelPacketMixin`, `ClientboundStopTrackingSubLevelPacketMixin`, `ClientPacketListenerMixin`) are not applicable in Horizon's Rust mod API; their decision logic is implemented in `rules.rs`.",
+    "Group icon sprite `assets/waystones/textures/gui/sprites/groups/sable.png` (16x16 RGBA PNG, MIT) was relocated into `assets/waystonessable/textures/gui/sprites/groups/sable.png` to avoid declaring the foreign `waystones` namespace; 5 NeoForge GameTest template structures under `data/waystonessable/structure/*.gravity.nbt` are intentionally omitted. Upstream jar declares `license = \"MIT\"` in `META-INF/neoforge.mods.toml` without a standalone `LICENSE` file; `NOTICE` is bundled in the `.hmod`.",
+    "`player_changed_dimension` does not expose player coordinates in Horizon 0342a42's hook payload, so it dispatches `SubLevelGuardPayload(INVALID_PLOT_COORDINATE)` only (omits `SableTeleportPayload` to avoid sending a bogus `(0,0,0)` anchor that would call `player.moveTo(0,0,0)` upstream)."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 29/29 headless steps pass (log_errors=[]), idempotently clearing snapshots before/after and covering status, named+UUID snapshot save/list/get/remove/clear, project (feet y=63.500), guard 5s, activateall @p. PERMISSIVE_EXTRACT with NOTICE bundled at zip root (MIT attribution, relocated sable.png, 0 foreign namespaces). 13/13 logic + 5/5 FakeHost SDK tests, PlotGrid/resolve_visible_teleport_pos/menu fallback parity fixes. texture_audit ok=True (0 declared blocks, arr=0); visual check n/a (0 declared blocks)."
+}

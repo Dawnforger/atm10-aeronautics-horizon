@@ -386,4 +386,233 @@ END";
         assert!(cfg.apply_default_on_load());
         assert_eq!(cfg.preferred_editor, rules::BLUEPRINT_EDITOR_ID);
     }
+
+    #[test]
+    fn graph_preserves_insertion_order_and_validates_edge_pins() {
+        let mut g = BlueprintGraph::new("ordered");
+        let n1 = g.add_new_node(NodeType::TimerTrigger, 0.0, 0.0);
+        let n2 = g.add_new_node(NodeType::Input, 240.0, 0.0);
+        let n3 = g.add_new_node(NodeType::Output, 480.0, 0.0);
+
+        // Regression: deterministic_uuid mixes bits, so BTreeMap order != insertion order.
+        assert_eq!(g.node_id_at_index(1).as_deref(), Some(n1.as_str()));
+        assert_eq!(g.node_id_at_index(2).as_deref(), Some(n2.as_str()));
+        assert_eq!(g.node_id_at_index(3).as_deref(), Some(n3.as_str()));
+        assert_eq!(g.index_of(&n1), Some(1));
+        assert_eq!(g.index_of(&n2), Some(2));
+        assert_eq!(g.index_of(&n3), Some(3));
+        assert_eq!(g.node_id_at_index(0), None);
+        assert_eq!(g.node_id_at_index(4), None);
+
+        g.connect(&n1, PinRole::ExecOut, &n2).unwrap();
+        g.connect(&n2, PinRole::ExecOut, &n3).unwrap();
+        let sfml = sfml_gen::generate(&g);
+        let in_pos = sfml.find("INPUT").unwrap();
+        let out_pos = sfml.find("OUTPUT").unwrap();
+        assert!(in_pos < out_pos, "INPUT must precede OUTPUT:\n{sfml}");
+
+        // Replacing an existing node preserves its slot in insertion order.
+        let mut updated = g.node(&n2).unwrap().clone();
+        updated.x = 300.0;
+        g.add_node(updated);
+        assert_eq!(g.node_count(), 3);
+        assert_eq!(g.index_of(&n2), Some(2));
+
+        // Round-trip via JSON preserves insertion order.
+        let json = serde_json::to_string(&g).unwrap();
+        let decoded: BlueprintGraph = serde_json::from_str(&json).unwrap();
+        let order: Vec<&str> = decoded.nodes().map(|n| n.id.as_str()).collect();
+        assert_eq!(order, vec![n1.as_str(), n2.as_str(), n3.as_str()]);
+
+        // from_parts drops edges with pins that do not exist on source/target node types.
+        let bad_edge = rules::BlueprintEdge {
+            from_node: n2.clone(),
+            from_pin: PinRole::TrueOut, // Input has no TrueOut pin
+            to_node: n3.clone(),
+            to_pin: PinRole::ExecIn,
+        };
+        let bad_to_pin = rules::BlueprintEdge {
+            from_node: n2.clone(),
+            from_pin: PinRole::ExecOut,
+            to_node: n1.clone(), // Timer has no ExecIn pin
+            to_pin: PinRole::ExecIn,
+        };
+        let good_edge = rules::BlueprintEdge {
+            from_node: n1.clone(),
+            from_pin: PinRole::ExecOut,
+            to_node: n2.clone(),
+            to_pin: PinRole::ExecIn,
+        };
+        let filtered = BlueprintGraph::from_parts(
+            "f",
+            g.nodes().cloned().collect(),
+            vec![bad_edge, bad_to_pin, good_edge],
+        );
+        assert_eq!(filtered.edge_count(), 1);
+    }
+
+    #[test]
+    fn default_if_node_and_node_summaries_match_upstream() {
+        let def_if = NodeSettings::default_for(NodeType::If);
+        assert_eq!(
+            def_if,
+            NodeSettings::If {
+                condition: String::new(),
+                rows: vec![ConditionRow::default_redstone()],
+                join_or: false,
+                use_text: false,
+            }
+        );
+
+        let empty_rows_if = NodeSettings::If {
+            condition: String::new(),
+            rows: Vec::new(),
+            join_or: false,
+            use_text: false,
+        };
+        assert_eq!(rules::summary_lines(&empty_rows_if), vec!["TRUE"]);
+
+        let empty_text_if = NodeSettings::If {
+            condition: "   ".into(),
+            rows: Vec::new(),
+            join_or: false,
+            use_text: true,
+        };
+        assert_eq!(rules::summary_lines(&empty_text_if), vec!["(no condition)"]);
+
+        let io = NodeSettings::Input(IoSettings {
+            labels: vec!["src".into()],
+            limits: vec![
+                LimitEntry::new(
+                    64,
+                    -1,
+                    vec![
+                        "minecraft:iron_ore".into(),
+                        "minecraft:gold_ore".into(),
+                        "minecraft:copper_ore".into(),
+                    ],
+                ),
+                LimitEntry::new(16, -1, vec!["minecraft:coal".into()]),
+            ],
+            round_robin: RoundRobinMode::ByBlock,
+            sides: vec![IoSide::Top],
+            slots: "0-5".into(),
+            ..IoSettings::default()
+        });
+        assert_eq!(
+            rules::summary_lines(&io),
+            vec![
+                "From: src",
+                "64 minecraft:iron_ore +2 more",
+                "16 minecraft:coal",
+                "Round robin: By block",
+                "Top side",
+                "Slots 0-5",
+            ]
+        );
+    }
+
+    #[test]
+    fn sfml_importer_handles_unparen_tags_complex_expressions_and_keywords() {
+        // Unparenthesized WITH tag must not swallow FROM <label>.
+        let simple_tag = "\
+NAME \"tags\"
+EVERY 20 TICKS DO
+    INPUT 64 WITH #c:ores FROM quarry
+    OUTPUT TO smelter
+END";
+        let res = sfml_import::import_program(simple_tag).unwrap();
+        assert_eq!(res.graph.node_count(), 3);
+        let inp = res.graph.node_id_at_index(2).unwrap();
+        let io = res.graph.node(&inp).unwrap().settings.as_io().unwrap();
+        assert_eq!(io.labels, vec!["quarry"]);
+        assert_eq!(io.limits.len(), 1);
+        assert_eq!(io.limits[0].tag_mode, TagMode::With);
+        assert_eq!(io.limits[0].tags, vec!["c:ores"]);
+
+        // Complex nested WITH tag tree is consumed cleanly, noted, and dropped.
+        let complex_tag = "\
+EVERY 20 TICKS DO
+    INPUT 64 WITH ((#c:ores AND #c:raw_materials) OR #c:ingots) FROM inbox
+    OUTPUT TO vault
+END";
+        let res = sfml_import::import_program(complex_tag).unwrap();
+        assert!(!res.lossless);
+        assert!(res.notes.iter().any(|n| n.contains("WITH")));
+        let inp = res.graph.node_id_at_index(2).unwrap();
+        let io = res.graph.node(&inp).unwrap().settings.as_io().unwrap();
+        assert_eq!(io.labels, vec!["inbox"]);
+        assert!(io.limits[0].tags.is_empty());
+
+        // Parenthesized boolean expression stays in text mode.
+        let paren_if = "\
+EVERY REDSTONE PULSE DO
+    IF (REDSTONE > 0 AND \"INPUT\" HAS >= 1 minecraft:iron_ingot) OR \"TOP\" HAS > 5 THEN
+        OUTPUT TO \"END\"
+    END
+END";
+        let res = sfml_import::import_program(paren_if).unwrap();
+        assert_eq!(res.graph.node_count(), 3);
+        let if_id = res.graph.node_id_at_index(2).unwrap();
+        match &res.graph.node(&if_id).unwrap().settings {
+            NodeSettings::If { use_text, condition, .. } => {
+                assert!(*use_text);
+                assert!(condition.contains("REDSTONE"));
+            }
+            other => panic!("expected If node, got {other:?}"),
+        }
+        let out_id = res.graph.node_id_at_index(3).unwrap();
+        assert_eq!(res.graph.node(&out_id).unwrap().settings.as_io().unwrap().labels, vec!["END"]);
+
+        // Multiple labels on FORGET, SECONDS timer, and EXCEPT clause.
+        let full = "\
+NAME \"misc\"
+EVERY 5 SECONDS DO
+    INPUT 32 minecraft:coal EXCEPT minecraft:charcoal FROM fuel
+    FORGET fuel, ash
+END";
+        let res = sfml_import::import_program(full).unwrap();
+        assert!(res.lossless, "notes: {:?}", res.notes);
+        let t = res.graph.node_id_at_index(1).unwrap();
+        assert_eq!(
+            res.graph.node(&t).unwrap().settings,
+            NodeSettings::Timer {
+                amount: 5,
+                seconds: true,
+                global: false,
+                offset: 0,
+            }
+        );
+        let f = res.graph.node_id_at_index(3).unwrap();
+        assert_eq!(
+            res.graph.node(&f).unwrap().settings,
+            NodeSettings::Forget {
+                labels: vec!["fuel".into(), "ash".into()],
+            }
+        );
+    }
+
+    #[test]
+    fn graph_serde_handles_invalid_and_crlf_payloads_and_slot_edge_cases() {
+        assert!(graph_serde::extract("-- rfm:graph:v1 not-valid-base64!!!").is_none());
+        assert!(graph_serde::extract("-- rfm:graph:v1 ").is_none());
+        assert!(graph_serde::extract("NAME \"plain\"").is_none());
+
+        let mut g = BlueprintGraph::new("crlf");
+        g.add_new_node(NodeType::RedstoneTrigger, 0.0, 0.0);
+        let line = graph_serde::embed(&g).unwrap();
+        let with_crlf = format!("NAME \"crlf\"\r\n{line}\r\n");
+        let extracted = graph_serde::extract(&with_crlf).unwrap();
+        assert_eq!(extracted.name, "crlf");
+        assert_eq!(extracted.node_count(), 1);
+
+        assert!(rules::is_valid_slot_spec("0"));
+        assert!(rules::is_valid_slot_spec("0-5, 8, 10-12"));
+        assert!(!rules::is_valid_slot_spec(""));
+        assert!(!rules::is_valid_slot_spec("0-"));
+        assert!(!rules::is_valid_slot_spec("-5"));
+        assert!(!rules::is_valid_slot_spec("9-2"));
+        assert!(!rules::is_valid_slot_spec("0-2-4"));
+        assert!(!rules::is_valid_slot_spec("abc"));
+    }
 }

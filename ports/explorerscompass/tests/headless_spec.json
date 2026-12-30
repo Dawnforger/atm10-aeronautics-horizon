@@ -26,19 +26,11 @@
     },
     {
       "action": "command",
-      "cmd": "explorerscompass config durability 50"
+      "cmd": "explorerscompass next"
     },
     {
       "action": "assert_message",
-      "contains": "config.durability = 50"
-    },
-    {
-      "action": "command",
-      "cmd": "explorerscompass config durability 0"
-    },
-    {
-      "action": "assert_message",
-      "contains": "config.durability = 0"
+      "contains": "No structure selected yet."
     },
     {
       "action": "command",
@@ -47,6 +39,86 @@
     {
       "action": "assert_message",
       "contains": "config.radius = 5000"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass search minecraft:village_plains"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Village Plains"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config xp 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.xp = 1"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config xp 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.xp = 0"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config teleport false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.teleport = false"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config teleport true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.teleport = true"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config coords false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.coords = false"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config coords true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.coords = true"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config durability 50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.durability = 50"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass repair"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Explorer's Compass repaired."
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config durability 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.durability = 0"
     },
     {
       "action": "command",
@@ -63,11 +135,22 @@
     {
       "action": "assert_message",
       "contains": "Explorer's Compass reset"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass teleport"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No structure has been found yet."
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*explorerscompass",
     "panicked at.*explorerscompass",
-    "unknown item.*explorerscompass"
+    "unknown item.*explorerscompass",
+    "recipes: invalid ingredient",
+    "invalid data file.*explorerscompass",
+    "using the missing texture for explorerscompass:"
   ]
 }

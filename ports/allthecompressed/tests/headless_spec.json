@@ -14,27 +14,103 @@
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 allthecompressed:cobblestone_1x"
+      "cmd": "give @s allthecompressed:coal_block_5x 1"
     },
     {
       "action": "command",
-      "cmd": "setblock ~1 ~ ~2 allthecompressed:oak_log_1x"
+      "cmd": "setblock 0 100 0 allthecompressed:cobblestone_1x"
     },
     {
       "action": "command",
-      "cmd": "setblock ~2 ~ ~2 allthecompressed:sand_1x"
+      "cmd": "setblock 1 100 0 allthecompressed:oak_log_1x"
     },
     {
       "action": "command",
-      "cmd": "setblock ~3 ~ ~2 allthecompressed:flint_block"
+      "cmd": "setblock 2 100 0 allthecompressed:sand_1x"
     },
     {
       "action": "command",
-      "cmd": "setblock ~4 ~ ~2 allthecompressed:allthemodium_block_1x"
+      "cmd": "setblock 3 100 0 allthecompressed:grass_block_1x"
     },
     {
       "action": "command",
-      "cmd": "atc info cobblestone_9x"
+      "cmd": "setblock 4 100 0 allthecompressed:flint_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 allthecompressed:allthemodium_block_1x"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 allthecompressed:xychorium_storage_blue_3x"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 allthecompressed:ancient_log_0_2x"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 allthecompressed:blaze_rod_block_5x"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cobblestone 1x"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Oak Log 1x"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Sand 1x"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Flint Block"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Allthemodium Block 1x"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Blue Xychorium Gem Storage 3x"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 7 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ancient Log 2x"
+    },
+    {
+      "action": "command",
+      "cmd": "atc info allthecompressed:cobblestone_9x"
     },
     {
       "action": "assert_message",
@@ -42,15 +118,35 @@
     },
     {
       "action": "command",
-      "cmd": "atc info blaze_rod_block_5x"
+      "cmd": "atc info allthecompressed:blaze_rod_block_5x"
     },
     {
       "action": "assert_message",
       "contains": "1,417,176,000"
+    },
+    {
+      "action": "command",
+      "cmd": "atc info allthecompressed:flint_block"
+    },
+    {
+      "action": "assert_message",
+      "contains": "base block"
+    },
+    {
+      "action": "command",
+      "cmd": "atc info allthecompressed:coal_block_3x"
+    },
+    {
+      "action": "assert_message",
+      "contains": "11,664,000"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*allthecompressed",
-    "panicked at.*allthecompressed"
+    "panicked at.*allthecompressed",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for allthecompressed:",
+    "unknown item.*allthecompressed:"
   ]
 }

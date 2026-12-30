@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "sophisticatedstorage:pickup_upgrade",
     "sophisticatedstorage:advanced_pickup_upgrade",

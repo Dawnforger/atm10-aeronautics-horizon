@@ -14,11 +14,23 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 trashcans:item_trash_can"
+      "cmd": "setblock 0 100 0 trashcans:item_trash_can"
     },
     {
       "action": "command",
-      "cmd": "trashcans info 0 64 0"
+      "cmd": "setblock 1 100 0 trashcans:liquid_trash_can"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 trashcans:energy_trash_can"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 trashcans:ultimate_trash_can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans info 0 100 0"
     },
     {
       "action": "assert_message",
@@ -26,7 +38,31 @@
     },
     {
       "action": "command",
-      "cmd": "trashcans filter_item 0 64 0 0 minecraft:diamond"
+      "cmd": "trashcans info 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fluid Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans info 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Energy Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans info 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ultimate Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans filter_item 0 100 0 0 minecraft:diamond"
     },
     {
       "action": "assert_message",
@@ -34,7 +70,7 @@
     },
     {
       "action": "command",
-      "cmd": "trashcans filter_item_mode 0 64 0"
+      "cmd": "trashcans filter_item_mode 0 100 0"
     },
     {
       "action": "assert_message",
@@ -42,11 +78,39 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 1 64 0 trashcans:energy_trash_can"
+      "cmd": "trashcans filter_item_clear 0 100 0 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared item filter slot 0"
     },
     {
       "action": "command",
-      "cmd": "trashcans energy_limit 1 64 0 2500"
+      "cmd": "trashcans filter_fluid 1 100 0 0 minecraft:lava"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:lava"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans filter_fluid_mode 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Whitelist"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans filter_fluid_clear 1 100 0 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared fluid filter slot 0"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans energy_limit 2 100 0 2500"
     },
     {
       "action": "assert_message",
@@ -54,11 +118,55 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 2 64 0 trashcans:ultimate_trash_can"
+      "cmd": "trashcans energy_step 2 100 0 500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "3000 FE/t"
     },
     {
       "action": "command",
-      "cmd": "trashcans info 2 64 0"
+      "cmd": "trashcans energy_toggle 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unlimited"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans deleted 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(empty)"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Item Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fluid Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Energy Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
     },
     {
       "action": "assert_message",
@@ -67,12 +175,20 @@
     {
       "action": "command",
       "cmd": "give @s trashcans:liquid_trash_can 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fluid Trash Can"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*trashcans",
     "panicked at.*trashcans",
     "Part is attached twice",
-    "refused"
+    "refused",
+    "recipes: invalid ingredient",
+    "invalid data file.*trashcans",
+    "using the missing texture for trashcans:",
+    "unknown block.*trashcans"
   ]
 }

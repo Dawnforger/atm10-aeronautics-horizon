@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mahoutsukai:item/caliburn"
+    "model": "mahoutsukai:item/caliburn_model"
   }
 }

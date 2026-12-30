@@ -208,4 +208,50 @@ mod tests {
         let unknown = handle_command_text("alltheores ore unobtanium").unwrap();
         assert!(unknown.contains("Unknown AllTheOres ore"));
     }
+
+    #[test]
+    fn creative_tab_universe_is_358_unique_ids_with_23_buckets() {
+        let mut all: Vec<String> = all_solid_blocks().into_iter().map(|b| b.id).collect();
+        all.extend(ORE_HAMMERS.iter().map(|h| h.id.to_string()));
+        all.extend(all_material_item_ids());
+        all.extend(all_molten_fluids().into_iter().map(|f| format!("{}_bucket", f.block_id)));
+        assert_eq!(all.len(), 358);
+        let unique: BTreeSet<&str> = all.iter().map(String::as_str).collect();
+        assert_eq!(unique.len(), 358, "no duplicate creative tab ids");
+        let buckets = all.iter().filter(|i| i.ends_with("_bucket")).count();
+        assert_eq!(buckets, 23);
+        for id in &all {
+            assert!(is_valid_id(id.split_once(':').unwrap().1), "bad id {id}");
+            assert!(id.starts_with("alltheores:"));
+            assert_eq!(id, &id.to_lowercase());
+        }
+    }
+
+    #[test]
+    fn every_processing_stage_exists_for_each_ingot_material() {
+        let items: BTreeSet<String> = all_material_item_ids().into_iter().collect();
+        for m in INGOT_MATERIALS {
+            for stage in ["clump", "shard", "crystal", "ingot", "nugget", "dust", "gear", "plate", "rod"] {
+                let id = format!("alltheores:{}_{stage}", m.name);
+                assert!(items.contains(&id), "missing {id}");
+            }
+            assert!(items.contains(&format!("alltheores:raw_{}", m.name)));
+            assert!(items.contains(&format!("alltheores:dirty_{}_dust", m.name)));
+        }
+        // The Silver Clump the creative tab previously rendered as a missing texture.
+        assert!(items.contains("alltheores:silver_clump"));
+    }
+
+    #[test]
+    fn ore_variants_cover_stone_deepslate_nether_end_other() {
+        let blocks: BTreeSet<String> = all_solid_blocks().into_iter().map(|b| b.id).collect();
+        for spec in all_ore_specs() {
+            for variant in OreVariant::ALL {
+                assert!(blocks.contains(&variant.block_id(spec.name)));
+            }
+        }
+        assert!(blocks.contains("alltheores:other_lead_ore"));
+        assert!(blocks.contains("alltheores:end_zinc_ore"));
+        assert!(blocks.contains("alltheores:raw_iridium_block"));
+    }
 }

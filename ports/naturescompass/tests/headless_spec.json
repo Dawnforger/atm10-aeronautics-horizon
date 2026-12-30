@@ -39,6 +39,14 @@
     },
     {
       "action": "command",
+      "cmd": "naturescompass here"
+    },
+    {
+      "action": "assert_message",
+      "contains": "biome at"
+    },
+    {
+      "action": "command",
       "cmd": "naturescompass search minecraft:plains"
     },
     {
@@ -47,11 +55,27 @@
     },
     {
       "action": "command",
+      "cmd": "naturescompass search_tag minecraft:is_overworld"
+    },
+    {
+      "action": "assert_message",
+      "contains": "is_overworld"
+    },
+    {
+      "action": "command",
       "cmd": "naturescompass status"
     },
     {
       "action": "assert_message",
       "contains": "Status:"
+    },
+    {
+      "action": "command",
+      "cmd": "naturescompass next"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[Nature's Compass]"
     },
     {
       "action": "command",
@@ -64,6 +88,9 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*naturescompass",
-    "panicked at.*naturescompass"
+    "panicked at.*naturescompass",
+    "recipes: invalid ingredient.*naturescompass",
+    "invalid data file.*naturescompass",
+    "using the missing texture for naturescompass:"
   ]
 }

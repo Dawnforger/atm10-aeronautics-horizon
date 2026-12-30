@@ -3,18 +3,18 @@
   "pkg_id": "ftbessentials",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 85,
-  "tests_summary": "12/12 logic unit tests, 6/6 FakeHost SDK tests, cargo-horizon-mod build+check PASS (portable native-1, 39974 bytes, SHA-256 6610200a99094faebf35a8a4f5f5b9cf49fcb63cf33e58149d7cde3c5bb04b7f)",
+  "status": "approved",
+  "parity_pct": 92,
+  "tests_summary": "17/17 logic unit tests, 9/9 FakeHost SDK tests, cargo-horizon-mod build PASS (portable native-1, 46974 bytes, SHA-256 456c8dc5517e3857895149c4257becdf7a315bd82bec59d2327c8758bf00a657); texture_audit ok=True tex=100% arr=0, headless 54/54 passed",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbessentials.hmod",
   "gaps": [
-    "Horizon 0342a42 PlayerRef::open_station requires inventory ItemKey keep-list for stillValid; players with an empty inventory have /crafting, /anvil, /smithing, /stonecutter close on the next tick.",
-    "/invsee opens a 45-slot chest menu snapshot rather than a live bidirectional OtherPlayerInventory.",
-    "/kit create_from_block_inv and /kit put_in_block_inv are not yet implemented.",
+    "Horizon 0342a42 PlayerRef::open_station requires inventory ItemKey keep-list for stillValid; players with an empty inventory have /crafting, /anvil, /smithing, /stonecutter (and /open variants) close on the next tick.",
+    "/invsee opens a read-only 45-slot chest menu snapshot rather than a live bidirectional OtherPlayerInventory (Horizon menu_clicked does not mutate cursor stacks).",
     "Optional FTBRanks, LuckPerms, FTB Team Bases, and FTBLibrary sidebar button integrations are omitted; op level 2 is used for admin/permission checks.",
-    "/leaderboard currently aggregates online players' statistics rather than offline player stats.",
-    "Runtime config file editing/reload (SNBT/TOML) is not yet loaded; upstream FTBEConfig defaults are built in.",
-    "ARR_USE_JAR: upstream lang files and sidebar_buttons/trash_can.json are intentionally excluded; clean-room English literals are emitted directly."
+    "/leaderboard aggregates online players' statistics rather than offline player stat files.",
+    "/tp_offline supports name lookup (<player:word> [pos:vec3]); upstream id <uuid> subcommand and tpo alias are omitted to avoid Brigadier literal/word ambiguity.",
+    "Runtime config uses clean-room key=value config.toml in world_data_files() (reloaded via /ftbessentials reload) rather than upstream FTBLibrary SNBT format.",
+    "ARR_USE_JAR: upstream lang files and sidebar_buttons/trash_can.json are intentionally excluded from mod/assets/ and layered via [[jar]] with exact SHA-512; cargo-horizon-mod check reports 'not found by SHA-512' online (CurseForge-only jar is staged locally in ~/.local/share/horizon/jars/)."
   ]
 }

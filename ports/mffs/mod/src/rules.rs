@@ -1589,17 +1589,26 @@ impl FrequencyGrid {
         perm: FieldPermission,
         is_op: bool,
     ) -> bool {
-        // Check active interdiction matrices enforcing block_access / block_alter.
+        // Check active interdiction matrices enforcing block/defense/confiscation rules.
         for ((dim, ipos), istate) in &self.interdictions {
             if dim != dimension || !istate.active {
                 continue;
             }
-            let enforces = match perm {
-                FieldPermission::UseBlocks => istate.modules.has(ModuleType::BlockAccess),
-                FieldPermission::PlaceBlocks => istate.modules.has(ModuleType::BlockAlter),
-                _ => false,
+            let range = match perm {
+                FieldPermission::UseBlocks if istate.modules.has(ModuleType::BlockAccess) => {
+                    Some(istate.action_range())
+                }
+                FieldPermission::PlaceBlocks if istate.modules.has(ModuleType::BlockAlter) => {
+                    Some(istate.action_range())
+                }
+                FieldPermission::BypassDefense => Some(istate.warning_range()),
+                FieldPermission::BypassConfiscation => Some(istate.action_range()),
+                _ => None,
             };
-            if !enforces || !within_range(*ipos, pos, istate.action_range()) {
+            let Some(r) = range else {
+                continue;
+            };
+            if !within_range(*ipos, pos, r) {
                 continue;
             }
             let mut granted = false;

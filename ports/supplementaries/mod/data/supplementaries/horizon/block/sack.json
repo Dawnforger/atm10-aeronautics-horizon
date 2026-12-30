@@ -7,5 +7,17 @@
     "sounds": "minecraft:white_wool",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "open": {
+      "type": "enum",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  },
+  "default_state": {
+    "open": "false"
   }
 }

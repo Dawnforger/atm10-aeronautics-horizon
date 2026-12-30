@@ -3,16 +3,18 @@
   "pkg_id": "akashictome",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
+  "status": "approved",
   "parity_pct": 90,
-  "tests_summary": "11/11 logic tests, 4/4 FakeHost SDK tests, cargo-horizon-mod build+check PASS (portable native-1, 35177 bytes, jar sha512 verified)",
+  "tests_summary": "18/18 logic tests, 7/7 FakeHost SDK tests, 17/17 headless (5.53s, 0 log errors), texture_audit 100% (0 blocks, 1/1 item, 0 ARR leaks), dist/akashictome.hmod 39,613 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/akashictome.hmod",
   "gaps": [
     "Java IModdedBook marker interface has no cross-mod Horizon Rust equivalent (covered via ConfigHandler default whitelisted_items and whitelisted_names).",
-    "TomeScreen 3D rotating BookModel animation replaced by a clean-room 2D centered book picker grid via mod_screen_open + DrawContext.",
-    "ConfigHandler uses exact upstream defaults in rules::Config; runtime TOML/mod-settings file override not yet wired.",
-    "Tooltip mod group headers use title-cased mod namespaces because ModList display names are not exposed via Host.",
-    "Headless live test pending orchestrator wave-level native-build (tests/headless_spec.json ready)."
+    "TomeScreen 3D rotating BookModel animation replaced by a clean-room 2D centered book picker grid via mod_screen_open + DrawContext; hide_book_render setting is registered in Options > Mods but has no 3D book model to toggle.",
+    "Server ConfigHandler options (all_items, whitelisted_items, whitelisted_names, blacklisted_mods, blacklisted_items, mod_aliases) use exact upstream defaults in rules::Config; runtime TOML file override not yet wired.",
+    "Tooltip and picker mod headers use title-cased mod namespaces because ModList display names are not exposed via Host.",
+    "data/akashictome/recipe/tome.json uses minecraft:bookshelf directly because #c:bookshelves is undefined in standalone Horizon 26.4.1.",
+    "AkashicTomeClient TOOLS_AND_UTILITIES creative tab placement is not wired (no creative-tab hook exposed in SDK 0342a42).",
+    "Expanded 16-step headless_spec.json (covering all 6 commands including attach <item:id> colon parsing) pending @verifier live run."
   ]
 }

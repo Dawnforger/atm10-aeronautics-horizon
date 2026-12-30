@@ -366,5 +366,242 @@ mod tests {
 
         // Different pixels when count labels are enabled
         assert_ne!(png_no_count, png_with_count);
+
+        // Verify CRC32 of every PNG chunk
+        let mut pos = 8usize;
+        let mut saw_iend = false;
+        while pos < png_no_count.len() {
+            let len = u32::from_be_bytes(png_no_count[pos..pos + 4].try_into().unwrap()) as usize;
+            let ctype = &png_no_count[pos + 4..pos + 8];
+            let data = &png_no_count[pos + 8..pos + 8 + len];
+            let stored_crc = u32::from_be_bytes(
+                png_no_count[pos + 8 + len..pos + 12 + len].try_into().unwrap(),
+            );
+            let mut crc = 0xFFFF_FFFFu32;
+            for &b in ctype.iter().chain(data.iter()) {
+                crc ^= u32::from(b);
+                for _ in 0..8 {
+                    let mask = (crc & 1).wrapping_neg();
+                    crc = (crc >> 1) ^ (0xEDB8_8320 & mask);
+                }
+            }
+            assert_eq!(!crc, stored_crc, "CRC mismatch on chunk {:?}", std::str::from_utf8(ctype));
+            if ctype == b"IEND" {
+                saw_iend = true;
+            }
+            pos += 12 + len;
+        }
+        assert!(saw_iend);
+    }
+
+    #[test]
+    fn wire_codec_rejects_overlong_varint_and_varlong_without_panicking() {
+        // 6-byte continuation VarInt in string length field must return VarIntTooLong (not panic)
+        let mut bad_varint = vec![0u8]; // StackKind::Item
+        bad_varint.extend_from_slice(&[0x80, 0x80, 0x80, 0x80, 0x80, 0x01]);
+        assert_eq!(RecipeHelper::decode(&bad_varint), Err(WireError::VarIntTooLong));
+
+        // 11-byte continuation VarLong in stack amount field must return VarIntTooLong (not panic)
+        let mut bad_varlong = vec![0u8, 1u8, b'a']; // Item, id len=1, "a"
+        bad_varlong.extend_from_slice(&[0x80; 10]);
+        bad_varlong.push(0x01);
+        assert_eq!(RecipeHelper::decode(&bad_varlong), Err(WireError::VarIntTooLong));
+
+        // Negative string length
+        let mut neg_len = vec![0u8];
+        neg_len.extend_from_slice(&[0xFF, 0xFF, 0xFF, 0xFF, 0x0F]); // -1 as VarInt
+        assert_eq!(RecipeHelper::decode(&neg_len), Err(WireError::NegativeLength(-1)));
+
+        // Invalid UTF-8 in stack id
+        let bad_utf8 = vec![0u8, 2u8, 0xFF, 0xFE, 1u8];
+        assert_eq!(RecipeHelper::decode(&bad_utf8), Err(WireError::InvalidUtf8));
+    }
+
+    #[test]
+    fn cyclic_plan_root_tooltip_does_not_misclassify_child_as_root() {
+        let plan = CraftingPlan {
+            recipes: RecipeHelper {
+                output: GenericStack::item("mod:loop_a", 1),
+                recipes: vec![
+                    PatternRecipe {
+                        inputs: vec![GenericStack::item("mod:loop_b", 1)],
+                        outputs: vec![GenericStack::item("mod:loop_a", 1)],
+                        times: 1,
+                    },
+                    PatternRecipe {
+                        inputs: vec![GenericStack::item("mod:loop_a", 1)],
+                        outputs: vec![GenericStack::item("mod:loop_b", 1)],
+                        times: 1,
+                    },
+                ],
+            },
+            entries: vec![
+                PlanSummaryEntry {
+                    what: StackKey::item("mod:loop_a"),
+                    missing_amount: 0,
+                    stored_amount: 0,
+                    craft_amount: 1,
+                },
+                PlanSummaryEntry {
+                    what: StackKey::item("mod:loop_b"),
+                    missing_amount: 0,
+                    stored_amount: 0,
+                    craft_amount: 1,
+                },
+            ],
+        };
+        let mgr = CraftingTreeBuilder::build(&plan, false, true).unwrap();
+        let root_id = mgr.root.unwrap();
+        let root_key = &plan.recipes.output.what;
+        let root_tip = node_tooltip_lines(&mgr, root_id, root_key);
+        assert_eq!(root_tip, vec!["mod:loop_a", "Output: 1"]);
+
+        // Descendant with the same item id must NOT be formatted as Root
+        let child_loop_a = mgr
+            .nodes
+            .iter()
+            .find(|n| n.id != root_id && n.stack.what.id == "mod:loop_a")
+            .unwrap();
+        let child_tip = node_tooltip_lines(&mgr, child_loop_a.id, root_key);
+        assert!(
+            child_tip.iter().any(|l| l.starts_with("Use:") || l.starts_with("Need:")),
+            "expected non-root tooltip for cyclic descendant, got {child_tip:?}"
+        );
+    }
+
+    #[test]
+    fn compact_and_loose_layouts_never_overlap_on_wide_tree() {
+        let plan = CraftingPlan {
+            recipes: RecipeHelper {
+                output: GenericStack::item("mod:root", 1),
+                recipes: vec![
+                    PatternRecipe {
+                        inputs: vec![
+                            GenericStack::item("mod:a", 1),
+                            GenericStack::item("mod:b", 1),
+                            GenericStack::item("mod:c", 1),
+                        ],
+                        outputs: vec![GenericStack::item("mod:root", 1)],
+                        times: 1,
+                    },
+                    PatternRecipe {
+                        inputs: vec![
+                            GenericStack::item("mod:a1", 1),
+                            GenericStack::item("mod:a2", 1),
+                        ],
+                        outputs: vec![GenericStack::item("mod:a", 1)],
+                        times: 1,
+                    },
+                    PatternRecipe {
+                        inputs: vec![
+                            GenericStack::item("mod:b1", 1),
+                            GenericStack::item("mod:b2", 1),
+                        ],
+                        outputs: vec![GenericStack::item("mod:b", 1)],
+                        times: 1,
+                    },
+                ],
+            },
+            entries: vec![PlanSummaryEntry {
+                what: StackKey::item("mod:root"),
+                missing_amount: 0,
+                stored_amount: 0,
+                craft_amount: 1,
+            }],
+        };
+
+        for compact in [false, true] {
+            let mgr = CraftingTreeBuilder::build(&plan, false, compact).unwrap();
+            assert_eq!(mgr.total_nodes(), 8);
+            let mut seen = std::collections::BTreeSet::new();
+            for (&pt, val) in &mgr.map {
+                if let Some(id) = val {
+                    assert!(seen.insert(id), "duplicate node {id} at {pt:?} (compact={compact})");
+                    assert_eq!(mgr.nodes[*id].point, pt);
+                }
+            }
+            assert_eq!(seen.len(), 8);
+        }
+    }
+
+    #[test]
+    fn shared_leaf_missing_amount_is_split_across_branches() {
+        // Two sibling crafts both consume 3 raw_iron (6 total), plan reports 4 missing
+        let plan = CraftingPlan {
+            recipes: RecipeHelper {
+                output: GenericStack::item("mod:bundle", 1),
+                recipes: vec![
+                    PatternRecipe {
+                        inputs: vec![
+                            GenericStack::item("mod:part_a", 1),
+                            GenericStack::item("mod:part_b", 1),
+                        ],
+                        outputs: vec![GenericStack::item("mod:bundle", 1)],
+                        times: 1,
+                    },
+                    PatternRecipe {
+                        inputs: vec![GenericStack::item("minecraft:raw_iron", 3)],
+                        outputs: vec![GenericStack::item("mod:part_a", 1)],
+                        times: 1,
+                    },
+                    PatternRecipe {
+                        inputs: vec![GenericStack::item("minecraft:raw_iron", 3)],
+                        outputs: vec![GenericStack::item("mod:part_b", 1)],
+                        times: 1,
+                    },
+                ],
+            },
+            entries: vec![
+                PlanSummaryEntry {
+                    what: StackKey::item("mod:bundle"),
+                    missing_amount: 0,
+                    stored_amount: 0,
+                    craft_amount: 1,
+                },
+                PlanSummaryEntry {
+                    what: StackKey::item("mod:part_a"),
+                    missing_amount: 0,
+                    stored_amount: 0,
+                    craft_amount: 1,
+                },
+                PlanSummaryEntry {
+                    what: StackKey::item("mod:part_b"),
+                    missing_amount: 0,
+                    stored_amount: 0,
+                    craft_amount: 1,
+                },
+                PlanSummaryEntry {
+                    what: StackKey::item("minecraft:raw_iron"),
+                    missing_amount: 4,
+                    stored_amount: 2,
+                    craft_amount: 0,
+                },
+            ],
+        };
+        let mgr = CraftingTreeBuilder::build(&plan, false, true).unwrap();
+        let leaves: Vec<_> = mgr
+            .nodes
+            .iter()
+            .filter(|n| n.stack.what.id == "minecraft:raw_iron")
+            .collect();
+        assert_eq!(leaves.len(), 2);
+        assert_eq!(leaves[0].amount_helper.missing_amount, 3);
+        assert_eq!(leaves[0].amount_helper.stored_amount, 0);
+        assert_eq!(leaves[1].amount_helper.missing_amount, 1);
+        assert_eq!(leaves[1].amount_helper.stored_amount, 2);
+    }
+
+    #[test]
+    fn empty_tree_png_renders_safe_minimum_dimensions() {
+        let mut plan = sample_plan();
+        for e in &mut plan.entries {
+            e.missing_amount = 0;
+        }
+        let mgr = CraftingTreeBuilder::build(&plan, true, false).unwrap();
+        let png = render_tree_png(&mgr, true);
+        assert_eq!(&png[..8], &[137, 80, 78, 71, 13, 10, 26, 10]);
+        let w = u32::from_be_bytes(png[16..20].try_into().unwrap());
+        let h = u32::from_be_bytes(png[20..24].try_into().unwrap());
+        assert_eq!((w, h), (130, 130));
     }
 }

@@ -12,5 +12,8 @@
     "snap_engaged": {
       "type": "boolean"
     }
+  },
+  "default_state": {
+    "snap_engaged": "false"
   }
 }

@@ -3,13 +3,13 @@
   "category": "misc",
   "pattern": [
     "GHG",
-    "SRS",
+    "IRI",
     "GHG"
   ],
   "key": {
     "G": "#c:nuggets/gold",
-    "H": "minecraft:iron_helmet",
-    "S": "minecraft:golden_helmet",
+    "H": "minecraft:golden_helmet",
+    "I": "minecraft:iron_helmet",
     "R": "#c:dusts/redstone"
   },
   "result": {

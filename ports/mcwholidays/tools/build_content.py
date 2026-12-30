@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import json
 import shutil
+import struct
 import sys
 import zipfile
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
@@ -165,24 +167,196 @@ def convert_recipe_26(obj: dict) -> dict:
     return out
 
 
-def convert_loot_node(node: object) -> object:
-    """Recursively normalize loot table nodes/conditions for Horizon 26.4.1."""
-    if isinstance(node, list):
-        return [convert_loot_node(x) for x in node]
-    if not isinstance(node, dict):
-        return node
-    out = {}
-    for k, v in node.items():
+def _png_chunk(tag: bytes, data: bytes) -> bytes:
+    crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+
+
+def write_cleanroom_ornaments_placeholder() -> None:
+    """Write a clean-room 16x16 RGBA placeholder for `mcwholidays:block/ornaments`.
+
+    Upstream's 4 `block/parent/ornament_*garland*` parent models reference a stale
+    `mcwholidays:block/ornaments` texture that does not exist anywhere in the jar.
+    All 32 child ornament garland models override keys `1` and `particle` with their
+    actual jar textures (`blue_ornaments`, `golden_ornaments`, `red_ornaments`,
+    `silver_ornaments`, `spruce_leaves`, `snowy_spruce_leaves`). Writing this clean-room
+    synthesized PNG eliminates missing-texture warnings for the 4 parent templates
+    without copying any upstream bytes.
+    """
+    w, h = 16, 16
+    rows = bytearray()
+    for y in range(h):
+        rows.append(0)  # filter type None
+        for x in range(w):
+            dx = x - 7.5
+            dy = y - 7.5
+            d2 = dx * dx + dy * dy
+            if d2 <= 22.0:
+                # Festive red bauble with simple specular highlight
+                if (x in (5, 6)) and (y in (5, 6)):
+                    rows.extend((255, 220, 220, 255))
+                elif (x + y) % 5 == 0:
+                    rows.extend((235, 195, 70, 255))
+                else:
+                    rows.extend((195, 38, 38, 255))
+            elif y in (1, 2) and 6 <= x <= 9:
+                rows.extend((215, 180, 65, 255))
+            else:
+                rows.extend((0, 0, 0, 0))
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + _png_chunk(b"IHDR", ihdr) + _png_chunk(b"IDAT", zlib.compress(bytes(rows))) + _png_chunk(b"IEND", b"")
+    dest = MOD_DIR / "assets" / "mcwholidays" / "textures" / "block" / "ornaments.png"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(png)
+
+
+def convert_loot_condition_26(cond: object) -> object:
+    """Convert a 1.21.1 loot condition object to Horizon 26.4.1 schema."""
+    if not isinstance(cond, dict):
+        return cond
+    cname = cond.get("condition")
+    if isinstance(cname, str):
+        if cname in ("minecraft:block_state_property", "block_state_property"):
+            out: dict = {"type": "minecraft:match_block"}
+            if "block" in cond:
+                out["blocks"] = cond["block"]
+            elif "blocks" in cond:
+                out["blocks"] = cond["blocks"]
+            if "properties" in cond:
+                out["state"] = cond["properties"]
+            elif "state" in cond:
+                out["state"] = cond["state"]
+            return out
+        if cname == "minecraft:inverted":
+            term = cond.get("term")
+            if (
+                isinstance(term, dict)
+                and term.get("condition") == "minecraft:match_tool"
+                and "silk_touch" in json.dumps(term)
+            ):
+                return {"type": "minecraft:inverted", "term": "minecraft:tool/can_silk_touch"}
+            return {"type": "minecraft:inverted", "term": convert_loot_condition_26(term)}
+        out = {"type": cname}
+        for k, v in cond.items():
+            if k in ("condition", "neoforge:conditions", "forge:conditions"):
+                continue
+            out[k] = v
+        return out
+    return cond
+
+
+def convert_loot_modifier_26(func: object) -> object:
+    """Convert a 1.21.1 loot item function object to Horizon 26.4.1 modifier schema."""
+    if not isinstance(func, dict):
+        return func
+    fname = func.get("function")
+    if isinstance(fname, str):
+        out: dict = {"type": fname}
+        for k, v in func.items():
+            if k in ("function", "add", "neoforge:conditions", "forge:conditions"):
+                continue
+            if k == "count" and isinstance(v, float) and v.is_integer():
+                out[k] = int(v)
+            else:
+                out[k] = v
+        return out
+    return func
+
+
+def convert_loot_entry_26(entry: object) -> object:
+    """Convert a 1.21.1 loot entry (recursing into alternatives/children) to Horizon 26.4.1."""
+    if not isinstance(entry, dict):
+        return entry
+    out: dict = {}
+    for k, v in entry.items():
         if k in ("neoforge:conditions", "forge:conditions"):
             continue
-        out[k] = convert_loot_node(v)
-    cond = out.get("condition")
-    if isinstance(cond, str) and cond in ("minecraft:block_state_property", "block_state_property"):
-        out["condition"] = "minecraft:match_block"
-        if "block" in out and "blocks" not in out:
-            out["blocks"] = out.pop("block")
-        if "properties" in out and "state" not in out:
-            out["state"] = out.pop("properties")
+        if k == "conditions" and isinstance(v, list):
+            if len(v) == 1:
+                out["condition"] = convert_loot_condition_26(v[0])
+            elif len(v) > 1:
+                out["condition"] = {"type": "minecraft:all_of", "terms": [convert_loot_condition_26(c) for c in v]}
+        elif k == "functions" and isinstance(v, list):
+            mods = [convert_loot_modifier_26(f) for f in v]
+            out["modifier"] = mods[0] if len(mods) == 1 else mods
+        elif k == "children" and isinstance(v, list):
+            out["children"] = [convert_loot_entry_26(c) for c in v]
+        else:
+            out[k] = v
+    return out
+
+
+def convert_loot_table_26(obj: dict) -> dict:
+    """Normalize a 1.21.1 loot table to Horizon 26.4.1 schema."""
+    out: dict = {}
+    for k, v in obj.items():
+        if k in ("neoforge:conditions", "forge:conditions"):
+            continue
+        if k == "pools" and isinstance(v, list):
+            pools = []
+            for p in v:
+                if not isinstance(p, dict):
+                    continue
+                np: dict = {}
+                for pk, pv in p.items():
+                    if pk in ("bonus_rolls", "neoforge:conditions", "forge:conditions"):
+                        continue
+                    if pk == "rolls":
+                        np["rolls"] = int(pv) if isinstance(pv, float) and pv.is_integer() else pv
+                    elif pk == "conditions" and isinstance(pv, list):
+                        if len(pv) == 1:
+                            np["condition"] = convert_loot_condition_26(pv[0])
+                        elif len(pv) > 1:
+                            np["condition"] = {"type": "minecraft:all_of", "terms": [convert_loot_condition_26(c) for c in pv]}
+                    elif pk == "entries" and isinstance(pv, list):
+                        np["entries"] = [convert_loot_entry_26(e) for e in pv]
+                    else:
+                        np[pk] = pv
+                pools.append(np)
+            out["pools"] = pools
+        elif k == "random_sequence" and v == "minecraft:blocks/snow":
+            out[k] = "mcwholidays:blocks/unmeltable_snow"
+        else:
+            out[k] = v
+    return out
+
+
+def convert_advancement_26(obj: dict) -> dict:
+    """Normalize a 1.21.1 recipe advancement to Horizon 26.4.1 schema.
+
+    - `criteria.*.conditions.items[i].items`: single-element list -> flat string.
+    - `criteria.*.conditions.recipe`: singular key -> plural `recipes`.
+    """
+    out = cc.strip_neoforge_conditions(obj)
+    criteria = out.get("criteria")
+    if isinstance(criteria, dict):
+        new_crit: dict = {}
+        for cname, cval in criteria.items():
+            if not isinstance(cval, dict):
+                new_crit[cname] = cval
+                continue
+            nc = dict(cval)
+            cond = nc.get("conditions")
+            if isinstance(cond, dict):
+                ncond = dict(cond)
+                if "recipe" in ncond and "recipes" not in ncond:
+                    ncond["recipes"] = ncond.pop("recipe")
+                items = ncond.get("items")
+                if isinstance(items, list):
+                    nitems = []
+                    for it in items:
+                        if isinstance(it, dict):
+                            nit = dict(it)
+                            inner = nit.get("items")
+                            if isinstance(inner, list) and len(inner) == 1 and isinstance(inner[0], str):
+                                nit["items"] = inner[0]
+                            nitems.append(nit)
+                        else:
+                            nitems.append(it)
+                    ncond["items"] = nitems
+                nc["conditions"] = ncond
+            new_crit[cname] = nc
+        out["criteria"] = new_crit
     return out
 
 
@@ -209,6 +383,7 @@ def main() -> None:
     items_dir = MOD_DIR / "assets" / "mcwholidays" / "items"
     if items_dir.exists():
         shutil.rmtree(items_dir)
+    write_cleanroom_ornaments_placeholder()
 
     # 1. Clean-room block declarations (334 blocks) + item model pointers (335 items).
     for name, info in sorted(blocks.items()):
@@ -269,11 +444,11 @@ def main() -> None:
                 counts["recipe"] += 1
             elif name.startswith("data/mcwholidays/loot_table/"):
                 obj = json.loads(z.read(name).decode("utf-8"))
-                cc.write_json(MOD_DIR / name, convert_loot_node(obj))
+                cc.write_json(MOD_DIR / name, convert_loot_table_26(obj))
                 counts["loot_table"] += 1
             elif name.startswith("data/mcwholidays/advancement/"):
                 obj = json.loads(z.read(name).decode("utf-8"))
-                cc.write_json(MOD_DIR / name, convert_loot_node(obj))
+                cc.write_json(MOD_DIR / name, convert_advancement_26(obj))
                 counts["advancement"] += 1
             elif name.startswith("data/minecraft/tags/"):
                 obj = json.loads(z.read(name).decode("utf-8"))

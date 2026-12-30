@@ -1,0 +1,19 @@
+{
+  "port_id": "mysticalautomation",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Soft dependencies mysticalagriculture and mysticalagradditions are not yet ported: 7 machine crafting recipes, inferium_seeds_tier_0..6 farmer recipes (all 14 gated cleanly in src/optional_data.rs via Hooks::data_pack_files), Infuser essence/crystal items, machine upgrade items, and Infusion/Awakening/Enchanter recipe tables await those ports.",
+    "assets/mysticalagriculture/patchouli_books/ guide entries are excluded to avoid claiming mysticalagriculture's namespace; Patchouli is not present in Horizon.",
+    "Fake ghost recipe filter grids (SetFakeRecipeSlotPayload, ReloadIngredientCachePayload) and JEI/CraftTweaker integrations are not yet ported; Crafter/Altarnators/Enchanternator match directly from real input slots instead of separate ghost templates.",
+    "Horizon 0342a42 registers ModEnergyBuffer.capacity statically (80,000 FE) per block type rather than dynamically per block entity instance on upgrade tier change; internal EnergyBuffer tracks upgraded capacity in NBT ('Energy').",
+    "Infuser input slot limit uses vanilla stack max (64) rather than upstream's 512, and Infuser/Farmer default SelectedIndex=5 / SelectedLevel=1 on fresh NBT for standalone usability (upstream Java defaults int fields to 0 until clicked).",
+    "Farmer progresses total op_time * stages ticks (wrapping stage_progress per stage) rather than reproducing upstream FarmerTileEntity's quirk where stageProgress counts to op_time * stages before progress counts an additional op_time ticks.",
+    "InfusionAltarnator, AwakeningAltarnator, and Enchanternator detect soft-dep recipe presence but do not yet consume/output mysticalagriculture custom recipe JSON schemas."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT, LICENSE+NOTICE bundled). Verified dist/mysticalautomation.hmod (99,245 B, 109 entries, SHA-256 4ac7cd40af41ea889ff869c9f2298db4d90802c824f87e3a3742488eae4b39e4, 7 declared blocks, 7 menus, 7 items, texture_audit 100% ok=True arr=0, STATIC_OK #219). Live wave_verify.py passed 41/41 steps in 13.24s with 0 log_errors: status (7 machines, 10 vanilla farmer recipes), recipes, machines, config (mysticalautomation-common.toml), info farmer (op_time=800t), setblock + assert_block on all 7 machines, and 7/7 loot give mine + assert_inventory min=1. Visual check PASS 7/7 across mysticalautomation_blocks.png (casings) and mysticalautomation_fronts.png (facing=south front faces with status lights & louvers), 0 texture warnings."
+}

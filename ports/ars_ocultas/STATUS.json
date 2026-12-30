@@ -3,18 +3,17 @@
   "pkg_id": "ars_ocultas",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 75,
-  "tests_summary": "11/11 logic tests, 4/4 FakeHost SDK tests, 0 warnings, .hmod built & verified (jar ars_ocultas 2.6.2 SHA-512 verified, 34448 bytes)",
+  "status": "approved",
+  "parity_pct": 80,
+  "declared_blocks": 1,
+  "tests_summary": "13/13 logic tests, 6/6 FakeHost SDK tests, 0 warnings, texture_audit tex=100% ok=True blk=1/1 itm=1/1 arr=0, .hmod built & verified (35141 bytes, SHA-256 92ea0734ddcaa5b3bc6147460420917126d0f027c8615b21cbb3332814c7687e, jar ars_ocultas 2.6.2 SHA-512 verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_ocultas.hmod",
   "gaps": [
-    "Cross-mod Ars Nouveau API gap: MobJarTile, JarBehaviorRegistry, and SourceUtil are not exposed by Horizon 0342a42; SpiritJarBehaviour (40t item pickup, SpiritMenuWrapper/SpiritScreenWrapper, adjacent push on Crusher/Smelter/Crystallizer/Trader events), live mob pickup/placement into jars, and actual Source draining await an Ars Nouveau native API.",
+    "Cross-mod Ars Nouveau API gap: MobJarTile, JarBehaviorRegistry, and SourceUtil are not exposed by Horizon 0342a42; SpiritJarBehaviour (40t item pickup, SpiritMenuWrapper/SpiritScreenWrapper, adjacent push on Crusher/Smelter/Crystallizer/Trader events), live mob pickup/placement into jars, fragile gem shatter sound on success, and actual Source draining await an Ars Nouveau native API.",
     "Cross-mod Occultism API gap: GoldenSacrificialBowlBlockEntity.notifySacrifice/notifyItemUse and SpiritEntity.setFilterBlacklist are not exposed; the altar records last_action/last_slot/last_source_cost NBT markers and spirit filter mode is stored per (dimension, pos) in mod state.",
-    "Custom recipe types (ars_nouveau:enchanting_apparatus, ars_nouveau:imbuement, occultism:ritual) are normalized to 26.4.1 recipe/ format under data/ars_ocultas/recipe/ but require parent mods to register their recipe handlers.",
-    "DocumentationHandler (Patchouli/Modonomicon) and FamiliarDragon/FamiliarDragonHolder (unused by upstream 2.6.2 IntegrationRegistrar) are not wired because neither parent mod exposes those APIs on Horizon 0342a42.",
-    "Upstream BlockRegistrar uses BlockBehaviour.Properties.of() while data/minecraft/tags/block/ tags it mineable/pickaxe + needs_iron_tool; Horizon block JSON intentionally sets template minecraft:stone, hardness 3.0, explosion_resistance 6.0, requires_tool true, sounds minecraft:stone.",
-    "FakeHost in Horizon 0342a42 does not implement Host::dimension or DimensionKey::id; InspectAltar dimension filtering is verified via execute_action helper while Hooks::run_mod_command is verified for SetPickup.",
-    "Live headless smoke test (tests/headless_spec.json) is pending the orchestrator wave-level horizon-launcher native-build."
+    "Custom recipe types (ars_nouveau:enchanting_apparatus, ars_nouveau:imbuement, occultism:ritual) are normalized to 26.4.1 recipe/ format under data/ars_ocultas/recipe/ (with forge:storage_blocks/iesnium normalized to c:storage_blocks/iesnium) and skipped by Horizon until parent mods register their serializers.",
+    "DocumentationHandler (Patchouli/Modonomicon) and FamiliarDragon/FamiliarDragonHolder (dead code unused by upstream 2.6.2 IntegrationRegistrar) are not wired; IntegrationRegistrar.registerGlyphs and registerSounds are empty upstream.",
+    "Upstream BlockRegistrar uses BlockBehaviour.Properties.of() while data/minecraft/tags/block/ tags it mineable/pickaxe + needs_iron_tool; Horizon block JSON intentionally sets template minecraft:stone, hardness 3.0, explosion_resistance 6.0, requires_tool true, sounds minecraft:stone."
   ]
 }

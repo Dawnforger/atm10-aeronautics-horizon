@@ -771,4 +771,59 @@ mod tests {
             assert!(rule.chance > 0.0 && rule.chance <= 1.0);
         }
     }
+
+    #[test]
+    fn commands_have_no_literal_shadowing() {
+        let mut bare = std::collections::BTreeSet::new();
+        let mut with_args = std::collections::BTreeSet::new();
+        for cmd in COMMANDS {
+            let lits: Vec<&str> = cmd.split_whitespace().take_while(|t| !t.starts_with('<')).collect();
+            let has_arg = cmd.contains('<');
+            if has_arg {
+                with_args.insert(lits);
+            } else {
+                bare.insert(lits);
+            }
+        }
+        assert!(bare.is_disjoint(&with_args), "command literal shadowing detected");
+        assert!(COMMANDS.iter().all(|c| !c.contains("greedy")));
+    }
+
+    #[test]
+    fn entity_join_level_gates_christmas_creeper() {
+        let mm = Merrymaking::default();
+        let mut host = FakeHost::new();
+        let mut event = EntityJoinLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 1,
+            kind: "merrymaking:christmas_creeper",
+            pos: [0.0, 100.0, 0.0],
+            loaded_from_disk: false,
+            cancelled: false,
+        };
+        assert_eq!(mm.entity_join_level(&mut host, &mut event), Flow::Continue);
+        mm.state.lock_config().christmas_creeper_spawn = false;
+        assert_eq!(mm.entity_join_level(&mut host, &mut event), Flow::Cancel);
+        event.loaded_from_disk = true;
+        assert_eq!(mm.entity_join_level(&mut host, &mut event), Flow::Continue);
+        event.loaded_from_disk = false;
+        event.kind = "minecraft:creeper";
+        assert_eq!(mm.entity_join_level(&mut host, &mut event), Flow::Continue);
+    }
+
+    #[test]
+    fn all_20_present_slots_match_bytecode_fix() {
+        assert_eq!(rules::present_drop(8, 2), ("minecraft:diamond", 2));
+        assert_eq!(rules::present_drop(10, 2), ("minecraft:emerald", 2));
+    }
+
+    #[test]
+    fn registers_commands_on_fake_host() {
+        let mm = Merrymaking::default();
+        let mut host = FakeHost::new();
+        let mut cmds = Vec::new();
+        let mut event = RegisterCommandsEvent { commands: &mut cmds };
+        mm.register_commands(&mut host, &mut event);
+        assert_eq!(cmds.len(), COMMANDS.len());
+    }
 }

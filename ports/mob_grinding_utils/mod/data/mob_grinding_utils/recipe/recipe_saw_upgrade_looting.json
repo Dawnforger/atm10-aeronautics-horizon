@@ -8,7 +8,7 @@
   ],
   "key": {
     "G": "#c:nuggets/gold",
-    "L": "minecraft:lapis_lazuli",
+    "L": "#c:dyes/blue",
     "R": "#c:dusts/redstone"
   },
   "result": {

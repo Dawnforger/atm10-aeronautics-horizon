@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "top",
+  "pattern": [
+    "WSW"
+  ],
+  "key": {
+    "W": "minecraft:hay_block",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 2,
+    "id": "mcwroofs:thatch_top_roof"
+  }
+}

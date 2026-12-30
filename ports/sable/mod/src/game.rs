@@ -19,6 +19,8 @@ pub struct State {
     pub last_synced_poses: Mutex<BTreeMap<u64, ([f64; 3], [f64; 4])>>,
     /// Sub-level ids for which display spawning has already been attempted.
     pub displays_attempted: Mutex<BTreeSet<u64>>,
+    /// Currently registered Horizon chunk force-load tickets per sub-level id.
+    pub forced_chunks: Mutex<BTreeMap<u64, (String, [i32; 2])>>,
 }
 
 /// Narrow host seam implemented by [`HorizonOps`] in production and a mock in unit tests.
@@ -192,7 +194,7 @@ pub const COMMANDS: &[&str] = &[
     "sable name get <sub_level:word>",
     "sable name clear <sub_level:word>",
     "sable remove <targets:word>",
-    "sable teleport <targets:word> <destination:vec3>",
+    "sable teleport <targets:word> <destination:vec3_uncentered>",
     "sable assemble area <from:block_pos> <to:block_pos>",
     "sable assemble connected <from:block_pos> [capacity:integer]",
     "sable assemble sphere <radius:integer> <origin:block_pos>",
@@ -202,15 +204,15 @@ pub const COMMANDS: &[&str] = &[
     "sable shatter sphere <radius:integer> <origin:block_pos>",
     "sable shatter cube <range:integer> <origin:block_pos>",
     "sable shatter sub_level <sub_level:word>",
-    "sable physics impulse linear global <sub_level:word> <impulse:vec3>",
-    "sable physics impulse linear local <sub_level:word> <impulse:vec3>",
-    "sable physics impulse angular global <sub_level:word> <impulse:vec3>",
-    "sable physics impulse angular local <sub_level:word> <impulse:vec3>",
-    "sable physics translation set <sub_level:word> <pos:vec3>",
-    "sable physics translation add global <sub_level:word> <delta:vec3>",
-    "sable physics translation add local <sub_level:word> <delta:vec3>",
-    "sable physics rotation set <sub_level:word> <rot:vec3>",
-    "sable physics rotation add <sub_level:word> <rot:vec3>",
+    "sable physics impulse linear global <sub_level:word> <impulse:vec3_uncentered>",
+    "sable physics impulse linear local <sub_level:word> <impulse:vec3_uncentered>",
+    "sable physics impulse angular global <sub_level:word> <impulse:vec3_uncentered>",
+    "sable physics impulse angular local <sub_level:word> <impulse:vec3_uncentered>",
+    "sable physics translation set <sub_level:word> <pos:vec3_uncentered>",
+    "sable physics translation add global <sub_level:word> <delta:vec3_uncentered>",
+    "sable physics translation add local <sub_level:word> <delta:vec3_uncentered>",
+    "sable physics rotation set <sub_level:word> <rot:vec3_uncentered>",
+    "sable physics rotation add <sub_level:word> <rot:vec3_uncentered>",
     "sable spawn block <block:id>",
     "sable spawn platform <size:integer> <block:id>",
     "sable spawn grid <side:integer> <block:id>",
@@ -222,7 +224,7 @@ pub const COMMANDS: &[&str] = &[
     "sable forceload remove <sub_level:word>",
     "sable forceload query",
     "sable storage find_all_sub_levels",
-    "sable storage find <name:word>",
+    "sable storage find <name:text>",
     "sable storage prune_holding_chunks",
     "sable debug config substeps <substeps:integer>",
     "sable debug config min_island_size <size:integer>",
@@ -231,8 +233,8 @@ pub const COMMANDS: &[&str] = &[
     "sable debug config pgs_iterations <iterations:integer>",
     "sable debug config contact_spring_natural_frequency <natural_frequency:number>",
     "sable debug config contact_spring_damping_ratio <damping_ratio:number>",
-    "sable debug joint add <sub_level1:word> <sub_level2:word> fixed <pos1:vec3> <pos2:vec3>",
-    "sable debug joint add <sub_level1:word> <sub_level2:word> rotary <pos1:vec3> <pos2:vec3> <axis1:vec3> <axis2:vec3>",
+    "sable debug joint add <sub_level1:word> <sub_level2:word> fixed <pos1:vec3_uncentered> <pos2:vec3_uncentered>",
+    "sable debug joint add <sub_level1:word> <sub_level2:word> rotary <pos1:vec3_uncentered> <pos2:vec3_uncentered> <axis1:vec3_uncentered> <axis2:vec3_uncentered>",
     "sable debug joint list",
 ];
 
@@ -358,7 +360,7 @@ pub(crate) fn despawn_displays(state: &State, ops: &mut dyn WorldOps, id: u64) {
     state.displays_attempted.lock().unwrap().remove(&id);
 }
 
-/// Clears all tracked display proxies and in-memory sub-levels (called on server stop).
+/// Clears all tracked display proxies, force-load tickets, and in-memory sub-levels.
 pub(crate) fn shutdown(state: &State, ops: &mut dyn WorldOps) {
     save_world_state(state, ops);
     let ids: Vec<u64> = {
@@ -370,11 +372,13 @@ pub(crate) fn shutdown(state: &State, ops: &mut dyn WorldOps) {
         ids
     };
     for id in ids {
+        release_forceload_ticket(state, ops, id);
         despawn_displays(state, ops, id);
     }
     state.displays.lock().unwrap().clear();
     state.last_synced_poses.lock().unwrap().clear();
     state.displays_attempted.lock().unwrap().clear();
+    state.forced_chunks.lock().unwrap().clear();
 }
 
 /// Saves the current `SubLevelWorld` snapshot into the active world's `horizon-mod-data/sable/`.
@@ -396,6 +400,7 @@ pub(crate) fn load_world_state(state: &State, ops: &mut dyn WorldOps) {
         state.displays.lock().unwrap().clear();
         state.last_synced_poses.lock().unwrap().clear();
         state.displays_attempted.lock().unwrap().clear();
+        state.forced_chunks.lock().unwrap().clear();
     }
 }
 
@@ -408,7 +413,52 @@ fn set_forceload_ticket(
 ) -> bool {
     sl.forceloaded = forced;
     let controller = state.ticket_controller.get().copied();
-    ops.set_forceload(controller, &sl.dimension, sl.holding_chunk(), sl.id, forced)
+    let target_chunk = sl.holding_chunk();
+    if forced {
+        let prev = state.forced_chunks.lock().unwrap().insert(
+            sl.id,
+            (sl.dimension.clone(), target_chunk),
+        );
+        if let Some((old_dim, old_chunk)) = prev
+            && (old_dim != sl.dimension || old_chunk != target_chunk)
+        {
+            let _ = ops.set_forceload(controller, &old_dim, old_chunk, sl.id, false);
+        }
+        ops.set_forceload(controller, &sl.dimension, target_chunk, sl.id, true)
+    } else {
+        let prev = state.forced_chunks.lock().unwrap().remove(&sl.id);
+        let (rel_dim, rel_chunk) = prev.unwrap_or_else(|| (sl.dimension.clone(), target_chunk));
+        ops.set_forceload(controller, &rel_dim, rel_chunk, sl.id, false)
+    }
+}
+
+/// Releases any active chunk force-load ticket tracked for sub-level `id`.
+pub(crate) fn release_forceload_ticket(state: &State, ops: &mut dyn WorldOps, id: u64) {
+    let prev = state.forced_chunks.lock().unwrap().remove(&id);
+    if let Some((dim, chunk)) = prev {
+        let controller = state.ticket_controller.get().copied();
+        let _ = ops.set_forceload(controller, &dim, chunk, id, false);
+    }
+}
+
+/// Keeps a forceloaded sub-level's Horizon chunk ticket aligned with its current holding chunk.
+pub(crate) fn sync_forceload_ticket(state: &State, ops: &mut dyn WorldOps, sl: &SubLevel) {
+    if !sl.forceloaded {
+        return;
+    }
+    let cur = sl.holding_chunk();
+    let prev = {
+        let mut map = state.forced_chunks.lock().unwrap();
+        match map.get(&sl.id) {
+            Some((d, c)) if d == &sl.dimension && *c == cur => return,
+            _ => map.insert(sl.id, (sl.dimension.clone(), cur)),
+        }
+    };
+    let controller = state.ticket_controller.get().copied();
+    if let Some((old_dim, old_chunk)) = prev {
+        let _ = ops.set_forceload(controller, &old_dim, old_chunk, sl.id, false);
+    }
+    let _ = ops.set_forceload(controller, &sl.dimension, cur, sl.id, true);
 }
 
 /// Runs a parsed `/sable` command. Returns `None` if the root literal is not `sable`.
@@ -428,11 +478,6 @@ pub(crate) fn run_command_with_ops(
 
     let msg = match words.as_slice() {
         ["sable", "paused"] => {
-            let mut w = state.world.lock().unwrap();
-            w.paused = !w.paused;
-            format!("Toggled physics paused to be {}", w.paused)
-        }
-        ["sable", "paused", ..] => {
             let mut w = state.world.lock().unwrap();
             if let Some(CommandArgumentValue::Boolean(b)) = cmd.argument("paused") {
                 w.paused = *b;
@@ -505,6 +550,7 @@ pub(crate) fn run_command_with_ops(
             };
             let pruned = state.world.lock().unwrap().prune_empty();
             for id in empty_ids {
+                release_forceload_ticket(state, ops, id);
                 despawn_displays(state, ops, id);
             }
             format!("Pruned {pruned} empty sub-level holding entries")
@@ -596,6 +642,7 @@ pub(crate) fn run_command_with_ops(
                 return Some("No sub-levels found".to_owned());
             }
             for &id in &removed_ids {
+                release_forceload_ticket(state, ops, id);
                 despawn_displays(state, ops, id);
             }
             if removed_ids.len() == 1 {
@@ -627,6 +674,7 @@ pub(crate) fn run_command_with_ops(
                     .collect()
             };
             for sl in &updated {
+                sync_forceload_ticket(state, ops, sl);
                 sync_displays(state, ops, sl);
             }
             format!(
@@ -639,6 +687,9 @@ pub(crate) fn run_command_with_ops(
         }
         ["sable", "spawn", "block"] => {
             let block = arg_id(cmd, "block").unwrap_or_else(|| "minecraft:stone".to_owned());
+            if rules::is_air_block(&block) {
+                return Some("Cannot spawn air block sub-level".to_owned());
+            }
             let sl = {
                 let mut w = state.world.lock().unwrap();
                 let mut blocks = BTreeMap::new();
@@ -704,6 +755,9 @@ pub(crate) fn run_command_with_ops(
                 return Some("Missing size argument".to_owned());
             };
             let block = arg_id(cmd, "block").unwrap_or_else(|| "minecraft:oak_planks".to_owned());
+            if rules::is_air_block(&block) {
+                return Some("Cannot spawn air block sub-level".to_owned());
+            }
             let sl = {
                 let mut w = state.world.lock().unwrap();
                 let id = w.spawn_platform(dim, origin.add(Vec3::new(0.0, 2.0, 0.0)), *size, &block);
@@ -724,6 +778,9 @@ pub(crate) fn run_command_with_ops(
                 return Some("Missing side argument".to_owned());
             };
             let block = arg_id(cmd, "block").unwrap_or_else(|| "minecraft:stone".to_owned());
+            if rules::is_air_block(&block) {
+                return Some("Cannot spawn air block sub-level".to_owned());
+            }
             let sl = {
                 let mut w = state.world.lock().unwrap();
                 let id = w.spawn_cube(dim, origin.add(Vec3::new(0.0, 2.0, 0.0)), *side, &block);
@@ -744,6 +801,9 @@ pub(crate) fn run_command_with_ops(
                 return Some("Missing radius argument".to_owned());
             };
             let block = arg_id(cmd, "block").unwrap_or_else(|| "minecraft:slime_block".to_owned());
+            if rules::is_air_block(&block) {
+                return Some("Cannot spawn air block sub-level".to_owned());
+            }
             let sl = {
                 let mut w = state.world.lock().unwrap();
                 let id = w.spawn_sphere(
@@ -871,6 +931,7 @@ pub(crate) fn run_command_with_ops(
             };
             match res {
                 Ok(new_sls) => {
+                    release_forceload_ticket(state, ops, old_id);
                     despawn_displays(state, ops, old_id);
                     for sl in &new_sls {
                         spawn_displays(state, ops, sl);
@@ -934,6 +995,7 @@ pub(crate) fn run_command_with_ops(
                     .collect()
             };
             for sl in &updated {
+                sync_forceload_ticket(state, ops, sl);
                 sync_displays(state, ops, sl);
             }
             format!(
@@ -972,6 +1034,7 @@ pub(crate) fn run_command_with_ops(
                     .collect()
             };
             for sl in &updated {
+                sync_forceload_ticket(state, ops, sl);
                 sync_displays(state, ops, sl);
             }
             format!(
@@ -1039,7 +1102,11 @@ pub(crate) fn run_command_with_ops(
         }
         ["sable", "forceload", "query"] => {
             let w = state.world.lock().unwrap();
-            let forced: Vec<&SubLevel> = w.sub_levels.values().filter(|s| s.forceloaded).collect();
+            let forced: Vec<&SubLevel> = w
+                .sub_levels
+                .values()
+                .filter(|s| s.forceloaded && s.dimension == dim)
+                .collect();
             if forced.is_empty() {
                 format!("No force-loading tickets were found in {dim}")
             } else {
@@ -1246,10 +1313,11 @@ fn assemble_area_cmd(
     }
 
     let count = blocks.len();
+    let com = physics::compute_mass_data(&blocks).center_of_mass;
     let center = Vec3::new(
-        (min[0] + max[0]) as f64 * 0.5 + 0.5,
-        (min[1] + max[1]) as f64 * 0.5 + 0.5,
-        (min[2] + max[2]) as f64 * 0.5 + 0.5,
+        min[0] as f64 + com.x,
+        min[1] as f64 + com.y,
+        min[2] as f64 + com.z,
     );
 
     if shatter {
@@ -1363,10 +1431,11 @@ fn assemble_sphere_cmd(
     } else {
         let sl = {
             let mut w = state.world.lock().unwrap();
+            let com = physics::compute_mass_data(&blocks).center_of_mass;
             let center = Vec3::new(
-                origin[0] as f64 + 0.5,
-                origin[1] as f64 + 0.5,
-                origin[2] as f64 + 0.5,
+                origin[0] as f64 + com.x,
+                origin[1] as f64 + com.y,
+                origin[2] as f64 + com.z,
             );
             let id = w.insert_sub_level(dim, center, blocks);
             if let Some(s) = w.sub_levels.get_mut(&id) {
@@ -1434,10 +1503,11 @@ fn assemble_connected_cmd(
     } else {
         let sl = {
             let mut w = state.world.lock().unwrap();
+            let com = physics::compute_mass_data(&blocks).center_of_mass;
             let center = Vec3::new(
-                from[0] as f64 + 0.5,
-                from[1] as f64 + 0.5,
-                from[2] as f64 + 0.5,
+                from[0] as f64 + com.x,
+                from[1] as f64 + com.y,
+                from[2] as f64 + com.z,
             );
             let id = w.insert_sub_level(dim, center, blocks);
             w.sub_levels.get(&id).unwrap().clone()

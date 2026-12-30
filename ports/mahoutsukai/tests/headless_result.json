@@ -1,6 +1,6 @@
 {
   "mod_id": "mahoutsukai",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8aae5d1e798b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-ea404dcd8f64/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,100 +8,760 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.dagger] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 80 block(s)\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_inventory",
+      "step": "1:command",
       "ok": true,
-      "detail": "mahoutsukai:dagger count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_inventory",
+      "step": "3:assert_block",
       "ok": true,
-      "detail": "mahoutsukai:scroll_boundary_drain_life count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+      "detail": "{\"block\":\"mahoutsukai:black_fire\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"mahoutsukai:black_fire\"}"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "5:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"mahoutsukai:mana_circuit\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"mahoutsukai:mana_circuit\"}"
+      "detail": "{\"block\":\"mahoutsukai:fog_projector\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"mahoutsukai:fog_projector\"}"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "7:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"mahoutsukai:mahoujin\",\"loaded\":true,\"pos\":[1,70,0],\"state\":\"mahoutsukai:mahoujin\"}"
+      "detail": "{\"block\":\"mahoutsukai:invisible_barrier_block\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"mahoutsukai:invisible_barrier_block[waterlogged=false]\"}"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Max Mahou is now 1100\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:assert_block",
       "ok": true,
-      "detail": "needle='Max Mahou is now 1100' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+      "detail": "{\"block\":\"mahoutsukai:mahoujin\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"mahoutsukai:mahoujin\"}"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Mahou is now 600/1100\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_message",
+      "step": "11:assert_block",
       "ok": true,
-      "detail": "needle='Mahou is now 600/1100' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_alarm_barrier\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"mahoutsukai:mahoujin_alarm_barrier\"}"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Set Kodoku to 30\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "13:assert_block",
       "ok": true,
-      "detail": "needle='Set Kodoku to 30' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_alchemical_exchange\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"mahoutsukai:mahoujin_alchemical_exchange\"}"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Mahou 600/1100 | Kodoku 30 | Souls 0 | Str 0/50 | Circuits 0 | Boundaries 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_message",
+      "step": "15:assert_block",
       "ok": true,
-      "detail": "needle='Mahou 600/1100' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_ascension\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"mahoutsukai:mahoujin_ascension\"}"
     },
     {
       "step": "16:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_black_flame\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"mahoutsukai:mahoujin_black_flame\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_borrowed_authority\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"mahoutsukai:mahoujin_borrowed_authority\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_butterfly_effect\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"mahoutsukai:mahoujin_butterfly_effect\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_catalyst_exchange\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"mahoutsukai:mahoujin_catalyst_exchange\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_chronal_exchange\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"mahoutsukai:mahoujin_chronal_exchange\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_contract\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"mahoutsukai:mahoujin_contract\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_cup_of_heaven\",\"loaded\":true,\"pos\":[13,100,0],\"state\":\"mahoutsukai:mahoujin_cup_of_heaven\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_damage_exchange\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"mahoutsukai:mahoujin_damage_exchange\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_damage_replication\",\"loaded\":true,\"pos\":[15,100,0],\"state\":\"mahoutsukai:mahoujin_damage_replication\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_death_collection\",\"loaded\":true,\"pos\":[0,100,1],\"state\":\"mahoutsukai:mahoujin_death_collection\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_displacement_barrier\",\"loaded\":true,\"pos\":[1,100,1],\"state\":\"mahoutsukai:mahoujin_displacement_barrier\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_drain_life_barrier\",\"loaded\":true,\"pos\":[2,100,1],\"state\":\"mahoutsukai:mahoujin_drain_life_barrier\"}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_durability_exchange\",\"loaded\":true,\"pos\":[3,100,1],\"state\":\"mahoutsukai:mahoujin_durability_exchange\"}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_equivalent_displacement\",\"loaded\":true,\"pos\":[4,100,1],\"state\":\"mahoutsukai:mahoujin_equivalent_displacement\"}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_fallen_down\",\"loaded\":true,\"pos\":[5,100,1],\"state\":\"mahoutsukai:mahoujin_fallen_down\"}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_familiars_garden\",\"loaded\":true,\"pos\":[6,100,1],\"state\":\"mahoutsukai:mahoujin_familiars_garden\"}"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_fay_sight\",\"loaded\":true,\"pos\":[7,100,1],\"state\":\"mahoutsukai:mahoujin_fay_sight\"}"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_gandr\",\"loaded\":true,\"pos\":[8,100,1],\"state\":\"mahoutsukai:mahoujin_gandr\"}"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_geas\",\"loaded\":true,\"pos\":[9,100,1],\"state\":\"mahoutsukai:mahoujin_geas\"}"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "55:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_gravity_barrier\",\"loaded\":true,\"pos\":[10,100,1],\"state\":\"mahoutsukai:mahoujin_gravity_barrier\"}"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_immunity_exchange\",\"loaded\":true,\"pos\":[11,100,1],\"state\":\"mahoutsukai:mahoujin_immunity_exchange\"}"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "59:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_insight\",\"loaded\":true,\"pos\":[12,100,1],\"state\":\"mahoutsukai:mahoujin_insight\"}"
+    },
+    {
+      "step": "60:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "61:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_mental_displacement\",\"loaded\":true,\"pos\":[13,100,1],\"state\":\"mahoutsukai:mahoujin_mental_displacement\"}"
+    },
+    {
+      "step": "62:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "63:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_mystic_eyes\",\"loaded\":true,\"pos\":[14,100,1],\"state\":\"mahoutsukai:mahoujin_mystic_eyes\"}"
+    },
+    {
+      "step": "64:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "65:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_mystic_staff\",\"loaded\":true,\"pos\":[15,100,1],\"state\":\"mahoutsukai:mahoujin_mystic_staff\"}"
+    },
+    {
+      "step": "66:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "67:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_ordered_displacement\",\"loaded\":true,\"pos\":[0,100,2],\"state\":\"mahoutsukai:mahoujin_ordered_displacement\"}"
+    },
+    {
+      "step": "68:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "69:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_possess_entity\",\"loaded\":true,\"pos\":[1,100,2],\"state\":\"mahoutsukai:mahoujin_possess_entity\"}"
+    },
+    {
+      "step": "70:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "71:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_power_consolidation\",\"loaded\":true,\"pos\":[2,100,2],\"state\":\"mahoutsukai:mahoujin_power_consolidation\"}"
+    },
+    {
+      "step": "72:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "73:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_prediction\",\"loaded\":true,\"pos\":[3,100,2],\"state\":\"mahoutsukai:mahoujin_prediction\"}"
+    },
+    {
+      "step": "74:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "75:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_presence_concealment\",\"loaded\":true,\"pos\":[4,100,2],\"state\":\"mahoutsukai:mahoujin_presence_concealment\"}"
+    },
+    {
+      "step": "76:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "77:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_probability_alter\",\"loaded\":true,\"pos\":[5,100,2],\"state\":\"mahoutsukai:mahoujin_probability_alter\"}"
+    },
+    {
+      "step": "78:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "79:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_projectile_displacement\",\"loaded\":true,\"pos\":[6,100,2],\"state\":\"mahoutsukai:mahoujin_projectile_displacement\"}"
+    },
+    {
+      "step": "80:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "81:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_projection\",\"loaded\":true,\"pos\":[7,100,2],\"state\":\"mahoutsukai:mahoujin_projection\"}"
+    },
+    {
+      "step": "82:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "83:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_projector\",\"loaded\":true,\"pos\":[8,100,2],\"state\":\"mahoutsukai:mahoujin_projector\"}"
+    },
+    {
+      "step": "84:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "85:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_protective_displacement\",\"loaded\":true,\"pos\":[9,100,2],\"state\":\"mahoutsukai:mahoujin_protective_displacement\"}"
+    },
+    {
+      "step": "86:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "87:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_proximity_projection\",\"loaded\":true,\"pos\":[10,100,2],\"state\":\"mahoutsukai:mahoujin_proximity_projection\"}"
+    },
+    {
+      "step": "88:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "89:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_raise_enclosure\",\"loaded\":true,\"pos\":[11,100,2],\"state\":\"mahoutsukai:mahoujin_raise_enclosure\"}"
+    },
+    {
+      "step": "90:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "91:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_reality_marble\",\"loaded\":true,\"pos\":[12,100,2],\"state\":\"mahoutsukai:mahoujin_reality_marble\"}"
+    },
+    {
+      "step": "92:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "93:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_recall_familiar\",\"loaded\":true,\"pos\":[13,100,2],\"state\":\"mahoutsukai:mahoujin_recall_familiar\"}"
+    },
+    {
+      "step": "94:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "95:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_retribution\",\"loaded\":true,\"pos\":[14,100,2],\"state\":\"mahoutsukai:mahoujin_retribution\"}"
+    },
+    {
+      "step": "96:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "97:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_reversion_eyes\",\"loaded\":true,\"pos\":[15,100,2],\"state\":\"mahoutsukai:mahoujin_reversion_eyes\"}"
+    },
+    {
+      "step": "98:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "99:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_rho_aias\",\"loaded\":true,\"pos\":[0,100,3],\"state\":\"mahoutsukai:mahoujin_rho_aias\"}"
+    },
+    {
+      "step": "100:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "101:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_scrying\",\"loaded\":true,\"pos\":[1,100,3],\"state\":\"mahoutsukai:mahoujin_scrying\"}"
+    },
+    {
+      "step": "102:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "103:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_selective_displacement\",\"loaded\":true,\"pos\":[2,100,3],\"state\":\"mahoutsukai:mahoujin_selective_displacement\"}"
+    },
+    {
+      "step": "104:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "105:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_spatial_disorientation\",\"loaded\":true,\"pos\":[3,100,3],\"state\":\"mahoutsukai:mahoujin_spatial_disorientation\"}"
+    },
+    {
+      "step": "106:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "107:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_strengthening\",\"loaded\":true,\"pos\":[4,100,3],\"state\":\"mahoutsukai:mahoujin_strengthening\"}"
+    },
+    {
+      "step": "108:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "109:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_summon_familiar\",\"loaded\":true,\"pos\":[5,100,3],\"state\":\"mahoutsukai:mahoujin_summon_familiar\"}"
+    },
+    {
+      "step": "110:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "111:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_swap_familiar\",\"loaded\":true,\"pos\":[6,100,3],\"state\":\"mahoutsukai:mahoujin_swap_familiar\"}"
+    },
+    {
+      "step": "112:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "113:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_tangible_barrier\",\"loaded\":true,\"pos\":[7,100,3],\"state\":\"mahoutsukai:mahoujin_tangible_barrier\"}"
+    },
+    {
+      "step": "114:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "115:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_treasury_projection\",\"loaded\":true,\"pos\":[8,100,3],\"state\":\"mahoutsukai:mahoujin_treasury_projection\"}"
+    },
+    {
+      "step": "116:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "117:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin_weapon_shooter\",\"loaded\":true,\"pos\":[9,100,3],\"state\":\"mahoutsukai:mahoujin_weapon_shooter\"}"
+    },
+    {
+      "step": "118:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "119:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mana_circuit\",\"loaded\":true,\"pos\":[10,100,3],\"state\":\"mahoutsukai:mana_circuit\"}"
+    },
+    {
+      "step": "120:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "121:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mana_circuit_magitech\",\"loaded\":true,\"pos\":[11,100,3],\"state\":\"mahoutsukai:mana_circuit_magitech\"}"
+    },
+    {
+      "step": "122:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "123:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:spell_cloth\",\"loaded\":true,\"pos\":[12,100,3],\"state\":\"mahoutsukai:spell_cloth\"}"
+    },
+    {
+      "step": "124:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.mahoutsukai.mana_circuit] from loot table mahoutsukai:blocks/mana_circuit\"],\"ok\":true}"
+    },
+    {
+      "step": "125:assert_inventory",
+      "ok": true,
+      "detail": "mahoutsukai:mana_circuit count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+    },
+    {
+      "step": "126:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.dagger] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "127:assert_inventory",
+      "ok": true,
+      "detail": "mahoutsukai:dagger count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+    },
+    {
+      "step": "128:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.rhongomyniad] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "129:assert_inventory",
+      "ok": true,
+      "detail": "mahoutsukai:rhongomyniad count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+    },
+    {
+      "step": "130:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.murky_bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "131:assert_inventory",
+      "ok": true,
+      "detail": "mahoutsukai:murky_bucket count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+    },
+    {
+      "step": "132:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "133:assert_inventory",
+      "ok": true,
+      "detail": "mahoutsukai:scroll_boundary_drain_life count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+    },
+    {
+      "step": "134:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set Max Mahou to 1100\"],\"ok\":true}"
+    },
+    {
+      "step": "135:assert_message",
+      "ok": true,
+      "detail": "needle='Set Max Mahou to 1100' matched=True seen=['Changed the block at 3, 100, 3', 'Changed the block at 2, 100, 3', 'Changed the block at 1, 100, 3', 'Changed the block at 0, 100, 3', 'Changed the block at 15, 100, 2']"
+    },
+    {
+      "step": "136:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mahou is now 0/1100\"],\"ok\":true}"
+    },
+    {
+      "step": "137:assert_message",
+      "ok": true,
+      "detail": "needle='Mahou is now 0/1100' matched=True seen=['Changed the block at 4, 100, 3', 'Changed the block at 3, 100, 3', 'Changed the block at 2, 100, 3', 'Changed the block at 1, 100, 3', 'Changed the block at 0, 100, 3']"
+    },
+    {
+      "step": "138:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mahou is now 600/1100\"],\"ok\":true}"
+    },
+    {
+      "step": "139:assert_message",
+      "ok": true,
+      "detail": "needle='/1100' matched=True seen=['Changed the block at 5, 100, 3', 'Changed the block at 4, 100, 3', 'Changed the block at 3, 100, 3', 'Changed the block at 2, 100, 3', 'Changed the block at 1, 100, 3']"
+    },
+    {
+      "step": "140:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mahou: 600/1100\"],\"ok\":true}"
+    },
+    {
+      "step": "141:assert_message",
+      "ok": true,
+      "detail": "needle='Mahou: ' matched=True seen=['Changed the block at 6, 100, 3', 'Changed the block at 5, 100, 3', 'Changed the block at 4, 100, 3', 'Changed the block at 3, 100, 3', 'Changed the block at 2, 100, 3']"
+    },
+    {
+      "step": "142:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Max Mahou: 1100\"],\"ok\":true}"
+    },
+    {
+      "step": "143:assert_message",
+      "ok": true,
+      "detail": "needle='Max Mahou: 1100' matched=True seen=['Changed the block at 7, 100, 3', 'Changed the block at 6, 100, 3', 'Changed the block at 5, 100, 3', 'Changed the block at 4, 100, 3', 'Changed the block at 3, 100, 3']"
+    },
+    {
+      "step": "144:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set Kodoku to 30\"],\"ok\":true}"
+    },
+    {
+      "step": "145:assert_message",
+      "ok": true,
+      "detail": "needle='Set Kodoku to 30' matched=True seen=['Changed the block at 8, 100, 3', 'Changed the block at 7, 100, 3', 'Changed the block at 6, 100, 3', 'Changed the block at 5, 100, 3', 'Changed the block at 4, 100, 3']"
+    },
+    {
+      "step": "146:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mahou 600/1100 | Kodoku 30 | Souls 0 | Str 0/50 | Circuits 0 | Boundaries 0\"],\"ok\":true}"
+    },
+    {
+      "step": "147:assert_message",
+      "ok": true,
+      "detail": "needle='/1100 | Kodoku 30' matched=True seen=['Changed the block at 9, 100, 3', 'Changed the block at 8, 100, 3', 'Changed the block at 7, 100, 3', 'Changed the block at 6, 100, 3', 'Changed the block at 5, 100, 3']"
+    },
+    {
+      "step": "148:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Cancelled 0 active boundary circle(s)\"],\"ok\":true}"
     },
     {
-      "step": "17:assert_message",
+      "step": "149:assert_message",
       "ok": true,
-      "detail": "needle='Cancelled' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+      "detail": "needle='Cancelled' matched=True seen=['Changed the block at 10, 100, 3', 'Changed the block at 9, 100, 3', 'Changed the block at 8, 100, 3', 'Changed the block at 7, 100, 3', 'Changed the block at 6, 100, 3']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_pier.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:deepslate_tile_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge.json skipped: recipe data/mcwbridges/recipe/diorite_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_pier.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_pier.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge.json skipped: recipe data/mcwbridges/recipe/glass_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_pier.json skipped: recipe data/mcwbridges/recipe/glass_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_stair.json skipped: recipe data/mcwbridges/recipe/glass_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:glass_bridge\"}\nHorizon: resources loaded in 5.9s; 103164 block states, 3101 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mahoutsukai-1162395-65929.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=9f12ae features=1f7d0d packs=a47598 resources=bb88a8 defaults=e34b83 recipes=31e9a4\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 1.274394989s\nHorizon: live features ready in 1.349843172s\nHorizon: network recipes key: mods=9e52e6 features=d80165 packs=842f88 resources=f6f526 defaults=60b011 recipes=7e79d3\nHorizon: the network recipes are built (2265 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 11.98
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c81a8010efe768e2\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block models incomplete (assets/mahoutsukai/models/block/mana_circuit_magitech.json); using the missing model\nHorizon: missing block model mahoutsukai:block/mana_circuit_magitech: assets/mahoutsukai/models/block/mana_circuit_magitech.json\nHorizon: missing block model mahoutsukai:block/black_fire_floor1: assets/mahoutsukai/models/block/black_fire_floor1.json\nHorizon: missing block model mahoutsukai:block/black_fire_floor0: assets/mahoutsukai/models/block/black_fire_floor0.json\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.62s\nload items: 0.76s\nHorizon: resources loaded in 0.8s; 37902 block states, 1775 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mahoutsukai-497396-43179.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 331.813039ms\nHorizon: network recipes key: mods=a92c9f features=0c95b9 packs=c52df0 resources=7d7321 defaults=c40e2d recipes=98f0f8\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 389.630132ms\nHorizon: network recipes key: mods=a6f53c features=d08857 packs=88fe73 resources=0fdf8e defaults=76cdd4 recipes=1fdd9b\nHorizon: the network recipes are built (45 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 30.31
 }

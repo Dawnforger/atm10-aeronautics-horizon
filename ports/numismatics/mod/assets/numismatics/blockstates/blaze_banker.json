@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"create:block/blaze_burner/block"}}}
+{
+  "variants": {
+    "": {
+      "model": "numismatics:block/blaze_banker"
+    }
+  }
+}

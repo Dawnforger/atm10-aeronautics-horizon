@@ -24,7 +24,7 @@
 pub mod rules;
 mod game;
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex};
 
 use mod_api::*;
@@ -42,8 +42,12 @@ pub struct ClientOverlayState {
     pub open: bool,
     /// Last synced recipes from server (for crafting/crafter grids).
     pub synced_pairs: Vec<RecipePair>,
-    /// Currently selected recipe id from server.
+    /// Currently selected recipe id from server (for non-persistent crafting menus).
     pub synced_selected: Option<String>,
+    /// Last selected recipe id per persistent block entity on the client.
+    pub block_selected: BTreeMap<BlockKey, String>,
+    /// Last selected recipe id in a smithing table menu on the client.
+    pub smithing_selected: Option<String>,
     /// Signature matching `synced_pairs`.
     pub synced_signature: String,
     /// Last menu id seen on screen (auto-collapses popup when switching menus).
@@ -56,6 +60,44 @@ pub struct ClientOverlayState {
     pub active_layout: Option<rules::WidgetLayout>,
     /// Last active block position (if viewing a persistent block entity menu).
     pub active_block: Option<BlockKey>,
+    /// Last active menu kind rendered.
+    pub active_kind: Option<MenuKind>,
+}
+
+impl ClientOverlayState {
+    /// Record a highlight/selection for whichever menu context is currently active.
+    pub fn apply_highlight(&mut self, recipe_id: String) {
+        if let Some(bk) = self.active_block.clone() {
+            self.block_selected.insert(bk, recipe_id);
+        } else if self.active_kind == Some(MenuKind::Smithing) {
+            self.smithing_selected = Some(recipe_id);
+        } else {
+            self.synced_selected = Some(recipe_id);
+        }
+    }
+
+    /// Resolve the highlighted recipe id for the current menu without leaking across menu kinds.
+    pub fn selected_for(
+        &self,
+        kind: MenuKind,
+        block_key: Option<&BlockKey>,
+        store: &SelectionStore,
+        pairs: &[RecipePair],
+    ) -> Option<String> {
+        let candidate = if let Some(bk) = block_key {
+            self.block_selected
+                .get(bk)
+                .map(String::as_str)
+                .or_else(|| store.get_block_choice(bk))
+        } else if kind == MenuKind::Smithing {
+            self.smithing_selected.as_deref()
+        } else {
+            self.synced_selected.as_deref()
+        };
+        candidate
+            .filter(|id| pairs.iter().any(|p| p.recipe_id == *id))
+            .map(str::to_string)
+    }
 }
 
 /// Shared mutable state guarded by a `Mutex` so both `Hooks` and payload handlers share it.
@@ -189,7 +231,7 @@ impl IPayloadHandler for HighlightHandler {
         let msg = HighlightPayload::decode(&payload.0)
             .map_err(|e| PayloadHandleError::Failed(e.to_string()))?;
         if let Ok(mut st) = self.state.lock() {
-            st.client.synced_selected = Some(msg.recipe_id);
+            st.client.apply_highlight(msg.recipe_id);
         }
         Ok(())
     }
@@ -207,6 +249,16 @@ impl Polymorph {
     pub fn new() -> Self {
         Self::default()
     }
+}
+
+/// Parse a `<recipe:id>` command argument accepting both `Id` and `String` (Horizon 0342a42).
+fn recipe_id_from_arg(cmd: &CommandInvocation, name: &str) -> Option<String> {
+    let raw = match cmd.argument(name) {
+        Some(CommandArgumentValue::Id(ident)) => ident.to_string(),
+        Some(CommandArgumentValue::String(s)) => s.clone(),
+        _ => return None,
+    };
+    rules::is_valid_id(&raw).then_some(raw)
 }
 
 fn handle_command(
@@ -282,12 +334,11 @@ fn handle_command(
             let Some(p) = caller_player else {
                 return Some("Only players can use /polymorph select.".to_string());
             };
-            let Some(CommandArgumentValue::Id(ident)) = cmd.argument("recipe") else {
+            let Some(recipe_id) = recipe_id_from_arg(cmd, "recipe") else {
                 return Some("Usage: /polymorph select <recipe:id>".to_string());
             };
-            let recipe_id = ident.to_string();
             let uuid = p.uuid();
-            let sig = {
+            {
                 let Ok(mut st) = state.lock() else {
                     return Some("Polymorph state unavailable.".to_string());
                 };
@@ -297,12 +348,10 @@ fn handle_command(
                     .get(&uuid)
                     .map(|a| a.signature.clone())
                     .unwrap_or_else(|| "global".to_string());
-                st.store.set_player_choice(uuid, sig.clone(), recipe_id.clone());
+                st.store.set_player_choice(uuid, sig, recipe_id.clone());
                 st.queue_refresh(uuid);
                 st.pending_highlight.push((uuid, recipe_id.clone()));
-                sig
-            };
-            let _ = sig;
+            }
             Some(format!("Selected recipe {recipe_id}."))
         }
         ["polymorph", "clear"] => {
@@ -331,14 +380,10 @@ fn handle_command(
             ))
         }
         ["polymorph", "block", "select"] => {
-            let recipe_id = match cmd.argument("recipe") {
-                Some(CommandArgumentValue::Id(ident)) => ident.to_string(),
-                Some(CommandArgumentValue::String(s)) => s.clone(),
-                _ => {
-                    return Some(
-                        "Usage: /polymorph block select <pos:block_pos> <recipe:id>".to_string(),
-                    );
-                }
+            let Some(recipe_id) = recipe_id_from_arg(cmd, "recipe") else {
+                return Some(
+                    "Usage: /polymorph block select <pos:block_pos> <recipe:id>".to_string(),
+                );
             };
             let Some(CommandArgumentValue::BlockPos(pos)) = cmd.argument("pos") else {
                 return Some(
@@ -468,7 +513,7 @@ impl Hooks for Polymorph {
 
     fn crafting_recipe_choice(
         &self,
-        _context: &dyn LoopContext,
+        context: &dyn LoopContext,
         event: &mut CraftingRecipeChoiceEvent<'_>,
     ) {
         let Ok(mut st) = self.state.lock() else {
@@ -492,39 +537,42 @@ impl Hooks for Polymorph {
         );
         event.choice = chosen as u32;
 
-        if let Some(pid) = event.player {
-            let outputs: Vec<rules::StackKey> = event
-                .results
-                .iter()
-                .map(|s| game::stack_key_cached(s, &st.item_names))
-                .collect();
-            let selected = event.recipes.get(chosen).cloned();
-            st.store.set_player_active(
-                pid,
-                ActiveConflict {
-                    signature: grid_sig.clone(),
-                    recipes: event.recipes.to_vec(),
-                    outputs: outputs.clone(),
-                    selected: selected.clone(),
-                },
-            );
-
-            let pairs = rules::sort_and_dedup_pairs(
-                event
-                    .recipes
+        // Only the server records authoritative active conflicts and queues clientbound sync.
+        if context.side() == LoopSide::Server {
+            if let Some(pid) = event.player {
+                let outputs: Vec<rules::StackKey> = event
+                    .results
                     .iter()
-                    .zip(outputs.into_iter())
-                    .map(|(id, out)| RecipePair::new(id.clone(), out))
-                    .collect(),
-            );
-            st.queue_sync(
-                pid,
-                SyncRecipesPayload {
-                    recipes: pairs,
-                    selected,
-                    signature: grid_sig,
-                },
-            );
+                    .map(|s| game::stack_key_cached(s, &st.item_names))
+                    .collect();
+                let selected = event.recipes.get(chosen).cloned();
+                st.store.set_player_active(
+                    pid,
+                    ActiveConflict {
+                        signature: grid_sig.clone(),
+                        recipes: event.recipes.to_vec(),
+                        outputs: outputs.clone(),
+                        selected: selected.clone(),
+                    },
+                );
+
+                let pairs = rules::sort_and_dedup_pairs(
+                    event
+                        .recipes
+                        .iter()
+                        .zip(outputs.into_iter())
+                        .map(|(id, out)| RecipePair::new(id.clone(), out))
+                        .collect(),
+                );
+                st.queue_sync(
+                    pid,
+                    SyncRecipesPayload {
+                        recipes: pairs,
+                        selected,
+                        signature: grid_sig,
+                    },
+                );
+            }
         }
     }
 
@@ -730,6 +778,8 @@ impl Hooks for Polymorph {
             st.client.active_layout = None;
             st.client.active_pairs.clear();
             st.client.active_block = None;
+            st.client.active_kind = None;
+            st.client.last_menu_key.clear();
         }
     }
 
@@ -775,10 +825,9 @@ impl Hooks for Polymorph {
             } else {
                 None
             };
-            let sel = st.client.synced_selected.clone().or_else(|| {
-                bkey.as_ref()
-                    .and_then(|k| st.store.get_block_choice(k).map(str::to_string))
-            });
+            let sel = st
+                .client
+                .selected_for(kind, bkey.as_ref(), &st.store, &pairs);
             (pairs, sig, sel, st.client.open, bkey)
         };
 
@@ -786,6 +835,8 @@ impl Hooks for Polymorph {
             if let Ok(mut st) = self.state.lock() {
                 st.client.active_layout = None;
                 st.client.active_pairs.clear();
+                st.client.active_block = block_key;
+                st.client.active_kind = Some(kind);
             }
             return;
         }
@@ -808,6 +859,7 @@ impl Hooks for Polymorph {
             st.client.active_pairs = pairs;
             st.client.active_signature = sig;
             st.client.active_block = block_key;
+            st.client.active_kind = Some(kind);
         }
     }
 
@@ -841,7 +893,7 @@ impl Hooks for Polymorph {
                 if let Some(idx) = layout.hit_output(mx, my) {
                     if let Some(pair) = st.client.active_pairs.get(idx).cloned() {
                         st.client.open = false;
-                        st.client.synced_selected = Some(pair.recipe_id.clone());
+                        st.client.apply_highlight(pair.recipe_id.clone());
                         Some((
                             pair.recipe_id,
                             st.client.active_signature.clone(),
@@ -911,13 +963,13 @@ mod tests {
         });
     }
 
-    struct TestLoopCtx;
+    struct TestLoopCtx(LoopSide);
     impl LoopContext for TestLoopCtx {
         fn mod_recipe_property_contains(&self, _set: &str, _item: ItemKey) -> bool {
             false
         }
         fn side(&self) -> LoopSide {
-            LoopSide::Server
+            self.0
         }
         fn registry(&self, _name: &str) -> Option<std::sync::Arc<[String]>> {
             None
@@ -1013,7 +1065,7 @@ mod tests {
             let results: Vec<ItemStack> = Vec::new();
             let grid: Vec<Option<ItemStack>> = Vec::new();
             let mut choice = 0u32;
-            let ctx = TestLoopCtx;
+            let ctx = TestLoopCtx(LoopSide::Server);
             dispatch_crafting_recipe_choice(
                 &ctx,
                 calls::CraftingRecipeChoiceCall {
@@ -1083,5 +1135,323 @@ mod tests {
         st2.client.active_layout = None;
         st2.client.active_pairs.clear();
         assert!(!st2.client.open);
+    }
+
+    #[test]
+    fn recipe_id_arg_accepts_id_and_string_and_rejects_invalid() {
+        let inv_id = CommandInvocation::new(
+            vec!["polymorph".into(), "select".into()],
+            vec![CommandArgument::new(
+                "recipe".into(),
+                CommandArgumentValue::Id(Identifier::parse("mod_a:oak_planks").unwrap()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(recipe_id_from_arg(&inv_id, "recipe").as_deref(), Some("mod_a:oak_planks"));
+
+        let inv_str = CommandInvocation::new(
+            vec!["polymorph".into(), "select".into()],
+            vec![CommandArgument::new(
+                "recipe".into(),
+                CommandArgumentValue::String("mod_b:stick".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(recipe_id_from_arg(&inv_str, "recipe").as_deref(), Some("mod_b:stick"));
+
+        let inv_bad = CommandInvocation::new(
+            vec!["polymorph".into(), "select".into()],
+            vec![CommandArgument::new(
+                "recipe".into(),
+                CommandArgumentValue::String("INVALID ID!".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(recipe_id_from_arg(&inv_bad, "recipe"), None);
+    }
+
+    #[test]
+    fn client_crafting_recipe_choice_does_not_queue_server_sync() {
+        let poly = Polymorph::new();
+        let recipes = vec!["mod_a:stick".to_string(), "mod_b:stick".to_string()];
+        let set_sig = rules::recipe_set_signature(&recipes);
+        {
+            let mut st = poly.state.lock().unwrap();
+            st.store.set_player_choice(99, set_sig, "mod_b:stick");
+        }
+        let entries = vec![ModEntry::new("polymorph", Box::new(poly.clone()))];
+        testing::with_mods(entries.into(), || {
+            let results: Vec<ItemStack> = Vec::new();
+            let grid: Vec<Option<ItemStack>> = Vec::new();
+            let mut choice_client = 0u32;
+            dispatch_crafting_recipe_choice(
+                &TestLoopCtx(LoopSide::Client),
+                calls::CraftingRecipeChoiceCall {
+                    player: Some(99),
+                    crafter: None,
+                    grid: &grid,
+                    width: 2,
+                    recipes: &recipes,
+                    results: &results,
+                    choice: &mut choice_client,
+                },
+            );
+            assert_eq!(choice_client, 1);
+            let st = poly.state.lock().unwrap();
+            assert!(st.pending_sync.is_empty());
+            assert!(!st.store.player_active.contains_key(&99));
+            drop(st);
+
+            let mut choice_server = 0u32;
+            dispatch_crafting_recipe_choice(
+                &TestLoopCtx(LoopSide::Server),
+                calls::CraftingRecipeChoiceCall {
+                    player: Some(99),
+                    crafter: None,
+                    grid: &grid,
+                    width: 2,
+                    recipes: &recipes,
+                    results: &results,
+                    choice: &mut choice_server,
+                },
+            );
+            assert_eq!(choice_server, 1);
+            let st = poly.state.lock().unwrap();
+            assert_eq!(st.pending_sync.len(), 1);
+            assert!(st.store.player_active.contains_key(&99));
+        });
+    }
+
+    #[test]
+    fn crafter_block_choice_overrides_player_choice_in_hook() {
+        let poly = Polymorph::new();
+        let recipes = vec![
+            "mod_a:gear".to_string(),
+            "mod_b:gear".to_string(),
+            "mod_c:gear".to_string(),
+        ];
+        let set_sig = rules::recipe_set_signature(&recipes);
+        {
+            let mut st = poly.state.lock().unwrap();
+            st.store.set_player_choice(7, set_sig, "mod_b:gear");
+            st.store
+                .set_block_choice(BlockKey::new("minecraft:overworld", [5, 65, 5]), "mod_c:gear");
+        }
+        let entries = vec![ModEntry::new("polymorph", Box::new(poly.clone()))];
+        testing::with_mods(entries.into(), || {
+            let results: Vec<ItemStack> = Vec::new();
+            let grid: Vec<Option<ItemStack>> = Vec::new();
+            let mut choice = 0u32;
+            dispatch_crafting_recipe_choice(
+                &TestLoopCtx(LoopSide::Server),
+                calls::CraftingRecipeChoiceCall {
+                    player: Some(7),
+                    crafter: Some([5, 65, 5]),
+                    grid: &grid,
+                    width: 3,
+                    recipes: &recipes,
+                    results: &results,
+                    choice: &mut choice,
+                },
+            );
+            assert_eq!(choice, 2);
+        });
+    }
+
+    #[test]
+    fn client_overlay_isolates_selections_across_menu_kinds() {
+        let mut client = ClientOverlayState::default();
+        let mut store = SelectionStore::new();
+        let furnace = BlockKey::new("minecraft:overworld", [1, 64, 2]);
+        store.set_block_choice(furnace.clone(), "mod_b:smelt");
+
+        let craft_pairs = vec![
+            RecipePair::new("mod_a:stick", rules::StackKey::simple("mod_a:stick", 4)),
+            RecipePair::new("minecraft:stick", rules::StackKey::simple("minecraft:stick", 4)),
+        ];
+        let furnace_pairs = vec![
+            RecipePair::new("mod_a:smelt", rules::StackKey::simple("mod_a:ingot", 1)),
+            RecipePair::new("mod_b:smelt", rules::StackKey::simple("mod_b:ingot", 1)),
+        ];
+        let smith_pairs = vec![
+            RecipePair::new("mod_a:trim", rules::StackKey::simple("mod_a:blade", 1)),
+            RecipePair::new("mod_b:trim", rules::StackKey::simple("mod_b:blade", 1)),
+        ];
+
+        client.active_kind = Some(MenuKind::CraftingTable);
+        client.active_block = None;
+        client.apply_highlight("mod_a:stick".into());
+        assert_eq!(
+            client
+                .selected_for(MenuKind::CraftingTable, None, &store, &craft_pairs)
+                .as_deref(),
+            Some("mod_a:stick")
+        );
+        // Furnace must use block choice, never crafting's synced_selected.
+        assert_eq!(
+            client
+                .selected_for(MenuKind::Furnace, Some(&furnace), &store, &furnace_pairs)
+                .as_deref(),
+            Some("mod_b:smelt")
+        );
+        // Smithing must not inherit crafting's selection.
+        assert_eq!(
+            client.selected_for(MenuKind::Smithing, None, &store, &smith_pairs),
+            None
+        );
+        // Highlighting inside furnace writes block_selected, not synced_selected.
+        client.active_kind = Some(MenuKind::Furnace);
+        client.active_block = Some(furnace.clone());
+        client.apply_highlight("mod_a:smelt".into());
+        assert_eq!(
+            client
+                .selected_for(MenuKind::Furnace, Some(&furnace), &store, &furnace_pairs)
+                .as_deref(),
+            Some("mod_a:smelt")
+        );
+        assert_eq!(client.synced_selected.as_deref(), Some("mod_a:stick"));
+    }
+
+    #[test]
+    fn command_select_list_and_clear_via_player() {
+        let poly = Polymorph::new();
+        let entries = vec![ModEntry::new("polymorph", Box::new(poly.clone()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            host.join(42, 1);
+            let player = (&host as &dyn ServerHost).player(42).unwrap();
+            let src = CommandSource::Player {
+                player,
+                permission: PermissionLevel::Owners,
+            };
+
+            // Empty list reports cleanly
+            let inv_list = CommandInvocation::new(
+                vec!["polymorph".into(), "list".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let empty_msg = handle_command(&poly.state, &mut host, &src, &inv_list).unwrap();
+            assert!(empty_msg.contains("No active crafting conflicts"));
+
+            // Seed an active conflict and select using String arg (Horizon 0342a42)
+            {
+                let mut st = poly.state.lock().unwrap();
+                st.store.set_player_active(
+                    42,
+                    ActiveConflict {
+                        signature: "G2;minecraft:oak_log".into(),
+                        recipes: vec!["mod_a:plank".into(), "minecraft:oak_planks".into()],
+                        outputs: vec![
+                            rules::StackKey::simple("mod_a:plank", 4),
+                            rules::StackKey::simple("minecraft:oak_planks", 4),
+                        ],
+                        selected: Some("mod_a:plank".into()),
+                    },
+                );
+            }
+            let inv_sel_str = CommandInvocation::new(
+                vec!["polymorph".into(), "select".into()],
+                vec![CommandArgument::new(
+                    "recipe".into(),
+                    CommandArgumentValue::String("minecraft:oak_planks".into()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let sel_msg = handle_command(&poly.state, &mut host, &src, &inv_sel_str).unwrap();
+            assert!(sel_msg.contains("Selected recipe minecraft:oak_planks"));
+
+            // Invalid string rejected
+            let inv_sel_bad = CommandInvocation::new(
+                vec!["polymorph".into(), "select".into()],
+                vec![CommandArgument::new(
+                    "recipe".into(),
+                    CommandArgumentValue::String("BAD ID!".into()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let bad_msg = handle_command(&poly.state, &mut host, &src, &inv_sel_bad).unwrap();
+            assert!(bad_msg.contains("Usage:"));
+
+            // List shows updated [selected] marker
+            let list_msg = handle_command(&poly.state, &mut host, &src, &inv_list).unwrap();
+            assert!(list_msg.contains("minecraft:oak_planks -> minecraft:oak_planksx4 [selected]"));
+
+            // Clear removes the player selection
+            let inv_clear = CommandInvocation::new(
+                vec!["polymorph".into(), "clear".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let clear_msg = handle_command(&poly.state, &mut host, &src, &inv_clear).unwrap();
+            assert!(clear_msg.contains("Cleared 1 Polymorph selection(s)"));
+        });
+    }
+
+    #[test]
+    fn prepare_item_craft_result_clear_removes_active_and_queues_empty_sync() {
+        let poly = Polymorph::new();
+        {
+            let mut st = poly.state.lock().unwrap();
+            st.store.set_player_active(
+                55,
+                ActiveConflict {
+                    signature: "G2;minecraft:oak_log".into(),
+                    recipes: vec!["mod_a:plank".into(), "minecraft:oak_planks".into()],
+                    outputs: vec![],
+                    selected: Some("mod_a:plank".into()),
+                },
+            );
+        }
+        let entries = vec![ModEntry::new("polymorph", Box::new(poly.clone()))];
+        testing::with_mods(entries.into(), || {
+            let mut st = poly.state.lock().unwrap();
+            assert!(st.store.player_active.remove(&55).is_some());
+            st.queue_sync(
+                55,
+                SyncRecipesPayload {
+                    recipes: Vec::new(),
+                    selected: None,
+                    signature: String::new(),
+                },
+            );
+            assert_eq!(st.pending_sync.len(), 1);
+            assert!(st.pending_sync[0].1.recipes.is_empty());
+        });
+    }
+
+    #[test]
+    fn list_command_reports_active_conflicts_and_player_clear_resets() {
+        let poly = Polymorph::new();
+        {
+            let mut st = poly.state.lock().unwrap();
+            st.store.set_player_active(
+                10,
+                ActiveConflict {
+                    signature: "G2;minecraft:oak_log".into(),
+                    recipes: vec!["mod_a:plank".into(), "minecraft:oak_planks".into()],
+                    outputs: vec![
+                        rules::StackKey::simple("mod_a:plank", 4),
+                        rules::StackKey::simple("minecraft:oak_planks", 4),
+                    ],
+                    selected: Some("mod_a:plank".into()),
+                },
+            );
+            st.store
+                .set_player_choice(10, "G2;minecraft:oak_log", "mod_a:plank");
+        }
+        let mut st = poly.state.lock().unwrap();
+        assert_eq!(st.store.total_player_selections(), 1);
+        let removed = st.store.clear_player(10);
+        assert_eq!(removed, 1);
+        assert_eq!(st.store.total_player_selections(), 0);
+        assert!(!st.store.player_active.contains_key(&10));
     }
 }

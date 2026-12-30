@@ -190,10 +190,12 @@ fn handle_server_trash_click(
         .as_ref()
         .and_then(|s| game::snapshot_of(host, s));
 
-    // Verify expected item matches server's view to avoid stale clicks deleting the wrong stack.
-    if let (Some(expected), Some(actual)) = (expected_item, carried_snap.as_ref())
-        && rules::normalize_item_id(expected).as_deref() != Some(actual.id.as_str())
-    {
+    // Strictly verify expected cursor item matches server's view to avoid stale clicks
+    // deleting a newly picked-up stack or untrashing onto an occupied cursor.
+    let actual_id = carried_snap.as_ref().map(|s| s.id.as_str());
+    if !rules::expected_item_matches(expected_item, actual_id, is_creative) {
+        let stored = game::load_trash_item(host, player);
+        game::sync_trash_item(host, player, stored);
         return;
     }
 
@@ -206,7 +208,8 @@ fn handle_server_trash_click(
         None => true,
     };
 
-    let stored = game::load_trash_item(host, player);
+    let stored_stack = game::load_trash_stack(host, player);
+    let stored = stored_stack.as_ref().and_then(|s| game::snapshot_of(host, s));
     match rules::plan_trash_click(
         carried_snap.as_ref(),
         stored.as_ref(),
@@ -243,33 +246,40 @@ fn handle_server_trash_click(
                 }
             };
             if removed {
-                let next_trash = if instant_discard { None } else { Some(trashed) };
-                game::save_trash_item(host, player, next_trash.as_ref());
-                game::sync_trash_item(host, player, next_trash);
+                if instant_discard {
+                    game::save_trash_stack(host, player, None);
+                    game::sync_trash_item(host, player, None);
+                } else {
+                    // Preserve full components, damage, enchantments, and Horizon provenance.
+                    let saved = stack.clone().split(trashed.count).taken;
+                    game::save_trash_stack(host, player, saved.as_ref());
+                    game::sync_trash_item(host, player, Some(trashed));
+                }
             }
         }
         TrashClickOutcome::Untrash {
             restored,
             remaining_trash,
         } => {
-            if let Some(stack) = game::item_stack_from_snapshot(host, &restored) {
-                let cursor_place = menu.cursor();
-                let resource = ItemResource::of(&stack);
-                let placed_cursor = host
-                    .transaction::<u32, ()>(|host, tx| {
-                        let n = cursor_place.insert(host, tx, &resource, restored.count);
-                        if n == restored.count {
-                            Ok(n)
-                        } else {
-                            Err(())
-                        }
-                    })
-                    .is_ok();
-                let gave = placed_cursor || player.give_stack(host, stack).is_ok();
-                if gave {
-                    game::save_trash_item(host, player, remaining_trash.as_ref());
-                    game::sync_trash_item(host, player, remaining_trash);
-                }
+            let Some(stored_stack) = stored_stack else { return };
+            let split = stored_stack.split(restored.count);
+            let Some(stack) = split.taken else { return };
+            let cursor_place = menu.cursor();
+            let resource = ItemResource::of(&stack);
+            let placed_cursor = host
+                .transaction::<u32, ()>(|host, tx| {
+                    let n = cursor_place.insert(host, tx, &resource, restored.count);
+                    if n == restored.count {
+                        Ok(n)
+                    } else {
+                        Err(())
+                    }
+                })
+                .is_ok();
+            let gave = placed_cursor || player.give_stack(host, stack).is_ok();
+            if gave {
+                game::save_trash_stack(host, player, split.remainder.as_ref());
+                game::sync_trash_item(host, player, remaining_trash);
             }
         }
     }
@@ -286,7 +296,7 @@ fn handle_server_delete_from_slot(
         return;
     }
     if slot == -1 {
-        game::save_trash_item(host, player, None);
+        game::save_trash_stack(host, player, None);
         game::sync_trash_item(host, player, None);
         return;
     }
@@ -309,9 +319,13 @@ fn handle_server_delete_from_slot(
         menu.slot_backing(host, slot_idx),
         Some(MenuSlotBacking::CraftResult) | None
     ) {
+        let stored = game::load_trash_item(host, player);
+        game::sync_trash_item(host, player, stored);
         return;
     }
     let Some(target_stack) = menu.slot(host, slot_idx).flatten() else {
+        let stored = game::load_trash_item(host, player);
+        game::sync_trash_item(host, player, stored);
         return;
     };
     let target_item = target_stack.item();
@@ -319,14 +333,16 @@ fn handle_server_delete_from_slot(
     let tagged = game::is_in_cannot_delete_tag(&*host, target_item);
     if !rules::can_delete(&target_id, tagged, &cfg.deletion_deny_list) {
         game::action_bar(host, player.uuid(), "Item cannot be trashed!");
+        let stored = game::load_trash_item(host, player);
+        game::sync_trash_item(host, player, stored);
         return;
     }
 
-    let mut last_trashed: Option<ItemSnapshot> = None;
+    let mut last_trashed: Option<ItemStack> = None;
     let deleted_first =
         game::extract_menu_slot(host, menu, slot_idx, &target_stack, target_stack.count());
     if deleted_first > 0 {
-        last_trashed = ItemSnapshot::new(target_id.clone(), deleted_first);
+        last_trashed = target_stack.clone().split(deleted_first).taken;
     }
 
     if delete_all && deleted_first > 0 {
@@ -335,13 +351,18 @@ fn handle_server_delete_from_slot(
             if i == slot_idx {
                 continue;
             }
-            if matches!(menu.slot_backing(host, i), Some(MenuSlotBacking::CraftResult)) {
+            if matches!(
+                menu.slot_backing(host, i),
+                Some(MenuSlotBacking::CraftResult) | None
+            ) {
                 continue;
             }
             let Some(other) = menu.slot(host, i).flatten() else {
                 continue;
             };
-            if other.item() != target_item {
+            // Match upstream ItemStack.isSameItemSameComponents so enchanted/damaged/renamed
+            // copies are not wiped when deleting plain stacks.
+            if !other.is_stackable_with(&target_stack) {
                 continue;
             }
             let other_id = other.item().id(&*host);
@@ -351,19 +372,33 @@ fn handle_server_delete_from_slot(
             }
             let removed = game::extract_menu_slot(host, menu, i, &other, other.count());
             if removed > 0 {
-                last_trashed = ItemSnapshot::new(other_id, removed);
+                last_trashed = other.split(removed).taken;
             }
         }
     }
 
-    if let Some(trashed) = last_trashed {
-        let next_trash = if instant_or_creative {
-            None
+    if let Some(trashed_stack) = last_trashed {
+        if instant_or_creative {
+            game::save_trash_stack(host, player, None);
+            game::sync_trash_item(host, player, None);
         } else {
-            Some(trashed)
-        };
-        game::save_trash_item(host, player, next_trash.as_ref());
-        game::sync_trash_item(host, player, next_trash);
+            let snap = game::snapshot_of(host, &trashed_stack);
+            game::save_trash_stack(host, player, Some(&trashed_stack));
+            game::sync_trash_item(host, player, snap);
+        }
+    } else {
+        // Always reply with current trash slot content (matches upstream MessageDeleteFromSlot).
+        let stored = game::load_trash_item(host, player);
+        game::sync_trash_item(host, player, stored);
+    }
+}
+
+fn read_item_arg(host: &dyn ServerHost, command: &CommandInvocation) -> Option<String> {
+    match command.argument("item") {
+        Some(CommandArgumentValue::Id(ident)) => Some(ident.to_string()),
+        Some(CommandArgumentValue::String(s)) => Some(s.clone()),
+        Some(CommandArgumentValue::Item(st)) => Some(st.item().id(host)),
+        _ => None,
     }
 }
 
@@ -402,7 +437,7 @@ fn run_command(
                 return Some(Some(Text::literal("[TrashSlot] Only a player can clear their trash slot.")));
             };
             let prev = game::load_trash_item(host, player);
-            game::save_trash_item(host, player, None);
+            game::save_trash_stack(host, player, None);
             game::sync_trash_item(host, player, None);
             match prev {
                 Some(snap) => format!("[TrashSlot] Cleared {}.", rules::format_stack(&snap)),
@@ -419,19 +454,17 @@ fn run_command(
                     "[TrashSlot] Restore is disabled in instant/creative deletion mode.",
                 )));
             }
-            let Some(stored) = game::load_trash_item(host, player) else {
+            let Some(stack) = game::load_trash_stack(host, player) else {
                 return Some(Some(Text::literal("[TrashSlot] Trash slot is empty.")));
             };
-            let Some(stack) = game::item_stack_from_snapshot(host, &stored) else {
-                return Some(Some(Text::literal(format!(
-                    "[TrashSlot] Could not recreate item {}.",
-                    stored.id
-                ))));
-            };
+            let stored = game::snapshot_of(host, &stack);
             if player.give_stack(host, stack).is_ok() {
-                game::save_trash_item(host, player, None);
+                game::save_trash_stack(host, player, None);
                 game::sync_trash_item(host, player, None);
-                format!("[TrashSlot] Restored {}.", rules::format_stack(&stored))
+                match stored {
+                    Some(snap) => format!("[TrashSlot] Restored {}.", rules::format_stack(&snap)),
+                    None => "[TrashSlot] Restored item.".to_owned(),
+                }
             } else {
                 "[TrashSlot] Could not give item back (inventory error).".to_owned()
             }
@@ -471,19 +504,16 @@ fn run_command(
             }
             let instant_or_creative =
                 cfg.instant_deletion || player.is_creative(host).unwrap_or(false);
-            let next_trash = if instant_or_creative {
-                None
-            } else {
-                Some(snap.clone())
-            };
-            game::save_trash_item(host, player, next_trash.as_ref());
-            game::sync_trash_item(host, player, next_trash);
             if instant_or_creative {
+                game::save_trash_stack(host, player, None);
+                game::sync_trash_item(host, player, None);
                 format!(
                     "[TrashSlot] Destroyed {} from slot {slot}.",
                     rules::format_stack(&snap)
                 )
             } else {
+                game::save_trash_stack(host, player, Some(&stack));
+                game::sync_trash_item(host, player, Some(snap.clone()));
                 format!(
                     "[TrashSlot] Trashed {} from slot {slot}. Use /trashslot restore to undo.",
                     rules::format_stack(&snap)
@@ -500,10 +530,8 @@ fn run_command(
             }
         }
         ["trashslot", "deny", "add"] => {
-            let raw = match command.argument("item") {
-                Some(CommandArgumentValue::String(s)) => s.clone(),
-                Some(CommandArgumentValue::Item(st)) => st.item().id(&*host),
-                _ => return Some(Some(Text::literal("[TrashSlot] Missing item id."))),
+            let Some(raw) = read_item_arg(host, command) else {
+                return Some(Some(Text::literal("[TrashSlot] Missing item id.")));
             };
             let Ok(mut cfg) = state.config.lock() else {
                 return Some(Some(Text::literal("[TrashSlot] Config lock failed.")));
@@ -514,10 +542,8 @@ fn run_command(
             }
         }
         ["trashslot", "deny", "remove"] => {
-            let raw = match command.argument("item") {
-                Some(CommandArgumentValue::String(s)) => s.clone(),
-                Some(CommandArgumentValue::Item(st)) => st.item().id(&*host),
-                _ => return Some(Some(Text::literal("[TrashSlot] Missing item id."))),
+            let Some(raw) = read_item_arg(host, command) else {
+                return Some(Some(Text::literal("[TrashSlot] Missing item id.")));
             };
             let Ok(mut cfg) = state.config.lock() else {
                 return Some(Some(Text::literal("[TrashSlot] Config lock failed.")));
@@ -663,7 +689,7 @@ impl Hooks for Trashslot {
     fn player_logged_in(&self, host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
         if let Some(player) = host.player(event.player) {
             // Upstream TrashSlot clears the undo slot on login and syncs to client.
-            game::save_trash_item(host, player, None);
+            game::save_trash_stack(host, player, None);
             game::sync_trash_item(host, player, None);
         }
     }
@@ -671,7 +697,7 @@ impl Hooks for Trashslot {
     fn player_respawned(&self, host: &mut dyn ServerHost, event: &mut PlayerRespawnedEvent<'_>) {
         if let Some(player) = host.player(event.player) {
             // Upstream TrashSlot clears the undo slot on respawn and syncs to client.
-            game::save_trash_item(host, player, None);
+            game::save_trash_stack(host, player, None);
             game::sync_trash_item(host, player, None);
         }
     }
@@ -796,9 +822,15 @@ impl Hooks for Trashslot {
             let (_cid, layout, enabled, locked) = current_layout(&mut client, event.screen, viewport);
             if !enabled {
                 client.last_frame_rect = None;
-                if screen_changed && hints_enabled {
+                if screen_changed && hints_enabled && toggle_key != "key.keyboard.unknown" {
                     let msg = HintKind::ToggleOn.message(&rules::format_key_name(&toggle_key), "Unbound");
-                    client.save.hints.show(HintKind::ToggleOn, msg, now, rules::HINT_DURATION_MS, true);
+                    client.save.hints.show(
+                        HintKind::ToggleOn,
+                        msg,
+                        now,
+                        HintKind::ToggleOn.duration_ms(),
+                        true,
+                    );
                 }
             } else {
                 client.last_frame_rect = Some(layout.frame);
@@ -983,6 +1015,9 @@ impl Hooks for Trashslot {
 
         let right_click = button == 1;
         let instant_deletion = game::read_bool_setting(host, "instant_deletion", false);
+        let hints_enabled = game::read_bool_setting(host, "enable_hints", true);
+        let (toggle_key, _) = game::keybind_for(host, "toggle", "key.keyboard.t");
+        let (lock_key, _) = game::keybind_for(host, "toggle_lock", "key.keyboard.unknown");
 
         if let Some(menu) = host.screen_menu() {
             let carried = menu.carried(host).flatten();
@@ -993,10 +1028,13 @@ impl Hooks for Trashslot {
                     let now = client.now_ms();
                     client.save.hints.show(
                         HintKind::DeletionDenied,
-                        HintKind::DeletionDenied.message("T", "Unbound"),
+                        HintKind::DeletionDenied.message(
+                            &rules::format_key_name(&toggle_key),
+                            &rules::format_key_name(&lock_key),
+                        ),
                         now,
-                        rules::HINT_DURATION_MS,
-                        true,
+                        HintKind::DeletionDenied.duration_ms(),
+                        hints_enabled,
                     );
                 }
                 return Flow::Cancel;
@@ -1126,7 +1164,10 @@ impl Hooks for Trashslot {
             game::read_bool_setting(host, "enable_delete_keys_in_creative", true);
 
         // Toggle visibility (`T`).
-        if event.key == toggle_key && (event.modifiers & 7) == (toggle_mods & 7) {
+        if toggle_key != "key.keyboard.unknown"
+            && event.key == toggle_key
+            && (event.modifiers & 7) == (toggle_mods & 7)
+        {
             if let Ok(mut client) = self.state.client.lock() {
                 let cid =
                     rules::container_id(event.screen.id, event.screen.menu, event.screen.slots);
@@ -1139,12 +1180,15 @@ impl Hooks for Trashslot {
                     s.enabled
                 };
                 if !new_enabled {
-                    let msg = HintKind::ToggledOff.message(&rules::format_key_name(&toggle_key), &rules::format_key_name(&lock_key));
+                    let msg = HintKind::ToggledOff.message(
+                        &rules::format_key_name(&toggle_key),
+                        &rules::format_key_name(&lock_key),
+                    );
                     client.save.hints.show(
                         HintKind::ToggledOff,
                         msg,
                         now,
-                        rules::HINT_DURATION_MS,
+                        HintKind::ToggledOff.duration_ms(),
                         hints_enabled,
                     );
                 }
@@ -1180,16 +1224,19 @@ impl Hooks for Trashslot {
                 client
                     .save
                     .hints
-                    .show(kind, msg, now, rules::HINT_DURATION_MS, hints_enabled);
+                    .show(kind, msg, now, kind.duration_ms(), hints_enabled);
             }
             return Flow::Cancel;
         }
 
         // Delete / Shift+Delete hovered slot (or empty trash slot when hovering trash slot).
-        let matches_delete_all =
-            event.key == del_all_key && (event.modifiers & 7) == (del_all_mods & 7);
-        let matches_delete =
-            !matches_delete_all && event.key == del_key && (event.modifiers & 7) == (del_mods & 7);
+        let matches_delete_all = del_all_key != "key.keyboard.unknown"
+            && event.key == del_all_key
+            && (event.modifiers & 7) == (del_all_mods & 7);
+        let matches_delete = !matches_delete_all
+            && del_key != "key.keyboard.unknown"
+            && event.key == del_key
+            && (event.modifiers & 7) == (del_mods & 7);
         if !matches_delete && !matches_delete_all {
             return Flow::Continue;
         }
@@ -1236,13 +1283,17 @@ impl Hooks for Trashslot {
         let Some(hovered_slot) = menu.hovered_slot(host) else {
             return Flow::Continue;
         };
+        let is_result_slot = matches!(
+            menu.slot_backing(host, hovered_slot),
+            Some(MenuSlotBacking::CraftResult)
+        );
         let decision = rules::plan_delete_key(
             matches_delete_all,
             is_creative,
             false,
             slot_visible,
             cursor_empty,
-            false,
+            is_result_slot,
             &cfg,
         );
         if decision == DeleteKeyDecision::Ignore {
@@ -1256,9 +1307,12 @@ impl Hooks for Trashslot {
                 let now = client.now_ms();
                 client.save.hints.show(
                     HintKind::DeletionDenied,
-                    HintKind::DeletionDenied.message(&rules::format_key_name(&toggle_key), "Unbound"),
+                    HintKind::DeletionDenied.message(
+                        &rules::format_key_name(&toggle_key),
+                        &rules::format_key_name(&lock_key),
+                    ),
                     now,
-                    rules::HINT_DURATION_MS,
+                    HintKind::DeletionDenied.duration_ms(),
                     hints_enabled,
                 );
             }
@@ -1277,9 +1331,12 @@ impl Hooks for Trashslot {
             let now = client.now_ms();
             client.save.hints.show(
                 HintKind::DeletedWhileHidden,
-                HintKind::DeletedWhileHidden.message(&rules::format_key_name(&toggle_key), "Unbound"),
+                HintKind::DeletedWhileHidden.message(
+                    &rules::format_key_name(&toggle_key),
+                    &rules::format_key_name(&lock_key),
+                ),
                 now,
-                rules::HINT_DURATION_MS,
+                HintKind::DeletedWhileHidden.duration_ms(),
                 true,
             );
         }
@@ -1378,21 +1435,221 @@ mod tests {
     }
 
     #[test]
-    fn content_payload_handler_updates_client_state() {
+    fn command_accepts_id_variant_and_rejects_duplicates_and_invalid_ids() {
+        let mod_inst = Trashslot::default();
+        let state = mod_inst.state.clone();
+        let entries = vec![ModEntry::new(rules::MOD_ID, Box::new(mod_inst))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let dim = DimensionKey::OVERWORLD;
+            let src = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let ident = Identifier::parse_namespaced("minecraft:netherite_ingot").unwrap();
+            let add_id = CommandInvocation::new(
+                vec!["trashslot".into(), "deny".into(), "add".into()],
+                vec![CommandArgument::new(
+                    "item".to_string(),
+                    CommandArgumentValue::Id(ident.clone()),
+                )],
+                dim,
+                [0.0; 3],
+            );
+            let reply = run_command(&state, &mut host, &src, &add_id)
+                .flatten()
+                .unwrap();
+            assert!(format!("{reply:?}").contains("Added minecraft:netherite_ingot"));
+            assert!(state.snapshot_config().is_denied("minecraft:netherite_ingot"));
+
+            // Duplicate add reports error cleanly.
+            let dup = run_command(&state, &mut host, &src, &add_id)
+                .flatten()
+                .unwrap();
+            assert!(format!("{dup:?}").contains("Could not add"));
+
+            // Invalid id rejected cleanly.
+            let bad = CommandInvocation::new(
+                vec!["trashslot".into(), "deny".into(), "add".into()],
+                vec![CommandArgument::new(
+                    "item".to_string(),
+                    CommandArgumentValue::String("INVALID:ID".into()),
+                )],
+                dim,
+                [0.0; 3],
+            );
+            let bad_reply = run_command(&state, &mut host, &src, &bad)
+                .flatten()
+                .unwrap();
+            assert!(format!("{bad_reply:?}").contains("invalid item id"));
+
+            // Remove via Id variant works too.
+            let rm_id = CommandInvocation::new(
+                vec!["trashslot".into(), "deny".into(), "remove".into()],
+                vec![CommandArgument::new(
+                    "item".to_string(),
+                    CommandArgumentValue::Id(ident),
+                )],
+                dim,
+                [0.0; 3],
+            );
+            let rm_reply = run_command(&state, &mut host, &src, &rm_id)
+                .flatten()
+                .unwrap();
+            assert!(format!("{rm_reply:?}").contains("Removed minecraft:netherite_ingot"));
+            assert!(!state.snapshot_config().is_denied("minecraft:netherite_ingot"));
+        });
+    }
+
+    #[test]
+    fn command_status_and_console_player_guards() {
+        let mod_inst = Trashslot::default();
+        let state = mod_inst.state.clone();
+        let entries = vec![ModEntry::new(rules::MOD_ID, Box::new(mod_inst))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let dim = DimensionKey::OVERWORLD;
+            let src = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let status = run_command(
+                &state,
+                &mut host,
+                &src,
+                &CommandInvocation::new(vec!["trashslot".into()], vec![], dim, [0.0; 3]),
+            )
+            .flatten()
+            .unwrap();
+            assert!(format!("{status:?}").contains("slot=empty"));
+
+            let deny_empty = run_command(
+                &state,
+                &mut host,
+                &src,
+                &CommandInvocation::new(
+                    vec!["trashslot".into(), "deny".into(), "list".into()],
+                    vec![],
+                    dim,
+                    [0.0; 3],
+                ),
+            )
+            .flatten()
+            .unwrap();
+            assert!(format!("{deny_empty:?}").contains("Deny list is empty"));
+
+            for sub in ["clear", "restore", "trash"] {
+                let res = run_command(
+                    &state,
+                    &mut host,
+                    &src,
+                    &CommandInvocation::new(
+                        vec!["trashslot".into(), sub.into()],
+                        vec![],
+                        dim,
+                        [0.0; 3],
+                    ),
+                )
+                .flatten()
+                .unwrap();
+                assert!(format!("{res:?}").contains("Only a player"));
+            }
+        });
+    }
+
+    #[test]
+    fn content_payload_handler_updates_and_clears_client_state() {
+        struct DummyCtx;
+        impl IPayloadContext for DummyCtx {
+            fn flow(&self) -> PayloadDirection {
+                PayloadDirection::ToClient
+            }
+            fn protocol(&self) -> PayloadProtocol {
+                PayloadProtocol::Play
+            }
+            fn connection_type(&self) -> ConnectionType {
+                ConnectionType::Horizon
+            }
+            fn player(&self) -> Result<PlayerRef, PayloadContextError> {
+                Err(PayloadContextError::WrongSide)
+            }
+            fn reply(
+                &mut self,
+                _: &PayloadId,
+                _: PayloadBytes,
+            ) -> Result<PayloadAccepted, PayloadSendError> {
+                Err(PayloadSendError::Disconnected)
+            }
+            fn check_payload_token(&self, _: &PayloadToken) -> Result<(), PayloadSendError> {
+                Ok(())
+            }
+            fn disconnect(&mut self, _: Text) {}
+            fn enqueue_work(
+                &mut self,
+                _: Arc<dyn PayloadWork + 'static>,
+            ) -> Result<PayloadWorkStatus, PayloadContextError> {
+                Err(PayloadContextError::WrongSide)
+            }
+            fn server_host(&mut self) -> Result<&mut dyn ServerHost, PayloadContextError> {
+                Err(PayloadContextError::WrongSide)
+            }
+            fn client_host(&mut self) -> Result<&mut dyn ClientHost, PayloadContextError> {
+                Err(PayloadContextError::WrongSide)
+            }
+        }
+
         let state = Arc::new(State::default());
+        let handler = ContentPayloadHandler {
+            state: state.clone(),
+        };
+        let mut ctx = DummyCtx;
+
         let msg = ContentMessage {
             item: ItemSnapshot::new("minecraft:cobblestone", 12),
         };
-        let bytes = msg.encode().unwrap();
-        let decoded = ContentMessage::decode(&bytes).unwrap();
-        if let Ok(mut client) = state.client.lock() {
-            client.server_synced = true;
-            client.trash_item = decoded.item;
+        handler
+            .handle(PayloadBytes(msg.encode().unwrap()), &mut ctx)
+            .unwrap();
+        {
+            let client = state.client.lock().unwrap();
+            assert!(client.server_synced);
+            assert_eq!(client.trash_item.as_ref().unwrap().count, 12);
+            assert_eq!(
+                client.trash_item.as_ref().unwrap().id,
+                "minecraft:cobblestone"
+            );
         }
-        let client = state.client.lock().unwrap();
-        assert!(client.server_synced);
-        assert_eq!(client.trash_item.as_ref().unwrap().count, 12);
-        assert_eq!(client.trash_item.as_ref().unwrap().id, "minecraft:cobblestone");
+
+        // Empty sync clears stored item while keeping server_synced true.
+        let clear = ContentMessage { item: None };
+        handler
+            .handle(PayloadBytes(clear.encode().unwrap()), &mut ctx)
+            .unwrap();
+        {
+            let client = state.client.lock().unwrap();
+            assert!(client.server_synced);
+            assert!(client.trash_item.is_none());
+        }
+
+        // Malformed payload is rejected without corrupting state.
+        assert!(handler.handle(PayloadBytes(vec![9, 9]), &mut ctx).is_err());
+    }
+
+    #[test]
+    fn command_prefix_does_not_shadow_subcommands() {
+        for (i, a) in COMMANDS.iter().enumerate() {
+            let ta: Vec<&str> = a
+                .split_whitespace()
+                .take_while(|t| !t.starts_with('<'))
+                .collect();
+            for b in &COMMANDS[i + 1..] {
+                let tb: Vec<&str> = b
+                    .split_whitespace()
+                    .take_while(|t| !t.starts_with('<'))
+                    .collect();
+                assert_ne!(ta, tb, "duplicate literal prefix between {a:?} and {b:?}");
+            }
+        }
     }
 
     #[test]

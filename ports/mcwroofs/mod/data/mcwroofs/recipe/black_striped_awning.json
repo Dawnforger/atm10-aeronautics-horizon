@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "awnings",
+  "pattern": [
+    "BAB"
+  ],
+  "key": {
+    "B": "minecraft:black_carpet",
+    "A": "minecraft:white_carpet"
+  },
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:black_striped_awning"
+  }
+}

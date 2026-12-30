@@ -8,7 +8,7 @@
   ],
   "key": {
     "R": "minecraft:redstone",
-    "D": "minecraft:diamond",
+    "D": "minecraft:diamond_block",
     "H": "minecraft:hopper",
     "G": "minecraft:gold_ingot",
     "B": "sophisticatedbackpacks:smoking_upgrade"

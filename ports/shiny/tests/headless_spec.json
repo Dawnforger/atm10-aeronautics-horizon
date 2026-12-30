@@ -26,6 +26,14 @@
     },
     {
       "action": "command",
+      "cmd": "shiny chance"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0.20%"
+    },
+    {
+      "action": "command",
       "cmd": "shiny chance 10000"
     },
     {
@@ -34,7 +42,59 @@
     },
     {
       "action": "command",
+      "cmd": "shiny chance 99999"
+    },
+    {
+      "action": "assert_message",
+      "contains": "between 0 and 10000"
+    },
+    {
+      "action": "command",
+      "cmd": "shiny chance 20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0.20%"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p shiny:shiny_pufferfish_bucket 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bucket of Shiny Pufferfish"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p shiny:shiny_salmon_bucket 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bucket of Shiny Salmon"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p shiny:shiny_cod_bucket 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bucket of Shiny Cod"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p shiny:shiny_tropical_fish_bucket 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bucket of Shiny Tropical Fish"
+    },
+    {
+      "action": "command",
       "cmd": "give @p shiny:shiny_axolotl_bucket 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bucket of Shiny Axolotl"
     },
     {
       "action": "command",
@@ -43,10 +103,21 @@
     {
       "action": "assert_message",
       "contains": "Shiny Pig"
+    },
+    {
+      "action": "command",
+      "cmd": "shiny spawn minecraft:boat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "not shiny-eligible"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*shiny",
-    "panicked at.*shiny"
+    "panicked at.*shiny",
+    "recipes: invalid ingredient.*shiny",
+    "invalid data file.*shiny",
+    "using the missing texture for shiny:"
   ]
 }

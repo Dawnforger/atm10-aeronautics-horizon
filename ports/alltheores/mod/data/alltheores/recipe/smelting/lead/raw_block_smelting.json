@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:storage_blocks/raw_lead"
-  },
+  "ingredient": "#c:storage_blocks/raw_lead",
   "result": {
     "id": "alltheores:lead_block",
     "count": 1

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/brown_elite_importer"
+        "recipes": "cabletiers:coloring/brown_elite_importer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

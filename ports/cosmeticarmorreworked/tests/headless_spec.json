@@ -38,11 +38,67 @@
     },
     {
       "action": "command",
+      "cmd": "cosarmor hide all"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Hidden all armor slots"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "feet=empty (hidden)"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor show all"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Showing all armor slots"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor hide cape"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown armor slot"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor unequip head"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cosmetic head slot is empty."
+    },
+    {
+      "action": "command",
       "cmd": "cosarmor flag curios ring true"
     },
     {
       "action": "assert_message",
-      "contains": "Set hidden flag curios:ring = true"
+      "contains": "Set hidden flag curios:ring = true (changed=true)"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor flag curios ring true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set hidden flag curios:ring = true (changed=false)"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor flag curios ring false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set hidden flag curios:ring = false (changed=true)"
     },
     {
       "action": "command",
@@ -51,6 +107,14 @@
     {
       "action": "assert_message",
       "contains": "disabled locally"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[disabled]"
     },
     {
       "action": "command",
@@ -71,6 +135,8 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*cosmeticarmorreworked",
-    "panicked at.*cosmeticarmorreworked"
+    "panicked at.*cosmeticarmorreworked",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

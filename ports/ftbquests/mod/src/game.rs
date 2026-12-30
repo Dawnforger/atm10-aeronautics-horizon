@@ -6,9 +6,13 @@ use crate::rules::{
     QuestFile, Reward, RewardKind, TeamData, format_code_string,
 };
 
-/// Custom component ID for tagging a `ftbquests:lootcrate` stack with a reward table key.
+/// Custom component IDs matching upstream `ModDataComponents` (all 8).
+pub const COMP_CUSTOM_ICON: &str = "ftbquests:icon";
+pub const COMP_ENTITY_FACE: &str = "ftbquests:entity_face";
 pub const COMP_LOOT_CRATE: &str = "ftbquests:loot_crate";
 pub const COMP_LOOT_CRATE_ITEMS: &str = "ftbquests:loot_crate_items";
+pub const COMP_SCREEN_POS: &str = "ftbquests:screen_pos";
+pub const COMP_MISSING_ITEM: &str = "ftbquests:missing_item";
 pub const COMP_TASK_SCREEN_SAVED: &str = "ftbquests:task_screen_saved";
 pub const COMP_BARRIER_SAVED: &str = "ftbquests:barrier_saved";
 

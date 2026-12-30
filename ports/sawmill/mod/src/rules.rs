@@ -200,6 +200,7 @@ pub struct WoodcuttingRecipe {
     pub input_count: usize,
     pub output: String,
     pub output_count: usize,
+    pub max_stack: usize,
     pub is_block: bool,
     pub is_wood_variant: bool,
     pub category: RecipeCategory,
@@ -551,6 +552,7 @@ pub fn build_catalog(config: &SawmillConfig) -> Vec<WoodcuttingRecipe> {
                     input_count: usize,
                     output: &str,
                     output_count: usize,
+                    max_stack: usize,
                     is_block: bool,
                     is_wood_variant: bool,
                     category: RecipeCategory| {
@@ -583,6 +585,7 @@ pub fn build_catalog(config: &SawmillConfig) -> Vec<WoodcuttingRecipe> {
             input_count,
             output: output.to_string(),
             output_count,
+            max_stack: max_stack.max(1),
             is_block,
             is_wood_variant,
             category,
@@ -607,6 +610,7 @@ pub fn build_catalog(config: &SawmillConfig) -> Vec<WoodcuttingRecipe> {
                         1,
                         b,
                         1,
+                        64,
                         true,
                         true,
                         RecipeCategory::LogConversion,
@@ -799,6 +803,7 @@ pub fn build_catalog(config: &SawmillConfig) -> Vec<WoodcuttingRecipe> {
                     io.input_count,
                     spec.item,
                     io.output_count,
+                    spec.max_stack,
                     spec.is_block,
                     spec.is_wood_variant,
                     if spec.is_wood_variant {
@@ -822,6 +827,7 @@ pub fn build_catalog(config: &SawmillConfig) -> Vec<WoodcuttingRecipe> {
                 io.input_count,
                 spec.item,
                 io.output_count,
+                spec.max_stack,
                 spec.is_block,
                 spec.is_wood_variant,
                 RecipeCategory::PlankCut,
@@ -940,14 +946,24 @@ pub struct CarpenterTrade {
     pub requires_mod: Option<&'static str>,
 }
 
+/// MC 26.4.1 trade-set bindings for `sawmill:carpenter` villager levels 1–5.
+pub const CARPENTER_TRADE_SETS: &[(u8, &str)] = &[
+    (1, "sawmill:carpenter/level_1"),
+    (2, "sawmill:carpenter/level_2"),
+    (3, "sawmill:carpenter/level_3"),
+    (4, "sawmill:carpenter/level_4"),
+    (5, "sawmill:carpenter/level_5"),
+];
+
 /// All 14 Carpenter trades from Universal Sawmill (12 vanilla + 2 optional Supplementaries compat).
+/// Verified against `data/sawmill/moonlight/villager_trade/carpenter/*.json` in `sawmill-1.21-1.8.1`.
 pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 1,
         max_trades: 16,
         price_item: "#minecraft:logs",
         price_count: 4,
-        offer_item: "minecraft:emerald_block",
+        offer_item: "minecraft:emerald",
         offer_count: 1,
         kind: "random_wood_item_to_emerald",
         requires_mod: None,
@@ -955,7 +971,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 1,
         max_trades: 16,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "minecraft:torch",
         offer_count: 24,
@@ -965,7 +981,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 2,
         max_trades: 12,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "minecraft:armor_stand",
         offer_count: 1,
@@ -977,7 +993,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
         max_trades: 16,
         price_item: "wood (random)",
         price_count: 4,
-        offer_item: "minecraft:emerald_block",
+        offer_item: "minecraft:emerald",
         offer_count: 1,
         kind: "random_wood_item_to_emerald",
         requires_mod: None,
@@ -987,7 +1003,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
         max_trades: 12,
         price_item: "minecraft:iron_axe",
         price_count: 1,
-        offer_item: "minecraft:emerald_block",
+        offer_item: "minecraft:emerald",
         offer_count: 2,
         kind: "simple",
         requires_mod: None,
@@ -995,7 +1011,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 3,
         max_trades: 16,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "planks (biome)",
         offer_count: 12,
@@ -1007,7 +1023,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
         max_trades: 16,
         price_item: "sapling (random)",
         price_count: 8,
-        offer_item: "minecraft:emerald_block",
+        offer_item: "minecraft:emerald",
         offer_count: 1,
         kind: "random_wood_item_to_emerald",
         requires_mod: None,
@@ -1015,8 +1031,8 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 3,
         max_trades: 16,
-        price_item: "log (biome) + 1 emerald",
-        price_count: 4,
+        price_item: "1x minecraft:emerald + 4x log (biome)",
+        price_count: 1,
         offer_item: "stripped_log (biome)",
         offer_count: 4,
         kind: "log_stripping",
@@ -1027,7 +1043,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
         max_trades: 12,
         price_item: "minecraft:diamond_axe",
         price_count: 1,
-        offer_item: "minecraft:emerald_block",
+        offer_item: "minecraft:emerald",
         offer_count: 4,
         kind: "simple",
         requires_mod: None,
@@ -1035,7 +1051,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 4,
         max_trades: 16,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "chest_boat (biome)",
         offer_count: 1,
@@ -1045,7 +1061,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 5,
         max_trades: 6,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "minecraft:piston",
         offer_count: 1,
@@ -1055,18 +1071,18 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 5,
         max_trades: 16,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "hanging_sign (biome)",
         offer_count: 1,
         kind: "wood_item_to_emerald",
         requires_mod: None,
     },
-    // Optional Supplementaries compat trades
+    // Optional Supplementaries compat trades (upstream fine_wood.json & hat_stand.json are both level 4)
     CarpenterTrade {
-        level: 3,
+        level: 4,
         max_trades: 12,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "supplementaries:fine_wood",
         offer_count: 2,
@@ -1076,7 +1092,7 @@ pub const CARPENTER_TRADES: &[CarpenterTrade] = &[
     CarpenterTrade {
         level: 4,
         max_trades: 12,
-        price_item: "minecraft:emerald_block",
+        price_item: "minecraft:emerald",
         price_count: 1,
         offer_item: "supplementaries:hat_stand",
         offer_count: 1,
@@ -1093,17 +1109,17 @@ pub fn base_carpenter_trades() -> Vec<&'static CarpenterTrade> {
         .collect()
 }
 
-/// Resolve biome-appropriate wood families for carpenter trades (matching `CarpenterTrades` JSON).
+/// Resolve biome-appropriate wood families for carpenter trades (matching `CarpenterTrades` JSON
+/// and `BiomeToWoodList.DEFAULT_WOODS = [OAK]`).
 pub fn biome_woods(biome: &str) -> &'static [&'static str] {
     match biome {
         "minecraft:plains" => &["oak", "birch"],
         "minecraft:jungle" => &["jungle", "bamboo"],
         "minecraft:snowy_plains" | "minecraft:taiga" => &["spruce"],
         "minecraft:dark_forest" => &["dark_oak"],
-        "minecraft:savanna" => &["acacia"],
         "minecraft:desert" => &["jungle"], // fallback when cactus wood isn't present
-        "minecraft:swamp" => &["mangrove", "dark_oak"],
-        "minecraft:beach" => &["jungle"], // fallback when palm wood isn't present
+        "minecraft:swamp" => &["mangrove"], // cypress/willow are optional modded woods
+        "minecraft:beach" => &["jungle"],  // fallback when palm wood isn't present
         _ => &["oak"],
     }
 }
@@ -1153,7 +1169,7 @@ pub struct SawmillMenuState {
     pub planks_only_one: bool,
     pub allow_non_blocks: bool,
     pub allow_non_variants: bool,
-    pub recipes_shown: Vec<(String, usize, usize)>, // (output_id, input_count, output_count)
+    pub recipes_shown: Vec<(String, usize, usize, usize)>, // (output_id, input_count, output_count, max_stack)
 }
 
 impl SawmillMenuState {
@@ -1206,8 +1222,8 @@ impl SawmillMenuState {
         }
     }
 
-    /// Map a clicked menu slot to a recipe index in `recipes_shown`, if inside the results grid.
-    pub fn recipe_at_slot(&self, slot: usize) -> Option<&(String, usize, usize)> {
+    /// Map a clicked menu slot to a recipe tuple `(output, in_count, out_count, max_stack)`.
+    pub fn recipe_at_slot(&self, slot: usize) -> Option<&(String, usize, usize, usize)> {
         if slot < Self::RESULTS_START || slot >= Self::SLOTS {
             return None;
         }

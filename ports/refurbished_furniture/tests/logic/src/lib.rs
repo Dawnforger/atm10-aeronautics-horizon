@@ -290,4 +290,101 @@ mod tests {
         let first = tv.current_name(false);
         assert_ne!(tv.next_channel(), first);
     }
+
+    #[test]
+    fn active_state_property_matches_upstream_blockstates() {
+        assert_eq!(active_state_property("refurbished_furniture:frying_pan"), Some("lit"));
+        assert_eq!(active_state_property("refurbished_furniture:dark_electricity_generator"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:light_toaster"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:white_lamp"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:dark_ceiling_light"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:oak_dark_ceiling_fan"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:dark_lightswitch"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:computer"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:television"), Some("powered"));
+        assert_eq!(active_state_property("refurbished_furniture:dark_stove"), None);
+        assert_eq!(active_state_property("refurbished_furniture:oak_chair"), None);
+    }
+
+    #[test]
+    fn workbench_craft_resolves_tags_across_multiple_stacks() {
+        let wb_json = r#"{
+            "type": "refurbished_furniture:workbench_constructing",
+            "materials": [
+                {"count": 5, "ingredient": {"tag": "minecraft:planks"}},
+                {"count": 2, "ingredient": {"item": "minecraft:iron_ingot"}}
+            ],
+            "result": {"count": 1, "id": "refurbished_furniture:oak_table"}
+        }"#;
+        let wb = parse_workbench_recipe("refurbished_furniture:oak_table", wb_json).unwrap();
+        let mut inv = BTreeMap::new();
+        inv.insert("minecraft:oak_planks".to_string(), 3);
+        inv.insert("minecraft:birch_planks".to_string(), 2);
+        inv.insert("minecraft:iron_ingot".to_string(), 2);
+        let plan = plan_workbench_craft(&wb, &inv, |tag| {
+            if tag == "minecraft:planks" {
+                vec!["minecraft:oak_planks".into(), "minecraft:birch_planks".into()]
+            } else {
+                vec![]
+            }
+        })
+        .expect("should satisfy tag across oak + birch planks");
+        assert_eq!(
+            plan,
+            vec![
+                ("minecraft:oak_planks".to_string(), 3),
+                ("minecraft:birch_planks".to_string(), 2),
+                ("minecraft:iron_ingot".to_string(), 2),
+            ]
+        );
+        inv.remove("minecraft:birch_planks");
+        assert!(!can_craft_workbench_with(&wb, &inv, |_| vec!["minecraft:oak_planks".into()]));
+    }
+
+    #[test]
+    fn electricity_remove_node_and_unlink_recompute_power() {
+        let mut net = ElectricityNetwork::new();
+        let g = [0, 100, 0];
+        let n1 = [2, 100, 0];
+        let n2 = [4, 100, 0];
+        net.ensure_node(DIM, g, NodeKind::Source);
+        net.ensure_node(DIM, n1, NodeKind::Module);
+        net.ensure_node(DIM, n2, NodeKind::Module);
+        net.link(DIM, g, n1).unwrap();
+        net.link(DIM, n1, n2).unwrap();
+        net.add_fuel(DIM, g, 100);
+        assert!(net.is_powered(DIM, n2));
+
+        net.remove_node(DIM, n1);
+        assert!(!net.is_powered(DIM, n2));
+        assert_eq!(net.link_count(), 0);
+        assert!(net.is_powered(DIM, g));
+    }
+
+    #[test]
+    fn cutting_board_capacity_and_slicing_and_recycle_xp_cap() {
+        let mut board = CuttingBoardState::default();
+        for _ in 0..5 {
+            assert!(board.push("minecraft:bread"));
+        }
+        assert!(!board.push("minecraft:bread"));
+        let slice = vec![SimpleRecipe {
+            id: "bread_slice".into(),
+            ingredient: "minecraft:bread".into(),
+            result_id: "refurbished_furniture:bread_slice".into(),
+            result_count: 6,
+            time: 1,
+        }];
+        assert_eq!(board.try_slice(&slice), Some(("refurbished_furniture:bread_slice".into(), 6)));
+        assert_eq!(board.stack.len(), 4);
+
+        let mut bin = RecycleBinState::default();
+        for _ in 0..2000 {
+            bin.insert("minecraft:dirt");
+        }
+        for _ in 0..20000 {
+            bin.tick(true);
+        }
+        assert!((bin.stored_xp - total_xp_for_level(RECYCLE_MAX_XP_LEVELS)).abs() < 1e-6);
+    }
 }

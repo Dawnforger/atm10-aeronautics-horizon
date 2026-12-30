@@ -9,8 +9,10 @@ mod game;
 use mod_api::*;
 use rules::{
     AlmostUnifiedConfig, DuplicateReport, STRIP_DEFAULT_RADIUS, STRIP_MAX_RADIUS, StripJob,
-    UnificationLookup, build_custom_tag_pack_files, format_help_lines, format_lookup,
-    format_status, format_tag, unify_loot_table_json,
+    UnificationLookup, block_kind_to_recipe_type, build_custom_tag_pack_files,
+    format_debug_duplicates, format_debug_overview, format_debug_tags, format_debug_unification,
+    format_duplicates, format_help_lines, format_lookup, format_status_extended, format_tag,
+    format_tooltip_line, unify_loot_table_json,
 };
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -26,11 +28,14 @@ struct Runtime {
     config: AlmostUnifiedConfig,
     lookup: Arc<UnificationLookup>,
     item_key_names: Arc<HashMap<ItemKey, String>>,
+    item_name_to_key: Arc<HashMap<String, ItemKey>>,
     duplicates: DuplicateReport,
     strip_job: Option<StripJob>,
     strip_cache: game::StripLayerCache,
     loot_tables_unified: u64,
     loot_drops_remapped: u64,
+    crafts_unified: u64,
+    block_crafts_unified: u64,
 }
 
 impl State {
@@ -46,7 +51,9 @@ impl State {
         };
         let item_tags = game::collect_item_tags(host);
         let block_tags = game::collect_ore_in_ground_block_tags(host);
-        let item_key_names = Arc::new(game::collect_item_key_names(host));
+        let (key_to_name, name_to_key) = game::collect_item_key_maps(host);
+        let item_key_names = Arc::new(key_to_name);
+        let item_name_to_key = Arc::new(name_to_key);
         let lookup = Arc::new(UnificationLookup::build_with_block_tags(
             &config,
             &item_tags,
@@ -56,11 +63,50 @@ impl State {
         let stats = lookup.stats();
         let dup_count = duplicates.total_duplicates;
 
-        let mut rt = self.lock();
-        rt.config = config;
-        rt.lookup = lookup;
-        rt.item_key_names = item_key_names;
-        rt.duplicates = duplicates;
+        let (loot_tables_unified, loot_drops_remapped, crafts_unified, block_crafts_unified) = {
+            let mut rt = self.lock();
+            rt.config = config.clone();
+            rt.lookup = Arc::clone(&lookup);
+            rt.item_key_names = item_key_names;
+            rt.item_name_to_key = item_name_to_key;
+            rt.duplicates = duplicates.clone();
+            (
+                rt.loot_tables_unified,
+                rt.loot_drops_remapped,
+                rt.crafts_unified,
+                rt.block_crafts_unified,
+            )
+        };
+
+        if config.debug.dump_overview
+            || config.debug.dump_tags
+            || config.debug.dump_duplicates
+            || config.debug.dump_unification
+        {
+            let overview = format_debug_overview(
+                stats,
+                lookup.priorities().priorities(),
+                &duplicates,
+                config.unify.loot_unification,
+                crafts_unified,
+                block_crafts_unified,
+                loot_tables_unified,
+                loot_drops_remapped,
+            );
+            let tags_txt = format_debug_tags(&lookup);
+            let dups_txt = format_debug_duplicates(&duplicates);
+            let unif_txt = format_debug_unification(&lookup);
+            let _ = game::write_debug_dumps(
+                host,
+                &config.debug,
+                &overview,
+                &tags_txt,
+                &dups_txt,
+                &unif_txt,
+                false,
+            );
+        }
+
         (stats, dup_count)
     }
 
@@ -68,7 +114,9 @@ impl State {
         let config = self.lock().config.clone();
         let item_tags = game::collect_item_tags(host);
         let block_tags = game::collect_ore_in_ground_block_tags(host);
-        let item_key_names = Arc::new(game::collect_item_key_names(host));
+        let (key_to_name, name_to_key) = game::collect_item_key_maps(host);
+        let item_key_names = Arc::new(key_to_name);
+        let item_name_to_key = Arc::new(name_to_key);
         let lookup = Arc::new(UnificationLookup::build_with_block_tags(
             &config,
             &item_tags,
@@ -77,6 +125,7 @@ impl State {
         let mut rt = self.lock();
         rt.lookup = lookup;
         rt.item_key_names = item_key_names;
+        rt.item_name_to_key = item_name_to_key;
     }
 
     fn lookup_snapshot(&self) -> Arc<UnificationLookup> {
@@ -88,6 +137,23 @@ impl State {
         (Arc::clone(&rt.lookup), Arc::clone(&rt.item_key_names))
     }
 
+    fn loot_fill_snapshot(
+        &self,
+    ) -> (
+        bool,
+        Arc<UnificationLookup>,
+        Arc<HashMap<ItemKey, String>>,
+        Arc<HashMap<String, ItemKey>>,
+    ) {
+        let rt = self.lock();
+        (
+            rt.config.unify.loot_unification,
+            Arc::clone(&rt.lookup),
+            Arc::clone(&rt.item_key_names),
+            Arc::clone(&rt.item_name_to_key),
+        )
+    }
+
     #[doc(hidden)]
     pub fn set_for_test(&self, config: AlmostUnifiedConfig, lookup: Arc<UnificationLookup>) {
         let mut rt = self.lock();
@@ -96,8 +162,34 @@ impl State {
     }
 
     #[doc(hidden)]
+    pub fn set_item_maps_for_test(
+        &self,
+        key_to_name: HashMap<ItemKey, String>,
+        name_to_key: HashMap<String, ItemKey>,
+    ) {
+        let mut rt = self.lock();
+        rt.item_key_names = Arc::new(key_to_name);
+        rt.item_name_to_key = Arc::new(name_to_key);
+    }
+
+    #[doc(hidden)]
     pub fn loot_tables_unified(&self) -> u64 {
         self.lock().loot_tables_unified
+    }
+
+    #[doc(hidden)]
+    pub fn loot_drops_remapped(&self) -> u64 {
+        self.lock().loot_drops_remapped
+    }
+
+    #[doc(hidden)]
+    pub fn crafts_unified(&self) -> u64 {
+        self.lock().crafts_unified
+    }
+
+    #[doc(hidden)]
+    pub fn block_crafts_unified(&self) -> u64 {
+        self.lock().block_crafts_unified
     }
 }
 
@@ -111,6 +203,221 @@ impl Almostunified {
     /// Construct a fresh instance sharing `state` (used by tests to inspect runtime state).
     pub fn with_state(state: Arc<State>) -> Self {
         Self { state }
+    }
+
+    #[doc(hidden)]
+    pub fn handle_prepare_item_craft_result(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PrepareItemCraftResultEvent<'_>,
+    ) {
+        let Some(stack) = event.result.as_ref() else {
+            return;
+        };
+        let lookup = self.state.lookup_snapshot();
+        if lookup.is_ignored_recipe_id(event.name) {
+            return;
+        }
+        let current = stack.item().id(host);
+        if let Some(target) = lookup.variant_item_target(&current)
+            && target != current
+            && let Some(replaced) = game::remap_stack(&*host, stack, target)
+        {
+            *event.result = Some(replaced);
+            self.state.lock().crafts_unified += 1;
+        }
+    }
+
+    #[doc(hidden)]
+    pub fn handle_prepare_block_craft(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PrepareBlockCraftEvent<'_>,
+    ) {
+        // Campfires pass recipe = None for raw items still sitting on the fire.
+        let Some(recipe_id) = event.recipe else {
+            return;
+        };
+        let Some(stack) = event.result.as_ref() else {
+            return;
+        };
+        let lookup = self.state.lookup_snapshot();
+        let recipe_type = block_kind_to_recipe_type(event.kind);
+        if lookup.is_ignored_recipe(recipe_type, Some(recipe_id)) {
+            return;
+        }
+        let current = stack.item().id(host);
+        if let Some(target) = lookup.variant_item_target(&current)
+            && target != current
+            && let Some(replaced) = game::remap_stack(&*host, stack, target)
+        {
+            *event.result = Some(replaced);
+            self.state.lock().block_crafts_unified += 1;
+        }
+    }
+
+    #[doc(hidden)]
+    pub fn handle_command(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut RunModCommandEvent<'_>,
+    ) -> Flow {
+        let lits = &event.command.literals;
+        if lits.first().map(String::as_str) != Some("almostunified") {
+            return Flow::Continue;
+        }
+
+        match lits.get(1).map(String::as_str) {
+            None | Some("help") => {
+                for line in format_help_lines() {
+                    game::feedback(host, line);
+                }
+                Flow::Cancel
+            }
+            Some("status") => {
+                let msg = {
+                    let rt = self.state.lock();
+                    format_status_extended(
+                        rt.lookup.stats(),
+                        rt.config.unify.mod_priorities.len(),
+                        rt.config.unify.loot_unification,
+                        rt.loot_tables_unified,
+                        rt.loot_drops_remapped,
+                        rt.crafts_unified,
+                        rt.block_crafts_unified,
+                        rt.duplicates.total_duplicates,
+                        rt.strip_job.as_ref().map(StripJob::remaining),
+                    )
+                };
+                game::feedback(host, msg);
+                Flow::Cancel
+            }
+            Some("lookup") => {
+                let Some(item_id) = arg_id(event.command, "item") else {
+                    game::feedback(host, "Usage: /almostunified lookup <item:id>");
+                    return Flow::Cancel;
+                };
+                let msg = format_lookup(&item_id, &self.state.lookup_snapshot());
+                game::feedback(host, msg);
+                Flow::Cancel
+            }
+            Some("tag") => {
+                let Some(tag_id) = arg_id(event.command, "tag") else {
+                    game::feedback(host, "Usage: /almostunified tag <tag:id>");
+                    return Flow::Cancel;
+                };
+                let msg = format_tag(&tag_id, &self.state.lookup_snapshot());
+                game::feedback(host, msg);
+                Flow::Cancel
+            }
+            Some("duplicates") => {
+                let lines = {
+                    let rt = self.state.lock();
+                    format_duplicates(&rt.duplicates, 10)
+                };
+                for line in lines {
+                    game::feedback(host, line);
+                }
+                Flow::Cancel
+            }
+            Some("dump") => {
+                let (overview, tags_txt, dups_txt, unif_txt, debug_cfg) = {
+                    let rt = self.state.lock();
+                    let overview = format_debug_overview(
+                        rt.lookup.stats(),
+                        rt.lookup.priorities().priorities(),
+                        &rt.duplicates,
+                        rt.config.unify.loot_unification,
+                        rt.crafts_unified,
+                        rt.block_crafts_unified,
+                        rt.loot_tables_unified,
+                        rt.loot_drops_remapped,
+                    );
+                    (
+                        overview,
+                        format_debug_tags(&rt.lookup),
+                        format_debug_duplicates(&rt.duplicates),
+                        format_debug_unification(&rt.lookup),
+                        rt.config.debug.clone(),
+                    )
+                };
+                let written = game::write_debug_dumps(
+                    &*host,
+                    &debug_cfg,
+                    &overview,
+                    &tags_txt,
+                    &dups_txt,
+                    &unif_txt,
+                    true,
+                );
+                game::feedback(
+                    host,
+                    format!(
+                        "AlmostUnified Dump: wrote {written} files under config/almostunified/dumps/"
+                    ),
+                );
+                Flow::Cancel
+            }
+            Some("reload") => {
+                let (stats, dups) = self.state.reload_from_host(&*host, true);
+                game::feedback(
+                    host,
+                    format!(
+                        "AlmostUnified Reloaded: tags={} unified={} duplicates={}",
+                        stats.active_tags, stats.unified_mappings, dups
+                    ),
+                );
+                Flow::Cancel
+            }
+            Some("strip") => {
+                if !matches!(event.source, CommandSource::Player { .. }) {
+                    game::feedback(host, "This command can only be used in-game!");
+                    return Flow::Cancel;
+                }
+                let raw_radius = arg_int(event.command, "radius").unwrap_or(STRIP_DEFAULT_RADIUS);
+                if !(0..=STRIP_MAX_RADIUS).contains(&raw_radius) {
+                    game::feedback(host, "Please provide a valid radius! (0..128)");
+                    return Flow::Cancel;
+                }
+                let radius = raw_radius;
+                let pos = event.command.position;
+                let dim = event
+                    .command
+                    .dimension
+                    .id(host)
+                    .unwrap_or_else(|| "minecraft:overworld".to_owned());
+                let (min_y, max_y_excl) = host
+                    .levels()
+                    .list_levels()
+                    .into_iter()
+                    .find(|l| l.dimension_id() == dim)
+                    .and_then(|l| l.height(host))
+                    .map(|(min_y, height)| (min_y, min_y + height))
+                    .unwrap_or((-64, 320));
+                let job = StripJob::new(
+                    dim,
+                    pos[0].floor() as i32,
+                    pos[2].floor() as i32,
+                    radius,
+                    min_y,
+                    max_y_excl,
+                );
+                let total = job.total;
+                {
+                    let mut rt = self.state.lock();
+                    rt.strip_job = Some(job);
+                    rt.strip_cache = game::StripLayerCache::default();
+                }
+                game::feedback(
+                    host,
+                    format!(
+                        "AlmostUnified strip queued: radius={radius} blocks={total} (4096/tick)"
+                    ),
+                );
+                Flow::Cancel
+            }
+            Some(_) => Flow::Continue,
+        }
     }
 
     fn handle_server_tick_phase(&self, host: &mut dyn ServerHost, phase: ServerTickPhase) {
@@ -257,6 +564,69 @@ impl Hooks for Almostunified {
         }
     }
 
+    fn container_loot_filled(
+        &self,
+        _level: &dyn LevelHost,
+        event: &mut ContainerLootFilledEvent<'_>,
+    ) {
+        let (enabled, lookup, key_to_name, name_to_key) = self.state.loot_fill_snapshot();
+        if !enabled || lookup.is_ignored_loot_table(event.context.table) {
+            return;
+        }
+        let mut remapped = 0u64;
+        for stack in event.drops.iter_mut() {
+            let Some(current) = key_to_name.get(&stack.item()).map(String::as_str) else {
+                continue;
+            };
+            if let Some(target) = lookup.variant_item_target(current)
+                && target != current
+                && let Some(&target_key) = name_to_key.get(target)
+                && let Some(replaced) = game::remap_stack_with_key(stack, target_key)
+            {
+                *stack = replaced;
+                remapped += 1;
+            }
+        }
+        if remapped > 0 {
+            self.state.lock().loot_drops_remapped += remapped;
+        }
+    }
+
+    fn prepare_item_craft_result(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PrepareItemCraftResultEvent<'_>,
+    ) {
+        if !host.on(rules::MOD_ID) {
+            return;
+        }
+        self.handle_prepare_item_craft_result(host, event);
+    }
+
+    fn prepare_block_craft(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PrepareBlockCraftEvent<'_>,
+    ) {
+        if !host.on(rules::MOD_ID) {
+            return;
+        }
+        self.handle_prepare_block_craft(host, event);
+    }
+
+    fn item_tooltip(&self, _host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
+        if !event.advanced {
+            return;
+        }
+        let (lookup, key_names) = self.state.choice_snapshot();
+        let Some(item_id) = key_names.get(&event.stack.item()) else {
+            return;
+        };
+        if let Some(line) = format_tooltip_line(item_id, &lookup) {
+            event.lines.push((Text::literal(line), u32::MAX));
+        }
+    }
+
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
         self.handle_server_tick_phase(host, event.phase);
     }
@@ -271,6 +641,8 @@ impl Hooks for Almostunified {
         event.commands.push(Command::new("almostunified status"));
         event.commands.push(Command::new("almostunified lookup <item:id>"));
         event.commands.push(Command::new("almostunified tag <tag:id>"));
+        event.commands.push(Command::new("almostunified duplicates"));
+        event.commands.push(Command::op("almostunified dump", 2));
         event.commands.push(Command::op("almostunified strip", 2));
         event
             .commands
@@ -290,104 +662,7 @@ impl Hooks for Almostunified {
         if !host.on(rules::MOD_ID) {
             return Flow::Continue;
         }
-
-        match lits.get(1).map(String::as_str) {
-            None | Some("help") => {
-                for line in format_help_lines() {
-                    game::feedback(host, line);
-                }
-                Flow::Cancel
-            }
-            Some("status") => {
-                let msg = {
-                    let rt = self.state.lock();
-                    format_status(
-                        rt.lookup.stats(),
-                        rt.config.unify.mod_priorities.len(),
-                        rt.config.unify.loot_unification,
-                        rt.loot_tables_unified,
-                        rt.loot_drops_remapped,
-                        rt.duplicates.total_duplicates,
-                        rt.strip_job.as_ref().map(StripJob::remaining),
-                    )
-                };
-                game::feedback(host, msg);
-                Flow::Cancel
-            }
-            Some("lookup") => {
-                let Some(item_id) = arg_id(event.command, "item") else {
-                    game::feedback(host, "Usage: /almostunified lookup <item:id>");
-                    return Flow::Cancel;
-                };
-                let msg = format_lookup(&item_id, &self.state.lookup_snapshot());
-                game::feedback(host, msg);
-                Flow::Cancel
-            }
-            Some("tag") => {
-                let Some(tag_id) = arg_id(event.command, "tag") else {
-                    game::feedback(host, "Usage: /almostunified tag <tag:id>");
-                    return Flow::Cancel;
-                };
-                let msg = format_tag(&tag_id, &self.state.lookup_snapshot());
-                game::feedback(host, msg);
-                Flow::Cancel
-            }
-            Some("reload") => {
-                let (stats, dups) = self.state.reload_from_host(&*host, true);
-                game::feedback(
-                    host,
-                    format!(
-                        "AlmostUnified Reloaded: tags={} unified={} duplicates={}",
-                        stats.active_tags, stats.unified_mappings, dups
-                    ),
-                );
-                Flow::Cancel
-            }
-            Some("strip") => {
-                if !matches!(event.source, CommandSource::Player { .. }) {
-                    game::feedback(host, "This command can only be used in-game!");
-                    return Flow::Cancel;
-                }
-                let raw_radius = arg_int(event.command, "radius").unwrap_or(STRIP_DEFAULT_RADIUS);
-                let radius = raw_radius.clamp(0, STRIP_MAX_RADIUS);
-                let pos = event.command.position;
-                let dim = event
-                    .command
-                    .dimension
-                    .id(host)
-                    .unwrap_or_else(|| "minecraft:overworld".to_owned());
-                let (min_y, max_y_excl) = host
-                    .levels()
-                    .list_levels()
-                    .into_iter()
-                    .find(|l| l.dimension_id() == dim)
-                    .and_then(|l| l.height(host))
-                    .map(|(min_y, height)| (min_y, min_y + height))
-                    .unwrap_or((-64, 320));
-                let job = StripJob::new(
-                    dim,
-                    pos[0].floor() as i32,
-                    pos[2].floor() as i32,
-                    radius,
-                    min_y,
-                    max_y_excl,
-                );
-                let total = job.total;
-                {
-                    let mut rt = self.state.lock();
-                    rt.strip_job = Some(job);
-                    rt.strip_cache = game::StripLayerCache::default();
-                }
-                game::feedback(
-                    host,
-                    format!(
-                        "AlmostUnified strip queued: radius={radius} blocks={total} (4096/tick)"
-                    ),
-                );
-                Flow::Cancel
-            }
-            Some(_) => Flow::Continue,
-        }
+        self.handle_command(host, event)
     }
 }
 

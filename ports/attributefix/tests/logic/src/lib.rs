@@ -372,4 +372,129 @@ mod tests {
         ));
         assert!(rules::config_changed(None, &a));
     }
+
+    #[test]
+    fn jump_strength_exact_default_and_slider_mins_are_safe() {
+        let jump = rules::find_baseline("minecraft:jump_strength").unwrap();
+        assert_eq!(jump.default, 0.419_999_986_886_978_15);
+
+        for base in rules::default_override_attributes() {
+            let slider_min = rules::slider_min_for(base);
+            assert!(
+                slider_min > base.vanilla_min,
+                "slider min must exceed vanilla_min for {}",
+                base.id
+            );
+            assert!(
+                slider_min >= base.default,
+                "slider min must be >= default for {}",
+                base.id
+            );
+            assert!(slider_min < base.default_max);
+        }
+    }
+
+    #[test]
+    fn json_parser_handles_unicode_escapes_and_rejects_bad_escapes() {
+        let valid = r#"{"modify_range": true, "min": 0, "max": 5000, "_comment": "a\u003db\b\f\uD83D\uDE00"}"#;
+        let parsed = RangeConfig::parse_json(valid).unwrap();
+        assert_eq!(parsed.max, 5000.0);
+
+        // Lone low surrogate and truncated unicode escape must fail.
+        assert!(matches!(
+            RangeConfig::parse_json(r#"{"modify_range": true, "min": 0, "max": 5, "c": "\uDC00"}"#),
+            Err(ConfigParseError::InvalidString)
+        ));
+        assert!(matches!(
+            RangeConfig::parse_json(r#"{"modify_range": true, "min": 0, "max": 5, "c": "\u123"}"#),
+            Err(ConfigParseError::InvalidString)
+        ));
+    }
+
+    #[test]
+    fn custom_mod_attribute_and_override_precedence() {
+        let mut overrides = BTreeMap::new();
+        overrides.insert(
+            "othermod:custom_power".to_owned(),
+            RangeConfig {
+                modify_range: true,
+                min: -10.0,
+                max: 99_999.0,
+            },
+        );
+        // Disable one default core attribute via file config.
+        overrides.insert(
+            "minecraft:attack_knockback".to_owned(),
+            RangeConfig {
+                modify_range: false,
+                min: 0.0,
+                max: 5.0,
+            },
+        );
+        // File override on armor stays when slider is left at default.
+        overrides.insert(
+            "minecraft:armor".to_owned(),
+            RangeConfig {
+                modify_range: true,
+                min: 0.0,
+                max: 250.0,
+            },
+        );
+        let mut sliders = BTreeMap::new();
+        sliders.insert("max.armor".to_owned(), DEFAULT_NEW_MAX);
+        sliders.insert("max.max_health".to_owned(), 2_500_000.0);
+
+        let res = rules::resolve_startup_widenings(true, None, &overrides, &sliders);
+        assert!(res.errors.is_empty());
+        assert!(res.applied.iter().all(|a| a.id != "minecraft:attack_knockback"));
+        assert_eq!(
+            res.applied.iter().find(|a| a.id == "minecraft:armor").unwrap().max,
+            250.0
+        );
+        assert_eq!(
+            res.applied
+                .iter()
+                .find(|a| a.id == "minecraft:max_health")
+                .unwrap()
+                .max,
+            2_500_000.0
+        );
+        let custom = res
+            .applied
+            .iter()
+            .find(|a| a.id == "othermod:custom_power")
+            .unwrap();
+        assert_eq!(custom.min, -10.0);
+        assert_eq!(custom.max, 99_999.0);
+    }
+
+    #[test]
+    fn errors_command_formatting_and_negative_zero_display() {
+        assert_eq!(rules::format_display_f64(-0.0), "0");
+        assert_eq!(rules::parse_command("attributefix errors"), Some(ModCommand::Errors));
+        assert_eq!(
+            rules::parse_command_parts(&["attributefix", "errors"], None),
+            Some(ModCommand::Errors)
+        );
+        assert_eq!(rules::format_errors_report(&[]), "[AttributeFix] 0 errors recorded.");
+
+        let errs = vec!["bad1".to_owned(), "bad2".to_owned()];
+        let report = rules::format_errors_report(&errs);
+        assert!(report.contains("2 error(s): bad1 | bad2"));
+
+        let list = rules::format_list_report_with_errors(true, &[], 0, 2);
+        assert!(list.contains("2 errors; run /attributefix errors"));
+
+        let err = rules::validate_and_resolve(
+            "Bad:ID",
+            &RangeConfig {
+                modify_range: true,
+                min: 0.0,
+                max: 1.0,
+            },
+            None,
+        )
+        .unwrap_err();
+        assert!(matches!(err, RangeError::InvalidId(_)));
+    }
 }

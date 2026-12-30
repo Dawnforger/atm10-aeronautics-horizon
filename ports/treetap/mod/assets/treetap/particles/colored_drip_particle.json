@@ -1,0 +1,23 @@
+{
+  "textures": [
+    "treetap:colored_drip"
+  ],
+  "horizon:behaviour": {
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gravity": 0.0,
+    "friction": 1.0,
+    "lifetime": 20,
+    "size": [
+      0.06,
+      0.06
+    ],
+    "alpha": [
+      1.0,
+      1.0
+    ]
+  }
+}

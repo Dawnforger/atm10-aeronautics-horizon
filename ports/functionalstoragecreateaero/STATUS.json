@@ -3,15 +3,16 @@
   "pkg_id": "functionalstoragecreateaero",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 65,
-  "tests_summary": "12/12 logic + 6/6 FakeHost SDK tests passed; .hmod built & checked portable (21297 bytes)",
+  "declared_blocks": 0,
+  "status": "approved",
+  "parity_pct": 74,
+  "tests_summary": "14/14 logic + 7/7 FakeHost SDK tests; 21/21 live headless steps passed (log_errors=[]); texture_audit ok=True arr=0; NOTICE + 44-entry remove tag bundled; visual n/a (0 declared blocks)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/functionalstoragecreateaero.hmod",
   "gaps": [
     "No Horizon 0342a42 Create MountedItemStorageType / MountedFluidStorageType runtime registry for cross-mod contraption mounting",
     "No Horizon 0342a42 Sable SubLevel / SubLevelAssemblyHelper / BlockSubLevelAssemblyListener runtime APIs for sublevel link restoration or sublevel block-entity lookup",
     "No Horizon 0342a42 Titanium BasicBlock / RenderHighlightEvent Mixin targets; block_highlight hook tracks targeted drawers without rendering custom per-slot sublevel wireframes",
-    "Upstream FunctionalStorage drawer blocks/block entities (Drawer, ItemControllableDrawerTile, StorageControllerTile) are external parent-mod types; pure-Rust rules mirror exact storage/hit/assembly semantics until parent ports expose Horizon APIs"
+    "Upstream FunctionalStorage drawer blocks/block entities (Drawer, ItemControllableDrawerTile, FluidDrawerTile, StorageControllerTile) are external parent-mod types; pure-Rust rules mirror exact bytecode storage/hit/assembly semantics until parent ports expose Horizon APIs"
   ]
 }

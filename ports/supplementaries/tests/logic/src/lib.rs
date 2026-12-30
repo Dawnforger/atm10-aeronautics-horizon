@@ -240,4 +240,27 @@ mod tests {
         assert_ne!(s2, s1);
         assert_eq!(next_globe_seed(DEFAULT_GLOBE_SEED), s1);
     }
+
+    #[test]
+    fn block_state_property_and_air_helpers() {
+        assert_eq!(
+            with_state_property("supplementaries:crank[facing=north,power=0]", "power", "12"),
+            Some("supplementaries:crank[facing=north,power=12]".to_string())
+        );
+        assert_eq!(
+            with_state_property("supplementaries:sconce_lever[facing=east,lit=true,powered=false]", "powered", "true"),
+            Some("supplementaries:sconce_lever[facing=east,lit=true,powered=true]".to_string())
+        );
+        assert_eq!(
+            with_state_property("supplementaries:sconce[lit=true]", "lit", "false"),
+            Some("supplementaries:sconce[lit=false]".to_string())
+        );
+        assert_eq!(with_state_property("minecraft:stone", "power", "1"), None);
+        assert_eq!(with_state_property("supplementaries:sconce[lit=true]", "power", "1"), None);
+
+        assert!(is_air_block_id("minecraft:air"));
+        assert!(is_air_block_id("minecraft:cave_air"));
+        assert!(is_air_block_id("minecraft:void_air"));
+        assert!(!is_air_block_id("minecraft:stone"));
+    }
 }

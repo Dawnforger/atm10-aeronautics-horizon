@@ -395,6 +395,7 @@ pub fn use_sink(
     host: &mut dyn ServerHost,
     state: BlockState,
     click: &BlockClick<'_>,
+    drip_particle: ParticleKey,
 ) -> InteractionResult {
     let dim = host.dimension().to_string();
     let Some(level) = host.level(&dim) else {
@@ -402,6 +403,11 @@ pub fn use_sink(
     };
     let pos = click.pos;
     let has_water = level.block_property(host, pos, "water").as_deref() == Some("true");
+    let facing = level
+        .block_property(host, pos, "facing")
+        .as_deref()
+        .and_then(Dir::from_name)
+        .unwrap_or(Dir::North);
     let held_id = click.stack.map(|s| s.item().id(host));
     let Some(player) = host.player(click.player) else {
         return InteractionResult::Pass;
@@ -415,6 +421,20 @@ pub fn use_sink(
 
     let at = [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 0.5, f64::from(pos[2]) + 0.5];
     let _ = level.play_sound(host, action.sound, at, SoundSource::Blocks, 1.0, 1.0);
+
+    if action.emit_particles {
+        let spout = rules::sink_spout_pos(pos, facing);
+        let opts = ParticleOptions::simple(drip_particle);
+        let _ = level.send_particles(
+            host,
+            &opts,
+            None,
+            spout,
+            [0.0, 0.01, 0.0],
+            0.0001,
+            rules::SINK_PARTICLE_COUNT,
+        );
+    }
 
     if action.consume_held
         && let Some(stack) = click.stack

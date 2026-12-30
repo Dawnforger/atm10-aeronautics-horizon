@@ -22,11 +22,7 @@ ASSET_POLICY = "ARR_USE_JAR"
 TAKE_PREFIXES = [
     "assets/simplemagnets",
     "assets/minecraft/atlases",
-    "data/simplemagnets/recipe",
-    "data/simplemagnets/loot_table",
-    "data/simplemagnets/advancement",
     "data/minecraft/tags/block/mineable/pickaxe.json",
-    "data/curios/tags/item/charm.json",
 ]
 
 ALL_ITEMS = [
@@ -91,6 +87,95 @@ def write_clean_room_declarations() -> None:
             "title": "itemGroup.simplemagnets",
             "icon": "simplemagnets:basicmagnet",
             "items": [f"simplemagnets:{item_id}" for item_id in ALL_ITEMS],
+        },
+    )
+
+    # Clean-room Horizon 26.4.1 shaped recipes (flat string ingredients, matching upstream patterns).
+    recipes = {
+        "basicmagnet": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": ["AAB", "AC ", "AAD"],
+            "key": {
+                "A": "minecraft:iron_ingot",
+                "B": "minecraft:lapis_lazuli",
+                "C": "minecraft:ender_pearl",
+                "D": "minecraft:redstone",
+            },
+            "result": {"id": "simplemagnets:basicmagnet"},
+        },
+        "advancedmagnet": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": ["AAB", "CDE", "AAF"],
+            "key": {
+                "A": "minecraft:gold_ingot",
+                "B": "minecraft:lapis_lazuli",
+                "C": "simplemagnets:basicmagnet",
+                "D": "minecraft:ender_eye",
+                "E": "minecraft:diamond",
+                "F": "minecraft:redstone",
+            },
+            "result": {"id": "simplemagnets:advancedmagnet"},
+        },
+        "basic_demagnetization_coil": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" A ", "BCB", "CCC"],
+            "key": {
+                "A": "minecraft:gold_ingot",
+                "B": "minecraft:redstone",
+                "C": "minecraft:iron_ingot",
+            },
+            "result": {"id": "simplemagnets:basic_demagnetization_coil"},
+        },
+        "advanced_demagnetization_coil": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" A ", "BCB", "CDC"],
+            "key": {
+                "A": "minecraft:glowstone_dust",
+                "B": "minecraft:redstone",
+                "C": "minecraft:gold_ingot",
+                "D": "simplemagnets:basic_demagnetization_coil",
+            },
+            "result": {"id": "simplemagnets:advanced_demagnetization_coil"},
+        },
+    }
+    for name, data in recipes.items():
+        cc.write_json(MOD_DIR / "data" / "simplemagnets" / "recipe" / f"{name}.json", data)
+
+    # Clean-room Horizon 26.4.1 block loot tables (matching vanilla iron_block.json schema:
+    # integer `rolls`, single `condition: {"type": "minecraft:survives_explosion"}`, `random_sequence`).
+    for coil_id in ("basic_demagnetization_coil", "advanced_demagnetization_coil"):
+        cc.write_json(
+            MOD_DIR / "data" / "simplemagnets" / "loot_table" / "blocks" / f"{coil_id}.json",
+            {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "condition": {"type": "minecraft:survives_explosion"},
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "name": f"simplemagnets:{coil_id}",
+                            }
+                        ],
+                        "rolls": 1,
+                    }
+                ],
+                "random_sequence": f"simplemagnets:blocks/{coil_id}",
+            },
+        )
+
+    # Clean-room standard Horizon/Minecraft lang keys (upstream jar uses non-standard
+    # `simplemagnets.item.*` / `simplemagnets.block.*` keys that render raw in-game).
+    cc.write_json(
+        MOD_DIR / "assets" / "simplemagnets" / "lang" / "en_us.json",
+        {
+            "itemGroup.simplemagnets": "Simple Magnets",
+            "item.simplemagnets.basicmagnet": "Magnet",
+            "item.simplemagnets.advancedmagnet": "Advanced Magnet",
+            "block.simplemagnets.basic_demagnetization_coil": "Demagnetization Coil",
+            "block.simplemagnets.advanced_demagnetization_coil": "Advanced Demagnetization Coil",
+            "simplemagnets.keys.category": "Simple Magnets",
+            "simplemagnets.keys.toggle": "Toggle Magnet",
         },
     )
 

@@ -16,4 +16,4 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 id = "mffs"
 version = "5.4.44"
 sha512 = "a63689819b43d8a73a76ed6bf341cfbf4183841e3165969ba7c1cd6b7f83b5a0205f68075cf2edb48d826e75d1172f51413a580d1287f4130ba05bd1093df70b"
-take = ["assets/mffs", "assets/minecraft/atlases"]
+take = ["assets/mffs"]

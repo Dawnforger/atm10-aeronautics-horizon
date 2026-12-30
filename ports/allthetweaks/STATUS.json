@@ -3,17 +3,27 @@
   "pkg_id": "allthetweaks",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "logic: 9/9 passed; FakeHost: 5/5 passed; content: 8 blocks, 13 items, 21 item_defs, 8 loot, 8 recipes, 8 advancements, 11 tags, use-jar verified (SHA-512 0281a730712c); check.sh: PASSED (portable native-1)",
+  "status": "approved",
+  "parity_pct": 64,
+  "tests_summary": "logic: 15/15 passed (9 rules + 6 data-schema); FakeHost: 7/7 passed; content: 8 blocks, 13 items, 21 item_defs, 8 loot (26.4.1 schema), 8 recipes, 8 advancements, 11 tags, block atlas (5 textures), use-jar verified (SHA-512 0281a730712c); texture_audit tex=100% ok=True; check.sh PASSED (portable native-1); dist/allthetweaks.hmod 43,367 B SHA-256 2c47c242...",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/allthetweaks.hmod",
   "gaps": [
-    "Cross-mod data omitted to avoid namespace collisions: mekanism:crushing (atm_star -> 5x atm_star_shard), silentgear:tags/items/grader_catalysts/tier5, villagesandpillages:tags/worldgen/structure/village_witch.",
+    "Cross-mod data is gated inline (src/optional_data.rs, Hooks::data_pack_files): mekanism:crushing (atm_star -> 5x atm_star_shard) only when `mekanism` is loaded, silentgear grader_catalysts/tier5 item tag only when `silentgear` is loaded. villagesandpillages:village_witch worldgen-structure tag is NOT emitted (data_pack_files has no worldgen tag kind).",
     "Discord Rich Presence (DiscordRpcManager / shadow jdrpc) has no Horizon 0342a42 IPC hook; all 9 packmode profiles and fallback rules are ported in rules.rs and queryable via /allthetweaks packmode <mode>.",
     "Window title & BrandingControl overrides (TitleWin, NameBrandsOnly) and custom window icons (pack.window.icon_16/icon_32) have no title-branding hook in Horizon 0342a42.",
     "Bytecode mixins targeting external Java mods or Horizon internals have no mod-API hooks: PipezUpgradeMixin, MixinMeteoriteStructure (AE2), MixinBaseMachineBlock (JustDireThings), MixinSpawnInterdictionHandler (Immersive Engineering), YACLNuclearBombMixin (YACL), MixinContinuousOBBCollider (Create), MixinServerLevelPlot (Sable), MixinDonationPromptClient (Apokinetics), ShaderPackScreenMixin (Iris), CreativeModeInventoryScreenMixin, IdDispatchCodecMixin, TreeFeatureMixin (Villages & Pillages). Pure rules for reference are kept in rules.rs.",
     "mini_end and mini_exit omit state_properties.facing because upstream blockstates/mini_{end,exit}.json only define the '' variant (mini_nether has full facing=north|east|south|west variants and BlockPart::state_for_placement).",
     "FakeHost standalone unit tests run in ModPhase::Packages, so player_inventory_slots/living_add_effect WorldOnly runtime path is verified via compilation + headless_spec.json after wave-level native-build."
+  ],
+  "declared_blocks": 8,
+  "tex_pct": 100,
+  "fixes_wave4": [
+    "loot tables -> 26.4.1 schema (int rolls, pool-level singular condition, no bonus_rolls)",
+    "nether_star_block recipe uses minecraft:nether_star (c:nether_stars unresolved in Horizon)",
+    "assets/minecraft/atlases/blocks.json registers 5 jar block textures",
+    "gated mekanism/silentgear data inline",
+    "headless_spec expanded: 8 blocks setblock y=100 + loot give mine drops + 13 items + facing variants; forbids missing texture/model, invalid ingredient, invalid data file",
+    "advancements use plural `recipes:[...]` in recipe_unlocked criteria; ender pearl recipe uses minecraft:ender_pearl (no unresolved c: tags)"
   ]
 }

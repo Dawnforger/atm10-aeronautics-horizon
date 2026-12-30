@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "RGR",
+    "GRG",
     "RBR",
-    "RGR"
+    "GRG"
   ],
   "key": {
     "R": "minecraft:redstone_block",

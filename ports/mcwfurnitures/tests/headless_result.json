@@ -1,6 +1,6 @@
 {
   "mod_id": "mcwfurnitures",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-549dd42fd274/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-fadb6777ab10/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -28,20 +28,180 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='sink=true' matched=True seen=[\"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\", 'mcwfurnitures:oak_kitchen_sink: schema=FacingWater storage=None seat=None sink=true', \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\"]"
+      "detail": "needle='sink=true' matched=True seen=[\"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\", \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\", 'mcwfurnitures:oak_kitchen_sink: schema=FacingWater storage=None seat=None sink=true', \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\"]"
     },
     {
       "step": "4:command",
       "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='storage=Some(Cabinet)' matched=True seen=['mcwfurnitures:oak_kitchen_sink: schema=FacingWater storage=None seat=None sink=true', \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\", 'mcwfurnitures:oak_wardrobe: schema=TallHinge storage=Some(Cabinet) seat=None sink=false', 'mcwfurnitures:oak_kitchen_sink: schema=FacingWater storage=None seat=None sink=true', \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\"]"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='storage=Some(Drawer)' matched=True seen=[\"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\", 'mcwfurnitures:cherry_drawer: schema=Wide storage=Some(Drawer) seat=None sink=false', 'mcwfurnitures:oak_wardrobe: schema=TallHinge storage=Some(Cabinet) seat=None sink=false', 'mcwfurnitures:oak_kitchen_sink: schema=FacingWater storage=None seat=None sink=true', \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\"]"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='seat=Some(0.7)' matched=True seen=['mcwfurnitures:pink_couch: schema=Couch storage=None seat=Some(0.7) sink=false', 'mcwfurnitures:cherry_drawer: schema=Wide storage=Some(Drawer) seat=None sink=false', 'mcwfurnitures:oak_wardrobe: schema=TallHinge storage=Some(Cabinet) seat=None sink=false', 'mcwfurnitures:oak_kitchen_sink: schema=FacingWater storage=None seat=None sink=true', \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\"]"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Unknown mcwfurnitures block: mcwfurnitures:no_such_furniture' matched=True seen=['mcwfurnitures:pink_couch: schema=Couch storage=None seat=Some(0.7) sink=false', 'mcwfurnitures:cherry_drawer: schema=Wide storage=Some(Drawer) seat=None sink=false', 'mcwfurnitures:oak_wardrobe: schema=TallHinge storage=Some(Cabinet) seat=None sink=false', 'mcwfurnitures:oak_kitchen_sink: schema=FacingWater storage=None seat=None sink=true', \"Macaw's Furniture: 652 blocks, 654 items (360 storage 27-slot, 112 sittable, 20 sinks)\"]"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [Oak Chair] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Cabinet Door] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Cabinet Drawer] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 20, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 22, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 24, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 26, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 28, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Wardrobe] from loot table mcwfurnitures:blocks/oak_wardrobe\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='oak_wardrobe' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Cabinet Drawer] to Player93151', 'Gave 1 [Cabinet Door] to Player93151', 'Gave 1 [Oak Chair] to Player93151', 'Unknown mcwfurnitures block: mcwfurnitures:no_such_furniture']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Light Gray Chaise] from loot table mcwfurnitures:blocks/light_gray_chaise\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='light_gray_chaise' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Cabinet Drawer] to Player93151', 'Gave 1 [Cabinet Door] to Player93151', 'Gave 1 [Oak Chair] to Player93151']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Light Gray Couch] from loot table mcwfurnitures:blocks/light_gray_couch\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='light_gray_couch' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Cabinet Drawer] to Player93151', 'Gave 1 [Cabinet Door] to Player93151']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Kitchen Sink] from loot table mcwfurnitures:blocks/oak_kitchen_sink\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='oak_kitchen_sink' matched=True seen=['Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Cabinet Drawer] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_coffee_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_coffee_table.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_covered_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_covered_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_cupboard_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_cupboard_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_end_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_end_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_end_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_sink.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_sink.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_large_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_large_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_stool_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_stool_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_striped_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_striped_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_coffee_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nHorizon: resources loaded in 8.2s; 185554 block states, 6575 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwfurnitures-1153553-98259.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a976b features=cd21c8 packs=6afffa resources=848f6a defaults=70620c recipes=eeade2\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.045777787s\nHorizon: live features ready in 1.163027433s\nHorizon: network recipes key: mods=7207e0 features=2ae3b8 packs=e1325b resources=b8999b defaults=84540c recipes=61df91\nHorizon: the network recipes are built (5242 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 13.24
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/b2706993c882d5f6\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4733 images in 4541 places (192 repeats share one)\nHorizon: using the missing texture for dyenamics:block/amber_wool: assets/dyenamics/textures/block/amber_wool.png\nHorizon: using the missing texture for dyenamics:block/aquamarine_wool: assets/dyenamics/textures/block/aquamarine_wool.png\nHorizon: using the missing texture for dyenamics:block/bubblegum_wool: assets/dyenamics/textures/block/bubblegum_wool.png\nHorizon: using the missing texture for dyenamics:block/cherenkov_wool: assets/dyenamics/textures/block/cherenkov_wool.png\nHorizon: using the missing texture for dyenamics:block/conifer_wool: assets/dyenamics/textures/block/conifer_wool.png\nHorizon: using the missing texture for dyenamics:block/fluorescent_wool: assets/dyenamics/textures/block/fluorescent_wool.png\nHorizon: using the missing texture for dyenamics:block/honey_wool: assets/dyenamics/textures/block/honey_wool.png\nHorizon: using the missing texture for dyenamics:block/icy_blue_wool: assets/dyenamics/textures/block/icy_blue_wool.png\nHorizon: using the missing texture for dyenamics:block/lavender_wool: assets/dyenamics/textures/block/lavender_wool.png\nHorizon: using the missing texture for dyenamics:block/maroon_wool: assets/dyenamics/textures/block/maroon_wool.png\nHorizon: using the missing texture for dyenamics:block/mint_wool: assets/dyenamics/textures/block/mint_wool.png\nHorizon: using the missing texture for dyenamics:block/navy_wool: assets/dyenamics/textures/block/navy_wool.png\nHorizon: using the missing texture for dyenamics:block/peach_wool: assets/dyenamics/textures/block/peach_wool.png\nHorizon: using the missing texture for dyenamics:block/persimmon_wool: assets/dyenamics/textures/block/persimmon_wool.png\nHorizon: using the missing texture for dyenamics:block/rose_wool: assets/dyenamics/textures/block/rose_wool.png\nHorizon: using the missing texture for dyenamics:block/spring_green_wool: assets/dyenamics/textures/block/spring_green_wool.png\nHorizon: using the missing texture for dyenamics:block/ultramarine_wool: assets/dyenamics/textures/block/ultramarine_wool.png\nHorizon: using the missing texture for dyenamics:block/wine_wool: assets/dyenamics/textures/block/wine_wool.png\nHorizon: block sprites: 1356 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.32s\nload pack tables: 3.43s\nload items: 3.63s\nHorizon: resources loaded in 3.7s; 47514 block states, 2592 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwfurnitures-285171-27450.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 383.551025ms\nHorizon: network recipes key: mods=6f1436 features=9a90b0 packs=004d12 resources=f09179 defaults=1afb73 recipes=01909f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 452.635921ms\nHorizon: network recipes key: mods=f6391a features=5a2d51 packs=ad52e1 resources=fceccd defaults=3d1980 recipes=90e589\nHorizon: the network recipes are built (1997 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.88
 }

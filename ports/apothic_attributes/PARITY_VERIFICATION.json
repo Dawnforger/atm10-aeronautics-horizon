@@ -1,0 +1,24 @@
+{
+  "port_id": "apothic_attributes",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "CombatRulesMixin: armor_shred, armor_pierce, prot_shred, prot_pierce, negative_armor_factor formulas are implemented & unit-tested in rules.rs, but Horizon 0342a42 has no armor/protection formula replacement hook without a mixin.",
+    "FlyingEffect / elytra_flight: effect + attribute registered, but upstream's NeoForge CREATIVE_FLIGHT +1 modifier has no Horizon equivalent (no creative-flight/elytra toggle API).",
+    "KnowledgeEffect: Horizon scales attribute_modifiers[].amount linearly by (amp+1); upstream is 4.0*(amp+1)-1.0 (amp0 exact 4x; amp1 6 vs 7, amp3 12 vs 15). Only mob/block XP hooks apply experience_gained (no orb-pickup hook).",
+    "BleedingEffect: upstream damage source names getLastAttacker as causing entity; ApplyEffectTickEvent::hurt cannot carry one (kill credit/aux hooks see no attacker).",
+    "AuxDmgTracker: current_hp_damage/fire_damage/cold_damage are dealt as separate hurts one server-tick end after the melee hit (hooks are read-only) instead of synchronously; upstream's attack-strength scaling (getLocalAtkStrength) is not exposed and treated as 1.0; killed_by_aux_dmg flag not kept.",
+    "DetonationEffect: fire consumption + burst run from server_tick (read-only effect hook), so the hurt lands up to 1 tick late; particles/sound ported (flame x100, dragon_fireball.explode).",
+    "AttributesGui screen/button, AbstractContainerScreenMixin, potion description tooltips, and apoth_crit particle payload are not ported (client UI).",
+    "Projectile-impact dodge (ProjectileImpactEvent.dodge) and fixMCF9370 are not ported; dodge only cancels LivingIncomingDamage for physical/projectile damage types. Dodge RNG is a deterministic hash, not java.util.Random.",
+    "Compat tags #neoforge:is_magic/is_poison/is_wither are substituted by vanilla magic/indirect_magic/wither/wither_skull in is_non_physical; data/neoforge/tags (is_magic, is_physical) are intentionally not shipped (foreign namespace). Compat namespaces curios/patchouli_books/jei omitted.",
+    "Own damage_type entries in damage_type tags use required=false so Horizon resolves tags cleanly before mod damage types load (avoids breaking minecraft:bypasses_armor / minecraft:bypasses_shield).",
+    "add_bonus_modifier applies ModifierLifetime::Permanent entity modifiers rather than mutating held ItemStack StackAttributeModifiers; slot argument is accepted but unused.",
+    "Upstream jar contains no LICENSE file; MIT attribution (neoforge.mods.toml license=\"MIT License\") is recorded in root NOTICE and the packed mod/NOTICE."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 0 declared blocks, 0 items, 22 attributes attached to 94 entity types, 7 mob effects, 31 potions, 99 brewing recipes via minecraft:brewing/* overlay, 5 damage types). Verified dist/apothic_attributes.hmod (111,098 B, 81 entries, SHA-256 d2a83721..., texture_audit 100% ok=True, STATIC_OK #427). Live wave_verify.py passed 134/134 steps in 17.58s with 0 log_errors (0 brewing errors, 0 tag errors, crit_chance 5.0%->30.0%, dodge_chance modifier added). Visual check n/a (0 declared blocks)."
+}

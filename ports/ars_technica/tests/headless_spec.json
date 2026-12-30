@@ -22,6 +22,22 @@
     },
     {
       "action": "command",
+      "cmd": "ars_technica armor"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Machinaguard"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_technica info ars_technica:source_motor"
+    },
+    {
+      "action": "assert_message",
+      "contains": "256 RPM"
+    },
+    {
+      "action": "command",
       "cmd": "ars_technica motor 32 50"
     },
     {
@@ -66,16 +82,65 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 ars_technica:source_motor"
+      "cmd": "give @p ars_technica:pocket_factory 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 ars_technica:source_motor"
     },
     {
       "action": "assert_block",
-      "pos": [0, 64, 0],
+      "pos": [0, 100, 0],
       "block": "ars_technica:source_motor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 ars_technica:precise_relay"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "ars_technica:precise_relay"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 ars_technica:transmutation_turret"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "ars_technica:transmutation_turret"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Source Motor]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Precise Relay]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Transmutation Turret]"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_technica",
-    "panicked at.*ars_technica"
+    "panicked at.*ars_technica",
+    "recipes: invalid ingredient",
+    "invalid data file.*ars_technica",
+    "using the missing texture for ars_technica:"
   ]
 }

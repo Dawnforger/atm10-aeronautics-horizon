@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/enderium"
-    }
+    "a": "#c:ingots/enderium"
   },
   "result": {
     "id": "alltheores:enderium_block",

@@ -1,0 +1,1496 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_crystal_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_crystal_ore/arcane_crystal_ore"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_crystal_ore/arcane_crystal_ore_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_crystal_ore/deepslate_arcane_crystal_ore"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_crystal_ore/deepslate_arcane_crystal_ore_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_dragon_egg_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_dragon_egg_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_edelwood_door_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_edelwood_door_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_edelwood_planks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_edelwood_trapdoor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_polished_darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_polished_darkstone_pillar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_polished_darkstone_pillar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_polished_darkstone_pillar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_polished_darkstone_rod_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/arcane_polished_darkstone_rod_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_door_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_door_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_leaves"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_log_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_planks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_sapling"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/aurum_trapdoor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/black_hole"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/black_hole_aura_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/black_hole_aura_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/black_hole_aura_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/chiseled_arcane_polished_darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/chiseled_polished_darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/clibano_center_front_off"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/clibano_center_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/clibano_center_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/clibano_corner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/clibano_side_off"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/enchanted_fire/clibano_center_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/enchanted_fire/clibano_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/fire/clibano_center_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/fire/clibano_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/soul_fire/clibano_center_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/clibano/soul_fire/clibano_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/corrupted_arcane_crystal_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/cracked_polished_darkstone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/cut_soulless_sandstone_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/cut_soulless_sandstone_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/dark_rune_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/dark_runic_glass"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/dark_runic_glass_pane_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_door_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_door_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_glass"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_glass_pane_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_soul_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/deorum_trapdoor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/desk_back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/desk_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/desk_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/desk_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/desk_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/desk_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/research_desk_back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/desk/research_desk_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_branch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_door_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_door_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_ladder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_log/edelwood_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_log/edelwood_log_face"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_log/edelwood_log_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_log/edelwood_log_leaves"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_log/edelwood_log_oily"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_log/edelwood_log_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_planks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/edelwood_trapdoor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/forbiddenomicon/forbiddenomicon_back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/forbiddenomicon/forbiddenomicon_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/forbiddenomicon/forbiddenomicon_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/forbiddenomicon/forbiddenomicon_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_block_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_door_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_door_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_planks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_stem"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_stem_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/fungyss_trapdoor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/gilded_chiseled_polished_darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/gilded_darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/golden_orchid_stage0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/golden_orchid_stage1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/golden_orchid_stage2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/golden_orchid_stage3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/golden_orchid_stage4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/golden_orchid_stage5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/golden_orchid_stage6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/growing_edelwood"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_1/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_1/cloth_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_1/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_1/side_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_1/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_1/top_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_2/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_2/cloth_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_2/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_2/side_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_2/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_2/top_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_3/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_3/cloth_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_3/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_3/side_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_3/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_3/top_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_4/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_4/cloth_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_4/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_4/side_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_4/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_4/top_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_5/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_5/cloth_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_5/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_5/side_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_5/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/hephaestus_forge/tier_5/top_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/liquid/aureal_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/liquid/aureal_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/liquid/aureal_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/liquid/blood_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/liquid/blood_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/liquid/experience_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/liquid/experience_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/magical_dirt"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/magical_farmland"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/magical_farmland_moist"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/mortar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/nipa"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/nuggety_aurum_leaves"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/arcane_crystal_obelisk_lower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/arcane_crystal_obelisk_middle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/arcane_crystal_obelisk_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/arcane_crystal_obelisk_upper"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/corrupted_arcane_crystal_obelisk_lower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/corrupted_arcane_crystal_obelisk_middle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/corrupted_arcane_crystal_obelisk_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk/corrupted_arcane_crystal_obelisk_upper"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obelisk_lower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obsidian_skull/aurealic_obsidian_skull"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obsidian_skull/cracked_obsidian_skull"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obsidian_skull/eternal_obsidian_skull"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obsidian_skull/fading_obsidian_skull"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obsidian_skull/fragmented_obsidian_skull"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obsidian_skull/obsidian_skull"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/obsidiansteel_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/pedestal/darkstone_pedestal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/pedestal/darkstone_pedestal_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/pedestal/magnetized_darkstone_pedestal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/pedestal/magnetized_darkstone_pedestal_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/pedestal/pedestal_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/polished_darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/polished_darkstone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/polished_soulless_sandstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/quantum_core"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/quantum_injector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/rune_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_glass"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_glass_pane_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_stone/runic_darkstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_stone/runic_darkstone_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_stone/runic_deepslate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_stone/runic_deepslate_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_stone/runic_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/runic_stone/runic_stone_layer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/soulless_sand"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/soulless_sandstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/stella_arcanum"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/stellarite_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/stripped_aurum_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/stripped_aurum_log_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/tiled_polished_darkstone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/utrem_jar/utrem_jar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/utrem_jar/utrem_jar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/utrem_jar/utrem_jar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/whirlwind_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/whirlwind_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:block/yellow_orchid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/apply_modifier_smithing_template"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aquatic_dragon_scale"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/arcane_bone_meal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/arcane_crystal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/arcane_crystal_dust"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/arcane_crystal_dust_speck"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/arcane_crystal_obelisk"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/arcane_dragon_egg"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/arcane_edelwood_door"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/draco_arcanus_boots"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/draco_arcanus_chestplate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/draco_arcanus_helmet"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/draco_arcanus_leggings"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_boots"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_boots_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_chestplate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_chestplate_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_helmet"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_helmet_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_leggings"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/mortem_leggings_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/tyr_boots"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/tyr_chestplate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/tyr_helmet"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/armor/tyr_leggings"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_bottle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_max"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_max_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_max_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_max_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_tank/aureal_tank_max_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aureal_wardstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aurum_boat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aurum_chest_boat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aurum_door"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/aurum_sign"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/bat_soup"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/bat_wing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blacksmith_gavel_head"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blood_test_tube/blood_test_tube"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blood_test_tube/blood_test_tube_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blood_test_tube/blood_test_tube_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blood_test_tube/blood_test_tube_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blood_test_tube/blood_test_tube_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blood_test_tube/blood_test_tube_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/blood_test_tube/blood_test_tube_5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/boom_arrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/cooked_tentacle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/corrupt_soul"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/corrupted_arcane_crystal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/corrupted_arcane_crystal_obelisk"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/corrupti_dust"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/dark_matter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/dark_nether_star"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/dark_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/deorum_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/deorum_door"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/deorum_ingot"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/deorum_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/deorum_nugget"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/deorum_soul_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/draco_arcanus_arrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/dragon_scale"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_boat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_bucket"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_chest_boat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_door"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_lava_bucket"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_milk_bucket"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_oil"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_powder_snow_bucket"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_sign"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_stick"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/edelwood_water_bucket"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enchanted_soul"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/ender_pearl_fragment"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enhancer/artisan_relic"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enhancer/crescent_moon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enhancer/crimson_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enhancer/divine_pact"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enhancer/elementarium"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enhancer/maledictus_pact"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/enhancer/soul_crimson_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/eternal_stella"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/ferrognetic_mixture"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/fungyss_door"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/fungyss_sign"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/golden_dragon_scale"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/golden_orchid_seeds"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/lens_of_veritatis"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/mundabitur_dust"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/nipa"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/obsidiansteel_ingot"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/omega_arcoin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/black/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/black/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/blue/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/blue/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/boss_catcher/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/boss_catcher/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/brown/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/brown/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/cyan/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/cyan/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/gray/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/gray/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/green/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/green/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/light_blue/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/light_blue/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/light_gray/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/light_gray/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/lime/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/lime/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/magenta/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/magenta/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/orange/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/orange/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/pink/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/pink/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/purple/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/purple/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/quantum_catcher_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/red/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/red/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/white/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/white/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/yellow/quantum_catcher_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher/yellow/quantum_catcher_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/quantum_catcher_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/sanity_meter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/sea_prism"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/silver_dragon_scale"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/smelter_prism"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/soul"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/soul_binding_crystal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/soul_extractor_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/soul_extractor_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/spawner_scrap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/spectral_eye_amulet"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/spectral_eye_amulet_deactivated"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/splash_aureal_bottle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/stellarite_piece"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tentacle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/terrastomp_prism"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/test_tube"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/diamond_blacksmith_gavel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/draco_arcanus_axe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/draco_arcanus_hoe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/draco_arcanus_pickaxe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/draco_arcanus_scepter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/draco_arcanus_shovel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/draco_arcanus_staff"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/draco_arcanus_sword"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/golden_blacksmith_gavel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/iron_blacksmith_gavel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/netherite_blacksmith_gavel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/reinforced_deorum_axe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/reinforced_deorum_blacksmith_gavel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/reinforced_deorum_hoe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/reinforced_deorum_pickaxe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/reinforced_deorum_shovel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/reinforced_deorum_sword"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/stone_blacksmith_gavel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/tool/wooden_blacksmith_gavel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/wand/pommel/arcane_crystal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/wand/wooden_magic_wand"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/wax"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/whirlwind_prism"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forbidden_arcanus:item/xpetrified_orb"
+    }
+  ]
+}

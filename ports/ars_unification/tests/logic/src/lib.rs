@@ -137,16 +137,35 @@ mod tests {
         assert!(integrated_dynamics_squeezer_allowed(false, false));
         assert!(!integrated_dynamics_squeezer_allowed(true, false));
 
-        // AE2 crush vs press
-        assert!(ae2_inscriber_crush_allowed(true, true, true, false));
-        assert!(!ae2_inscriber_crush_allowed(false, true, true, false));
-        assert!(!ae2_inscriber_crush_allowed(true, false, true, false));
+        // AE2 crush vs press (matches bytecode: crush ignores processType; press requires INSCRIBE, single top press, empty bottom)
+        assert!(ae2_inscriber_crush_allowed(true, true, false));
+        assert!(!ae2_inscriber_crush_allowed(false, true, false));
+        assert!(!ae2_inscriber_crush_allowed(true, false, false));
+        assert!(!ae2_inscriber_crush_allowed(true, true, true));
 
         let presses: Vec<String> = DEFAULT_AE2_PRESSES.iter().map(|s| (*s).to_owned()).collect();
         assert!(ae2_inscriber_press_allowed(
             true,
             &["ae2:logic_processor_press"],
-            &[],
+            true,
+            false,
+            "ae2:printed_logic_processor",
+            &presses,
+        ));
+        // Reject non-empty bottom slot
+        assert!(!ae2_inscriber_press_allowed(
+            true,
+            &["ae2:logic_processor_press"],
+            false,
+            false,
+            "ae2:printed_logic_processor",
+            &presses,
+        ));
+        // Reject multiple items in top slot
+        assert!(!ae2_inscriber_press_allowed(
+            true,
+            &["ae2:logic_processor_press", "ae2:silicon_press"],
+            true,
             false,
             "ae2:printed_logic_processor",
             &presses,
@@ -155,7 +174,7 @@ mod tests {
         assert!(!ae2_inscriber_press_allowed(
             true,
             &["ae2:logic_processor_press"],
-            &[],
+            true,
             false,
             "ae2:logic_processor_press",
             &presses,
@@ -164,9 +183,18 @@ mod tests {
         assert!(!ae2_inscriber_press_allowed(
             true,
             &["example:custom_press"],
-            &[],
+            true,
             false,
             "example:printed",
+            &presses,
+        ));
+        // Reject non-inscribe mode
+        assert!(!ae2_inscriber_press_allowed(
+            false,
+            &["ae2:logic_processor_press"],
+            true,
+            false,
+            "ae2:printed_logic_processor",
             &presses,
         ));
     }
@@ -416,5 +444,79 @@ mod tests {
         assert!(cache.is_empty());
         assert_eq!(cache.len(), 0);
         assert_eq!(cache.ticks_above_size(), 0);
+    }
+
+    #[test]
+    fn recipe_cache_32bit_window_handles_non_consecutive_spikes() {
+        let recipes = vec![UnifiedRecipe {
+            id: "ars_unification:cut/fd/log".to_owned(),
+            source_id: "fd:log".to_owned(),
+            processor: ProcessorKind::FarmersDelightCuttingBoard,
+            kind: UnificationKind::Cut,
+            inputs: vec!["minecraft:oak_log".to_owned()],
+            outputs: vec![RecipeOutput::fixed("minecraft:oak_planks", 2)],
+            skip_block_place: false,
+        }];
+        let mut cache = RecipeCache::new(8);
+        // 10 congested ticks, 3 quiet ticks, 6 congested ticks = 16 set bits within a 32-tick window.
+        for _ in 0..10 {
+            for i in 0..9 {
+                let _ = cache.lookup(&format!("minecraft:a_{i}"), &recipes);
+            }
+            cache.end_tick();
+        }
+        assert_eq!(cache.capacity(), 8);
+        for _ in 0..3 {
+            cache.end_tick();
+        }
+        for _ in 0..5 {
+            for i in 0..9 {
+                let _ = cache.lookup(&format!("minecraft:b_{i}"), &recipes);
+            }
+            cache.end_tick();
+        }
+        assert_eq!(cache.capacity(), 8);
+        for i in 0..9 {
+            let _ = cache.lookup(&format!("minecraft:c_{i}"), &recipes);
+        }
+        cache.end_tick();
+        assert_eq!(cache.capacity(), 16);
+    }
+
+    #[test]
+    fn edge_cases_tier_clamp_regex_batch_and_kinds() {
+        assert_eq!(UnificationKind::parse("crush"), Some(UnificationKind::Crush));
+        assert_eq!(UnificationKind::parse("CUT"), Some(UnificationKind::Cut));
+        assert_eq!(UnificationKind::parse("press"), Some(UnificationKind::Press));
+        assert_eq!(UnificationKind::parse("flatten"), Some(UnificationKind::Press));
+        assert_eq!(UnificationKind::parse("smelt"), None);
+
+        let mut cfg = Config::default();
+        cfg.set_occultism_tier(99);
+        assert_eq!(cfg.occultism_crusher_tier, 4);
+        cfg.set_occultism_tier(-5);
+        assert_eq!(cfg.occultism_crusher_tier, 1);
+
+        cfg.exceptions = vec![
+            r"mekanism:crushing/a\.b".to_owned(),
+            "enderio:sag_mill/.+".to_owned(),
+        ];
+        assert!(cfg.is_excluded("mekanism:crushing/a.b"));
+        assert!(!cfg.is_excluded("mekanism:crushing/axb"));
+        assert!(cfg.is_excluded("enderio:sag_mill/x"));
+        assert!(!cfg.is_excluded("enderio:sag_mill/"));
+
+        let mut col = ItemCollection::new();
+        assert_eq!(col.add("minecraft:iron_ingot", 0), 0);
+        assert!(col.is_empty());
+        assert_eq!(col.add("minecraft:iron_ingot", 3), 3);
+        assert_eq!(col.split_by_max_stack(0), vec![("minecraft:iron_ingot".to_owned(), 1); 3]);
+
+        let mut cache = RecipeCache::new(4);
+        let mut rng = DeterministicRng::new(1);
+        let empty = process_batch(&[("minecraft:oak_log", 2)], 0, &mut cache, &[], false, &mut rng);
+        assert_eq!(empty.consumed_items, 0);
+        assert_eq!(empty.remaining_inputs, vec![("minecraft:oak_log".to_owned(), 2)]);
+        assert!(empty.outputs.is_empty());
     }
 }

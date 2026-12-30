@@ -286,7 +286,7 @@ impl Ftbchunks {
                 Flow::Cancel
             }
             ["ftbchunks", "waypoint", "add"] => {
-                let Some((uuid, _, dim, cur_pos)) = self.resolve_source_player(host, source, command) else {
+                let Some((uuid, _, player_dim, cur_pos)) = self.resolve_source_player(host, source, command) else {
                     game::feedback(host, "This command must be run by a player.");
                     return Flow::Cancel;
                 };
@@ -294,6 +294,9 @@ impl Ftbchunks {
                     .unwrap_or("Waypoint")
                     .to_owned();
                 let wp_pos = game::arg_block_pos(command, "pos").unwrap_or(cur_pos);
+                let dim = game::arg_dimension(command, "dim")
+                    .map(|l| game::level_dim_str(host, l))
+                    .unwrap_or(player_dim);
                 let id = {
                     let mut st = self.lock_state();
                     let id = st.manager.add_waypoint(
@@ -314,6 +317,46 @@ impl Ftbchunks {
                         wp_pos[0], wp_pos[1], wp_pos[2]
                     ),
                 );
+                Flow::Cancel
+            }
+            ["ftbchunks", "waypoint", "share"] => {
+                let Some((uuid, name, _, _)) = self.resolve_source_player(host, source, command) else {
+                    game::feedback(host, "This command must be run by a player.");
+                    return Flow::Cancel;
+                };
+                let id = game::arg_int(command, "id").unwrap_or(0).max(0) as u64;
+                let Some(target) = game::arg_player(command, "target") else {
+                    game::feedback(host, "Target player not found.");
+                    return Flow::Cancel;
+                };
+                let target_uuid = target.uuid();
+                let target_name = target
+                    .name(host)
+                    .unwrap_or_else(|| format!("{target_uuid:08x}"));
+                let (shared, wp_name) = {
+                    let mut st = self.lock_state();
+                    let ok = st.manager.share_waypoint(uuid, id, target_uuid);
+                    let wname = st
+                        .manager
+                        .waypoints
+                        .get(&id)
+                        .map(|w| w.name.clone())
+                        .unwrap_or_default();
+                    if ok {
+                        game::save_state(host, &mut st.manager);
+                    }
+                    (ok, wname)
+                };
+                if shared {
+                    game::feedback(host, format!("Shared waypoint #{id} '{wp_name}' with {target_name}."));
+                    game::tell(
+                        host,
+                        target_uuid,
+                        format!("{name} shared waypoint '{wp_name}' (#{id}) with you."),
+                    );
+                } else {
+                    game::feedback(host, format!("Could not share waypoint #{id} with {target_name}."));
+                }
                 Flow::Cancel
             }
             ["ftbchunks", "waypoint", "list"] => {
@@ -417,6 +460,19 @@ impl Ftbchunks {
                     format!("Removed {target_name} from allies.")
                 } else {
                     format!("{target_name} was not an ally.")
+                };
+                game::feedback(host, msg);
+                Flow::Cancel
+            }
+            ["ftbchunks", "team", "info"] => {
+                let Some((uuid, name, _, _)) = self.resolve_source_player(host, source, command) else {
+                    game::feedback(host, "This command must be run by a player.");
+                    return Flow::Cancel;
+                };
+                let msg = {
+                    let mut st = self.lock_state();
+                    let tid = st.manager.ensure_player_team(uuid, &name, now_secs);
+                    game::format_team_info(&st.manager, &tid)
                 };
                 game::feedback(host, msg);
                 Flow::Cancel
@@ -563,37 +619,115 @@ impl Ftbchunks {
                 game::feedback(host, format!("{name} extra force-load chunks: {next}."));
                 Flow::Cancel
             }
-            ["ftbchunks", "admin", "unclaim_everything"] => {
-                let (count, unforced, ctrl) = {
+            ["ftbchunks", "admin", "claim_as"] => {
+                let Some(target) = game::arg_player(command, "target") else {
+                    game::feedback(host, "Target player not found.");
+                    return Flow::Cancel;
+                };
+                let radius = game::arg_int(command, "radius_in_blocks").unwrap_or(0);
+                let target_uuid = target.uuid();
+                let target_name = target
+                    .name(host)
+                    .unwrap_or_else(|| format!("{target_uuid:08x}"));
+                let (dim, pos) = game::player_dim_and_pos(host, target).unwrap_or_else(|| {
+                    (game::command_dim_str(host, command.dimension), command.position)
+                });
+                let block_pos = game::floor_block_pos(pos);
+                let res = {
                     let mut st = self.lock_state();
-                    let (count, unforced) = st.manager.unclaim_everything();
+                    let now_ticks = st.tick_counter;
+                    let tid = st.manager.ensure_player_team(target_uuid, &target_name, now_secs);
+                    let res = st
+                        .manager
+                        .claim_radius(&tid, &dim, block_pos, radius, now_ticks, true);
                     game::save_state(host, &mut st.manager);
-                    (count, unforced, st.controller)
+                    res
+                };
+                game::feedback(
+                    host,
+                    format!("Claimed {} chunk(s) for {target_name}.", res.changed.len()),
+                );
+                Flow::Cancel
+            }
+            ["ftbchunks", "admin", "unclaim_as"] => {
+                let Some(target) = game::arg_player(command, "target") else {
+                    game::feedback(host, "Target player not found.");
+                    return Flow::Cancel;
+                };
+                let radius = game::arg_int(command, "radius_in_blocks").unwrap_or(0);
+                let target_uuid = target.uuid();
+                let target_name = target
+                    .name(host)
+                    .unwrap_or_else(|| format!("{target_uuid:08x}"));
+                let (dim, pos) = game::player_dim_and_pos(host, target).unwrap_or_else(|| {
+                    (game::command_dim_str(host, command.dimension), command.position)
+                });
+                let block_pos = game::floor_block_pos(pos);
+                let (res, unforced, tid, ctrl) = {
+                    let mut st = self.lock_state();
+                    let tid = st.manager.ensure_player_team(target_uuid, &target_name, now_secs);
+                    let (res, unforced) = st
+                        .manager
+                        .unclaim_radius(&tid, &dim, block_pos, radius, false);
+                    game::save_state(host, &mut st.manager);
+                    (res, unforced, tid, st.controller)
                 };
                 for p in &unforced {
-                    // Best-effort clear using ticket controller on all teams is handled via
-                    // validate_tickets on restart; zero owner won't match non-zero team ids,
-                    // so we clear via team ids when unclaiming normally.
-                    let _ = (ctrl, p);
+                    game::apply_chunk_ticket(host, ctrl, &tid, p, false);
+                }
+                game::feedback(
+                    host,
+                    format!("Unclaimed {} chunk(s) for {target_name}.", res.changed.len()),
+                );
+                Flow::Cancel
+            }
+            ["ftbchunks", "admin", "unclaim_everything"] => {
+                let (count, targets, ctrl) = {
+                    let mut st = self.lock_state();
+                    let targets = st.manager.all_force_loaded();
+                    let (count, _unforced) = st.manager.unclaim_everything();
+                    game::save_state(host, &mut st.manager);
+                    (count, targets, st.controller)
+                };
+                for (tid, p) in &targets {
+                    game::apply_chunk_ticket(host, ctrl, tid, p, false);
                 }
                 game::feedback(host, format!("Unclaimed all {count} chunk(s)."));
                 Flow::Cancel
             }
             ["ftbchunks", "admin", "unclaim_dimension"] => {
                 let dim = game::arg_dimension(command, "dim")
-                    .and_then(|l| {
-                        // Fall back to command.dimension if level helper returns None.
-                        let _ = l;
-                        None::<String>
-                    })
+                    .map(|l| game::level_dim_str(host, l))
                     .unwrap_or_else(|| game::command_dim_str(host, command.dimension));
-                let count = {
+                let (count, targets, ctrl) = {
                     let mut st = self.lock_state();
+                    let targets = st.manager.force_loaded_in_dimension(&dim);
                     let (count, _unforced) = st.manager.unclaim_dimension(&dim);
                     game::save_state(host, &mut st.manager);
-                    count
+                    (count, targets, st.controller)
                 };
+                for (tid, p) in &targets {
+                    game::apply_chunk_ticket(host, ctrl, tid, p, false);
+                }
                 game::feedback(host, format!("Unclaimed {count} chunk(s) in {dim}."));
+                Flow::Cancel
+            }
+            ["ftbchunks", "admin", "view_loaded_chunks"] => {
+                let msg = {
+                    let st = self.lock_state();
+                    let loaded = st.manager.all_force_loaded();
+                    if loaded.is_empty() {
+                        "Chunks Loaded: 0.".to_owned()
+                    } else {
+                        let sample: Vec<String> = loaded
+                            .iter()
+                            .take(10)
+                            .map(|(_, p)| format!("{} ({}, {})", p.dimension, p.x, p.z))
+                            .collect();
+                        format!("Chunks Loaded: {}. {}", loaded.len(), sample.join(", "))
+                    }
+                };
+                game::feedback(host, msg);
                 Flow::Cancel
             }
             ["ftbchunks", "admin", "unload_everything"] => {
@@ -722,13 +856,16 @@ impl Hooks for Ftbchunks {
     }
 
     fn player_logged_out(&self, host: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
+        let now_secs = game::now_epoch_secs();
         let (tid_opt, snapshot, ctrl) = {
             let mut st = self.lock_state();
+            st.manager.touch_team_login(event.player, now_secs);
             st.manager.online_players.remove(&event.player);
             let tid = st
                 .manager
                 .team_id_for_player(event.player)
                 .map(str::to_owned);
+            game::save_state(host, &mut st.manager);
             (tid, st.manager.clone(), st.controller)
         };
         if let Some(tid) = tid_opt {
@@ -788,9 +925,15 @@ impl Hooks for Ftbchunks {
         // Expire idle claims & autosave dirty state once per minute (1200 ticks).
         if tick % 1200 == 0 {
             let now_secs = game::now_epoch_secs();
-            let mut st = self.lock_state();
-            let _ = st.manager.expire_idle_claims(now_secs);
-            game::save_state(host, &mut st.manager);
+            let (unforced, ctrl) = {
+                let mut st = self.lock_state();
+                let (_unclaimed, unforced) = st.manager.expire_idle_claims_with_owners(now_secs);
+                game::save_state(host, &mut st.manager);
+                (unforced, st.controller)
+            };
+            for (tid, p) in &unforced {
+                game::apply_chunk_ticket(host, ctrl, tid, p, false);
+            }
         }
     }
 
@@ -814,10 +957,13 @@ impl Hooks for Ftbchunks {
             Command::new("ftbchunks info <x:integer> <z:integer>"),
             Command::new("ftbchunks waypoint add <name:string>"),
             Command::new("ftbchunks waypoint add <name:string> <pos:block_pos>"),
+            Command::new("ftbchunks waypoint add <name:string> <pos:block_pos> <dim:dimension>"),
             Command::new("ftbchunks waypoint list"),
             Command::new("ftbchunks waypoint remove <id:integer>"),
+            Command::new("ftbchunks waypoint share <id:integer> <target:player>"),
             Command::new("ftbchunks ally add <target:player>"),
             Command::new("ftbchunks ally remove <target:player>"),
+            Command::new("ftbchunks team info"),
             Command::new("ftbchunks team property <key:word> <value:word>"),
             Command::op("ftbchunks admin bypass_protection", 2),
             Command::op("ftbchunks admin extra_claim_chunks <target:player> get", 2),
@@ -841,9 +987,21 @@ impl Hooks for Ftbchunks {
                 "ftbchunks admin extra_force_load_chunks <target:player> add <number:integer>",
                 2,
             ),
+            Command::op("ftbchunks admin claim_as <target:player>", 2),
+            Command::op(
+                "ftbchunks admin claim_as <target:player> <radius_in_blocks:integer>",
+                2,
+            ),
+            Command::op("ftbchunks admin unclaim_as <target:player>", 2),
+            Command::op(
+                "ftbchunks admin unclaim_as <target:player> <radius_in_blocks:integer>",
+                2,
+            ),
             Command::op("ftbchunks admin unclaim_everything", 2),
+            Command::op("ftbchunks admin unclaim_dimension", 2),
             Command::op("ftbchunks admin unclaim_dimension <dim:dimension>", 2),
             Command::op("ftbchunks admin unload_everything", 2),
+            Command::op("ftbchunks admin view_loaded_chunks", 2),
             Command::op("ftbchunks admin info", 2),
         ];
         event.commands.extend(cmds);
@@ -1028,12 +1186,20 @@ impl Hooks for Ftbchunks {
         let pos = game::floor_block_pos(event.pos);
         let st = self.lock_state();
         if event.kind == "minecraft:player" {
+            let (attacker_dim, attacker_pos) = game::player_dim_and_pos(host, player)
+                .map(|(d, p)| (d, game::floor_block_pos(p)))
+                .unwrap_or_else(|| (event.dimension.to_owned(), pos));
             if let Some(target_uuid) = host
                 .entity(event.entity.max(0) as u32)
                 .and_then(|e| e.uuid(host))
-                && !st
-                    .manager
-                    .can_pvp(event.dimension, pos, player.uuid(), target_uuid)
+                && !st.manager.can_pvp_between(
+                    &attacker_dim,
+                    attacker_pos,
+                    event.dimension,
+                    pos,
+                    player.uuid(),
+                    target_uuid,
+                )
             {
                 return Flow::Cancel;
             }
@@ -1344,11 +1510,17 @@ mod tests {
                 commands: &mut commands,
             };
             mod_inst.register_commands(&mut host, &mut event);
-            assert!(commands.len() >= 25, "expected full command tree, got {}", commands.len());
+            assert!(commands.len() >= 30, "expected full command tree, got {}", commands.len());
             assert!(commands.iter().any(|c| c.usage == "ftbchunks claim"));
             assert!(commands.iter().any(|c| c.usage == "ftbchunks claim <radius_in_blocks:integer>"));
+            assert!(commands.iter().any(|c| c.usage == "ftbchunks waypoint share <id:integer> <target:player>"));
+            assert!(commands.iter().any(|c| c.usage == "ftbchunks team info"));
             assert!(commands.iter().any(|c| c.usage == "ftbchunks admin bypass_protection" && c.level == 2));
+            assert!(commands.iter().any(|c| c.usage == "ftbchunks admin claim_as <target:player>" && c.level == 2));
+            assert!(commands.iter().any(|c| c.usage == "ftbchunks admin unclaim_as <target:player>" && c.level == 2));
+            assert!(commands.iter().any(|c| c.usage == "ftbchunks admin unclaim_dimension" && c.level == 2));
             assert!(commands.iter().any(|c| c.usage == "ftbchunks admin unclaim_dimension <dim:dimension>"));
+            assert!(commands.iter().any(|c| c.usage == "ftbchunks admin view_loaded_chunks" && c.level == 2));
         });
     }
 
@@ -1586,6 +1758,115 @@ mod tests {
                 Flow::Cancel
             );
             assert!(mod_inst.lock_state().manager.bypass_protection.contains(&ALICE));
+        });
+    }
+
+    #[test]
+    fn waypoint_share_team_info_and_admin_commands_work() {
+        with_world_test(|| {
+            let mod_inst = Ftbchunks::default();
+            let mut host = FakeHost::new();
+            let alice = join_player(&mut host, ALICE, 1);
+            let bob = join_player(&mut host, BOB, 2);
+            let alice_src = CommandSource::Player {
+                player: alice,
+                permission: PermissionLevel::Owners,
+            };
+
+            // Add + share + remove waypoint.
+            assert_eq!(
+                run_cmd(
+                    &mod_inst,
+                    &mut host,
+                    &alice_src,
+                    &["ftbchunks", "waypoint", "add"],
+                    vec![CommandArgument::new(
+                        "name".to_owned(),
+                        CommandArgumentValue::String("Base".to_owned()),
+                    )],
+                ),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run_cmd(
+                    &mod_inst,
+                    &mut host,
+                    &alice_src,
+                    &["ftbchunks", "waypoint", "share"],
+                    vec![
+                        CommandArgument::new("id".to_owned(), CommandArgumentValue::Integer(1)),
+                        CommandArgument::new("target".to_owned(), CommandArgumentValue::Player(bob)),
+                    ],
+                ),
+                Flow::Cancel
+            );
+            assert_eq!(mod_inst.lock_state().manager.list_waypoints(BOB).len(), 1);
+
+            // Team info & property.
+            assert_eq!(
+                run_cmd(
+                    &mod_inst,
+                    &mut host,
+                    &alice_src,
+                    &["ftbchunks", "team", "property"],
+                    vec![
+                        CommandArgument::new("key".to_owned(), CommandArgumentValue::String("allow_explosions".to_owned())),
+                        CommandArgument::new("value".to_owned(), CommandArgumentValue::String("true".to_owned())),
+                    ],
+                ),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run_cmd(&mod_inst, &mut host, &alice_src, &["ftbchunks", "team", "info"], vec![]),
+                Flow::Cancel
+            );
+
+            // Admin claim_as, view_loaded_chunks, unclaim_dimension, unclaim_as, unclaim_everything.
+            assert_eq!(
+                run_cmd(
+                    &mod_inst,
+                    &mut host,
+                    &alice_src,
+                    &["ftbchunks", "admin", "claim_as"],
+                    vec![CommandArgument::new("target".to_owned(), CommandArgumentValue::Player(bob))],
+                ),
+                Flow::Cancel
+            );
+            assert_eq!(mod_inst.lock_state().manager.claims.len(), 1);
+            let bob_tid = mod_inst.lock_state().manager.team_id_for_player(BOB).unwrap().to_owned();
+            let pos = mod_inst.lock_state().manager.claims.keys().next().unwrap().clone();
+            assert_eq!(mod_inst.lock_state().manager.claims.get(&pos).unwrap().team_id, bob_tid);
+
+            assert_eq!(
+                run_cmd(&mod_inst, &mut host, &alice_src, &["ftbchunks", "admin", "view_loaded_chunks"], vec![]),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run_cmd(
+                    &mod_inst,
+                    &mut host,
+                    &alice_src,
+                    &["ftbchunks", "admin", "unclaim_as"],
+                    vec![CommandArgument::new("target".to_owned(), CommandArgumentValue::Player(bob))],
+                ),
+                Flow::Cancel
+            );
+            assert!(mod_inst.lock_state().manager.claims.is_empty());
+
+            // unclaim_dimension clears current dim when no dim arg supplied.
+            assert_eq!(
+                run_cmd(&mod_inst, &mut host, &alice_src, &["ftbchunks", "claim"], vec![]),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run_cmd(&mod_inst, &mut host, &alice_src, &["ftbchunks", "load"], vec![]),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run_cmd(&mod_inst, &mut host, &alice_src, &["ftbchunks", "admin", "unclaim_dimension"], vec![]),
+                Flow::Cancel
+            );
+            assert!(mod_inst.lock_state().manager.claims.is_empty());
         });
     }
 

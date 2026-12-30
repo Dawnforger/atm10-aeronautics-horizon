@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/osmium"
-    }
+    "#c:ingots/osmium"
   ],
   "result": {
     "id": "alltheores:osmium_nugget",

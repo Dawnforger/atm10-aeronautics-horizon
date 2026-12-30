@@ -226,11 +226,12 @@ mod tests {
         assert_eq!(blocks.len(), 936);
         assert_eq!(items.len(), 18);
 
+        // BlockProperties::sounds must be a vanilla block ID, never a sound-group name.
         let forbidden_sound_groups = [
-            "minecraft:iron_block",
-            "minecraft:oak_planks",
-            "minecraft:white_wool",
-            "minecraft:grass_block",
+            "minecraft:metal",
+            "minecraft:wood",
+            "minecraft:wool",
+            "minecraft:grass",
         ];
         for b in &blocks {
             assert!(b.id.starts_with("dyenamicsandfriends:"), "bad ns: {}", b.id);
@@ -247,6 +248,33 @@ mod tests {
                 );
             }
         }
+
+        // Spot-check Connected Glass exact upstream registry IDs
+        assert!(
+            blocks
+                .iter()
+                .any(|b| b.id == "dyenamicsandfriends:connectedglass_borderless_glass_amber")
+        );
+        assert!(
+            blocks
+                .iter()
+                .any(|b| b.id == "dyenamicsandfriends:connectedglass_borderless_glass_amber_pane")
+        );
+        let tinted = blocks
+            .iter()
+            .find(|b| {
+                b.id == "dyenamicsandfriends:connectedglass_tinted_borderless_glass_fluorescent"
+            })
+            .unwrap();
+        assert_eq!(tinted.properties.light, Some(0));
+        assert_eq!(tinted.properties.occludes, Some(true));
+
+        // Spot-check Create sail sound ID matches SoundType.SCAFFOLDING
+        let sail = blocks
+            .iter()
+            .find(|b| b.id == "dyenamicsandfriends:create_amber_sail")
+            .unwrap();
+        assert_eq!(sail.properties.sounds.as_deref(), Some("minecraft:scaffolding"));
 
         // Spot-check light levels
         let lum_bright = blocks
@@ -335,17 +363,34 @@ mod tests {
                 },
             );
             assert_eq!(cmds.len(), 5);
-            // Verify pure dyeing transitions called by right_click_block
+            // Verify pure dyeing transitions called by right_click_block:
+            // CreateCompat.playerRightClick consumes 1 dye for parent create:*_sail
             assert_eq!(
                 rules::dye_interaction("create:white_sail", "dyenamics:amber_dye"),
-                Some(("dyenamicsandfriends:create_amber_sail".into(), false))
+                Some(("dyenamicsandfriends:create_amber_sail".into(), true))
             );
+            // DyenamicsSailBlock.useItemOn does NOT consume dye for dyenamicsandfriends sails
+            assert_eq!(
+                rules::dye_interaction(
+                    "dyenamicsandfriends:create_amber_sail",
+                    "dyenamics:mint_dye"
+                ),
+                Some(("dyenamicsandfriends:create_mint_sail".into(), false))
+            );
+            // CookingForBlockheads appliances consume dye; kitchen_floor is excluded
             assert_eq!(
                 rules::dye_interaction("cookingforblockheads:oven", "dyenamics:rose_dye"),
                 Some((
                     "dyenamicsandfriends:cookingforblockheads_rose_oven".into(),
                     true
                 ))
+            );
+            assert_eq!(
+                rules::dye_interaction(
+                    "cookingforblockheads:white_kitchen_floor",
+                    "dyenamics:rose_dye"
+                ),
+                None
             );
         });
     }

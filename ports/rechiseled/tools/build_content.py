@@ -316,26 +316,58 @@ def loot_condition_26(condition: dict) -> dict:
     return out
 
 
+def _coerce_int(v):
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    return v
+
+
 def loot_26(node):
-    """Convert a 1.21.1 loot table node into Horizon 26.4.1 format."""
+    """Convert a 1.21.1 loot table node into Horizon 26.4.1 format.
+
+    - Pool-level singular `condition` (`{"type": ...}`).
+    - Integer `rolls` / `count` when whole numbers, omit zero `bonus_rolls`.
+    - Move pool-level `functions` onto each entry as `modifier: [...]`.
+    """
     if isinstance(node, list):
         return [loot_26(n) for n in node]
     if not isinstance(node, dict):
         return node
     out: dict = {}
+    pool_mods: list[dict] = []
+    has_entries = "entries" in node and isinstance(node["entries"], list)
     for key, value in node.items():
         if key == "conditions":
             conds = [loot_condition_26(c) for c in value]
             out["condition"] = conds[0] if len(conds) == 1 else {"type": "minecraft:all_of", "terms": conds}
         elif key == "functions":
-            out["modifier"] = [
+            mods = [
                 loot_26({("type" if k == "function" else k): v for k, v in f.items()})
                 for f in value
             ]
+            if has_entries:
+                pool_mods.extend(mods)
+            else:
+                out["modifier"] = mods
         elif key == "bonus_rolls" and not value:
             continue
+        elif key == "add" and value is False:
+            continue
+        elif key in ("rolls", "count"):
+            out[key] = _coerce_int(loot_26(value))
         else:
             out[key] = loot_26(value)
+    if pool_mods and "entries" in out:
+        new_entries = []
+        for entry in out["entries"]:
+            if isinstance(entry, dict):
+                e = dict(entry)
+                existing = list(e.get("modifier", []))
+                e["modifier"] = existing + pool_mods
+                new_entries.append(e)
+            else:
+                new_entries.append(entry)
+        out["entries"] = new_entries
     return out
 
 
@@ -371,7 +403,10 @@ def worth_to_milli(val: object) -> int:
 
 
 def human_title(slug: str) -> str:
-    return " ".join(w.capitalize() for w in slug.split("_"))
+    if slug.endswith("_connecting"):
+        base = slug.removesuffix("_connecting")
+        return " ".join(w.capitalize() for w in base.split("_") if w) + " (Connecting)"
+    return " ".join(w.capitalize() for w in slug.split("_") if w)
 
 
 def main() -> None:
@@ -445,6 +480,13 @@ def main() -> None:
         )
         shape_counts = {"full": 0, "pillar": 0, "slab": 0, "stairs": 0}
         all_items: list[str] = ["rechiseled:chisel"]
+        lang_entries: dict[str, str] = {
+            "item.rechiseled.chisel": "Chisel",
+            "itemGroup.rechiseled.rechiseled": "Rechiseled",
+            "rechiseled.item_group": "Rechiseled",
+            "rechiseled.advancement.recipes/misc/chisel.title": "Rechiseled Chisel",
+            "rechiseled.advancement.recipes/misc/chisel.description": "Craft a chisel to swap between decorative block variants.",
+        }
 
         for bsf in bs_files:
             name = Path(bsf).stem
@@ -478,6 +520,8 @@ def main() -> None:
                 ASSETS_DIR / "rechiseled" / "items" / f"{name}.json",
                 {"model": {"type": "minecraft:model", "model": f"rechiseled:item/{name}"}},
             )
+            # Clean-room English lang entry derived purely from the block ID (zero upstream strings copied).
+            lang_entries[f"block.rechiseled.{name}"] = human_title(name)
             all_items.append(f"rechiseled:{name}")
 
         # 3. Declare chisel item & clean-room item model pointer.
@@ -490,6 +534,24 @@ def main() -> None:
             {"model": {"type": "minecraft:model", "model": "rechiseled:item/chisel"}},
         )
 
+        # 3b. Emit clean-room en_us.json covering all 3,627 block.rechiseled.* + item.rechiseled.chisel.
+        write_json_compact(ASSETS_DIR / "rechiseled" / "lang" / "en_us.json", lang_entries)
+
+        # 3c. Emit clean-room blocks.json atlas listing ALL referenced rechiseled:block/* and item/* sprites
+        #     (upstream's blocks.json omits 13 textures referenced by fusion:model connecting blocks).
+        referenced_sprites: set[str] = {"rechiseled:item/chisel"}
+        for n in names:
+            if n.startswith("assets/rechiseled/models/") and n.endswith(".json"):
+                m = json.loads(z.read(n).decode("utf-8"))
+                for v in m.get("textures", {}).values():
+                    if isinstance(v, str) and v.startswith("rechiseled:") and not v.startswith("#"):
+                        referenced_sprites.add(v)
+        atlas_sources = [{"type": "minecraft:single", "resource": r} for r in sorted(referenced_sprites)]
+        write_json_compact(
+            ASSETS_DIR / "minecraft" / "atlases" / "blocks.json",
+            {"sources": atlas_sources},
+        )
+
         # 4. Declare creative tab with chisel + all 3,627 blocks.
         write_json_compact(
             DATA_DIR / "rechiseled" / "horizon" / "creative_tab" / "rechiseled.json",
@@ -500,15 +562,44 @@ def main() -> None:
             },
         )
 
-        # 5. Convert chisel crafting recipe to Horizon 26.4.1 format.
+        # 5. Convert chisel crafting recipe to Horizon 26.4.1 format (flat vanilla item IDs, no unresolved #c: tags).
         write_json_compact(
             DATA_DIR / "rechiseled" / "recipe" / "chisel.json",
             {
                 "type": "minecraft:crafting_shaped",
                 "category": "equipment",
                 "pattern": [" A", "B "],
-                "key": {"A": "#c:ingots/iron", "B": "#c:rods/wooden"},
+                "key": {"A": "minecraft:iron_ingot", "B": "minecraft:stick"},
                 "result": {"id": "rechiseled:chisel"},
+            },
+        )
+
+        # 5b. Clean-room recipe-unlock advancement in Horizon 26.4.1 format (plural "recipes", no #c: tags).
+        write_json_compact(
+            DATA_DIR / "rechiseled" / "advancement" / "recipes" / "misc" / "chisel.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "display": {
+                    "icon": {"id": "rechiseled:chisel"},
+                    "title": {"translate": "rechiseled.advancement.recipes/misc/chisel.title"},
+                    "description": {"translate": "rechiseled.advancement.recipes/misc/chisel.description"},
+                    "frame": "task",
+                    "show_toast": False,
+                    "announce_to_chat": False,
+                    "hidden": False,
+                },
+                "criteria": {
+                    "has_the_recipe": {
+                        "trigger": "minecraft:recipe_unlocked",
+                        "conditions": {"recipes": "rechiseled:chisel"},
+                    },
+                    "has_iron_ingot": {
+                        "trigger": "minecraft:inventory_changed",
+                        "conditions": {"items": [{"items": "minecraft:iron_ingot"}]},
+                    },
+                },
+                "requirements": [["has_the_recipe", "has_iron_ingot"]],
+                "rewards": {"recipes": ["rechiseled:chisel"]},
             },
         )
 
@@ -594,10 +685,26 @@ def main() -> None:
     lines.append("")
     (SRC_DIR / "recipes_data.rs").write_text("\n".join(lines), encoding="utf-8")
 
+    # 9. Validate generated data invariants (no unresolved #c:/neoforge:/forge:, integer rolls, entry-level modifiers).
+    for p in DATA_DIR.rglob("*.json"):
+        txt = p.read_text(encoding="utf-8")
+        if "#c:" in txt or "neoforge:" in txt or "forge:" in txt:
+            raise RuntimeError(f"Unresolved foreign ref in {p}")
+    for p in (DATA_DIR / "rechiseled" / "loot_table" / "blocks").glob("*.json"):
+        lt = json.loads(p.read_text(encoding="utf-8"))
+        for pool in lt.get("pools", []):
+            if not isinstance(pool.get("rolls"), int):
+                raise RuntimeError(f"Non-integer rolls in {p}: {pool.get('rolls')!r}")
+            if "modifier" in pool:
+                raise RuntimeError(f"Pool-level modifier left in {p}")
+            if "bonus_rolls" in pool:
+                raise RuntimeError(f"bonus_rolls left in {p}")
+
     print(
         f"[ARR_USE_JAR] families={len(families_data)} entries={total_entries} "
         f"blocks={len(bs_files)} shapes={shape_counts} loot_tables={len(lt_files)} "
-        f"tags={tag_count} item_defs={len(all_items)}"
+        f"tags={tag_count} item_defs={len(all_items)} lang_keys={len(lang_entries)} "
+        f"atlas_sprites={len(atlas_sources)}"
     )
 
 

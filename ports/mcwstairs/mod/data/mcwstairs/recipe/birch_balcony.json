@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_balcony",
+  "pattern": [
+    "WWW",
+    "Z Z",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:stick",
+    "Z": "minecraft:birch_fence"
+  },
+  "result": {
+    "count": 6,
+    "id": "mcwstairs:birch_balcony"
+  }
+}

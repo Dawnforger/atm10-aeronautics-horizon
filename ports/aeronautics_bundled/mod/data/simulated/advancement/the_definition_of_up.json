@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:gimbal_sensor"
+    },
+    "title": {
+      "translate": "advancement.simulated.the_definition_of_up"
+    },
+    "description": {
+      "translate": "advancement.simulated.the_definition_of_up.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "simulated:gimbal_sensor"
+        }
+      }
+    }
+  },
+  "parent": "simulated:convoluted_circumvolutions",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

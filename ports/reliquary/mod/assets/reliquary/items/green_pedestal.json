@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/green_pedestal"
+    "model": "reliquary:item/pedestals/green_pedestal"
   }
 }

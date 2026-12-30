@@ -196,9 +196,9 @@ pub fn present_drop(roll_20: usize, qty_1_to_5: u32) -> (&'static str, u32) {
         5 => ("minecraft:amethyst_shard", qty),
         6 => ("minecraft:pointed_dripstone", qty),
         7 => ("minecraft:golden_apple", qty),
-        8 => ("minecraft:diamond_block", qty),
+        8 => ("minecraft:diamond", qty),
         9 => ("minecraft:gold_ingot", qty),
-        10 => ("minecraft:emerald_block", qty),
+        10 => ("minecraft:emerald", qty),
         11 => ("minecraft:iron_ingot", qty),
         12 => ("minecraft:redstone_block", qty),
         13 => ("minecraft:lapis_lazuli", qty),
@@ -212,9 +212,10 @@ pub fn present_drop(roll_20: usize, qty_1_to_5: u32) -> (&'static str, u32) {
 }
 
 /// Convenience helper rolling a present drop from `Rng`.
+/// Matches Java `PresentBlock.inclusiveBoundedRandom(rng, 1, 5)` -> `1..=4`.
 pub fn roll_present_drop(rng: &mut Rng) -> (&'static str, u32) {
     let slot = rng.next_usize(20);
-    let qty = (rng.next_usize(5) as u32) + 1;
+    let qty = (rng.next_usize(4) as u32) + 1;
     present_drop(slot, qty)
 }
 

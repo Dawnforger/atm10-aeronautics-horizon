@@ -201,6 +201,193 @@ RECIPES: dict[str, dict] = {
         "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:amethyst_shard"],
         "result": {"id": f"{NS}:thread_wild_magic", "count": 1},
     },
+    # Additional vanilla-compatible recipes matching upstream craftable glyphs & threads
+    # (excluding glyph_momentum, which is disabled by default and has no upstream recipe).
+    "glyph_reverse_direction": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:glass_pane", "minecraft:lapis_lazuli"],
+        "result": {"id": f"{NS}:glyph_reverse_direction", "count": 1},
+    },
+    "glyph_trail": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:dragon_breath", "minecraft:echo_shard", "minecraft:feather"],
+        "result": {"id": f"{NS}:glyph_trail", "count": 1},
+    },
+    "glyph_missile": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:firework_rocket", "minecraft:blaze_powder"],
+        "result": {"id": f"{NS}:glyph_missile", "count": 1},
+    },
+    "glyph_overhead": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:compass", "minecraft:feather"],
+        "result": {"id": f"{NS}:glyph_overhead", "count": 1},
+    },
+    "glyph_arc_projectile": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:arrow", "minecraft:snowball", "minecraft:slime_ball", "minecraft:ender_pearl"],
+        "result": {"id": f"{NS}:glyph_arc_projectile", "count": 1},
+    },
+    "glyph_homing_projectile": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:nether_star", "minecraft:ender_eye", "minecraft:lapis_lazuli"],
+        "result": {"id": f"{NS}:glyph_homing_projectile", "count": 1},
+    },
+    "glyph_propagate_plane": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:diamond_block", "minecraft:firework_star", "minecraft:lapis_lazuli"],
+        "result": {"id": f"{NS}:glyph_propagate_plane", "count": 1},
+    },
+    "glyph_propagate_underfoot": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lapis_lazuli", "minecraft:leather_boots"],
+        "result": {"id": f"{NS}:glyph_propagate_underfoot", "count": 1},
+    },
+    "glyph_propagate_projectile": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lapis_lazuli", "minecraft:arrow"],
+        "result": {"id": f"{NS}:glyph_propagate_projectile", "count": 1},
+    },
+    "glyph_propagate_self": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lapis_lazuli", "minecraft:glass_bottle"],
+        "result": {"id": f"{NS}:glyph_propagate_self", "count": 1},
+    },
+    "glyph_propagate_missile": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lapis_lazuli", f"{NS}:glyph_missile"],
+        "result": {"id": f"{NS}:glyph_propagate_missile", "count": 1},
+    },
+    "glyph_propagate_overhead": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lapis_lazuli", f"{NS}:glyph_overhead"],
+        "result": {"id": f"{NS}:glyph_propagate_overhead", "count": 1},
+    },
+    "glyph_propagator_arc": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lapis_lazuli", f"{NS}:glyph_arc_projectile"],
+        "result": {"id": f"{NS}:glyph_propagator_arc", "count": 1},
+    },
+    "glyph_propagator_homing": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lapis_lazuli", f"{NS}:glyph_homing_projectile"],
+        "result": {"id": f"{NS}:glyph_propagator_homing", "count": 1},
+    },
+    "glyph_filter_block": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:cobblestone"],
+        "result": {"id": f"{NS}:glyph_filter_block", "count": 1},
+    },
+    "glyph_filter_entity": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:iron_nugget"],
+        "result": {"id": f"{NS}:glyph_filter_entity", "count": 1},
+    },
+    "glyph_filter_living": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:dandelion"],
+        "result": {"id": f"{NS}:glyph_filter_living", "count": 1},
+    },
+    "glyph_filter_living_not_monster": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:oxeye_daisy"],
+        "result": {"id": f"{NS}:glyph_filter_living_not_monster", "count": 1},
+    },
+    "glyph_filter_living_not_player": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:blue_orchid"],
+        "result": {"id": f"{NS}:glyph_filter_living_not_player", "count": 1},
+    },
+    "glyph_filter_monster": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:lily_of_the_valley"],
+        "result": {"id": f"{NS}:glyph_filter_monster", "count": 1},
+    },
+    "glyph_filter_player": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:poppy"],
+        "result": {"id": f"{NS}:glyph_filter_player", "count": 1},
+    },
+    "glyph_filter_item": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:emerald"],
+        "result": {"id": f"{NS}:glyph_filter_item", "count": 1},
+    },
+    "glyph_filter_animal": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:beef"],
+        "result": {"id": f"{NS}:glyph_filter_animal", "count": 1},
+    },
+    "glyph_filter_is_baby": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:egg"],
+        "result": {"id": f"{NS}:glyph_filter_is_baby", "count": 1},
+    },
+    "glyph_filter_is_mature": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:chicken"],
+        "result": {"id": f"{NS}:glyph_filter_is_mature", "count": 1},
+    },
+    "glyph_filter_self": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:cornflower"],
+        "result": {"id": f"{NS}:glyph_filter_self", "count": 1},
+    },
+    "glyph_filter_not_self": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:paper", "minecraft:allium"],
+        "result": {"id": f"{NS}:glyph_filter_not_self", "count": 1},
+    },
+    "thread_fire_focus": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:blaze_powder", "minecraft:magma_cream"],
+        "result": {"id": f"{NS}:thread_fire_focus", "count": 1},
+    },
+    "thread_water_focus": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:prismarine_shard", "minecraft:heart_of_the_sea"],
+        "result": {"id": f"{NS}:thread_water_focus", "count": 1},
+    },
+    "thread_earth_focus": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:iron_block", "minecraft:emerald"],
+        "result": {"id": f"{NS}:thread_earth_focus", "count": 1},
+    },
+    "thread_air_focus": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:feather", "minecraft:phantom_membrane"],
+        "result": {"id": f"{NS}:thread_air_focus", "count": 1},
+    },
+    "thread_shaper_focus": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:amethyst_shard", "minecraft:lapis_lazuli"],
+        "result": {"id": f"{NS}:thread_shaper_focus", "count": 1},
+    },
+    "thread_summon_focus": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:bone", "minecraft:ender_pearl"],
+        "result": {"id": f"{NS}:thread_summon_focus", "count": 1},
+    },
+    "thread_cheap_damage": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:ghast_tear", "minecraft:feather", "minecraft:emerald"],
+        "result": {"id": f"{NS}:thread_cheap_damage", "count": 1},
+    },
+    "thread_slow_power": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:iron_block", "minecraft:blaze_powder"],
+        "result": {"id": f"{NS}:thread_slow_power", "count": 1},
+    },
+    "thread_scritchance": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:bow", "minecraft:rabbit_foot", "minecraft:quartz"],
+        "result": {"id": f"{NS}:thread_scritchance", "count": 1},
+    },
+    "thread_scritdamage": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": ["minecraft:string", "minecraft:paper", "minecraft:golden_sword", "minecraft:dragon_breath"],
+        "result": {"id": f"{NS}:thread_scritdamage", "count": 1},
+    },
 }
 
 
@@ -240,22 +427,24 @@ def resolve_model_textures(
 ) -> dict[str, str]:
     """Map model texture layers strictly into `not_enough_glyphs:item/*`, using fallback when an
     upstream texture lives in Ars Nouveau's external jar rather than this jar.
+    Re-indexes sequentially starting at `layer0` so no model ever leaves `layer0` undefined.
     """
-    layers: dict[str, str] = {}
+    resolved: list[str] = []
     if orig_model_path and orig_model_path in zf.namelist():
         try:
             raw = json.loads(zf.read(orig_model_path).decode("utf-8"))
-            for key, val in raw.get("textures", {}).items():
+            for key in sorted(raw.get("textures", {}).keys()):
+                val = raw["textures"][key]
                 if not isinstance(val, str):
                     continue
                 stem = val.split("/")[-1]
                 if stem in available_item_tex:
-                    layers[key] = f"{NS}:item/{stem}"
+                    resolved.append(f"{NS}:item/{stem}")
         except Exception:
             pass
-    if not layers:
-        layers["layer0"] = f"{NS}:item/{fallback_tex}"
-    return layers
+    if not resolved:
+        resolved.append(f"{NS}:item/{fallback_tex}")
+    return {f"layer{idx}": tex for idx, tex in enumerate(resolved)}
 
 
 def build_lang(zf: zipfile.ZipFile) -> dict[str, str]:
@@ -278,10 +467,19 @@ def build_lang(zf: zipfile.ZipFile) -> dict[str, str]:
         lang[f"item.{NS}.{gid}"] = display
     for tid, display in THREADS:
         lang[f"item.{NS}.{tid}"] = display
-    # Carry through useful NEG description keys under our own namespace.
+    # Carry through useful NEG and re-namespaced compat description keys strictly under our namespace.
     for k, v in raw_lang.items():
         if k.startswith(f"{NS}."):
             lang[k] = v
+        elif ".glyph_desc." in k:
+            suffix = k.split(".glyph_desc.", 1)[1]
+            lang.setdefault(f"{NS}.glyph_desc.{suffix}", v)
+        elif ".perk_desc." in k:
+            suffix = k.split(".perk_desc.", 1)[1]
+            lang.setdefault(f"{NS}.perk_desc.{suffix}", v)
+        elif ".augment_desc." in k:
+            suffix = k.split(".augment_desc.", 1)[1]
+            lang.setdefault(f"{NS}.augment_desc.{suffix}", v)
     return dict(sorted(lang.items()))
 
 
@@ -426,6 +624,10 @@ def main() -> None:
         cc.write_json(MOD_DIR / "assets" / NS / "lang" / "en_us.json", lang)
 
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Bundle NOTICE inside mod/ so cargo-horizon-mod packs it into the .hmod archive.
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
     print(
         f"[PERMISSIVE_EXTRACT] items={len(all_item_ids)} "
         f"(glyphs={len(GLYPHS)}, threads={len(THREADS)}, binder=1) "

@@ -1,0 +1,15 @@
+{
+  "port_id": "interdimensionalwirelesstransmitter",
+  "verdict": "APPROVED",
+  "parity_pct": 86,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Refined Storage NetworkNode graph & live FE energy drain await Horizon refinedstorage port (defaults network_connected=true, gated by RedstoneMode).",
+    "Original screen GUI reuses refinedstorage textures (replaced by right-click toggle, sneak-click telemetry, and /iwt commands; TransmittingIcon state machine in rules.rs).",
+    "Main shaped recipe requires refinedstorage:wireless_transmitter (gated via Hooks::data_pack_files when refinedstorage is absent; 16 coloring recipes work standalone)."
+  ],
+  "notes": "Verified SHA-512, dist/interdimensionalwirelesstransmitter.hmod (111,955 B, 180 entries, MIT NOTICE bundled, 0 foreign namespaces), texture_audit 100% ok=True blk=16/16 itm=16/16 arr=0 (18-entry blocks.json), 16/16 MC 26.4.1 loot tables, 16/16 clean recipes, 17/17 MC 26.4.1 advancements (root background fixed), wave_verify.py 31/31 (8.91s, 0 log errors; challenge popped live, mode high/low/ignore flipped active=false/true, 2/2 loot give mine dropped 1 item each), and visual_block_check.py PASS (12/12 crisp transmitters, 0 texture warnings)."
+}

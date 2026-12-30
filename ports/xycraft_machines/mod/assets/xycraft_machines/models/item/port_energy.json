@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "port": "xycraft_machines:block/io_port_energy",
+    "particle": "xycraft_machines:block/io_port_energy"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        6
+      ],
+      "to": [
+        14,
+        14,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "north": {
+          "texture": "#port"
+        },
+        "south": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port"
+        },
+        "east": {
+          "texture": "#port"
+        }
+      }
+    }
+  ]
+}

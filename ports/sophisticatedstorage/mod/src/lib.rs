@@ -1334,4 +1334,48 @@ mod tests {
             assert!(!usage.contains("<pos>"));
         }
     }
+
+    #[test]
+    fn commands_have_no_shadowed_literal_prefixes() {
+        let mut literal_seqs: Vec<Vec<&str>> = Vec::new();
+        for usage in COMMANDS {
+            let lits: Vec<&str> = usage
+                .split_whitespace()
+                .take_while(|tok| !tok.starts_with('<'))
+                .collect();
+            literal_seqs.push(lits);
+        }
+        for (i, a) in literal_seqs.iter().enumerate() {
+            for (j, b) in literal_seqs.iter().enumerate() {
+                if i == j {
+                    continue;
+                }
+                assert!(
+                    !(a.len() < b.len() && b.starts_with(a.as_slice())),
+                    "command literal prefix {:?} shadows {:?}",
+                    a,
+                    b
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn state_apply_upgrade_and_storage_specs_cover_all_42_containers() {
+        let mut containers = 0;
+        let mut shulkers = 0;
+        for bid in rules::ALL_BLOCKS {
+            if let Some(spec) = storage_spec(bid) {
+                let c = open_container(spec.slot_count());
+                assert_eq!(c.slots, spec.slot_count());
+                assert!(c.slots <= ModContainer::MAX_SLOTS);
+                containers += 1;
+                if spec.kind.is_shulker() {
+                    shulkers += 1;
+                }
+            }
+        }
+        assert_eq!(containers, 42);
+        assert_eq!(shulkers, 6);
+    }
 }

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:spring"
+    },
+    "title": {
+      "translate": "advancement.simulated.what_goes_down"
+    },
+    "description": {
+      "translate": "advancement.simulated.what_goes_down.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simulated:spring"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "simulated:get_a_grip",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

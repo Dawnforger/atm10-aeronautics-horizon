@@ -7,9 +7,11 @@
 //! - `quantum_armor.rs` (24 upgrades, energy buffers, damage absorption, evasion, lava immunity)
 //! - `quantum_crafter.rs` (9-slot autocraft buffer state machine)
 //! - `patterns.rs` (push face routing, stock export delta)
+//! - `optional_data.rs` (inline cross-mod recipes/advancements gated by `Hooks::data_pack_files`)
 //!
 //! Horizon host glue lives here in `lib.rs` and `game.rs`.
 
+pub mod optional_data;
 pub mod patterns;
 pub mod quantum_armor;
 pub mod quantum_computer;
@@ -21,10 +23,14 @@ mod game;
 
 use game::lock;
 use mod_api::*;
+use patterns::{LARGE_ADV_PATTERN_PROVIDER_SLOTS, PushDirection, SMALL_ADV_PATTERN_PROVIDER_SLOTS};
 use quantum_armor::{ArmorLoadout, ArmorSlot, UpgradeType, check_evasion, is_lava_or_fire_damage};
 use quantum_computer::{UnitKind, evaluate_summary, format_storage};
 use quantum_crafter::QuantumCrafterState;
-use reaction_chamber::{ChamberState, ChamberTickOutcome, MAX_POWER_STORAGE, MAX_PROCESSING_TIME, MAX_TANK_CAPACITY, REACTION_RECIPES, find_recipe};
+use reaction_chamber::{
+    ChamberState, ChamberTickOutcome, MAX_POWER_STORAGE, MAX_PROCESSING_TIME, MAX_TANK_CAPACITY,
+    REACTION_RECIPES, find_recipe,
+};
 use rules::{AaeConfig, BLOCK_IDS, STANDALONE_ITEM_IDS, ThroughputCache, VERSION};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -42,6 +48,15 @@ const COMMANDS: &[&str] = &[
     "aae crafter status",
 ];
 
+/// Filter `OPTIONAL_DATA_FILES` for the currently loaded mod IDs.
+pub fn data_pack_files_for_mods(loaded_ids: &[&str]) -> Vec<(String, Vec<u8>)> {
+    optional_data::OPTIONAL_DATA_FILES
+        .iter()
+        .filter(|(_, required, _)| required.iter().all(|m| loaded_ids.contains(m)))
+        .map(|(path, _, bytes)| ((*path).to_string(), (*bytes).to_vec()))
+        .collect()
+}
+
 /// Shared mod state across hooks.
 #[derive(Default)]
 pub struct State {
@@ -54,8 +69,12 @@ pub struct State {
     pub chambers: Mutex<HashMap<(String, [i32; 3]), ChamberState>>,
     /// Active Quantum Crafters keyed by `(dimension, pos)`.
     pub crafters: Mutex<HashMap<(String, [i32; 3]), QuantumCrafterState>>,
+    /// Tracked push face directions for placed Advanced Pattern Providers.
+    pub provider_dirs: Mutex<HashMap<(String, [i32; 3]), PushDirection>>,
     /// Rolling throughput monitor cache.
     pub throughput: Mutex<Option<ThroughputCache>>,
+    /// Cached mod IDs captured during `register` (safe to read in `data_pack_files`).
+    pub loaded_mods: Mutex<Vec<String>>,
     /// Deterministic counter for evasion rolls (replayed ticks stay reproducible).
     pub evasion_seq: Mutex<u64>,
     /// Tick counter for periodic passive armor buffs.
@@ -101,6 +120,77 @@ impl State {
         (completed_reactions, crafts)
     }
 
+    /// Handle right-clicking a Reaction Chamber with an optional held item ID.
+    pub fn interact_reaction_chamber(&self, dim: String, pos: [i32; 3], held_item: Option<&str>) -> String {
+        let mut chambers = lock(&self.chambers);
+        let ch = chambers.entry((dim, pos)).or_default();
+        match held_item {
+            Some("minecraft:water_bucket") => {
+                let added = ch.insert_fluid("minecraft:water", 1000);
+                format!(
+                    "[AAE] Reaction Chamber: +{added}mB water ({}/{MAX_TANK_CAPACITY}mB)",
+                    ch.fluid_amount
+                )
+            }
+            Some("advanced_ae:quantum_infusion_bucket") => {
+                let added = ch.insert_fluid("advanced_ae:quantum_infusion_source", 1000);
+                format!(
+                    "[AAE] Reaction Chamber: +{added}mB quantum_infusion ({}/{MAX_TANK_CAPACITY}mB)",
+                    ch.fluid_amount
+                )
+            }
+            Some("advanced_ae:quantum_infused_dust") => {
+                if ch.is_working() {
+                    format!(
+                        "[AAE] Reaction Chamber busy ({}): {}/{MAX_PROCESSING_TIME} ticks",
+                        ch.active_recipe.unwrap_or("unknown"),
+                        ch.progress
+                    )
+                } else if let Some(recipe) = find_recipe("quantum_infusion")
+                    && ch.start_recipe(recipe)
+                {
+                    format!(
+                        "[AAE] Reaction Chamber started `quantum_infusion` (needs {} AE, buffer={}/{MAX_POWER_STORAGE} AE)",
+                        recipe.energy, ch.energy
+                    )
+                } else {
+                    format!(
+                        "[AAE] Reaction Chamber needs 4000mB water for `quantum_infusion` (have {}x{}mB)",
+                        ch.fluid_id.as_deref().unwrap_or("empty"),
+                        ch.fluid_amount
+                    )
+                }
+            }
+            _ => format!(
+                "[AAE] Reaction Chamber: {}/{MAX_POWER_STORAGE} AE, in={}x{}mB/{MAX_TANK_CAPACITY}mB, out={}x{}mB, recipe={}, progress={}/{MAX_PROCESSING_TIME}, jobs={}",
+                ch.energy,
+                ch.fluid_id.as_deref().unwrap_or("empty"),
+                ch.fluid_amount,
+                ch.output_fluid_id.as_deref().unwrap_or("empty"),
+                ch.output_fluid_amount,
+                ch.active_recipe.unwrap_or("idle"),
+                ch.progress,
+                ch.completed_jobs,
+            ),
+        }
+    }
+
+    /// Cycle and report the push face direction of an Advanced Pattern Provider.
+    pub fn cycle_provider_direction(&self, dim: String, pos: [i32; 3], block_id: &str) -> String {
+        let slots = if block_id == "advanced_ae:small_adv_pattern_provider" {
+            SMALL_ADV_PATTERN_PROVIDER_SLOTS
+        } else {
+            LARGE_ADV_PATTERN_PROVIDER_SLOTS
+        };
+        let mut dirs = lock(&self.provider_dirs);
+        let dir = dirs.entry((dim, pos)).or_insert(PushDirection::All);
+        *dir = dir.next();
+        format!(
+            "[AAE] {block_id}: push_direction={}, pattern_slots={slots}",
+            dir.as_str()
+        )
+    }
+
     /// Run one `/aae ...` command invocation. Returns `None` if the command isn't ours.
     pub fn run_command(
         &self,
@@ -135,22 +225,36 @@ impl State {
             ["aae", "status"] => {
                 let chambers = lock(&self.chambers).len();
                 let crafters = lock(&self.crafters).len();
+                let providers = lock(&self.provider_dirs).len();
                 if let Some(uuid) = caller_uuid {
                     let map = lock(&self.armor_by_uuid);
-                    let (energy, active) = if let Some(loadout) = map.get(&uuid) {
-                        let count = UpgradeType::ALL
+                    let (energy, active, installed) = if let Some(loadout) = map.get(&uuid) {
+                        let active_count = UpgradeType::ALL
                             .iter()
                             .filter(|&&u| loadout.is_upgrade_active(u))
                             .count();
-                        (loadout.total_energy(), count)
+                        let mut names: Vec<&str> = Vec::new();
+                        for piece in &loadout.pieces {
+                            for upg in &piece.upgrades {
+                                names.push(upg.kind.key());
+                            }
+                        }
+                        names.sort_unstable();
+                        names.dedup();
+                        (loadout.total_energy(), active_count, names)
                     } else {
-                        (0, 0)
+                        (0, 0, Vec::new())
+                    };
+                    let list = if installed.is_empty() {
+                        "none".to_string()
+                    } else {
+                        installed.join(", ")
                     };
                     format!(
-                        "AAE status: armor_energy={energy} AE, active_upgrades={active}, chambers={chambers}, crafters={crafters}"
+                        "AAE status: armor_energy={energy} AE, active_upgrades={active}, installed=[{list}], chambers={chambers}, crafters={crafters}, providers={providers}"
                     )
                 } else {
-                    format!("AAE status: chambers={chambers}, crafters={crafters}")
+                    format!("AAE status: chambers={chambers}, crafters={crafters}, providers={providers}")
                 }
             }
             ["aae", "reaction", "list"] => {
@@ -304,16 +408,25 @@ impl State {
 
 #[mod_api::horizon_mod]
 impl Hooks for AdvancedAe {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
         // Register custom recipe type for `advanced_ae:reaction` so Horizon accepts recipe JSONs.
         r.register_recipe_type("advanced_ae:reaction");
         r.register_raw_recipe_serializer("advanced_ae:reaction", "advanced_ae:reaction");
+
+        // Snapshot loaded mod IDs so `data_pack_files` can gate cross-mod recipes safely.
+        *lock(&self.state.loaded_mods) = ctx.mods().ids().map(str::to_string).collect();
 
         // Ensure ThroughputCache is initialized with config size.
         let mut cache = lock(&self.state.throughput);
         if cache.is_none() {
             *cache = Some(ThroughputCache::new(self.state.config.throughput_monitor_cache_size));
         }
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let mods = lock(&self.state.loaded_mods);
+        let ids: Vec<&str> = mods.iter().map(String::as_str).collect();
+        event.files.extend(data_pack_files_for_mods(&ids));
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -324,7 +437,7 @@ impl Hooks for AdvancedAe {
 
     fn run_mod_command(&self, host: &mut dyn ServerHost, event: &mut RunModCommandEvent<'_>) -> Flow {
         if let CommandSource::Player { player, .. } = event.source {
-            let _ = player;
+            self.state.track_player(player.entity().id() as i32, player.uuid());
         }
         match self.state.run_command(event.source, event.command) {
             None => Flow::Continue,
@@ -466,44 +579,38 @@ impl Hooks for AdvancedAe {
         self.state.track_player(click.player_entity_id, click.player);
 
         // If player holds a Quantum Upgrade card, install it into their matching armor slot.
-        if let Some(stack) = click.stack {
-            let id = game::item_stack_id(&*server, stack);
-            if let Some(upg) = UpgradeType::from_item_id(&id) {
-                let msg = {
-                    let mut map = lock(&self.state.armor_by_uuid);
-                    let loadout = map.entry(click.player).or_default();
-                    match loadout.install_upgrade(upg) {
-                        Some(slot) => format!("[AAE] Installed `{}` into Quantum {slot:?}.", upg.key()),
-                        None => format!("[AAE] `{}` already installed or incompatible.", upg.key()),
-                    }
-                };
-                game::tell(server, click.player, msg);
-                *event.cancellation_result = InteractionResult::Success;
-                return Flow::Cancel;
-            }
+        let held_id = click.stack.map(|stack| game::item_stack_id(&*server, stack));
+        if let Some(id) = held_id.as_deref()
+            && let Some(upg) = UpgradeType::from_item_id(id)
+        {
+            let msg = {
+                let mut map = lock(&self.state.armor_by_uuid);
+                let loadout = map.entry(click.player).or_default();
+                match loadout.install_upgrade(upg) {
+                    Some(slot) => format!("[AAE] Installed `{}` into Quantum {slot:?}.", upg.key()),
+                    None => format!("[AAE] `{}` already installed or incompatible.", upg.key()),
+                }
+            };
+            game::tell(server, click.player, msg);
+            *event.cancellation_result = InteractionResult::Success;
+            return Flow::Cancel;
         }
 
-        // Report live status when clicking core Advanced AE blocks.
+        // Report live status / handle interactions on core Advanced AE blocks.
         let Some(block_id) = game::block_id_at(&*server, click.pos) else {
             return Flow::Continue;
         };
         let dim = server.dimension().to_string();
         if block_id == "advanced_ae:reaction_chamber" {
-            let msg = {
-                let mut chambers = lock(&self.state.chambers);
-                let ch = chambers.entry((dim, click.pos)).or_default();
-                format!(
-                    "[AAE] Reaction Chamber: {}/{} AE, fluid={}x{}mB/{}mB, progress={}/{}, jobs={}",
-                    ch.energy,
-                    MAX_POWER_STORAGE,
-                    ch.fluid_id.as_deref().unwrap_or("empty"),
-                    ch.fluid_amount,
-                    MAX_TANK_CAPACITY,
-                    ch.progress,
-                    MAX_PROCESSING_TIME,
-                    ch.completed_jobs,
-                )
-            };
+            let msg = self.state.interact_reaction_chamber(dim, click.pos, held_id.as_deref());
+            game::tell(server, click.player, msg);
+            *event.cancellation_result = InteractionResult::Success;
+            return Flow::Cancel;
+        }
+        if block_id == "advanced_ae:adv_pattern_provider"
+            || block_id == "advanced_ae:small_adv_pattern_provider"
+        {
+            let msg = self.state.cycle_provider_direction(dim, click.pos, &block_id);
             game::tell(server, click.player, msg);
             *event.cancellation_result = InteractionResult::Success;
             return Flow::Cancel;
@@ -551,14 +658,52 @@ mod tests {
     fn registers_cleanly_on_fake_host() {
         let entries = vec![ModEntry::new(rules::MOD_ID, Box::new(AdvancedAe::default()))];
         testing::with_mods(entries.into(), || {
-            let _host = FakeHost::new();
+            let mut host = FakeHost::new();
+            let mod_inst = AdvancedAe::default();
+            let mut commands = Vec::new();
+            let mut ev = RegisterCommandsEvent { commands: &mut commands };
+            mod_inst.register_commands(&mut host, &mut ev);
             assert!(rules::is_valid_id(rules::MOD_ID));
+            assert_eq!(commands.len(), COMMANDS.len());
             assert_eq!(COMMANDS.len(), 9);
         });
     }
 
     #[test]
-    fn commands_report_info_reactions_and_qc_math() {
+    fn data_pack_files_gate_cross_mod_recipes_and_advancements() {
+        assert!(!optional_data::OPTIONAL_DATA_FILES.is_empty());
+        assert!(data_pack_files_for_mods(&[]).is_empty());
+        let with_ae2 = data_pack_files_for_mods(&["ae2"]);
+        assert!(!with_ae2.is_empty(), "expected ae2-gated recipes/advancements");
+        for (key, bytes) in &with_ae2 {
+            assert!(
+                key.starts_with("recipe/advanced_ae:") || key.starts_with("advancement/advanced_ae:"),
+                "unexpected overlay key: {key}"
+            );
+            assert!(!key.ends_with(".json"), "key must omit .json: {key}");
+            assert!(!bytes.is_empty());
+            assert!(std::str::from_utf8(bytes).expect("utf8 json").starts_with('{'));
+        }
+
+        let entries = vec![ModEntry::new(rules::MOD_ID, Box::new(AdvancedAe::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mod_inst = AdvancedAe::default();
+            let mut files = Vec::new();
+            let mut ev = DataPackFilesEvent { files: &mut files };
+            mod_inst.data_pack_files(&mut host, &mut ev);
+            assert!(files.is_empty(), "bare FakeHost should emit 0 gated files");
+
+            *lock(&mod_inst.state.loaded_mods) = vec!["ae2".into()];
+            let mut files2 = Vec::new();
+            let mut ev2 = DataPackFilesEvent { files: &mut files2 };
+            mod_inst.data_pack_files(&mut host, &mut ev2);
+            assert_eq!(files2.len(), with_ae2.len(), "ae2 loaded should emit gated files");
+        });
+    }
+
+    #[test]
+    fn commands_report_info_reactions_qc_and_status() {
         let mod_inst = AdvancedAe::default();
         let src = CommandSource::Console {
             permission: PermissionLevel::Owners,
@@ -587,6 +732,24 @@ mod tests {
         assert!(list.contains("quantum_infusion"));
         assert!(list.contains("shatteredsingularity"));
 
+        let rinfo_cmd = CommandInvocation::new(
+            vec!["aae".into(), "reaction".into(), "info".into()],
+            vec![CommandArgument::new("recipe".into(), CommandArgumentValue::String("quantum_infusion".into()))],
+            dim.clone(),
+            [0.0; 3],
+        );
+        let rinfo = mod_inst.state.run_command(&src, &rinfo_cmd).expect("reaction info");
+        assert!(rinfo.contains("20000 AE"), "unexpected rinfo: {rinfo}");
+        assert!(rinfo.contains("4000mB"), "unexpected rinfo: {rinfo}");
+
+        let bad_rinfo_cmd = CommandInvocation::new(
+            vec!["aae".into(), "reaction".into(), "info".into()],
+            vec![CommandArgument::new("recipe".into(), CommandArgumentValue::String("nonexistent".into()))],
+            dim.clone(),
+            [0.0; 3],
+        );
+        assert!(mod_inst.state.run_command(&src, &bad_rinfo_cmd).unwrap().contains("Unknown reaction"));
+
         let qc_cmd = CommandInvocation::new(
             vec!["aae".into(), "qc".into(), "check".into()],
             vec![
@@ -598,13 +761,25 @@ mod tests {
                 CommandArgument::new("entanglers".into(), CommandArgumentValue::Integer(1)),
                 CommandArgument::new("threaders".into(), CommandArgumentValue::Integer(1)),
             ],
-            dim,
+            dim.clone(),
             [0.0; 3],
         );
         let qc = mod_inst.state.run_command(&src, &qc_cmd).expect("qc reply");
         assert!(qc.contains("VALID"), "expected VALID: {qc}");
         assert!(qc.contains("5 GiB"), "expected 5 GiB: {qc}");
         assert!(qc.contains("threads=128"), "expected 128 threads: {qc}");
+
+        let status_cmd = CommandInvocation::new(vec!["aae".into(), "status".into()], vec![], dim.clone(), [0.0; 3]);
+        assert!(mod_inst.state.run_command(&src, &status_cmd).unwrap().contains("chambers=0"));
+
+        let crafter_cmd = CommandInvocation::new(vec!["aae".into(), "crafter".into(), "status".into()], vec![], dim.clone(), [0.0; 3]);
+        assert!(mod_inst.state.run_command(&src, &crafter_cmd).unwrap().contains("active=0"));
+
+        let console_armor = CommandInvocation::new(vec!["aae".into(), "armor".into(), "charge".into()], vec![], dim.clone(), [0.0; 3]);
+        assert!(mod_inst.state.run_command(&src, &console_armor).unwrap().contains("Must be run by a player"));
+
+        let other = CommandInvocation::new(vec!["other".into()], vec![], dim, [0.0; 3]);
+        assert!(mod_inst.state.run_command(&src, &other).is_none());
     }
 
     #[test]
@@ -623,12 +798,48 @@ mod tests {
         assert!(mod_inst.state.check_invulnerability(entity_id, "minecraft:player", "minecraft:lava"));
         assert!(!mod_inst.state.check_invulnerability(entity_id, "minecraft:zombie", "minecraft:lava"));
 
+        // Deterministic evasion roll eventually evades (30% chance).
+        let mut evaded = 0;
+        for _ in 0..100 {
+            if mod_inst.state.check_invulnerability(entity_id, "minecraft:player", "minecraft:fall") {
+                evaded += 1;
+            }
+        }
+        assert!(evaded > 10 && evaded < 55, "unexpected evasion count: {evaded}/100");
+
         let (rem, drained) = mod_inst
             .state
             .absorb_player_damage(entity_id, "minecraft:player", 20.0)
             .expect("should absorb 30%");
         assert!((rem - 14.0).abs() < 1e-4);
         assert_eq!(drained, 6_000);
+    }
+
+    #[test]
+    fn block_interaction_helpers_fill_chamber_and_cycle_provider() {
+        let mod_inst = AdvancedAe::default();
+        let dim = "minecraft:overworld".to_string();
+        let pos = [10, 100, 10];
+
+        let no_water = mod_inst.state.interact_reaction_chamber(dim.clone(), pos, Some("advanced_ae:quantum_infused_dust"));
+        assert!(no_water.contains("needs 4000mB water"), "got: {no_water}");
+
+        for _ in 0..4 {
+            let fill = mod_inst.state.interact_reaction_chamber(dim.clone(), pos, Some("minecraft:water_bucket"));
+            assert!(fill.contains("+1000mB water"), "got: {fill}");
+        }
+
+        let start = mod_inst.state.interact_reaction_chamber(dim.clone(), pos, Some("advanced_ae:quantum_infused_dust"));
+        assert!(start.contains("started `quantum_infusion`"), "got: {start}");
+
+        let busy = mod_inst.state.interact_reaction_chamber(dim.clone(), pos, Some("advanced_ae:quantum_infused_dust"));
+        assert!(busy.contains("busy"), "got: {busy}");
+
+        let ppos = [12, 100, 10];
+        let d1 = mod_inst.state.cycle_provider_direction(dim.clone(), ppos, "advanced_ae:adv_pattern_provider");
+        assert!(d1.contains("push_direction=up") && d1.contains("pattern_slots=36"), "got: {d1}");
+        let d2 = mod_inst.state.cycle_provider_direction(dim, [14, 100, 10], "advanced_ae:small_adv_pattern_provider");
+        assert!(d2.contains("push_direction=up") && d2.contains("pattern_slots=9"), "got: {d2}");
     }
 
     #[test]
@@ -648,5 +859,20 @@ mod tests {
             total_done += done;
         }
         assert_eq!(total_done, 1);
+
+        let cr_key = ("minecraft:overworld".to_string(), [2, 64, 0]);
+        {
+            let mut cr = QuantumCrafterState::default();
+            cr.insert_energy(500);
+            cr.slots[0].pattern_id = Some("minecraft:iron_ingot".into());
+            cr.slots[0].stock_limit = 2;
+            lock(&mod_inst.state.crafters).insert(cr_key, cr);
+        }
+        let (_, crafts) = mod_inst.state.tick_machines();
+        assert_eq!(crafts, 1);
+        let (_, crafts2) = mod_inst.state.tick_machines();
+        assert_eq!(crafts2, 1);
+        let (_, crafts3) = mod_inst.state.tick_machines();
+        assert_eq!(crafts3, 0);
     }
 }

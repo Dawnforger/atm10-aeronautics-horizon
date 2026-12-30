@@ -6,6 +6,18 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "tp @s 0 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 2 99 2 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 0 minecraft:target"
+    },
+    {
+      "action": "command",
       "cmd": "dummmmmmy status"
     },
     {
@@ -22,11 +34,27 @@
     },
     {
       "action": "command",
+      "cmd": "dummmmmmy config mobs_whitelist minecraft:creeper,minecraft:skeleton"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mobs_whitelist = minecraft:creeper,minecraft:skeleton"
+    },
+    {
+      "action": "command",
       "cmd": "dummmmmmy config"
     },
     {
       "action": "assert_message",
       "contains": "dps_mode=static"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy config disable_equipment_damage true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "disable_equipment_damage = true"
     },
     {
       "action": "command",
@@ -63,10 +91,20 @@
     {
       "action": "assert_message",
       "contains": "[dummmmmmy] Cleared 1 target dummy(ies)"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy spawn 99999"
+    },
+    {
+      "action": "assert_message",
+      "contains": "HP must be between 1 and 9999"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*dummmmmmy",
-    "panicked at.*dummmmmmy"
+    "panicked at.*dummmmmmy",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

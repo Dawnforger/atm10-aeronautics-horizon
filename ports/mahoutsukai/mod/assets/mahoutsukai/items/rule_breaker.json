@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mahoutsukai:item/rule_breaker"
+    "model": "mahoutsukai:item/rule_breaker_model"
   }
 }

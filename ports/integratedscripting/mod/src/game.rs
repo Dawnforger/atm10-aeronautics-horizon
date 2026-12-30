@@ -1,8 +1,8 @@
 //! Thin helpers bridging IntegratedScripting rules and Horizon host traits.
 
 use crate::rules::{
-    COMPONENT_DISK_ID, DISKS_SUBDIR, NO_DISK, ScriptingData, ScriptingNetwork, TYPINGS_FILENAME,
-    WORLD_DIR_NAME, generate_typescript_typings, is_valid_script_path,
+    COMPONENT_DISK_ID, DISKS_SUBDIR, NBT_EXPOSED_DISK_ID, NO_DISK, ScriptingData, ScriptingNetwork,
+    TYPINGS_FILENAME, WORLD_DIR_NAME, generate_typescript_typings, is_valid_script_path,
 };
 use mod_api::*;
 use std::fs;
@@ -70,6 +70,27 @@ pub fn block_id_at(host: &dyn Host, dimension: &str, pos: [i32; 3]) -> Option<St
     let level = host.level(dimension)?;
     let key = level.block(host, pos)?;
     Some(key.id(host))
+}
+
+/// Persists `exposedDiskId` on `BlockEntityScriptingDrive` NBT (matching upstream `saveAdditional`).
+pub fn sync_drive_be_disk(host: &mut dyn ServerHost, dimension: &str, pos: [i32; 3], disk_id: i32) {
+    let Some(level) = host.level(dimension) else {
+        return;
+    };
+    let Some(be) = host.block_entity(level, pos) else {
+        return;
+    };
+    let mut nbt = Compound::new();
+    nbt.insert(NBT_EXPOSED_DISK_ID.into(), Tag::Int(disk_id));
+    let _ = be.merge_data(host, nbt);
+}
+
+/// Spawns `stack` as an item entity at `pos` when inventory insertion fails or no player is present.
+pub fn pop_stack(host: &mut dyn ServerHost, dimension: &str, pos: [i32; 3], stack: ItemStack) -> bool {
+    let Some(level) = host.level(dimension) else {
+        return false;
+    };
+    level.pop_resource(host, pos, stack).is_ok_and(|e| e.is_some())
 }
 
 /// Gives `stack` to `player`'s inventory using a transactional `ENTITY_ITEMS` transfer.
@@ -181,6 +202,7 @@ pub fn load_from_world(
     }
     // Drain dirty flags generated during load.
     let _ = data.drain_dirty();
+    let _ = data.drain_dirty_logs();
     let _ = data.drain_deleted();
     loaded_drives
 }
@@ -229,7 +251,8 @@ pub fn save_to_world(
         let _ = fs::remove_file(format!("{}.stderr", target.display()));
     }
 
-    // Write dirty script files atomically
+    // Write dirty script files atomically (suffix `.tmp` avoids colliding `a.js` with `a.mjs`).
+    let mut log_targets = std::collections::BTreeSet::new();
     for (disk_id, rel) in data.drain_dirty() {
         let Some(src) = data.get_script(disk_id, &rel) else {
             continue;
@@ -238,9 +261,20 @@ pub fn save_to_world(
         if let Some(parent) = target.parent() {
             let _ = fs::create_dir_all(parent);
         }
-        let tmp = target.with_extension("tmp");
+        let tmp = format!("{}.tmp", target.display());
         let _ = fs::write(&tmp, src).and_then(|()| fs::rename(&tmp, &target));
+        log_targets.insert((disk_id, rel));
+    }
 
+    // Flush `.stdout`/`.stderr` for scripts whose logs changed even if source text did not.
+    for key in data.drain_dirty_logs() {
+        log_targets.insert(key);
+    }
+    for (disk_id, rel) in log_targets {
+        let target = disks_dir.join(disk_id.to_string()).join(&rel);
+        if let Some(parent) = target.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
         let out_lines = data.stdout(disk_id, &rel);
         if !out_lines.is_empty() {
             let _ = fs::write(format!("{}.stdout", target.display()), out_lines.join("\n"));

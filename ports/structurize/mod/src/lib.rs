@@ -31,6 +31,7 @@ struct TagToolSession {
 pub struct State {
     pub blueprints: Mutex<BlueprintStore>,
     pub ops: Mutex<OperationQueue>,
+    pending_anchors: Mutex<HashMap<(String, [i32; 3]), TagAnchorData>>,
     calipers: Mutex<HashMap<u128, PosSelection>>,
     scans: Mutex<HashMap<u128, ScanToolState>>,
     shapes: Mutex<HashMap<u128, ShapeParams>>,
@@ -85,6 +86,11 @@ impl State {
             if let Some(old) = game::set_block(host, level, edit.pos, block_to_place)
                 && !is_replay
             {
+                if block_to_place == BLOCK_TAG_SUBSTITUTION
+                    && let Some(anchor_data) = lock(&self.pending_anchors).remove(&(dimension.clone(), edit.pos))
+                {
+                    let _ = write_anchor_data(host, level, edit.pos, &anchor_data);
+                }
                 lock(&self.ops).record_applied(
                     record_id,
                     player,
@@ -533,7 +539,7 @@ impl Hooks for Structurize {
 // Server Commands (all using typed Horizon arguments: <name:id>, <name:integer>)
 // ============================================================================
 
-const COMMANDS: [&str; 18] = [
+const COMMANDS: [&str; 19] = [
     "structurize help",
     "structurize list",
     "structurize caliper <a:block_pos> <b:block_pos>",
@@ -551,6 +557,7 @@ const COMMANDS: [&str; 18] = [
     "structurize history",
     "structurize tag set <tag:word>",
     "structurize tag add <anchor:block_pos> <target:block_pos> <tag:word>",
+    "structurize tag remove <anchor:block_pos> <target:block_pos> <tag:word>",
     "structurize tag list <anchor:block_pos>",
 ];
 
@@ -605,7 +612,7 @@ fn run_command(
 
     let msg = match words.as_slice() {
         ["structurize", "help"] => {
-            "Structurize commands: list, caliper, scan, paste, shape, shape_hollow, replace, remove, undo, redo, history, tag {set,add,list}".to_string()
+            "Structurize commands: list, caliper, scan, paste, shape, shape_hollow, replace, remove, undo, redo, history, tag {set,add,remove,list}".to_string()
         }
         ["structurize", "list"] => {
             s.load_bundled_blueprints(&*host);
@@ -693,6 +700,17 @@ fn run_command(
                 })
                 .collect();
             let count = edits.len();
+            if !bp.tags.is_empty() {
+                let mut anchor_data = TagAnchorData {
+                    schematic_name: bp.name.clone(),
+                    ..Default::default()
+                };
+                for (&rel, list) in &bp.tags {
+                    let rrel = rot.transform_offset(rel);
+                    anchor_data.tags.insert(rrel, list.clone());
+                }
+                lock(&s.pending_anchors).insert((dim.clone(), pos), anchor_data);
+            }
             let op_id = lock(&s.ops).enqueue(player, dim, format!("paste:{name}"), edits);
             format!(
                 "Paste successfully triggered: '{name}' ({count} blocks, rot {}) at ({}, {}, {}) [op #{op_id}].",
@@ -765,6 +783,14 @@ fn run_command(
                 return Some(Some("Dimension not loaded.".to_string()));
             };
             let (min, max) = normalize_box(from, to);
+            let vol = i64::from(max[0] - min[0] + 1)
+                * i64::from(max[1] - min[1] + 1)
+                * i64::from(max[2] - min[2] + 1);
+            if vol > DEFAULT_SCHEMATIC_BLOCK_LIMIT as i64 {
+                return Some(Some(format!(
+                    "Selection too large ({vol} > {DEFAULT_SCHEMATIC_BLOCK_LIMIT} blocks)."
+                )));
+            }
             let mut edits = Vec::new();
             for y in min[1]..=max[1] {
                 for z in min[2]..=max[2] {
@@ -799,6 +825,14 @@ fn run_command(
                 return Some(Some("Dimension not loaded.".to_string()));
             };
             let (min, max) = normalize_box(from, to);
+            let vol = i64::from(max[0] - min[0] + 1)
+                * i64::from(max[1] - min[1] + 1)
+                * i64::from(max[2] - min[2] + 1);
+            if vol > DEFAULT_SCHEMATIC_BLOCK_LIMIT as i64 {
+                return Some(Some(format!(
+                    "Selection too large ({vol} > {DEFAULT_SCHEMATIC_BLOCK_LIMIT} blocks)."
+                )));
+            }
             let mut edits = Vec::new();
             for y in min[1]..=max[1] {
                 for z in min[2]..=max[2] {
@@ -840,8 +874,15 @@ fn run_command(
                 let items: Vec<String> = hist
                     .into_iter()
                     .take(10)
-                    .map(|(id, desc, done, n)| {
-                        format!("#{id} {desc} ({n} blocks, {})", if done { "done" } else { "pending" })
+                    .map(|(id, desc, done, undone, n)| {
+                        let status = if !done {
+                            "pending"
+                        } else if undone {
+                            "undone"
+                        } else {
+                            "done"
+                        };
+                        format!("#{id} {desc} ({n} blocks, {status})")
                     })
                     .collect();
                 format!("Operation history: {}", items.join("; "))
@@ -879,6 +920,34 @@ fn run_command(
                     }
                 }
                 Err(err) => format!("Invalid tag: {err}"),
+            }
+        }
+        ["structurize", "tag", "remove"] => {
+            let (Some(anchor), Some(target), Some(tag)) =
+                (arg_pos(cmd, "anchor"), arg_pos(cmd, "target"), arg_str(cmd, "tag"))
+            else {
+                return Some(Some(
+                    "Usage: /structurize tag remove <anchor> <target> <tag>".to_string(),
+                ));
+            };
+            let Some(level) = host.level(&dim) else {
+                return Some(Some("Dimension not loaded.".to_string()));
+            };
+            let mut data = read_anchor_data(&*host, level, anchor);
+            if data.remove_tag(anchor, target, &tag) {
+                if write_anchor_data(host, level, anchor, &data) {
+                    format!(
+                        "Removed tag '{tag}' from ({}, {}, {}) on anchor ({}, {}, {}).",
+                        target[0], target[1], target[2], anchor[0], anchor[1], anchor[2]
+                    )
+                } else {
+                    "No Tag Anchor block entity at that position.".to_string()
+                }
+            } else {
+                format!(
+                    "Tag '{tag}' not found at ({}, {}, {}) on anchor ({}, {}, {}).",
+                    target[0], target[1], target[2], anchor[0], anchor[1], anchor[2]
+                )
             }
         }
         ["structurize", "tag", "list"] => {
@@ -931,7 +1000,7 @@ mod tests {
             let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
             let mut host = FakeHost::new();
             let cmds: Vec<String> = COMMANDS.iter().map(|s| (*s).to_string()).collect();
-            assert_eq!(cmds.len(), 18);
+            assert_eq!(cmds.len(), 19);
             // Verify caliper command dispatches cleanly via FakeHost
             let inv = CommandInvocation::new(
                 vec!["structurize".into(), "caliper".into()],
@@ -945,6 +1014,114 @@ mod tests {
             let s = State::default();
             let res = run_command(&s, &mut host, &CommandSource::Console { permission: PermissionLevel::Owners }, &inv);
             assert_eq!(res, Some(Some("That's a 4 by 5 blocks square".to_string())));
+        });
+    }
+
+    #[test]
+    fn paste_help_and_guards_on_fake_host() {
+        let entries = vec![ModEntry::new("structurize", Box::new(Structurize::default()))];
+        testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = FakeHost::new();
+            let s = State::default();
+            let src = CommandSource::Console { permission: PermissionLevel::Owners };
+
+            // Load bundled blueprint manually for FakeHost (no pack FS)
+            let bp = BlueprintData::from_sbp(include_str!("../assets/structurize/schematics/big_well.sbp")).unwrap();
+            lock(&s.blueprints).save(bp.name.clone(), bp);
+
+            // Help lists tag remove
+            let help = run_command(
+                &s,
+                &mut host,
+                &src,
+                &CommandInvocation::new(vec!["structurize".into(), "help".into()], vec![], test_dim(), [0.0, 100.0, 0.0]),
+            )
+            .flatten()
+            .unwrap();
+            assert!(help.contains("tag {set,add,remove,list}"), "unexpected help: {help}");
+
+            // Paste with valid rotation queues edits and stores rotated anchor tags
+            let paste = run_command(
+                &s,
+                &mut host,
+                &src,
+                &CommandInvocation::new(
+                    vec!["structurize".into(), "paste".into()],
+                    vec![
+                        CommandArgument::new("name".into(), CommandArgumentValue::String("big_well".into())),
+                        CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([25, 100, 25])),
+                        CommandArgument::new("rot".into(), CommandArgumentValue::String("R90".into())),
+                    ],
+                    test_dim(),
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .flatten()
+            .unwrap();
+            assert!(paste.contains("644 blocks") && paste.contains("rot R90"), "unexpected paste: {paste}");
+            let saved_anchor = lock(&s.pending_anchors)
+                .get(&("minecraft:overworld".to_string(), [25, 100, 25]))
+                .cloned()
+                .expect("pending anchor tags stored");
+            // Original TAG is (0, -2, 2) -> R90 (-z, y, x) = (-2, -2, 0)
+            assert_eq!(saved_anchor.tags.get(&[-2, -2, 0]), Some(&vec!["groundlevel".to_string()]));
+
+            // Invalid rotation rejected
+            let bad_rot = run_command(
+                &s,
+                &mut host,
+                &src,
+                &CommandInvocation::new(
+                    vec!["structurize".into(), "paste".into()],
+                    vec![
+                        CommandArgument::new("name".into(), CommandArgumentValue::String("big_well".into())),
+                        CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([0, 100, 0])),
+                        CommandArgument::new("rot".into(), CommandArgumentValue::String("FLIP_Z".into())),
+                    ],
+                    test_dim(),
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .flatten()
+            .unwrap();
+            assert!(bad_rot.contains("Invalid rotation"), "unexpected: {bad_rot}");
+
+            // tag set validation
+            let bad_tag = run_command(
+                &s,
+                &mut host,
+                &src,
+                &CommandInvocation::new(
+                    vec!["structurize".into(), "tag".into(), "set".into()],
+                    vec![CommandArgument::new("tag".into(), CommandArgumentValue::String("bad tag".into()))],
+                    test_dim(),
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .flatten()
+            .unwrap();
+            assert!(bad_tag.contains("Invalid tag"), "unexpected: {bad_tag}");
+
+            // undo/redo on empty history
+            let undo_empty = run_command(
+                &s,
+                &mut host,
+                &src,
+                &CommandInvocation::new(vec!["structurize".into(), "undo".into()], vec![], test_dim(), [0.0, 100.0, 0.0]),
+            )
+            .flatten()
+            .unwrap();
+            assert!(undo_empty.contains("not found"), "unexpected: {undo_empty}");
+            let redo_empty = run_command(
+                &s,
+                &mut host,
+                &src,
+                &CommandInvocation::new(vec!["structurize".into(), "redo".into()], vec![], test_dim(), [0.0, 100.0, 0.0]),
+            )
+            .flatten()
+            .unwrap();
+            assert!(redo_empty.contains("not found"), "unexpected: {redo_empty}");
         });
     }
 
@@ -985,8 +1162,16 @@ mod tests {
         let bp = BlueprintData::from_sbp(text).expect("big_well.sbp parses");
         assert_eq!(bp.name, "big_well");
         assert_eq!(bp.size, [9, 13, 9]);
+        assert_eq!(bp.anchor, [4, 7, 6]);
         assert_eq!(bp.blocks.len(), 644);
+        assert_eq!(bp.blocks.get(&bp.anchor).map(String::as_str), Some(BLOCK_TAG_SUBSTITUTION));
         assert!(bp.tags.values().any(|v| v.iter().any(|t| t == "groundlevel")));
+        // Every structurize:* block in big_well must be one of the 4 declared blocks
+        for b in bp.blocks.values() {
+            if b.starts_with("structurize:") {
+                assert!(rules::is_substitution_block(b), "undeclared structurize block in big_well: {b}");
+            }
+        }
     }
 
     #[test]
@@ -1007,6 +1192,7 @@ mod tests {
                 if tok.starts_with('<') {
                     assert!(tok.contains(':'), "untyped arg {tok} in {usage}");
                     assert!(!tok.ends_with(":int>"), "use :integer not :int in {usage}");
+                    assert!(!tok.ends_with(":greedy>"), "use :text not :greedy in {usage}");
                 }
             }
         }

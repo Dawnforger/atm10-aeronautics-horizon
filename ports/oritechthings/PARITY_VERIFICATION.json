@@ -1,0 +1,19 @@
+{
+  "port_id": "oritechthings",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "7 upstream Mixin integrations targeting parent `oritech` classes (AcceleratorControllerBlockEntity, AcceleratorMotor, MachineAddonBlock, AcceleratorParticleLogic, DronePortEntity, AcceleratorMotorTooltip) require the parent `oritech` Horizon port and cross-mod integration hooks.",
+    "50 upstream machine recipes (`oritech:assembler`: 21, `oritech:atomic_forge`: 29) require parent `oritech` recipe serializers; the 8 vanilla crafting recipes referencing `oritech:*` are inlined in `src/optional_data.rs` and gated via `Hooks::data_pack_files` on `host.mods().get(\"oritech\")`.",
+    "`amethyst_fish` entity loot table omits the `oritech:fluxite` pool until parent `oritech` is present.",
+    "Custom client screens/menus (`AcceleratorSpeedSensorScreen`, `FramePlacerScreen`) and custom renderers (`AmethystFishModel`/`Renderer`, `AcceleratorSpeedSensorBlockEntityRender`) are not ported; commands and chat-based BlockPart/ItemPart interactions cover core configuration.",
+    "`minecraft:amethyst_geode` configured_feature override is omitted to avoid colliding on the `minecraft` namespace.",
+    "Exo Jetpack creative flight polling and cross-dimensional drone interception are implemented as pure-Rust rules in `rules.rs` but wait on parent `oritech:exo_jetpack` and `oritech:drone_port`.",
+    "Upstream `addon_block_speed_tier_2..9`, `addon_block_efficient_speed_tier_2..9`, and `addon_block_cross_dimensional` jar models contain undefined `#1` texture vars on bottom (`down`) faces from upstream Blockbench export; top/side faces render from jar `addon_block_*.png` textures."
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/oritechthings.hmod (106,787 B, 247 entries, SHA-256 b708e11b34e26f36d296540c3bc327d1eca08e43c0150ffad91f997c25bde787, 52 declared blocks, 55 items, 1 entity, texture_audit 100% ok=True arr=0, STATIC_OK #238 after #217 optional_data.rs and #233 blockstate overrides fixes). Live wave_verify.py passed 33/33 steps in 8.60s with 0 log_errors: 4 gives, 3/3 setblock + loot give mine + assert_inventory min=1 (accelerator_magnetic_field, minecraft:amethyst_block, particle_accelerator_speed_sensor), status (blocks=52), speed tier 5, magcost (10225 RF), magcharge (20000/500000 RF, comparator=1), sensor_limit/mode/speed, frame_placer (14 frame blocks), clear_bindings. Visual check PASS 18/18 across oritechthings_blocks_v2.png (12/12 real 3D Blockbench pedestals & mag field pillar) and oritechthings_extra_blocks_v2.png (6/6 incl. speed_sensor, amethyst, speed_5, efficiency_5, cross_dimensional arches, efficient_speed_5). Pre-pack 'missing block model' lines in log_tail are benign early-pass warnings."
+}

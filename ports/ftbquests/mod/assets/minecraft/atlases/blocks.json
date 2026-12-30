@@ -1,0 +1,73 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "source": "tasks",
+      "prefix": "tasks/"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:block/barrier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:block/barrier_open"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:block/detector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:block/detector_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:block/loot_crate_opener"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:block/screen_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:block/screen_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/book"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/missing_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/task_screen_configurator"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/lootcrate/front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/lootcrate/front_outline"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/lootcrate/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/lootcrate/side_outline"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/lootcrate/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ftbquests:item/lootcrate/top_outline"
+    }
+  ]
+}

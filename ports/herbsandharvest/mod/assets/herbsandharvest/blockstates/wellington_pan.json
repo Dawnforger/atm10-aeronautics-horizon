@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/wellington_pan"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/dinner/beef/beef_8"
+      }
     }
-  }
+  ]
 }

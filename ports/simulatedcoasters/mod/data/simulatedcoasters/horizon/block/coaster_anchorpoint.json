@@ -5,7 +5,7 @@
     "hardness": 3.0,
     "explosion_resistance": 6.0,
     "sounds": "minecraft:netherite_block",
-    "requires_tool": true,
+    "requires_tool": false,
     "occludes": false
   },
   "state_properties": {
@@ -26,5 +26,10 @@
     "track_connected": {
       "type": "boolean"
     }
+  },
+  "default_state": {
+    "facing": "up",
+    "chain_lift_shaft": "false",
+    "track_connected": "false"
   }
 }

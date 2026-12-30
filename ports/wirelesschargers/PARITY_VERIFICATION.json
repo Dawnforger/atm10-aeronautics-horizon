@@ -1,0 +1,18 @@
+{
+  "port_id": "wirelesschargers",
+  "verdict": "APPROVED",
+  "parity_pct": 86,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Curios slots in Horizon 0342a42.",
+    "3D rotating-ring renderer (ChargerRenderer) and highlight wireframe overlay not drawn.",
+    "Custom client GUI (ChargerScreen) replaced by /wirelesschargers commands.",
+    "Runtime TOML config reload not wired.",
+    "block_entity_collect_components not yet invoked on /setblock destroy, piston, or /loot mine per SDK docs.",
+    "WATERLOGGED/partial pedestal VoxelShapes kept full-cube to match clean-room cube models; vanilla item substitutions for c: recipe tags."
+  ],
+  "notes": "Verified SHA-512 of wirelesschargers-1.0.9a-neoforge-mc1.21.jar, dist/wirelesschargers.hmod (50,953 B, 57 entries, 12 clean-room procedural PNGs, 0 ARR leaks), texture_audit 100% ok=True blk=4/4 itm=4/4 arr=0, 4/4 MC 26.4.1 loot tables (copy_components), 4/4 clean recipes, 7/7 MC 26.4.1 advancements, wave_verify.py 38/38 (9.14s, 0 log errors; 3 advancements popped live, loot give mine dropped 1 Advanced Wireless Block Charger, charge/status/mode/highlight live), and visual_block_check.py PASS (4/4 crisp procedural chargers, 0 texture warnings)."
+}

@@ -9,6 +9,25 @@ use std::collections::BTreeMap;
 /// Mod identifier used in Horizon namespaces.
 pub const MOD_ID: &str = "interdimensionalwirelesstransmitter";
 
+/// Optional upstream dependency mod ID (Refined Storage).
+pub const RS_MOD_ID: &str = "refinedstorage";
+
+/// Horizon `data_pack_files` overlay key for the main crafting recipe requiring Refined Storage.
+pub const MAIN_RECIPE_KEY: &str =
+    "recipe/interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter";
+
+/// Lang key for the item help tooltip (`InterdimensionalWirelessTransmitterBlock.HELP`).
+pub const HELP_TOOLTIP_KEY: &str =
+    "item.interdimensionalwirelesstransmitter.interdimensional_wireless_transmitter.help";
+
+/// English fallback matching upstream `en_us.json`.
+pub const HELP_TOOLTIP_FALLBACK: &str =
+    "Provides wireless network access for items like the Wireless Grid. Has infinite range and is cross-dimensional.";
+
+/// Vanilla `ChatFormatting.GRAY` (`#AAAAAA`) color for help tooltips.
+pub const HELP_TOOLTIP_GRAY_COLOR: &str = "#aaaaaa";
+pub const HELP_TOOLTIP_GRAY_ARGB: u32 = 0xFFAA_AAAA;
+
 /// Default energy usage per tick (`DefaultEnergyUsage.INTERDIMENSIONAL_WIRELESS_TRANSMITTER_USAGE`).
 pub const DEFAULT_ENERGY_USAGE: u64 = 100;
 
@@ -363,6 +382,96 @@ impl TransmitterConfig {
     pub fn with_energy_usage(usage: u64) -> Self {
         Self { energy_usage: usage.min(MAX_ENERGY_USAGE) }
     }
+
+    /// Default TOML config matching `ConfigImpl.InterdimensionalWirelessTransmitterEntryImpl`.
+    pub fn default_toml() -> String {
+        format!(
+            "# Configuration for the Interdimensional Wireless Transmitter.\n\
+             [interdimensionalWirelessTransmitter]\n\
+             # The energy usage of the Interdimensional Wireless Transmitter.\n\
+             # Range: 0 ~ {MAX_ENERGY_USAGE}\n\
+             energyUsage = {DEFAULT_ENERGY_USAGE}\n"
+        )
+    }
+
+    /// Parse NeoForge-style TOML config (`[interdimensionalWirelessTransmitter] energyUsage = <n>`).
+    /// Also accepts snake_case `energy_usage`. Returns `(config, warnings)`.
+    pub fn parse_toml(input: &str) -> (Self, Vec<String>) {
+        let mut usage = DEFAULT_ENERGY_USAGE;
+        let mut warnings = Vec::new();
+        let mut in_section = true;
+
+        for (idx, raw_line) in input.lines().enumerate() {
+            let line = raw_line.split('#').next().unwrap_or("").trim();
+            if line.is_empty() {
+                continue;
+            }
+            if let Some(inner) = line.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+                in_section = inner.trim() == "interdimensionalWirelessTransmitter";
+                continue;
+            }
+            if !in_section {
+                continue;
+            }
+            let Some((key, val)) = line.split_once('=') else {
+                warnings.push(format!("line {}: malformed config entry '{line}'", idx + 1));
+                continue;
+            };
+            let key = key.trim();
+            let val = val.trim();
+            if key == "energyUsage" || key == "energy_usage" {
+                match val.parse::<u64>() {
+                    Ok(parsed) => {
+                        if parsed > MAX_ENERGY_USAGE {
+                            warnings.push(format!(
+                                "line {}: energyUsage {parsed} clamped to {MAX_ENERGY_USAGE}",
+                                idx + 1
+                            ));
+                        }
+                        usage = parsed.min(MAX_ENERGY_USAGE);
+                    }
+                    Err(err) => {
+                        warnings.push(format!(
+                            "line {}: invalid energyUsage '{val}': {err}",
+                            idx + 1
+                        ));
+                    }
+                }
+            }
+        }
+        (Self { energy_usage: usage }, warnings)
+    }
+}
+
+/// Exact upstream main shaped crafting recipe converted to Horizon 26.4.1 flat ingredient format.
+pub fn main_recipe_json() -> String {
+    r#"{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WNW",
+    "NEN",
+    "WNW"
+  ],
+  "key": {
+    "W": "refinedstorage:wireless_transmitter",
+    "N": "minecraft:nether_star",
+    "E": "minecraft:elytra"
+  },
+  "result": {
+    "id": "interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter"
+  }
+}
+"#
+    .to_string()
+}
+
+/// Build conditional `Hooks::data_pack_files` entries gated on `refinedstorage` availability.
+/// When `refinedstorage` is absent, returns empty so Horizon logs zero `unknown item` errors.
+pub fn conditional_data_pack_files(rs_available: bool) -> Vec<(String, Vec<u8>)> {
+    if !rs_available {
+        return Vec::new();
+    }
+    vec![(MAIN_RECIPE_KEY.to_string(), main_recipe_json().into_bytes())]
 }
 
 /// Unique world coordinate key for a placed transmitter.

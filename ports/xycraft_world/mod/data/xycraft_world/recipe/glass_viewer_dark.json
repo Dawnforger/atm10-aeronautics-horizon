@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "xycraft_world:glass_viewer",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "xycraft_world:glass_viewer_dark",
+    "count": 1
+  }
+}

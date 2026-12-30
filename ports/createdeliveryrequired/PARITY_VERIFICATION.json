@@ -1,0 +1,20 @@
+{
+  "port_id": "createdeliveryrequired",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Sable sub-level raycasting and automated sub-level/container scanning unavailable; Delivery Marker toggles horizontal square delivery zones and contracts deliver from player inventory via /cadr contracts deliver.",
+    "LDLib2 XML GUIs (ContractorScreen, AdminScreen, P2PLinkScreen) and custom clientbound/serverbound payloads replaced by right-click block summaries and /cadr commands.",
+    "Create Numismatics bank accounts and physical coin items unavailable; rewards and market purchases use an internal spur balance ledger with exact sun/crown/cog/sprocket/bevel/spur breakdown formatting.",
+    "Create / Create Aeronautics / TFMG / Vibrant Vaults / Create Deco absent: 6 crafting recipes adapted to vanilla ingredients and offer generation uses the 33 vanilla priced items (full 38-entry upstream price table preserved).",
+    "GoggleOverlayRendererMixin, Xaero contract waypoints, and custom flare smoke particle effects not ported (third-party bytecode mixin / external mod APIs).",
+    "World disk persistence (SavedData) across server restarts is not yet wired; DeliveryWorldState is in-memory per server session.",
+    "admin_market item rarity (EPIC) and numismatics_monocle custom durability (55) not declared in horizon JSON; template defaults apply.",
+    "No custom Horizon creative tab declared; all 7 items/blocks use jar-layered lang keys and Search/creative catalog."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 53/53 headless steps pass (log_errors=[], 11 pack files, 37860 block states), covering /cadr status, diamond (100sp/300sp) & emerald (80sp/240sp) pricing fix, fluids/potions/config/debugxp/prices reset/offers/market list/zones clear->create->list->clear, both standalone items give+assert_inventory, all 5 blocks placed/asserted (facing=north) + loot give @p mine + assert_inventory. texture_audit ok=True (blk=5/5 itm=7/7 mtex=0 arr=0). visual_block_check.py clean (all 5 blocks rendered crisply; texture_warnings=[], 0 checkerboards/fallbacks). 9/9 logic + 8/8 FakeHost SDK tests."
+}

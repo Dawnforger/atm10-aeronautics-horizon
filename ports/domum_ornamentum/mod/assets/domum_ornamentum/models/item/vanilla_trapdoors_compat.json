@@ -1,5 +1,5 @@
 {
-  "parent": "domum_ornamentum:item/vanilla_trapdoors_compat_spec",
+  "parent": "domum_ornamentum:block/trapdoor/trapdoor_full_spec",
   "display": {
     "firstperson_lefthand": {
       "rotation": [

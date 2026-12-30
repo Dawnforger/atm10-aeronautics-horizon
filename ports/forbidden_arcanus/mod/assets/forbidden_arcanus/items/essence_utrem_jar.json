@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "forbidden_arcanus:item/essence_utrem_jar"
+    "model": "forbidden_arcanus:block/utrem_jar"
   }
 }

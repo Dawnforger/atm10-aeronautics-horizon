@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Mystical Customization:"
+      "contains": "Mystical Customization: 6 tiers, 2 types, 0 crops, 0 mob soul types, 0 errors"
     },
     {
       "action": "command",
@@ -18,7 +18,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "mysticalagriculture:1"
+      "contains": "mysticalagriculture:elemental"
     },
     {
       "action": "command",
@@ -26,7 +26,23 @@
     },
     {
       "action": "assert_message",
-      "contains": "mysticalagriculture:resource"
+      "contains": "mysticalagriculture:mob"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalcustomization crops"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(none)"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalcustomization mobsoultypes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(none)"
     },
     {
       "action": "command",
@@ -34,7 +50,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "0 errors"
+      "contains": "Mystical Customization: 0 errors"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalcustomization reload"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mystical Customization: 6 tiers, 2 types, 0 crops, 0 mob soul types, 0 errors"
     }
   ],
   "forbidden_log_patterns": [

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:iron_handle"
+    },
+    "title": {
+      "translate": "advancement.simulated.got_a_grip"
+    },
+    "description": {
+      "translate": "advancement.simulated.got_a_grip.desc"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:get_a_grip",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

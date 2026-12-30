@@ -1,6 +1,6 @@
 {
   "mod_id": "chipped",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-32be4ee7d6bc/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -43,30 +43,225 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Chipped] Active workbench set to Mason Table (chipped:mason_table).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Mason Table' matched=True seen=['[Chipped] Active workbench set to Mason Table (chipped:mason_table).', '[Chipped] Active workbench set to Mason Table (chipped:mason_table).', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])', '[Chipped] minecraft:stone: chipped:stone (63 variants, bench=mason_table)', '[Chipped] 6981 blocks, 277 palettes, 7 workbenches, 6 tools, 7234 indexed items.']"
+      "detail": "needle='minecraft:blackstone' matched=True seen=['[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])', '[Chipped] minecraft:stone: chipped:stone (63 variants, bench=mason_table)', '[Chipped] 6981 blocks, 277 palettes, 7 workbenches, 6 tools, 7234 indexed items.']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Chisel] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Chipped] chipped:dark_dusted_brown_mushroom_block (template=minecraft:melon, item=true, light=-1, palettes=[chipped:brown_mushroom_block])\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 16 [Stone Mini Tiles] to Player93151\"],\"ok\":true}"
+      "detail": "needle='minecraft:melon' matched=True seen=['[Chipped] chipped:dark_dusted_brown_mushroom_block (template=minecraft:melon, item=true, light=-1, palettes=[chipped:brown_mushroom_block])', '[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])', '[Chipped] minecraft:stone: chipped:stone (63 variants, bench=mason_table)', '[Chipped] 6981 blocks, 277 palettes, 7 workbenches, 6 tools, 7234 indexed items.']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Chipped] Active workbench set to Mason Table (chipped:mason_table).\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Mason Table' matched=True seen=['[Chipped] chipped:dark_dusted_brown_mushroom_block (template=minecraft:melon, item=true, light=-1, palettes=[chipped:brown_mushroom_block])', '[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])', '[Chipped] minecraft:stone: chipped:stone (63 variants, bench=mason_table)', '[Chipped] 6981 blocks, 277 palettes, 7 workbenches, 6 tools, 7234 indexed items.']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Chisel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_inventory",
+      "ok": true,
+      "detail": "chipped:chisel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"chippe"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Saw] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "chipped:saw count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"chippe"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 16 [Stone Mini Tiles] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "chipped:stone_mini_tiles count=16 (need>=16) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"chippe"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:mason_table\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"chipped:mason_table[facing=north,model=main]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Mason Table] from loot table chipped:blocks/mason_table\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='chipped:blocks/mason_table' matched=True seen=['[Chipped] chipped:dark_dusted_brown_mushroom_block (template=minecraft:melon, item=true, light=-1, palettes=[chipped:brown_mushroom_block])', '[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])', '[Chipped] minecraft:stone: chipped:stone (63 variants, bench=mason_table)', '[Chipped] 6981 blocks, 277 palettes, 7 workbenches, 6 tools, 7234 indexed items.']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:alchemy_bench\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"chipped:alchemy_bench[facing=north,model=main]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Alchemy Bench] from loot table chipped:blocks/alchemy_bench\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='chipped:blocks/alchemy_bench' matched=True seen=['[Chipped] chipped:dark_dusted_brown_mushroom_block (template=minecraft:melon, item=true, light=-1, palettes=[chipped:brown_mushroom_block])', '[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])', '[Chipped] minecraft:stone: chipped:stone (63 variants, bench=mason_table)', '[Chipped] 6981 blocks, 277 palettes, 7 workbenches, 6 tools, 7234 indexed items.']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:glassblower\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"chipped:glassblower[facing=north,model=main]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:stone_mini_tiles\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"chipped:stone_mini_tiles\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Stone Mini Tiles] from loot table chipped:blocks/stone_mini_tiles\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='chipped:blocks/stone_mini_tiles' matched=True seen=['[Chipped] chipped:dark_dusted_brown_mushroom_block (template=minecraft:melon, item=true, light=-1, palettes=[chipped:brown_mushroom_block])', '[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])', '[Chipped] minecraft:stone: chipped:stone (63 variants, bench=mason_table)', '[Chipped] 6981 blocks, 277 palettes, 7 workbenches, 6 tools, 7234 indexed items.']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:angry_basalt\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"chipped:angry_basalt\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:angry_deepslate\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"chipped:angry_deepslate\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:ad_astra_ochre_froglight\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"chipped:ad_astra_ochre_froglight\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:dark_dusted_brown_mushroom_block\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"chipped:dark_dusted_brown_mushroom_block\"}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:clear_leaded_glass_pane\",\"loaded\":true,\"pos\":[16,100,0],\"state\":\"chipped:clear_leaded_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]\"}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Clear Leaded Glass Pane] from loot table chipped:blocks/clear_leaded_glass_pane\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='chipped:blocks/clear_leaded_glass_pane' matched=True seen=['Gave 1 [Chisel] to Player93151', '[Chipped] Active workbench set to Mason Table (chipped:mason_table).', '[Chipped] chipped:dark_dusted_brown_mushroom_block (template=minecraft:melon, item=true, light=-1, palettes=[chipped:brown_mushroom_block])', '[Chipped] chipped:angry_basalt (template=minecraft:blackstone, item=true, light=-1, palettes=[chipped:basalt])', '[Chipped] chipped:big_lantern (template=minecraft:stone, item=true, light=15, palettes=[chipped:lantern, chipped:special_lantern])']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:big_lantern\",\"loaded\":true,\"pos\":[18,100,0],\"state\":\"chipped:big_lantern[facing=north]\"}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 20, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:acacia_torch\",\"loaded\":true,\"pos\":[20,100,0],\"state\":\"chipped:acacia_torch\"}"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 22, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"chipped:bolted_white_concrete\",\"loaded\":true,\"pos\":[22,100,0],\"state\":\"chipped:bolted_white_concrete[facing=north]\"}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5c66862e1c704c0e\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 9.75s\nload pack tables: 10.03s\nload items: 10.46s\nHorizon: resources loaded in 10.5s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-chipped-935597-15347.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=fedb5d defaults=15cd8d recipes=693623\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 768.408495ms\nHorizon: live features ready in 940.851948ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=0dbd15 defaults=3c1d93 recipes=cb166e\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
-  "elapsed_s": 15.25
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c48ccc61145584be\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17024 images in 16016 places (1008 repeats share one)\nHorizon: using the missing texture for dyenamics:block/amber_wool: assets/dyenamics/textures/block/amber_wool.png\nHorizon: using the missing texture for dyenamics:block/aquamarine_wool: assets/dyenamics/textures/block/aquamarine_wool.png\nHorizon: using the missing texture for dyenamics:block/bubblegum_wool: assets/dyenamics/textures/block/bubblegum_wool.png\nHorizon: using the missing texture for dyenamics:block/cherenkov_wool: assets/dyenamics/textures/block/cherenkov_wool.png\nHorizon: using the missing texture for dyenamics:block/conifer_wool: assets/dyenamics/textures/block/conifer_wool.png\nHorizon: using the missing texture for dyenamics:block/fluorescent_wool: assets/dyenamics/textures/block/fluorescent_wool.png\nHorizon: using the missing texture for dyenamics:block/honey_wool: assets/dyenamics/textures/block/honey_wool.png\nHorizon: using the missing texture for dyenamics:block/icy_blue_wool: assets/dyenamics/textures/block/icy_blue_wool.png\nHorizon: using the missing texture for dyenamics:block/lavender_wool: assets/dyenamics/textures/block/lavender_wool.png\nHorizon: using the missing texture for dyenamics:block/maroon_wool: assets/dyenamics/textures/block/maroon_wool.png\nHorizon: using the missing texture for dyenamics:block/mint_wool: assets/dyenamics/textures/block/mint_wool.png\nHorizon: using the missing texture for dyenamics:block/navy_wool: assets/dyenamics/textures/block/navy_wool.png\nHorizon: using the missing texture for dyenamics:block/peach_wool: assets/dyenamics/textures/block/peach_wool.png\nHorizon: using the missing texture for dyenamics:block/persimmon_wool: assets/dyenamics/textures/block/persimmon_wool.png\nHorizon: using the missing texture for dyenamics:block/rose_wool: assets/dyenamics/textures/block/rose_wool.png\nHorizon: using the missing texture for dyenamics:block/spring_green_wool: assets/dyenamics/textures/block/spring_green_wool.png\nHorizon: using the missing texture for dyenamics:block/ultramarine_wool: assets/dyenamics/textures/block/ultramarine_wool.png\nHorizon: using the missing texture for dyenamics:block/wine_wool: assets/dyenamics/textures/block/wine_wool.png\nHorizon: block sprites: 8245 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 10.05s\nload pack tables: 10.33s\nload items: 10.89s\nHorizon: resources loaded in 11.0s; 87448 block states, 9020 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-chipped-322971-1269.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=3a7057 features=c64e35 packs=b4d6d6 resources=60421b defaults=b1f616 recipes=df3080\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 672.356765ms\nHorizon: live features ready in 773.380996ms\nHorizon: network recipes key: mods=81c057 features=cd0cce packs=7fd122 resources=ea09b4 defaults=1bc53e recipes=102658\nHorizon: the network recipes are built (8433 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 20.19
 }

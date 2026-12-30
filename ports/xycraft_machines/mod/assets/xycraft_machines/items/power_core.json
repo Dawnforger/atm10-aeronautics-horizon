@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/power_core"
+    "model": "xycraft_machines:block/power_core"
   }
 }

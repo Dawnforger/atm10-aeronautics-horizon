@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "border": "cabletiers:block/cable/elite_part_border"
   },

@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:raw_materials/osmium"
-    }
+    "a": "#c:raw_materials/osmium"
   },
   "result": {
     "id": "alltheores:raw_osmium_block",

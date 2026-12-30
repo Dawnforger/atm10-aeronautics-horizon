@@ -6,9 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "naturescompass:naturescompass"
-            ]
+            "items": "naturescompass:naturescompass"
           }
         ]
       }
@@ -16,7 +14,9 @@
     "has_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "naturescompass:repair_natures_compass"
+        "recipes": [
+          "naturescompass:repair_natures_compass"
+        ]
       }
     }
   },

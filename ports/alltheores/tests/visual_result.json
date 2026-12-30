@@ -1,0 +1,130 @@
+{
+  "port_id": "alltheores",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-26d18dd36978/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "alltheores:silver_ore",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:deepslate_tin_ore",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:nether_uranium_ore",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:end_zinc_ore",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:ruby_ore",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:sapphire_ore",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:platinum_block",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:enderium_block",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:steel_block",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:raw_nickel_block",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:ruby_block",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "alltheores:molten_aluminum",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/alltheores_blocks.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

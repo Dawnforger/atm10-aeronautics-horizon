@@ -21,6 +21,12 @@ pub const CERAMIC_SAP_COLLECTOR_ID: &str = "treetap:ceramic_sap_collector";
 pub const TAP_BE_TYPE: &str = "treetap:tap";
 /// Block entity type ID shared by all sap collector variants.
 pub const COLLECTOR_BE_TYPE: &str = "treetap:sap_collector";
+/// Custom tinted drip particle type ID (`assets/treetap/particles/colored_drip_particle.json`).
+pub const COLORED_DRIP_PARTICLE_ID: &str = "treetap:colored_drip_particle";
+/// Vertical gravity acceleration per tick for `ColoredDripParticle` (`gravity = 0.007f`).
+pub const DRIP_GRAVITY: f64 = 0.007;
+/// Default maximum fall distance in blocks for a drip spawned beneath the tap spout.
+pub const DRIP_MAX_DROP: f64 = 0.75;
 
 /// Block tag marking blocks a tap can attach to.
 pub const TAPPABLE_TAG: &str = "treetap:tappable";
@@ -544,6 +550,69 @@ pub fn next_collector_progress(current_progress: i32, processing_time: i32, delt
     } else {
         (current_progress + delta).min(processing_time)
     }
+}
+
+/// Progress tick cost to drain `amount_mb` mB from a collector (`ProgressFluidTank.drain`).
+pub fn drain_progress_cost(processing_time: i32, amount_mb: i32) -> i32 {
+    if processing_time <= 0 || amount_mb <= 0 {
+        return 0;
+    }
+    ((processing_time as f32 / COLLECTOR_CAPACITY_MB as f32) * amount_mb as f32).max(1.0) as i32
+}
+
+/// Exact upstream `ProgressFluidTank.drain` transition.
+///
+/// Returns `(drained_mb, new_progress)`. Matches upstream's strict `progress > cost` check
+/// so draining leaves positive progress intact.
+pub fn try_drain_fluid(current_progress: i32, processing_time: i32, requested_mb: i32) -> (i32, i32) {
+    if current_progress <= 0 || processing_time <= 0 || requested_mb <= 0 {
+        return (0, current_progress);
+    }
+    let available = ((COLLECTOR_CAPACITY_MB as f32)
+        * (current_progress.clamp(0, processing_time) as f32 / processing_time as f32))
+        as i32;
+    let take = available.min(requested_mb);
+    if take <= 0 {
+        return (0, current_progress);
+    }
+    let cost = drain_progress_cost(processing_time, take);
+    if current_progress > cost {
+        (take, current_progress - cost)
+    } else {
+        (0, current_progress)
+    }
+}
+
+/// Step one `ColoredDripParticle` tick (matches upstream `ColoredDripParticle`).
+///
+/// `state` carries `[r, g, b, max_drop]` passed via `add_particle_data`.
+/// Returns `true` when the particle should be removed.
+pub fn step_drip_particle(
+    position: &mut [f64; 3],
+    velocity: &mut [f64; 3],
+    rgba: &mut [f32; 4],
+    state: [f64; 4],
+    age: i32,
+) -> bool {
+    if age == 1 {
+        if state[0] > 0.0 || state[1] > 0.0 || state[2] > 0.0 {
+            *rgba = [
+                state[0].clamp(0.0, 1.0) as f32,
+                state[1].clamp(0.0, 1.0) as f32,
+                state[2].clamp(0.0, 1.0) as f32,
+                1.0,
+            ];
+        } else {
+            *rgba = [DEFAULT_DRIP_RGB[0], DEFAULT_DRIP_RGB[1], DEFAULT_DRIP_RGB[2], 1.0];
+        }
+    }
+    velocity[1] -= DRIP_GRAVITY;
+    position[0] += velocity[0];
+    position[1] += velocity[1];
+    position[2] += velocity[2];
+    let drop_limit = if state[3] > 0.0 { state[3] } else { DRIP_MAX_DROP };
+    let fallen = 0.5 * DRIP_GRAVITY * f64::from(age) * f64::from(age);
+    fallen >= drop_limit
 }
 
 /// Format a recipe line for `/treetap recipes`.

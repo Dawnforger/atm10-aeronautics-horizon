@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:stonecutter",
+  "template": "minecraft:oak_planks",
   "item": true,
   "properties": {
     "hardness": 2.5,
@@ -8,5 +8,23 @@
     "requires_tool": false,
     "occludes": false,
     "light": 0
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    "powered": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "powered": "false"
   }
 }

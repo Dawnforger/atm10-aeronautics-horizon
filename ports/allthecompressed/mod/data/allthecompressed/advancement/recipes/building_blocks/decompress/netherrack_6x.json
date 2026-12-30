@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/netherrack_6x"
+        "recipes": [
+          "allthecompressed:decompress/netherrack_6x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

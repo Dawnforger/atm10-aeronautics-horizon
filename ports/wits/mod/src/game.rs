@@ -113,7 +113,9 @@ pub fn handle_command(
     source: &CommandSource,
     command: &CommandInvocation,
 ) -> Flow {
-    let caller_is_player = matches!(source, CommandSource::Player { .. });
+    // Match vanilla `CommandSourceStack.isPlayer()` / `getPlayer()` (executor after `execute as`, not origin).
+    let executor_player = command.player();
+    let caller_is_player = executor_player.is_some();
     match rules::classify_command(&command.literals) {
         CommandKind::Other => Flow::Continue,
         CommandKind::Wits => {
@@ -121,13 +123,11 @@ pub fn handle_command(
                 let _ = host.mod_command_fail(Text::literal(rules::MSG_LEVEL_UNAVAILABLE));
                 return Flow::Cancel;
             };
-            let pos = match source {
-                CommandSource::Player { player, .. } => player
-                    .entity()
-                    .block_position(host)
-                    .or_else(|| rules::block_pos_from_vec3(command.position)),
-                _ => Some([0, 0, 0]),
-            };
+            let pos = rules::resolve_wits_pos(
+                executor_player.and_then(|player| player.entity().block_position(host)),
+                command.position,
+                caller_is_player,
+            );
             let Some(pos) = pos else {
                 let _ = host.mod_command_fail(Text::literal(rules::MSG_INVALID_COORDS));
                 return Flow::Cancel;
@@ -137,6 +137,10 @@ pub fn handle_command(
             Flow::Cancel
         }
         CommandKind::WitsOp => {
+            if !rules::has_witsop_permission(source.permission().level()) {
+                let _ = host.mod_command_fail(Text::literal(rules::MSG_NO_PERMISSION));
+                return Flow::Cancel;
+            }
             let Some(CommandArgumentValue::Dimension(level)) =
                 command.argument(rules::ARG_DIMENSION)
             else {

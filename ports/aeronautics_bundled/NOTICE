@@ -1,6 +1,5 @@
-Create Aeronautics Horizon Port
-Original mod: Create Aeronautics (aeronautics_bundled)
-Authors: Simulated Team
-License: Read attached LICENSE.md
-URL: https://github.com/
-Asset policy: ARR_USE_JAR
+Create Aeronautics Horizon Port (`aeronautics_bundled`)
+Original mod: Create Aeronautics 1.3.2 (aeronautics, offroad, simulated)
+Authors: The Simulated Team / The Creators of Aeronautics
+Split License: upstream `assets/` is All Rights Reserved (zero bytes copied); code & `data/` are MIT.
+Asset policy: ARR_USE_JAR (clean-room procedural assets; full MIT notice bundled in `mod/NOTICE`).

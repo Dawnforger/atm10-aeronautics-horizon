@@ -50,6 +50,10 @@ struct PendingSoulbound {
 struct State {
     config: ServerConfig,
     soulbound: HashMap<u128, PendingSoulbound>,
+    /// Player entity IDs whose vanilla death XP orb drops must be suppressed.
+    suppressed_xp_entities: HashMap<u32, u128>,
+    /// Player entity IDs whose vanilla death item drops must be suppressed.
+    suppressed_drop_entities: HashMap<u32, u128>,
     last_backup_ms: i64,
     tick_counter: u64,
     /// In-memory fallback grave index when a host lacks block entity storage (e.g. minimal tests).
@@ -143,12 +147,10 @@ impl Epitaphs {
     }
 
     /// Handle player death: extract soulbound data, write backup, place grave, clear inventory.
-    fn handle_player_death(&self, host: &mut dyn ServerHost, player_uuid: u128) {
+    fn handle_player_death(&self, host: &mut dyn ServerHost, player_uuid: u128, entity_id: u32) {
         if game::get_player_bool(host, player_uuid, rules::KEY_PLAYER_IS_DEAD) {
             return;
         }
-        game::set_player_bool(host, player_uuid, rules::KEY_PLAYER_IS_DEAD, true);
-
         let Some(player) = host.player(player_uuid) else {
             return;
         };
@@ -162,6 +164,7 @@ impl Epitaphs {
         if game::is_keep_inventory(host, level) {
             return;
         }
+        game::set_player_bool(host, player_uuid, rules::KEY_PLAYER_IS_DEAD, true);
 
         let name = player.name(host).unwrap_or_else(|| "Unknown".to_owned());
         let origin = player.entity().block_position(host).unwrap_or([0, 64, 0]);
@@ -187,6 +190,9 @@ impl Epitaphs {
                         experience: saved_xp,
                         items: encoded_kept,
                     });
+                if saved_xp > 0 {
+                    s.suppressed_xp_entities.insert(entity_id, player_uuid);
+                }
             }
             if saved_xp > 0 {
                 let _ = player.set_experience_points(host, remaining_xp);
@@ -218,6 +224,15 @@ impl Epitaphs {
             return;
         }
         if record.is_empty() {
+            if saved_xp > 0 {
+                game::clear_player_xp(host, player);
+            }
+            if !kept_slots.is_empty() {
+                let _ = player.take_inventory(host);
+                if let Ok(mut s) = self.state.lock() {
+                    s.suppressed_drop_entities.insert(entity_id, player_uuid);
+                }
+            }
             return;
         }
 
@@ -240,23 +255,25 @@ impl Epitaphs {
         };
         let _ = game::write_grave_data(host, level, grave_pos, &grave_data);
 
-        // Track location on player and notify with coordinates + highlight command hint.
+        // Track location on player and notify with clickable coordinates + highlight command link.
         let mut locations = game::load_locations(host, player_uuid);
         locations.add(LocationEntry {
             timestamp_ms,
-            dimension: dim,
+            dimension: dim.clone(),
             pos: grave_pos,
         });
         game::save_locations(host, player_uuid, &locations);
 
-        game::tell(host, player_uuid, rules::msg_grave_created(grave_pos));
-        game::tell(host, player_uuid, rules::msg_highlight_info());
+        game::tell_text(host, player_uuid, game::grave_created_text(&dim, grave_pos));
+        game::tell_text(host, player_uuid, game::highlight_info_text());
 
-        // Clear player inventory and XP so vanilla death logic does not duplicate drops or orbs.
-        // (`saved_xp` is restored on respawn; `remaining_xp` is restored when claiming the grave.)
+        // Clear player inventory/XP and mark entity so vanilla death hooks do not duplicate drops/orbs.
+        if let Ok(mut s) = self.state.lock() {
+            s.suppressed_xp_entities.insert(entity_id, player_uuid);
+            s.suppressed_drop_entities.insert(entity_id, player_uuid);
+        }
         let _ = player.take_inventory(host);
-        let _ = player.set_experience_points(host, 0);
-        let _ = player.set_experience_levels(host, 0);
+        game::clear_player_xp(host, player);
     }
 
     /// Handle claiming a grave block via right-click.
@@ -291,7 +308,10 @@ impl Epitaphs {
                 game::tell_action_bar(host, actor_uuid, rules::msg_grave_no_access(&owner_name));
                 return true;
             }
-            AccessDecision::Owner | AccessDecision::OpBypass => {}
+            AccessDecision::OpBypass => {
+                game::tell_action_bar(host, actor_uuid, rules::msg_grave_op_bypass());
+            }
+            AccessDecision::Owner => {}
         }
 
         let Some(record) =
@@ -308,14 +328,13 @@ impl Epitaphs {
 
         game::play_claim_sound(host, actor_uuid);
 
-        // Update owner's grave locations (and actor's tracked location if pointing at this grave).
-        let mut owner_locs = game::load_locations(host, grave_data.owner_uuid);
-        if owner_locs.remove(grave_data.timestamp_ms) {
-            game::save_locations(host, grave_data.owner_uuid, &owner_locs);
-        }
-        if let Some(tracked) = game::load_tracked(host, actor_uuid) {
-            if tracked.matches(dim, pos) {
-                game::save_tracked(host, actor_uuid, None);
+        // Update owner's grave locations & tracking (and actor's tracked location if OP-claiming).
+        game::remove_grave_location(host, grave_data.owner_uuid, grave_data.timestamp_ms, dim, pos);
+        if actor_uuid != grave_data.owner_uuid {
+            if let Some(tracked) = game::load_tracked(host, actor_uuid) {
+                if tracked.matches(dim, pos) {
+                    game::save_tracked(host, actor_uuid, None);
+                }
             }
         }
 
@@ -341,7 +360,7 @@ impl Epitaphs {
             ["epitaphs", "uuid", ..] => {
                 if let Some(CommandArgumentValue::Player(target)) = command.argument("player") {
                     let name = target.name(host).unwrap_or_else(|| "Unknown".to_owned());
-                    game::reply(host, source, rules::msg_uuid_result(&name, target.uuid()));
+                    game::reply_text(host, source, game::uuid_result_text(&name, target.uuid()));
                 }
             }
             ["epitaphs", "list"] => {
@@ -359,10 +378,10 @@ impl Epitaphs {
                 let name = player.name(host).unwrap_or_else(|| "You".into());
                 let locs = game::load_locations(host, uuid);
                 match locs.latest() {
-                    Some(entry) => game::reply(
+                    Some(entry) => game::reply_text(
                         host,
                         source,
-                        rules::msg_list_latest(entry.pos, &entry.dimension),
+                        game::list_latest_text(&entry.dimension, entry.pos),
                     ),
                     None => game::reply(host, source, rules::msg_list_empty(&name)),
                 }
@@ -456,7 +475,7 @@ impl Epitaphs {
                     return Some(());
                 };
                 match game::find_online_player_by_name(host, name) {
-                    Some(target) => self.cmd_files(host, source, target.uuid(), name),
+                    Some(target) => self.cmd_files(host, source, target.uuid(), name, false),
                     None => game::reply(host, source, rules::msg_files_empty(name)),
                 }
             }
@@ -465,7 +484,7 @@ impl Epitaphs {
                     return Some(());
                 };
                 match rules::parse_uuid_str(raw_uuid) {
-                    Some(uuid) => self.cmd_files(host, source, uuid, raw_uuid),
+                    Some(uuid) => self.cmd_files(host, source, uuid, raw_uuid, true),
                     None => game::reply(host, source, rules::msg_files_empty(raw_uuid)),
                 }
             }
@@ -501,75 +520,101 @@ impl Epitaphs {
                 };
                 game::reply(host, source, msg);
             }
-            ["epitaphs", "save"] => {
-                if !game::source_has_permission(source, rules::OP_PERMISSION_LEVEL) {
-                    game::reply(host, source, rules::msg_no_permission());
-                    return Some(());
-                }
-                let ts = game::now_epoch_ms();
-                let players = game::all_online_players(host);
-                let cfg = self.state.lock().map(|s| s.config).unwrap_or_default();
-                let mut ok_count = 0usize;
-                for p in &players {
-                    if let Some(rec) = game::snapshot_player(host, *p, ts, BackupType::Save) {
-                        if self.persist_backup(host, rec, cfg) {
-                            ok_count += 1;
-                        }
-                    }
-                }
-                let msg = if players.is_empty() || ok_count == 0 {
-                    rules::msg_save_failure_full(ts)
-                } else if ok_count == players.len() {
-                    rules::msg_save_success_full(ts)
-                } else {
-                    rules::msg_save_failure_partial(ts)
-                };
-                game::reply(host, source, msg);
-            }
             ["epitaphs", "save", ..] => {
-                if !game::source_has_permission(source, rules::OP_PERMISSION_LEVEL) {
-                    game::reply(host, source, rules::msg_no_permission());
-                    return Some(());
-                }
-                let Some(CommandArgumentValue::Players(players)) = command.argument("players") else {
-                    return Some(());
-                };
-                let ts = game::now_epoch_ms();
-                let cfg = self.state.lock().map(|s| s.config).unwrap_or_default();
-                if players.len() == 1 {
-                    let p = players[0];
-                    let name = p.name(host).unwrap_or_else(|| "Unknown".into());
-                    let ok = game::snapshot_player(host, p, ts, BackupType::Save)
-                        .map(|rec| self.persist_backup(host, rec, cfg))
-                        .unwrap_or(false);
-                    let msg = if ok {
-                        rules::msg_save_success_single(&name, ts)
-                    } else {
-                        rules::msg_save_failure_single(&name, ts)
-                    };
-                    game::reply(host, source, msg);
-                } else {
-                    let mut ok_count = 0usize;
-                    for p in players {
-                        if let Some(rec) = game::snapshot_player(host, *p, ts, BackupType::Save) {
-                            if self.persist_backup(host, rec, cfg) {
-                                ok_count += 1;
-                            }
-                        }
-                    }
-                    let msg = if ok_count == 0 {
-                        rules::msg_save_failure_full(ts)
-                    } else if ok_count == players.len() {
-                        rules::msg_save_success_full(ts)
-                    } else {
-                        rules::msg_save_failure_partial(ts)
-                    };
-                    game::reply(host, source, msg);
-                }
+                self.cmd_save(host, source, command);
             }
             _ => return None,
         }
         Some(())
+    }
+
+    /// Resolve target players for `/epitaphs save [<players>]`.
+    ///
+    /// Horizon puts only literal tokens in `command.literals`, so both `epitaphs save`
+    /// and `epitaphs save <players>` arrive as `["epitaphs", "save"]`. Returns `Some(players)`
+    /// when a selector argument was present, or `None` when saving all online players.
+    fn resolve_save_targets(
+        host: &dyn ServerHost,
+        command: &CommandInvocation,
+    ) -> Result<Option<Vec<PlayerRef>>, ()> {
+        let Some(arg) = command.argument("players") else {
+            return Ok(None);
+        };
+        match arg {
+            CommandArgumentValue::Players(players) => Ok(Some(players.clone())),
+            CommandArgumentValue::Player(player) => Ok(Some(vec![*player])),
+            CommandArgumentValue::Entities(entities) => {
+                let ids: std::collections::HashSet<u32> = entities.iter().map(|e| e.id()).collect();
+                let matched: Vec<PlayerRef> = game::all_online_players(host)
+                    .into_iter()
+                    .filter(|p| ids.contains(&p.entity().id()))
+                    .collect();
+                Ok(Some(matched))
+            }
+            CommandArgumentValue::Entity(entity) => {
+                let id = entity.id();
+                let matched: Vec<PlayerRef> = game::all_online_players(host)
+                    .into_iter()
+                    .filter(|p| p.entity().id() == id)
+                    .collect();
+                Ok(Some(matched))
+            }
+            CommandArgumentValue::String(name) => {
+                let matched = game::find_online_player_by_name(host, name)
+                    .into_iter()
+                    .collect();
+                Ok(Some(matched))
+            }
+            _ => Err(()),
+        }
+    }
+
+    fn cmd_save(&self, host: &mut dyn ServerHost, source: &CommandSource, command: &CommandInvocation) {
+        if !game::source_has_permission(source, rules::OP_PERMISSION_LEVEL) {
+            game::reply(host, source, rules::msg_no_permission());
+            return;
+        }
+        let ts = game::now_epoch_ms();
+        let cfg = self.state.lock().map(|s| s.config).unwrap_or_default();
+        let targets = match Self::resolve_save_targets(host, command) {
+            Ok(Some(players)) => players,
+            Ok(None) => game::all_online_players(host),
+            Err(()) => {
+                game::reply(host, source, rules::msg_save_failure_full(ts));
+                return;
+            }
+        };
+        let has_arg = command.argument("players").is_some();
+        if has_arg && targets.len() == 1 {
+            let p = targets[0];
+            let name = p.name(host).unwrap_or_else(|| "Unknown".into());
+            let ok = game::snapshot_player(host, p, ts, BackupType::Save)
+                .map(|rec| self.persist_backup(host, rec, cfg))
+                .unwrap_or(false);
+            let msg = if ok {
+                rules::msg_save_success_single(&name, ts)
+            } else {
+                rules::msg_save_failure_single(&name, ts)
+            };
+            game::reply(host, source, msg);
+            return;
+        }
+        let mut ok_count = 0usize;
+        for p in &targets {
+            if let Some(rec) = game::snapshot_player(host, *p, ts, BackupType::Save) {
+                if self.persist_backup(host, rec, cfg) {
+                    ok_count += 1;
+                }
+            }
+        }
+        let msg = if targets.is_empty() || ok_count == 0 {
+            rules::msg_save_failure_full(ts)
+        } else if ok_count == targets.len() {
+            rules::msg_save_success_full(ts)
+        } else {
+            rules::msg_save_failure_partial(ts)
+        };
+        game::reply(host, source, msg);
     }
 
     fn cmd_list_uuid(&self, host: &mut dyn ServerHost, source: &CommandSource, uuid: u128, label: &str) {
@@ -580,15 +625,10 @@ impl Epitaphs {
         }
         game::reply(host, source, rules::msg_list_success(label));
         for entry in locs.all() {
-            game::reply(
+            game::reply_text(
                 host,
                 source,
-                format!(
-                    " - {}: {} in {}",
-                    entry.timestamp_ms,
-                    rules::format_coords(entry.pos),
-                    entry.dimension
-                ),
+                game::list_entry_text(entry.timestamp_ms, &entry.dimension, entry.pos),
             );
         }
     }
@@ -623,7 +663,14 @@ impl Epitaphs {
         }
     }
 
-    fn cmd_files(&self, host: &mut dyn ServerHost, source: &CommandSource, uuid: u128, label: &str) {
+    fn cmd_files(
+        &self,
+        host: &mut dyn ServerHost,
+        source: &CommandSource,
+        uuid: u128,
+        label: &str,
+        is_uuid: bool,
+    ) {
         let entries = self.list_backups(host, uuid, BackupType::Any);
         if entries.is_empty() {
             game::reply(host, source, rules::msg_files_empty(label));
@@ -631,10 +678,10 @@ impl Epitaphs {
         }
         game::reply(host, source, rules::msg_files_success(label));
         for (kind, ts, name) in entries {
-            game::reply(
+            game::reply_text(
                 host,
                 source,
-                format!(" - {} ({}{})", name, kind.prefix(), ts),
+                game::file_entry_text(&name, kind, ts, is_uuid, label),
             );
         }
     }
@@ -664,7 +711,7 @@ impl Hooks for Epitaphs {
     }
 
     fn living_death(&self, host: &mut dyn ServerHost, event: &mut LivingDeathEvent<'_>) -> Flow {
-        if event.kind != "minecraft:player" {
+        if event.cancelled || event.kind != "minecraft:player" {
             return Flow::Continue;
         }
         let Some(player_uuid) = game::all_online_players(host)
@@ -674,16 +721,55 @@ impl Hooks for Epitaphs {
         else {
             return Flow::Continue;
         };
-        self.handle_player_death(host, player_uuid);
+        self.handle_player_death(host, player_uuid, event.entity);
+        Flow::Continue
+    }
+
+    fn living_experience_drop(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut LivingExperienceDropEvent<'_>,
+    ) -> Flow {
+        if event.kind != "minecraft:player" {
+            return Flow::Continue;
+        }
+        let suppress = self
+            .state
+            .lock()
+            .ok()
+            .and_then(|mut s| s.suppressed_xp_entities.remove(&event.entity))
+            .is_some();
+        if suppress {
+            event.cancelled = true;
+            return Flow::Cancel;
+        }
+        Flow::Continue
+    }
+
+    fn living_drops(&self, _host: &mut dyn ServerHost, event: &mut LivingDropsEvent<'_>) -> Flow {
+        if event.kind != "minecraft:player" {
+            return Flow::Continue;
+        }
+        let suppress = self
+            .state
+            .lock()
+            .ok()
+            .and_then(|mut s| s.suppressed_drop_entities.remove(&event.entity))
+            .is_some();
+        if suppress {
+            event.drops.clear();
+            event.cancelled = true;
+            return Flow::Cancel;
+        }
         Flow::Continue
     }
 
     fn player_respawned(&self, host: &mut dyn ServerHost, event: &mut PlayerRespawnedEvent<'_>) {
-        let pending = self
-            .state
-            .lock()
-            .ok()
-            .and_then(|mut s| s.soulbound.remove(&event.player));
+        let pending = self.state.lock().ok().and_then(|mut s| {
+            s.suppressed_xp_entities.retain(|_, u| *u != event.player);
+            s.suppressed_drop_entities.retain(|_, u| *u != event.player);
+            s.soulbound.remove(&event.player)
+        });
         if let Some(sb) = pending {
             if let Some(player) = host.player(event.player) {
                 if sb.experience > 0 {
@@ -726,23 +812,19 @@ impl Hooks for Epitaphs {
         if base != rules::GRAVE_BLOCK_ID {
             return Flow::Continue;
         }
-        let dim = host.dimension().to_owned();
-        let Some(level) = host.level(&dim) else {
-            event.cancelled = true;
-            return Flow::Cancel;
-        };
-        // Creative players may break graves (dropping items & invalidating backup).
-        let is_creative = game::all_online_players(host).into_iter().any(|p| {
-            p.game_mode(host) == Some(GameMode::Creative)
-                && p.entity()
-                    .block_position(host)
-                    .map(|pp| rules::dist_sq(pp, event.pos) <= 64)
-                    .unwrap_or(false)
-        });
+        // Only the actual breaking player in Creative mode may break graves.
+        let (acting, is_creative) = game::acting_player_is_creative(host);
         if !is_creative {
             event.cancelled = true;
             return Flow::Cancel;
         }
+        let dim = acting
+            .and_then(|p| p.dimension(host).map(|d| d.to_string()))
+            .unwrap_or_else(|| host.dimension().to_owned());
+        let Some(level) = host.level(&dim) else {
+            event.cancelled = true;
+            return Flow::Cancel;
+        };
         if let Some(grave_data) = game::read_grave_data(host, level, event.pos) {
             if let Some(rec) = self.load_backup(
                 host,
@@ -752,6 +834,13 @@ impl Hooks for Epitaphs {
             ) {
                 game::drop_record_at(host, level, event.pos, &rec);
             }
+            game::remove_grave_location(
+                host,
+                grave_data.owner_uuid,
+                grave_data.timestamp_ms,
+                &dim,
+                event.pos,
+            );
             self.invalidate_backup(host, grave_data.owner_uuid, grave_data.timestamp_ms);
         }
         Flow::Continue
@@ -761,9 +850,9 @@ impl Hooks for Epitaphs {
         let Some(level) = host.level(event.dimension) else {
             return;
         };
-        event
-            .blocks
-            .retain(|&pos| !game::is_grave_block(host, level, pos));
+        rules::filter_non_grave_positions(event.blocks, |pos| {
+            game::is_grave_block(host, level, pos)
+        });
     }
 
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
@@ -1154,5 +1243,306 @@ mod tests {
         };
         assert_eq!(epitaphs.living_death(&mut host, &mut event), Flow::Continue);
         assert!(!event.cancelled);
+    }
+
+    #[test]
+    fn living_death_ignores_cancelled_event() {
+        let epitaphs = Epitaphs::default();
+        let mut host = FakeHost::new();
+        let level = host.level.level();
+        let uuid = 0xaaaa_u128;
+        host.players.join(uuid, 42, level);
+        let source = HurtSource {
+            damage_type: "minecraft:generic",
+            causing: 0,
+            direct: 0,
+            position: None,
+        };
+        let mut event = LivingDeathEvent {
+            entity: 42,
+            kind: "minecraft:player",
+            source: &source,
+            weapon: None,
+            cancelled: true,
+        };
+        assert_eq!(epitaphs.living_death(&mut host, &mut event), Flow::Continue);
+        assert!(epitaphs.state.lock().unwrap().fallback_backups.is_empty());
+        assert!(epitaphs.state.lock().unwrap().suppressed_xp_entities.is_empty());
+    }
+
+    #[test]
+    fn living_experience_drop_and_drops_suppressed_only_when_marked() {
+        let epitaphs = Epitaphs::default();
+        let mut host = FakeHost::new();
+        let player_uuid = 0xbeef_u128;
+        {
+            let mut s = epitaphs.state.lock().unwrap();
+            s.suppressed_xp_entities.insert(10, player_uuid);
+            s.suppressed_drop_entities.insert(10, player_uuid);
+        }
+
+        // Unmarked player entity continues normally.
+        let mut other_xp = LivingExperienceDropEvent {
+            entity: 99,
+            kind: "minecraft:player",
+            attacking_player: None,
+            original: 20,
+            amount: 20,
+            cancelled: false,
+        };
+        assert_eq!(
+            epitaphs.living_experience_drop(&mut host, &mut other_xp),
+            Flow::Continue
+        );
+        assert!(!other_xp.cancelled);
+
+        // Marked player entity cancels XP orb drop once.
+        let mut xp_ev = LivingExperienceDropEvent {
+            entity: 10,
+            kind: "minecraft:player",
+            attacking_player: None,
+            original: 50,
+            amount: 50,
+            cancelled: false,
+        };
+        assert_eq!(
+            epitaphs.living_experience_drop(&mut host, &mut xp_ev),
+            Flow::Cancel
+        );
+        assert!(xp_ev.cancelled);
+
+        // Second event for same entity is no longer suppressed.
+        let mut xp_ev2 = LivingExperienceDropEvent {
+            entity: 10,
+            kind: "minecraft:player",
+            attacking_player: None,
+            original: 50,
+            amount: 50,
+            cancelled: false,
+        };
+        assert_eq!(
+            epitaphs.living_experience_drop(&mut host, &mut xp_ev2),
+            Flow::Continue
+        );
+        assert!(!xp_ev2.cancelled);
+
+        // Marked player entity cancels living_drops and clears drops list.
+        let source = HurtSource {
+            damage_type: "minecraft:generic",
+            causing: 0,
+            direct: 0,
+            position: None,
+        };
+        let mut drops = Vec::new();
+        let mut drop_ev = LivingDropsEvent {
+            entity: 10,
+            kind: "minecraft:player",
+            player: Some(player_uuid),
+            source: &source,
+            recently_hit: false,
+            drops: &mut drops,
+            cancelled: false,
+        };
+        assert_eq!(epitaphs.living_drops(&mut host, &mut drop_ev), Flow::Cancel);
+        assert!(drop_ev.cancelled);
+        assert!(drop_ev.drops.is_empty());
+
+        // Respawn clears any leftover suppression markers.
+        epitaphs
+            .state
+            .lock()
+            .unwrap()
+            .suppressed_xp_entities
+            .insert(77, player_uuid);
+        let mut respawn = PlayerRespawnedEvent {
+            player: player_uuid,
+            name: "Owner",
+        };
+        epitaphs.player_respawned(&mut host, &mut respawn);
+        assert!(epitaphs.state.lock().unwrap().suppressed_xp_entities.is_empty());
+    }
+
+    #[test]
+    fn acting_player_creative_check_uses_exact_actor_not_other_online_players() {
+        use mod_api::prelude::ServicesServerHost;
+        let mut host = FakeHost::new();
+        let level = host.level.level();
+
+        let survival_uuid = 0x1001_u128;
+        let creative_uuid = 0x1002_u128;
+        host.players.join(survival_uuid, 1, level);
+        host.players.join(creative_uuid, 2, level).creative = true;
+
+        // No acting player -> denied.
+        host.players.acting = None;
+        let (actor, creative) = game::acting_player_is_creative(&host);
+        assert!(actor.is_none());
+        assert!(!creative);
+
+        // Exact acting player is returned from host.players().acting_player().
+        host.players.acting = Some(survival_uuid);
+        assert_eq!(
+            host.players().acting_player().map(|p| p.uuid()),
+            Some(survival_uuid)
+        );
+        host.players.acting = Some(creative_uuid);
+        assert_eq!(
+            host.players().acting_player().map(|p| p.uuid()),
+            Some(creative_uuid)
+        );
+        // Online player enumeration finds both via server_players() without scanning dimensions.
+        assert_eq!(game::all_online_players(&host).len(), 2);
+    }
+
+    #[test]
+    fn rich_text_links_preserve_plain_text_and_attach_click_events() {
+        use mod_api::text::TextClick;
+        let grave = game::grave_created_text("minecraft:overworld", [10, 100, -5]);
+        assert_eq!(
+            grave.plain(),
+            "Created a grave with your items at [10, 100, -5]"
+        );
+        assert_eq!(grave.style.color.as_deref(), Some("green"));
+        assert_eq!(
+            grave.children[0].style.click,
+            Some(TextClick::SuggestCommand(
+                "/execute in minecraft:overworld run tp @s 10 100 -5".into()
+            ))
+        );
+
+        let info = game::highlight_info_text();
+        assert_eq!(
+            info.plain(),
+            "Use [/epitaphs highlight latest] to find your way back to your grave"
+        );
+        assert_eq!(
+            info.children[0].style.click,
+            Some(TextClick::SuggestCommand("/epitaphs highlight latest".into()))
+        );
+
+        let uuid = 0x0000_0000_0000_0000_0000_0000_0000_0001_u128;
+        let uuid_txt = game::uuid_result_text("Steve", uuid);
+        assert_eq!(
+            uuid_txt.plain(),
+            "Player Steve has the following uuid 00000000-0000-0000-0000-000000000001"
+        );
+        assert_eq!(
+            uuid_txt.children[0].style.click,
+            Some(TextClick::CopyToClipboard(
+                "00000000-0000-0000-0000-000000000001".into()
+            ))
+        );
+
+        let file_txt = game::file_entry_text("death_42.epb", BackupType::Death, 42, false, "Steve");
+        assert_eq!(file_txt.plain(), " - death_42.epb (death_42)");
+        assert_eq!(
+            file_txt.children[0].style.click,
+            Some(TextClick::SuggestCommand(
+                "/epitaphs recover player Steve 42".into()
+            ))
+        );
+    }
+
+    #[test]
+    fn files_command_returns_clickable_recover_link_for_persisted_backup() {
+        let epitaphs = Epitaphs::default();
+        let mut host = FakeHost::new();
+        let level = host.level.level();
+        let uuid = 0x5555_u128;
+        host.players.join(uuid, 7, level).name = "Alice".into();
+        let cfg = ServerConfig::default();
+        let rec = BackupRecord {
+            owner_uuid: uuid,
+            owner_name: "Alice".into(),
+            timestamp_ms: 1_700_000_000_000,
+            kind: BackupType::Save,
+            dimension: "minecraft:overworld".into(),
+            pos: [0, 100, 0],
+            total_xp: 12,
+            items: vec![],
+        };
+        assert!(epitaphs.persist_backup(&host, rec, cfg));
+
+        let op = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let files = CommandInvocation::new(
+            vec!["epitaphs".into(), "files".into(), "player".into()],
+            vec![CommandArgument::new(
+                "player".into(),
+                CommandArgumentValue::String("Alice".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(epitaphs.run_command(&mut host, &op, &files), Some(()));
+        assert!(host
+            .commands
+            .feedback
+            .iter()
+            .any(|t| t.plain() == "The following backups are available for Alice:"));
+        assert!(host.commands.feedback.iter().any(|t| {
+            t.plain() == " - save_1700000000000.epb (save_1700000000000)"
+                && t.children.first().and_then(|c| c.style.click.as_ref())
+                    == Some(&mod_api::text::TextClick::SuggestCommand(
+                        "/epitaphs recover player Alice 1700000000000".into(),
+                    ))
+        }));
+    }
+
+    #[test]
+    fn save_targets_distinguish_selector_argument_on_shared_literals() {
+        let mut host = FakeHost::new();
+        let level = host.level.level();
+        let alice_uuid = 0x1234_u128;
+        host.players.join(alice_uuid, 7, level).name = "Alice".into();
+        let alice = game::all_online_players(&host)[0];
+
+        let no_arg = CommandInvocation::new(
+            vec!["epitaphs".into(), "save".into()],
+            vec![],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(Epitaphs::resolve_save_targets(&host, &no_arg), Ok(None));
+
+        let players_arg = CommandInvocation::new(
+            vec!["epitaphs".into(), "save".into()],
+            vec![CommandArgument::new(
+                "players".into(),
+                CommandArgumentValue::Players(vec![alice]),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(
+            Epitaphs::resolve_save_targets(&host, &players_arg),
+            Ok(Some(vec![alice]))
+        );
+
+        let player_arg = CommandInvocation::new(
+            vec!["epitaphs".into(), "save".into()],
+            vec![CommandArgument::new(
+                "players".into(),
+                CommandArgumentValue::Player(alice),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(
+            Epitaphs::resolve_save_targets(&host, &player_arg),
+            Ok(Some(vec![alice]))
+        );
+
+        let bad_arg = CommandInvocation::new(
+            vec!["epitaphs".into(), "save".into()],
+            vec![CommandArgument::new(
+                "players".into(),
+                CommandArgumentValue::Integer(42),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(Epitaphs::resolve_save_targets(&host, &bad_arg), Err(()));
     }
 }

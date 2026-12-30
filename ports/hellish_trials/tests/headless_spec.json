@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "hellish_trials:nether_trial"
+      "contains": "44 pooled + 3 unref"
     },
     {
       "action": "command",
@@ -34,7 +34,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "wither_skeleton"
+      "contains": "size=2"
     },
     {
       "action": "command",
@@ -58,7 +58,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "dv=3955->26.4.1"
+      "contains": "bridged=5/5"
     },
     {
       "action": "command",
@@ -66,11 +66,115 @@
     },
     {
       "action": "assert_message",
-      "contains": "loot_seen=9"
+      "contains": "loot_seen=9 loot_upgraded=9"
+    },
+    {
+      "action": "command",
+      "cmd": "place template hellish_trials:nether_trial/nether_trial_vault_0_normal 0 120 0"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 120, 0],
+      "contains": "minecraft:vault"
+    },
+    {
+      "action": "command",
+      "cmd": "place template hellish_trials:nether_trial/nether_trial_vault_1_ominous 2 120 0"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 120, 0],
+      "contains": "minecraft:vault"
+    },
+    {
+      "action": "command",
+      "cmd": "place template hellish_trials:nether_trial/nether_trial_spawner_0 8 120 0"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 121, 1],
+      "contains": "minecraft:trial_spawner"
+    },
+    {
+      "action": "command",
+      "cmd": "execute positioned 8 122 8 run hellish_trials scan"
+    },
+    {
+      "action": "assert_message",
+      "contains": "center_chunk=(0,0)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "spawners_upgraded=1 vaults_upgraded=0"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 0 120 0 config.key_item.components"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:damage_resistant"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 2 120 0 config.key_item.components"
+    },
+    {
+      "action": "assert_message",
+      "contains": "color: \"aqua\""
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 9 121 1 normal_config.spawn_potentials[0].data.entity"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:max_health"
+    },
+    {
+      "action": "command",
+      "cmd": "execute positioned 8 122 8 run hellish_trials scan"
+    },
+    {
+      "action": "assert_message",
+      "contains": "spawners_upgraded=0 vaults_upgraded=0 total_spawner_upg=1 total_vault_upg=0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot hellish_trials:pots/nether_trial/nether_trial_pots"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot hellish_trials:spawners/nether_trial/nether_trial_normal"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot hellish_trials:chests/nether_trial/nether_trial_vault_ominous"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "spawner_upg=1 vault_upg=0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*hellish_trials",
-    "panicked at.*hellish_trials"
+    "panicked at.*hellish_trials",
+    "invalid data file data/hellish_trials/"
   ]
 }

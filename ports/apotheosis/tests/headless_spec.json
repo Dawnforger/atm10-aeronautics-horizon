@@ -14,11 +14,27 @@
     },
     {
       "action": "command",
+      "cmd": "apoth help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Apotheosis commands:"
+    },
+    {
+      "action": "command",
       "cmd": "apoth tier frontier"
     },
     {
       "action": "assert_message",
       "contains": "World Tier set to Frontier"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth affix list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Affixes ("
     },
     {
       "action": "command",
@@ -42,11 +58,58 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 apotheosis:reforging_table"
+      "cmd": "setblock 0 100 0 apotheosis:boss_spawner"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 apotheosis:simple_reforging_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 apotheosis:reforging_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 apotheosis:salvaging_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 apotheosis:gem_cutting_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 apotheosis:augmenting_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 apotheosis:gem_case"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 apotheosis:ender_gem_case"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "reforging_table"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "gem_case"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*apotheosis",
-    "panicked at.*apotheosis"
+    "panicked at.*apotheosis",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for apotheosis:"
   ]
 }

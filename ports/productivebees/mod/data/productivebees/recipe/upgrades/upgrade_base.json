@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HWH",
+    "WPW",
+    "HWH"
+  ],
+  "key": {
+    "H": "minecraft:honeycomb",
+    "W": "productivebees:wax",
+    "P": "minecraft:paper"
+  },
+  "result": {
+    "id": "productivebees:upgrade_base"
+  }
+}

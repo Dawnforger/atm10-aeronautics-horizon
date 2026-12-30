@@ -1,0 +1,16 @@
+{
+  "port_id": "ars_unification",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Java Mixin patches on ars_nouveau:glyph_cut (EffectCutMixin), not_enough_glyphs:glyph_flatten (EffectFlattenMixin), AbstractEffectMixin, AbstractSpellPartMixin, and AUArsTechnicaCompat cannot be ported without Ars Nouveau / Not Enough Glyphs / Ars Technica mods and spell-effect hooks in Horizon 0342a42.",
+    "data_pack_files runs before a reload's foreign mod recipes are parsed, so unified recipes produced via Host::recipes_of_type live in ModState + adaptive RecipeCache rather than being injected back into RecipeManager in the same reload pass.",
+    "MIProcessor / OritechProcessor fluid-input alternative matching flattens fluid_inputs into a single list (identical for single-fluid entries; minor edge difference only if a fluid input has multiple alternatives where one is ignored).",
+    "JEI (client.jei) and EMI (client.emi) recipe category plugins are omitted (no JEI/EMI mods in Horizon 0342a42)."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 0 declared blocks, 0 items, 0 data files). Verified dist/ars_unification.hmod (34,406 B, 12 entries, SHA-256 5085059e..., texture_audit 100% ok=True, STATIC_OK #388). Live wave_verify.py passed 37/37 steps in 4.50s with 0 log_errors. Visual check n/a (0 declared blocks)."
+}

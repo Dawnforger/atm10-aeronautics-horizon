@@ -1,0 +1,59 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "shape": "north_south"
+      },
+      "apply": {
+        "model": "railcraft:block/rail_outfitted"
+      }
+    },
+    {
+      "when": {
+        "shape": "east_west"
+      },
+      "apply": {
+        "model": "railcraft:block/rail_outfitted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "powered": "false",
+        "shape": "north_south"
+      },
+      "apply": {
+        "model": "railcraft:block/throttle_track_3"
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "shape": "north_south"
+      },
+      "apply": {
+        "model": "railcraft:block/throttle_track_3_on"
+      }
+    },
+    {
+      "when": {
+        "powered": "false",
+        "shape": "east_west"
+      },
+      "apply": {
+        "model": "railcraft:block/throttle_track_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "shape": "east_west"
+      },
+      "apply": {
+        "model": "railcraft:block/throttle_track_3_on",
+        "y": 90
+      }
+    }
+  ]
+}

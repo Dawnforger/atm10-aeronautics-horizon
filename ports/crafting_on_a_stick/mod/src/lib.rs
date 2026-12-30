@@ -536,8 +536,9 @@ impl Hooks for CraftingOnAStick {
                     .setting_choice(SETTING_WHEEL_TYPE)
                     .map(WheelType::from_choice_index)
                     .unwrap_or_else(|| self.s.wheel_type());
-                self.s.wheel.open(entries, wheel_type);
-                host.mod_screen_open(wheel_ui::SCREEN_ID);
+                if host.mod_screen_open(wheel_ui::SCREEN_ID) {
+                    self.s.wheel.open(entries, wheel_type);
+                }
             }
         }
     }
@@ -791,5 +792,128 @@ mod tests {
 
         let other = CommandInvocation::new(vec!["other".into()], vec![], dim, [0.0, 64.0, 0.0]);
         assert!(run_command(&state, &mut host, &source, &other).is_none());
+    }
+
+    #[test]
+    fn setting_changed_ignores_foreign_mod_and_unknown_key() {
+        let mod_inst = CraftingOnAStick::default();
+        let mut host = FakeHost::new();
+
+        let mut foreign = SettingChangedEvent {
+            mod_id: "other_mod",
+            key: SETTING_STORE_ITEMS,
+        };
+        mod_inst.setting_changed(&mut host, &mut foreign);
+        assert!(mod_inst.s.store_items());
+        assert_eq!(mod_inst.s.wheel_type(), WheelType::Round);
+
+        let mut unknown = SettingChangedEvent {
+            mod_id: MOD_ID,
+            key: "nonexistent_setting",
+        };
+        mod_inst.setting_changed(&mut host, &mut unknown);
+        assert!(mod_inst.s.store_items());
+        assert_eq!(mod_inst.s.wheel_type(), WheelType::Round);
+    }
+
+    #[test]
+    fn wheel_ui_handles_nine_entries_hub_and_list_clicks() {
+        let ui = WheelUi::default();
+        let all: Vec<&'static StickDef> = STICKS.iter().collect();
+        let rect = [0.0, 0.0, 300.0, 300.0];
+        let center = [150.0, 150.0];
+
+        // Clicking inside the center hub closes without queuing an open.
+        ui.open(all.clone(), WheelType::Round);
+        assert!(matches!(ui.press_in("mod", rect, center, 0), Flow::Cancel));
+        assert!(!ui.is_open());
+        assert!(ui.take_pending_close());
+        assert_eq!(ui.take_pending_open(), None);
+
+        // Clicking outside the outer radius closes without queuing an open.
+        ui.open(all.clone(), WheelType::Round);
+        assert!(matches!(ui.press_in("mod", rect, [5.0, 5.0], 0), Flow::Cancel));
+        assert!(!ui.is_open());
+        assert!(ui.take_pending_close());
+        assert_eq!(ui.take_pending_open(), None);
+
+        // Clicking each of the 9 round wheel icon centers selects the matching stick.
+        let positions = rules::round_wheel_positions(all.len(), center, 54.0);
+        for (def, pos) in all.iter().zip(positions.iter()) {
+            ui.open(all.clone(), WheelType::Round);
+            assert!(matches!(ui.press_in("mod", rect, *pos, 0), Flow::Cancel));
+            assert_eq!(ui.take_pending_open(), Some(def.item_id));
+            assert_eq!(ui.last_selected(), Some(def.item_id));
+            assert!(ui.take_pending_close());
+        }
+
+        // Clicking row 2 (index 2 = grindstone) in list layout selects it.
+        let list_rects = rules::list_wheel_rects(4, center, 168.0, 22.0, 4.0);
+        let row2 = [
+            list_rects[2][0] + list_rects[2][2] / 2.0,
+            list_rects[2][1] + list_rects[2][3] / 2.0,
+        ];
+        ui.open(vec![&STICKS[0], &STICKS[1], &STICKS[2], &STICKS[3]], WheelType::List);
+        assert!(matches!(ui.press_in("mod", rect, row2, 0), Flow::Cancel));
+        assert_eq!(ui.take_pending_open(), Some(STICKS[2].item_id));
+        assert!(ui.take_pending_close());
+
+        // V key also closes the wheel cleanly.
+        ui.open(vec![&STICKS[0], &STICKS[1]], WheelType::Round);
+        assert!(matches!(ui.key_in("mod", "key.keyboard.v"), Flow::Cancel));
+        assert!(!ui.is_open());
+        assert!(ui.take_pending_close());
+        assert_eq!(ui.take_pending_open(), None);
+    }
+
+    #[test]
+    fn state_tracks_multiple_players_independently() {
+        let state = State::default();
+        let p1 = 1u128;
+        let p2 = 2u128;
+
+        state.record_session(p1, 10, "minecraft:anvil");
+        state.record_session(p2, 20, "minecraft:crafting");
+        assert!(state.has_active_anvil_session(p1));
+        assert!(!state.has_active_anvil_session(p2));
+
+        assert!(state.take_session(p1, 20).is_none());
+        assert!(state.take_session(p1, 10).is_some());
+        assert!(!state.has_active_anvil_session(p1));
+        assert_eq!(state.take_session(p2, 20).map(|s| s.menu_id), Some("minecraft:crafting"));
+    }
+
+    #[test]
+    fn open_payload_rejects_malformed_inputs() {
+        assert!(rules::decode_open_payload(&[1, 0]).is_none());
+        assert!(rules::decode_open_payload(&[1, 2, 0xFF, 0xFE]).is_none());
+        assert!(rules::decode_open_payload(&[1, 129, b'a']).is_none());
+        let mut extra = rules::encode_open_payload("crafting_on_a_stick:loom").unwrap();
+        extra.push(0);
+        assert!(rules::decode_open_payload(&extra).is_none());
+    }
+
+    #[test]
+    fn anvil_damage_plan_uses_state_rng_and_respects_creative() {
+        let state = State::default();
+        let inv = ["crafting_on_a_stick:anvil", "crafting_on_a_stick:chipped_anvil"];
+        let mut damaged = 0usize;
+        for _ in 0..2000 {
+            let roll = state.next_anvil_roll(777);
+            match rules::anvil_damage_plan(&inv, false, roll) {
+                AnvilDamageOutcome::Degraded { slot, new_item_id } => {
+                    assert_eq!(slot, 1);
+                    assert_eq!(new_item_id, "crafting_on_a_stick:damaged_anvil");
+                    damaged += 1;
+                }
+                AnvilDamageOutcome::NoDamage => {}
+                other => panic!("unexpected outcome: {other:?}"),
+            }
+            assert_eq!(
+                rules::anvil_damage_plan(&inv, true, roll),
+                AnvilDamageOutcome::NoDamage
+            );
+        }
+        assert!(damaged > 160 && damaged < 320, "unexpected damage count: {damaged}");
     }
 }

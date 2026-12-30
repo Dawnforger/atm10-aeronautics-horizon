@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/cyan_mega_constructor"
+        "recipes": "cabletiers:coloring/cyan_mega_constructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

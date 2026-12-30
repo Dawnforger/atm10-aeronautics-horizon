@@ -79,6 +79,17 @@ impl SharedState {
                 .unwrap_or_else(|| BlockStateEntry::Gyroscope(rules::GyroscopeState::default()))
         });
     }
+
+    /// Lazy-track an Aeroworks block placed via `/setblock` (which skips `on_place`).
+    fn ensure_entry_from_world(&self, host: &dyn ServerHost, dim: &str, pos: [i32; 3]) {
+        if let Some(level) = host.level(dim).or_else(|| host.level(host.dimension())) {
+            if let Some(b) = game::block_name(host, level.block(host, pos)) {
+                if rules::is_aeroworks_block(b) {
+                    self.ensure_entry(dim, pos, b);
+                }
+            }
+        }
+    }
 }
 
 /// Which block-entity family an `AeroworksBlockPart` is attached to.
@@ -659,13 +670,7 @@ impl Aeroworks {
             }
             ["aeroworks", "inspect"] => {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
-                if let Some(level) = host.level(&dim) {
-                    if let Some(b) = game::block_name(&*host, level.block(&*host, pos)) {
-                        if rules::is_aeroworks_block(b) {
-                            self.state.ensure_entry(&dim, pos, b);
-                        }
-                    }
-                }
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                 match ws.blocks.get(&(dim, pos)) {
                     Some(entry) => Some(game::format_block_status(entry, &ws.config)),
@@ -675,6 +680,7 @@ impl Aeroworks {
             ["aeroworks", "gyro"] => {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
                 let rpm = int_arg("rpm")?.clamp(-4096, 4096) as f32;
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let msg = {
                     let mut ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                     let cfg = ws.config;
@@ -698,6 +704,7 @@ impl Aeroworks {
             ["aeroworks", "servo"] => {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
                 let angle = int_arg("angle")?;
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let msg = {
                     let mut ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                     let cfg = ws.config;
@@ -719,6 +726,7 @@ impl Aeroworks {
             ["aeroworks", "servo_rpm"] => {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
                 let rpm = int_arg("rpm")?.clamp(-256, 256) as f32;
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let ws_msg = {
                     let mut ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                     let cfg = ws.config;
@@ -739,6 +747,7 @@ impl Aeroworks {
             ["aeroworks", "servo_signal"] => {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
                 let strength = int_arg("strength")?.clamp(0, 15) as u8;
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let msg = {
                     let mut ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                     let cfg = ws.config;
@@ -760,6 +769,7 @@ impl Aeroworks {
             ["aeroworks", "mount"] => {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
                 let module = str_arg("module")?;
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let msg = {
                     let mut ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                     let cfg = ws.config;
@@ -780,6 +790,7 @@ impl Aeroworks {
             ["aeroworks", "unmount"] => {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
                 let socket = int_arg("socket")?.max(0) as usize;
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let msg = {
                     let mut ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                     let cfg = ws.config;
@@ -802,6 +813,7 @@ impl Aeroworks {
                 let pos = [int_arg("x")?, int_arg("y")?, int_arg("z")?];
                 let socket = int_arg("socket")?.max(0) as usize;
                 let value = int_arg("value")?.clamp(-15, 15) as i8;
+                self.state.ensure_entry_from_world(host, &dim, pos);
                 let msg = {
                     let mut ws = self.state.world.lock().unwrap_or_else(|e| e.into_inner());
                     let cfg = ws.config;

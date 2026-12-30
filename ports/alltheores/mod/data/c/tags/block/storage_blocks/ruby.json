@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:ruby_block",
-      "required": false
-    }
+    "alltheores:ruby_block"
   ]
 }

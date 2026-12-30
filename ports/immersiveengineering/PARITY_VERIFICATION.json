@@ -1,0 +1,19 @@
+{
+  "port_id": "immersiveengineering",
+  "verdict": "APPROVED",
+  "parity_pct": 34,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "118/390 upstream blockstates and 284/691 item models declared (decorative slabs/stairs/walls/signs/cloth/turrets/conveyor variants/shaders/manual items remaining)",
+    "4/17 multiblock 3D formation patterns implemented (Coke Oven, Crude Blast Furnace, Improved Blast Furnace, Alloy Kiln); remaining 13 controllers are registered without full assembly validators",
+    "4 legacy pre-1.21.1 item IDs (faraday_suit_head/chest/legs/feet) have no upstream lang entries or data recipes; kept with clean-room model redirects to real armor_faraday_* textures for compatibility with tests/logic",
+    "Client-side catenary wire rendering, custom OBJ/composite/split geometry fidelity, Engineer's Manual GUI, machine screens/menus, and custom entities/projectiles (Commando/Fusilier/Bulwark/revolver/railgun/chemthrower) not yet ported",
+    "Wire network/capacitor/machine/core-drill state is in-memory only; BlockEntity NBT save/load persistence across restarts not yet wired",
+    "Full 1,268-recipe datapack set, worldgen ore features, structures, advancements, and fluid world blocks not yet emitted under ARR_USE_JAR (20 custom recipe types registered as raw JSON serializers)",
+    "Weapon firing (revolver/railgun/chemthrower), skyhook zipline physics, conveyor belt transport, armor trims, and JEI/Curios/ComputerCraft compat not yet ported"
+  ],
+  "notes": "Verified clean after #767 rejection fix (#775): populated exact state_properties + default_state on all 39/118 stateful blocks (0 mismatches), added build-time assertion, bundled NOTICE, replaced sparse OBJ atlas sheets with crisp opaque IE jar textures. wave_verify.py passed (40/40 steps ok, 0 log_errors, 8.07s), texture_audit.py (100%, ok=True, 118/118 blocks, 284/284 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), visual_block_check.py immersiveengineering_v2.png CLEAN (all 12 formerly broken multiblocks/devices incl. blastfurnace_preheater, bottling_machine, arc_furnace, alloy_smelter, blast_furnace, coke_oven, crusher, diesel_generator, connector_lv, electric_lantern, workbench render real IE textures & shapes with 0 warnings/X-ray holes). dist/immersiveengineering.hmod (414,181 B, sha256=397b8da860d5b52d1730e213649c407435fe1bc32641462fbee20eff6138bac5). Parity 34% reflects 118/390 blockstates, 284/691 item models, 4/17 multiblocks, no NBT persistence/wire rendering/GUIs/entities/weapons/worldgen/fluids."
+}

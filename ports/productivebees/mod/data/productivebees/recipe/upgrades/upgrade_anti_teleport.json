@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CBC",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:chorus_fruit",
+    "B": "productivebees:upgrade_base"
+  },
+  "result": {
+    "id": "productivebees:upgrade_anti_teleport"
+  }
+}

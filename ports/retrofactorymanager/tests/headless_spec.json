@@ -66,7 +66,55 @@
     },
     {
       "action": "assert_message",
-      "contains": "EVERY 20 TICKS DO"
+      "contains": "INPUT FROM raw_ore\n    OUTPUT TO furnace"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm nodes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#1 Timer"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm edges"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#1 (ExecOut) -> #2"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm rename smelter_v2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Renamed blueprint to 'smelter_v2'"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm disconnect 2 exec"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Disconnected #2"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm undo"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Undone (3 nodes"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm remove 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed node #3 (Output)"
     },
     {
       "action": "command",

@@ -1,0 +1,112 @@
+{
+  "port_id": "sophisticatedstorage",
+  "pkg_id": "sophisticatedstorage",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "c",
+    "sophisticatedstorage"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 315,
+  "blocks": {
+    "total": 59,
+    "blockstates_present": 59,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 138,
+    "item_defs_present": 138,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 128,
+    "samples": [
+      {
+        "path": "assets/sophisticatedstorage/models/item/spruce_storage_connector.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/cherry_storage_connector.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/storage_input.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/bamboo_storage_connector.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/birch_storage_connector.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/acacia_storage_connector.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/crimson_storage_connector.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/storage_io.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/storage_link.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/storage_output.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/oak_storage_connector.json",
+        "loader": "sophisticatedstorage:simple_material"
+      },
+      {
+        "path": "assets/sophisticatedstorage/models/item/controller.json",
+        "loader": "sophisticatedstorage:simple_material"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/sophisticatedstorage/lang/en_us.json",
+      "mod:assets/sophisticatedstorage/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

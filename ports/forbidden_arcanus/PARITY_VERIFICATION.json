@@ -1,0 +1,23 @@
+{
+  "port_id": "forbidden_arcanus",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom GUIs/screens (HephaestusForgeScreen, ClibanoScreen, ResearchScreen/Forbiddenomicon constellation UI) not yet ported; interactions use right-click slot handling and chat status readouts.",
+    "Custom entities & projectiles (DarkTrader, LostSoul, AurealMissile, BoomArrow, DracoArcanusArrow, EnergyBall, CrimsonLightningBolt, custom boats) not yet implemented.",
+    "Custom block entity renderers (spinning pedestal items, Hephaestus Forge magic circle animation, Essence Utrem Jar liquid level, Black Hole shader vortex) and 6 custom shaders/12 particles require client renderer hooks.",
+    "Quantum Catcher live entity capture via EntityInteractEvent lacks clicking-player UUID in Horizon 0342a42 EntityInteractEvent; release from COMP_STORED_ENTITY is implemented on right_click_block.",
+    "Demolishing modifier (3x3 area mining) cannot run in BreakBlockEvent because Horizon 0342a42 BreakBlockEvent omits acting player UUID and hit face.",
+    "Aureal Bottle recipe simplifies neoforge:components potion filter (strong_regeneration) to base minecraft:potion for Horizon 26.4.1 JSON compatibility.",
+    "Custom worldgen/features (BigFungyss, Nipa, ore placement) and NeoForge global loot modifiers/entity loot additions are not yet wired.",
+    "Eternal modifier keeps main hand, offhand, and all 4 armor slots at 0 damage on player_tick_post rather than stripping minecraft:damage/max_damage components on smithing.",
+    "Arcane Crystal Obelisk renders single lower model (template amethyst_block has no part property); Clibano multiblock parts render base off-state models (template polished_deepslate has no custom facing/mirrored/type props); Obsidian Skulls render clean-room 8x8x8 cube models.",
+    "Custom Clibano combustion recipes (15) run via server-side Clibano multiblock state machine rather than vanilla furnace recipe book; combine_aureal_tank and all 6 apply_modifier smithing recipes run via prepare_item_craft_result and prepare_smithing_result hooks.",
+    "6 benign pre-pack early-pass warnings for nested block/obsidian_skull/* sprites even though all 373 sprites are listed in assets/minecraft/atlases/blocks.json (visual check confirmed obsidian_skull renders real dark obsidian texture, 0 checkerboards, 0 texture warnings in GUI)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 146 declared blocks, 113 non-block items / 241 item defs, 139 loot tables, 168 recipes, 77 tags, 168 advancements). Verified dist/forbidden_arcanus.hmod (343,216 B, SHA-256 2417ba1e..., texture_audit 100% ok=True, STATIC_OK #485). Live wave_verify.py passed 46/46 steps in 5.19s (fails=0; only 6 benign pre-pack obsidian_skull warnings). Visual check PASS 12/12 sampled blocks in forbidden_arcanus_blocks.png (darkstone, arcane_crystal_block, hephaestus_forge_tier_1, clibano_core, arcane_crystal_obelisk, polished_darkstone, deorum_lantern, magical_farmland, edelwood_log, desk, obsidian_skull, essence_utrem_jar), 0 checkerboards, 0 texture warnings."
+}

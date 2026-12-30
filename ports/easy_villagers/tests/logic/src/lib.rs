@@ -301,4 +301,138 @@ mod tests {
         assert_eq!(iv.used_slots(), 1);
         assert_eq!(iv.used_armor_slots(), 1);
     }
+
+    #[test]
+    fn all_professions_trade_in_emeralds_never_emerald_blocks() {
+        let profs = [
+            "minecraft:farmer",
+            "minecraft:librarian",
+            "minecraft:fletcher",
+            "minecraft:armorer",
+            "minecraft:toolsmith",
+            "minecraft:weaponsmith",
+            "minecraft:cleric",
+            "minecraft:butcher",
+            "minecraft:fisherman",
+            "minecraft:cartographer",
+            "minecraft:leatherworker",
+            "minecraft:mason",
+            "minecraft:shepherd",
+        ];
+        for prof in profs {
+            let offers = trades_for(prof, 42);
+            assert_eq!(offers.len(), 2, "expected 2 offers for {prof}");
+            for o in offers {
+                assert_ne!(o.buy_item, "minecraft:emerald_block", "{prof} buy used emerald_block");
+                assert_ne!(o.sell_item, "minecraft:emerald_block", "{prof} sell used emerald_block");
+                assert!(
+                    o.buy_item == "minecraft:emerald" || o.sell_item == "minecraft:emerald",
+                    "{prof} offer missing emerald currency: {o:?}"
+                );
+            }
+        }
+        assert!(trades_for("minecraft:none", 1).is_empty());
+        assert!(trades_for("minecraft:nitwit", 1).is_empty());
+    }
+
+    #[test]
+    fn all_vanilla_workstations_map_to_professions() {
+        let expected = [
+            ("minecraft:lectern", "minecraft:librarian"),
+            ("minecraft:blast_furnace", "minecraft:armorer"),
+            ("minecraft:smoker", "minecraft:butcher"),
+            ("minecraft:cartography_table", "minecraft:cartographer"),
+            ("minecraft:brewing_stand", "minecraft:cleric"),
+            ("minecraft:composter", "minecraft:farmer"),
+            ("minecraft:barrel", "minecraft:fisherman"),
+            ("minecraft:fletching_table", "minecraft:fletcher"),
+            ("minecraft:cauldron", "minecraft:leatherworker"),
+            ("minecraft:water_cauldron", "minecraft:leatherworker"),
+            ("minecraft:stonecutter", "minecraft:mason"),
+            ("minecraft:loom", "minecraft:shepherd"),
+            ("minecraft:smithing_table", "minecraft:toolsmith"),
+            ("minecraft:grindstone", "minecraft:weaponsmith"),
+        ];
+        for (ws, prof) in expected {
+            assert_eq!(workstation_profession(ws), Some(prof), "mismatch for {ws}");
+        }
+        assert_eq!(workstation_profession("minecraft:cobblestone"), None);
+    }
+
+    #[test]
+    fn auto_trader_exhausts_and_restocks() {
+        let cfg = Config {
+            auto_trader_min_restock_time: 20,
+            auto_trader_max_restock_time: 22,
+            auto_trader_cooldown: 1,
+            ..Config::default()
+        };
+        let mut auto = AutoTraderState::default();
+        assert!(auto.trader.set_workstation("minecraft:fletching_table"));
+        assert!(auto.trader.insert_villager(VillagerInfo::adult("none")).is_none());
+        let max_uses = auto.trader.offers[0].max_uses;
+        let mut rng = Rng::new(7);
+        for t in 1..=max_uses as u64 {
+            assert_eq!(
+                insert_stack(&mut auto.input, "minecraft:stick", 32, AutoTraderState::MAX_INPUT_SLOTS),
+                0
+            );
+            assert_eq!(
+                auto.tick(t, &cfg, &mut rng),
+                ChamberEvent::Traded { sold: "minecraft:emerald".into(), count: 1 }
+            );
+        }
+        assert!(auto.trader.offers[0].is_exhausted());
+        let mut restocked = false;
+        for t in (max_uses as u64 + 1)..=(max_uses as u64 + 30) {
+            if auto.tick(t, &cfg, &mut rng) == ChamberEvent::Restocked {
+                restocked = true;
+                break;
+            }
+        }
+        assert!(restocked);
+        assert!(!auto.trader.offers[0].is_exhausted());
+    }
+
+    #[test]
+    fn stack_helpers_respect_capacity_and_consume_atomically() {
+        let mut slots = Vec::new();
+        assert_eq!(insert_stack(&mut slots, "minecraft:bread", 64, 2), 0);
+        assert_eq!(insert_stack(&mut slots, "minecraft:bread", 80, 2), 16);
+        assert_eq!(count_item(&slots, "minecraft:bread"), 128);
+        assert!(!can_fit(&slots, "minecraft:bread", 1, 2));
+        assert!(!consume_item(&mut slots, "minecraft:bread", 200));
+        assert_eq!(count_item(&slots, "minecraft:bread"), 128);
+        assert!(consume_item(&mut slots, "minecraft:bread", 64));
+        assert_eq!(count_item(&slots, "minecraft:bread"), 64);
+        assert!(can_fit(&slots, "minecraft:bread", 64, 2));
+    }
+
+    #[test]
+    fn farmer_supports_all_four_crops_and_breeder_caps_output() {
+        let cfg = Config { farm_speed: 1, ..Config::default() };
+        let mut rng = Rng::new(99);
+        for (item, expected_crop) in [
+            ("minecraft:carrot", "minecraft:carrot"),
+            ("minecraft:potato", "minecraft:potato"),
+            ("minecraft:beetroot_seeds", "minecraft:beetroot"),
+        ] {
+            let mut f = FarmerState::default();
+            f.villager = Some(VillagerInfo::adult("farmer"));
+            f.set_crop(CropKind::from_item(item).unwrap());
+            for step in 1..=12 {
+                let _ = f.tick(step * 20, &cfg, &mut rng);
+            }
+            assert!(count_item(&f.output, expected_crop) >= 1, "expected {expected_crop}");
+        }
+
+        let mut b = BreederState::default();
+        b.insert_villager(VillagerInfo::adult("farmer"));
+        b.insert_villager(VillagerInfo::adult("cleric"));
+        for _ in 0..BreederState::MAX_OUTPUT_BABIES {
+            b.output_babies.push(VillagerInfo::baby());
+        }
+        insert_stack(&mut b.food, "minecraft:bread", 24, BreederState::MAX_FOOD_SLOTS);
+        assert!(!b.can_breed());
+    }
 }

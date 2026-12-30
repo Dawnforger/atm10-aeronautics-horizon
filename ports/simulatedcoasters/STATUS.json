@@ -3,9 +3,9 @@
   "pkg_id": "simulatedcoasters",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 28,
-  "tests_summary": "logic: 9 passed, 0 failed; FakeHost: 6 passed, 0 failed; content: 5 blocks, 6 items, 5 recipes (4 vanilla fallback + 1 verbatim), 89 assets; cargo-horizon-mod build+check OK (127173 bytes, portable nightly)",
+  "status": "approved",
+  "parity_pct": 36,
+  "tests_summary": "10/10 logic + 7/7 FakeHost SDK tests; 52/52 live headless steps passed (log_errors=[]); visual check 5/5 clean (texture_warnings=[]); tex=100% ok=True arr=0; NOTICE bundled",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/simulatedcoasters.hmod",
   "gaps": [

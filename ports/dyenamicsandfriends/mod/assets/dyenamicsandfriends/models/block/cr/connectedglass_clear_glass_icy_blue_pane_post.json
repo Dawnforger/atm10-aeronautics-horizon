@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_post",
+  "textures": {
+    "pane": "dyenamicsandfriends:block/cr_cg_clear_icy_blue",
+    "edge": "dyenamicsandfriends:block/cr_cg_clear_icy_blue"
+  }
+}

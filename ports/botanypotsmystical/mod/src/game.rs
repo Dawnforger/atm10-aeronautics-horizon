@@ -18,14 +18,19 @@ pub fn failure(host: &mut dyn ServerHost, line: impl Into<String>) {
 /// Always supplies `tags/botanypots:item/soil/dirt` so Mystical Agriculture farmlands join
 /// BotanyPots' dirt soil tag without declaring ownership of the `botanypots` namespace
 /// (which would clash with `botanypots` under Horizon's namespace collision fence).
-/// When `botanypots` is loaded, also supplies the 12 `botanypots:block_derived_soil` recipes
-/// for MA farmlands and Mystical Agradditions cruxes.
-pub fn build_data_pack_overlays(include_soil_recipes: bool) -> Vec<(String, Vec<u8>)> {
+/// When `mystical_agriculture_loaded` is `false`, every farmland entry is marked optional
+/// (`"required": false`) so Horizon's tag loader does not emit missing-reference errors
+/// while `mysticalagriculture` is unported. When `include_soil_recipes` is `true`, also
+/// supplies the 12 `botanypots:block_derived_soil` recipes for MA farmlands and cruxes.
+pub fn build_data_pack_overlays_for(
+    include_soil_recipes: bool,
+    mystical_agriculture_loaded: bool,
+) -> Vec<(String, Vec<u8>)> {
     let mut files = Vec::new();
 
     let tag_entries: Vec<(&str, bool)> = data_catalog::DIRT_SOIL_TAG_ENTRIES
         .iter()
-        .map(|e| (e.id, e.required))
+        .map(|e| (e.id, e.required && mystical_agriculture_loaded))
         .collect();
     let tag_json = rules::build_dirt_tag_json(&tag_entries);
     files.push(("tags/botanypots:item/soil/dirt".to_owned(), tag_json.into_bytes()));
@@ -39,6 +44,12 @@ pub fn build_data_pack_overlays(include_soil_recipes: bool) -> Vec<(String, Vec<
     }
 
     files
+}
+
+/// Collect overlays assuming `mysticalagriculture` is loaded (exact upstream `required` flags).
+#[allow(dead_code)] // Kept for compatibility with callers/tests exercising full upstream tag flags.
+pub fn build_data_pack_overlays(include_soil_recipes: bool) -> Vec<(String, Vec<u8>)> {
+    build_data_pack_overlays_for(include_soil_recipes, true)
 }
 
 /// Look up a `JarCropEntry` by `crop_id` (case-sensitive exact match).

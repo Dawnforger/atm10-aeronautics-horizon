@@ -233,5 +233,9 @@
   "tooltip.ars_additions.water_breathing_charm": "Enables you to breath underwater",
   "tooltip.ars_additions.wayfinder.distance": "%s blocks away",
   "tooltip.ars_additions.wither_protection_charm": "Prevents you from being afflicted with Wither",
-  "tooltip.ars_additions.wixie_cauldron.storage": "Output storage bound"
+  "tooltip.ars_additions.wixie_cauldron.storage": "Output storage bound",
+  "itemGroup.ars_additions.general": "Ars Additions",
+  "item.ars_additions.glyph_mark": "Glyph of Mark",
+  "item.ars_additions.glyph_recall": "Glyph of Recall",
+  "item.ars_additions.glyph_retaliate": "Glyph of Retaliate"
 }

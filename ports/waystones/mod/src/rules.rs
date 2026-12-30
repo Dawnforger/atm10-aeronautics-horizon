@@ -135,6 +135,19 @@ pub fn strip_mod_prefix(id: &str) -> &str {
     id.strip_prefix("waystones:").unwrap_or(id)
 }
 
+/// True if this block occupies two vertical block spaces (`half=lower` + `half=upper`).
+pub fn is_two_block(block_id: &str) -> bool {
+    matches!(
+        WaystoneKind::from_block_id(block_id),
+        Some(
+            WaystoneKind::Waystone
+                | WaystoneKind::Sharestone(_)
+                | WaystoneKind::Portstone(_)
+                | WaystoneKind::WarpPortal
+        )
+    )
+}
+
 /// All 16 vanilla dye colors.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum DyeColor {
@@ -1098,6 +1111,15 @@ impl WaystoneRegistry {
         Ok(())
     }
 
+    /// Return all warp plate positions currently linked to `target_id`.
+    pub fn linked_plates_targeting(&self, target_id: u64) -> Vec<GlobalPos> {
+        self.waystones
+            .values()
+            .filter(|w| w.kind == WaystoneKind::WarpPlate && w.linked_target == Some(target_id))
+            .map(|w| w.pos.clone())
+            .collect()
+    }
+
     /// Deterministic std-only serialization (one record per line, tab-escaped).
     pub fn to_save_string(&self) -> String {
         let mut lines = Vec::new();
@@ -1141,6 +1163,28 @@ impl WaystoneRegistry {
                 .collect::<Vec<_>>()
                 .join(",");
             lines.push(format!("P\t{uuid:032x}\t{act}\t{last}\t{partner}\t{cds}"));
+            if pd.bound_scroll_target.is_some() || pd.attuned_shard_target.is_some() {
+                let bound = pd
+                    .bound_scroll_target
+                    .map(|id| id.to_string())
+                    .unwrap_or_else(|| "-".into());
+                let (att_id, att_uses) = match pd.attuned_shard_target {
+                    Some((id, Some(uses))) => (id.to_string(), uses.to_string()),
+                    Some((id, None)) => (id.to_string(), "-".into()),
+                    None => ("-".into(), "-".into()),
+                };
+                lines.push(format!("B\t{uuid:032x}\t{bound}\t{att_id}\t{att_uses}"));
+            }
+            for (gname, ids) in &pd.groups {
+                if !ids.is_empty() {
+                    let list = ids
+                        .iter()
+                        .map(|id| id.to_string())
+                        .collect::<Vec<_>>()
+                        .join(",");
+                    lines.push(format!("G\t{uuid:032x}\t{}\t{list}", escape_field(gname)));
+                }
+            }
         }
         lines.join("\n") + "\n"
     }
@@ -1225,6 +1269,34 @@ impl WaystoneRegistry {
                     }
                     reg.players.insert(uuid, pd);
                 }
+                Some("B") if cols.len() >= 5 => {
+                    let Ok(uuid) = u128::from_str_radix(cols[1], 16) else {
+                        continue;
+                    };
+                    let pd = reg.players.entry(uuid).or_default();
+                    pd.bound_scroll_target = (cols[2] != "-")
+                        .then(|| cols[2].parse::<u64>().ok())
+                        .flatten();
+                    let att_id = (cols[3] != "-")
+                        .then(|| cols[3].parse::<u64>().ok())
+                        .flatten();
+                    let att_uses = (cols[4] != "-")
+                        .then(|| cols[4].parse::<i32>().ok())
+                        .flatten();
+                    pd.attuned_shard_target = att_id.map(|id| (id, att_uses));
+                }
+                Some("G") if cols.len() >= 4 => {
+                    let Ok(uuid) = u128::from_str_radix(cols[1], 16) else {
+                        continue;
+                    };
+                    let gname = unescape_field(cols[2]);
+                    let pd = reg.players.entry(uuid).or_default();
+                    for tok in cols[3].split(',') {
+                        if let Ok(id) = tok.parse::<u64>() {
+                            pd.add_to_group(&gname, id);
+                        }
+                    }
+                }
                 _ => {}
             }
         }
@@ -1290,6 +1362,25 @@ pub fn find_memorial_placement(
         }
     }
     best.map(|(p, _)| p)
+}
+
+/// Find a nearby open two-block-tall position for spawning a temporary Warp Portal
+/// without overwriting solid blocks. Checks horizontal cardinal offsets first, then diagonals.
+pub fn find_portal_placement(
+    origin: [i32; 3],
+    mut is_open: impl FnMut([i32; 3]) -> bool,
+) -> Option<[i32; 3]> {
+    const OFFSETS: [[i32; 2]; 8] = [
+        [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1],
+    ];
+    for [dx, dz] in OFFSETS {
+        let lower = [origin[0] + dx, origin[1], origin[2] + dz];
+        let upper = [lower[0], lower[1] + 1, lower[2]];
+        if is_open(lower) && is_open(upper) {
+            return Some(lower);
+        }
+    }
+    None
 }
 
 /// Convert a positive integer to Roman numerals (used for duplicate waystone name disambiguation).

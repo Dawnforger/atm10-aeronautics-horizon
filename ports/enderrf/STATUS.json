@@ -3,15 +3,15 @@
   "pkg_id": "enderrf",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 82,
-  "tests_summary": "10/10 logic unit tests + 6/6 FakeHost SDK tests passed; content build + native .so + cargo-horizon-mod check passed (0 warnings)",
+  "status": "approved",
+  "parity_pct": 85,
+  "tests_summary": "12/12 logic, 10/10 FakeHost, 42/42 headless (5.51s, 0 log errors), visual_block_check PASS (2/2 crisp 12-element tanks, 0 warnings), texture_audit 100%, MIT NOTICE preserved, dist/enderrf.hmod 68,468 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/enderrf.hmod",
   "gaps": [
-    "Custom CodeChickenLib/OBJ dynamic renderers (animated dial angle, live colored wool frequency buttons, energy/chemical level fill) replaced with static Horizon 26.4.1 tank models derived from upstream MIT textures",
+    "Custom CodeChickenLib/OBJ dynamic renderers (animated dial angle, live colored wool frequency buttons, energy/chemical level fill) replaced with static multi-element Horizon 26.4.1 tank models derived from real upstream MIT texture crops",
     "Mekanism Capabilities.CHEMICAL / IChemicalHandler absent in Horizon 0342a42; Ender Flask exposes clean-room enderrf:chemical capability instead, and ender_flask.json recipe skipped due to missing c:ingots/osmium tag",
     "Horizon 0342a42 lacks a world SavedData hook for global frequency buffers; EnderNetwork text codec exists in rules.rs for future save integration, while per-block state (rot, ir, output_mode, freq, owner) persists in block-entity NBT",
-    "Upstream enderstorage:create_recipe serializer normalized to minecraft:crafting_shaped for ender_battery (defaults placed frequency to white/white/white)"
+    "Upstream enderstorage:create_recipe serializer normalized to minecraft:crafting_shaped with #minecraft:wool for ender_battery (defaults placed frequency to white/white/white)"
   ]
 }

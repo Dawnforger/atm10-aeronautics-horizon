@@ -1,6 +1,6 @@
 {
   "mod_id": "connectedglass",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-0942c09a7f58/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -33,90 +33,185 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 2 [block.connectedglass.scratched_glass_cyan] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "5:assert_inventory",
       "ok": true,
-      "detail": "connectedglass:tinted_borderless_glass_blue count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"connec"
+      "detail": "connectedglass:scratched_glass_cyan count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"connec"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_block",
+      "step": "7:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"connectedglass:borderless_glass\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"connectedglass:borderless_glass\"}"
+      "detail": "connectedglass:tinted_borderless_glass_blue count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"connec"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "9:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"connectedglass:clear_glass_red_pane\",\"loaded\":true,\"pos\":[1,70,0],\"state\":\"connectedglass:clear_glass_red_pane[east=false,north=false,south=false,waterlogged=false,west=true]\"}"
+      "detail": "{\"block\":\"connectedglass:borderless_glass\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"connectedglass:borderless_glass\"}"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "11:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"connectedglass:tinted_borderless_glass_blue\",\"loaded\":true,\"pos\":[2,70,0],\"state\":\"connectedglass:tinted_borderless_glass_blue\"}"
+      "detail": "{\"block\":\"connectedglass:borderless_glass\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"connectedglass:borderless_glass\"}"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Connected Glass: 4 types, 119 blocks (68 full, 51 panes, 17 tinted, 112 beacon-tinting)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 1\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "13:assert_block",
       "ok": true,
-      "detail": "needle='119 blocks' matched=True seen=['Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+      "detail": "{\"block\":\"connectedglass:scratched_glass_cyan\",\"loaded\":true,\"pos\":[0,100,1],\"state\":\"connectedglass:scratched_glass_cyan\"}"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Connected Glass types: borderless_glass (34), clear_glass (34), scratched_glass (34), tinted_borderless_glass (17)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 1\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_message",
+      "step": "15:command",
       "ok": true,
-      "detail": "needle='borderless_glass (34)' matched=True seen=['Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 1\"],\"ok\":true}"
     },
     {
-      "step": "16:command",
+      "step": "16:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"connectedglass:clear_glass_red_pane (Clear Red Stained Glass Pane): template=minecraft:red_stained_glass_pane, tinted=false, light_block=0, silk_touch=true, beacon=#B02E26, next_2x2=connectedglass:scratched_glass_red_pane\"],\"ok\":true}"
+      "detail": "{\"block\":\"connectedglass:scratched_glass_cyan_pane\",\"loaded\":true,\"pos\":[1,100,1],\"state\":\"connectedglass:scratched_glass_cyan_pane[east=true,north=true,south=false,waterlogged=false,west=true]\"}"
     },
     {
-      "step": "17:assert_message",
+      "step": "17:assert_block",
       "ok": true,
-      "detail": "needle='#B02E26' matched=True seen=['Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+      "detail": "{\"block\":\"connectedglass:clear_glass_red_pane\",\"loaded\":true,\"pos\":[2,100,1],\"state\":\"connectedglass:clear_glass_red_pane[east=false,north=false,south=false,waterlogged=false,west=true]\"}"
     },
     {
       "step": "18:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 4, 69, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "19:command",
+      "step": "19:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 4, 70, 0\"],\"ok\":true}"
+      "detail": "{\"block\":\"connectedglass:tinted_borderless_glass_blue\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"connectedglass:tinted_borderless_glass_blue\"}"
     },
     {
-      "step": "20:assert_block",
+      "step": "20:command",
       "ok": true,
-      "detail": "{\"block\":\"connectedglass:borderless_glass_red\",\"loaded\":true,\"pos\":[4,70,0],\"state\":\"connectedglass:borderless_glass_red\"}"
+      "detail": "{\"chat\":[\"Changed the block at 5, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"connectedglass:borderless_glass_red\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"connectedglass:borderless_glass_red\"}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"connectedglass:tinted_borderless_glass_blue\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"connectedglass:tinted_borderless_glass_blue\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"connectedglass:tinted_borderless_glass\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"connectedglass:tinted_borderless_glass\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.connectedglass.tinted_borderless_glass] from loot table connectedglass:blocks/tinted_borderless_glass\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "connectedglass:tinted_borderless_glass count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"connec"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Connected Glass: 4 types, 119 blocks (68 full, 51 panes, 17 tinted, 112 beacon-tinting)\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='119 blocks' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.scratched_glass_cyan] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Connected Glass types: borderless_glass (34), clear_glass (34), scratched_glass (34), tinted_borderless_glass (17)\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='borderless_glass (34)' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.scratched_glass_cyan] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"connectedglass:clear_glass_red_pane (Clear Red Stained Glass Pane): template=minecraft:red_stained_glass_pane, tinted=false, light_block=0, silk_touch=true, beacon=#B02E26, next_2x2=connectedglass:scratched_glass_red_pane\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='#B02E26' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.scratched_glass_cyan] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"connectedglass:tinted_borderless_glass_blue (Connecting Tinted Blue Stained Glass): template=minecraft:tinted_glass, tinted=true, light_block=15, silk_touch=false, beacon=#3C44AA, next_2x2=minecraft:tinted_glass\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='light_block=15' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.scratched_glass_cyan] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Connected Glass: unknown block 'connectedglass:nope'\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='unknown block' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.scratched_glass_cyan] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/40a5d706790f8be5\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.19s\nload pack tables: 5.44s\nload items: 5.87s\nHorizon: resources loaded in 6.0s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-connectedglass-935597-41650.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=50f839 defaults=d9b571 recipes=b92638\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 741.885509ms\nHorizon: live features ready in 908.725589ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=c9cc6c defaults=800b20 recipes=7c4885\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
-  "elapsed_s": 12.98
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/7ff85e947e07e487\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4716 images in 4525 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.47s\nload pack tables: 0.57s\nload items: 0.72s\nHorizon: resources loaded in 0.8s; 39540 block states, 1832 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-connectedglass-189548-85362.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 128.942025ms\nHorizon: network recipes key: mods=b9820c features=bca119 packs=3137fe resources=18d97f defaults=05b008 recipes=d78bb6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 167.767722ms\nHorizon: network recipes key: mods=3d0202 features=23b606 packs=538b26 resources=410862 defaults=b7c5e8 recipes=2d9313\nHorizon: the network recipes are built (746 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 8.82
 }

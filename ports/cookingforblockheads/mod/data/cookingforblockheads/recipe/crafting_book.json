@@ -7,7 +7,7 @@
     " D "
   ],
   "key": {
-    "D": "minecraft:diamond",
+    "D": "minecraft:diamond_block",
     "C": "minecraft:crafting_table",
     "B": "cookingforblockheads:recipe_book"
   },

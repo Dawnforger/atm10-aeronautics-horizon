@@ -10,7 +10,7 @@ use game::lock;
 use mod_api::*;
 use rules::{
     Dir, FilterRule, PipeData, PipeKind, Upgrade, FILTER_DESTINATION_TOOL, PIPE_BLOCKS,
-    UPGRADE_ITEMS, WRENCH,
+    UPGRADE_ITEMS,
 };
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -85,13 +85,15 @@ impl BlockPart for PipeBlockPart {
 
         let mut data = load_or_init_pipe(&self.0, host, level, &dim, pos, &block_id);
 
-        if held_id == WRENCH {
+        if game::is_wrench_item(host, stack.item(), &held_id) {
             let neighbor_pos = face.step(pos);
             let neighbor_block = game::block_id_at(host, level, neighbor_pos);
-            let same_pipe = neighbor_block.as_deref() == Some(block_id.as_str());
+            let connects_pipe = neighbor_block
+                .as_deref()
+                .is_some_and(|nb| rules::PipeKind::blocks_can_connect(&block_id, nb));
             if let Some(tr) = rules::wrench_transition(
                 sneaking,
-                same_pipe,
+                connects_pipe,
                 data.extracting[face.index()],
                 data.disconnected[face.index()],
             ) {
@@ -99,6 +101,27 @@ impl BlockPart for PipeBlockPart {
                 data.disconnected[face.index()] = tr.disconnected;
                 save_pipe_state(&self.0, host, level, &dim, pos, &block_id, &data);
                 refresh_pipe_properties(host, level, pos, &block_id, &data);
+                if connects_pipe {
+                    if let Some(nb_id) = neighbor_block {
+                        let mut nb_data =
+                            load_or_init_pipe(&self.0, host, level, &dim, neighbor_pos, &nb_id);
+                        let opp = face.opposite();
+                        nb_data.disconnected[opp.index()] = tr.disconnected;
+                        if tr.disconnected {
+                            nb_data.extracting[opp.index()] = false;
+                        }
+                        save_pipe_state(
+                            &self.0,
+                            host,
+                            level,
+                            &dim,
+                            neighbor_pos,
+                            &nb_id,
+                            &nb_data,
+                        );
+                        refresh_pipe_properties(host, level, neighbor_pos, &nb_id, &nb_data);
+                    }
+                }
                 let label = if tr.extracting {
                     "extracting"
                 } else if tr.disconnected {
@@ -118,11 +141,12 @@ impl BlockPart for PipeBlockPart {
 
         if let Some(new_upg) = Upgrade::from_item_id(&held_id) {
             let old = data.upgrade.replace(new_upg);
+            game::consume_item_if_survival(host, player_id, event.click.hand, stack);
             save_pipe_state(&self.0, host, level, &dim, pos, &block_id, &data);
             refresh_pipe_properties(host, level, pos, &block_id, &data);
             if let Some(prev) = old {
                 if let Some(prev_stack) = game::make_stack(host, prev.item_id(), 1) {
-                    let _ = game::give_player(host, player_id, prev_stack);
+                    let _ = game::give_or_drop_player(host, level, pos, player_id, prev_stack);
                 }
             }
             game::tell(
@@ -166,7 +190,12 @@ impl BlockPart for PipeBlockPart {
                 }
                 return Some(InteractionResult::Success);
             }
-            return None;
+            game::tell(
+                host,
+                player_id,
+                "[Pipez] No destination stored yet. Right-click a block face first.",
+            );
+            return Some(InteractionResult::Success);
         }
 
         None
@@ -362,7 +391,7 @@ impl BlockEntityPart for PipeBlockEntityPart {
                 let rate = kind.rate(upgrade);
                 let fm = cfg.effective_filter_mode(upgrade);
 
-                let moved = match kind {
+                let (moved, resolved_rr) = match kind {
                     PipeKind::Item => game::transfer_items(
                         host,
                         level,
@@ -370,39 +399,48 @@ impl BlockEntityPart for PipeBlockEntityPart {
                         source_access,
                         rate,
                         upgrade,
-                        fm,
-                        &cfg.filters,
-                        &dests,
-                        &order,
-                    ),
-                    PipeKind::Fluid => game::transfer_fluids(
-                        host,
-                        level,
-                        source_pos,
-                        source_access,
-                        rate,
-                        upgrade,
-                        fm,
-                        &cfg.filters,
-                        &dests,
-                        &order,
-                    ),
-                    PipeKind::Energy => game::transfer_energy(
-                        host,
-                        level,
-                        source_pos,
-                        source_access,
-                        rate,
                         dist_mode,
+                        fm,
+                        &cfg.filters,
                         &dests,
                         &order,
+                        cfg.rr_index,
                     ),
-                    PipeKind::Gas => 0,
+                    PipeKind::Fluid => (
+                        game::transfer_fluids(
+                            host,
+                            level,
+                            source_pos,
+                            source_access,
+                            rate,
+                            upgrade,
+                            dist_mode,
+                            fm,
+                            &cfg.filters,
+                            &dests,
+                            &order,
+                        ),
+                        next_rr,
+                    ),
+                    PipeKind::Energy => (
+                        game::transfer_energy(
+                            host,
+                            level,
+                            source_pos,
+                            source_access,
+                            rate,
+                            dist_mode,
+                            &dests,
+                            &order,
+                        ),
+                        next_rr,
+                    ),
+                    PipeKind::Gas => (0, cfg.rr_index),
                 };
 
-                if moved > 0 || next_rr != cfg.rr_index {
+                if moved > 0 || resolved_rr != cfg.rr_index {
                     if let Some(live_cfg) = data.config_mut(side, kind) {
-                        live_cfg.rr_index = next_rr;
+                        live_cfg.rr_index = resolved_rr;
                     }
                 }
             }
@@ -513,7 +551,7 @@ fn refresh_pipe_properties(
     game::set_bool_prop(host, pos, "has_data", data.has_data());
 }
 
-const COMMANDS: [&str; 8] = [
+const COMMANDS: [&str; 9] = [
     "pipez status",
     "pipez rates <kind:word>",
     "pipez inspect <x:integer> <y:integer> <z:integer>",
@@ -521,6 +559,7 @@ const COMMANDS: [&str; 8] = [
     "pipez upgrade <x:integer> <y:integer> <z:integer> <tier:word>",
     "pipez mode <x:integer> <y:integer> <z:integer> <side:word> <setting:word> <value:word>",
     "pipez filter_add <x:integer> <y:integer> <z:integer> <side:word> <item:id>",
+    "pipez filter_tag <x:integer> <y:integer> <z:integer> <side:word> <tag:id>",
     "pipez filter_clear <x:integer> <y:integer> <z:integer> <side:word>",
 ];
 
@@ -600,7 +639,7 @@ fn run_command(
                 MAX_NETWORK_NODES,
                 |p| {
                     game::block_id_at(host, level, p)
-                        .filter(|id| PIPE_BLOCKS.contains(&id.as_str()))
+                        .filter(|id| PipeKind::block_accepts(id, kind))
                 },
                 |p, d| {
                     state
@@ -752,6 +791,44 @@ fn run_command(
             }
             save_pipe_state(state, host, level, &dim, pos, &block_id, &data);
             format!("[Pipez] Added filter '{item_id}' on {} side.", side.name())
+        }
+        ["pipez", "filter_tag"] => {
+            let dim = host.dimension().to_owned();
+            let (Some(x), Some(y), Some(z), Some(side_s), Some(raw_tag)) = (
+                arg_int(command, "x"),
+                arg_int(command, "y"),
+                arg_int(command, "z"),
+                arg_str(command, "side"),
+                arg_str(command, "tag"),
+            ) else {
+                return Some("[Pipez] Invalid arguments.".into());
+            };
+            let Some(side) = Dir::parse(&side_s) else {
+                return Some(format!("[Pipez] Unknown side '{side_s}'."));
+            };
+            let pos = [x, y, z];
+            let Some(level) = host.level(&dim) else {
+                return Some("[Pipez] Level unavailable.".into());
+            };
+            let Some(block_id) =
+                game::block_id_at(host, level, pos).filter(|id| PIPE_BLOCKS.contains(&id.as_str()))
+            else {
+                return Some(format!("[Pipez] No pipe block at ({x},{y},{z})."));
+            };
+            let mut data = load_or_init_pipe(state, host, level, &dim, pos, &block_id);
+            if !Upgrade::can_change_filter(data.upgrade) {
+                return Some("[Pipez] Requires Advanced Upgrade or higher to edit filters.".into());
+            }
+            let tag = if raw_tag.starts_with('#') {
+                raw_tag
+            } else {
+                format!("#{raw_tag}")
+            };
+            for cfg in &mut data.configs[side.index()] {
+                cfg.filters.push(FilterRule::item(tag.clone()));
+            }
+            save_pipe_state(state, host, level, &dim, pos, &block_id, &data);
+            format!("[Pipez] Added tag filter '{tag}' on {} side.", side.name())
         }
         ["pipez", "filter_clear"] => {
             let dim = host.dimension().to_owned();
@@ -915,5 +992,99 @@ mod tests {
         game::write_pipe_nbt(&mut nbt, &data);
         let restored = game::read_pipe_nbt(&nbt, rules::UNIVERSAL_PIPE);
         assert_eq!(restored, data);
+    }
+
+    #[test]
+    fn commands_use_typed_placeholders_and_accept_id_args() {
+        for cmd in COMMANDS {
+            let mut rest = cmd;
+            while let Some(start) = rest.find('<') {
+                let end = rest[start..].find('>').expect("unclosed command placeholder");
+                let inner = &rest[start + 1..start + end];
+                assert!(
+                    inner.contains(':'),
+                    "placeholder <{inner}> in '{cmd}' must be typed as <name:kind>"
+                );
+                rest = &rest[start + end + 1..];
+            }
+        }
+
+        let id = Identifier::parse("minecraft:diamond").unwrap();
+        let inv = CommandInvocation::new(
+            vec!["pipez".into(), "filter_add".into()],
+            vec![CommandArgument::new("item".into(), CommandArgumentValue::Id(id))],
+            DimensionKey::OVERWORLD,
+            [0.0, 0.0, 0.0],
+        );
+        assert_eq!(arg_str(&inv, "item").as_deref(), Some("minecraft:diamond"));
+
+        let str_inv = CommandInvocation::new(
+            vec!["pipez".into(), "filter_add".into()],
+            vec![CommandArgument::new(
+                "item".into(),
+                CommandArgumentValue::String("minecraft:iron_ingot".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 0.0, 0.0],
+        );
+        assert_eq!(
+            arg_str(&str_inv, "item").as_deref(),
+            Some("minecraft:iron_ingot")
+        );
+    }
+
+    #[test]
+    fn rate_commands_cover_all_kinds_and_reject_unknown() {
+        let pipez = Pipez::default();
+        let mut host = FakeHost::new();
+        for (kind, needle) in [
+            ("item", "4 items/20t"),
+            ("fluid", "10000 mB/t"),
+            ("energy", "32768 FE/t"),
+            ("gas", "40000 mB gas/t"),
+        ] {
+            let cmd = CommandInvocation::new(
+                vec!["pipez".into(), "rates".into()],
+                vec![CommandArgument::new(
+                    "kind".into(),
+                    CommandArgumentValue::String(kind.into()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 0.0, 0.0],
+            );
+            let msg = run_command(&pipez.state, &mut host, &cmd).unwrap();
+            assert!(msg.contains(needle), "expected '{needle}' in '{msg}'");
+        }
+        let bad = CommandInvocation::new(
+            vec!["pipez".into(), "rates".into()],
+            vec![CommandArgument::new(
+                "kind".into(),
+                CommandArgumentValue::String("plasma".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 0.0, 0.0],
+        );
+        assert!(run_command(&pipez.state, &mut host, &bad)
+            .unwrap()
+            .contains("Unknown pipe kind"));
+    }
+
+    #[test]
+    fn server_stopped_clears_cached_pipes_and_destinations() {
+        let pipez = Pipez::default();
+        pipez.state.set_pipe(
+            "minecraft:overworld",
+            [1, 100, 2],
+            rules::ITEM_PIPE.to_owned(),
+            PipeData::new_for_block(rules::ITEM_PIPE),
+        );
+        lock(&pipez.state.destinations).insert(42, ([3, 100, 4], Dir::East));
+        assert_eq!(pipez.state.pipe_counts().0, 1);
+
+        let mut host = FakeHost::new();
+        let mut ev = ServerStoppedEvent { dedicated: false };
+        pipez.server_stopped(&mut host, &mut ev);
+        assert_eq!(pipez.state.pipe_counts().0, 0);
+        assert!(lock(&pipez.state.destinations).is_empty());
     }
 }

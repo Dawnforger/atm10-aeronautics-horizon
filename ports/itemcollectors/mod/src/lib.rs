@@ -138,10 +138,42 @@ impl BlockEntityPart for CollectorPart {
         let pos = event.context.pos;
         let mut st = game::read_state(&*host, &event.entity.nbt, &event.entity.items, self.kind, cfg);
         if st.apply_action(action, cfg) {
-            game::write_state(&mut event.entity.nbt, &st);
+            game::write_settings(&mut event.entity.nbt, &st);
             game::sync_data_slots(&mut event.entity, &st, cfg);
             host.block_entity_sync(pos);
         }
+    }
+}
+
+/// Item tooltip behavior matching `CollectorBlock.appendItemInformation`.
+pub struct CollectorItemPart {
+    kind: CollectorKind,
+    state: Arc<State>,
+}
+
+#[mod_api::horizon_part]
+impl ItemPart for CollectorItemPart {
+    fn tooltip(&self, _host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
+        let (key, fallback) = match self.kind {
+            CollectorKind::Basic => (
+                "itemcollectors.basic_collector.info",
+                "Collects dropped items within its configured area",
+            ),
+            CollectorKind::Advanced => (
+                "itemcollectors.advanced_collector.info",
+                "Collects dropped items with configurable filtering",
+            ),
+        };
+        let max_range = self.kind.max_range(self.state.config);
+        let info = Text::translate_with_fallback(key, fallback, Vec::new());
+        let range = Text::translate_with_fallback(
+            "itemcollectors.basic_collector.info.range",
+            format!("Range: {max_range} blocks"),
+            vec![Text::literal(max_range.to_string())],
+        );
+        // Packed ARGB (matches ui.rs / Minecraft ChatFormatting.AQUA & GRAY).
+        event.lines.push((info, 0xFF55_FFFF));
+        event.lines.push((range, 0xFFAA_AAAA));
     }
 }
 
@@ -193,8 +225,6 @@ fn run_command_in(
     if command.literals.first().map(String::as_str) != Some("itemcollectors") {
         return None;
     }
-    let sub = command.literals.get(1).map(String::as_str).unwrap_or("");
-    let cfg = state.config;
     let (Some(x), Some(y), Some(z)) = (arg_int(command, "x"), arg_int(command, "y"), arg_int(command, "z")) else {
         return Some("Usage: /itemcollectors <info|range|whitelist|durability|showarea|filter|clearfilter> <x> <y> <z> ...".into());
     };
@@ -205,9 +235,26 @@ fn run_command_in(
     let Some(be) = host.block_entity(level, pos) else {
         return Some(format!("Collector block entity not loaded at ({x}, {y}, {z})"));
     };
-    let mut nbt = be.data(&*host).unwrap_or_default();
     let facing = game::facing_at(&*host, level, pos);
-    let mut st = game::read_state(&*host, &nbt, &[], kind, cfg);
+    run_command_on_be(state, host, be, kind, pos, facing, command)
+}
+
+/// Execute a validated subcommand directly against a resolved collector block entity.
+fn run_command_on_be(
+    state: &State,
+    host: &mut dyn ServerHost,
+    be: BlockEntityRef,
+    kind: CollectorKind,
+    pos: [i32; 3],
+    facing: rules::Facing,
+    command: &CommandInvocation,
+) -> Option<String> {
+    let [x, y, z] = pos;
+    let sub = command.literals.get(1).map(String::as_str).unwrap_or("");
+    let cfg = state.config;
+    let mut nbt = be.data(&*host).unwrap_or_default();
+    let be_items = game::read_be_items(&*host, be);
+    let mut st = game::read_state(&*host, &nbt, &be_items, kind, cfg);
 
     match sub {
         "info" => Some(st.summary(pos, facing, cfg)),
@@ -218,7 +265,7 @@ fn run_command_in(
             st.set_range_x(rx, cfg);
             st.set_range_y(ry, cfg);
             st.set_range_z(rz, cfg);
-            game::write_state(&mut nbt, &st);
+            game::write_settings(&mut nbt, &st);
             let _ = be.merge_data(host, nbt);
             host.block_entity_sync(pos);
             Some(format!(
@@ -234,7 +281,7 @@ fn run_command_in(
                 return Some("Usage: /itemcollectors whitelist <x> <y> <z> <true|false>".into());
             };
             st.filter_whitelist = val;
-            game::write_state(&mut nbt, &st);
+            game::write_settings(&mut nbt, &st);
             let _ = be.merge_data(host, nbt);
             host.block_entity_sync(pos);
             Some(format!(
@@ -250,7 +297,7 @@ fn run_command_in(
                 return Some("Usage: /itemcollectors durability <x> <y> <z> <true|false>".into());
             };
             st.filter_durability = val;
-            game::write_state(&mut nbt, &st);
+            game::write_settings(&mut nbt, &st);
             let _ = be.merge_data(host, nbt);
             host.block_entity_sync(pos);
             Some(format!("Collector at ({x}, {y}, {z}) durability matching set to {val}"))
@@ -260,7 +307,7 @@ fn run_command_in(
                 return Some("Usage: /itemcollectors showarea <x> <y> <z> <true|false>".into());
             };
             st.show_area = val;
-            game::write_state(&mut nbt, &st);
+            game::write_settings(&mut nbt, &st);
             let _ = be.merge_data(host, nbt);
             host.block_entity_sync(pos);
             Some(format!("Collector at ({x}, {y}, {z}) show_area set to {val}"))
@@ -284,8 +331,8 @@ fn run_command_in(
             let slot = slot_i as usize;
             let entry = FilterEntry::simple(item_id);
             game::write_nbt_filter_slot(&mut nbt, slot, Some(entry));
-            let _ = be.merge_data(host, nbt);
-            host.block_entity_sync(pos);
+            let _ = be.replace_data(host, nbt);
+            game::sync_be(host, pos);
             Some(format!("Set filter slot {slot} at ({x}, {y}, {z}) to {item_id}"))
         }
         "clearfilter" => {
@@ -300,8 +347,9 @@ fn run_command_in(
             }
             let slot = slot_i as usize;
             game::write_nbt_filter_slot(&mut nbt, slot, None);
-            let _ = be.merge_data(host, nbt);
-            host.block_entity_sync(pos);
+            let _ = be.replace_data(host, nbt);
+            game::clear_be_item_slot(host, be, slot);
+            game::sync_be(host, pos);
             Some(format!("Cleared filter slot {slot} at ({x}, {y}, {z})"))
         }
         _ => Some("Unknown subcommand. Use info, range, whitelist, durability, showarea, filter, or clearfilter.".into()),
@@ -334,6 +382,17 @@ impl Hooks for Itemcollectors {
         let adv_key = r.block_key(ADVANCED_COLLECTOR);
         r.block_container(&adv_key, advanced_container());
 
+        let basic_item = r.item_key(BASIC_COLLECTOR);
+        r.item_part(
+            basic_item,
+            CollectorItemPart { kind: CollectorKind::Basic, state: self.state.clone() },
+        );
+        let adv_item = r.item_key(ADVANCED_COLLECTOR);
+        r.item_part(
+            adv_item,
+            CollectorItemPart { kind: CollectorKind::Advanced, state: self.state.clone() },
+        );
+
         r.menu_part(ui::ADVANCED_MENU_ID, FilterMenu);
     }
 
@@ -351,6 +410,41 @@ impl Hooks for Itemcollectors {
                 Flow::Cancel
             }
         }
+    }
+
+    fn block_highlight(&self, host: &dyn ClientHost, event: &mut BlockHighlightEvent) -> Flow {
+        let Some(level) = host.level(host.dimension()) else {
+            self.state.previews.clear_highlight();
+            return Flow::Continue;
+        };
+        if let Some(kind) = game::kind_at(host, level, event.pos) {
+            let cfg = self.state.config;
+            let init = kind.initial_range(cfg);
+            let max = kind.max_range(cfg);
+            let (rx, ry, rz) = match host
+                .block_entity(level, event.pos)
+                .and_then(|be| be.data(host))
+            {
+                Some(nbt) => (
+                    game::nbt_int(&nbt, rules::NBT_RANGE_X)
+                        .unwrap_or(init)
+                        .clamp(rules::MIN_RANGE, max),
+                    game::nbt_int(&nbt, rules::NBT_RANGE_Y)
+                        .unwrap_or(init)
+                        .clamp(rules::MIN_RANGE, max),
+                    game::nbt_int(&nbt, rules::NBT_RANGE_Z)
+                        .unwrap_or(init)
+                        .clamp(rules::MIN_RANGE, max),
+                ),
+                None => (init, init, init),
+            };
+            self.state
+                .previews
+                .set_highlight(host.dimension(), event.pos, rx, ry, rz);
+        } else {
+            self.state.previews.clear_highlight();
+        }
+        Flow::Continue
     }
 
     fn submit_custom_geometry(
@@ -496,9 +590,188 @@ mod tests {
         tag.insert(rules::NBT_RANGE_Y.into(), Tag::Int(2));
         tag.insert(rules::NBT_RANGE_Z.into(), Tag::Int(5));
         cache.update("minecraft:overworld", [1, 64, -3], &tag);
+        cache.set_highlight("minecraft:overworld", [2, 64, -3], 3, 3, 3);
+        cache.clear_highlight();
         tag.insert(rules::NBT_SHOW_AREA.into(), Tag::Byte(0));
         cache.update("minecraft:overworld", [1, 64, -3], &tag);
         cache.clear();
+    }
+
+    #[test]
+    fn write_settings_preserves_nbt_filter_slots_and_avoids_ghosts() {
+        let entries = vec![ModEntry::new("itemcollectors", Box::new(Itemcollectors::default()))];
+        testing::with_mods(entries.into(), || {
+            let host = FakeHost::new();
+            let cfg = CollectorConfig::default();
+            let mut nbt = Compound::new();
+            game::write_nbt_filter_slot(&mut nbt, 1, Some(FilterEntry::simple("minecraft:emerald")));
+
+            let mut st = rules::CollectorState::with_config(CollectorKind::Advanced, cfg);
+            st.set_range_x(6, cfg);
+            st.filter_whitelist = true;
+            // Pretend slot 0 came from a real container ItemStack (NOT NBT).
+            st.set_filter_slot(0, Some(FilterEntry::simple("minecraft:diamond")));
+
+            game::write_settings(&mut nbt, &st);
+            let restored = game::read_state(&host, &nbt, &[], CollectorKind::Advanced, cfg);
+            assert_eq!(restored.range_x, 6);
+            assert!(restored.filter_whitelist);
+            // Slot 0 must NOT have been leaked into NBT as a ghost entry!
+            assert_eq!(restored.filter[0], None);
+            // Slot 1 (command-written NBT entry) must be preserved!
+            assert_eq!(restored.filter[1], Some(FilterEntry::simple("minecraft:emerald")));
+        });
+    }
+
+    #[test]
+    fn item_components_sig_encodes_damage_and_empty_patch() {
+        use mod_api::prelude::ItemsHost;
+        let entries = vec![ModEntry::new("itemcollectors", Box::new(Itemcollectors::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let pick_id = Identifier::parse("minecraft:iron_pickaxe").expect("id");
+            host.registries
+                .resolve_items([pick_id.clone()])
+                .expect("resolve items");
+            let pick = host.item_key(&pick_id).expect("iron_pickaxe key");
+            let fresh = ItemStack::new(pick, 1).expect("fresh stack");
+            assert_eq!(game::item_components_sig(&fresh), "");
+
+            let mut worn = ItemStack::new(pick, 1).expect("worn stack");
+            worn.set_damage(12);
+            assert_eq!(game::item_components_sig(&worn), "dmg=12");
+
+            let mut empty_patch = ItemStack::new(pick, 1).expect("empty patch stack");
+            let _ = empty_patch.apply_components(&Compound::new());
+            assert_eq!(game::item_components_sig(&empty_patch), "");
+            assert_ne!(game::item_components_sig(&worn), game::item_components_sig(&fresh));
+
+            let mut tagged_a = ItemStack::new(pick, 1).expect("tagged a");
+            let mut pa = Compound::new();
+            pa.insert("minecraft:custom_name".into(), Tag::String("A".into()));
+            pa.insert("minecraft:unbreakable".into(), Tag::Compound(Compound::new()));
+            let _ = tagged_a.apply_components(&pa);
+            tagged_a.set_damage(3);
+
+            let mut tagged_b = ItemStack::new(pick, 1).expect("tagged b");
+            let mut pb = Compound::new();
+            pb.insert("minecraft:unbreakable".into(), Tag::Compound(Compound::new()));
+            pb.insert("minecraft:custom_name".into(), Tag::String("A".into()));
+            let _ = tagged_b.apply_components(&pb);
+            tagged_b.set_damage(3);
+
+            assert_eq!(game::item_components_sig(&tagged_a), game::item_components_sig(&tagged_b));
+            assert!(game::item_components_sig(&tagged_a).starts_with("dmg=3;"));
+        });
+    }
+
+    #[test]
+    fn collector_item_tooltip_matches_upstream_info_lines() {
+        use mod_api::prelude::ItemsHost;
+        let entries = vec![ModEntry::new("itemcollectors", Box::new(Itemcollectors::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let stone_id = Identifier::parse("minecraft:stone").expect("id");
+            host.registries
+                .resolve_items([stone_id.clone()])
+                .expect("resolve items");
+            let item = host.item_key(&stone_id).expect("placeholder item");
+            let stack = ItemStack::new(item, 1).expect("stack");
+            let state = Arc::new(State::default());
+
+            let basic_part = CollectorItemPart { kind: CollectorKind::Basic, state: state.clone() };
+            let mut lines = Vec::new();
+            let mut ev = TooltipEvent { stack: &stack, lines: &mut lines };
+            basic_part.tooltip(&host, &mut ev);
+            assert_eq!(lines.len(), 2);
+            let joined = format!("{lines:?}");
+            assert!(joined.contains("itemcollectors.basic_collector.info"), "{joined}");
+            assert!(joined.contains('5'), "{joined}");
+
+            let adv_part = CollectorItemPart { kind: CollectorKind::Advanced, state };
+            let mut adv_lines = Vec::new();
+            let mut adv_ev = TooltipEvent { stack: &stack, lines: &mut adv_lines };
+            adv_part.tooltip(&host, &mut adv_ev);
+            assert_eq!(adv_lines.len(), 2);
+            let adv_joined = format!("{adv_lines:?}");
+            assert!(adv_joined.contains("itemcollectors.advanced_collector.info"), "{adv_joined}");
+            assert!(adv_joined.contains('7'), "{adv_joined}");
+        });
+    }
+
+    #[test]
+    fn command_filter_and_clearfilter_update_be_nbt_and_info() {
+        use mod_api::prelude::BlockEntitiesHost;
+        let entries = vec![ModEntry::new("itemcollectors", Box::new(Itemcollectors::default()))];
+        testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = FakeHost::new();
+            let state = State::default();
+            let pos = [2, 101, 0];
+            host.level.set_block(pos, ADVANCED_COLLECTOR);
+            host.level
+                .block_entity(pos)
+                .of_type("itemcollectors:advanced_collector")
+                .with_items(FILTER_SLOTS);
+            let level = host.level.level();
+            let dim = level.dimension();
+
+            let pos_args = |extra: Vec<CommandArgument>| {
+                let mut args = vec![
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(pos[0])),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(pos[1])),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(pos[2])),
+                ];
+                args.extend(extra);
+                args
+            };
+
+            let be = host.block_entity(level, pos).expect("be handle");
+            let set_cmd = CommandInvocation::new(
+                vec!["itemcollectors".into(), "filter".into()],
+                pos_args(vec![
+                    CommandArgument::new("slot".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("item".into(), CommandArgumentValue::String("minecraft:diamond".into())),
+                ]),
+                dim,
+                [2.0, 101.0, 0.0],
+            );
+            let set_msg =
+                run_command_on_be(&state, &mut host, be, CollectorKind::Advanced, pos, rules::Facing::Down, &set_cmd)
+                    .unwrap();
+            assert!(set_msg.contains("minecraft:diamond"), "{set_msg}");
+
+            let info_cmd = CommandInvocation::new(
+                vec!["itemcollectors".into(), "info".into()],
+                pos_args(vec![]),
+                dim,
+                [2.0, 101.0, 0.0],
+            );
+            let info_1 =
+                run_command_on_be(&state, &mut host, be, CollectorKind::Advanced, pos, rules::Facing::Down, &info_cmd)
+                    .unwrap();
+            assert!(info_1.contains("filters=1/9"), "{info_1}");
+
+            let clear_cmd = CommandInvocation::new(
+                vec!["itemcollectors".into(), "clearfilter".into()],
+                pos_args(vec![CommandArgument::new(
+                    "slot".into(),
+                    CommandArgumentValue::Integer(0),
+                )]),
+                dim,
+                [2.0, 101.0, 0.0],
+            );
+            let clear_msg =
+                run_command_on_be(&state, &mut host, be, CollectorKind::Advanced, pos, rules::Facing::Down, &clear_cmd)
+                    .unwrap();
+            assert!(clear_msg.contains("Cleared filter slot 0"), "{clear_msg}");
+
+            let info_0 =
+                run_command_on_be(&state, &mut host, be, CollectorKind::Advanced, pos, rules::Facing::Down, &info_cmd)
+                    .unwrap();
+            assert!(info_0.contains("filters=0/9"), "{info_0}");
+            assert!(!be.data(&host).unwrap().contains_key(&"filterId0".into()));
+        });
     }
 
     #[test]

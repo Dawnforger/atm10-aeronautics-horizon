@@ -30,6 +30,13 @@ pub const PROCESSOR_LIST_ID: &str = "hellish_trials:nether_trial_main";
 /// Total number of `.nbt` jigsaw structure templates in the upstream jar.
 pub const TOTAL_STRUCTURE_TEMPLATES: usize = 47;
 
+/// The 3 `.nbt` templates present in the upstream jar that are not referenced by any template pool.
+pub const UNREFERENCED_TEMPLATES: &[&str] = &[
+    "hellish_trials:nether_trial/nether_trial_corridor_2_trap",
+    "hellish_trials:nether_trial/nether_trial_corridor_center_0",
+    "hellish_trials:nether_trial/nether_trial_corridor_center_1",
+];
+
 /// Source jar DataVersion (MC 1.21.1).
 pub const SOURCE_DATA_VERSION: i32 = 3955;
 
@@ -375,8 +382,13 @@ pub struct SpawnerWaveSpec {
     pub health: Option<f32>,
     pub spawn_range: Option<i32>,
     pub total_mobs: Option<f32>,
+    pub total_mobs_added_per_player: Option<f32>,
     pub simultaneous_mobs: Option<f32>,
+    pub simultaneous_mobs_added_per_player: Option<f32>,
     pub ticks_between_spawn: i32,
+    pub has_visual_fire: bool,
+    pub death_loot_empty: bool,
+    pub entity_size: Option<i32>,
 }
 
 impl SpawnerWaveSpec {
@@ -410,50 +422,50 @@ pub const SPAWNER_PROFILES: &[SpawnerProfile] = &[
     SpawnerProfile {
         index: 0,
         template: "hellish_trials:nether_trial/nether_trial_spawner_0",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: Some(8.0), simultaneous_mobs: Some(3.0), ticks_between_spawn: 10 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(20.0), spawn_range: Some(3), total_mobs: Some(10.0), simultaneous_mobs: Some(4.0), ticks_between_spawn: 10 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: Some(8.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(3.0), simultaneous_mobs_added_per_player: None, ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(20.0), spawn_range: Some(3), total_mobs: Some(10.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(4.0), simultaneous_mobs_added_per_player: None, ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
     },
     SpawnerProfile {
         index: 1,
         template: "hellish_trials:nether_trial/nether_trial_spawner_1",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(16.0), spawn_range: Some(3), total_mobs: Some(8.0), simultaneous_mobs: Some(5.0), ticks_between_spawn: 10 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(20.0), spawn_range: Some(3), total_mobs: Some(10.0), simultaneous_mobs: Some(4.0), ticks_between_spawn: 10 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(16.0), spawn_range: Some(3), total_mobs: Some(8.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(5.0), simultaneous_mobs_added_per_player: None, ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:skeleton", health: Some(20.0), spawn_range: Some(3), total_mobs: Some(10.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(4.0), simultaneous_mobs_added_per_player: None, ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
     },
     SpawnerProfile {
         index: 2,
         template: "hellish_trials:nether_trial/nether_trial_spawner_2",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: None, simultaneous_mobs: Some(3.0), ticks_between_spawn: 10 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: None, simultaneous_mobs: Some(3.0), ticks_between_spawn: 10 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: None, total_mobs_added_per_player: Some(1.0), simultaneous_mobs: Some(3.0), simultaneous_mobs_added_per_player: Some(0.0), ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: None, total_mobs_added_per_player: Some(1.0), simultaneous_mobs: Some(3.0), simultaneous_mobs_added_per_player: Some(0.0), ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
     },
     SpawnerProfile {
         index: 3,
         template: "hellish_trials:nether_trial/nether_trial_spawner_3",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(16.0), spawn_range: Some(3), total_mobs: None, simultaneous_mobs: None, ticks_between_spawn: 10 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: Some(8.0), simultaneous_mobs: None, ticks_between_spawn: 10 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(16.0), spawn_range: Some(3), total_mobs: None, total_mobs_added_per_player: Some(1.0), simultaneous_mobs: None, simultaneous_mobs_added_per_player: Some(0.0), ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:wither_skeleton", health: Some(18.0), spawn_range: Some(3), total_mobs: Some(8.0), total_mobs_added_per_player: Some(1.0), simultaneous_mobs: None, simultaneous_mobs_added_per_player: Some(0.0), ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
     },
     SpawnerProfile {
         index: 4,
         template: "hellish_trials:nether_trial/nether_trial_spawner_4",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:blaze", health: Some(16.0), spawn_range: None, total_mobs: Some(8.0), simultaneous_mobs: Some(3.0), ticks_between_spawn: 10 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:blaze", health: Some(16.0), spawn_range: None, total_mobs: Some(12.0), simultaneous_mobs: Some(5.0), ticks_between_spawn: 10 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:blaze", health: Some(16.0), spawn_range: None, total_mobs: Some(8.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(3.0), simultaneous_mobs_added_per_player: None, ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:blaze", health: Some(16.0), spawn_range: None, total_mobs: Some(12.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(5.0), simultaneous_mobs_added_per_player: Some(2.0), ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: None },
     },
     SpawnerProfile {
         index: 5,
         template: "hellish_trials:nether_trial/nether_trial_spawner_5",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:breeze", health: Some(12.0), spawn_range: None, total_mobs: Some(3.0), simultaneous_mobs: Some(1.0), ticks_between_spawn: 10 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:breeze", health: Some(12.0), spawn_range: None, total_mobs: Some(4.0), simultaneous_mobs: None, ticks_between_spawn: 10 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:breeze", health: Some(12.0), spawn_range: None, total_mobs: Some(3.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(1.0), simultaneous_mobs_added_per_player: None, ticks_between_spawn: 10, has_visual_fire: true, death_loot_empty: false, entity_size: None },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:breeze", health: Some(12.0), spawn_range: None, total_mobs: Some(4.0), total_mobs_added_per_player: None, simultaneous_mobs: None, simultaneous_mobs_added_per_player: Some(2.0), ticks_between_spawn: 10, has_visual_fire: true, death_loot_empty: false, entity_size: None },
     },
     SpawnerProfile {
         index: 6,
         template: "hellish_trials:nether_trial/nether_trial_spawner_6",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:magma_cube", health: None, spawn_range: Some(3), total_mobs: None, simultaneous_mobs: Some(3.0), ticks_between_spawn: 10 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:magma_cube", health: None, spawn_range: Some(3), total_mobs: Some(8.0), simultaneous_mobs: Some(3.0), ticks_between_spawn: 10 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:magma_cube", health: None, spawn_range: Some(3), total_mobs: None, total_mobs_added_per_player: None, simultaneous_mobs: Some(3.0), simultaneous_mobs_added_per_player: Some(10.0), ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: Some(2) },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:magma_cube", health: None, spawn_range: Some(3), total_mobs: Some(8.0), total_mobs_added_per_player: None, simultaneous_mobs: Some(3.0), simultaneous_mobs_added_per_player: Some(10.0), ticks_between_spawn: 10, has_visual_fire: false, death_loot_empty: false, entity_size: Some(2) },
     },
     SpawnerProfile {
         index: 7,
         template: "hellish_trials:nether_trial/nether_trial_spawner_7",
-        normal: SpawnerWaveSpec { mob_id: "minecraft:cave_spider", health: Some(1.0), spawn_range: Some(1), total_mobs: Some(40.0), simultaneous_mobs: Some(40.0), ticks_between_spawn: 2 },
-        ominous: SpawnerWaveSpec { mob_id: "minecraft:cave_spider", health: Some(1.0), spawn_range: Some(1), total_mobs: Some(50.0), simultaneous_mobs: Some(50.0), ticks_between_spawn: 2 },
+        normal: SpawnerWaveSpec { mob_id: "minecraft:cave_spider", health: Some(1.0), spawn_range: Some(1), total_mobs: Some(40.0), total_mobs_added_per_player: Some(10.0), simultaneous_mobs: Some(40.0), simultaneous_mobs_added_per_player: Some(0.0), ticks_between_spawn: 2, has_visual_fire: false, death_loot_empty: true, entity_size: None },
+        ominous: SpawnerWaveSpec { mob_id: "minecraft:cave_spider", health: Some(1.0), spawn_range: Some(1), total_mobs: Some(50.0), total_mobs_added_per_player: Some(10.0), simultaneous_mobs: Some(50.0), simultaneous_mobs_added_per_player: Some(0.0), ticks_between_spawn: 2, has_visual_fire: true, death_loot_empty: true, entity_size: None },
     },
 ];
 
@@ -504,27 +516,27 @@ pub const SCHEMA_GAPS: &[SchemaGap] = &[
     SchemaGap {
         id: "loot_table_keys",
         runtime_bridged: true,
-        summary: "1.21.1 functions/conditions/function/condition keys and bare item/set_name types are upgraded to 26.4.1 modifier/condition/type via loot_table_load.",
+        summary: "1.21.1 functions/conditions/function/condition keys, bare item/set_name types, untyped min/max counts, and single-element set_name lists are upgraded via loot_table_load.",
     },
     SchemaGap {
         id: "fire_resistant_component",
         runtime_bridged: true,
-        summary: "Loot table minecraft:fire_resistant is rewritten to minecraft:damage_resistant (#minecraft:is_fire) via loot_table_load; vault NBT key_item stays unmodified in the ARR jar.",
+        summary: "minecraft:fire_resistant is rewritten to minecraft:damage_resistant (#minecraft:is_fire) in loot tables (loot_table_load) and in vault/spawner block entity NBT at runtime (nbt_compat).",
     },
     SchemaGap {
         id: "spawner_generic_attributes",
-        runtime_bridged: false,
-        summary: "External jar spawner NBT (DataVersion 3955) uses minecraft:generic.max_health/scale instead of 26.4.1 unprefixed attribute IDs.",
+        runtime_bridged: true,
+        summary: "1.21.1 minecraft:generic.* spawner attributes are renamed to unprefixed 26.4.1 IDs in place via nbt_compat (chunk_load->server_tick + scan) and applied via finalize_spawn.",
     },
     SchemaGap {
         id: "spawner_equipment_and_enchantments",
-        runtime_bridged: false,
-        summary: "External jar spawner NBT uses HandItems/ArmorItems/DropChances and nested minecraft:enchantments.levels instead of 26.4.1 equipment/drop_chances/flat enchantments.",
+        runtime_bridged: true,
+        summary: "1.21.1 HandItems/ArmorItems/DropChances and nested minecraft:enchantments.levels are migrated to 26.4.1 equipment/drop_chances/flat enchantments in place via nbt_compat.",
     },
     SchemaGap {
         id: "vault_key_custom_name_json",
-        runtime_bridged: false,
-        summary: "External jar vault config.key_item uses JSON-string minecraft:custom_name instead of 26.4.1 text component compound; cannot rewrite ARR .nbt inside .hmod.",
+        runtime_bridged: true,
+        summary: "Vault config.key_item JSON-string minecraft:custom_name is converted to a 26.4.1 text component compound (with canonical repair from VAULT_PROFILES if stripped) via nbt_compat.",
     },
 ];
 
@@ -545,6 +557,30 @@ pub fn qualify_mc_id(id: &str) -> String {
     }
 }
 
+/// Map a MC 1.21.1 `minecraft:generic.*` attribute ID to its Horizon 26.4.1 unprefixed ID.
+pub fn legacy_attribute_to_modern(id: &str) -> Option<&'static str> {
+    match id {
+        "minecraft:generic.max_health" | "generic.max_health" => Some("minecraft:max_health"),
+        "minecraft:generic.attack_damage" | "generic.attack_damage" => Some("minecraft:attack_damage"),
+        "minecraft:generic.knockback_resistance" | "generic.knockback_resistance" => Some("minecraft:knockback_resistance"),
+        "minecraft:generic.movement_speed" | "generic.movement_speed" => Some("minecraft:movement_speed"),
+        "minecraft:generic.follow_range" | "generic.follow_range" => Some("minecraft:follow_range"),
+        "minecraft:generic.scale" | "generic.scale" => Some("minecraft:scale"),
+        "minecraft:generic.armor" | "generic.armor" => Some("minecraft:armor"),
+        "minecraft:generic.armor_toughness" | "generic.armor_toughness" => Some("minecraft:armor_toughness"),
+        "minecraft:generic.attack_knockback" | "generic.attack_knockback" => Some("minecraft:attack_knockback"),
+        "minecraft:generic.attack_speed" | "generic.attack_speed" => Some("minecraft:attack_speed"),
+        "minecraft:generic.flying_speed" | "generic.flying_speed" => Some("minecraft:flying_speed"),
+        "minecraft:generic.gravity" | "generic.gravity" => Some("minecraft:gravity"),
+        "minecraft:generic.jump_strength" | "generic.jump_strength" => Some("minecraft:jump_strength"),
+        "minecraft:generic.max_absorption" | "generic.max_absorption" => Some("minecraft:max_absorption"),
+        "minecraft:generic.safe_fall_distance" | "generic.safe_fall_distance" => Some("minecraft:safe_fall_distance"),
+        "minecraft:generic.fall_damage_multiplier" | "generic.fall_damage_multiplier" => Some("minecraft:fall_damage_multiplier"),
+        "minecraft:generic.step_height" | "generic.step_height" => Some("minecraft:step_height"),
+        _ => None,
+    }
+}
+
 /// Return true if `dimension` is the Nether.
 pub fn is_nether_dimension(dimension: &str) -> bool {
     dimension == TARGET_DIMENSION || dimension == "the_nether"
@@ -553,4 +589,9 @@ pub fn is_nether_dimension(dimension: &str) -> bool {
 /// Return true if `loot_table_id` belongs to the `hellish_trials` namespace.
 pub fn is_hellish_trials_loot_table(loot_table_id: &str) -> bool {
     loot_table_id.starts_with("hellish_trials:")
+}
+
+/// Return the canonical [`VaultProfile`] matching a vault `config.loot_table` ID, if any.
+pub fn vault_profile_for_loot_table(loot_table_id: &str) -> Option<&'static VaultProfile> {
+    VAULT_PROFILES.iter().find(|v| v.loot_table == loot_table_id)
 }

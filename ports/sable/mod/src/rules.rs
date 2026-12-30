@@ -415,7 +415,6 @@ fn is_super_heavy(path: &str) -> bool {
             | "diamond_block"
             | "emerald_block"
             | "netherite_block"
-            | "copper_block"
             | "raw_iron_block"
             | "raw_gold_block"
             | "raw_copper_block"
@@ -430,7 +429,29 @@ fn is_super_heavy(path: &str) -> bool {
 }
 
 fn is_heavy(path: &str) -> bool {
-    (path.contains("stone") && !path.contains("slab") && !path.contains("button"))
+    let is_stone_block = path.contains("stone")
+        && !path.starts_with("end_stone")
+        && !path.ends_with("_slab")
+        && !path.ends_with("_stairs")
+        && !path.ends_with("_wall")
+        && !path.ends_with("_button")
+        && !path.ends_with("_pressure_plate")
+        && !matches!(
+            path,
+            "glowstone"
+                | "grindstone"
+                | "stonecutter"
+                | "lodestone"
+                | "redstone_block"
+                | "redstone_lamp"
+                | "redstone_torch"
+                | "redstone_wall_torch"
+                | "redstone_wire"
+                | "redstone_ore"
+                | "deepslate_redstone_ore"
+                | "pointed_dripstone"
+        );
+    is_stone_block
         || matches!(
             path,
             "obsidian"
@@ -449,7 +470,7 @@ fn is_heavy(path: &str) -> bool {
                 | "prismarine"
                 | "terracotta"
         )
-        || path.ends_with("_ore")
+        || (path.ends_with("_ore") && path != "redstone_ore" && path != "deepslate_redstone_ore")
 }
 
 fn is_light(path: &str) -> bool {
@@ -460,7 +481,16 @@ fn is_light(path: &str) -> bool {
         || path.ends_with("_hyphae")
         || path.ends_with("_slab")
         || path.ends_with("_stairs")
-        || matches!(path, "barrel" | "chest" | "trapped_chest" | "crafting_table" | "piston_head")
+        || matches!(
+            path,
+            "barrel"
+                | "chest"
+                | "trapped_chest"
+                | "crafting_table"
+                | "piston_head"
+                | "bamboo_block"
+                | "stripped_bamboo_block"
+        )
 }
 
 fn is_normal_slab(path: &str) -> bool {
@@ -538,7 +568,6 @@ fn is_quarter_volume(path: &str) -> bool {
         || path.ends_with("_carpet")
         || path.ends_with("_candle")
         || path.ends_with("_pane")
-        || path.ends_with("_wall")
         || path.ends_with("_button")
         || matches!(path, "ladder" | "iron_bars" | "cocoa")
 }

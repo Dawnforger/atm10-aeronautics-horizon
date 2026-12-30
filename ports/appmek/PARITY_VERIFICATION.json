@@ -1,0 +1,21 @@
+{
+  "port_id": "appmek",
+  "verdict": "APPROVED",
+  "parity_pct": 66,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Live AE2 ME network integration (MekanismKeyType, ChemicalHandlerFacade, GenericStackChemicalStorage, external/import/export strategies) awaits Horizon ports of ae2 and mekanism.",
+    "Live ChemicalP2PTunnelPart cable placement/transfer awaits ae2's part host system (exact split+spillover distribution math is ported and exposed via /appmek p2p).",
+    "Live QioSupport block capability hook on mekanism:qio_dashboard awaits mekanism and ae2 ports (security+capacity adapter model and QIO frequency label formatter are ported in rules.rs).",
+    "Portable Chemical Cell AE2 terminal GUI screen (AMMenus.PORTABLE_CHEMICAL_CELL_TYPE) and AMChemicalStackRenderer are replaced by ItemPart tooltips (including supported AE2 upgrade cards), fullness bar, right-click summary, and /appmek commands.",
+    "11 crafting recipes + 11 recipe-unlock advancements referencing ae2/mekanism are gated via Hooks::data_pack_files on host.mods() (0 injected standalone, 20 when ae2 is loaded, 22 when ae2+mekanism are loaded); 30 AE2 custom recipes (20 ae2:storage_cell_upgrade, 10 ae2:storage_cell_disassembly) await ae2 recipe serializers (logic ported and exposed via /appmek upgrade and /appmek disassemble).",
+    "Upstream mixins (CondenserMEStorageMixin, MEInventoryHandlerMixin) are modeled as pure-Rust guards (condenser_accepts, can_void_overflow) with normalized chemical ids; hooking live AE2 classes awaits an ae2 Horizon port.",
+    "Standalone item models drop AE2's dynamic LED/screen overlays and p2p_tunnel_base parent so all 12 items render cleanly using only appmek:* textures from the verified [[jar]] layer without ae2 installed.",
+    "JEI/EMI/Jade integration classes are out of scope without those mods on Horizon.",
+    "External mod FakeHost tests run under ModPhase::Packages (living_hand_item and host.mods() gated); live player-hand command path and data_pack_files gating are exercised via wave-level native-build + headless run."
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/appmek.hmod (37,164 B, 46 entries, SHA-256 3d587e5c8e522c25f36cb6006083fbf8570d32d434a4e72e4ed37afc904023fc, 0 declared blocks, 12 items, texture_audit 100% ok=True arr=0, STATIC_OK #204 after #175 and #199 fixes). Live wave_verify.py passed 35/35 steps in 8.08s with 0 log_errors: info, p2p split (100/567/333 mB), fill mekanism:oxygen 16 B, Rejected mekanism:polonium, non-empty disassemble guard, upgrade 1k->16k, drain 16 B, disassemble into appmek:chemical_cell_housing + ae2:cell_component_16k, portable cell fill mekanism:hydrogen 8 B, Rejected mekanism:nuclear_waste, upgrade 1k->4k, downgrade rejection, and give housing + p2p_tunnel. Visual check n/a (0 declared blocks)."
+}

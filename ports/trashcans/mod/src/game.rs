@@ -171,9 +171,7 @@ pub fn give_item(host: &mut dyn ServerHost, player: u128, item_id: &str, count: 
     let Some(item_key) = host.item_key(&parsed) else {
         return 0;
     };
-    let Some(stack) = ItemStack::new(item_key, count) else {
-        return 0;
-    };
+    let stack = ItemStack::of(item_key);
     let Some(entity) = host.player(player).map(PlayerRef::entity) else {
         return 0;
     };

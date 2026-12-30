@@ -24,8 +24,23 @@ pub const TAG_WRENCHES: &str = "struts:wrenches";
 /// Network channel for breaking a targeted strut (`BreakStrutPacket.TYPE`).
 pub const BREAK_STRUT_CHANNEL: &str = "struts:break_strut";
 
+/// Network payload registrar protocol version (`StrutPackets.register`).
+pub const PROTOCOL_VERSION: &str = "1.0.0";
+
 /// Translation key shown when a player lacks enough strut items (`en_us.json`).
 pub const LANG_MISSING_ANCHORS: &str = "message.bits_n_bobs.girder_strut.missing_anchors";
+
+/// Vanilla `MapColor.METAL` numeric id used by `StrutBlocks.GIRDER_STRUT_STRUCTURE`.
+pub const MAP_COLOR_METAL: u8 = 6;
+
+/// Sound volume when toggling cable strut tension (`StrutBlock.useItemOn`).
+pub const TENSION_SOUND_VOLUME: f32 = 0.5;
+
+/// Sound pitch when tightening cable struts (`StrutBlock.useItemOn`).
+pub const TENSION_TIGHT_PITCH: f32 = 1.5;
+
+/// Sound pitch when slackening cable struts (`StrutBlock.useItemOn`).
+pub const TENSION_SLACK_PITCH: f32 = 0.8;
 
 /// Maximum straight-line distance in blocks between two connected strut anchors (`StrutBlock.MAX_SPAN`).
 pub const MAX_SPAN: i32 = 30;
@@ -48,8 +63,20 @@ pub const INTERSECTION_EPSILON: f64 = 1.0e-9;
 /// Minimum squared segment length (`SurfaceClippingHelper.MIN_LENGTH_SQR`).
 pub const MIN_LENGTH_SQR: f64 = 1.0e-12;
 
+/// Ray intersection epsilon (`PositionData.RAY_EPSILON`).
+pub const RAY_EPSILON: f64 = 1.0e-7;
+
+/// Surface clipping epsilon used by `DefaultStrutConnectionShape.SURFACE_CLIP_EPSILON`.
+pub const SURFACE_CLIP_EPSILON: f64 = 1.0e-4;
+
+/// Default cable connection shape tangent extension (`CableStrutConnectionShape.TANGENT_EXTENSION`).
+pub const TANGENT_EXTENSION: f64 = 8.0;
+
+/// Adjacent block tolerance for shadow lighting (`IAntiClippedShadowLighter.ADJACENT_BLOCK_TOLERANCE`).
+pub const ADJACENT_BLOCK_TOLERANCE: f32 = 0.3;
+
 /// Default voxel shape resolution in pixels (`StrutModelType.DEFAULT_VOXEL_SHAPE_RESOLUTION`).
-pub const DEFAULT_VOXEL_SHAPE_RESOLUTION: i32 = 16;
+pub const DEFAULT_VOXEL_SHAPE_RESOLUTION: i32 = 4;
 
 /// Minimum dot product threshold for `MAX_ANGLE_DEGREES` (`cos(90°)`).
 pub fn min_dot_threshold() -> f64 {
@@ -487,19 +514,42 @@ pub struct StrutModelType {
 }
 
 impl StrutModelType {
-    /// Construct a model type with default voxel shape resolution (16 px).
+    /// Default beam cross-section width in pixels (`StrutModelType` 2-arg constructor).
+    pub const DEFAULT_WIDTH_PX: i32 = 8;
+
+    /// Default beam cross-section height in pixels (`StrutModelType` 2-arg constructor).
+    pub const DEFAULT_HEIGHT_PX: i32 = 12;
+
+    /// Construct a model type with default voxel shape resolution (4 px).
     pub fn new(
         segment_model: impl Into<String>,
         cap_texture: impl Into<String>,
         shape_size_x_px: i32,
         shape_size_y_px: i32,
     ) -> Self {
+        Self::with_resolution(
+            segment_model,
+            cap_texture,
+            shape_size_x_px,
+            shape_size_y_px,
+            DEFAULT_VOXEL_SHAPE_RESOLUTION,
+        )
+    }
+
+    /// Construct a model type with an explicit voxel shape resolution, clamped to `>= 1` (matching upstream).
+    pub fn with_resolution(
+        segment_model: impl Into<String>,
+        cap_texture: impl Into<String>,
+        shape_size_x_px: i32,
+        shape_size_y_px: i32,
+        voxel_shape_resolution_px: i32,
+    ) -> Self {
         Self {
             segment_model: segment_model.into(),
             cap_texture: cap_texture.into(),
             shape_size_x_px,
             shape_size_y_px,
-            voxel_shape_resolution_px: DEFAULT_VOXEL_SHAPE_RESOLUTION,
+            voxel_shape_resolution_px: voxel_shape_resolution_px.max(1),
         }
     }
 }
@@ -649,6 +699,27 @@ pub const fn required_anchor_count(from_exists: bool, to_exists: bool) -> u32 {
     (!from_exists as u32) + (!to_exists as u32)
 }
 
+/// Resolve the anchor placement position matching `StrutBlockItem.resolvePlacementPos`.
+///
+/// If the clicked block is already this strut block, return `clicked_pos`.
+/// Otherwise check the adjacent block along `clicked_face`: if it is replaceable or
+/// already this strut block, return that adjacent position; else `None`.
+pub const fn resolve_placement_pos(
+    clicked_pos: BlockPos,
+    clicked_face: Direction,
+    clicked_is_strut: bool,
+    adj_replaceable_or_strut: bool,
+) -> Option<BlockPos> {
+    if clicked_is_strut {
+        return Some(clicked_pos);
+    }
+    if adj_replaceable_or_strut {
+        Some(clicked_pos.relative(clicked_face))
+    } else {
+        None
+    }
+}
+
 /// Result of attempting to complete a strut connection (`StrutBlockItem.ConnectionResult`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ConnectionResult {
@@ -767,7 +838,7 @@ pub fn clip_segment_to_plane(
         return Some(ClippedSegment { start, end, clipped: false });
     }
     let denom = d0 - d1;
-    if denom.abs() < INTERSECTION_EPSILON {
+    if denom.abs() <= MIN_LENGTH_SQR {
         return None;
     }
     let t = (d0 / denom).clamp(0.0, 1.0);
@@ -828,12 +899,11 @@ pub fn clip_polygon_to_plane(vertices: &[Vec3], plane: SurfacePlane, epsilon: f6
 
 /// Compute a deterministic unit vector perpendicular to `dir` (`SurfaceClippingHelper.perpendicularUnit`).
 pub fn perpendicular_unit(dir: Vec3) -> Vec3 {
-    let ref_vec = if dir.y.abs() < 0.99 {
-        Vec3::new(0.0, 1.0, 0.0)
-    } else {
-        Vec3::new(1.0, 0.0, 0.0)
-    };
-    dir.cross(ref_vec).normalize().unwrap_or(Vec3::new(1.0, 0.0, 0.0))
+    let mut candidate = Vec3::new(0.0, 1.0, 0.0).cross(dir);
+    if candidate.length_sqr() < MIN_LENGTH_SQR {
+        candidate = Vec3::new(1.0, 0.0, 0.0).cross(dir);
+    }
+    candidate.normalize().unwrap_or(Vec3::new(1.0, 0.0, 0.0))
 }
 
 /// Intersect a ray segment `[origin, end]` with an oriented bounding box (returns `Some(t)` in `[0, 1]`).
@@ -987,7 +1057,9 @@ pub struct BreakOutcome {
     pub cleared_structures: Vec<BlockPos>,
     /// Anchor item drops generated when not in creative mode.
     pub drop_count: usize,
-    /// Midpoint position where non-wrench drops spawn.
+    /// When `true` (wrench break in survival), drops go to player inventory first before falling back to `drop_pos`.
+    pub deliver_to_inventory: bool,
+    /// Midpoint position where non-wrench drops (or overflow wrench drops) spawn.
     pub drop_pos: Option<BlockPos>,
 }
 
@@ -1070,14 +1142,45 @@ impl StrutGraph {
         Ok((key, positions))
     }
 
-    /// Toggle tension on all cables attached to `anchor_pos`.
+    /// Toggle tension on all cables attached to `anchor_pos` and sync the new state to each peer
+    /// anchor (`StrutBlockEntity.toggleAllCableTension` + `syncTensionToPeer`).
     /// Returns `Some(tightened)` if `anchor_pos` is a tracked anchor.
     pub fn toggle_all_cable_tension(&mut self, anchor_pos: BlockPos) -> Option<bool> {
-        self.anchors.get_mut(&anchor_pos).map(StrutAnchorState::toggle_all_cable_tension)
+        let (tighten, peers) = {
+            let anchor = self.anchors.get_mut(&anchor_pos)?;
+            let tightened = anchor.toggle_all_cable_tension();
+            let peer_list: Vec<BlockPos> = anchor
+                .connections
+                .iter()
+                .map(|n| n.absolute_from(anchor_pos))
+                .collect();
+            (tightened, peer_list)
+        };
+        for peer_pos in peers {
+            if let Some(peer) = self.anchors.get_mut(&peer_pos) {
+                let back_offset = anchor_pos.subtract(peer_pos);
+                if tighten {
+                    peer.tensioned_offsets.insert(back_offset);
+                } else {
+                    peer.tensioned_offsets.remove(&back_offset);
+                }
+            }
+        }
+        Some(tighten)
     }
 
-    /// Break a single connection (`StrutBreakerHelper.breakStrut`).
+    /// Break a single connection (`StrutBreakerHelper.breakStrut`), dropping items at midpoint in survival.
     pub fn break_strut(&mut self, key: ConnectionKey, creative: bool) -> BreakOutcome {
+        self.break_strut_with_mode(key, creative, false)
+    }
+
+    /// Break a single connection with explicit wrench delivery semantics (`StrutBreakerHelper.breakStrut`).
+    pub fn break_strut_with_mode(
+        &mut self,
+        key: ConnectionKey,
+        creative: bool,
+        is_wrench: bool,
+    ) -> BreakOutcome {
         let mut outcome = BreakOutcome::default();
         if !self.connections.remove(&key) {
             return outcome;
@@ -1098,6 +1201,7 @@ impl StrutGraph {
         }
         if !creative {
             outcome.drop_count = outcome.destroyed_anchors.len();
+            outcome.deliver_to_inventory = is_wrench && outcome.drop_count > 0;
         }
         outcome
     }

@@ -183,4 +183,133 @@ mod tests {
         let pierce = rules::find_attribute("armor_pierce").unwrap();
         assert_eq!(rules::format_attribute_value(pierce, 4.5), "4.50");
     }
+
+    #[test]
+    fn attribute_argument_normalization_accepts_bare_minecraft_and_full_ids() {
+        for form in ["crit_chance", "minecraft:crit_chance", "apothic_attributes:crit_chance"] {
+            assert_eq!(rules::normalize_attribute_id(form), "apothic_attributes:crit_chance");
+            assert_eq!(rules::find_attribute(form).unwrap().path, "crit_chance");
+        }
+        // A real vanilla attribute must NOT be hijacked.
+        assert_eq!(rules::normalize_attribute_id("minecraft:armor"), "minecraft:armor");
+        assert!(rules::find_attribute("minecraft:armor").is_none());
+        assert!(rules::find_attribute("other_mod:crit_chance").is_none());
+        assert!(rules::find_attribute("").is_none());
+        let parsed = rules::parse_bonus_modifier_args(&["minecraft:life_steal", "add_value", "0.1"]).unwrap();
+        assert_eq!(parsed.attribute, "apothic_attributes:life_steal");
+        assert_eq!(parsed.slot, "any");
+    }
+
+    #[test]
+    fn bonus_modifier_parser_rejects_bad_input() {
+        assert!(rules::parse_bonus_modifier_args(&["crit_chance", "add_value"]).is_err());
+        assert!(rules::parse_bonus_modifier_args(&["crit_chance", "bogus", "1"]).is_err());
+        assert!(rules::parse_bonus_modifier_args(&["crit_chance", "add_value", "NaN"]).is_err());
+        assert!(rules::parse_bonus_modifier_args(&["crit_chance", "add_value", "inf"]).is_err());
+        assert!(rules::parse_bonus_modifier_args(&["crit_chance", "add_value", "x"]).is_err());
+        assert!(rules::parse_bonus_modifier_args(&["a", "add_value", "1", "mainhand", "extra"]).is_err());
+        for (alias, op) in [
+            ("addition", rules::ModOp::AddValue),
+            ("multiply_base", rules::ModOp::AddMultipliedBase),
+            ("multiply_total", rules::ModOp::AddMultipliedTotal),
+        ] {
+            assert_eq!(rules::ModOp::parse(alias), Some(op));
+        }
+    }
+
+    #[test]
+    fn arrow_kinds_match_abstract_arrow_subclasses() {
+        for k in ["minecraft:arrow", "minecraft:spectral_arrow", "minecraft:trident"] {
+            assert!(rules::is_arrow_entity_kind(k));
+        }
+        assert!(!rules::is_arrow_entity_kind("minecraft:snowball"));
+        assert!(!rules::is_arrow_entity_kind("minecraft:fireball"));
+    }
+
+    #[test]
+    fn detonation_and_bleeding_ticks_match_upstream_bytecode() {
+        // Detonation: (1 + amp) * fireTicks / 14.0 ; bleeding: 1 + amp every 40 ticks.
+        assert!((rules::detonation_damage(140, 0) - 10.0).abs() < 1e-6);
+        assert!((rules::detonation_damage(140, 1) - 20.0).abs() < 1e-6);
+        assert_eq!(rules::detonation_damage(0, 3), 0.0);
+        assert_eq!(rules::detonation_damage(-5, 3), 0.0);
+        assert!(rules::bleeding_should_tick(40));
+        assert!(rules::bleeding_should_tick(0));
+        assert!(!rules::bleeding_should_tick(39));
+        assert!(!rules::bleeding_should_tick(41));
+        assert_eq!(rules::bleeding_damage(0), 1.0);
+        assert_eq!(rules::bleeding_damage(2), 3.0);
+    }
+
+    #[test]
+    fn aux_damage_conversions_match_upstream() {
+        // fire: +10 ticks per damage point; cold: min(150, 15*dmg) ticks, amp = log2(round(dmg/5)).
+        assert_eq!(rules::aux_fire_ticks(0.0), 0);
+        assert_eq!(rules::aux_fire_ticks(2.5), 25);
+        assert_eq!(rules::aux_cold_slowness(0.0), (0, 0));
+        assert_eq!(rules::aux_cold_slowness(4.0), (60, 0));
+        assert_eq!(rules::aux_cold_slowness(100.0), (150, 4)); // round(20)=20 -> log2=4
+        assert_eq!(rules::aux_cold_slowness(10.0), (150, 1));
+        assert!((rules::aux_current_hp_damage(20.0, 0.1) - 2.0).abs() < 1e-6);
+        assert_eq!(rules::aux_current_hp_damage(0.0, 0.5), 0.0);
+        assert_eq!(rules::aux_current_hp_damage(20.0, 0.0), 0.0);
+    }
+
+    #[test]
+    fn effect_multipliers_and_knowledge_formula() {
+        assert!((rules::sundering_damage_multiplier(0) - 1.2).abs() < 1e-6);
+        assert!((rules::sundering_damage_multiplier(1) - 1.4).abs() < 1e-6);
+        // Upstream knowledge: 4.0 * (amp + 1) - 1.0 (amp 0 -> +3, amp 1 -> +7, amp 3 -> +15).
+        assert_eq!(rules::knowledge_xp_bonus_modifier(4.0, 0), 3.0);
+        assert_eq!(rules::knowledge_xp_bonus_modifier(4.0, 1), 7.0);
+        assert_eq!(rules::knowledge_xp_bonus_modifier(4.0, 3), 15.0);
+    }
+
+    #[test]
+    fn crit_loop_is_bounded_and_decays() {
+        // chance 2.5 with a roll of 0 always succeeds: 3 crits (2.5, 1.5, 0.5), damage decays x0.85.
+        let (dmg, crits) = rules::apply_apoth_crit(10.0, 2.5, 1.5, || 0.0);
+        assert_eq!(crits, 3);
+        let expected = 10.0 + 10.0 * 0.5 + 10.0 * (1.5 * 0.85 - 1.0) + 10.0 * (1.5 * 0.85 * 0.85 - 1.0);
+        assert!((dmg - expected).abs() < 1e-3, "{dmg} vs {expected}");
+        // absurd chance must terminate.
+        let (_, crits) = rules::apply_apoth_crit(1.0, 1.0e9, 100.0, || 0.0);
+        assert!(crits <= 64);
+        // crit_damage <= 1 never crits.
+        assert_eq!(rules::apply_apoth_crit(5.0, 1.0, 1.0, || 0.0), (5.0, 0));
+    }
+
+    #[test]
+    fn entity_type_attachment_list_is_sane() {
+        let all = rules::ATTRIBUTE_ENTITY_TYPES;
+        assert_eq!(all.len(), 94);
+        assert!(all.contains(&"minecraft:player"));
+        assert!(all.contains(&"minecraft:zombie"));
+        let mut sorted: Vec<&str> = all.to_vec();
+        sorted.sort_unstable();
+        sorted.dedup();
+        assert_eq!(sorted.len(), all.len(), "duplicate entity type");
+        assert!(all.iter().all(|t| t.starts_with("minecraft:") && rules::is_valid_id(t)));
+    }
+
+    #[test]
+    fn mod_data_files_are_consistent_with_rules() {
+        // The generated data directory is the contract the Rust glue relies on.
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../mod/data/apothic_attributes");
+        for e in ["bleeding", "detonation", "flying", "grievous", "knowledge", "sundering", "vitality"] {
+            assert!(base.join(format!("horizon/mob_effect/{e}.json")).is_file(), "effect {e}");
+        }
+        let potions = std::fs::read_dir(base.join("horizon/potion")).unwrap().count();
+        let dts = std::fs::read_dir(base.join("damage_type")).unwrap().count();
+        assert_eq!((potions, dts), (31, 5));
+        // Brewing recipes are inlined in optional_data.rs (a static recipe/ dir is rejected by Horizon).
+        assert!(!base.join("recipe").exists());
+        let od = std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../mod/src/optional_data.rs")).unwrap();
+        assert_eq!(od.matches("r##\"{").count(), 99);
+        assert!(base.join("../minecraft/tags/damage_type/bypasses_armor.json").is_file());
+        assert!(base.join("../../NOTICE").is_file());
+        for def in rules::ATTRIBUTES {
+            assert!(!def.path.is_empty());
+        }
+    }
 }

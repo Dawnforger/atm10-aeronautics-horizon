@@ -79,7 +79,8 @@ pub fn send_sublevel_guard(host: &mut dyn ServerHost, player: PlayerRef, plot_co
     let _ = player.send_payload(host, &sublevel_guard_channel(), bytes);
 }
 
-/// Arm the server-side guard entry for `player_uuid` and dispatch `SubLevelGuardPayload` if online.
+/// Arm the server-side guard entry for `player_uuid`, prune expired entries,
+/// and dispatch `SubLevelGuardPayload` if online.
 pub fn arm_player_guard(
     guards: &std::sync::Mutex<std::collections::BTreeMap<u128, rules::ClientTeleportGuard>>,
     host: &mut dyn ServerHost,
@@ -89,11 +90,19 @@ pub fn arm_player_guard(
 ) {
     let now = now_ms();
     if let Ok(mut map) = guards.lock() {
+        map.retain(|_, g| g.should_ignore_stop(now));
         map.entry(player_uuid).or_default().protect(now, duration_ms);
     }
     if let Some(player) = host.player(player_uuid) {
         send_sublevel_guard(host, player, plot_coord);
     }
+}
+
+/// Resolve the protected plot coordinate for a world-space position against the configured grid.
+pub fn plot_coord_for_pos(grid: &std::sync::Mutex<rules::PlotGrid>, pos: [f64; 3]) -> i64 {
+    grid.lock()
+        .map(|g| g.get_plot_coordinate_at(Vec3d::new(pos[0], pos[1], pos[2]), false))
+        .unwrap_or(rules::INVALID_PLOT_COORDINATE)
 }
 
 /// Convert a string key to a deterministic UUID: parses canonical UUID if valid,

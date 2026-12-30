@@ -13,12 +13,28 @@
       "contains": "altar_cost=5000"
     },
     {
+      "action": "assert_message",
+      "contains": "spirits=4 recipes=5"
+    },
+    {
       "action": "command",
       "cmd": "ars_ocultas recipes"
     },
     {
       "action": "assert_message",
       "contains": "ars_ocultas:altar"
+    },
+    {
+      "action": "assert_message",
+      "contains": "craft_stabilizer_tier4"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_ocultas config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "containment_jar.soul_gem.pickup=true"
     },
     {
       "action": "command",
@@ -30,15 +46,72 @@
     },
     {
       "action": "command",
-      "cmd": "give @s ars_ocultas:altar 1"
+      "cmd": "ars_ocultas config place false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "containment_jar.soul_gem.place = false"
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 ars_ocultas:altar"
+      "cmd": "ars_ocultas config pickup true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "containment_jar.soul_gem.pickup = true"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_ocultas config place true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "containment_jar.soul_gem.place = true"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s ars_ocultas:altar 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_ocultas:altar",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 ars_ocultas:altar"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_ocultas:altar"
     },
     {
       "action": "command",
       "cmd": "ars_ocultas altar"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Altar at [0, 100, 0]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slots=0/27"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_ocultas:altar",
+      "min": 2
     },
     {
       "action": "command",
@@ -51,6 +124,10 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_ocultas",
-    "panicked at.*ars_ocultas"
+    "panicked at.*ars_ocultas",
+    "both use the namespace",
+    "recipes: invalid ingredient",
+    "invalid data file.*ars_ocultas",
+    "using the missing texture for ars_ocultas:"
   ]
 }

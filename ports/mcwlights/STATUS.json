@@ -3,15 +3,18 @@
   "pkg_id": "mcwlights",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 88,
-  "tests_summary": "14/14 logic + 4/4 FakeHost + cargo-horizon-mod build/check OK (portable, 119537 bytes, 0 ARR leaks)",
+  "status": "approved",
+  "parity_pct": 94,
+  "declared_blocks": 140,
+  "expected_items": 140,
+  "tests_summary": "17/17 logic + 7/7 FakeHost + cargo-horizon-mod build/check OK (portable, 225336 bytes, 0 ARR leaks, 0 warnings) + texture_audit tex=100% ok=True, headless 48/48 passed, visual check PASS 12/12",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwlights.hmod",
+  "hmod_sha256": "30a253df55654fa70a591c20c3689d82a273987da824679df060249bb61ff816",
   "gaps": [
     "Client ambient flame/smoke particles (Block.animateTick) on TikiTorch, TorchObject, and candles not yet wired to hook:block_animate_tick.",
     "Exact per-part Java VoxelShape outlines (shapes) are not yet emitted; lanterns, slabs, and chains inherit vanilla templates, torches use empty collision, and custom lights use occludes=false.",
-    "ARR_USE_JAR: textures, models, blockstates, sounds, lang, recipes, tags, advancements, and 136 simple loot tables require the player's local mcw-lights-1.1.5-mc1.21.1neoforge.jar (SHA-512 verified via [[jar]]).",
-    "Live headless run awaits orchestrator wave-level horizon-launcher native-build."
+    "Redstone-triggered toggle click sound (LightBaseShort.neighborChanged) is not played in TickBlockEvent because LevelWriteHost does not expose play_sound directly.",
+    "ARR_USE_JAR: upstream textures, remaining models, sounds, blockstates, lang, and tags require the player's local mcw-lights-1.1.5-mc1.21.1neoforge.jar (SHA-512 verified via [[jar]])."
   ]
 }

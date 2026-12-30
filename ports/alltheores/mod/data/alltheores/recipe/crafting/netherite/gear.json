@@ -7,12 +7,8 @@
     " a "
   ],
   "key": {
-    "a": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "n": {
-      "item": "minecraft:iron_nugget"
-    }
+    "a": "minecraft:netherite_ingot",
+    "n": "minecraft:iron_nugget"
   },
   "result": {
     "id": "alltheores:netherite_gear",

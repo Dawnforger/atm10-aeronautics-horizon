@@ -9,7 +9,7 @@
     "0": "minecraft:block/stripped_spruce_log",
     "3": "minecraft:block/stripped_spruce_log_top",
     "4": "minecraft:block/spruce_planks",
-    "particle": "block/stripped_spruce_log"
+    "particle": "minecraft:block/stripped_spruce_log"
   },
   "elements": [
     {

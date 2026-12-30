@@ -1,0 +1,6 @@
+BotanyTrees Horizon Port
+Original mod: BotanyTrees (botanytrees)
+Authors: Darkhax
+License: LGPL v2.1
+URL: https://www.curseforge.com/minecraft/mc-mods/botany-trees
+Asset policy: PERMISSIVE_EXTRACT

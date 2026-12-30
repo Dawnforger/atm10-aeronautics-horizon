@@ -290,4 +290,122 @@ mod tests {
         // Expected hits = 160_000 * 0.00625 = 1000
         assert!((850..=1150).contains(&hits), "unexpected spawn hits: {hits}");
     }
+
+    #[test]
+    fn full_unit_collision_box_detection() {
+        let pos = [10, 64, -5];
+        assert!(rules::is_full_unit_collision_box(
+            pos,
+            &[[10.0, 64.0, -5.0, 11.0, 65.0, -4.0]]
+        ));
+        // Slab (half height) is not a full unit cube.
+        assert!(!rules::is_full_unit_collision_box(
+            pos,
+            &[[10.0, 64.0, -5.0, 11.0, 64.5, -4.0]]
+        ));
+        // Fence post / empty boxes are not full unit cubes.
+        assert!(!rules::is_full_unit_collision_box(pos, &[]));
+        assert!(!rules::is_full_unit_collision_box(
+            pos,
+            &[[10.375, 64.0, -4.625, 10.625, 65.0, -4.375]]
+        ));
+    }
+
+    #[test]
+    fn rain_turbulence_matches_exact_upstream_constants() {
+        let mut cfg = WeatherConfig::default();
+        cfg.rain_random = true;
+        // Find a seed where next_f32() < 0.1 so turbulence fires on tick 1.
+        let mut triggered = false;
+        for seed in 1..200u64 {
+            let mut rng = Xorshift64::new(seed);
+            let mut probe = rng.clone();
+            if probe.next_f32() < rules::RAIN_TURBULENCE_CHANCE {
+                let mut rain = RainParticleState {
+                    pos: [0.0, 100.0, 0.0],
+                    vel: [1.0, -1.0, 1.0],
+                    age: 0,
+                    lifetime: 70,
+                    size: 0.165,
+                    surface_y: 64.0,
+                    removed: false,
+                };
+                let expected_y = (-1.0 - rules::GRAVITY_ACCEL_BASE * rules::PARTICLE_GRAVITY as f64)
+                    * rules::RAIN_TURBULENCE_Y;
+                let out = rules::step_rain_particle(&mut rain, &cfg, &mut rng);
+                assert_eq!(out, RainStepOutcome::Alive);
+                assert!((rain.vel[0] - rules::RAIN_TURBULENCE_X).abs() < 1e-15);
+                assert!((rain.vel[2] - rules::RAIN_TURBULENCE_Z).abs() < 1e-15);
+                assert!((rain.vel[1] - expected_y).abs() < 1e-15);
+                assert_ne!(rules::RAIN_TURBULENCE_X, rules::RAIN_TURBULENCE_Z);
+                triggered = true;
+                break;
+            }
+        }
+        assert!(triggered, "expected to find a seed triggering turbulence");
+    }
+
+    #[test]
+    fn ambient_rain_sound_timer_and_event_selection() {
+        let mut timer = rules::RainSoundTimer::default();
+        let mut rng = Xorshift64::new(98765);
+
+        // Dry weather resets timer and never plays.
+        timer.elapsed = 2;
+        assert!(!timer.should_play(0.0, &mut rng));
+        assert_eq!(timer.elapsed, 0);
+
+        // In rain, plays multiple times over 40 ticks with threshold in 0..3.
+        let mut plays = 0;
+        for _ in 0..40 {
+            if timer.should_play(0.8, &mut rng) {
+                plays += 1;
+            }
+        }
+        assert!(plays >= 10 && plays <= 40, "unexpected rain sound count: {plays}");
+
+        // Exposed rain sound vs muffled roof sound.
+        let open = rules::select_rain_sound(70, 5, 70, -3, 0.5, true).unwrap();
+        assert_eq!(open.event, rules::RAIN_SOUND_EVENT);
+        assert!((open.volume - 0.1).abs() < 1e-6);
+        assert_eq!(open.pitch, 1.0);
+        assert_eq!(open.position, [5.5, 70.5, -2.5]);
+
+        let muffled = rules::select_rain_sound(60, 5, 70, -3, 1.0, false).unwrap();
+        assert_eq!(muffled.event, rules::RAIN_ABOVE_SOUND_EVENT);
+        assert!((muffled.volume - 0.1).abs() < 1e-6);
+        assert_eq!(muffled.pitch, 0.5);
+
+        assert!(rules::select_rain_sound(70, 5, 70, -3, 0.001, true).is_none());
+    }
+
+    #[test]
+    fn all_17_config_keys_bound_and_parse_aliases() {
+        let mut cfg = WeatherConfig::default();
+        assert!(cfg.set("weather_particle_thunder_count", "99").is_err());
+        assert!(cfg.set("weather_particle_thunder_count", "20001").is_err());
+        assert!(cfg.set("snow_particle_alpha", "0.19").is_err());
+        assert!(cfg.set("snow_particle_alpha", "1.01").is_err());
+        assert!(cfg.set("snow_particle_scale", "0.09").is_err());
+        assert!(cfg.set("snow_particle_scale", "4.01").is_err());
+        assert!(cfg.set("snow_lifetime", "9").is_err());
+        assert!(cfg.set("snow_range", "4").is_err());
+        assert!(cfg.set("snow_range", "65").is_err());
+        assert!(cfg.set("snow_outer_range", "4").is_err());
+        assert!(cfg.set("snow_outer_range", "65").is_err());
+        assert!(cfg.set("rain_particle_alpha", "NaN").is_err());
+        assert!(cfg.set("rain_particle_alpha", "inf").is_err());
+        assert!(cfg.set("use_cached_aabb", "0").is_ok());
+        assert!(!cfg.use_cached_aabb);
+        assert!(cfg.set("full_biome_lookup", "false").is_ok());
+        assert!(!cfg.full_biome_lookup);
+        assert!(cfg.set("use_cached_aabb", "1").is_ok());
+        assert!(cfg.use_cached_aabb);
+        // Every key in CONFIG_KEYS is readable via get() and formatted in format_list().
+        let listed = rules::format_list(&cfg);
+        for key in rules::CONFIG_KEYS {
+            let val = cfg.get(key).expect("key must exist");
+            assert!(listed.contains(&format!("{key}={val}")));
+        }
+    }
 }

@@ -1,12 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CCC",
-    "CDC",
-    "C C"
+    " G ",
+    "GDG",
+    " G "
   ],
   "key": {
-    "C": "minecraft:cobblestone",
+    "G": "minecraft:gold_nugget",
     "D": "minecraft:dropper"
   },
   "result": {

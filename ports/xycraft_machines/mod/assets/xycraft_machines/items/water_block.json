@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/water_block"
+    "model": "xycraft_machines:block/water_block"
   }
 }

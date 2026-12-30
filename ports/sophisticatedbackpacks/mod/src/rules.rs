@@ -496,11 +496,32 @@ impl BackpackMeta {
         Ok((up.path.clone(), true))
     }
 
+    /// Toggle allow-list / block-list mode on the first upgrade that supports filters.
+    /// Returns `(upgrade_path, new_allow_list)`.
+    pub fn toggle_filter_mode(&mut self) -> Result<(String, bool), UpgradeError> {
+        let Some(up) = self
+            .upgrades
+            .iter_mut()
+            .find(|u| u.spec().is_some_and(|s| s.filter_slots > 0))
+        else {
+            return Err(UpgradeError::NoFilterSupport);
+        };
+        up.allow_list = !up.allow_list;
+        Ok((up.path.clone(), up.allow_list))
+    }
+
     /// Whether an active upgrade of `category` is installed.
     pub fn has_enabled(&self, category: UpgradeCategory) -> bool {
         self.upgrades
             .iter()
             .any(|u| u.enabled && u.spec().is_some_and(|s| s.category == category))
+    }
+
+    /// Whether an Everlasting Upgrade is installed (prevents dropped backpack despawn).
+    pub fn has_everlasting(&self) -> bool {
+        self.upgrades
+            .iter()
+            .any(|u| u.spec().is_some_and(|s| s.category == UpgradeCategory::Everlasting))
     }
 
     /// Returns the best enabled magnet range (`3` basic, `5` advanced), or `None`.
@@ -589,6 +610,17 @@ impl BackpackMeta {
         self.upgrades
             .iter()
             .filter(|u| u.enabled && u.spec().is_some_and(|s| s.category == UpgradeCategory::Magnet))
+            .any(|u| u.matches_item(item_id, true))
+    }
+
+    /// Whether a picked-up ground item may be routed into this backpack by an enabled pickup upgrade.
+    pub fn should_pickup(&self, item_id: &str) -> bool {
+        if !self.can_insert_item(item_id) {
+            return false;
+        }
+        self.upgrades
+            .iter()
+            .filter(|u| u.enabled && u.spec().is_some_and(|s| s.category == UpgradeCategory::Pickup))
             .any(|u| u.matches_item(item_id, true))
     }
 
@@ -754,8 +786,8 @@ pub const COMPACT_RULES: &[CompactRule] = &[
     CompactRule { input: "minecraft:gold_ingot", count: 9, output: "minecraft:gold_block" },
     CompactRule { input: "minecraft:copper_ingot", count: 9, output: "minecraft:copper_block" },
     CompactRule { input: "minecraft:netherite_ingot", count: 9, output: "minecraft:netherite_block" },
-    CompactRule { input: "minecraft:diamond_block", count: 9, output: "minecraft:diamond_block" },
-    CompactRule { input: "minecraft:emerald_block", count: 9, output: "minecraft:emerald_block" },
+    CompactRule { input: "minecraft:diamond", count: 9, output: "minecraft:diamond_block" },
+    CompactRule { input: "minecraft:emerald", count: 9, output: "minecraft:emerald_block" },
     CompactRule { input: "minecraft:redstone", count: 9, output: "minecraft:redstone_block" },
     CompactRule { input: "minecraft:lapis_lazuli", count: 9, output: "minecraft:lapis_block" },
     CompactRule { input: "minecraft:coal", count: 9, output: "minecraft:coal_block" },
@@ -857,6 +889,7 @@ pub enum SbpCommand {
     Remove(usize),
     Toggle(usize),
     Filter(String),
+    Mode,
 }
 
 /// Parse a raw mod command string (with or without leading `/`).
@@ -880,6 +913,7 @@ pub fn parse_command(raw: &str) -> Option<SbpCommand> {
         "remove" => Some(SbpCommand::Remove(it.next()?.parse().ok()?)),
         "toggle" => Some(SbpCommand::Toggle(it.next()?.parse().ok()?)),
         "filter" => Some(SbpCommand::Filter(it.next()?.to_string())),
+        "mode" => Some(SbpCommand::Mode),
         _ => None,
     }
 }

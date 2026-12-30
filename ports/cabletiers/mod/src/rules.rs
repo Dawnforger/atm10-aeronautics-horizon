@@ -585,11 +585,34 @@ pub fn effective_tick_interval(tier: Tier, cable_type: CableType, speed_upgrades
     }
 }
 
-/// Returns true if `id` is a valid Horizon resource identifier segment.
+/// Returns true if `id` is a valid Horizon resource identifier segment (no `/`).
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
         && id.bytes().all(|b| {
             b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-' | b'.' | b':')
+        })
+}
+
+/// Returns true if `id` is a valid Minecraft resource location (allows `/` in the path, e.g. `c:ingots/iron`).
+pub fn is_valid_resource_id(id: &str) -> bool {
+    if id.is_empty() {
+        return false;
+    }
+    let (ns, path) = match id.split_once(':') {
+        Some((ns, p)) => (ns, p),
+        None => ("minecraft", id),
+    };
+    !ns.is_empty()
+        && !path.is_empty()
+        && !path.starts_with('/')
+        && !path.ends_with('/')
+        && !path.contains("//")
+        && !path.contains(':')
+        && ns.bytes().all(|b| {
+            b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-' | b'.')
+        })
+        && path.bytes().all(|b| {
+            b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-' | b'.' | b'/')
         })
 }
 
@@ -709,12 +732,12 @@ impl FilterEntry {
             return None;
         }
         if let Some(tag) = s.strip_prefix('#') {
-            if is_valid_id(tag) {
+            if is_valid_resource_id(tag) {
                 Some(FilterEntry::Tag(tag.to_owned()))
             } else {
                 None
             }
-        } else if is_valid_id(s) {
+        } else if is_valid_resource_id(s) {
             Some(FilterEntry::Item(s.to_owned()))
         } else {
             None

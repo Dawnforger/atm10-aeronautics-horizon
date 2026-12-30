@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mcwlights:warped_ceiling_fan_light"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mcwlights:blocks/warped_ceiling_fan_light"
+}

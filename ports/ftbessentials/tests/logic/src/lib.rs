@@ -128,6 +128,7 @@ mod tests {
             player: 1,
             command_key: "home".to_owned(),
             start_pos: start.clone(),
+            start_health: Some(20.0),
             target: dest.clone(),
             ready_at_ms: 5_000,
             pop_history: false,
@@ -136,6 +137,7 @@ mod tests {
             player: 2,
             command_key: "spawn".to_owned(),
             start_pos: start.clone(),
+            start_health: Some(20.0),
             target: dest,
             ready_at_ms: 5_000,
             pop_history: false,
@@ -285,5 +287,116 @@ mod tests {
         let encoded = encode_world_data(&wd);
         let decoded = decode_world_data(&encoded);
         assert_eq!(decoded, wd);
+    }
+
+    #[test]
+    fn config_encode_decode_roundtrip_and_overrides() {
+        let mut cfg = FtbeConfig::default();
+        cfg.max_homes = 5;
+        cfg.home_min_y = -32;
+        cfg.back.warmup_secs = 3;
+        cfg.rtp.cooldown_secs = 120;
+        cfg.rtp_dimension_whitelist = DimensionFilter::new(vec!["minecraft:overworld".to_owned()]);
+        cfg.rtp_dimension_blacklist = DimensionFilter::new(vec!["minecraft:the_end".to_owned(), "custom:*".to_owned()]);
+        cfg.teleport_blacklist_from = DimensionFilter::new(vec!["prison:cell".to_owned()]);
+        cfg.near_non_op_max_radius = 64;
+        cfg.max_nickname_len = 24;
+        cfg.god = false;
+
+        let encoded = encode_config(&cfg);
+        let decoded = decode_config(&encoded);
+        assert_eq!(decoded, cfg);
+
+        // Partial override preserves defaults for unspecified keys and ignores bad values.
+        let partial = decode_config("# comment\nhome.max = 3\nnear.enabled = false\nrtp.max_tries = notanint\n");
+        assert_eq!(partial.max_homes, 3);
+        assert!(!partial.near);
+        assert_eq!(partial.rtp_max_tries, FtbeConfig::default().rtp_max_tries);
+        assert_eq!(partial.max_back, FtbeConfig::default().max_back);
+    }
+
+    #[test]
+    fn leaderboard_all_nine_kinds_and_derived_formatting() {
+        assert_eq!(LeaderboardKind::ALL.len(), 9);
+        assert_eq!(LeaderboardKind::parse("deaths_per_hour"), Some(LeaderboardKind::DeathsPerHour));
+        assert_eq!(LeaderboardKind::parse("dph"), Some(LeaderboardKind::DeathsPerHour));
+        assert_eq!(LeaderboardKind::parse("time_since_death"), Some(LeaderboardKind::TimeSinceDeath));
+        assert_eq!(LeaderboardKind::parse("damage_dealt"), Some(LeaderboardKind::DamageDealt));
+
+        assert_eq!(format_leaderboard_distance(12_345), "123.5m");
+        assert_eq!(format_leaderboard_distance(125_000), "1.25km");
+        assert_eq!(format_leaderboard_damage(155), "15.50");
+        assert_eq!(LeaderboardKind::DamageDealt.format_value(200), "20.00");
+        assert_eq!(LeaderboardKind::TimeSinceDeath.format_value(20 * 65), "00h 01m 05s");
+        assert_eq!(compute_deaths_per_hour(0, 72_000), None);
+        assert_eq!(compute_deaths_per_hour(2, 0), None);
+        let (dph, formatted) = compute_deaths_per_hour(3, 36_000).unwrap();
+        assert!((dph - 6.0).abs() < 1e-6);
+        assert_eq!(formatted, "6.00");
+    }
+
+    #[test]
+    fn warmup_cancel_on_damage_and_dimension_change() {
+        let mut q = WarmupQueue::default();
+        let start = TeleportPos::new("minecraft:overworld", 0.0, 64.0, 0.0, 0.0, 0.0);
+        let dest = TeleportPos::new("minecraft:overworld", 50.0, 64.0, 50.0, 0.0, 0.0);
+        q.schedule(WarmupEntry {
+            player: 10,
+            command_key: "home".to_owned(),
+            start_pos: start.clone(),
+            start_health: Some(20.0),
+            target: dest.clone(),
+            ready_at_ms: 5_000,
+            pop_history: true,
+        });
+        q.schedule(WarmupEntry {
+            player: 11,
+            command_key: "warp".to_owned(),
+            start_pos: start,
+            start_health: Some(20.0),
+            target: dest,
+            ready_at_ms: 5_000,
+            pop_history: false,
+        });
+
+        let mut positions = BTreeMap::new();
+        positions.insert(10, TeleportPos::new("minecraft:overworld", 0.0, 64.0, 0.0, 0.0, 0.0));
+        positions.insert(11, TeleportPos::new("minecraft:the_nether", 0.0, 64.0, 0.0, 0.0, 0.0));
+        let mut healths = BTreeMap::new();
+        healths.insert(10, 18.0);
+        healths.insert(11, 20.0);
+
+        let res = q.tick_with_health(2_000, &positions, &healths, WARMUP_MOVE_THRESHOLD);
+        assert!(res.completed.is_empty());
+        assert_eq!(res.cancelled_damaged.len(), 1);
+        assert_eq!(res.cancelled_damaged[0].player, 10);
+        assert_eq!(res.cancelled_moved.len(), 1);
+        assert_eq!(res.cancelled_moved[0].player, 11);
+        assert!(q.is_empty());
+    }
+
+    #[test]
+    fn tpa_expiry_prune_on_create_and_take() {
+        let mut store = TpaStore::default();
+        let r1 = store.create(1, 2, false, 1_000).unwrap();
+        // Still active: duplicate rejected.
+        assert!(store.create(1, 2, false, 10_000).is_err());
+        // Past timeout: stale request is pruned automatically and a fresh one succeeds.
+        let r2 = store.create(1, 2, true, 1_000 + TPA_TIMEOUT_MS).unwrap();
+        assert_ne!(r1.id, r2.id);
+        assert!(r2.here);
+        // Taking after expiration yields None.
+        assert!(store.take_for_target_at(2, None, 1_000 + 2 * TPA_TIMEOUT_MS, TPA_TIMEOUT_MS).is_none());
+        assert!(store.is_empty());
+    }
+
+    #[test]
+    fn kit_name_validation_and_custom_near_radius() {
+        assert_eq!(validate_kit_name(" Starter "), Ok("starter".to_owned()));
+        assert!(validate_kit_name("   ").is_err());
+        assert!(validate_kit_name("bad name").is_err());
+        assert_eq!(resolve_near_radius_with_max(100, false, 48), (48, true));
+        assert_eq!(resolve_near_radius_with_max(32, false, 48), (32, false));
+        assert_eq!(resolve_near_radius_with_max(500, true, 48), (500, false));
     }
 }

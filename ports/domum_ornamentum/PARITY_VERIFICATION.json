@@ -1,0 +1,17 @@
+{
+  "port_id": "domum_ornamentum",
+  "verdict": "APPROVED",
+  "parity_pct": 76,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No dynamic baked-model retexturing from MateriallyTexturedBlockEntity texture_data (Horizon 0342a42 lacks NeoForge ModelData/IBakedModel hooks); blocks render using extracted default/flattened models while texture_data/variant persist on crafted items and tooltips.",
+    "No custom Architect's Cutter GUI screen with 3D preview; replaced by right-click slot assignment on architectscutter and /do commands with server tab completion.",
+    "DynamicTimberFrameBlockEntity neighbor-based dynamic retexturing/offset sync not implemented without dynamic model hooks.",
+    "Loot table copy_components strips domum_ornamentum:texture_data (Horizon's vanilla loot loader rejects unknown mod data component types).",
+    "JEI integration (com.ldtteam.domumornamentum.jei) and CreativeSetArchitectCutterSlotMessage packet omitted; creative-mode /do cut bypasses material consumption directly."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #655 advancement plural `recipes` fix: 85/85 headless steps pass (log_errors=[], 256 pack files, 41613 block states), covering /do status/groups/posts/lights/unknown/variants/recipe, 5 localized give checks, 16 diverse block placements, 5 loot give @p mine assertions, cutter slot/invalid-slot/clear/cut (panel x4, framed x4) + assert_inventory. PERMISSIVE_EXTRACT with NOTICE bundled at zip root. texture_audit ok=True (blk=100/100 itm=100/100 mtex=0 arr=0). visual_block_check.py clean (12/12 diverse blocks rendered crisply; texture_warnings=[], 0 checkerboards/fallbacks). 17/17 logic + 8/8 FakeHost SDK tests."
+}

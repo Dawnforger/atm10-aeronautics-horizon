@@ -144,6 +144,18 @@ mod tests {
             None
         );
         assert_eq!(
+            rules::resolve_placeholder(BLOCK_FLUID_SUBSTITUTION, "minecraft:cave_air", "minecraft:dirt", "minecraft:water"),
+            Some("minecraft:water")
+        );
+        assert_eq!(
+            rules::resolve_placeholder(BLOCK_SOLID_SUBSTITUTION, "minecraft:water", "minecraft:dirt", "minecraft:water"),
+            Some("minecraft:dirt")
+        );
+        assert_eq!(
+            rules::resolve_placeholder(rules::BLOCK_TAG_SUBSTITUTION, "minecraft:air", "minecraft:dirt", "minecraft:water"),
+            Some(rules::BLOCK_TAG_SUBSTITUTION)
+        );
+        assert_eq!(
             rules::resolve_placeholder("minecraft:oak_planks", "minecraft:air", "minecraft:dirt", "minecraft:water"),
             Some("minecraft:oak_planks")
         );
@@ -222,11 +234,43 @@ mod tests {
 
         // Now op is done and undoable in reverse order
         assert_eq!(q.undo(p, None), Ok(id));
+        assert_eq!(q.undo(p, Some(id)), Err(UndoRedoError::InProgress));
         let undo_batch = q.pop_tick_batch();
         assert_eq!(undo_batch.len(), 2);
         assert_eq!(undo_batch[0].4.pos, [2, 0, 0]);
         assert_eq!(undo_batch[0].4.new_block, "minecraft:air");
         assert!(undo_batch[0].3); // is_history_replay
+        let _ = q.pop_tick_batch(); // finish undo
+        assert_eq!(q.undo(p, None), Err(UndoRedoError::NotFound));
+        assert_eq!(q.redo(p, None), Ok(id));
+        let redo_batch = q.pop_tick_batch();
+        assert_eq!(redo_batch[0].4.pos, [0, 0, 0]);
+        assert_eq!(redo_batch[0].4.new_block, "minecraft:stone");
+        let _ = q.pop_tick_batch(); // finish redo
+        assert_eq!(q.history(p)[0], (id, "shape:line", true, false, 3));
+    }
+
+    #[test]
+    fn undo_walks_multiple_ops_and_sbp_rejects_negative_index() {
+        let mut q = OperationQueue::new(10, 5);
+        let p = 7u128;
+        let id1 = q.enqueue(p, "minecraft:overworld", "op1", vec![BlockEdit { pos: [0, 0, 0], new_block: "minecraft:stone".into(), old_block: None }]);
+        for (rid, pl, _, _, e) in q.pop_tick_batch() {
+            q.record_applied(rid, pl, BlockEdit { pos: e.pos, new_block: e.new_block, old_block: Some("minecraft:air".into()) });
+        }
+        let id2 = q.enqueue(p, "minecraft:overworld", "op2", vec![BlockEdit { pos: [1, 0, 0], new_block: "minecraft:dirt".into(), old_block: None }]);
+        for (rid, pl, _, _, e) in q.pop_tick_batch() {
+            q.record_applied(rid, pl, BlockEdit { pos: e.pos, new_block: e.new_block, old_block: Some("minecraft:air".into()) });
+        }
+        assert_eq!(q.undo(p, None), Ok(id2));
+        let _ = q.pop_tick_batch();
+        assert_eq!(q.undo(p, None), Ok(id1));
+        let _ = q.pop_tick_batch();
+        assert_eq!(q.undo(p, None), Err(UndoRedoError::NotFound));
+        assert_eq!(q.redo(p, None), Ok(id2));
+
+        let bad_sbp = "NAME bad\nSIZE 1 1 1\nPAL minecraft:air\nBLK 0 0 0 -1\n";
+        assert!(BlueprintData::from_sbp(bad_sbp).unwrap_err().contains("negative palette index"));
     }
 
     #[test]

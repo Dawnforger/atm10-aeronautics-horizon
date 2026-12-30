@@ -11,9 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:oak_leaves"
-            ]
+            "items": "minecraft:oak_leaves"
           }
         ]
       }
@@ -21,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "mcwholidays:brown_oak_leaves_carpet"
+        "recipes": "mcwholidays:brown_oak_leaves_carpet"
       }
     }
   },

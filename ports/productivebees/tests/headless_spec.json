@@ -10,7 +10,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "Productive Bees"
+      "contains": "108 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "productivebees bee list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "diamond"
     },
     {
       "action": "command",
@@ -38,6 +46,14 @@
     },
     {
       "action": "command",
+      "cmd": "productivebees recipe centrifuge productivebees:honeycomb_diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:diamond (20.0%)"
+    },
+    {
+      "action": "command",
       "cmd": "productivebees recipe breed productivebees:ender productivebees:lapis"
     },
     {
@@ -46,11 +62,111 @@
     },
     {
       "action": "command",
+      "cmd": "productivebees gene info productivity very_high"
+    },
+    {
+      "action": "assert_message",
+      "contains": "+3 comb bonus"
+    },
+    {
+      "action": "command",
       "cmd": "give @p productivebees:bee_cage 1"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 productivebees:advanced_oak_beehive"
+      "cmd": "give @p productivebees:honeycomb_diamond 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p productivebees:upgrade_productivity_4 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p productivebees:honey_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 6 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 productivebees:advanced_oak_beehive"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "advanced_oak_beehive"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 productivebees:advanced_oak_canvas_beehive"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "advanced_oak_canvas_beehive"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 productivebees:centrifuge"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "centrifuge"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 productivebees:black_petrified_honey"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "black_petrified_honey"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 productivebees:oak_wood_nest"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "oak_wood_nest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 productivebees:dragon_egg_hive"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dragon_egg_hive"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 productivebees:amber"
+    },
+    {
+      "action": "command",
+      "cmd": "productivebees nest locate"
     },
     {
       "action": "command",
@@ -64,6 +180,7 @@
   "forbidden_log_patterns": [
     "failed to load mod.*productivebees",
     "panicked at.*productivebees",
-    "native blocks and items of productivebees"
+    "native blocks and items of productivebees",
+    "mod productivebees: invalid data file"
   ]
 }

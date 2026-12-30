@@ -516,4 +516,89 @@ mod tests {
             assert_eq!(game::read_stack_source(&stack), SOURCE_JAR_CAPACITY);
         });
     }
+
+    #[test]
+    fn register_commands_exposes_all_five_usages() {
+        let entries = vec![ModEntry::new("atmcompat", Box::new(Atmcompat::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mod_impl = Atmcompat::default();
+            let mut cmds = Vec::new();
+            let mut cmd_event = RegisterCommandsEvent {
+                commands: &mut cmds,
+            };
+            mod_impl.register_commands(&mut host, &mut cmd_event);
+            assert_eq!(cmds.len(), COMMANDS.len());
+            assert_eq!(SOURCE_JAR_COMPONENT, "atmcompat:source_contents");
+        });
+    }
+
+    #[test]
+    fn source_be_handles_long_and_missing_tags() {
+        let mut long_nbt = Compound::new();
+        long_nbt.insert(rules::SOURCE_JAR_NBT_KEY.into(), Tag::Long(64_000));
+        assert_eq!(game::read_be_source(&long_nbt), 64_000);
+
+        let mut overflow_long = Compound::new();
+        overflow_long.insert(rules::SOURCE_JAR_NBT_KEY.into(), Tag::Long(i64::MAX));
+        assert_eq!(game::read_be_source(&overflow_long), SOURCE_JAR_CAPACITY);
+
+        let mut neg_long = Compound::new();
+        neg_long.insert(rules::SOURCE_JAR_NBT_KEY.into(), Tag::Long(-123));
+        assert_eq!(game::read_be_source(&neg_long), 0);
+
+        let empty = Compound::new();
+        assert_eq!(game::read_be_source(&empty), 0);
+    }
+
+    #[test]
+    fn all_item_ids_resolve_through_rules_and_item_parts() {
+        use mod_api::prelude::ItemsHost;
+        let entries = vec![ModEntry::new("atmcompat", Box::new(Atmcompat::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mut all_ids = vec![SOURCE_JAR_BLOCK];
+            all_ids.extend(CAPACITORS.iter().map(|c| c.id));
+            all_ids.extend(GRINDING_BALLS.iter().map(|g| g.id));
+            let parsed: Vec<Identifier> = all_ids
+                .iter()
+                .map(|id| Identifier::parse(id).expect("valid id"))
+                .collect();
+            host.registries
+                .resolve_items(parsed.clone())
+                .expect("resolve items");
+            for (raw, ident) in all_ids.iter().zip(parsed.iter()) {
+                let key = ItemsHost::item_key(&host, ident).expect("item key");
+                let stack = ItemStack::new(key, 1).expect("stack");
+                assert_eq!(game::item_id(&host, &stack), *raw);
+            }
+        });
+    }
+
+    #[test]
+    fn invalid_command_arg_types_return_none() {
+        let mut host = FakeHost::new();
+        let dim = host.level.level().dimension();
+        let bad_pos = CommandInvocation::new(
+            vec!["atmcompat".into(), "source".into()],
+            vec![CommandArgument::new(
+                "pos".into(),
+                CommandArgumentValue::String("not-a-pos".into()),
+            )],
+            dim,
+            [0.0; 3],
+        );
+        assert!(run_command(&mut host, &console_source(), &bad_pos).is_none());
+
+        let bad_amount = CommandInvocation::new(
+            vec!["atmcompat".into(), "setsource".into()],
+            vec![
+                CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([0, 100, 0])),
+                CommandArgument::new("amount".into(), CommandArgumentValue::String("abc".into())),
+            ],
+            dim,
+            [0.0; 3],
+        );
+        assert!(run_command(&mut host, &console_source(), &bad_amount).is_none());
+    }
 }

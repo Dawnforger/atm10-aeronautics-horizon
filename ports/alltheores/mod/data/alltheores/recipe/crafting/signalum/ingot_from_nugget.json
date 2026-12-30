@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/signalum"
-    }
+    "a": "#c:nuggets/signalum"
   },
   "result": {
     "id": "alltheores:signalum_ingot",

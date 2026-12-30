@@ -327,4 +327,56 @@ mod tests {
         assert_eq!(COMPONENT_ACTIVE, "utilitarian:active");
         assert_eq!(COMPONENT_SLIMED, "utilitarian:slimed");
     }
+
+    #[test]
+    fn trader_llama_nitwit_blacklist_slime_and_trowel_rules() {
+        assert!(is_trader_entity("minecraft:trader_llama"));
+        assert!(is_nitwit_convert_item("minecraft:bookshelf"));
+        assert!(!is_nitwit_convert_item("minecraft:book"));
+
+        assert_eq!(DEFAULT_EQUIPMENT_DESPAWN_BLACKLIST.len(), 18);
+        assert!(is_equipment_despawn_blacklisted("minecraft:leather_helmet"));
+        assert!(is_equipment_despawn_blacklisted("minecraft:crossbow"));
+        assert!(!is_equipment_despawn_blacklisted("minecraft:netherite_sword"));
+
+        assert!(is_slime_nbt_size_capturable(Some(0))); // getSize() == 1
+        assert!(!is_slime_nbt_size_capturable(Some(1))); // getSize() == 2
+        assert!(!is_slime_nbt_size_capturable(None));
+
+        assert_eq!(slime_bucket_update_needed(false, true), Some(true));
+        assert_eq!(slime_bucket_update_needed(true, true), None);
+        assert_eq!(slime_bucket_update_needed(true, false), Some(false));
+
+        assert_eq!(trowel_target_pos([10, 100, -5], [0, 1, 0]), [10, 101, -5]);
+        assert_eq!(trowel_target_pos([10, 100, -5], [-1, 0, 0]), [9, 100, -5]);
+        assert_eq!(
+            trowel_roll(10, [1, 100, 2], 42),
+            trowel_roll(10, [1, 100, 2], 42)
+        );
+        assert_ne!(
+            trowel_roll(10, [1, 100, 2], 42),
+            trowel_roll(11, [1, 100, 2], 42)
+        );
+    }
+
+    #[test]
+    fn soliciting_carpet_overrides_banner() {
+        let mut idx = WorldIndex::default();
+        idx.no_soliciting_banners
+            .insert(("minecraft:overworld".into(), [0, 100, 0]));
+        idx.soliciting_carpets
+            .insert(("minecraft:overworld".into(), [5, 100, 0]), false);
+        // Normal soliciting carpet within range redirects rather than blocking.
+        assert_eq!(
+            idx.nearest_soliciting_carpet("minecraft:overworld", [8, 100, 0], 6),
+            Some(([5, 100, 0], false))
+        );
+        // Trapped carpet is returned with trapped=true.
+        idx.soliciting_carpets
+            .insert(("minecraft:overworld".into(), [12, 100, 0]), true);
+        assert_eq!(
+            idx.nearest_soliciting_carpet("minecraft:overworld", [13, 100, 0], 6),
+            Some(([12, 100, 0], true))
+        );
+    }
 }

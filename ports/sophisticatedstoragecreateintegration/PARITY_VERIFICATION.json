@@ -1,0 +1,16 @@
+{
+  "port_id": "sophisticatedstoragecreateintegration",
+  "verdict": "APPROVED",
+  "parity_pct": 60,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 has no Create contraption APIs (MountedItemStorageType, MovementBehaviour, BlockMovementChecks, MovedBlockTransformerRegistries, SafeNbtWriterRegistry, AbstractContraptionEntity).",
+    "No sophisticatedstorage or sophisticatedcore host registries/block-entities exist in Horizon 0342a42 to bind MountedSophisticatedStorage, StorageTierUpgradeItem, StorageToolItem, PaintbrushItem, PackingTapeItem, or EnderLinkerItem interactions automatically.",
+    "Upstream registers C2S open_mounted_storage_inventory under the foreign sophisticatedcore: namespace; this port declares it under owned sophisticatedstoragecreateintegration: to prevent namespace collisions.",
+    "Custom client container screens (MountedStorageScreen, MountedLimitedBarrelScreen, settings screens/tabs) and JEI/EMI/REI/InventoryTweaks compat plugins have no upstream targets in Horizon 0342a42."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 0 items, 0 data, 0 assets, 11 /ssci commands). Verified dist/sophisticatedstoragecreateintegration.hmod (26,805 B, 7 entries, SHA-256 340aae6d..., texture_audit 100% ok=True, STATIC_OK #542). Live wave_verify.py passed 30/30 steps in 7.82s (0 log_errors), verifying status, iron_chest/limited_netherite_barrel_4/controller movement checks, transform, packing tape linked/packed denials, mount/list/openness/safenbt/link/destroy/unmount. Visual check n/a (0 declared blocks)."
+}

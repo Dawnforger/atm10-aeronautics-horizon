@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chipped:cobbled_mossy_cobblestone"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "chipped:blocks/cobbled_mossy_cobblestone"
+}

@@ -1,0 +1,14 @@
+{
+  "port_id": "mcwbridges",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom rotate/mirror overrides on structure placement fall back to template defaults.",
+    "Bridge_Torch/Bridge_Lantern animateTick flame/smoke particles are not yet implemented in Rust."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 145 declared blocks, 146 items incl. pliers, 69 furnace-fuel items, 254 flat MC 26.4.1 recipes, 146 advancements with iron_bridge typo fixed). Verified dist/mcwbridges.hmod (299,969 B, 701 entries, SHA-256 8652a3f0..., texture_audit 100% ok=True, STATIC_OK #503). Live wave_verify.py passed 26/26 steps in 6.89s (0 log_errors), incl. status/count, give pliers/oak_log_bridge_middle, 11 block families placed, and 4 loot give checks. Visual check PASS 12/12 sampled blocks in mcwbridges_blocks.png, 0 checkerboards, 0 texture warnings (also confirmed 0 relics gui/tooltip/frame warnings remain)."
+}

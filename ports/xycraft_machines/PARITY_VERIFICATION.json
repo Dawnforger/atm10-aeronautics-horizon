@@ -1,0 +1,20 @@
+{
+  "port_id": "xycraft_machines",
+  "verdict": "APPROVED",
+  "parity_pct": 62,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "IlluminationFieldBlock volumetric lighting requires LevelLightEngineMixin/LightEngineMixin (not available in Horizon 0342a42); falls back to block light_emission=15.",
+    "LoopContext in ender_entity_teleport lacks a dimension getter in Horizon 0342a42; Enderman warp blocking checks tracked light fields across dimensions conservatively.",
+    "OBJ/composite/pipe/connected_textures loaders (96 upstream models) and animated CloudFX fxsprite shaders are replaced by clean-room MC 26.4.1 models + 4 procedural 16x16 RGBA cloud_*.png backdrops (inset 0.02..15.98, shade=false) over jar textures.",
+    "Machine GUIs/menus (Tank, Collector, Buffer, Charger, Fabricator, EngineeringTable, Proto, SoarynBox), custom laser/flare rendering, and fluid/energy/item pipe routing graphs are not yet ported.",
+    "7 upstream blockstates omitted from registry (energy_selector, fabricator_old, pipe_item, pipe_item_color_shifter, pipe_item_filter, pipe_item_resistive, pipe_item_sorter).",
+    "Gauntlet 3x3 Area Survey, Vein Search, and Vulcanization auto-smelt rules live in rules.rs but are not yet wired to per-item module NBT components or break_block/block_drops hooks.",
+    "Custom recipe types (extractor data recipes, refinery, solidifier, blender, ark_melter, centrifuge, crusher, isolator, mekanism compat) and foreign-namespace tags (xycraft, ae2, create) are omitted to prevent namespace collisions and broken refs.",
+    "No Modrinth SHA-512 entry exists for CurseForge-only xycraft_machines-0.7.53.jar; `cargo-horizon-mod check <file.hmod>` reports not found by SHA-512 even though the jar is staged locally in ~/.local/share/horizon/jars/ and project `cargo-horizon-mod check` passes."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 37 declared blocks, 67 standalone items / 103 item defs). Verified dist/xycraft_machines.hmod (152,449 B, 405 entries, SHA-256 46e8433675fcd8c1..., texture_audit 100% ok=True, STATIC_OK #294). Live wave_verify.py passed 32/32 steps in 5.38s with 0 log_errors (gives, 10 setblocks, 3/3 loot give mine + assert_inventory for machine_base/extractor/fabricator, commands for light_fields/hover_pylons/stakes/collectors/extractors/27 extractor recipes/64000 mB tank/495/500 power). Visual check PASS 24/24 sampled across xycraft_machines_blocks.png and xycraft_machines_extra.png (no checkerboards, no fallbacks; confirmed isolator [2,80,0] solid dark-gray texture matches upstream jar isolator.png RGB (88,88,88)/(78,78,78))."
+}

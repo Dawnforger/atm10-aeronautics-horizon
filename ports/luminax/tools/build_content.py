@@ -11,7 +11,8 @@ Produces:
 - data/luminax/horizon/block/<id>.json (192 block declarations matching
   BlockSet.java: bright variants light=15, dim variants light=0, exact vanilla
   stone templates).
-- data/luminax/horizon/creative_tab/luminax.json (all 192 items in BlockSet order).
+- data/luminax/horizon/creative_tab/creative_tab.json (all 192 items in BlockSet order,
+  matching upstream LuminaxRegistry.CREATIVE_TAB id `luminax:creative_tab`).
 - data/luminax/loot_table/blocks/*.json (192 loot tables, Horizon 26.4.1 format).
 - data/luminax/recipe/*.json (192 crafting recipes + 32 tint recipes moved from
   data/minecraft/recipe/ so we do not pollute the minecraft: recipe namespace),
@@ -104,6 +105,60 @@ def rewrite_tint_advancement(obj: dict) -> dict:
     return json.loads(text)
 
 
+def normalize_loot_tables_26_4_1() -> int:
+    """Convert MC 1.21.1 block loot tables to Horizon 26.4.1 schema.
+
+    Horizon 0342a42 expects:
+    - pool `"condition": {"type": "minecraft:survives_explosion"}` (singular, with `"type"`)
+      instead of 1.21.1 `"conditions": [{"condition": "minecraft:survives_explosion"}]`
+    - integer `"rolls": 1` (and omits `"bonus_rolls": 0.0`)
+    Matches Horizon 26.4.1 vanilla `stone_stairs.json`, `stone_button.json`, `amethyst_block.json`.
+    """
+    converted = 0
+    loot_dir = MOD_DIR / "data" / "luminax" / "loot_table" / "blocks"
+    for path in sorted(loot_dir.glob("*.json")):
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        out_pools = []
+        for pool in obj.get("pools", []):
+            new_pool: dict[str, object] = {}
+            conds = pool.get("conditions")
+            if isinstance(conds, list) and len(conds) == 1 and isinstance(conds[0], dict):
+                c = conds[0]
+                if isinstance(c.get("condition"), str):
+                    new_pool["condition"] = {"type": c["condition"]}
+                else:
+                    new_pool["condition"] = c
+            elif "condition" in pool:
+                new_pool["condition"] = pool["condition"]
+            new_pool["entries"] = pool["entries"]
+            rolls = pool.get("rolls", 1)
+            new_pool["rolls"] = int(rolls) if isinstance(rolls, float) and rolls.is_integer() else rolls
+            out_pools.append(new_pool)
+        obj["pools"] = out_pools
+        cc.write_json(path, obj)
+        converted += 1
+    return converted
+
+
+def normalize_advancements_26_4_1() -> int:
+    """Convert `minecraft:recipe_unlocked` condition key `"recipe"` -> `"recipes"` for 26.4.1."""
+    converted = 0
+    adv_dir = MOD_DIR / "data" / "luminax" / "advancement" / "recipes" / "misc"
+    for path in sorted(adv_dir.glob("*.json")):
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        changed = False
+        for crit in (obj.get("criteria") or {}).values():
+            if isinstance(crit, dict) and crit.get("trigger") == "minecraft:recipe_unlocked":
+                cond = crit.get("conditions")
+                if isinstance(cond, dict) and "recipe" in cond and "recipes" not in cond:
+                    cond["recipes"] = cond.pop("recipe")
+                    changed = True
+        if changed:
+            cc.write_json(path, obj)
+            converted += 1
+    return converted
+
+
 def clean_output_dirs() -> None:
     for rel in (
         MOD_DIR / "assets" / "luminax",
@@ -140,9 +195,30 @@ def generate_block_declarations() -> list[str]:
     return ordered_items
 
 
+def qualify_vanilla_model_parents() -> int:
+    """Prefix unqualified vanilla parent paths (e.g. `block/cube`) with `minecraft:`.
+
+    Upstream Luminax 1.3.1 datagen emits unqualified `block/block`, `block/cube`,
+    and `block/thin_block` parents in 7 `no_shade_*.json` models. Qualifying them
+    with `minecraft:` keeps every model chain unambiguous in MC 26.4.1 / Horizon
+    while leaving `shade: false`, `ambientocclusion: false`, and `neoforge_data`
+    untouched.
+    """
+    fixed = 0
+    models_dir = MOD_DIR / "assets" / "luminax" / "models"
+    for path in sorted(models_dir.rglob("*.json")):
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        parent = obj.get("parent")
+        if isinstance(parent, str) and parent and ":" not in parent:
+            obj["parent"] = f"minecraft:{parent}"
+            cc.write_json(path, obj)
+            fixed += 1
+    return fixed
+
+
 def generate_creative_tab(ordered_items: list[str]) -> None:
     cc.write_json(
-        MOD_DIR / "data" / "luminax" / "horizon" / "creative_tab" / "luminax.json",
+        MOD_DIR / "data" / "luminax" / "horizon" / "creative_tab" / "creative_tab.json",
         {
             "title": "itemGroup.luminax",
             "icon": "luminax:white_luminax_block",
@@ -205,6 +281,7 @@ def main() -> None:
     clean_output_dirs()
     # Extract assets (blockstates, models incl. no_shade_*, textures, lang)
     assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
+    qualified_parents = qualify_vanilla_model_parents()
     # Extract luminax loot tables, advancements, and tags (recipes handled separately for normalization)
     data_counts = cc.extract_filtered_data(
         JAR_PATH,
@@ -214,15 +291,18 @@ def main() -> None:
         allowed_folders={"loot_table", "advancement", "tags"},
     )
     recipe_counts = extract_recipes_and_minecraft_tags()
+    loot_converted = normalize_loot_tables_26_4_1()
+    adv_converted = normalize_advancements_26_4_1()
     ordered_items = generate_block_declarations()
     generate_creative_tab(ordered_items)
     common_tags = generate_common_tags()
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
 
     print(
-        f"[PERMISSIVE_EXTRACT] assets={assets} items={len(ordered_items)} "
-        f"data={data_counts} recipes={recipe_counts} common_tags={common_tags} "
-        f"upstream_licenses={licenses}"
+        f"[PERMISSIVE_EXTRACT] assets={assets} qualified_parents={qualified_parents} "
+        f"items={len(ordered_items)} loot_26_4_1={loot_converted} adv_26_4_1={adv_converted} "
+        f"data={data_counts} recipes={recipe_counts} "
+        f"common_tags={common_tags} upstream_licenses={licenses}"
     )
 
 

@@ -130,6 +130,10 @@
         "type": "minecraft:model",
         "model": "explorerscompass:item/explorerscompass_31"
       }
+    },
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "explorerscompass:item/explorerscompass_16"
     }
   }
 }

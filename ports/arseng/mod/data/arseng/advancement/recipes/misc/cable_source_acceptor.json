@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "arseng:cable_source_acceptor"
+        "recipes": "arseng:cable_source_acceptor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

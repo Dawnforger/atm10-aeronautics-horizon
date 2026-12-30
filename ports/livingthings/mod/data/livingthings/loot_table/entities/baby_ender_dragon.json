@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chorus_flower",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0,
@@ -21,9 +21,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chorus_fruit",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0,
@@ -40,9 +40,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:ender_pearl",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0,
@@ -53,5 +53,6 @@
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "livingthings:entities/baby_ender_dragon"
 }

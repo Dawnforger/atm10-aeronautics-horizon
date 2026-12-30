@@ -179,14 +179,22 @@ pub fn effective_mod(host: &dyn Host, cfg: &Config, stack: &ItemStack) -> String
     mod_from_stack(host, cfg, stack)
 }
 
-/// Checks whether a stored book matches `target_mod` by `defined_mod` or resolved namespace.
-fn book_matches_mod(host: &dyn Host, cfg: &Config, book: &ItemStack, target_mod: &str) -> bool {
-    if let Some(dm) = read_string(book, COMP_DEFINED_MOD) {
-        if dm == target_mod {
-            return true;
-        }
-    }
-    mod_from_stack(host, cfg, book) == target_mod
+/// Finds the stored book index matching `target_mod`: exact `defined_mod` match first,
+/// then fallback to alias-resolved item namespace.
+pub fn find_book_index_for_mod(
+    host: &dyn Host,
+    cfg: &Config,
+    stored: &[ItemStack],
+    target_mod: &str,
+) -> Option<usize> {
+    stored
+        .iter()
+        .position(|s| read_string(s, COMP_DEFINED_MOD).as_deref() == Some(target_mod))
+        .or_else(|| {
+            stored
+                .iter()
+                .position(|s| mod_from_stack(host, cfg, s) == target_mod)
+        })
 }
 
 /// Strips Akashic Tome tracking components from `stack`, yielding a clean extracted book.
@@ -268,22 +276,19 @@ pub fn make_morphed_stack(
     let mut next = if target_mod == MINECRAFT {
         let tome_key = item_key(host, TOME_ID)?;
         let mut base = ItemStack::new(tome_key, 1)?;
+        // Restore custom_name without persisting COMP_CUSTOM_TOME_NAME on the base tome,
+        // matching upstream MorphingHandler so later anvil renames take effect.
         if let Some(ref custom) = saved_custom_name {
             write_custom_name(&mut base, custom.clone());
-            write_string(&mut base, COMP_CUSTOM_TOME_NAME, custom.clone());
         }
         base
-    } else if let Some(idx) = stored
-        .iter()
-        .position(|s| book_matches_mod(host, cfg, s, target_mod))
-    {
+    } else if let Some(idx) = find_book_index_for_mod(host, cfg, &stored, target_mod) {
         stored.remove(idx)
     } else {
         let tome_key = item_key(host, TOME_ID)?;
         let mut base = ItemStack::new(tome_key, 1)?;
         if let Some(ref custom) = saved_custom_name {
             write_custom_name(&mut base, custom.clone());
-            write_string(&mut base, COMP_CUSTOM_TOME_NAME, custom.clone());
         }
         base
     };
@@ -291,11 +296,11 @@ pub fn make_morphed_stack(
     let morphed = !is_base_tome(host, &next);
     write_tool_content(host, &mut next, &stored);
     write_bool(&mut next, COMP_IS_MORPHED, morphed);
-    if let Some(ref custom) = saved_custom_name {
-        write_string(&mut next, COMP_CUSTOM_TOME_NAME, custom.clone());
-    }
 
-    if !is_base_tome(host, &next) {
+    if morphed {
+        if let Some(ref custom) = saved_custom_name {
+            write_string(&mut next, COMP_CUSTOM_TOME_NAME, custom.clone());
+        }
         let og_name = stack_display_name(host, &next);
         write_string(&mut next, COMP_OG_DISPLAY_NAME, og_name.clone());
         let formatted = rules::format_morphed_name(saved_custom_name.as_deref(), &og_name);
@@ -327,10 +332,7 @@ pub fn get_shift_stack_for_mod(
     // Only morph into a non-minecraft target if the tome actually holds a book for that mod.
     if target_mod != MINECRAFT {
         let stored = read_tool_content(host, stack);
-        if !stored
-            .iter()
-            .any(|s| book_matches_mod(host, cfg, s, target_mod))
-        {
+        if find_book_index_for_mod(host, cfg, &stored, target_mod).is_none() {
             return None;
         }
     }

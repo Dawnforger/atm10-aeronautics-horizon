@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:gray_luminax_stairs"
+        "recipes": "luminax:gray_luminax_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

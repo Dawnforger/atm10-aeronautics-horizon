@@ -163,3 +163,58 @@ pub fn drop_item_at(
     ];
     host.summon(dimension, "minecraft:item", at, nbt).is_some()
 }
+
+/// Return true if `player` is currently sneaking (shift key held).
+pub fn is_sneaking(host: &dyn ServerHost, player: u128) -> bool {
+    host.player(player)
+        .map(PlayerRef::entity)
+        .is_some_and(|e| e.is_shift_key_down(host).unwrap_or(false))
+}
+
+/// Shrink the item in `player`'s `hand` by 1 (clears hand when count reaches 0).
+pub fn shrink_hand_item(host: &mut dyn ServerHost, player: u128, hand: Hand, stack: &ItemStack) {
+    let Some(living) = host.player(player).and_then(|p| host.living(p.entity())) else {
+        return;
+    };
+    let left = stack.count().saturating_sub(1);
+    let next = if left == 0 {
+        None
+    } else {
+        ItemStack::new(stack.item(), left)
+    };
+    let _ = living.set_hand_item(host, hand, next);
+}
+
+/// Read an integer tag from an entity's NBT compound.
+pub fn entity_nbt_int(host: &mut dyn ServerHost, entity: EntityRef, key: &str) -> Option<i32> {
+    let nbt = entity.nbt(host)?;
+    let val = nbt
+        .iter()
+        .find(|(k, _)| k.to_string().ok().as_deref() == Some(key))
+        .map(|(_, v)| v)?;
+    match val {
+        Tag::Int(v) => Some(*v),
+        Tag::Byte(v) => Some(*v as i32),
+        Tag::Short(v) => Some(*v as i32),
+        Tag::Long(v) => Some(*v as i32),
+        _ => None,
+    }
+}
+
+/// Consume 1 item from `slot` in `player`'s `ENTITY_ITEMS` capability inside a transaction.
+pub fn consume_one_from_slot(host: &mut dyn ServerHost, player: u128, slot: usize) -> bool {
+    let Some(entity) = host.player(player).map(PlayerRef::entity) else {
+        return false;
+    };
+    let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
+        return false;
+    };
+    let Some(res) = items.resource(host, slot) else {
+        return false;
+    };
+    host.transaction(|host, tx| {
+        let extracted = items.extract(host, tx, slot, &res, 1);
+        Ok::<bool, ()>(extracted > 0)
+    })
+    .unwrap_or(false)
+}

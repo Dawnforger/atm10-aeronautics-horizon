@@ -475,6 +475,28 @@ pub fn unwaxed_block(id: &str) -> Option<String> {
     Some(block_id(family, state, false))
 }
 
+/// Replace the block ID inside a serialized blockstate string, preserving properties.
+/// Example: `("everythingcopper:copper_lantern[hanging=true]", "everythingcopper:exposed_copper_lantern")`
+/// -> `"everythingcopper:exposed_copper_lantern[hanging=true]"`.
+pub fn replace_block_state_name(state_str: &str, new_block_id: &str) -> String {
+    match state_str.find('[') {
+        Some(idx) => format!("{new_block_id}{}", &state_str[idx..]),
+        None => new_block_id.to_string(),
+    }
+}
+
+/// Next damaged state for a copper anvil (`CopperAnvil.buildAnvilMap`).
+/// Preserves oxidation stage and waxed flag; returns `None` if already `damaged_*` or not an anvil.
+pub fn damage_copper_anvil(id: &str) -> Option<String> {
+    let (family, state, waxed) = parse_block_id(id)?;
+    let next_family = match family {
+        BlockFamily::Anvil => BlockFamily::ChippedAnvil,
+        BlockFamily::ChippedAnvil => BlockFamily::DamagedAnvil,
+        _ => return None,
+    };
+    Some(block_id(next_family, state, waxed))
+}
+
 /// Result of using an axe or honeycomb on a copper block.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BlockTransform {
@@ -666,7 +688,7 @@ pub fn is_oxidizable_item(item_id: &str) -> bool {
         .any(|spec| spec.oxidizable && (spec.id == item_id || spec.path == item_id))
 }
 
-/// Whether `item_id` is an armor piece that oxidizes in slots 36..=39.
+/// Whether `item_id` is an armor piece that oxidizes in Horizon/vanilla armor slots 100..=103.
 pub fn is_copper_armor_item(item_id: &str) -> bool {
     matches!(
         item_id.strip_prefix("everythingcopper:").unwrap_or(item_id),
@@ -695,15 +717,15 @@ pub fn is_axe_item(item_id: &str) -> bool {
 }
 
 /// Whether an item slot triggers `inventoryTick` oxidation.
-/// Matches Java classes:
-/// - Armor oxidizes in slots 36..=39.
+/// Matches Java classes + Horizon `InventoryTickEvent` slot numbering:
+/// - Armor oxidizes in slots `100..=103` (100 feet, 101 legs, 102 chest, 103 head).
 /// - Tools & shears oxidize when `selected` or in slot `0`.
 pub fn should_slot_weather(item_id: &str, slot: i32, selected: bool) -> bool {
     if !is_oxidizable_item(item_id) {
         return false;
     }
     if is_copper_armor_item(item_id) {
-        (36..=39).contains(&slot)
+        (100..=103).contains(&slot)
     } else {
         selected || slot == 0
     }
@@ -890,13 +912,13 @@ pub fn copper_poisoning_damage(amplifier: u32) -> f32 {
     (2u32 << amplifier.min(8)) as f32
 }
 
-/// Damage type ID matching `CopperPoisoning.applyEffectTick`.
-pub fn copper_poisoning_damage_type(amplifier: u32) -> &'static str {
-    match amplifier {
-        0 => "everythingcopper:copper_poisoning",
-        1 => "everythingcopper:copper_poisoning1",
-        2 => "everythingcopper:copper_poisoning2",
-        _ => "everythingcopper:copper_poisoning3",
+/// Damage type ID matching `CopperPoisoning.applyEffectTick` (`random.nextInt(4)`).
+pub fn copper_poisoning_damage_type(roll: u32) -> &'static str {
+    match roll % 4 {
+        0 => "everythingcopper:copper_poisoning1",
+        1 => "everythingcopper:copper_poisoning2",
+        2 => "everythingcopper:copper_poisoning3",
+        _ => "everythingcopper:copper_poisoning",
     }
 }
 

@@ -1,0 +1,16 @@
+{
+  "port_id": "solargeneration",
+  "verdict": "APPROVED",
+  "parity_pct": 85,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Slotless SolarPanelScreen GUI and UpdateSolarPanel S2C sync packet omitted (live chat status on right-click instead).",
+    "minecraft:custom_data['solargeneration:energy'] used instead of custom DataComponentType.",
+    "Upstream recipes referencing #c:nuggets/{iron,lead,steel,invar,electrum,signalum,enderium,lumium,platinum} emit 31 non-fatal 'recipes: invalid ingredient' warnings in standalone mode without an external #c: tag pack (kept faithful for ATM10A pack).",
+    "edivadlib UpdateChecker omitted."
+  ],
+  "notes": "Verified dist/solargeneration.hmod (144,299 B, 217 entries, AGPLv3 NOTICE bundled), texture_audit 100% ok=True, 7/7 MC 26.4.1 loot tables (copy_components), 46/46 MC 26.4.1 advancements, wave_verify.py 41/41 (10.11s, 0 log errors; live FE generation 9/88/2359296, noon 262144/midnight 0 FE/t, 5 advancements popped live, 3/3 loot give mine dropped 1 panel each), and explicit visual_block_check.py --blocks (7/7 crisp pedestal solar panels, 0 missing/fallback textures, 0 texture warnings). Adjusted parity 88%->85% for omitted GUI/packet and standalone #c:nuggets warnings."
+}

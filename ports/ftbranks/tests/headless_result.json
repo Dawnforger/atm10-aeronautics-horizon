@@ -1,6 +1,6 @@
 {
   "mod_id": "ftbranks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cae30a40b9ef/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-05bd00e84d60/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='admin' matched=True seen=['- admin (Admin, power 1000)', '- vip (VIP, power 50)', '- member (Member, power 1)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='admin' matched=True seen=['- member (Member, power 1)', '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
     },
     {
       "step": "2:command",
@@ -28,50 +28,150 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='helper' matched=True seen=['- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='helper' matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Created rank 'mvp_plus' (name 'MVP+', power 1)\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='ftbranks.name_format' matched=True seen=['- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='mvp_plus' matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Condition 'always_active' added to rank 'helper'\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='always_active' matched=True seen=['- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='ftbranks.name_format' matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Rank ID: helper, Rank Name: helper, Power: 25\",\"Condition: always_active\",\"Permission nodes:\",\"- ftbranks.name_format = &e[Helper] {name}\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"1 permission node(s) in rank 'helper':\",\"- ftbranks.name_format = &e[Helper] {name}\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Power: 25' matched=True seen=['- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle=\"1 permission node(s) in rank 'helper'\" matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Deleted rank 'helper'\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Condition 'always_active' added to rank 'helper'\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle=\"Deleted rank 'helper'\" matched=True seen=['- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='always_active' matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Rank ID: helper, Rank Name: helper, Power: 25\",\"Condition: always_active\",\"Permission nodes:\",\"- ftbranks.name_format = &e[Helper] {name}\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Power: 25' matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Player TestBot added to rank 'helper'!\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle=\"Player TestBot added to rank 'helper'\" matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ranks added to player 'TestBot':\",\"- helper\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='- helper' matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Players with rank 'helper':\",\"- TestBot\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='- TestBot' matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Player TestBot removed from rank 'helper'!\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle=\"Player TestBot removed from rank 'helper'\" matched=True seen=[\"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)', 'Ranks:']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Permission node 'ftbranks.name_format' removed from rank 'helper'\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle=\"removed from rank 'helper'\" matched=True seen=[\"Created rank 'mvp_plus' (name 'MVP+', power 1)\", \"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)', '- admin (Admin, power 1000)']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"README file refreshed! (83 commands)\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='README file refreshed!' matched=True seen=[\"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\", \"Created rank 'mvp_plus' (name 'MVP+', power 1)\", \"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)', '- vip (VIP, power 50)']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ranks reloaded from disk!\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Ranks reloaded from disk!' matched=True seen=[\"1 permission node(s) in rank 'helper':\", \"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\", \"Created rank 'mvp_plus' (name 'MVP+', power 1)\", \"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deleted rank 'helper'\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle=\"Deleted rank 'helper'\" matched=True seen=['- ftbranks.name_format = &e[Helper] {name}', \"1 permission node(s) in rank 'helper':\", \"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\", \"Created rank 'mvp_plus' (name 'MVP+', power 1)\", \"Created rank 'helper' (name 'helper', power 25)\"]"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deleted rank 'mvp_plus'\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle=\"Deleted rank 'mvp_plus'\" matched=True seen=[\"Condition 'always_active' added to rank 'helper'\", '- ftbranks.name_format = &e[Helper] {name}', \"1 permission node(s) in rank 'helper':\", \"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\", \"Created rank 'mvp_plus' (name 'MVP+', power 1)\"]"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9ea7920cd586f5ac\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5218 images in 5027 places (191 repeats share one)\nHorizon: block models incomplete (assets/minecraft/models/block/template_farmland.json); using the missing model\nHorizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json\nHorizon: block sprites: 1471 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.48s\nload pack tables: 0.57s\nload items: 0.73s\nHorizon: resources loaded in 0.8s; 40024 block states, 2218 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbranks-1091656-743.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 357.722971ms\nHorizon: network recipes key: mods=a410dd features=ebdc84 packs=d1c541 resources=d49dd8 defaults=aa23b7 recipes=a8b9c5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 420.210083ms\nHorizon: network recipes key: mods=5ba875 features=ef4ede packs=7b7cf8 resources=ba8de1 defaults=548915 recipes=c60fd4\nHorizon: the network recipes are built (306 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.64
+  "log_tail": "Horizon 0.1.0\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/bell_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/chain_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/copper_chain.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/covered_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/cross_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/festive_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/golden_chain.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/striped_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/tavern_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/wall_lantern.json; the mod's own file wins\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/378f1c8cad268acd\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4779 images in 4588 places (191 repeats share one)\nHorizon: block sprites: 1380 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.35s\nload pack tables: 3.44s\nload items: 3.59s\nHorizon: resources loaded in 3.6s; 39760 block states, 1826 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbranks-269001-72473.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=b15f67 features=ceb0f6 packs=a9552d resources=72674c defaults=ba1b9f recipes=49ab80\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 371.428668ms\nHorizon: live features ready in 431.47783ms\nHorizon: network recipes key: mods=cb9b37 features=52a5d7 packs=95afcb resources=c339ce defaults=0c7ab6 recipes=42119c\nHorizon: the network recipes are built (314 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.61
 }

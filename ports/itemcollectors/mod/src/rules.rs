@@ -613,6 +613,47 @@ pub fn parse_bool(s: &str) -> Option<bool> {
     }
 }
 
+/// Base 13-box pedestal + crystal cage shape in pixel units (0..16) for `facing=down`,
+/// matching `CollectorBlock.SHAPE` in upstream Item Collectors 1.1.10.
+pub const BASE_COLLECTOR_BOXES_PX: [[f64; 6]; 13] = [
+    [3.0, 0.0, 3.0, 13.0, 1.0, 13.0],
+    [5.0, 1.0, 5.0, 11.0, 2.0, 11.0],
+    [6.0, 2.0, 6.0, 10.0, 5.0, 10.0],
+    [5.0, 5.0, 5.0, 11.0, 6.0, 11.0],
+    [5.0, 6.0, 5.0, 6.0, 11.0, 6.0],
+    [5.0, 6.0, 10.0, 6.0, 11.0, 11.0],
+    [10.0, 6.0, 5.0, 11.0, 11.0, 6.0],
+    [10.0, 6.0, 10.0, 11.0, 11.0, 11.0],
+    [6.0, 10.0, 5.0, 10.0, 11.0, 6.0],
+    [6.0, 10.0, 10.0, 10.0, 11.0, 11.0],
+    [5.0, 10.0, 6.0, 6.0, 11.0, 10.0],
+    [10.0, 10.0, 6.0, 11.0, 11.0, 10.0],
+    [6.0, 6.0, 6.0, 10.0, 10.0, 10.0],
+];
+
+/// Rotate a pixel-space AABB `[x0,y0,z0,x1,y1,z1]` from `facing=down` to `facing`,
+/// returning block-space coordinates `[0.0, 1.0]`.
+pub fn collector_boxes(facing: Facing) -> [[f64; 6]; 13] {
+    BASE_COLLECTOR_BOXES_PX.map(|[x0, y0, z0, x1, y1, z1]| {
+        let (rx0, ry0, rz0, rx1, ry1, rz1) = match facing {
+            Facing::Down => (x0, y0, z0, x1, y1, z1),
+            Facing::Up => (x0, 16.0 - y1, z0, x1, 16.0 - y0, z1),
+            Facing::North => (x0, z0, y0, x1, z1, y1),
+            Facing::South => (x0, z0, 16.0 - y1, x1, z1, 16.0 - y0),
+            Facing::West => (y0, x0, z0, y1, x1, z1),
+            Facing::East => (16.0 - y1, x0, z0, 16.0 - y0, x1, z1),
+        };
+        [
+            rx0 / 16.0,
+            ry0 / 16.0,
+            rz0 / 16.0,
+            rx1 / 16.0,
+            ry1 / 16.0,
+            rz1 / 16.0,
+        ]
+    })
+}
+
 /// Extract an item's filter count from a list of slot entries.
 pub fn active_filter_count(filter: &[Option<FilterEntry>]) -> usize {
     filter.iter().filter(|e| e.is_some()).count()

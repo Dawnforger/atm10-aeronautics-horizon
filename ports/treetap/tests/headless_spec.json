@@ -51,6 +51,54 @@
     {
       "action": "assert_message",
       "contains": "treetap:sap_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 minecraft:oak_log"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 -1 treetap:tap[facing=north,attached=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 99 -1 treetap:wooden_sap_collector[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "treetap inspect 2 99 -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "treetap:wooden_sap_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 minecraft:oak_log"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 -1 treetap:tap[facing=north,attached=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 99 -1 treetap:ceramic_sap_collector[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "treetap inspect 4 99 -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "treetap:ceramic_sap_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 -1"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 99 -1"
     }
   ],
   "forbidden_log_patterns": [
@@ -58,6 +106,9 @@
     "panicked at.*treetap",
     "Part is attached twice",
     "unknown sound",
-    "Failed to parse recipe.*treetap"
+    "Failed to parse recipe.*treetap",
+    "recipes: invalid ingredient",
+    "invalid data file.*treetap",
+    "using the missing texture for treetap:"
   ]
 }

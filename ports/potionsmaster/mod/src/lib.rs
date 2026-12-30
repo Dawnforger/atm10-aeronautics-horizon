@@ -10,6 +10,7 @@
 //! - Pure rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
 
 mod game;
+mod optional_data;
 pub mod rules;
 
 use mod_api::*;
@@ -179,6 +180,13 @@ impl Potionsmaster {
     }
 }
 
+fn register_brewing_reagents(additions: &mut Vec<RecipePropertyAddition>) {
+    additions.push(RecipePropertyAddition::new(
+        "minecraft:brewing_reagent",
+        rules::all_calcinated_powder_ids(),
+    ));
+}
+
 fn format_arg_text(value: &CommandArgumentValue) -> String {
     match value {
         CommandArgumentValue::Id(id) => id.to_string(),
@@ -204,6 +212,21 @@ impl Hooks for Potionsmaster {
                 item_id: "potionsmaster:tile_mortar",
             },
         );
+    }
+
+    fn data_pack_files(&self, host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let loaded_mods = host.loaded_mod_ids();
+        event
+            .files
+            .extend(optional_data::build_data_pack_files(&loaded_mods));
+    }
+
+    fn recipe_property_sets(
+        &self,
+        _context: &dyn DataLoadContext,
+        event: &mut RecipePropertySetsEvent<'_>,
+    ) {
+        register_brewing_reagents(event.additions);
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -484,5 +507,108 @@ mod tests {
             assert!(s.last_pos.is_none());
             assert!(!s.dirty);
         }
+    }
+
+    #[test]
+    fn data_pack_files_emits_brewing_and_gates_cross_mod_recipes() {
+        let standalone = optional_data::build_data_pack_files(&["minecraft".into(), "potionsmaster".into()]);
+        // 22 ores * 3 brewing tiers (base, splash, lingering) = 66 files, 0 unresolved cross-mod recipes.
+        assert_eq!(standalone.len(), 66);
+        assert!(standalone.iter().all(|(k, _)| k.starts_with("recipe/minecraft:brewing/potionsmaster_")));
+        let (_, base_bytes) = standalone
+            .iter()
+            .find(|(k, _)| k == "recipe/minecraft:brewing/potionsmaster_diamond_sight_base")
+            .expect("diamond base brewing recipe");
+        let base_json = std::str::from_utf8(base_bytes).unwrap();
+        assert!(base_json.contains("\"type\":\"minecraft:brewing\""));
+        assert!(base_json.contains("potionsmaster:calcinated_diamond_oresight_powder"));
+        assert!(base_json.contains("potionsmaster:diamond_sight_potion"));
+
+        let with_atm = optional_data::build_data_pack_files(&[
+            "minecraft".into(),
+            "potionsmaster".into(),
+            "allthemodium".into(),
+            "alltheores".into(),
+        ]);
+        assert_eq!(with_atm.len(), 66 + 12);
+        let (_, atm_bytes) = with_atm
+            .iter()
+            .find(|(k, _)| k == "recipe/potionsmaster:allthemodium_oresight_powder")
+            .expect("allthemodium recipe when mod loaded");
+        let atm_json = std::str::from_utf8(atm_bytes).unwrap();
+        assert!(atm_json.contains("allthemodium:raw_allthemodium"));
+        assert!(!atm_json.contains("#c:ores/"));
+
+        let mut files = Vec::new();
+        files.extend(optional_data::build_data_pack_files(&["minecraft".into(), "potionsmaster".into()]));
+        assert_eq!(files.len(), 66);
+        assert!(files.iter().all(|(k, _)| {
+            let body = std::str::from_utf8(k.as_bytes()).unwrap_or("");
+            body.starts_with("recipe/minecraft:brewing/")
+        }));
+        assert!(files.iter().all(|(_, bytes)| {
+            let text = std::str::from_utf8(bytes).unwrap();
+            text.starts_with('{') && text.ends_with('}')
+        }));
+    }
+
+    #[test]
+    fn brewing_reagent_property_set_includes_all_calcinated_powders() {
+        let mut additions = Vec::new();
+        register_brewing_reagents(&mut additions);
+        assert_eq!(additions.len(), 1);
+        assert_eq!(additions[0].set, "minecraft:brewing_reagent");
+        assert_eq!(additions[0].items.len(), 22);
+        assert!(additions[0].items.contains(&"potionsmaster:calcinated_diamond_oresight_powder".to_string()));
+        assert!(additions[0].items.contains(&"potionsmaster:calcinated_zinc_oresight_powder".to_string()));
+    }
+
+    #[test]
+    fn handle_command_aliases_errors_and_scan() {
+        let mod_impl = Potionsmaster::default();
+        let mut host = FakeHost::new();
+        let source = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let alias_inv = CommandInvocation::new(
+            vec!["potionsmaster".into(), "info".into()],
+            vec![CommandArgument::new(
+                "ore".into(),
+                CommandArgumentValue::String("netherite".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(mod_impl.handle_command(&mut host, &source, &alias_inv));
+
+        let unknown_inv = CommandInvocation::new(
+            vec!["potionsmaster".into(), "info".into()],
+            vec![CommandArgument::new(
+                "ore".into(),
+                CommandArgumentValue::Id(Identifier::parse("potionsmaster:nonexistent").unwrap()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(mod_impl.handle_command(&mut host, &source, &unknown_inv));
+
+        let scan_unknown = CommandInvocation::new(
+            vec!["potionsmaster".into(), "scan".into()],
+            vec![CommandArgument::new(
+                "ore".into(),
+                CommandArgumentValue::String("not_an_ore".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(mod_impl.handle_command(&mut host, &source, &scan_unknown));
+
+        let unrelated = CommandInvocation::new(
+            vec!["other".into()],
+            vec![],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(!mod_impl.handle_command(&mut host, &source, &unrelated));
     }
 }

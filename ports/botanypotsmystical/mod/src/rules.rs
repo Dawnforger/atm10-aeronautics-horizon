@@ -29,9 +29,11 @@ pub const FERTILIZED_ESSENCE_ID: &str = "mysticalagriculture:fertilized_essence"
 pub const INFERIUM_FARMLAND_ID: &str = "mysticalagriculture:inferium_farmland";
 
 /// Config path relative to `config/` for general settings.
+/// Upstream Prickle path: `botanypots-mysticalagriculture/general`.
 pub const CONFIG_FILE_GENERAL: &str = "botanypotsmystical/general.toml";
 
 /// Config path relative to `config/` for per-tier tick rates.
+/// Upstream Prickle path: `botanypots-mysticalagriculture/tiers/<namespace>/<path>`.
 pub const CONFIG_FILE_TIERS: &str = "botanypotsmystical/tiers.toml";
 
 /// Upstream Mystical Agriculture default for `secondarySeedDrops`.
@@ -293,6 +295,22 @@ impl CropTier {
     /// Matches `CropTier.isEffectiveFarmland(block)` for the farmland block ID passed to `MysticalCrop`.
     pub fn is_effective_farmland(&self, farmland_block_id: &str) -> bool {
         self.farmland_id == farmland_block_id
+    }
+}
+
+/// Return the upstream `mysticalagradditions:*_crux` block ID required by one of the
+/// 6 tier-6 crux crops shipped in `botanypotsmystical-neoforge-1.21.1-21.1.12.jar`.
+pub fn crux_block_for_crop(crop_id: &str) -> Option<&'static str> {
+    match crop_id {
+        "mysticalagradditions:awakened_draconium" => {
+            Some("mysticalagradditions:awakened_draconium_crux")
+        }
+        "mysticalagradditions:dragon_egg" => Some("mysticalagradditions:dragon_egg_crux"),
+        "mysticalagradditions:gaia_spirit" => Some("mysticalagradditions:gaia_spirit_crux"),
+        "mysticalagradditions:nether_star" => Some("mysticalagradditions:nether_star_crux"),
+        "mysticalagradditions:neutronium" => Some("mysticalagradditions:neutronium_crux"),
+        "mysticalagradditions:nitro_crystal" => Some("mysticalagradditions:nitro_crystal_crux"),
+        _ => None,
     }
 }
 

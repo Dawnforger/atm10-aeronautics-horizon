@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "connectedglass:vanilla_light_blue_stained_glass"
+      }
+    },
+    "has_scratched_glass_light_blue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "connectedglass:scratched_glass_light_blue"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scratched_glass_light_blue"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "connectedglass:vanilla_light_blue_stained_glass"
+    ]
+  }
+}

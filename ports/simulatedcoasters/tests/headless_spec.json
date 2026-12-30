@@ -6,19 +6,132 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared all links"
+    },
+    {
+      "action": "command",
       "cmd": "simulatedcoasters status"
     },
     {
       "action": "assert_message",
-      "contains": "max_span=45"
+      "contains": "anchors_linked=0"
     },
     {
       "action": "command",
-      "cmd": "simulatedcoasters bezier 0 64 0 20 64 0"
+      "cmd": "fill -2 99 -2 12 99 4 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 100 -2 12 102 4 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 simulatedcoasters:coaster_anchorpoint[facing=up,chain_lift_shaft=false,track_connected=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 simulatedcoasters:coaster_anchorpoint[facing=up,chain_lift_shaft=true,track_connected=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 simulatedcoasters:coaster_cart[snap_engaged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 simulatedcoasters:coaster_track_material[shape=zo,turn=false,waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 simulatedcoasters:red_balloon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 simulatedcoasters:rivet[facing=up]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simulatedcoasters:coaster_anchorpoint",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simulatedcoasters:coaster_cart",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simulatedcoasters:red_balloon",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simulatedcoasters:rivet",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p simulatedcoasters:coaster_track 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simulatedcoasters:coaster_track",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters bezier 0 100 0 20 100 0"
     },
     {
       "action": "assert_message",
       "contains": "valid=true"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters anchor link 0 100 0 10 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "anchor link ok=true"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters anchor dye 0 100 0 red_dye"
+    },
+    {
+      "action": "assert_message",
+      "contains": "anchor dye ok=true"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters cart link 2 100 0 5 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cart link ok=true"
     },
     {
       "action": "command",
@@ -30,11 +143,27 @@
     },
     {
       "action": "command",
+      "cmd": "simulatedcoasters chainlift step 0 256"
+    },
+    {
+      "action": "assert_message",
+      "contains": "to=1.60"
+    },
+    {
+      "action": "command",
       "cmd": "simulatedcoasters rivet cycle 75"
     },
     {
       "action": "assert_message",
       "contains": "next=0"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters rivet get 8 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "deg=0"
     },
     {
       "action": "command",
@@ -46,44 +175,52 @@
     },
     {
       "action": "command",
-      "cmd": "give @p simulatedcoasters:coaster_anchorpoint 2"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p simulatedcoasters:coaster_track 1"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p simulatedcoasters:coaster_cart 2"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p simulatedcoasters:rivet 1"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p simulatedcoasters:red_balloon 2"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 65 0 simulatedcoasters:coaster_anchorpoint[facing=up,chain_lift_shaft=false,track_connected=false]"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 2 65 0 simulatedcoasters:red_balloon"
-    },
-    {
-      "action": "command",
-      "cmd": "simulatedcoasters balloon pop 2 65 0"
+      "cmd": "simulatedcoasters balloon pop 6 100 0"
     },
     {
       "action": "assert_message",
       "contains": "popped=true"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters anchor unlink 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "removed=1"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters cart unlink 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "removed=1"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared all links"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "anchors_linked=0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*simulatedcoasters",
     "panicked at.*simulatedcoasters",
-    "Part is attached twice"
+    "Part is attached twice",
+    "using the missing texture for simulatedcoasters:",
+    "invalid data file.*simulatedcoasters",
+    "recipes: invalid ingredient",
+    "unregistered serializer"
   ]
 }

@@ -68,6 +68,52 @@ pub fn write_meta(stack: &mut ItemStack, meta: &BackpackMeta) {
     set_compound(stack, "minecraft:custom_data", custom);
 }
 
+/// Read `BackpackMeta` from a block entity's saved NBT compound (`sbp_meta` string).
+pub fn read_be_meta(nbt: &Compound) -> Option<BackpackMeta> {
+    let Tag::String(raw) = nbt.get(&META_KEY.into())? else {
+        return None;
+    };
+    Some(BackpackMeta::decode(&raw.to_string_lossy()))
+}
+
+/// Build a small NBT patch compound carrying `sbp_meta` for `BlockEntityRef::merge_data`.
+pub fn make_be_meta_patch(meta: &BackpackMeta) -> Compound {
+    let mut c = Compound::new();
+    let encoded = meta.encode();
+    c.insert(META_KEY.into(), Tag::String(encoded.as_str().into()));
+    c
+}
+
+/// Whether `entity` is a ground item marked never-pickup (`PickupDelay >= 32767`).
+pub fn is_never_pickup_entity(host: &mut dyn ServerHost, entity: EntityRef) -> bool {
+    let Some(nbt) = entity.nbt(host) else {
+        return false;
+    };
+    match nbt.get(&"PickupDelay".into()) {
+        Some(Tag::Short(d)) => *d >= 32767,
+        Some(Tag::Int(d)) => *d >= 32767,
+        _ => false,
+    }
+}
+
+/// Insert `count` of `resource` into the backpack item container at `place` inside a transaction.
+/// Returns the exact number of items actually inserted.
+pub fn insert_into_backpack_place(
+    host: &mut dyn ServerHost,
+    place: &ItemPlace,
+    resource: &ItemResource,
+    count: u32,
+) -> u32 {
+    if count == 0 {
+        return 0;
+    }
+    let Some(cap) = place.capability(host, &ITEM_ITEMS) else {
+        return 0;
+    };
+    host.transaction(|host, tx| Ok::<u32, ()>(insert_any(&*cap, host, tx, resource, count)))
+        .unwrap_or(0)
+}
+
 /// Send a plain chat message to a player.
 pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
     if let Some(p) = host.player(player) {

@@ -9,35 +9,32 @@
           "name": "productivetrees:sycamore_fig_leaves"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     },
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "productivetrees:sycamore_fig_fruit",
+        "state": {
+          "age": "7"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:fig",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 2
-            }
-          ]
+          "name": "productivetrees:fig"
         }
       ],
-      "conditions": [
+      "modifier": [
         {
-          "condition": "minecraft:match_block",
-          "block": "productivetrees:sycamore_fig_fruit",
-          "properties": {
-            "age": "7"
-          }
+          "type": "minecraft:set_count",
+          "count": 2
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/sycamore_fig_fruit"
 }

@@ -1,6 +1,6 @@
 {
   "mod_id": "create_aquatic_ambitions",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04865b898501/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,65 +8,160 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "2:assert_message",
       "ok": true,
-      "detail": "needle='24 conduit effects' matched=True seen=['Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
+      "detail": "needle='24 conduit effects' matched=True seen=['No blocks were filled', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
     },
     {
-      "step": "2:command",
+      "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither\"],\"ok"
     },
     {
-      "step": "3:assert_message",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='heart_of_the_sea' matched=True seen=['Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
-    },
-    {
-      "step": "4:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [Prismarine Alloy] to Player93151\"],\"ok\":true}"
+      "detail": "needle='conduit_power' matched=True seen=['No blocks were filled', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Fed 1000mB 'minecraft:water' to Conduit Cage at 0,80,0 (1 effect(s) updated).\"],\"ok\":true}"
+      "detail": "needle='Channeling Recipes (47)' matched=True seen=['Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle=\"Fed 1000mB 'minecraft:water'\" matched=True seen=[\"Fed 1000mB 'minecraft:water' to Conduit Cage at 0,80,0 (1 effect(s) updated).\", 'Changed the block at 0, 80, 0', 'Gave 4 [Prismarine Alloy] to Player93151', 'Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
+      "detail": "{\"chat\":[\"Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea\"],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Conduit Cage at 0,80,0 target filter set to: Monsters\"],\"ok\":true}"
+      "detail": "needle='heart_of_the_sea' matched=True seen=['Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:command",
       "ok": true,
-      "detail": "needle='Monsters' matched=True seen=[\"Fed 1000mB 'minecraft:water' to Conduit Cage at 0,80,0 (1 effect(s) updated).\", 'Changed the block at 0, 80, 0', 'Gave 4 [Prismarine Alloy] to Player93151', 'Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
+      "detail": "{\"chat\":[\"Channeling [suspicious_rock]: create_aquatic_ambitions:suspicious_rock -> 1x create_aquatic_ambitions:spiky_shell (10%) + 1x minecraft:nautilus_shell (50%)\"],\"ok\":true}"
     },
     {
-      "step": "10:command",
+      "step": "10:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 80, 0\"],\"ok\":true}"
+      "detail": "needle='spiky_shell' matched=True seen=['Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Prismarine Alloy] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [Prismarine Alloy Rod] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [Calcium Rich Powder] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Spiky Shell] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Suspicious Rock] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Conduit Cage] from loot table create_aquatic_ambitions:blocks/mechanical_conduit\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1' matched=True seen=['Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fed 1000mB 'minecraft:water' to Conduit Cage at 0,100,0 (1 effect(s) updated).\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle=\"Fed 1000mB 'minecraft:water'\" matched=True seen=['Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Conduit Cage at 0,100,0 target filter set to: Monsters\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Monsters' matched=True seen=['Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Conduit Cage @ 0,100,0] awakened | mode=Monsters | range=32 | light=15\\n  - conduit_power : 00:19\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='awakened' matched=True seen=['Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Prismarine Alloy Block] from loot table create_aquatic_ambitions:blocks/prismarine_alloy_block\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1' matched=True seen=['Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Channeling Recipes (47): coral revivals (15), copper oxidation (27), misc (5). Use /caa channel <item> to inspect.', 'Conduit Effects (24): burning, clear, conduit_power, fire_resistance, haste, infested, invisibility, jump_boost, luck, night_vision, oozing, poison, regeneration, resistance, saturation, slow_falling, slowness, speed, strength, water_breathing, weakness, weaving, wind_charged, wither', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'No blocks were filled']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 0 items from loot table create_aquatic_ambitions:blocks/fake_active_conduit\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/block_picker_card.json skipped: recipe data/ae2importexportcard/recipe/block_picker_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/export_card.json skipped: recipe data/ae2importexportcard/recipe/export_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=cec194 defaults=d1d044 recipes=8c5644\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.52
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/7da53468786698c2\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4724 images in 4532 places (192 repeats share one)\nHorizon: block sprites: 1328 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.42s\nload pack tables: 2.52s\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nload items: 2.68s\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: resources loaded in 2.7s; 37847 block states, 1693 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-create_aquatic_ambitions-267289-25768.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nHorizon: network recipes key: mods=c37994 features=8bb4bc packs=ee7bce resources=879de9 defaults=17c95f recipes=79980d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 643.708097ms\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nHorizon: live features ready in 705.120917ms\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=e0daa0 features=ce5349 packs=b6a384 resources=9ab723 defaults=a9f340 recipes=c8571a\nHorizon: the network recipes are built (91 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.64
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "dyenamicsandfriends:block/cr_cfb_top_fluorescent",
+    "top": "dyenamicsandfriends:block/cr_cfb_top_fluorescent",
+    "side": "dyenamicsandfriends:block/cr_cfb_fridge_fluorescent"
+  }
+}

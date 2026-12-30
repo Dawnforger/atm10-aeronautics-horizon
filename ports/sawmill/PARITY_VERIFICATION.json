@@ -1,0 +1,17 @@
+{
+  "port_id": "sawmill",
+  "verdict": "APPROVED",
+  "parity_pct": 82,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ARR_USE_JAR: client-only [[jar]] layer (--take assets/sawmill) supplies original textures/models/sounds/lang on clients; dedicated servers and headless runs omit the jar, so Carpenter work_sound is omitted from ProfessionDefinition to prevent UnknownSound refusal.",
+    "Custom WoodcuttingScreen GUI (sawmill_search.png / wide layout / live text search box) replaced by a server-authoritative 54-slot chest menu (open_menu + menu_clicked) with paging, 1x/MAX mode, and live filter toggles (planks_only_one, allow_non_blocks, allow_non_variants).",
+    "Dynamic recipe scanning across arbitrary modded WoodTypeRegistry / RecipeManager entries (upstream Moonlight + RecipeManagerMixin) is replaced by a deterministic pure-Rust catalog covering all 12 vanilla wood families (1105 recipes), pairwise log conversions, bamboo mosaic, and non-variant wood recipes.",
+    "Village carpenter house structures (13 upstream .nbt files, 3 chest loot tables, Repurposed Structures compat) are not copied under ARR_USE_JAR and are not injected into village jigsaw pools (spawn weights are modeled in rules.rs).",
+    "Waterlogged state property from upstream WaterBlock is not added to the minecraft:stonecutter template; optional Supplementaries compat trades (fine_wood, hat_stand — both L4) and third-party integrations (JEI, EMI, REI, KubeJS recipe schema, Create Mechanical Saw compat) are out of scope."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 1 Rust-declared block sawmill:sawmill, 53 MC 26.4.1 villager_trade JSONs + 5 trade_set JSONs for Carpenter profession, atomic craft swap fixing duplication bug). Verified dist/sawmill.hmod (57,716 B, 75 entries, SHA-256 9fad43fe..., texture_audit 100% ok=True, STATIC_OK #545). Live wave_verify.py passed 25/25 steps in 7.17s (0 log_errors, 87 pack files), verifying stats, config, oak_log recipes (22), Carpenter trades (12 active w/ emerald), live cut (2x oak_log -> 8x oak_planks), negative cut, block placement, loot drop, and facing/bottom state. Visual check PASS 1/1 in sawmill_blocks.png, 0 checkerboards, 0 texture warnings."
+}

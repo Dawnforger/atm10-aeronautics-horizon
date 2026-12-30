@@ -9,11 +9,9 @@
           "name": "sophisticatedbackpacks:diamond_backpack"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

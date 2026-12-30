@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "steep",
+  "pattern": [
+    " W",
+    "WW",
+    "WS"
+  ],
+  "key": {
+    "W": "minecraft:cherry_log",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwroofs:cherry_steep_roof"
+  }
+}

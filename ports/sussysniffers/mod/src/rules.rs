@@ -64,8 +64,14 @@ pub const RIDDEN_SPEED_MULTIPLIER: f32 = 1.2;
 /// Number of taming particles spawned on success/fail.
 pub const TAMING_PARTICLE_COUNT: u32 = 7;
 
-/// Chance threshold for the rare purple sniffer variant (`nextFloat() < 0.05`).
-pub const PURPLE_VARIANT_CHANCE: f32 = 0.05;
+/// Chance threshold for the rare purple sniffer variant (`(double) nextFloat() < 0.05d`).
+pub const PURPLE_VARIANT_CHANCE: f64 = 0.05;
+
+/// Minimum ticks between consecutive suspicious-block excavation checks for one sniffer.
+pub const DIG_CHECK_COOLDOWN_TICKS: i32 = 100;
+
+/// Maximum durability of vanilla `minecraft:shears`.
+pub const SHEARS_MAX_DAMAGE: u32 = 238;
 
 /// Inverse probability of taming a sniffer per item (`random.nextInt(3) == 0`).
 pub const TAME_ONE_IN_N: u32 = 3;
@@ -186,8 +192,8 @@ impl SnifferVariant {
 
     /// Parse a variant from either its short name (`"sculk"`) or full id (`"sussysniffers:sculk"`).
     pub fn parse(raw: &str) -> Option<Self> {
-        let trimmed = raw.trim();
-        let short = trimmed.strip_prefix("sussysniffers:").unwrap_or(trimmed);
+        let lower = raw.trim().to_ascii_lowercase();
+        let short = lower.strip_prefix("sussysniffers:").unwrap_or(&lower);
         match short {
             "default" => Some(SnifferVariant::Default),
             "dark" => Some(SnifferVariant::Dark),
@@ -218,7 +224,7 @@ pub struct BiomeFlags {
 ///
 /// Random rolls are passed explicitly for determinism:
 /// - `lush_roll`: `random.nextBoolean()` (used only if `flags.is_lush`)
-/// - `purple_roll`: `random.nextFloat()` in `[0.0, 1.0)` (checked `< 0.05`)
+/// - `purple_roll`: `random.nextFloat()` in `[0.0, 1.0)` (widened to `f64`, checked `< 0.05d`)
 /// - `dark_roll`: `random.nextBoolean()` (fallback dark vs default)
 pub fn select_variant(
     below_block: &str,
@@ -249,7 +255,7 @@ pub fn select_variant(
     if flags.is_end {
         return SnifferVariant::End;
     }
-    if purple_roll < PURPLE_VARIANT_CHANCE {
+    if f64::from(purple_roll) < PURPLE_VARIANT_CHANCE {
         return SnifferVariant::Purple;
     }
     if dark_roll {
@@ -398,6 +404,21 @@ pub fn ridden_rotation(player_yaw: f32, player_pitch: f32) -> (f32, f32) {
 pub fn scaled_dimensions(vanilla: [f32; 3], variant: SnifferVariant) -> [f32; 3] {
     let s = variant.size();
     [vanilla[0] * s, vanilla[1] * s, vanilla[2] * s]
+}
+
+/// Returns true when the variant scale attribute modifier is already present on `minecraft:scale`,
+/// preventing `entity_size` from double-scaling dimensions on top of vanilla's attribute scaling.
+pub fn has_variant_scale_modifier(modifier_ids: &[&str]) -> bool {
+    modifier_ids.contains(&VARIANT_SCALE_MODIFIER_ID)
+}
+
+/// Cooldown gate for suspicious-block excavation checks in `entity_tick_pre`.
+/// Also resets cleanly when an entity id is recycled with a lower `tick_count`.
+pub fn should_check_dig_tick(prev_tick: Option<i32>, current_tick: i32) -> bool {
+    match prev_tick {
+        None => true,
+        Some(prev) => current_tick < prev || current_tick.saturating_sub(prev) >= DIG_CHECK_COOLDOWN_TICKS,
+    }
 }
 
 /// Upstream `Sniffer.getHeadBlock()` (2.25 blocks along forward vector, `y + 0.2`).

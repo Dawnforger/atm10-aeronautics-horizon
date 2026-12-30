@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/invar"
-  },
+  "ingredient": "#c:dusts/invar",
   "result": {
     "id": "alltheores:invar_ingot",
     "count": 1

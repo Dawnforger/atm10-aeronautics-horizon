@@ -14,6 +14,14 @@
     },
     {
       "action": "command",
+      "cmd": "expandedae status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=24 items=7"
+    },
+    {
+      "action": "command",
       "cmd": "expandedae tiers"
     },
     {
@@ -54,11 +62,27 @@
     },
     {
       "action": "command",
+      "cmd": "expandedae blockmode default minecraft:gold_ingot minecraft:iron_ingot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blockmode=default target=minecraft:gold_ingot input=minecraft:iron_ingot -> blocked=false"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae blockmode default minecraft:iron_ingot minecraft:iron_ingot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blockmode=default target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=true"
+    },
+    {
+      "action": "command",
       "cmd": "expandedae blockmode smart minecraft:iron_ingot minecraft:iron_ingot"
     },
     {
       "action": "assert_message",
-      "contains": "blocked=false"
+      "contains": "blockmode=smart target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=false"
     },
     {
       "action": "command",
@@ -66,7 +90,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "blocked=true"
+      "contains": "blockmode=all target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=true"
     },
     {
       "action": "command",
@@ -83,6 +107,10 @@
     {
       "action": "assert_message",
       "contains": "max_controller_size=12 ignore_controller_rules=true"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
     },
     {
       "action": "command",
@@ -104,29 +132,108 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 expandedae:exp_pattern_provider"
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 4 102 0 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 expandedae:exp_pattern_provider"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 70,
+      "y": 100,
       "z": 0,
       "contains": "expandedae:exp_pattern_provider"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 70 0 expandedae:exp_crafting_accelerator_1m"
+      "cmd": "setblock 1 100 0 expandedae:exp_io_port"
     },
     {
       "action": "assert_block",
       "x": 1,
-      "y": 70,
+      "y": 100,
+      "z": 0,
+      "contains": "expandedae:exp_io_port"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 expandedae:colorable_drive"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "expandedae:colorable_drive"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 expandedae:exp_crafting_unit"
+    },
+    {
+      "action": "assert_block",
+      "x": 3,
+      "y": 100,
+      "z": 0,
+      "contains": "expandedae:exp_crafting_unit"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 expandedae:exp_crafting_accelerator_1m"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
       "z": 0,
       "contains": "expandedae:exp_crafting_accelerator_1m"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "expandedae:exp_pattern_provider",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "expandedae:exp_io_port",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "expandedae:colorable_drive",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "expandedae:exp_crafting_accelerator_1m",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*expandedae",
-    "panicked at.*expandedae"
+    "panicked at.*expandedae",
+    "invalid data file.*expandedae",
+    "loot table.*expandedae"
   ]
 }

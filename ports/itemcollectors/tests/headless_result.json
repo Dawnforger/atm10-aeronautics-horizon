@@ -1,6 +1,6 @@
 {
   "mod_id": "itemcollectors",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-1238dedb4ed1/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,95 +8,200 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Basic Item Collector] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "1:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Advanced Item Collector] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Basic Item Collector] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Advanced Item Collector] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 101, 0\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "5:command",
       "ok": true,
-      "detail": "needle='itemcollectors:basic_collector' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+      "detail": "{\"chat\":[\"itemcollectors:basic_collector @ (0, 101, 0) facing=down range=(3, 3, 3) max=5 show_area=false\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Set range at (0, 65, 0) to (5, 4, 3)\"],\"ok\":true}"
+      "detail": "needle='itemcollectors:basic_collector' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='(5, 4, 3)' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+      "detail": "{\"chat\":[\"Set range at (0, 101, 0) to (5, 4, 1)\"],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Collector at (0, 65, 0) show_area set to true\"],\"ok\":true}"
+      "detail": "needle='(5, 4, 1)' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:command",
       "ok": true,
-      "detail": "needle='show_area set to true' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+      "detail": "{\"chat\":[\"Collector at (0, 101, 0) show_area set to true\"],\"ok\":true}"
     },
     {
-      "step": "10:command",
+      "step": "10:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 65, 0\"],\"ok\":true}"
+      "detail": "needle='show_area set to true' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Collector at (2, 65, 0) mode set to whitelist\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Basic collector does not have a filter enabled\"],\"ok\":true}"
     },
     {
       "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='whitelist' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+      "detail": "needle='Basic collector does not have a filter enabled' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Set filter slot 0 at (2, 65, 0) to minecraft:diamond\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 101, 0\"],\"ok\":true}"
     },
     {
-      "step": "14:assert_message",
+      "step": "14:command",
       "ok": true,
-      "detail": "needle='minecraft:diamond' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+      "detail": "{\"chat\":[\"Set range at (2, 101, 0) to (7, 6, 5)\"],\"ok\":true}"
     },
     {
-      "step": "15:command",
+      "step": "15:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"itemcollectors:advanced_collector @ (2, 65, 0) facing=down range=(4, 4, 4) max=7 mode=whitelist match_data=true show_area=false filters=1/9\"],\"ok\":true}"
+      "detail": "needle='(7, 6, 5)' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
     },
     {
-      "step": "16:assert_message",
+      "step": "16:command",
       "ok": true,
-      "detail": "needle='filters=1/9' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+      "detail": "{\"chat\":[\"Collector at (2, 101, 0) mode set to whitelist\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='whitelist' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Collector at (2, 101, 0) durability matching set to false\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='durability matching set to false' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set filter slot 0 at (2, 101, 0) to minecraft:diamond\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:diamond' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"itemcollectors:advanced_collector @ (2, 101, 0) facing=down range=(7, 6, 5) max=7 mode=whitelist match_data=false show_area=false filters=1/9\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='filters=1/9' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared filter slot 0 at (2, 101, 0)\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared filter slot 0' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"itemcollectors:advanced_collector @ (2, 101, 0) facing=down range=(7, 6, 5) max=7 mode=whitelist match_data=false show_area=false filters=0/9\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='filters=0/9' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No item collector at (4, 101, 0)\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='No item collector at (4, 101, 0)' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151', 'No blocks were filled']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unlocked 1 recipe(s) for Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No new recipes were learned\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Basic Item Collector] from loot table itemcollectors:blocks/basic_collector\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [Basic Item Collector]' matched=True seen=['Set range at (0, 101, 0) to (5, 4, 1)', 'itemcollectors:basic_collector @ (0, 101, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Advanced Item Collector] to Player93151']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Advanced Item Collector] from loot table itemcollectors:blocks/advanced_collector\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [Advanced Item Collector]' matched=True seen=['Basic collector does not have a filter enabled', 'Collector at (0, 101, 0) show_area set to true', 'Set range at (0, 101, 0) to (5, 4, 1)', 'itemcollectors:basic_collector @ (0, 101, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 101, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.60s\nload items: 0.77s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 0.8s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-itemcollectors-796622-4496.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 117.39475ms\nHorizon: live features ready in 163.148808ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.67
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/b360966ee8795dc9\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4731 images in 4540 places (191 repeats share one)\nHorizon: block sprites: 1341 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.63s\nload items: 0.79s\nHorizon: resources loaded in 0.9s; 38044 block states, 1704 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-itemcollectors-221026-38036.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 303.775824ms\nHorizon: live features ready in 365.629062ms\nHorizon: network recipes key: mods=d0f2d6 features=46458e packs=9ae883 resources=dce234 defaults=7d93f5 recipes=0410de\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=e5387c features=6d2739 packs=8c29e7 resources=e34f31 defaults=244d07 recipes=b5c942\nHorizon: the network recipes are built (73 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 5.57
 }

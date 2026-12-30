@@ -174,7 +174,7 @@ mod tests {
         assert_eq!(store.list_visible(alice, Some(DIM_NETHER)).len(), 1);
 
         // Toggle & remove
-        let (_, enabled) = store.toggle_enabled(alice, "home").unwrap();
+        let (_, enabled) = store.toggle_enabled(alice, "home", None).unwrap();
         assert!(!enabled);
         assert!(store.remove_owned(bob, d1.id).is_none());
         assert!(store.remove_by_name(alice, "home", None).is_some());
@@ -286,5 +286,133 @@ mod tests {
         assert_eq!(wp.group, WaypointGroup::Custom("bases".into()));
 
         assert!(WaypointStore::deserialize("BAD_HEADER\n").is_err());
+    }
+
+    #[test]
+    fn deathpoint_names_do_not_collide_after_deletion() {
+        let mut store = WaypointStore::new();
+        let p = 5u128;
+        let d1 = store.record_death(p, [0, 64, 0], DIM_OVERWORLD, Some("fall"), 1);
+        let d2 = store.record_death(p, [10, 64, 0], DIM_OVERWORLD, Some("mob"), 2);
+        assert_eq!(d1.name, "Death_1");
+        assert_eq!(d2.name, "Death_2");
+        store.remove_owned(p, d1.id).unwrap();
+        let d3 = store.record_death(p, [20, 64, 0], DIM_OVERWORLD, Some("lava"), 3);
+        assert_eq!(d3.name, "Death_3");
+    }
+
+    #[test]
+    fn edit_group_export_and_dimension_aware_toggle() {
+        let mut store = WaypointStore::new();
+        let p = 9u128;
+        let ow = store.add(p, "Base", [10, 64, 10], DIM_OVERWORLD, Some(0x00_FF00), WaypointGroup::Default, "cmd", 1);
+        let ne = store.add(p, "Base", [1, 64, 1], DIM_NETHER, Some(0xFF_0000), WaypointGroup::Default, "cmd", 2);
+
+        // Toggle prefers Nether when prefer_dim is Nether
+        let (toggled, enabled) = store.toggle_enabled(p, "base", Some(DIM_NETHER)).unwrap();
+        assert_eq!(toggled.id, ne.id);
+        assert!(!enabled);
+        assert!(store.get(ow.id).unwrap().enabled);
+
+        // Edit rename, color, move, group
+        let r = store.rename(p, "base", "Citadel", Some(DIM_OVERWORLD)).unwrap();
+        assert_eq!(r.name, "Citadel");
+        let c = store.set_color(p, "citadel", 0x11_2233, Some(DIM_OVERWORLD)).unwrap();
+        assert_eq!(c.color, 0x11_2233);
+        let m = store.set_pos(p, "citadel", [99, 80, -44], Some(DIM_OVERWORLD)).unwrap();
+        assert_eq!(m.block_pos(), [99, 80, -44]);
+        let g = store.set_group(p, "citadel", WaypointGroup::Temp, Some(DIM_OVERWORLD)).unwrap();
+        assert!(!g.persistent);
+
+        assert_eq!(store.list_by_group(p, &WaypointGroup::Temp, None).len(), 1);
+        assert_eq!(store.export_share_lines(p, Some(DIM_OVERWORLD)).len(), 1);
+    }
+
+    #[test]
+    fn server_permissions_roundtrip_and_teleport_policies() {
+        let mut perms = ServerPermissions::default();
+        assert_eq!(ServerPermissions::OPTION_KEYS.len(), 8);
+        assert_eq!(perms.set_field("allow_death_points", "ops").unwrap(), "ops");
+        assert_eq!(perms.set_field("global_waypoints_only", "true").unwrap(), "true");
+        assert_eq!(perms.set_field("teleport", "global_only").unwrap(), "global_only");
+        assert_eq!(perms.set_field("cross_dim_teleport", "none").unwrap(), "none");
+        assert!(perms.set_field("bad_key", "all").is_err());
+        assert!(perms.set_field("allow_minimap", "bogus").is_err());
+
+        let raw = perms.serialize();
+        assert!(raw.starts_with(PERMS_FORMAT_HEADER));
+        let loaded = ServerPermissions::deserialize(&raw).unwrap();
+        assert_eq!(loaded, perms);
+        assert!(ServerPermissions::deserialize("BAD\n").is_err());
+
+        let mut store = WaypointStore::new();
+        let personal = store.add(1, "Home", [0, 64, 0], DIM_OVERWORLD, None, WaypointGroup::Default, "cmd", 0);
+        let global = store.add(GLOBAL_OWNER, "Hub", [0, 64, 0], DIM_OVERWORLD, None, WaypointGroup::Global, "srv", 0);
+        let nether_global = store.add(GLOBAL_OWNER, "NHub", [0, 80, 0], DIM_NETHER, None, WaypointGroup::Global, "srv", 0);
+        let cfg = WaypointConfig::default();
+
+        // GlobalOnly denies personal for non-op, allows global
+        assert!(matches!(
+            validate_teleport_with_perms(&personal, DIM_OVERWORLD, 0, false, &cfg, &perms),
+            TeleportDecision::Deny(_)
+        ));
+        assert!(matches!(
+            validate_teleport_with_perms(&global, DIM_OVERWORLD, 0, false, &cfg, &perms),
+            TeleportDecision::Allow { .. }
+        ));
+        // cross_dim_teleport = none denies cross-dim even for global (non-creative)
+        assert!(matches!(
+            validate_teleport_with_perms(&nether_global, DIM_OVERWORLD, 0, false, &cfg, &perms),
+            TeleportDecision::Deny(_)
+        ));
+        // None denies everyone
+        perms.teleport = TeleportOption::None;
+        assert!(matches!(
+            validate_teleport_with_perms(&global, DIM_OVERWORLD, 4, true, &cfg, &perms),
+            TeleportDecision::Deny(_)
+        ));
+        // WaypointOnly allows personal for non-op
+        perms.teleport = TeleportOption::WaypointOnly;
+        perms.cross_dim_teleport = ServerOption::All;
+        assert!(matches!(
+            validate_teleport_with_perms(&personal, DIM_OVERWORLD, 0, false, &cfg, &perms),
+            TeleportDecision::Allow { .. }
+        ));
+    }
+
+    #[test]
+    fn min_max_distance_and_suggest_create_command() {
+        let mut cfg = WaypointConfig::default();
+        assert_eq!(WaypointConfig::clamp_render_distance(-10), 0);
+        assert_eq!(WaypointConfig::clamp_render_distance(999_999), MAX_WAYPOINT_DISTANCE);
+        cfg.min_distance = 100;
+        cfg.max_distance = 50;
+        cfg.normalize_render_bounds();
+        assert_eq!(cfg.min_distance, 50);
+        assert_eq!(cfg.max_distance, 50);
+
+        let mut store = WaypointStore::new();
+        let near = store.add(1, "Near", [10, 64, 0], DIM_OVERWORLD, None, WaypointGroup::Default, "cmd", 0);
+        let mid = store.add(1, "Mid", [100, 64, 0], DIM_OVERWORLD, None, WaypointGroup::Default, "cmd", 0);
+        cfg.min_distance = 20;
+        cfg.max_distance = 200;
+        assert!(!near.visible_on_minimap(DIM_OVERWORLD, [0.0, 64.0, 0.0], &cfg));
+        assert!(mid.visible_on_minimap(DIM_OVERWORLD, [0.0, 64.0, 0.0], &cfg));
+        // From live player position near (95, 64, 0), Near is visible and Mid is too close
+        assert!(near.visible_on_minimap(DIM_OVERWORLD, [95.0, 64.0, 0.0], &cfg));
+        assert!(!mid.visible_on_minimap(DIM_OVERWORLD, [95.0, 64.0, 0.0], &cfg));
+
+        let parsed = ParsedWaypoint {
+            name: "Joe's Base!".into(),
+            x: 1,
+            y: 64,
+            z: -2,
+            dimension: DIM_NETHER.into(),
+            color: Some(0x00_FFAA),
+        };
+        assert_eq!(
+            suggest_create_command(&parsed),
+            "/jm wp create Joe_s_Base minecraft:the_nether 1 64 -2 00ffaa"
+        );
     }
 }

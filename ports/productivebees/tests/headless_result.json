@@ -1,6 +1,6 @@
 {
   "mod_id": "productivebees",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-ad42fdabecca/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,80 +8,225 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Productive Bees' matched=True seen=['Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+      "detail": "needle='108 blocks' matched=True seen=['Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_toleranc"
+      "detail": "{\"chat\":[\"Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumb"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='Diamond Bee' matched=True seen=['Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+      "detail": "needle='diamond' matched=True seen=['Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_toleranc"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='3360t' matched=True seen=['Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+      "detail": "needle='Diamond Bee' matched=True seen=['Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:raw_iron' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+      "detail": "needle='3360t' matched=True seen=['Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Breeding productivebees:ender + productivebees:lapis -> diamond (100%)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='diamond' matched=True seen=['Breeding productivebees:ender + productivebees:lapis -> diamond (100%)', 'Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+      "detail": "needle='minecraft:raw_iron' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.productivebees.bee_cage] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Centrifuge honeycomb_diamond: 1x minecraft:diamond (20.0%), 1x productivebees:wax (100.0%) | honey=50mB\"],\"ok\":true}"
     },
     {
-      "step": "11:command",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "needle='minecraft:diamond (20.0%)' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Tracked: hives=0 centrifuges=0 breeding_chambers=0 incubators=0 generators=0 nests=0 | completed_cycles=0 combs_produced=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Breeding productivebees:ender + productivebees:lapis -> diamond (100%)\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='Tracked:' matched=True seen=['Breeding productivebees:ender + productivebees:lapis -> diamond (100%)', 'Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees (Horizon clean-room port): 75 bees, 72 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+      "detail": "needle='diamond' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"productivity=productivity.very_high (+3 comb bonus per delivery)\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='+3 comb bonus' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.productivebees.bee_cage] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.productivebees.honeycomb_diamond] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.productivebees.upgrade_productivity_4] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.productivebees.honey_bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivebees.advanced_oak_beehive] from loot table productivebees:blocks/advanced_oak_beehive\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='advanced_oak_beehive' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivebees.advanced_oak_canvas_beehive] from loot table productivebees:blocks/advanced_oak_canvas_beehive\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='advanced_oak_canvas_beehive' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivebees.centrifuge] from loot table productivebees:blocks/centrifuge\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='centrifuge' matched=True seen=['Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium', 'Productive Bees (Horizon clean-room port): 75 bees, 108 blocks, 73 items, 29 centrifuge recipes, 17 breeding recipes | timeInHive=4800t centrifuge=300t powered=100t']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivebees.black_petrified_honey] from loot table productivebees:blocks/black_petrified_honey\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='black_petrified_honey' matched=True seen=['Centrifuge honeycomb_diamond: 1x minecraft:diamond (20.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true', 'Diamond Bee (productivebees:diamond) | flower=productivebees:flowers/diamond nest=none comb=productivebees:honeycomb_diamond selfbreed=true fireproof=false draconic=false | prod=productivity.normal end=endurance.medium temper=temper.normal behavior=behavior.diurnal weather=weather_tolerance.none', 'Productive Bees species (75): ashy_mining_bee, blue_banded_bee, bumble_bee, chocolate_mining_bee, leafcutter_bee, mason_bee, nomad_bee, reed_bee, resin_bee, sweat_bee, green_carpenter_bee, yellow_black_carpenter_bee, digger_bee, neon_cuckoo_bee, collector_bee, farmer_bee, hoarder_bee, lumber_bee, quarry_bee, rancher_bee, dye_bee, cupid_bee, creeper_bee, coal, iron, gold, copper, redstone, lapis, diamond, emerald, amethyst, netherite, crystalline, glowing, draconic, ender, experience, frosty, ghostly, lava, magmatic, blazing, breeze, obsidian, prismarine, sculk, silky, skeletal, slimy, sponge, sugarbag, withered, zombie, amber, wanna, butcher, kamikaz, water, tin, lead, silver, nickel, zinc, aluminum, osmium, bronze, steel, electrum, invar, brass, enderium, allthemodium, vibranium, unobtainium']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivebees.oak_wood_nest] from loot table productivebees:blocks/oak_wood_nest\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='oak_wood_nest' matched=True seen=['productivity=productivity.very_high (+3 comb bonus per delivery)', 'Breeding productivebees:ender + productivebees:lapis -> diamond (100%)', 'Centrifuge honeycomb_diamond: 1x minecraft:diamond (20.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Centrifuge honeycomb_iron: 1x minecraft:raw_iron (40.0%), 1x productivebees:wax (100.0%) | honey=50mB', 'Hive calc (time_upg=2, prod_tier=4): cycle=3360t (168.0s), mult=2.60x, sim=true, block_mode=true']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivebees.dragon_egg_hive] from loot table productivebees:blocks/dragon_egg_hive\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='dragon_egg_hive' matched=True seen=['Gave 1 [item.productivebees.honeycomb_diamond] to Player93151', 'Gave 1 [item.productivebees.bee_cage] to Player93151', 'productivity=productivity.very_high (+3 comb bonus per delivery)', 'Breeding productivebees:ender + productivebees:lapis -> diamond (100%)', 'Centrifuge honeycomb_diamond: 1x minecraft:diamond (20.0%), 1x productivebees:wax (100.0%) | honey=50mB']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No solitary nests found nearby.\"],\"ok\":true}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tracked: hives=0 centrifuges=0 breeding_chambers=0 incubators=0 generators=0 nests=0 | completed_cycles=0 combs_produced=0\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='Tracked:' matched=True seen=['Gave 1 [item.productivebees.honey_bucket] to Player93151', 'Gave 1 [item.productivebees.upgrade_productivity_4] to Player93151', 'Gave 1 [item.productivebees.honeycomb_diamond] to Player93151', 'Gave 1 [item.productivebees.bee_cage] to Player93151', 'productivity=productivity.very_high (+3 comb bonus per delivery)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.49s\nload pack tables: 0.59s\nload items: 0.75s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 0.8s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-productivebees-796622-42551.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 356.77459ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 417.477613ms\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.63
+  "log_tail": "Horizon: missing block model productivebees:block/nest/nether_gold_nest_vertical: assets/productivebees/models/block/nest/nether_gold_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/nether_brick_nest_vertical: assets/productivebees/models/block/nest/nether_brick_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/mangrove_wood_nest: assets/productivebees/models/block/nest/mangrove_wood_nest.json\nHorizon: missing block model productivebees:block/nest/jungle_wood_nest: assets/productivebees/models/block/nest/jungle_wood_nest.json\nHorizon: missing block model productivebees:block/nest/gravel_nest_vertical: assets/productivebees/models/block/nest/gravel_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/glowstone_nest_vertical: assets/productivebees/models/block/nest/glowstone_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/end_stone_nest_vertical: assets/productivebees/models/block/nest/end_stone_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/dark_oak_wood_nest: assets/productivebees/models/block/nest/dark_oak_wood_nest.json\nHorizon: missing block model productivebees:block/nest/coarse_dirt_nest_vertical: assets/productivebees/models/block/nest/coarse_dirt_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/cherry_wood_nest: assets/productivebees/models/block/nest/cherry_wood_nest.json\nHorizon: missing block model productivebees:block/nest/bumble_bee_nest: assets/productivebees/models/block/nest/bumble_bee_nest.json\nHorizon: missing block model productivebees:block/nest/birch_wood_nest: assets/productivebees/models/block/nest/birch_wood_nest.json\nHorizon: missing block model productivebees:block/nest/acacia_wood_nest: assets/productivebees/models/block/nest/acacia_wood_nest.json\nHorizon: missing block model productivebees:block/honey_generator: assets/productivebees/models/block/honey_generator.json\nHorizon: missing block model productivebees:block/feeder: assets/productivebees/models/block/feeder.json\nHorizon: missing block model productivebees:block/centrifuge/powered_idle: assets/productivebees/models/block/centrifuge/powered_idle.json\nHorizon: missing block model productivebees:block/centrifuge/idle: assets/productivebees/models/block/centrifuge/idle.json\nHorizon: missing block model productivebees:block/centrifuge/heated_idle: assets/productivebees/models/block/centrifuge/heated_idle.json\nHorizon: missing block model productivebees:block/bottler/empty: assets/productivebees/models/block/bottler/empty.json\nHorizon: missing block model productivebees:block/amber: assets/productivebees/models/block/amber.json\nHorizon: using the missing texture for productivebees:block/advanced_beehive/oak_beehive_side: assets/productivebees/textures/block/advanced_beehive/oak_beehive_side.png\nHorizon: using the missing texture for productivebees:block/advanced_beehive/oak_beehive_end: assets/productivebees/textures/block/advanced_beehive/oak_beehive_end.png\nHorizon: using the missing texture for productivebees:block/advanced_beehive/oak_beehive_front: assets/productivebees/textures/block/advanced_beehive/oak_beehive_front.png\nHorizon: using the missing texture for productivebees:block/advanced_beehive/oak_beehive_front_honey: assets/productivebees/textures/block/advanced_beehive/oak_beehive_front_honey.png\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.29s\nload pack tables: 2.38s\nload items: 2.53s\nHorizon: resources loaded in 2.6s; 38550 block states, 1867 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-productivebees-436038-67258.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=898ff6 features=fba063 packs=1a8cae resources=1745da defaults=ed2e64 recipes=32cee9\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 747.525594ms\nHorizon: live features ready in 803.940865ms\nHorizon: network recipes key: mods=f019bb features=4d932d packs=9d50d6 resources=938917 defaults=f3a192 recipes=233f0e\nHorizon: the network recipes are built (225 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.3
 }

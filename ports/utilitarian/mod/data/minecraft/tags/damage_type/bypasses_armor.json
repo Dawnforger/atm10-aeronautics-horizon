@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "utilitarian:drit",
-    "utilitarian:grrass"
+    {
+      "id": "utilitarian:drit",
+      "required": false
+    },
+    {
+      "id": "utilitarian:grrass",
+      "required": false
+    }
   ]
 }

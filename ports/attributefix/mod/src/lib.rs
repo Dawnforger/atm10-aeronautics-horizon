@@ -13,9 +13,10 @@ use rules::{AppliedBounds, ModCommand, RangeConfig};
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
-const COMMANDS: [&str; 3] = [
+const COMMANDS: [&str; 4] = [
     "attributefix",
     "attributefix list",
+    "attributefix errors",
     "attributefix info <attribute:id>",
 ];
 
@@ -54,7 +55,7 @@ impl Attributefix {
                     SettingSpec::range(
                         key,
                         label,
-                        base.default,
+                        rules::slider_min_for(base),
                         rules::SETTING_SLIDER_MAX,
                         1.0,
                         base.default_max,
@@ -224,9 +225,13 @@ impl Hooks for Attributefix {
 
         let reply = match self.state.lock() {
             Ok(st) => match cmd {
-                ModCommand::List => {
-                    rules::format_list_report(st.enabled, &st.applied, st.pending_configs.len())
-                }
+                ModCommand::List => rules::format_list_report_with_errors(
+                    st.enabled,
+                    &st.applied,
+                    st.pending_configs.len(),
+                    st.errors.len(),
+                ),
+                ModCommand::Errors => rules::format_errors_report(&st.errors),
                 ModCommand::Info(attr) => rules::format_info_report(
                     &attr,
                     &st.applied,
@@ -251,7 +256,11 @@ impl Hooks for Attributefix {
         let end = event.range[1];
         for base in rules::VANILLA_ATTRIBUTES {
             let short = base.id.strip_prefix("minecraft:").unwrap_or(base.id);
-            if base.id.starts_with(prefix) || short.starts_with(prefix) {
+            let legacy_match = base.legacy_id.is_some_and(|leg| {
+                let leg_short = leg.strip_prefix("minecraft:").unwrap_or(leg);
+                leg.starts_with(prefix) || leg_short.starts_with(prefix)
+            });
+            if base.id.starts_with(prefix) || short.starts_with(prefix) || legacy_match {
                 event.suggestions.push(Suggestion::new((start, end), base.id));
             }
         }
@@ -386,7 +395,7 @@ mod tests {
     }
 
     #[test]
-    fn disk_config_loader_reads_valid_and_ignores_invalid() {
+    fn disk_config_loader_reads_valid_ignores_invalid_and_handles_dotted_ns() {
         let base = std::env::temp_dir().join(format!(
             "attributefix-test-{}",
             std::process::id()
@@ -394,6 +403,17 @@ mod tests {
         let _ = std::fs::remove_dir_all(&base);
         let cfg_dir = base.join("config").join("attributefix").join("minecraft");
         std::fs::create_dir_all(&cfg_dir).unwrap();
+        // Legacy alias + canonical both present: canonical wins deterministically.
+        std::fs::write(
+            cfg_dir.join("generic.max_health.json"),
+            r#"{"modify_range": true, "min": 1.0, "max": 200000.0}"#,
+        )
+        .unwrap();
+        std::fs::write(
+            cfg_dir.join("max_health.json"),
+            r#"{"modify_range": true, "min": 1.0, "max": 500000.0}"#,
+        )
+        .unwrap();
         std::fs::write(
             cfg_dir.join("step_height.json"),
             r#"{"modify_range": true, "min": 0.0, "max": 32.0}"#,
@@ -401,38 +421,220 @@ mod tests {
         .unwrap();
         std::fs::write(cfg_dir.join("broken.json"), "{not json").unwrap();
 
+        let dotted_dir = base.join("config").join("attributefix").join("mod.alpha");
+        std::fs::create_dir_all(&dotted_dir).unwrap();
+        std::fs::write(
+            dotted_dir.join("power.json"),
+            r#"{"modify_range": true, "min": 0.0, "max": 1234.0}"#,
+        )
+        .unwrap();
+
+        #[cfg(unix)]
+        {
+            let target = base.join("outside.json");
+            std::fs::write(
+                &target,
+                r#"{"modify_range": true, "min": 0.0, "max": 999999.0}"#,
+            )
+            .unwrap();
+            let _ = std::os::unix::fs::symlink(&target, cfg_dir.join("luck.json"));
+        }
+
         let (overrides, errors) = game::load_config_overrides(&base);
         let _ = std::fs::remove_dir_all(&base);
 
-        assert_eq!(overrides.len(), 1);
+        assert_eq!(overrides.len(), 3);
+        assert_eq!(overrides.get("minecraft:max_health").unwrap().max, 500000.0);
         assert_eq!(overrides.get("minecraft:step_height").unwrap().max, 32.0);
+        assert_eq!(overrides.get("mod.alpha:power").unwrap().max, 1234.0);
+        assert!(!overrides.contains_key("minecraft:luck"));
         assert_eq!(errors.len(), 1);
         assert!(errors[0].contains("broken.json"));
     }
 
     #[test]
-    fn command_and_config_hooks_work_via_mod_entry() {
+    fn command_and_config_hooks_work_via_fake_host() {
         let entries = vec![ModEntry::new("attributefix", Box::new(Attributefix::default()))];
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
+            let mod_impl = Attributefix::default();
+
+            // 1. register_configs emits all 40 vanilla attributes with valid JSON.
             let mut configs = Vec::new();
-            let cfg_event = RegisterConfigsEvent {
+            let mut cfg_event = RegisterConfigsEvent {
                 configs: &mut configs,
             };
-            let mod_impl = Attributefix::default();
-            // Directly invoke register_configs on empty/unit check? Keep simple: check default json count.
-            assert_eq!(rules::VANILLA_ATTRIBUTES.len(), 40);
-            for base in rules::VANILLA_ATTRIBUTES {
-                let rel = RangeConfig::config_file_path(base.id).unwrap();
-                let json = RangeConfig::default_for(base).to_json();
-                cfg_event
-                    .configs
-                    .push(Config::new(rules::MOD_ID, ConfigKind::Common, &json).file(&rel));
-            }
+            mod_impl.register_configs(HostSide::Server(&mut host), &mut cfg_event);
             assert_eq!(configs.len(), 40);
             assert!(configs.iter().any(|c| c.file == "attributefix/minecraft/max_health.json"));
+            for cfg in &configs {
+                assert_eq!(cfg.mod_id, rules::MOD_ID);
+                assert!(RangeConfig::parse_json(&cfg.default).is_ok());
+            }
 
-            let _ = (&mut host, mod_impl);
+            // 2. register_commands emits all 4 commands with valid syntax.
+            let mut commands = Vec::new();
+            let mut cmd_reg_event = RegisterCommandsEvent {
+                commands: &mut commands,
+            };
+            mod_impl.register_commands(&mut host, &mut cmd_reg_event);
+            assert_eq!(commands.len(), 4);
+            assert!(commands.iter().any(|c| c.usage == "attributefix errors"));
+            assert!(commands.iter().any(|c| c.usage == "attributefix info <attribute:id>"));
+
+            // Seed startup state for command tests.
+            let res = rules::resolve_startup_widenings(true, None, &BTreeMap::new(), &BTreeMap::new());
+            if let Ok(mut st) = mod_impl.state.lock() {
+                st.enabled = res.enabled;
+                st.applied = res.applied;
+                st.active_configs = res.active_configs;
+            }
+
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            // 3. /attributefix list
+            let inv_list = CommandInvocation::new(
+                vec!["attributefix".to_owned(), "list".to_owned()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let mut ev_list = RunModCommandEvent {
+                source: &source,
+                command: &inv_list,
+                cancelled: false,
+            };
+            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev_list), Flow::Cancel));
+            assert!(
+                host.commands
+                    .feedback
+                    .last()
+                    .unwrap()
+                    .plain()
+                    .contains("Widened 5 attributes")
+            );
+
+            // 4. /attributefix info minecraft:generic.max_health (legacy alias)
+            let inv_info = CommandInvocation::new(
+                vec!["attributefix".to_owned(), "info".to_owned()],
+                vec![CommandArgument::new(
+                    "attribute".to_owned(),
+                    CommandArgumentValue::String("minecraft:generic.max_health".to_owned()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let mut ev_info = RunModCommandEvent {
+                source: &source,
+                command: &inv_info,
+                cancelled: false,
+            };
+            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev_info), Flow::Cancel));
+            let info_text = host.commands.feedback.last().unwrap().plain();
+            assert!(info_text.contains("minecraft:max_health"));
+            assert!(info_text.contains("active [1..1000000]"));
+
+            // 5. /attributefix errors (initially clean, then populated after bad reload)
+            let inv_err = CommandInvocation::new(
+                vec!["attributefix".to_owned(), "errors".to_owned()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let mut ev_err = RunModCommandEvent {
+                source: &source,
+                command: &inv_err,
+                cancelled: false,
+            };
+            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev_err), Flow::Cancel));
+            assert!(
+                host.commands
+                    .feedback
+                    .last()
+                    .unwrap()
+                    .plain()
+                    .contains("0 errors recorded")
+            );
+
+            mod_impl.apply_config_update(
+                rules::MOD_ID,
+                "attributefix/minecraft/armor.json",
+                r#"{"modify_range": true, "min": 100.0, "max": 10.0}"#,
+                true,
+            );
+            let mut ev_err2 = RunModCommandEvent {
+                source: &source,
+                command: &inv_err,
+                cancelled: false,
+            };
+            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev_err2), Flow::Cancel));
+            assert!(
+                host.commands
+                    .feedback
+                    .last()
+                    .unwrap()
+                    .plain()
+                    .contains("1 error(s):")
+            );
+
+            // /attributefix list now surfaces error count.
+            let mut ev_list2 = RunModCommandEvent {
+                source: &source,
+                command: &inv_list,
+                cancelled: false,
+            };
+            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev_list2), Flow::Cancel));
+            assert!(
+                host.commands
+                    .feedback
+                    .last()
+                    .unwrap()
+                    .plain()
+                    .contains("1 error; run /attributefix errors")
+            );
+
+            // 6. Unknown command returns Flow::Continue.
+            let inv_other = CommandInvocation::new(
+                vec!["other".to_owned()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let mut ev_other = RunModCommandEvent {
+                source: &source,
+                command: &inv_other,
+                cancelled: false,
+            };
+            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev_other), Flow::Continue));
+
+            // 7. tab_complete handles canonical, legacy alias, and empty prefix.
+            let mut suggestions = Vec::new();
+            let mut tab_legacy = TabCompleteEvent {
+                player: 1,
+                name: "Tester",
+                command: "attributefix info generic.max",
+                range: [18, 29],
+                suggestions: &mut suggestions,
+            };
+            mod_impl.tab_complete(&mut host, &mut tab_legacy);
+            let leg_ids: Vec<&str> = suggestions.iter().map(|s| s.text.as_str()).collect();
+            assert_eq!(
+                leg_ids,
+                vec!["minecraft:max_absorption", "minecraft:max_health"]
+            );
+
+            suggestions.clear();
+            let mut tab_all = TabCompleteEvent {
+                player: 1,
+                name: "Tester",
+                command: "attributefix info ",
+                range: [18, 18],
+                suggestions: &mut suggestions,
+            };
+            mod_impl.tab_complete(&mut host, &mut tab_all);
+            assert_eq!(suggestions.len(), 40);
         });
     }
 }

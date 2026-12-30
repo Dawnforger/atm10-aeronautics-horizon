@@ -1,9 +1,7 @@
 {
   "mod_id": "ae2wtlib",
   "namespaces": [
-    "ae2wtlib",
-    "ae2",
-    "curios"
+    "ae2wtlib"
   ],
   "steps": [
     {
@@ -44,6 +42,22 @@
     },
     {
       "action": "command",
+      "cmd": "ae2wtlib filter pickup add minecraft:diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added minecraft:diamond"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib filter pickup list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:diamond"
+    },
+    {
+      "action": "command",
       "cmd": "ae2wtlib restock"
     },
     {
@@ -52,15 +66,41 @@
     },
     {
       "action": "command",
+      "cmd": "ae2wtlib pickblock"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Pick Block: On"
+    },
+    {
+      "action": "command",
       "cmd": "ae2wtlib config range 24"
     },
     {
       "action": "assert_message",
       "contains": "24.0"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib config selector true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "true"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "range=24.0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ae2wtlib",
-    "panicked at.*ae2wtlib"
+    "panicked at.*ae2wtlib",
+    "a native mod's command was left out.*ae2wtlib",
+    "invalid data file.*ae2wtlib"
   ]
 }

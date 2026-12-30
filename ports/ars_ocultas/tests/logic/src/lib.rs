@@ -194,9 +194,17 @@ mod tests {
         assert_eq!(SpiritFilterPacket::decode(&bytes), Ok(pkt));
 
         assert!(SpiritFilterPacket::decode(&bytes[..12]).is_err());
+        let mut with_trailing = bytes.to_vec();
+        with_trailing.push(0);
+        assert!(SpiritFilterPacket::decode(&with_trailing).is_err());
         let mut bad_bool = bytes;
         bad_bool[0] = 2;
         assert!(SpiritFilterPacket::decode(&bad_bool).is_err());
+        let false_pkt = SpiritFilterPacket {
+            is_blacklist_filter: false,
+            block_pos: [0, -64, 0],
+        };
+        assert_eq!(SpiritFilterPacket::decode(&false_pkt.encode()), Ok(false_pkt));
     }
 
     #[test]
@@ -403,6 +411,7 @@ mod tests {
         );
         assert_eq!(parse_command("/ars_ocultas recipes"), Some(CommandAction::Recipes));
         assert_eq!(parse_command("/ars_ocultas altar"), Some(CommandAction::InspectAltar));
+        assert_eq!(parse_command("/ars_ocultas config pickup maybe"), None);
         assert_eq!(parse_command("/ars_ocultas bogus"), None);
         assert_eq!(parse_command("/other status"), None);
 
@@ -413,5 +422,88 @@ mod tests {
         assert_eq!(lines.len(), 6);
         assert!(lines[1].contains("ars_ocultas:altar"));
         assert!(lines[5].contains("craft_stabilizer_tier4"));
+    }
+
+    #[test]
+    fn soul_gem_release_blacklist_and_fragile_edge_cases() {
+        let cfg = ServerConfig::default();
+        let clean = EntityTagFlags::default();
+
+        // jar_release_blacklist blocks pickup even when jar_whitelist is set
+        let release_bl = EntityTagFlags {
+            jar_release_blacklist: true,
+            jar_whitelist: true,
+            ..clean
+        };
+        assert_eq!(
+            decide_soul_gem_jar_interaction(
+                cfg,
+                SoulGemKind::Standard,
+                None,
+                Some("minecraft:boss"),
+                release_bl
+            ),
+            SoulGemAction::Denied(SoulGemDenyReason::JarBlacklist)
+        );
+        // jar_release_blacklist does not block placement
+        assert!(matches!(
+            decide_soul_gem_jar_interaction(
+                cfg,
+                SoulGemKind::Standard,
+                Some("minecraft:cow"),
+                None,
+                EntityTagFlags {
+                    jar_release_blacklist: true,
+                    ..clean
+                }
+            ),
+            SoulGemAction::PlaceIntoJar { shatter_gem: false, .. }
+        ));
+        // Fragile gem ignores soul_gem_deny_list and trinity_gem_deny_list
+        let both_deny = EntityTagFlags {
+            soul_gem_deny_list: true,
+            trinity_gem_deny_list: true,
+            ..clean
+        };
+        assert!(matches!(
+            decide_soul_gem_jar_interaction(
+                cfg,
+                SoulGemKind::Fragile,
+                Some("minecraft:warden"),
+                None,
+                both_deny
+            ),
+            SoulGemAction::PlaceIntoJar { shatter_gem: true, .. }
+        ));
+        // Standard gem ignores trinity_gem_deny_list
+        assert!(matches!(
+            decide_soul_gem_jar_interaction(
+                cfg,
+                SoulGemKind::Standard,
+                None,
+                Some("minecraft:warden"),
+                EntityTagFlags {
+                    trinity_gem_deny_list: true,
+                    ..clean
+                }
+            ),
+            SoulGemAction::PickupToGem { .. }
+        ));
+        // Fragile shatter pitch clamps below 0.0
+        assert!((fragile_shatter_pitch(-1.0) - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn recipe_catalog_ids_and_types_match_upstream() {
+        for entry in UPSTREAM_RECIPES {
+            assert!(is_valid_id(entry.id), "bad recipe id: {}", entry.id);
+            assert!(is_valid_id(entry.recipe_type), "bad type: {}", entry.recipe_type);
+            assert!(is_valid_id(entry.input_or_reagent), "bad input: {}", entry.input_or_reagent);
+            assert!(is_valid_id(entry.output_id), "bad output: {}", entry.output_id);
+        }
+        assert_eq!(UPSTREAM_RECIPES[1].output_id, "occultism:spirit_attuned_gem");
+        assert_eq!(UPSTREAM_RECIPES[2].output_id, "minecraft:gold_ingot");
+        assert_eq!(UPSTREAM_RECIPES[3].output_id, "occultism:silver_ingot");
+        assert_eq!(UPSTREAM_RECIPES[4].output_id, "occultism:storage_stabilizer_tier4");
     }
 }

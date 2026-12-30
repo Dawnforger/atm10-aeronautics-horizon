@@ -676,4 +676,67 @@ mod tests {
             }
         }
     }
+
+    fn run_cmd(
+        m: &Mcwstairs,
+        host: &mut FakeHost,
+        literals: &[&str],
+        args: Vec<CommandArgument>,
+    ) -> Flow {
+        let dim = host.level.level().dimension();
+        let cmd = CommandInvocation::new(
+            literals.iter().map(|s| (*s).to_string()).collect(),
+            args,
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let source = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let mut event = RunModCommandEvent {
+            command: &cmd,
+            source: &source,
+            cancelled: false,
+        };
+        m.run_mod_command(host, &mut event)
+    }
+
+    #[test]
+    fn commands_report_info_wood_stone_unknown_and_pass_unrelated() {
+        let m = Mcwstairs::default();
+        let mut host = FakeHost::new();
+
+        assert_eq!(run_cmd(&m, &mut host, &["mcwstairs", "info"], Vec::new()), Flow::Cancel);
+        assert_eq!(run_cmd(&m, &mut host, &["other", "cmd"], Vec::new()), Flow::Continue);
+
+        let wood_arg = CommandArgument::new(
+            "block".into(),
+            CommandArgumentValue::Id(Identifier::parse("mcwstairs:oak_terrace_stairs").unwrap()),
+        );
+        assert_eq!(run_cmd(&m, &mut host, &["mcwstairs", "block"], vec![wood_arg]), Flow::Cancel);
+
+        let stone_arg = CommandArgument::new(
+            "block".into(),
+            CommandArgumentValue::String("mcwstairs:quartz_platform".into()),
+        );
+        assert_eq!(run_cmd(&m, &mut host, &["mcwstairs", "block"], vec![stone_arg]), Flow::Cancel);
+
+        let bad_arg = CommandArgument::new(
+            "block".into(),
+            CommandArgumentValue::String("mcwstairs:not_a_block".into()),
+        );
+        assert_eq!(run_cmd(&m, &mut host, &["mcwstairs", "block"], vec![bad_arg]), Flow::Cancel);
+
+        let texts: Vec<String> = host
+            .commands
+            .feedback
+            .iter()
+            .map(|t| format!("{t:?}"))
+            .collect();
+        assert_eq!(texts.len(), 4);
+        assert!(texts[0].contains("224 blocks"), "unexpected info: {}", texts[0]);
+        assert!(texts[1].contains("burn_time=Some(300)"), "unexpected wood: {}", texts[1]);
+        assert!(texts[2].contains("requires_tool=true"), "unexpected stone: {}", texts[2]);
+        assert!(texts[3].contains("Unknown mcwstairs block"), "unexpected unknown: {}", texts[3]);
+    }
 }

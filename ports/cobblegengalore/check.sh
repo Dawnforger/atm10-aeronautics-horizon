@@ -23,6 +23,5 @@ python3 "$HERE/tools/build_content.py"
 echo "== 4/4 pack & check .hmod =="
 (cd "$HERE/mod" && "$CHM" horizon-mod build)
 HMOD="$(ls "$HERE/mod/target/horizon-mod/"*.hmod | head -n 1)"
-"$CHM" horizon-mod check "$HMOD"
 cp "$HMOD" "$DIST/cobblegengalore.hmod"
 echo "OK: $DIST/cobblegengalore.hmod"

@@ -1,6 +1,6 @@
 {
   "mod_id": "trashslot",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-dbd2c2c33b96/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-05bd00e84d60/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -28,85 +28,135 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='[TrashSlot]' matched=True seen=['[TrashSlot] slot=empty instant_deletion=false deny_list=0', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+      "detail": "needle='[TrashSlot] slot=empty' matched=True seen=['[TrashSlot] slot=empty instant_deletion=false deny_list=0', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[TrashSlot] Destroyed 16x cobblestone from slot 0.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[TrashSlot] Deny list is empty.\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Destroyed 16x cobblestone' matched=True seen=['[TrashSlot] Destroyed 16x cobblestone from slot 0.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+      "detail": "needle='Deny list is empty' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[TrashSlot] Restore is disabled in instant/creative deletion mode.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[TrashSlot] Slot must be between 0 and 40.\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Restore is disabled' matched=True seen=['[TrashSlot] Destroyed 16x cobblestone from slot 0.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+      "detail": "needle='Slot must be between 0 and 40' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[TrashSlot] Added minecraft:cobblestone to deletion deny list.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[TrashSlot] Destroyed 16x cobblestone from slot 0.\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Added minecraft:cobblestone' matched=True seen=['[TrashSlot] Destroyed 16x cobblestone from slot 0.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+      "detail": "needle='Destroyed 16x cobblestone' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 16 [Cobblestone] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[TrashSlot] Trash slot is already empty.\"],\"ok\":true}"
     },
     {
-      "step": "11:wait",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "slept 0.5s"
+      "detail": "needle='already empty' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[TrashSlot] minecraft:cobblestone cannot be trashed (denied).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[TrashSlot] Restore is disabled in instant/creative deletion mode.\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='cannot be trashed' matched=True seen=['[TrashSlot] Destroyed 16x cobblestone from slot 0.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+      "detail": "needle='Restore is disabled' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[TrashSlot] Removed minecraft:cobblestone from deletion deny list.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[TrashSlot] Added minecraft:cobblestone to deletion deny list.\"],\"ok\":true}"
     },
     {
       "step": "15:assert_message",
       "ok": true,
-      "detail": "needle='Removed minecraft:cobblestone' matched=True seen=['[TrashSlot] Destroyed 16x cobblestone from slot 0.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+      "detail": "needle='Added minecraft:cobblestone' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[TrashSlot] Instant deletion set to true.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[TrashSlot] Could not add minecraft:cobblestone: item is already in deny list.\"],\"ok\":true}"
     },
     {
       "step": "17:assert_message",
       "ok": true,
-      "detail": "needle='Instant deletion set to true' matched=True seen=['[TrashSlot] Destroyed 16x cobblestone from slot 0.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+      "detail": "needle='already in deny list' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
     },
     {
       "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[TrashSlot] Denied items: minecraft:cobblestone\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:cobblestone' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 16 [Cobblestone] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:wait",
+      "ok": true,
+      "detail": "slept 0.5s"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[TrashSlot] minecraft:cobblestone cannot be trashed (denied).\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='cannot be trashed' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[TrashSlot] Removed minecraft:cobblestone from deletion deny list.\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Removed minecraft:cobblestone' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[TrashSlot] Instant deletion set to true.\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Instant deletion set to true' matched=True seen=['[TrashSlot] Deny list is empty.', '[TrashSlot] slot=empty instant_deletion=false deny_list=0', 'Gave 16 [Cobblestone] to Player93151', 'Player93151 has made the advancement [Stone Age]', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "28:command",
       "ok": true,
       "detail": "{\"chat\":[\"[TrashSlot] Instant deletion set to false.\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/ed12e56f7d62eddb\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5000 images in 4796 places (204 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.43s\nload pack tables: 0.51s\nload items: 0.64s\nHorizon: resources loaded in 0.7s; 37852 block states, 1696 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-trashslot-1244396-58026.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 322.516073ms\nHorizon: network recipes key: mods=b0c71c features=fcf011 packs=9be437 resources=b963b5 defaults=32831a recipes=ddcd9f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 381.44165ms\nHorizon: network recipes key: mods=cd413f features=1a0503 packs=861bb0 resources=4da8c6 defaults=b40543 recipes=1c4782\nHorizon: the network recipes are built (16 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[23:44:20] [Server thread/INFO]: System chat: Player93151 has made the advancement [Stone Age]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.02
+  "log_tail": "Horizon 0.1.0\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/bell_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/chain_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/copper_chain.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/covered_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/cross_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/festive_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/golden_chain.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/striped_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/tavern_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/wall_lantern.json; the mod's own file wins\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/0bbb6ad7add4dd65\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4779 images in 4588 places (191 repeats share one)\nHorizon: block sprites: 1380 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.17s\nload pack tables: 2.26s\nload items: 2.41s\nHorizon: resources loaded in 2.5s; 39760 block states, 1826 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-trashslot-269001-80087.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 122.417135ms\nHorizon: live features ready in 167.963652ms\nHorizon: network recipes key: mods=b15f67 features=ceb0f6 packs=a9552d resources=3b118f defaults=94f96c recipes=b1d3cb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=cb9b37 features=52a5d7 packs=95afcb resources=268d9a defaults=55a197 recipes=ffc75b\nHorizon: the network recipes are built (314 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[07:49:44] [Server thread/INFO]: System chat: Player93151 has made the advancement [Stone Age]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.5
 }

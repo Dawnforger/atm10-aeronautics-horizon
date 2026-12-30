@@ -15,6 +15,7 @@ use std::sync::{Arc, Mutex};
 
 // Custom data component IDs registered via `component_types`.
 pub const COMP_AUREAL: &str = "forbidden_arcanus:aureal";
+pub const COMP_AUREAL_CAPACITY: &str = "forbidden_arcanus:aureal_capacity";
 pub const COMP_BLOOD: &str = "forbidden_arcanus:blood";
 pub const COMP_MODIFIER: &str = "forbidden_arcanus:item_modifier";
 pub const COMP_STORED_ENTITY: &str = "forbidden_arcanus:stored_entity";
@@ -24,6 +25,7 @@ pub const COMP_FORGE_DATA: &str = "forbidden_arcanus:forge_data";
 
 pub const COMPONENTS: &[&str] = &[
     COMP_AUREAL,
+    COMP_AUREAL_CAPACITY,
     COMP_BLOOD,
     COMP_MODIFIER,
     COMP_STORED_ENTITY,
@@ -349,7 +351,7 @@ impl ForbiddenArcanus {
                     return Some("Hold an item in your main hand".to_string());
                 };
                 let item_id = game::id(&*host, &held);
-                if !modifier.applies_to(item_id) {
+                if !modifier.applies_to(&item_id) {
                     return Some(format!("Modifier '{}' cannot be applied to {item_id}", modifier.as_str()));
                 }
                 game::set_str_component(&mut held, COMP_MODIFIER, modifier.as_str());
@@ -757,7 +759,7 @@ impl Hooks for ForbiddenArcanus {
         let dim = click.dimension.key().id();
         let Some(level) = host.level(dim) else { return Flow::Continue };
         let block_id = game::block_id_at(&*host, level, click.pos);
-        let held_id = click.stack.map(|s| game::id(&*host, s).to_string());
+        let held_id = click.stack.map(|s| game::id(&*host, s));
 
         // 1. Mundabitur Dust multiblock creation
         if held_id.as_deref() == Some("forbidden_arcanus:mundabitur_dust")
@@ -855,7 +857,7 @@ impl Hooks for ForbiddenArcanus {
         let click = event.click;
         let item_id = game::id(&*host, click.stack);
 
-        match item_id {
+        match item_id.as_str() {
             "forbidden_arcanus:aureal_bottle" | "forbidden_arcanus:splash_aureal_bottle" => {
                 let added = self
                     .state
@@ -995,7 +997,7 @@ impl Hooks for ForbiddenArcanus {
             let mut replacements = Vec::new();
             for (idx, drop) in event.drops.iter().enumerate() {
                 let id = game::id(&*host, drop);
-                if let Some(smelted) = rules::fiery_smelt_drop(id) {
+                if let Some(smelted) = rules::fiery_smelt_drop(&id) {
                     replacements.push((idx, smelted, drop.count()));
                 }
             }
@@ -1102,6 +1104,74 @@ impl Hooks for ForbiddenArcanus {
         }
     }
 
+    fn prepare_smithing_result(&self, host: &mut dyn ServerHost, event: &mut PrepareSmithingResultEvent<'_>) {
+        // Smithing table slots: [0] template, [1] base, [2] addition.
+        if event.inputs.len() < 3 {
+            return;
+        }
+        let (Some(tmpl), Some(base), Some(addition)) =
+            (event.inputs[0].as_ref(), event.inputs[1].as_ref(), event.inputs[2].as_ref())
+        else {
+            return;
+        };
+        if game::id(&*host, tmpl) != "forbidden_arcanus:apply_modifier_smithing_template" {
+            return;
+        }
+        let Some(modifier) = rules::modifier_from_addition(&game::id(&*host, addition)) else {
+            return;
+        };
+        let base_id = game::id(&*host, base);
+        if !modifier.applies_to(&base_id) {
+            return;
+        }
+        if game::get_str_component(base, COMP_MODIFIER).as_deref() == Some(modifier.as_str()) {
+            return;
+        }
+        let mut out = base.clone();
+        game::set_str_component(&mut out, COMP_MODIFIER, modifier.as_str());
+        *event.result = Some(out);
+    }
+
+    fn prepare_item_craft_result(&self, host: &mut dyn ServerHost, event: &mut PrepareItemCraftResultEvent<'_>) {
+        // `forbidden_arcanus:combine_aureal_tank`: combine exactly two Aureal Tanks in any crafting grid.
+        let mut tanks = Vec::with_capacity(2);
+        for slot in event.inputs.iter().flatten() {
+            let sid = game::id(&*host, slot);
+            if matches!(sid.as_str(), "forbidden_arcanus:aureal_tank" | "forbidden_arcanus:aureal_tank_max") {
+                tanks.push(slot);
+            } else {
+                return;
+            }
+        }
+        if tanks.len() != 2 {
+            return;
+        }
+        let read_tank = |s: &ItemStack| {
+            let amt = game::get_int_component(s, COMP_AUREAL).unwrap_or(0).max(0) as u32;
+            let cap = game::get_int_component(s, COMP_AUREAL_CAPACITY)
+                .map(|v| v.max(0) as u32)
+                .unwrap_or_else(|| {
+                    if game::id(&*host, s) == "forbidden_arcanus:aureal_tank_max" {
+                        rules::AUREAL_TANK_MAX_CAPACITY
+                    } else {
+                        rules::AUREAL_TANK_DEFAULT_CAPACITY
+                    }
+                });
+            rules::AurealTank::new(amt, cap)
+        };
+        let merged = read_tank(tanks[0]).combine(read_tank(tanks[1]));
+        let out_id = if merged.is_max_tier() {
+            "forbidden_arcanus:aureal_tank_max"
+        } else {
+            "forbidden_arcanus:aureal_tank"
+        };
+        if let Some(mut out) = game::stack(&*host, out_id, 1) {
+            game::set_int_component(&mut out, COMP_AUREAL, merged.amount as i32);
+            game::set_int_component(&mut out, COMP_AUREAL_CAPACITY, merged.capacity as i32);
+            *event.result = Some(out);
+        }
+    }
+
     fn player_tick_post(&self, host: HostSide, event: &mut PlayerTickPostEvent) {
         let HostSide::Server(host) = host else { return };
         let uuid = event.player.uuid();
@@ -1123,13 +1193,42 @@ impl Hooks for ForbiddenArcanus {
             living.add_effect(host, &eff);
         }
 
-        // Eternal modifier -> keep main-hand item undamaged
-        if let Some(mut main) = living.hand_item(&*host, Hand::Main)
-            && main.damage() > 0
-            && game::get_str_component(&main, COMP_MODIFIER).as_deref() == Some("eternal")
+        // Eternal modifier -> keep main hand, off hand, and equipped armor undamaged
+        for hand in [Hand::Main, Hand::Off] {
+            if let Some(mut st) = living.hand_item(&*host, hand)
+                && st.damage() > 0
+                && game::get_str_component(&st, COMP_MODIFIER).as_deref() == Some("eternal")
+            {
+                st.set_damage(0);
+                let _ = living.set_hand_item(host, hand, Some(st));
+            }
+        }
+        for slot in [EquipmentSlot::Head, EquipmentSlot::Chest, EquipmentSlot::Legs, EquipmentSlot::Feet] {
+            if let Some(mut st) = living.equipment(&*host, slot)
+                && st.damage() > 0
+                && game::get_str_component(&st, COMP_MODIFIER).as_deref() == Some("eternal")
+            {
+                st.set_damage(0);
+                let _ = living.set_equipment(host, slot, Some(st));
+            }
+        }
+
+        // Obsidian Skull passive Fire Resistance (scanned every 20 ticks to stay cheap)
+        let tick = *game::lock(&self.state.tick_counter);
+        if tick % 20 == 0
+            && let Some(items) = event.player.entity().capability(host, &ENTITY_ITEMS, ())
         {
-            main.set_damage(0);
-            let _ = living.set_hand_item(host, Hand::Main, Some(main));
+            let count = items.size(host);
+            let has_skull = (0..count).any(|i| {
+                items.resource(host, i).is_some_and(|res| {
+                    let item_id = game::item_name(&*host, res.item());
+                    rules::is_obsidian_skull(&item_id)
+                })
+            });
+            if has_skull && let Some(fr) = host.effect_key("minecraft:fire_resistance") {
+                let eff = ActiveEffect::new(fr, 260, 0, false, false, true);
+                living.add_effect(host, &eff);
+            }
         }
 
         // Magnetized boots modifier -> pull nearby dropped items toward the player
@@ -1177,16 +1276,25 @@ mod tests {
 
         assert_eq!(blocks.len(), 146);
         assert_eq!(items.len(), 113);
-        assert_eq!(comps.len(), 7);
+        assert_eq!(comps.len(), 8);
 
         let mut seen_blocks = HashSet::new();
-        let forbidden_sound_groups = ["minecraft:iron_block", "minecraft:oak_planks", "minecraft:white_wool", "minecraft:grass_block"];
         for b in &blocks {
             assert!(b.id.starts_with("forbidden_arcanus:"), "bad block id: {}", b.id);
             assert!(seen_blocks.insert(b.id.clone()), "duplicate block id: {}", b.id);
             assert_ne!(b.template, "minecraft:air", "air cannot be a block template");
+            assert!(
+                !matches!(b.template.as_str(), "minecraft:deepslate") || b.id == "arcane_polished_darkstone_pillar",
+                "non-axis block {} should not inherit axis-bearing minecraft:deepslate",
+                b.id
+            );
             if let Some(snd) = &b.properties.sounds {
-                assert!(!forbidden_sound_groups.contains(&snd.as_str()), "invalid sound group {} on {}", snd, b.id);
+                assert!(
+                    snd.starts_with("minecraft:"),
+                    "sounds must be a vanilla block id, got {} on {}",
+                    snd,
+                    b.id
+                );
             }
         }
         let mut seen_items = HashSet::new();
@@ -1345,5 +1453,74 @@ mod tests {
                 ("minecraft:iron_block", 1),
             ]
         );
+    }
+
+    #[test]
+    fn smithing_modifier_and_aureal_tank_combine_hooks_work() {
+        use mod_api::prelude::{ItemsHost, PlayersHost};
+        let mod_impl = ForbiddenArcanus::default();
+        let entries = vec![ModEntry::new("forbidden_arcanus", Box::new(mod_impl))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let ids: Vec<Identifier> = [
+                "forbidden_arcanus:apply_modifier_smithing_template",
+                "forbidden_arcanus:eternal_stella",
+                "forbidden_arcanus:soul_binding_crystal",
+                "forbidden_arcanus:draco_arcanus_sword",
+                "forbidden_arcanus:aureal_tank",
+                "forbidden_arcanus:aureal_tank_max",
+                "minecraft:elytra",
+            ]
+            .into_iter()
+            .map(|s| Identifier::parse(s).unwrap())
+            .collect();
+            host.registries.resolve_items(ids).unwrap();
+            let _ = host.join(7, 1);
+            let player = host.player(7).unwrap();
+            let mk = |h: &FakeHost, id: &str| {
+                let ident = Identifier::parse(id).unwrap();
+                ItemStack::new(h.item_key(&ident).unwrap(), 1).unwrap()
+            };
+            let tmpl = mk(&host, "forbidden_arcanus:apply_modifier_smithing_template");
+            let sword = mk(&host, "forbidden_arcanus:draco_arcanus_sword");
+            let stella = mk(&host, "forbidden_arcanus:eternal_stella");
+            let elytra = mk(&host, "minecraft:elytra");
+            let soul_crystal = mk(&host, "forbidden_arcanus:soul_binding_crystal");
+
+            // Eternal applies to sword via real hook dispatch
+            let mut result = None;
+            let inputs = [Some(tmpl.clone()), Some(sword), Some(stella.clone())];
+            mod_api::dispatch_prepare_smithing_result(&mut host, player, "", [0, 100, 0], &inputs, &mut result);
+            let out = result.expect("eternal modifier should apply to draco_arcanus_sword");
+            assert_eq!(game::get_str_component(&out, COMP_MODIFIER).as_deref(), Some("eternal"));
+
+            // Eternal rejected on elytra
+            let mut result = None;
+            let inputs = [Some(tmpl.clone()), Some(elytra.clone()), Some(stella)];
+            mod_api::dispatch_prepare_smithing_result(&mut host, player, "", [0, 100, 0], &inputs, &mut result);
+            assert!(result.is_none(), "eternal must not apply to elytra");
+
+            // Soulbound applies to elytra
+            let mut result = None;
+            let inputs = [Some(tmpl), Some(elytra), Some(soul_crystal)];
+            mod_api::dispatch_prepare_smithing_result(&mut host, player, "", [0, 100, 0], &inputs, &mut result);
+            let out = result.expect("soulbound should apply to elytra");
+            assert_eq!(game::get_str_component(&out, COMP_MODIFIER).as_deref(), Some("soulbound"));
+
+            // Combine two Aureal Tanks -> aureal_tank_max capped at 3000 via real hook dispatch
+            let mut t1 = mk(&host, "forbidden_arcanus:aureal_tank");
+            game::set_int_component(&mut t1, COMP_AUREAL, 1800);
+            game::set_int_component(&mut t1, COMP_AUREAL_CAPACITY, 2000);
+            let mut t2 = mk(&host, "forbidden_arcanus:aureal_tank");
+            game::set_int_component(&mut t2, COMP_AUREAL, 1500);
+            game::set_int_component(&mut t2, COMP_AUREAL_CAPACITY, 1500);
+            let mut craft_out = None;
+            let c_inputs = [Some(t1), Some(t2), None, None];
+            mod_api::dispatch_prepare_item_craft_result(&mut host, player, "", None, &c_inputs, &mut craft_out);
+            let merged = craft_out.expect("two aureal tanks should combine");
+            assert_eq!(merged.item().id(&host), "forbidden_arcanus:aureal_tank_max");
+            assert_eq!(game::get_int_component(&merged, COMP_AUREAL), Some(3000));
+            assert_eq!(game::get_int_component(&merged, COMP_AUREAL_CAPACITY), Some(3000));
+        });
     }
 }

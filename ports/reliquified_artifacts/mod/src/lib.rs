@@ -24,6 +24,8 @@ pub struct State {
     transforms_total: Mutex<u64>,
     /// Whether `artifacts:mimic` is registered (checked in `Hooks::server_started`).
     has_artifacts_mimic: AtomicBool,
+    /// Cached `ItemKey`s for any `artifacts:*` relics loaded in this host (populated in `server_started`).
+    relic_items: Mutex<HashMap<String, ItemKey>>,
     /// Resolved `minecraft:dust` particle key registered during `Hooks::register`.
     dust_particle: OnceLock<ParticleKey>,
 }
@@ -46,6 +48,21 @@ struct MimiDustPart(Arc<State>);
 
 #[mod_api::horizon_part]
 impl ItemPart for MimiDustPart {
+    fn tooltip(&self, _host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
+        event.lines.push((Text::literal(""), u32::MAX));
+        let mut style = text::TextStyle::default();
+        style.color = Some("dark_purple".to_string());
+        event.lines.push((
+            Text::translate_with_fallback(
+                rules::MIMI_DUST_TOOLTIP_KEY,
+                rules::MIMI_DUST_TOOLTIP_FALLBACK,
+                vec![],
+            )
+            .with_style(style),
+            u32::MAX,
+        ));
+    }
+
     /// Right-clicking a chest containing mimificable artifacts transforms it into a mimic
     /// scaled by `relic_count^1.7` for both health and attack damage.
     fn use_on(&self, host: HostSide<'_>, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
@@ -58,7 +75,7 @@ impl ItemPart for MimiDustPart {
             return Some(InteractionResult::Fail);
         }
         let block = game::block_id(&*host, level, event.pos).unwrap_or_default();
-        if block != "minecraft:chest" && block != "minecraft:trapped_chest" {
+        if !rules::is_chest_block(&block) {
             return Some(InteractionResult::Fail);
         }
         let Some(items) = level.capability(host, &ITEMS, event.pos, None) else {
@@ -98,12 +115,12 @@ impl ItemPart for MimiDustPart {
             Ok::<(), ()>(())
         });
 
-        // Consume 1 Mimi-Dust unless creative mode.
+        // Consume 1 Mimi-Dust unless creative mode (via ENTITY_ITEMS, not hurt_and_break,
+        // because mimi_dust is stackable and non-damageable).
         let creative = host.player(event.player).and_then(|p| p.is_creative(&*host)) == Some(true);
         if !creative {
-            if let Some(living) = game::living_player(&*host, event.player) {
-                let _ = living.hurt_and_break(host, game::hand_slot(event.hand), 1);
-            }
+            let dust_res = ItemResource::of(event.stack);
+            let _ = game::consume_held_item(host, event.player, event.hand, &dust_res);
         }
 
         // Remove chest block.
@@ -112,7 +129,8 @@ impl ItemPart for MimiDustPart {
         let seed = self.0.next_seed(event.pos, stats.relic_count);
         let mut rng = rules::Rng::new(seed);
         let pool: Vec<&str> = catalog::RELICS.iter().map(|r| r.item_id).collect();
-        let loot_ids: Vec<String> = rules::pick_mimic_loot(&pool, stats.relic_count as usize, seed)
+        let drop_count = rules::mimic_drop_count(stats.relic_count) as usize;
+        let loot_ids: Vec<String> = rules::pick_mimic_loot(&pool, drop_count, seed)
             .into_iter()
             .map(String::from)
             .collect();
@@ -136,15 +154,12 @@ impl ItemPart for MimiDustPart {
         nbt.insert("PersistenceRequired".into(), Tag::Byte(1));
         nbt.insert("relicCount".into(), Tag::Int(stats.relic_count as i32));
         if !use_native_mimic {
-            nbt.insert("CustomName".into(), Tag::String("\"Awakened Mimic\"".into()));
+            nbt.insert("CustomName".into(), Tag::String("Awakened Mimic".into()));
         }
 
         let dim = host.dimension().to_string();
         if let Some(eid) = game::summon(host, &dim, kind, spawn_at, nbt) {
-            if let Some(living) = host.entity(eid).and_then(|e| host.living(e)) {
-                let base_hp = living.max_health(&*host).unwrap_or(20.0);
-                let _ = living.set_health(host, base_hp + stats.max_health_bonus);
-            }
+            let _ = game::apply_mimic_attributes(host, eid, stats.max_health_bonus);
             if let Ok(mut map) = self.0.mimics.lock() {
                 map.insert(
                     eid,
@@ -303,14 +318,16 @@ fn run_command(
             Some(format_category(cat))
         }
         ["reliquified_artifacts", "relic"] => {
-            let Some(CommandArgumentValue::String(relic_id)) = command.argument("relic") else {
-                return Some("[Reliquified Artifacts] Missing relic id.".into());
+            let relic_id = match command.argument("relic") {
+                Some(CommandArgumentValue::Id(id)) => id.to_string(),
+                Some(CommandArgumentValue::String(id)) => id.clone(),
+                _ => return Some("[Reliquified Artifacts] Missing relic id.".into()),
             };
             let level = match command.argument("level") {
                 Some(CommandArgumentValue::Integer(v)) => (*v).max(0) as u32,
                 _ => 0,
             };
-            Some(format_relic(relic_id, level))
+            Some(format_relic(&relic_id, level))
         }
         ["reliquified_artifacts", "mimic"] => {
             let Some(CommandArgumentValue::Integer(count)) = command.argument("count") else {
@@ -332,6 +349,99 @@ fn run_command(
     }
 }
 
+/// Rewrite the `"artifacts"` mod-name tooltip line for wearable reliquified artifacts,
+/// matching upstream `TooltipHandler.onTooltip`.
+fn annotate_artifact_tooltip(item_id: &str, lines: &mut [(Text, u32)]) -> bool {
+    let Some(def) = catalog::find_relic(item_id) else {
+        return false;
+    };
+    if def.category == catalog::RelicCategory::Held {
+        return false;
+    }
+    for (line, color) in lines.iter_mut() {
+        let starts_artifacts = match &line.content {
+            text::TextContent::Literal(s) => s.starts_with("artifacts"),
+            _ => false,
+        };
+        if starts_artifacts {
+            let original = line.clone();
+            let mut style = text::TextStyle::default();
+            style.color = Some("dark_gray".to_string());
+            let replaced = Text::literal("")
+                .with_style(style)
+                .append(original)
+                .append(Text::literal(" | "))
+                .append(Text::translate_with_fallback(
+                    rules::MODIFIED_TOOLTIP_KEY,
+                    rules::MODIFIED_TOOLTIP_FALLBACK,
+                    vec![],
+                ));
+            *line = replaced;
+            *color = u32::MAX;
+            return true;
+        }
+    }
+    false
+}
+
+/// Process mimic loot drops on death, mirroring `MimicHandler.onLivingDrops`.
+/// Returns `(tracked, granted_drops)` where `tracked` is true if `entity_id` was an awakened mimic.
+fn handle_mimic_drops(
+    state: &State,
+    host: &mut dyn ServerHost,
+    entity_id: u32,
+    causing_entity: u32,
+    drops: &mut Vec<ItemDrop>,
+) -> (bool, u32) {
+    let entry = state.mimics.lock().ok().and_then(|mut m| m.remove(&entity_id));
+    let Some(mimic) = entry else {
+        return (false, 0);
+    };
+    let pos = game::entity_position(&*host, entity_id).unwrap_or([0.0, 0.0, 0.0]);
+    let cached = state.relic_items.lock().ok();
+    let mut granted = 0u32;
+    for item_id in &mimic.loot_ids {
+        let key = cached.as_ref().and_then(|m| m.get(item_id).copied());
+        if let Some(key) = key {
+            if let Some(stack) = ItemStack::new(key, 1) {
+                drops.push(ItemDrop::new(stack, pos, [0.0, 0.1, 0.0], 10));
+                granted += 1;
+            }
+        }
+    }
+    drop(cached);
+    let killer_uuid = host.entity(causing_entity).and_then(|e| {
+        host.players()
+            .server_players()
+            .into_iter()
+            .find(|p| p.entity() == e)
+            .map(|p| p.uuid())
+    });
+    if let Some(uuid) = killer_uuid {
+        if granted > 0 {
+            game::tell(
+                host,
+                uuid,
+                format!(
+                    "[Reliquified Artifacts] Mimic defeated! Dropped {}/{} relic loot items.",
+                    granted,
+                    rules::mimic_drop_count(mimic.relic_count)
+                ),
+            );
+        } else {
+            game::tell(
+                host,
+                uuid,
+                format!(
+                    "[Reliquified Artifacts] Mimic defeated (rolled {} relics; parent artifacts items not loaded).",
+                    rules::mimic_drop_count(mimic.relic_count)
+                ),
+            );
+        }
+    }
+    (true, granted)
+}
+
 #[mod_api::horizon_mod]
 impl Hooks for ReliquifiedArtifacts {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
@@ -343,6 +453,15 @@ impl Hooks for ReliquifiedArtifacts {
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
         let has_mimic = game::has_entity_type(&*host, rules::ARTIFACTS_MIMIC_ENTITY);
         self.state.has_artifacts_mimic.store(has_mimic, Ordering::Relaxed);
+        if let Ok(mut cache) = self.state.relic_items.lock() {
+            cache.clear();
+            for key in host.item_keys() {
+                let id = key.id(&*host);
+                if catalog::is_mimificable(&id) {
+                    cache.insert(id, key);
+                }
+            }
+        }
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -364,51 +483,19 @@ impl Hooks for ReliquifiedArtifacts {
         }
     }
 
-    fn living_death(&self, host: &mut dyn ServerHost, event: &mut LivingDeathEvent<'_>) -> Flow {
-        let eid = match u32::try_from(event.entity) {
-            Ok(v) => v,
-            Err(_) => return Flow::Continue,
-        };
-        let entry = self.state.mimics.lock().ok().and_then(|mut m| m.remove(&eid));
-        let Some(mimic) = entry else {
-            return Flow::Continue;
-        };
-        let killer_uuid = host
-            .entity(event.source.causing as u32)
-            .and_then(|e| {
-                host.players()
-                    .server_players()
-                    .into_iter()
-                    .find(|p| p.entity() == e)
-                    .map(|p| p.uuid())
-            });
-        if let Some(uuid) = killer_uuid {
-            let mut granted = 0u32;
-            for item_id in &mimic.loot_ids {
-                if game::give_item(host, uuid, item_id, 1) {
-                    granted += 1;
-                }
-            }
-            if granted > 0 {
-                game::tell(
-                    host,
-                    uuid,
-                    format!(
-                        "[Reliquified Artifacts] Mimic defeated! Dropped {}/{} relic loot items.",
-                        granted, mimic.relic_count
-                    ),
-                );
-            } else {
-                game::tell(
-                    host,
-                    uuid,
-                    format!(
-                        "[Reliquified Artifacts] Mimic defeated (rolled {} relics; parent artifacts items not loaded).",
-                        mimic.relic_count
-                    ),
-                );
-            }
-        }
+    fn item_tooltip(&self, host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
+        let id = event.stack.item().id(host);
+        let _ = annotate_artifact_tooltip(&id, event.lines);
+    }
+
+    fn living_drops(&self, host: &mut dyn ServerHost, event: &mut LivingDropsEvent<'_>) -> Flow {
+        let _ = handle_mimic_drops(
+            &self.state,
+            host,
+            event.entity,
+            event.source.causing as u32,
+            event.drops,
+        );
         Flow::Continue
     }
 }
@@ -494,6 +581,37 @@ mod tests {
         assert!(relic.contains("bastion,recuperation,survival"), "got: {relic}");
         assert!(relic.contains("bonus_health=12.00"), "got: {relic}");
 
+        // Horizon <relic:id> may pass CommandArgumentValue::Id and normalize bare ids to minecraft:*.
+        let relic_id_arg = CommandInvocation::new(
+            vec!["reliquified_artifacts".into(), "relic".into()],
+            vec![
+                CommandArgument::new(
+                    "relic".into(),
+                    CommandArgumentValue::Id(Identifier::parse("minecraft:crystal_heart").unwrap()),
+                ),
+                CommandArgument::new("level".into(), CommandArgumentValue::Integer(5)),
+            ],
+            dim,
+            [0.0; 3],
+        );
+        let relic_by_id = run_command(&state, &mut host, &src, &relic_id_arg).unwrap();
+        assert!(relic_by_id.contains("artifacts:crystal_heart") && relic_by_id.contains("bonus_health=12.00"), "got: {relic_by_id}");
+
+        let beef_cmd = CommandInvocation::new(
+            vec!["reliquified_artifacts".into(), "relic".into()],
+            vec![
+                CommandArgument::new(
+                    "relic".into(),
+                    CommandArgumentValue::Id(Identifier::parse("artifacts:everlasting_beef").unwrap()),
+                ),
+                CommandArgument::new("level".into(), CommandArgumentValue::Integer(10)),
+            ],
+            dim,
+            [0.0; 3],
+        );
+        let beef = run_command(&state, &mut host, &src, &beef_cmd).unwrap();
+        assert!(beef.contains("regeneration=10.00") && beef.contains("healing=5.00"), "got: {beef}");
+
         let mimic_cmd = CommandInvocation::new(
             vec!["reliquified_artifacts".into(), "mimic".into()],
             vec![CommandArgument::new("count".into(), CommandArgumentValue::Integer(4))],
@@ -543,5 +661,49 @@ mod tests {
         assert!(line.contains("fallback:minecraft:evoker"));
         let line_native = format_info(&state, true);
         assert!(line_native.contains("artifacts:mimic=loaded"));
+    }
+
+    #[test]
+    fn tooltip_annotation_matches_wearable_relic_rule() {
+        let mut lines = vec![
+            (Text::literal("Crystal Heart"), u32::MAX),
+            (Text::literal("artifacts"), u32::MAX),
+        ];
+        assert!(annotate_artifact_tooltip("artifacts:crystal_heart", &mut lines));
+        assert_eq!(lines[1].0.style.color.as_deref(), Some("dark_gray"));
+        assert_eq!(lines[1].0.children.len(), 3);
+
+        // Held relics (e.g. everlasting_beef) are skipped by upstream TooltipHandler.
+        let mut held_lines = vec![(Text::literal("artifacts"), u32::MAX)];
+        assert!(!annotate_artifact_tooltip("artifacts:everlasting_beef", &mut held_lines));
+        assert!(held_lines[0].0.children.is_empty());
+
+        // Non-artifact items are untouched.
+        let mut vanilla_lines = vec![(Text::literal("artifacts"), u32::MAX)];
+        assert!(!annotate_artifact_tooltip("minecraft:diamond", &mut vanilla_lines));
+    }
+
+    #[test]
+    fn handle_mimic_drops_tracks_and_removes_mimic_entry() {
+        let mut host = FakeHost::new();
+        let state = State::default();
+        state.mimics.lock().unwrap().insert(
+            77,
+            rules::AwakenedMimic {
+                relic_count: 2,
+                loot_ids: vec!["artifacts:crystal_heart".into(), "artifacts:flippers".into()],
+                used_fallback_entity: true,
+            },
+        );
+        let mut drops = Vec::new();
+        let (tracked, granted) = handle_mimic_drops(&state, &mut host, 77, 0, &mut drops);
+        assert!(tracked);
+        assert_eq!(granted, 0);
+        assert!(drops.is_empty());
+        assert!(state.mimics.lock().unwrap().is_empty());
+
+        // Second call sees entity already removed.
+        let (tracked_again, _) = handle_mimic_drops(&state, &mut host, 77, 0, &mut drops);
+        assert!(!tracked_again);
     }
 }

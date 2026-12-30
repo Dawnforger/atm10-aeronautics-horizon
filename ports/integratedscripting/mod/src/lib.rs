@@ -12,7 +12,7 @@ use game::lock;
 use mod_api::*;
 use rules::{
     BLOCK_SCRIPTING_DRIVE, BLOCK_TERMINAL_SCRIPTING, COMPONENT_DISK_ID,
-    DEFAULT_STATEMENT_LIMIT, ITEM_SCRIPTING_DISK, MAX_LOG_LINES, NO_DISK,
+    DEFAULT_STATEMENT_LIMIT, ITEM_SCRIPTING_DISK, MAX_LOG_LINES, NBT_EXPOSED_DISK_ID, NO_DISK,
     SCRIPTING_DRIVE_BASE_CONSUMPTION, ScriptingData, ScriptingNetwork,
     TERMINAL_SCRIPTING_BASE_CONSUMPTION, format_disk_tooltip,
 };
@@ -157,6 +157,7 @@ impl State {
                 return false;
             }
             self.set_drive(dimension, pos, disk_id);
+            game::sync_drive_be_disk(host, dimension, pos, disk_id);
             let count = lock(&self.data).script_count(disk_id);
             game::tell(
                 host,
@@ -168,11 +169,27 @@ impl State {
 
         // Extract an inserted disk with empty hand or sneak-right-click.
         if current >= 0 && (held_id.is_none() || sneaking) {
-            self.remove_drive(dimension, pos);
             if let Some(mut disk) = game::make_stack(host, ITEM_SCRIPTING_DISK, 1) {
                 game::set_disk_id(&mut disk, current);
-                let _ = game::give_stack(host, player, disk);
+                let gave = game::give_stack(host, player, disk.clone());
+                let dropped = if gave {
+                    false
+                } else {
+                    game::pop_stack(host, dimension, pos, disk)
+                };
+                if !gave && !dropped {
+                    game::tell(
+                        host,
+                        player,
+                        format!(
+                            "[IntegratedScripting] Inventory full; could not extract Scripting Disk #{current}."
+                        ),
+                    );
+                    return true;
+                }
             }
+            self.remove_drive(dimension, pos);
+            game::sync_drive_be_disk(host, dimension, pos, NO_DISK);
             game::tell(
                 host,
                 player,
@@ -235,7 +252,62 @@ impl BlockPart for DriveBePart {}
 #[mod_api::horizon_part]
 impl BlockEntityPart for DriveBePart {
     fn block_entity_update_tag(&self, event: &mut BlockEntityUpdateTagEvent<'_>) -> Option<Compound> {
-        Some(event.entity.nbt.clone())
+        let mut nbt = event.entity.nbt.clone();
+        nbt.entry(NBT_EXPOSED_DISK_ID.into())
+            .or_insert(Tag::Int(NO_DISK));
+        Some(nbt)
+    }
+}
+
+/// Separate placement part for `integratedscripting:scripting_drive` (horizontal facing).
+/// Kept distinct from `DriveBePart` because `BlockEntityPart: BlockPart`.
+struct DrivePlacementPart;
+
+#[mod_api::horizon_part]
+impl BlockPart for DrivePlacementPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let facing = match event.context.placer() {
+            PlacementSource::Player { yaw, .. } => rules::horizontal_facing_from_yaw(yaw),
+            PlacementSource::Directional { direction } => match direction {
+                Direction::North => "north",
+                Direction::South => "south",
+                Direction::West => "west",
+                Direction::East => "east",
+                _ => "north",
+            },
+            _ => "north",
+        };
+        level
+            .state_with_property(event.state, "facing", facing)
+            .map(Some)
+    }
+}
+
+/// Placement part for `integratedscripting:part_terminal_scripting` (6-way facing).
+struct TerminalPlacementPart;
+
+#[mod_api::horizon_part]
+impl BlockPart for TerminalPlacementPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let facing = match event.context.face {
+            Direction::North => "north",
+            Direction::South => "south",
+            Direction::West => "west",
+            Direction::East => "east",
+            Direction::Up => "up",
+            Direction::Down => "down",
+        };
+        level
+            .state_with_property(event.state, "facing", facing)
+            .map(Some)
     }
 }
 
@@ -249,6 +321,7 @@ pub fn run_invocation(state: &State, cmd: &CommandInvocation) -> Option<String> 
             CommandArgumentValue::Number(n) => tokens.push(n.to_string()),
             CommandArgumentValue::Boolean(b) => tokens.push(b.to_string()),
             CommandArgumentValue::String(s) => tokens.push(s.clone()),
+            CommandArgumentValue::Id(id) => tokens.push(id.to_string()),
             _ => {}
         }
     }
@@ -378,7 +451,7 @@ pub fn run_command(state: &State, line: &str) -> Option<String> {
                 Some(format!("[IntegratedScripting] Script \"{path}\" not found on disk #{disk_id}."))
             }
         }
-        ["iscript", "eval", disk_s, path, member, rest @ ..] => {
+        ["iscript", "eval", disk_s, path, member, ..] => {
             let Ok(disk_id) = disk_s.parse::<i32>() else {
                 return Some(format!("[IntegratedScripting] Invalid disk id: {disk_s}"));
             };
@@ -392,7 +465,15 @@ pub fn run_command(state: &State, line: &str) -> Option<String> {
             let Some(src) = src else {
                 return Some(format!("[IntegratedScripting] Script \"{path}\" not found on disk #{disk_id}."));
             };
-            let args: Vec<js::JsValue> = rest.iter().map(|s| js::JsValue::parse_literal(s)).collect();
+            let raw_args = if parts.len() > 5 {
+                extract_tail_after_tokens(trimmed, 5)
+            } else {
+                ""
+            };
+            let args: Vec<js::JsValue> = rules::split_eval_args(raw_args)
+                .into_iter()
+                .map(|s| js::JsValue::parse_literal(&s))
+                .collect();
             match js::eval_member(&src, member, args, DEFAULT_STATEMENT_LIMIT) {
                 Ok(outcome) => {
                     let mut data = lock(&state.data);
@@ -490,6 +571,10 @@ impl Hooks for Integratedscripting {
             .blocks(&[BLOCK_SCRIPTING_DRIVE])
             .build();
         let _ = r.block_entity_part(&drive_be, DriveBePart);
+        let drive_key = r.block_key(BLOCK_SCRIPTING_DRIVE);
+        r.block_part(drive_key, DrivePlacementPart);
+        let terminal_key = r.block_key(BLOCK_TERMINAL_SCRIPTING);
+        r.block_part(terminal_key, TerminalPlacementPart);
     }
 
     fn component_types(&self, _context: &RegistrationContext, event: &mut ComponentTypesEvent<'_>) {
@@ -541,16 +626,25 @@ impl Hooks for Integratedscripting {
         if game::block_id_at(host, dim, event.pos).as_deref() == Some(BLOCK_SCRIPTING_DRIVE) {
             let disk_id = self.state.remove_drive(dim, event.pos);
             if disk_id >= 0
-                && let Some(player) = host.players().acting_player()
                 && let Some(mut disk) = game::make_stack(host, ITEM_SCRIPTING_DISK, 1)
             {
                 game::set_disk_id(&mut disk, disk_id);
-                let _ = game::give_stack(host, player.uuid(), disk);
-                game::tell(
-                    host,
-                    player.uuid(),
-                    format!("[IntegratedScripting] Recovered Scripting Disk #{disk_id} from broken drive."),
-                );
+                let player_uuid = host.players().acting_player().map(|p| p.uuid());
+                let gave = player_uuid
+                    .is_some_and(|uuid| game::give_stack(host, uuid, disk.clone()));
+                if gave {
+                    if let Some(uuid) = player_uuid {
+                        game::tell(
+                            host,
+                            uuid,
+                            format!(
+                                "[IntegratedScripting] Recovered Scripting Disk #{disk_id} from broken drive."
+                            ),
+                        );
+                    }
+                } else {
+                    let _ = game::pop_stack(host, dim, event.pos, disk);
+                }
             }
         }
         Flow::Continue
@@ -699,5 +793,58 @@ mod tests {
             assert!(!usage.is_empty());
             assert!(!usage.starts_with('/'), "Horizon Command::new expects no leading slash: {usage}");
         }
+    }
+
+    #[test]
+    fn command_eval_handles_arrays_and_quoted_strings_with_spaces() {
+        let state = State::default();
+        run_command(&state, "iscript new 1 arr.js").unwrap();
+        run_command(
+            &state,
+            "iscript set 1 arr.js function sum(xs, label) { return label + '=' + xs.reduce((a, b) => a + b, 0); }",
+        )
+        .unwrap();
+        let out = run_command(&state, "iscript eval 1 arr.js sum [1, 2, 3, 4] \"total sum\"").unwrap();
+        assert!(out.contains("=> total sum=10"), "{out}");
+        assert!(out.contains("type=String"), "{out}");
+    }
+
+    #[test]
+    fn run_invocation_accepts_id_argument_variant() {
+        let state = State::default();
+        let dim = DimensionKey::OVERWORLD;
+        let cmd = CommandInvocation::new(
+            vec!["iscript".into(), "exec".into()],
+            vec![CommandArgument::new(
+                "code".into(),
+                CommandArgumentValue::Id(Identifier::from_parts("minecraft", "stone").unwrap()),
+            )],
+            dim,
+            [0.0; 3],
+        );
+        // Should route cleanly without panicking or dropping the Id token.
+        assert!(run_invocation(&state, &cmd).is_some());
+    }
+
+    #[test]
+    fn command_errors_and_log_capture_work() {
+        let state = State::default();
+        run_command(&state, "iscript new 2 dbg.js").unwrap();
+        run_command(
+            &state,
+            "iscript set 2 dbg.js function noisy() { console.log('hi'); console.warn('low'); return 7; }",
+        )
+        .unwrap();
+        let out = run_command(&state, "iscript eval 2 dbg.js noisy").unwrap();
+        assert!(out.contains("=> 7"), "{out}");
+
+        let log = run_command(&state, "iscript log 2 dbg.js").unwrap();
+        assert!(log.contains("stdout(1): [hi]"), "{log}");
+        assert!(log.contains("stderr(1): [low]"), "{log}");
+
+        assert!(run_command(&state, "iscript eval 2 dbg.js bad-member").unwrap().contains("Invalid member"));
+        assert!(run_command(&state, "iscript eval 2 missing.js foo").unwrap().contains("not found"));
+        assert!(run_command(&state, "iscript list abc").unwrap().contains("Invalid disk id"));
+        assert!(run_command(&state, "iscript new 2 ../escape.js").unwrap().contains("Error:"));
     }
 }

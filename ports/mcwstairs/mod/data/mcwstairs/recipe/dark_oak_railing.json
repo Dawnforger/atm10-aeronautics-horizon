@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_railing",
+  "pattern": [
+    "W  ",
+    "WW ",
+    "WWW"
+  ],
+  "key": {
+    "W": "mcwstairs:dark_oak_balcony"
+  },
+  "result": {
+    "count": 6,
+    "id": "mcwstairs:dark_oak_railing"
+  }
+}

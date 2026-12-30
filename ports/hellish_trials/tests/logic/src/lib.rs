@@ -111,9 +111,13 @@ mod tests {
                 unique.insert(e.location);
             }
         }
-        // Pool entries cover 44 templates (corridor_2_trap & corridor_center_0/1 exist as unreferenced NBTs in jar).
+        // Pool entries cover 44 templates + 3 unreferenced NBTs = 47 total.
         assert_eq!(unique.len(), 44);
-        assert_eq!(rules::TOTAL_STRUCTURE_TEMPLATES, 47);
+        assert_eq!(rules::UNREFERENCED_TEMPLATES.len(), 3);
+        for unref in rules::UNREFERENCED_TEMPLATES {
+            assert!(!unique.contains(unref), "unreferenced template {unref} should not be in a pool");
+        }
+        assert_eq!(unique.len() + rules::UNREFERENCED_TEMPLATES.len(), rules::TOTAL_STRUCTURE_TEMPLATES);
     }
 
     #[test]
@@ -143,17 +147,56 @@ mod tests {
             assert!(sp.ominous.effective_total_mobs() >= sp.normal.effective_total_mobs());
         }
 
-        // Cave spider swarm spawner (#7).
+        // Breeze spawner (#5) has visual fire; ominously adds +2 simultaneous mobs per player.
+        let breeze = &rules::SPAWNER_PROFILES[5];
+        assert_eq!(breeze.normal.mob_id, "minecraft:breeze");
+        assert!(breeze.normal.has_visual_fire);
+        assert_eq!(breeze.ominous.simultaneous_mobs_added_per_player, Some(2.0));
+
+        // Magma cube spawner (#6) uses Size=2 and +10 simultaneous mobs per player.
+        let magma = &rules::SPAWNER_PROFILES[6];
+        assert_eq!(magma.normal.mob_id, "minecraft:magma_cube");
+        assert_eq!(magma.normal.entity_size, Some(2));
+        assert_eq!(magma.normal.simultaneous_mobs_added_per_player, Some(10.0));
+        assert_eq!(magma.ominous.total_mobs, Some(8.0));
+
+        // Cave spider swarm spawner (#7) suppresses drops and scales +10 total mobs per player.
         let swarm = &rules::SPAWNER_PROFILES[7];
         assert_eq!(swarm.normal.mob_id, "minecraft:cave_spider");
         assert_eq!(swarm.normal.ticks_between_spawn, 2);
+        assert_eq!(swarm.normal.total_mobs_added_per_player, Some(10.0));
+        assert_eq!(swarm.normal.simultaneous_mobs_added_per_player, Some(0.0));
+        assert!(swarm.normal.death_loot_empty);
+        assert!(swarm.ominous.has_visual_fire);
         assert_eq!(swarm.ominous.total_mobs, Some(50.0));
 
-        // Vault loot tables must exist in LOOT_TABLES.
+        // Vault loot tables must exist in LOOT_TABLES and resolve back via helper.
         for v in rules::VAULT_PROFILES {
             assert!(rules::LOOT_TABLES.contains(&v.loot_table));
             assert!(v.fire_resistant);
+            assert_eq!(rules::vault_profile_for_loot_table(v.loot_table), Some(v));
         }
-        assert!(rules::SCHEMA_GAPS.iter().filter(|g| g.runtime_bridged).count() == 2);
+        assert!(rules::vault_profile_for_loot_table("minecraft:chests/trial_chambers/reward").is_none());
+
+        // All 5 schema gaps are now runtime-bridged.
+        assert_eq!(rules::SCHEMA_GAPS.iter().filter(|g| g.runtime_bridged).count(), 5);
+    }
+
+    #[test]
+    fn legacy_attribute_mapping_covers_all_jar_attributes() {
+        let pairs = [
+            ("minecraft:generic.max_health", "minecraft:max_health"),
+            ("minecraft:generic.attack_damage", "minecraft:attack_damage"),
+            ("minecraft:generic.knockback_resistance", "minecraft:knockback_resistance"),
+            ("minecraft:generic.movement_speed", "minecraft:movement_speed"),
+            ("minecraft:generic.follow_range", "minecraft:follow_range"),
+            ("minecraft:generic.scale", "minecraft:scale"),
+            ("generic.max_health", "minecraft:max_health"),
+        ];
+        for (old, new) in pairs {
+            assert_eq!(rules::legacy_attribute_to_modern(old), Some(new));
+        }
+        assert_eq!(rules::legacy_attribute_to_modern("minecraft:max_health"), None);
+        assert_eq!(rules::legacy_attribute_to_modern("minecraft:unknown"), None);
     }
 }

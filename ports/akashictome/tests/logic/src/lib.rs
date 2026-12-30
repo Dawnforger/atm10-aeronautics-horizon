@@ -216,4 +216,124 @@ mod tests {
         assert!(can_craft_in_dimensions(2, 2));
         assert!(can_craft_in_dimensions(3, 3));
     }
+
+    #[test]
+    fn tooltip_localized_shift_hint_and_empty_name_skip() {
+        let entries = vec![
+            ("botania".into(), "".into()),
+            ("botania".into(), "Lexica Botania".into()),
+        ];
+        let closed = build_tooltip_lines_localized(&entries, false, Some("Appuyez sur MAJ"));
+        assert_eq!(closed, vec![("Appuyez sur MAJ".into(), COLOR_GRAY)]);
+
+        let fallback = build_tooltip_lines_localized(&entries, false, Some(""));
+        assert!(fallback[0].0.contains("SHIFT"));
+
+        let open = build_tooltip_lines_localized(&entries, true, Some("Appuyez sur MAJ"));
+        assert_eq!(
+            open,
+            vec![
+                ("Botania".into(), COLOR_AQUA),
+                ("  - Lexica Botania".into(), COLOR_WHITE),
+            ]
+        );
+    }
+
+    #[test]
+    fn resolve_defined_mod_key_ignores_empty_string() {
+        let cfg = Config::default();
+        assert_eq!(
+            resolve_defined_mod_key(&cfg, Some("botania0"), "botania:lexicon"),
+            "botania0"
+        );
+        assert_eq!(
+            resolve_defined_mod_key(&cfg, Some(""), "thermalexpansion:guide_book"),
+            "thermalfoundation"
+        );
+        assert_eq!(
+            resolve_defined_mod_key(&cfg, None, "occultism:dictionary_of_spirits"),
+            "occultism"
+        );
+    }
+
+    #[test]
+    fn find_index_for_mod_prefers_exact_defined_mod() {
+        let cfg = Config::default();
+        let tome = TomeState {
+            active: None,
+            stored: vec![
+                BookEntry {
+                    item_id: "botania:petal_book".into(),
+                    defined_mod: "botania0".into(),
+                    display_name: "Petal Guide".into(),
+                },
+                BookEntry {
+                    item_id: "botania:lexicon".into(),
+                    defined_mod: "botania".into(),
+                    display_name: "Lexica Botania".into(),
+                },
+            ],
+            custom_tome_name: None,
+        };
+        assert_eq!(tome.find_index_for_mod(&cfg, "botania"), Some(1));
+        assert_eq!(tome.find_index_for_mod(&cfg, "botania0"), Some(0));
+        assert_eq!(tome.find_index_for_mod(&cfg, "occultism"), None);
+    }
+
+    #[test]
+    fn unique_defined_mod_stops_after_99_suffixes() {
+        let mut existing = vec!["botania".to_string()];
+        for i in 0..100 {
+            existing.push(format!("botania{i}"));
+        }
+        assert_eq!(unique_defined_mod(&existing, "botania"), "botania98");
+    }
+
+    #[test]
+    fn picker_layout_caps_columns_at_seven() {
+        let slots = compute_picker_layout(10, [200.0, 200.0], 20.0, 4.0);
+        assert_eq!(slots.len(), 10);
+        // ceil(sqrt(10)) = 4 -> 3 rows (4, 4, 2)
+        assert_eq!(slots[0][1], slots[3][1]);
+        assert!(slots[4][1] > slots[0][1]);
+        assert!(slots[8][1] > slots[4][1]);
+
+        let many = compute_picker_layout(64, [200.0, 200.0], 16.0, 2.0);
+        assert_eq!(many.len(), 64);
+        // Capped at 7 columns: slot 0..6 on row 0, slot 7 on row 1.
+        assert_eq!(many[0][1], many[6][1]);
+        assert!(many[7][1] > many[0][1]);
+    }
+
+    #[test]
+    fn edge_cases_for_unmorph_extract_and_display_name() {
+        let cfg = Config::default();
+        let mut tome = TomeState::new();
+        assert!(!tome.unmorph(&cfg));
+        assert!(tome.extract_active().is_none());
+        assert_eq!(tome.display_name(), "Akashic Tome");
+        assert_eq!(format_mod_display_name(""), "");
+        assert_eq!(format_mod_display_name("applied-energistics_2"), "Applied Energistics 2");
+        assert_eq!(format_morphed_name(Some(""), "Lexica Botania"), "Akashic Tome (§aLexica Botania§r)");
+    }
+
+    #[test]
+    fn all_default_whitelisted_items_and_blacklists_match_upstream() {
+        let cfg = Config::default();
+        for &id in DEFAULT_WHITELISTED_ITEMS {
+            let (base, dmg) = match id.rsplit_once(':') {
+                Some((rest, d)) if d.chars().all(|c| c.is_ascii_digit()) => {
+                    (rest, d.parse::<u32>().unwrap())
+                }
+                _ => (id, 0),
+            };
+            assert!(is_target(&cfg, base, dmg, false, false), "expected whitelisted: {id}");
+        }
+        for &id in DEFAULT_BLACKLISTED_ITEMS {
+            assert!(!is_target(&cfg, id, 0, false, false), "expected blacklisted: {id}");
+        }
+        for &(alias, target) in DEFAULT_MOD_ALIASES {
+            assert_eq!(get_mod_or_alias(&cfg, alias), target);
+        }
+    }
 }

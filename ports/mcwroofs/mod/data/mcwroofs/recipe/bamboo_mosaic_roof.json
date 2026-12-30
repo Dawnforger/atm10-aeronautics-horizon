@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "roof",
+  "pattern": [
+    " W",
+    "WS"
+  ],
+  "key": {
+    "W": "minecraft:bamboo_mosaic",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 2,
+    "id": "mcwroofs:bamboo_mosaic_roof"
+  }
+}

@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/brass"
-    }
+    "a": "#c:nuggets/brass"
   },
   "result": {
     "id": "alltheores:brass_ingot",

@@ -21,12 +21,40 @@
       "contains": "default_completed_icon_color = #DBA213"
     },
     {
+      "action": "assert_message",
+      "contains": "default_uncompleted_title_color = #0489C1"
+    },
+    {
       "action": "command",
       "cmd": "betteradvancements set ui_scaling 75"
     },
     {
       "action": "assert_message",
       "contains": "Set ui_scaling = 75"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements set criteria_detail All"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set criteria_detail = All"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements set default_completed_icon_color 112233"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set default_completed_icon_color = #112233"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements set invalid_key foo"
+    },
+    {
+      "action": "assert_message",
+      "contains": "unknown setting key 'invalid_key'"
     },
     {
       "action": "command",
@@ -38,11 +66,59 @@
     },
     {
       "action": "command",
+      "cmd": "betteradvancements cycle lines"
+    },
+    {
+      "action": "assert_message",
+      "contains": "lines = Hidden"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements cycle criteria"
+    },
+    {
+      "action": "assert_message",
+      "contains": "criteria_detail = Off"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements cycle debug"
+    },
+    {
+      "action": "assert_message",
+      "contains": "show_debug_coordinates = true"
+    },
+    {
+      "action": "command",
       "cmd": "betteradvancements progress"
     },
     {
       "action": "assert_message",
       "contains": "[Better Advancements]"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements progress recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[Better Advancements]"
+    },
+    {
+      "action": "command",
+      "cmd": "ba reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reset all 16 options to defaults"
+    },
+    {
+      "action": "command",
+      "cmd": "ba status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "criteria=Default shift=false lines=Elbow scale=100%"
     }
   ],
   "forbidden_log_patterns": [

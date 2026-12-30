@@ -1,9 +1,6 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "#c:nuggets/copper",
-      "required": false
-    }
+    "#c:nuggets/copper"
   ]
 }

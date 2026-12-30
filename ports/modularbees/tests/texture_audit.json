@@ -1,0 +1,111 @@
+{
+  "port_id": "modularbees",
+  "pkg_id": "modularbees",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "c",
+    "modularbees"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 166,
+  "blocks": {
+    "total": 22,
+    "blockstates_present": 22,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 30,
+    "item_defs_present": 30,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 20,
+    "samples": [
+      {
+        "path": "assets/modularbees/models/block/me_beehive_export.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/me_centrifuge_export.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/me_centrifuge_import.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_beehive_alveary.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_beehive_core.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_beehive_feeder.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_beehive_overclocker.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_beehive_part.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_beehive_stacker.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_centrifuge_core.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_centrifuge_export.json",
+        "loader": "modularbees:connect_model"
+      },
+      {
+        "path": "assets/modularbees/models/block/modular_centrifuge_gearbox.json",
+        "loader": "modularbees:connect_model"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "mod:assets/modularbees/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

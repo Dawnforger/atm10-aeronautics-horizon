@@ -11,8 +11,10 @@ Asset policy: ARR_USE_JAR
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
@@ -22,7 +24,12 @@ JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/mcw-bridges-3.1.2-m
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NS = "mcwbridges"
-TAKE_PREFIXES = ["assets/mcwbridges", "data/mcwbridges", "data/minecraft/tags"]
+TAKE_PREFIXES = [
+    "assets/mcwbridges",
+    "data/mcwbridges/loot_table",
+    "data/mcwbridges/tags",
+    "data/minecraft/tags",
+]
 
 # ---------------------------------------------------------------------------
 # Complete clean-room block/item specification matching ATM10A mcwbridges 3.1.2
@@ -396,12 +403,100 @@ def generate_catalog_rs(out_path: Path) -> None:
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def convert_ingredient_26_4_1(ing: object) -> object:
+    """Convert a 1.21.1 recipe ingredient object into MC 26.4.1 flat string format."""
+    if isinstance(ing, str):
+        return ing
+    if isinstance(ing, list):
+        return [convert_ingredient_26_4_1(x) for x in ing]
+    if isinstance(ing, dict):
+        if "item" in ing and len(ing) == 1:
+            return str(ing["item"])
+        if "tag" in ing and len(ing) == 1:
+            tag = str(ing["tag"])
+            return tag if tag.startswith("#") else f"#{tag}"
+    raise ValueError(f"Unsupported recipe ingredient shape: {ing!r}")
+
+
+def convert_recipes_and_advancements() -> tuple[int, int]:
+    """Generate MC 26.4.1 flat-string recipes and advancements from the upstream jar.
+
+    The upstream jar is kept in [[jar]] for assets, loot_table, and tags, while recipes
+    and recipe advancements are excluded from `take` so Horizon only sees valid 26.4.1 JSON.
+    """
+    recipe_count = 0
+    adv_count = 0
+    recipe_ids: set[str] = set()
+    with zipfile.ZipFile(JAR_PATH, "r") as zf:
+        for name in sorted(zf.namelist()):
+            if name.startswith(f"data/{NS}/recipe/") and name.endswith(".json"):
+                recipe_ids.add(f"{NS}:{Path(name).stem}")
+                raw = json.loads(zf.read(name).decode("utf-8"))
+                out = dict(raw)
+                rtype = out.get("type")
+                if rtype == "minecraft:crafting_shaped" and isinstance(out.get("key"), dict):
+                    out["key"] = {k: convert_ingredient_26_4_1(v) for k, v in out["key"].items()}
+                elif rtype == "minecraft:crafting_shapeless" and isinstance(out.get("ingredients"), list):
+                    out["ingredients"] = [convert_ingredient_26_4_1(v) for v in out["ingredients"]]
+                elif rtype == "minecraft:stonecutting" and "ingredient" in out:
+                    out["ingredient"] = convert_ingredient_26_4_1(out["ingredient"])
+                rel = name.replace(f"data/{NS}/", "", 1)
+                cc.write_json(MOD_DIR / "data" / NS / rel, out)
+                recipe_count += 1
+
+        for name in sorted(zf.namelist()):
+            if name.startswith(f"data/{NS}/advancement/") and name.endswith(".json"):
+                raw = json.loads(zf.read(name).decode("utf-8"))
+                out = dict(raw)
+                # Fix upstream typo: iron_bridge advancement references mcwbridges:iron_bridge,
+                # whereas the actual recipe file is mcwbridges:iron_bridge_middle.
+                def fix_recipe_id(rid: str) -> str:
+                    if rid == f"{NS}:iron_bridge" and rid not in recipe_ids and f"{NS}:iron_bridge_middle" in recipe_ids:
+                        return f"{NS}:iron_bridge_middle"
+                    return rid
+
+                rewards = out.get("rewards")
+                if isinstance(rewards, dict) and isinstance(rewards.get("recipes"), list):
+                    r = dict(rewards)
+                    r["recipes"] = [fix_recipe_id(str(x)) for x in r["recipes"]]
+                    out["rewards"] = r
+
+                criteria = out.get("criteria")
+                if isinstance(criteria, dict):
+                    new_criteria = {}
+                    for ck, cv in criteria.items():
+                        c = dict(cv)
+                        if c.get("trigger") == "minecraft:recipe_unlocked" and isinstance(c.get("conditions"), dict):
+                            cond = dict(c["conditions"])
+                            if "recipe" in cond:
+                                cond["recipes"] = fix_recipe_id(str(cond.pop("recipe")))
+                            elif "recipes" in cond and isinstance(cond["recipes"], str):
+                                cond["recipes"] = fix_recipe_id(cond["recipes"])
+                            c["conditions"] = cond
+                        new_criteria[ck] = c
+                    out["criteria"] = new_criteria
+
+                rel = name.replace(f"data/{NS}/", "", 1)
+                cc.write_json(MOD_DIR / "data" / NS / rel, out)
+                adv_count += 1
+
+    return recipe_count, adv_count
+
+
 def ensure_use_jar() -> None:
     manifest = MOD_DIR / "horizon-mod.toml"
     text = manifest.read_text(encoding="utf-8")
+    desired_take = "take = [" + ", ".join(f'"{p}"' for p in TAKE_PREFIXES) + "]"
     if "[[jar]]" not in text:
         cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
         print(f"[ARR] Wired [[jar]] for {JAR_PATH.name} with take={TAKE_PREFIXES}")
+    elif re.search(r"^take\s*=\s*\[[^\]]*\]", text, re.M):
+        new_text = re.sub(r"^take\s*=\s*\[[^\]]*\]", desired_take, text, count=1, flags=re.M)
+        if new_text != text:
+            manifest.write_text(new_text, encoding="utf-8")
+            print(f"[ARR] Updated [[jar]] take={TAKE_PREFIXES}")
+        else:
+            print(f"[ARR] [[jar]] already configured in horizon-mod.toml")
     else:
         print(f"[ARR] [[jar]] already configured in horizon-mod.toml")
 
@@ -415,6 +510,8 @@ def main() -> None:
     # Clean ONLY our own generated directories — never touch upstream jar files
     for rel in (
         f"data/{NS}/horizon",
+        f"data/{NS}/recipe",
+        f"data/{NS}/advancement",
         f"assets/{NS}/items",
     ):
         d = MOD_DIR / rel
@@ -450,11 +547,18 @@ def main() -> None:
     for item_id in ["pliers"] + ids:
         cc.write_item_definition(MOD_DIR, NS, item_id)
 
-    # 5. Generate mod/src/catalog.rs so Rust rules and registrations stay in exact sync
+    # 5. Convert 254 recipes and 146 recipe advancements to MC 26.4.1 schema
+    recipe_count, adv_count = convert_recipes_and_advancements()
+
+    # 6. Generate mod/src/catalog.rs so Rust rules and registrations stay in exact sync
     generate_catalog_rs(MOD_DIR / "src" / "catalog.rs")
 
     fuel_count = sum(1 for *_, f in BLOCKS if f)
-    print(f"[OK] Generated {len(BLOCKS)} blocks ({fuel_count} fuel), 1 item (pliers), 1 creative tab, {len(tab_items)} 26.4.1 item pointers, and catalog.rs")
+    print(
+        f"[OK] Generated {len(BLOCKS)} blocks ({fuel_count} fuel), 1 item (pliers), "
+        f"1 creative tab, {len(tab_items)} 26.4.1 item pointers, {recipe_count} recipes, "
+        f"{adv_count} advancements, and catalog.rs"
+    )
 
 
 if __name__ == "__main__":

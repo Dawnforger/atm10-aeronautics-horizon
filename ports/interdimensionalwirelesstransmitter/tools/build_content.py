@@ -113,18 +113,55 @@ def convert_function_26_4_1(func: dict) -> dict:
     return f
 
 
+def normalize_number(val: object) -> object:
+    """Convert whole-number floats (e.g. 1.0) to ints for MC 26.4.1 schema compatibility."""
+    if isinstance(val, float) and val.is_integer():
+        return int(val)
+    return val
+
+
+def convert_advancement_26_4_1(obj: dict) -> dict:
+    """Convert MC 1.21.1 advancement criteria to Horizon 26.4.1 schema (`recipe` -> `recipes`)."""
+    out = dict(obj)
+    criteria = out.get("criteria")
+    if isinstance(criteria, dict):
+        new_criteria = {}
+        for k, v in criteria.items():
+            if isinstance(v, dict):
+                c = dict(v)
+                if c.get("trigger") == "minecraft:recipe_unlocked" and isinstance(c.get("conditions"), dict):
+                    conds = dict(c["conditions"])
+                    if "recipe" in conds and "recipes" not in conds:
+                        conds["recipes"] = conds.pop("recipe")
+                    c["conditions"] = conds
+                new_criteria[k] = c
+            else:
+                new_criteria[k] = v
+        out["criteria"] = new_criteria
+    return out
+
+
 def convert_loot_26_4_1(table: dict) -> dict:
     """Convert a 1.21.1 block loot table JSON dict to Horizon 26.4.1 format."""
     out = dict(table)
     out.pop("neoforge:conditions", None)
+    top_funcs = []
     if "functions" in out and isinstance(out["functions"], list):
-        out["functions"] = [convert_function_26_4_1(f) for f in out["functions"] if isinstance(f, dict)]
+        top_funcs = [convert_function_26_4_1(f) for f in out.pop("functions") if isinstance(f, dict)]
     new_pools = []
     for pool in out.get("pools", []):
         if not isinstance(pool, dict):
             continue
         p = dict(pool)
         p.pop("neoforge:conditions", None)
+        if "rolls" in p:
+            p["rolls"] = normalize_number(p["rolls"])
+        if "bonus_rolls" in p:
+            br = normalize_number(p["bonus_rolls"])
+            if br == 0:
+                p.pop("bonus_rolls", None)
+            else:
+                p["bonus_rolls"] = br
         if "conditions" in p and isinstance(p["conditions"], list):
             conds = [convert_condition_26_4_1(c) for c in p.pop("conditions") if isinstance(c, dict)]
             if len(conds) == 1:
@@ -144,8 +181,15 @@ def convert_loot_26_4_1(table: dict) -> dict:
                         e["condition"] = conds[0]
                     elif len(conds) > 1:
                         e["condition"] = {"type": "minecraft:all_of", "terms": conds}
+                entry_funcs = list(top_funcs)
                 if "functions" in e and isinstance(e["functions"], list):
-                    e["functions"] = [convert_function_26_4_1(f) for f in e["functions"] if isinstance(f, dict)]
+                    entry_funcs.extend(
+                        convert_function_26_4_1(f) for f in e.pop("functions") if isinstance(f, dict)
+                    )
+                if len(entry_funcs) == 1:
+                    e["modifier"] = entry_funcs[0]
+                elif len(entry_funcs) > 1:
+                    e["modifier"] = {"type": "minecraft:sequence", "modifiers": entry_funcs}
                 new_entries.append(e)
             p["entries"] = new_entries
         new_pools.append(p)
@@ -160,8 +204,10 @@ def clean_dir(path: Path) -> None:
 
 
 def main() -> None:
+    optional_dir = PORT_DIR / "optional_data"
     clean_dir(MOD_DIR / "assets")
     clean_dir(MOD_DIR / "data")
+    clean_dir(optional_dir)
 
     asset_count = cc.extract_assets(JAR_PATH, MOD_DIR, [NS])
 
@@ -177,7 +223,31 @@ def main() -> None:
     for _color, block_id, _display_name in COLORS:
         cc.write_item_definition(MOD_DIR, NS, block_id, f"{NS}:item/{block_id}")
 
-    data_counts = {"loot_table": 0, "recipe": 0, "tags": 0, "advancement": 0, "horizon_block": 0}
+    # Explicitly register all 18 block textures in the Minecraft block sprite atlas.
+    atlas_sources = [
+        {"type": "minecraft:single", "resource": f"{NS}:block/interdimensional_wireless_transmitter/base"},
+        {"type": "minecraft:single", "resource": f"{NS}:block/interdimensional_wireless_transmitter/cutouts/inactive"},
+    ]
+    for color, _block_id, _display_name in COLORS:
+        atlas_sources.append(
+            {
+                "type": "minecraft:single",
+                "resource": f"{NS}:block/interdimensional_wireless_transmitter/cutouts/{color}",
+            }
+        )
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": atlas_sources},
+    )
+
+    data_counts = {
+        "loot_table": 0,
+        "recipe": 0,
+        "optional_recipe": 0,
+        "tags": 0,
+        "advancement": 0,
+        "horizon_block": 0,
+    }
     with zipfile.ZipFile(JAR_PATH) as z:
         for name in sorted(z.namelist()):
             if name.endswith("/"):
@@ -188,17 +258,39 @@ def main() -> None:
                 data_counts["loot_table"] += 1
             elif name.startswith(f"data/{NS}/recipe/") and name.endswith(".json"):
                 obj = json.loads(z.read(name).decode("utf-8"))
-                cc.write_json(MOD_DIR / name, convert_recipe_26_4_1(obj))
-                data_counts["recipe"] += 1
+                converted = convert_recipe_26_4_1(obj)
+                # Main crafting recipe requires `refinedstorage:wireless_transmitter`.
+                # Keep it out of active `mod/data/` so standalone runs log zero invalid data files;
+                # `Hooks::data_pack_files` emits it dynamically whenever `refinedstorage` is loaded.
+                if name == f"data/{NS}/recipe/interdimensional_wireless_transmitter.json":
+                    cc.write_json(
+                        optional_dir / "refinedstorage" / "recipe" / "interdimensional_wireless_transmitter.json",
+                        converted,
+                    )
+                    data_counts["optional_recipe"] += 1
+                else:
+                    cc.write_json(MOD_DIR / name, converted)
+                    data_counts["recipe"] += 1
             elif name.startswith(f"data/{NS}/tags/") and name.endswith(".json"):
                 obj = json.loads(z.read(name).decode("utf-8"))
                 cc.write_json(MOD_DIR / name, obj)
                 data_counts["tags"] += 1
             elif name.startswith(f"data/{NS}/advancement/") and name.endswith(".json"):
                 obj = json.loads(z.read(name).decode("utf-8"))
-                # Remove dangling parent pointing at refinedstorage:wireless when RS is not installed.
+                obj = convert_advancement_26_4_1(obj)
+                # When `refinedstorage:wireless` is absent, make this a valid standalone root advancement
+                # with a required visible `display.background` (Horizon 26.4.1 enforces this).
                 if obj.get("parent") == "refinedstorage:wireless":
+                    cc.write_json(
+                        optional_dir / "refinedstorage" / "advancement" / "interdimensional_wireless_transmitter.json",
+                        obj,
+                    )
                     obj.pop("parent", None)
+                    display = obj.setdefault("display", {})
+                    display["background"] = "minecraft:textures/block/light_blue_concrete.png"
+                    display.setdefault("show_toast", True)
+                    display.setdefault("announce_to_chat", True)
+                    display.setdefault("hidden", False)
                 cc.write_json(MOD_DIR / name, obj)
                 data_counts["advancement"] += 1
             elif name == "data/minecraft/tags/block/mineable/pickaxe.json":
@@ -206,11 +298,11 @@ def main() -> None:
                 cc.write_json(MOD_DIR / name, obj)
                 data_counts["tags"] += 1
 
-    # Emit standard common dye tags (`c:dyes/<color>`) so coloring recipes work standalone.
+    # Emit standard common dye tags (`c:dyes/<color>`) with `replace: false` so coloring recipes work standalone.
     for color, _block_id, _display_name in COLORS:
         cc.write_json(
             MOD_DIR / "data" / "c" / "tags" / "item" / "dyes" / f"{color}.json",
-            {"values": [f"minecraft:{color}_dye"]},
+            {"replace": False, "values": [f"minecraft:{color}_dye"]},
         )
         data_counts["tags"] += 1
 
@@ -258,8 +350,16 @@ def main() -> None:
         },
     )
 
+    # Preserve MIT attribution inside the packaged `.hmod` (`PERMISSIVE_EXTRACT`).
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
-    print(f"[PERMISSIVE_EXTRACT] assets={asset_count} items={len(COLORS)} data={data_counts} licenses={licenses}")
+    port_notice = PORT_DIR / "NOTICE"
+    if port_notice.exists():
+        shutil.copy2(port_notice, MOD_DIR / "NOTICE")
+        licenses.append("mod/NOTICE")
+    print(
+        f"[PERMISSIVE_EXTRACT] assets={asset_count} items={len(COLORS)} "
+        f"atlas={len(atlas_sources)} data={data_counts} licenses={licenses}"
+    )
 
 
 if __name__ == "__main__":

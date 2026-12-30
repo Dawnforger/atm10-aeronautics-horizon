@@ -106,14 +106,14 @@ pub const TIERS: [BlockGenTier; 7] = [
         id: "cobblegengalore:block_gen_emerald",
         modifier: 16,
         display_name: "Emerald Block Generator",
-        ingredient: "minecraft:emerald_block",
+        ingredient: "minecraft:emerald",
     },
     BlockGenTier {
         name: "block_gen_diamond",
         id: "cobblegengalore:block_gen_diamond",
         modifier: 32,
         display_name: "Diamond Block Generator",
-        ingredient: "minecraft:diamond_block",
+        ingredient: "minecraft:diamond",
     },
     BlockGenTier {
         name: "block_gen_netherite",
@@ -537,14 +537,55 @@ pub fn parse_blockgen_recipe_json(id: &str, json: &str) -> Option<BlockGenRecipe
 }
 
 fn find_key_value_start<'a>(json: &'a str, key: &str) -> Option<&'a str> {
+    let trimmed = json.trim_start();
+    let bytes = trimmed.as_bytes();
+    if bytes.first() != Some(&b'{') {
+        return None;
+    }
     let needle = format!("\"{key}\"");
-    let mut search = json;
-    while let Some(idx) = search.find(&needle) {
-        let after = search[idx + needle.len()..].trim_start();
-        if let Some(rest) = after.strip_prefix(':') {
-            return Some(rest.trim_start());
+    let mut i = 0usize;
+    let mut depth = 0usize;
+    let mut in_str = false;
+    let mut escape = false;
+    while i < bytes.len() {
+        let ch = bytes[i];
+        if in_str {
+            if escape {
+                escape = false;
+            } else if ch == b'\\' {
+                escape = true;
+            } else if ch == b'"' {
+                in_str = false;
+            }
+            i += 1;
+            continue;
         }
-        search = &search[idx + needle.len()..];
+        match ch {
+            b'{' => {
+                depth += 1;
+                i += 1;
+            }
+            b'}' => {
+                if depth == 0 {
+                    break;
+                }
+                depth -= 1;
+                i += 1;
+            }
+            b'"' => {
+                if depth == 1 && trimmed[i..].starts_with(&needle) {
+                    let after_key = trimmed[i + needle.len()..].trim_start();
+                    if let Some(rest) = after_key.strip_prefix(':') {
+                        return Some(rest.trim_start());
+                    }
+                }
+                in_str = true;
+                i += 1;
+            }
+            _ => {
+                i += 1;
+            }
+        }
     }
     None
 }
@@ -625,7 +666,16 @@ fn extract_bool_field(json: &str, key: &str) -> Option<bool> {
     }
 }
 
-/// Format a human-readable tooltip line for a block generator tier.
+/// Validate a signed tick rate argument (`0..=MAX_TICK_RATE`).
+pub fn parse_tick_rate_arg(value: i64) -> Option<u64> {
+    if value < 0 {
+        return None;
+    }
+    let v = value as u64;
+    if v <= MAX_TICK_RATE { Some(v) } else { None }
+}
+
+/// Format a human-readable tooltip line matching upstream `block_gen.tooltip`.
 pub fn format_rate_tooltip(modifier: u32) -> String {
-    format!("Generates {modifier}x per cycle")
+    format!("Speed modifier: {modifier}")
 }

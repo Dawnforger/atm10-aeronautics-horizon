@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_core:block/errored_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_core:block/errored_flowing"
+    }
+  ]
+}

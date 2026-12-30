@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:modular_centrifuge_import"
+        "recipes": "modularbees:modular_centrifuge_import"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

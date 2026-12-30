@@ -10,15 +10,112 @@
     },
     {
       "action": "assert_message",
-      "contains": "Crafting On A Stick (crafting_on_a_stick): 9 items registered"
+      "contains": "Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round"
+    },
+    {
+      "action": "command",
+      "cmd": "coas open crafting_on_a_stick:loom"
+    },
+    {
+      "action": "assert_message",
+      "contains": "You do not have Loom on a Stick in your inventory."
+    },
+    {
+      "action": "command",
+      "cmd": "coas open minecraft:furnace"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown station 'minecraft:furnace'."
     },
     {
       "action": "command",
       "cmd": "give @p crafting_on_a_stick:crafting_table 1"
     },
     {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:crafting_table",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:loom 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:loom",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:grindstone 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:grindstone",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:cartography_table 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:cartography_table",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:stonecutter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:stonecutter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:smithing_table 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:smithing_table",
+      "min": 1
+    },
+    {
       "action": "command",
       "cmd": "give @p crafting_on_a_stick:anvil 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:anvil",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:chipped_anvil 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:chipped_anvil",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:damaged_anvil 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "crafting_on_a_stick:damaged_anvil",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "coas status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "7 unique station(s) carried"
     },
     {
       "action": "command",
@@ -30,7 +127,35 @@
     },
     {
       "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:loom (minecraft:loom)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:grindstone (minecraft:grindstone)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:cartography_table (minecraft:cartography_table)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:stonecutter (minecraft:stonecutter)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:smithing_table (minecraft:smithing)"
+    },
+    {
+      "action": "assert_message",
       "contains": "[owned] crafting_on_a_stick:anvil (minecraft:anvil)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:chipped_anvil (minecraft:anvil)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:damaged_anvil (minecraft:anvil)"
     },
     {
       "action": "command",
@@ -46,7 +171,39 @@
     },
     {
       "action": "assert_message",
-      "contains": "You do not have Loom on a Stick in your inventory."
+      "contains": "Opened Loom on a Stick."
+    },
+    {
+      "action": "command",
+      "cmd": "coas open crafting_on_a_stick:grindstone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Opened Grindstone on a Stick."
+    },
+    {
+      "action": "command",
+      "cmd": "coas open crafting_on_a_stick:cartography_table"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Opened Cartography Table on a Stick."
+    },
+    {
+      "action": "command",
+      "cmd": "coas open stonecutter"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Opened Stonecutter on a Stick."
+    },
+    {
+      "action": "command",
+      "cmd": "coas open crafting_on_a_stick:smithing_table"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Opened Smithing Table on a Stick."
     },
     {
       "action": "command",
@@ -61,6 +218,9 @@
     "failed to load mod.*crafting_on_a_stick",
     "panicked at.*crafting_on_a_stick",
     "Unknown item.*crafting_on_a_stick",
-    "refused.*crafting_on_a_stick"
+    "refused.*crafting_on_a_stick",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for crafting_on_a_stick:"
   ]
 }

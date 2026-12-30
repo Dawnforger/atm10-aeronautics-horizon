@@ -277,6 +277,24 @@ fn apply_incoming_damage(state: &State, event: &mut LivingIncomingDamageEvent<'_
     }
 }
 
+/// Enforce full-immunity cancellation in `living_damage_pre` without re-applying magic scaling.
+fn apply_damage_pre(state: &State, event: &mut LivingDamagePreEvent<'_>) {
+    if event.entity < 0 {
+        return;
+    }
+    let equipped = state.armor_for(event.entity as u32);
+    // Magic damage scaling is applied once in `living_incoming_damage` via `scale_original`;
+    // only enforce full-immunity cancellation here as a backstop so scaling is never squared.
+    if matches!(
+        rules::evaluate_armor_damage(equipped, event.source.damage_type),
+        DamageDecision::Cancel
+            | DamageDecision::CancelAndRefillAir
+            | DamageDecision::CancelAndClearFire
+    ) {
+        event.container.set_new_damage(0.0);
+    }
+}
+
 /// Handle `/allthemodium ...` subcommands.
 fn run_atm_command(raw_args: &[&str]) -> String {
     rules::format_command(raw_args)
@@ -401,22 +419,7 @@ impl Hooks for Allthemodium {
         _level: &mut dyn LevelRandomHost,
         event: &mut LivingDamagePreEvent<'_>,
     ) {
-        if event.entity < 0 {
-            return;
-        }
-        let equipped = self.state.armor_for(event.entity as u32);
-        match rules::evaluate_armor_damage(equipped, event.source.damage_type) {
-            DamageDecision::Cancel
-            | DamageDecision::CancelAndRefillAir
-            | DamageDecision::CancelAndClearFire => {
-                event.container.set_new_damage(0.0);
-            }
-            DamageDecision::Scale(factor) => {
-                let scaled = event.container.new_damage() * factor;
-                event.container.set_new_damage(scaled);
-            }
-            DamageDecision::Unchanged => {}
-        }
+        apply_damage_pre(&self.state, event);
     }
 
     fn living_fall(
@@ -569,6 +572,15 @@ mod tests {
         };
         assert!(matches!(apply_incoming_damage(&m.state, &mut ev), Flow::Continue));
         assert!((ev.container.new_damage() - 10.0).abs() < 1e-4);
+        // Calling living_damage_pre on the same hit must NOT square the magic multiplier (stay 10.0, not 1.0).
+        let mut pre_ev = LivingDamagePreEvent {
+            entity: 42,
+            kind: "minecraft:player",
+            source: &src_magic,
+            container: &mut dc,
+        };
+        apply_damage_pre(&m.state, &mut pre_ev);
+        assert!((pre_ev.container.new_damage() - 10.0).abs() < 1e-4);
 
         let src_void = HurtSource {
             damage_type: "minecraft:out_of_world",

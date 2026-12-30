@@ -5,16 +5,17 @@
 //! `ModContainer`, commands, NBT cell persistence) lives here and in `game.rs`.
 
 mod game;
+mod optional_data;
 pub mod rules;
 
 use mod_api::*;
 use rules::{
-    format_commas, BulkCell, CellTier, CompressionRegistry, CraftingUnitSpec, EnergyCell,
-    MegaCommand, MegaConfig, PushDirection, StandardCell, CRAFTING_UNIT_BLOCKS,
-    ITEM_STORAGE_CELLS, MEGA_ENERGY_CELL_MAX_AE, MEGA_ENERGY_CELL_MAX_FE,
-    MEGA_ENERGY_CELL_MAX_RATE_AE, MEGA_ENERGY_CELL_MAX_RATE_FE, MEGA_INTERFACE_SLOTS,
-    MEGA_PATTERN_PROVIDER_SLOTS, MOD_ID, MOD_NAME, MOD_VERSION, PORTABLE_ITEM_CELLS,
-    RADIOACTIVE_CELL_MAX_MB,
+    addon_cell_info, format_commas, is_fluid_cell_id, BulkCell, CellTier, CompressionRegistry,
+    CraftingUnitSpec, EnergyCell, MegaCommand, MegaConfig, PushDirection, StandardCell,
+    ADDON_INFO_CELLS, CRAFTING_UNIT_BLOCKS, FLUID_STORAGE_CELLS, ITEM_STORAGE_CELLS,
+    MEGA_ENERGY_CELL_MAX_AE, MEGA_ENERGY_CELL_MAX_FE, MEGA_ENERGY_CELL_MAX_RATE_AE,
+    MEGA_ENERGY_CELL_MAX_RATE_FE, MEGA_INTERFACE_SLOTS, MEGA_PATTERN_PROVIDER_SLOTS, MOD_ID,
+    MOD_NAME, MOD_VERSION, PORTABLE_FLUID_CELLS, PORTABLE_ITEM_CELLS, RADIOACTIVE_CELL_MAX_MB,
 };
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -163,6 +164,25 @@ impl BlockPart for PatternProviderPart {
     }
 }
 
+/// MEGA Transmutation Interface block part: reports AppliedE integration status on right-click.
+pub struct EmcInterfacePart;
+
+#[mod_api::horizon_part]
+impl BlockPart for EmcInterfacePart {
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        game::tell(
+            host,
+            event.click.player,
+            "[MEGA Transmutation Interface] Requires AppliedE / ProjectE + AE2 network for live EMC bridging.".to_string(),
+        );
+        Some(InteractionResult::SuccessServer)
+    }
+}
+
 /// Bulk Item Storage Cell part:
 /// - Sneak + right-click: cycle compression cutoff step
 /// - Right-click: deposit matching offhand item stack (if non-empty) or print status summary
@@ -241,10 +261,12 @@ impl ItemPart for StandardCellPart {
         let mut stack = event.stack.clone();
         let id = game::item_id(&*host, &stack);
         let tier = CellTier::from_item_id(&id)?;
-        let mut cell = game::load_standard_cell(&stack, tier);
+        let is_fluid = is_fluid_cell_id(&id);
+        let mut cell = game::load_standard_cell(&stack, tier, is_fluid);
         let is_portable = id.contains("portable_");
+        let kind_label = if is_fluid { "Fluid " } else { "" };
 
-        if hand == Hand::Main {
+        if hand == Hand::Main && !is_fluid {
             if let Some(off) = game::hand_item(&*host, player, Hand::Off) {
                 if off.count() > 0 {
                     let off_id = game::item_id(&*host, &off);
@@ -276,7 +298,12 @@ impl ItemPart for StandardCellPart {
         }
 
         let extra = if is_portable {
-            format!(" | {} slots", tier.portable_item_slots())
+            let slots = if is_fluid {
+                tier.portable_other_slots()
+            } else {
+                tier.portable_item_slots()
+            };
+            format!(" | {slots} slots")
         } else {
             String::new()
         };
@@ -284,9 +311,10 @@ impl ItemPart for StandardCellPart {
             host,
             player,
             format!(
-                "[MEGA {} {}Cell] {} | {}/{} bytes | {}/{} types | {} items | idle={} AE/t{extra}",
+                "[MEGA {} {}{}Cell] {} | {}/{} bytes | {}/{} types | {} units | idle={} AE/t{extra}",
                 tier.prefix().to_ascii_uppercase(),
                 if is_portable { "Portable " } else { "" },
+                kind_label,
                 cell.status().as_str(),
                 format_commas(u128::from(cell.used_bytes())),
                 format_commas(u128::from(cell.total_bytes())),
@@ -331,7 +359,25 @@ impl ItemPart for InfoItemPart {
             "megacells:cell_dock" => {
                 "ME Cell Dock: single-cell cable-mounted drive (AE2 cable network integration gap).".to_string()
             }
-            _ => format!("[MEGA Cells] {id}"),
+            _ => {
+                if let Some((addon, tier, portable)) = addon_cell_info(&id) {
+                    format!(
+                        "[MEGA {} {}Cell] {} B ({} B/type, idle={} AE/t{}) | requires {addon} for live storage.",
+                        tier.prefix().to_ascii_uppercase(),
+                        if portable { "Portable " } else { "" },
+                        format_commas(u128::from(tier.bytes())),
+                        format_commas(u128::from(tier.bytes_per_type())),
+                        tier.idle_drain(),
+                        if portable {
+                            format!(", {} slots", tier.portable_other_slots())
+                        } else {
+                            String::new()
+                        },
+                    )
+                } else {
+                    format!("[MEGA Cells] {id}")
+                }
+            }
         };
         game::tell(host, event.player, msg);
         Some(InteractionResult::SuccessServer)
@@ -417,10 +463,18 @@ pub fn execute_command(
             if id == "megacells:bulk_item_cell" {
                 let cell = game::load_bulk_cell(&stack);
                 format_bulk_summary(&cell, &state.compression)
-            } else if let Some(tier) = CellTier::from_item_id(&id) {
-                let cell = game::load_standard_cell(&stack, tier);
+            } else if let Some((addon, tier, _portable)) = addon_cell_info(&id) {
                 format!(
-                    "[MEGA Cell {id}] {} | {}/{} bytes | {}/{} types | {} items",
+                    "[MEGA Cell {id}] {} B ({} B/type, idle={} AE/t) | requires {addon}",
+                    format_commas(u128::from(tier.bytes())),
+                    format_commas(u128::from(tier.bytes_per_type())),
+                    tier.idle_drain(),
+                )
+            } else if let Some(tier) = CellTier::from_item_id(&id) {
+                let is_fluid = is_fluid_cell_id(&id);
+                let cell = game::load_standard_cell(&stack, tier, is_fluid);
+                format!(
+                    "[MEGA Cell {id}] {} | {}/{} bytes | {}/{} types | {} units",
                     cell.status().as_str(),
                     format_commas(u128::from(cell.used_bytes())),
                     format_commas(u128::from(cell.total_bytes())),
@@ -485,8 +539,11 @@ pub fn execute_command(
                     "[MEGA Bulk Cell] Simulated insert {added}x {off_id}. {}",
                     format_bulk_summary(&cell, &state.compression)
                 )
+            } else if addon_cell_info(&id).is_some() {
+                "[MEGA] Addon integration cell requires its foreign storage backend.".to_string()
             } else if let Some(tier) = CellTier::from_item_id(&id) {
-                let mut cell: StandardCell = game::load_standard_cell(&stack, tier);
+                let is_fluid = is_fluid_cell_id(&id);
+                let mut cell: StandardCell = game::load_standard_cell(&stack, tier, is_fluid);
                 let added = cell.insert(&off_id, amount as u64);
                 game::save_standard_cell(&mut stack, &cell);
                 game::set_hand_item(host, player, Hand::Main, Some(stack));
@@ -543,6 +600,10 @@ impl Hooks for Megacells {
         r.block_container(&pp_key, mega_container(MEGA_PATTERN_PROVIDER_SLOTS));
         r.block_part(pp_key, PatternProviderPart(self.state.clone()));
 
+        // MEGA Transmutation Interface: info interaction noting AppliedE dependency.
+        let emc_key = r.block_key("megacells:mega_emc_interface");
+        r.block_part(emc_key, EmcInterfacePart);
+
         // Crafting unit blocks: right-click reports threads / storage bytes.
         for block_id in CRAFTING_UNIT_BLOCKS {
             let key = r.block_key(block_id);
@@ -553,13 +614,18 @@ impl Hooks for Megacells {
         let bulk_key = r.item_key("megacells:bulk_item_cell");
         r.item_part(bulk_key, BulkCellPart(self.state.clone()));
 
-        // Tiered item & portable item storage cells: persistent NBT byte/type accounting.
-        for item_id in ITEM_STORAGE_CELLS.iter().chain(PORTABLE_ITEM_CELLS.iter()) {
+        // Tiered item, fluid, and portable storage cells: persistent NBT byte/type accounting.
+        for item_id in ITEM_STORAGE_CELLS
+            .iter()
+            .chain(PORTABLE_ITEM_CELLS.iter())
+            .chain(FLUID_STORAGE_CELLS.iter())
+            .chain(PORTABLE_FLUID_CELLS.iter())
+        {
             let key = r.item_key(item_id);
             r.item_part(key, StandardCellPart);
         }
 
-        // Utility items & radioactive cell info interactions.
+        // Utility items, radioactive cell, and addon-integration cells.
         for item_id in [
             "megacells:radioactive_chemical_cell",
             "megacells:greater_energy_card",
@@ -567,10 +633,20 @@ impl Hooks for Megacells {
             "megacells:decompression_module",
             "megacells:portable_cell_workbench",
             "megacells:cell_dock",
-        ] {
+        ]
+        .iter()
+        .chain(ADDON_INFO_CELLS.iter())
+        {
             let key = r.item_key(item_id);
             r.item_part(key, InfoItemPart(self.state.clone()));
         }
+    }
+
+    fn data_pack_files(&self, host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let mods = host.mods();
+        event
+            .files
+            .extend(optional_data::collect_optional_recipes(|id| mods.get(id).is_some()));
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -663,9 +739,10 @@ mod tests {
             let mut host = FakeHost::new();
             let bulk_id = Identifier::try_from("megacells:bulk_item_cell".to_string()).unwrap();
             let c1m_id = Identifier::try_from("megacells:item_storage_cell_1m".to_string()).unwrap();
+            let f1m_id = Identifier::try_from("megacells:fluid_storage_cell_1m".to_string()).unwrap();
             let stone_id = Identifier::try_from("minecraft:stone".to_string()).unwrap();
             host.registries
-                .resolve_items([bulk_id.clone(), c1m_id.clone(), stone_id])
+                .resolve_items([bulk_id.clone(), c1m_id.clone(), f1m_id.clone(), stone_id])
                 .unwrap();
 
             let bulk_key = host.item_key(&bulk_id).unwrap();
@@ -684,10 +761,92 @@ mod tests {
             let mut std_cell = StandardCell::new_item(CellTier::M1);
             assert_eq!(std_cell.insert("minecraft:diamond_block", 64), 64);
             game::save_standard_cell(&mut c1m_stack, &std_cell);
-            let loaded_std = game::load_standard_cell(&c1m_stack, CellTier::M1);
+            let loaded_std = game::load_standard_cell(&c1m_stack, CellTier::M1, false);
             assert_eq!(loaded_std, std_cell);
             assert_eq!(loaded_std.used_bytes(), 8_192 + 8);
+
+            let f1m_key = host.item_key(&f1m_id).unwrap();
+            let f1m_stack = ItemStack::new(f1m_key, 1).unwrap();
+            let empty_fluid = game::load_standard_cell(&f1m_stack, CellTier::M1, true);
+            assert_eq!(empty_fluid.max_types, 18);
+            assert_eq!(empty_fluid.total_bytes(), 1_048_576);
         });
+    }
+
+    #[test]
+    fn compress_command_diamond_and_emerald_chains() {
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Megacells::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = State::default();
+            let console = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let d = execute_command(
+                &state,
+                &mut host,
+                &console,
+                "megacells compress minecraft:diamond",
+            )
+            .unwrap();
+            assert!(d.contains("minecraft:diamond"));
+            assert!(d.contains("minecraft:diamond_block"));
+            assert!(d.contains("2 tiers"));
+
+            let e = execute_command(
+                &state,
+                &mut host,
+                &console,
+                "megacells compress minecraft:emerald",
+            )
+            .unwrap();
+            assert!(e.contains("minecraft:emerald"));
+            assert!(e.contains("minecraft:emerald_block"));
+            assert!(e.contains("2 tiers"));
+
+            let blocks =
+                execute_command(&state, &mut host, &console, "megacells blocks").unwrap();
+            assert!(blocks.contains("[MEGA Blocks (15)]"));
+            assert!(blocks.contains("megacells:mega_emc_interface"));
+        });
+    }
+
+    #[test]
+    fn optional_recipes_gate_cleanly_and_have_valid_keys() {
+        let none = optional_data::collect_optional_recipes(|_| false);
+        assert!(none.is_empty(), "standalone load must inject 0 gated recipes");
+
+        let ae2_only = optional_data::collect_optional_recipes(|m| m == "ae2");
+        assert!(!ae2_only.is_empty(), "ae2-only recipes must activate when ae2 is loaded");
+        assert!(ae2_only.len() < optional_data::OPTIONAL_RECIPES.len());
+
+        let all = optional_data::collect_optional_recipes(|_| true);
+        assert_eq!(all.len(), optional_data::OPTIONAL_RECIPES.len());
+        for (key, bytes) in &all {
+            assert!(key.starts_with("recipe/megacells:"));
+            assert!(!key.ends_with(".json"));
+            let text = std::str::from_utf8(bytes).expect("utf-8 recipe json");
+            assert!(text.contains("\"type\": \"minecraft:crafting_"));
+            assert!(!text.contains("neoforge:conditions"));
+        }
+    }
+
+    #[test]
+    fn cell_and_addon_id_tables_are_complete() {
+        assert_eq!(ITEM_STORAGE_CELLS.len(), 5);
+        assert_eq!(PORTABLE_ITEM_CELLS.len(), 5);
+        assert_eq!(FLUID_STORAGE_CELLS.len(), 5);
+        assert_eq!(PORTABLE_FLUID_CELLS.len(), 5);
+        assert_eq!(ADDON_INFO_CELLS.len(), 45);
+        assert!(is_fluid_cell_id("megacells:fluid_storage_cell_64m"));
+        assert!(is_fluid_cell_id("megacells:portable_fluid_cell_1m"));
+        assert!(!is_fluid_cell_id("megacells:item_storage_cell_1m"));
+        let (addon, tier, portable) =
+            addon_cell_info("megacells:portable_source_cell_16m").unwrap();
+        assert!(addon.contains("Ars"));
+        assert_eq!(tier, CellTier::M16);
+        assert!(portable);
     }
 
     #[test]

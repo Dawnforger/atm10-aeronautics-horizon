@@ -10,7 +10,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "catalog_crops=154"
+      "contains": "catalog_crops=154 loaded_recipes=154 soils=12"
+    },
+    {
+      "action": "command",
+      "cmd": "bpm status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10"
     },
     {
       "action": "command",
@@ -18,7 +26,19 @@
     },
     {
       "action": "assert_message",
+      "contains": "mysticalagriculture:inferium_farmland (+15%)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagradditions:insanium_farmland (+40%)"
+    },
+    {
+      "action": "assert_message",
       "contains": "mysticalagradditions:dragon_egg_crux (+50%)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagradditions:nether_star_crux (+50%)"
     },
     {
       "action": "command",
@@ -26,7 +46,19 @@
     },
     {
       "action": "assert_message",
+      "contains": "mysticalagriculture:1 (val=1): 1200t"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagriculture:3 (val=3): 1800t"
+    },
+    {
+      "action": "assert_message",
       "contains": "mysticalagriculture:5 (val=5): 2400t"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagradditions:6 (val=6): 2700t"
     },
     {
       "action": "command",
@@ -38,11 +70,47 @@
     },
     {
       "action": "command",
+      "cmd": "botanypotsmystical generate mysticalagradditions:nether_star"
+    },
+    {
+      "action": "assert_message",
+      "contains": "\"mysticalagriculture:nether_star_crop\""
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical generate mysticalcustomization:allthemodium"
+    },
+    {
+      "action": "assert_message",
+      "contains": "\"crop_id\":\"mysticalcustomization:allthemodium\""
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical resolve mysticalagriculture:inferium 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "20.0%"
+    },
+    {
+      "action": "command",
       "cmd": "botanypotsmystical resolve mysticalagriculture:diamond 5"
     },
     {
       "action": "assert_message",
       "contains": "#botanypotsmystical:soil/supremium"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical resolve mysticalagradditions:nether_star"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagradditions:nether_star_crux"
+    },
+    {
+      "action": "assert_message",
+      "contains": "growth_ticks: 2700"
     },
     {
       "action": "command",
@@ -59,11 +127,76 @@
     {
       "action": "assert_message",
       "contains": "#botanypots:soil/dirt"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set fertilized_essence_drop_chance 0.5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fertilized_essence_drop_chance = 0.5"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical resolve mysticalagriculture:diamond 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "50.0%"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set allow_seed_drops false"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set secondary_seed_drops false"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set allow_fertilized_essence_drops false"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "require_soil_tier=false allow_seed_drops=false secondary_seed_drops=false allow_fertilized_essence=false essence_chance=0.50"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set require_soil_tier true"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set allow_seed_drops true"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set secondary_seed_drops true"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set allow_fertilized_essence_drops true"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set fertilized_essence_drop_chance 0.1"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*botanypotsmystical",
     "panicked at.*botanypotsmystical",
-    "both use the namespace"
+    "both use the namespace",
+    "Couldn't load tag botanypots:soil/dirt"
   ]
 }

@@ -96,7 +96,7 @@ BLOCKS = {
 ITEMS = {
     "delivery_marker": {
         "template": "minecraft:paper",
-        "max_stack_size": 16,
+        "max_stack_size": 1,
     },
     "numismatics_monocle": {
         "template": "minecraft:golden_helmet",
@@ -208,7 +208,6 @@ def write_declarations() -> None:
                 "pools": [
                     {
                         "rolls": 1,
-                        "bonus_rolls": 0.0,
                         "entries": [
                             {
                                 "type": "minecraft:item",

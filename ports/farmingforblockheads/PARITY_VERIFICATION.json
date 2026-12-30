@@ -1,0 +1,18 @@
+{
+  "port_id": "farmingforblockheads",
+  "verdict": "APPROVED",
+  "parity_pct": 91,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No custom scrolling MarketScreen GUI yet; market browsing, search, preset toggle, and purchasing are implemented via /ffb commands and market right-click chat guidance.",
+    "No custom MerchantEntity model or falling/digging/magic spawn animations or ARR falling.ogg sound; Market spawns a named stationary invulnerable minecraft:wandering_trader behind the market relative to the placer's yaw using upstream default merchant names.",
+    "Market is a single-block stall rather than upstream's 2-block tall half=lower/upper structure.",
+    "FarmlandTrampleEvent provides a raw u32 state ID and &dyn LoopContext without Host lookup, so stable_farmland trample cancellation tracks positions placed/fertilized in the current session rather than pre-restart blocks.",
+    "crop_grow_post provides &mut dyn LevelRandomHost without block writes, so healthy_farmland bonus growth is queued and applied on ServerTickPhase::ServerTickEnd (guarded to verify the crop block still matches).",
+    "Custom ChickenNest/FeedingTrough world item renderers, heart particle packet, Balm config UI, and JEI/EMI compat are not ported."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 8 declared blocks, 11 items, 6 recipes, 6 plural-recipes advancements, 810 market entries [68 active + 742 cross-mod inline in optional_data.rs]). Verified dist/farmingforblockheads.hmod (86,822 B, 117 entries, SHA-256 aad38d47..., texture_audit 100% ok=True, STATIC_OK #585). Live wave_verify.py passed 39/39 steps in 6.89s (0 log_errors), verifying market/config/flowers/search/buy 2x oak_sapling for 2x emerald + assert_inventory, all 8 blocks placed, and 4 loot give assert_inventory (incl. farmland -> dirt). Visual check PASS 8/8 in farmingforblockheads_blocks.png, 0 checkerboards, 0 farmingforblockheads warnings (warnings in log came from co-installed dyenamics/dyenamicsandfriends)."
+}

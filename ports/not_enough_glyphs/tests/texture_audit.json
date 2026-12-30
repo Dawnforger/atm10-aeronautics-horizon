@@ -1,0 +1,110 @@
+{
+  "port_id": "not_enough_glyphs",
+  "pkg_id": "not_enough_glyphs",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "not_enough_glyphs"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 192,
+  "blocks": {
+    "total": 0,
+    "blockstates_present": 0,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 59,
+    "item_defs_present": 59,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 13,
+    "samples": [
+      {
+        "path": "assets/ars_nouveau/models/item/thread_cheap_damage.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_shaper_focus.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_fire_focus.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_earth_focus.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_water_focus.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_summon_focus.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_knockback.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_wild_magic.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_scritchance.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_air_focus.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_scritdamage.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/ars_nouveau/models/item/thread_slow_power.json",
+        "loader": "neoforge:separate_transforms"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "mod:assets/not_enough_glyphs/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

@@ -38,6 +38,22 @@
     },
     {
       "action": "command",
+      "cmd": "fsca check functionalstorage:fluid_2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "relocatable=true item_mounted=false fluid_mounted=true"
+    },
+    {
+      "action": "command",
+      "cmd": "fsca check minecraft:chest"
+    },
+    {
+      "action": "assert_message",
+      "contains": "relocatable=false item_mounted=false fluid_mounted=false"
+    },
+    {
+      "action": "command",
       "cmd": "fsca sim_slot 64 2.0"
     },
     {
@@ -46,15 +62,35 @@
     },
     {
       "action": "command",
+      "cmd": "fsca sim_fluid 4000 6000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "accepted=4000 tank0=4000 tank1=0"
+    },
+    {
+      "action": "command",
       "cmd": "fsca hit 0.75 0.75 0.02"
     },
     {
       "action": "assert_message",
       "contains": "slot=0"
+    },
+    {
+      "action": "command",
+      "cmd": "fsca hit 0.5 0.5 0.9"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slot=-1"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*functionalstoragecreateaero",
-    "panicked at.*functionalstoragecreateaero"
+    "panicked at.*functionalstoragecreateaero",
+    "command was left out.*fsca",
+    "recipes: invalid ingredient",
+    "invalid data file.*functionalstoragecreateaero",
+    "invalid data file.*relocation_not_supported"
   ]
 }

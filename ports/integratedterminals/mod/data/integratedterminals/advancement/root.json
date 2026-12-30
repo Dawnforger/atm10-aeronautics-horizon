@@ -10,14 +10,8 @@
       "translate": "general.integratedterminals.description"
     },
     "show_toast": false,
-    "announce_to_chat": false
-  },
-  "parent": "integrateddynamics:basic_network_components/value_displaying",
-  "rewards": {
-    "recipes": [
-      "integratedterminals:part_terminal_storage",
-      "integratedterminals:part_terminal_crafting_job"
-    ]
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
   },
   "criteria": {
     "criteria_0": {

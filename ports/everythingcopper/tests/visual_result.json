@@ -1,0 +1,130 @@
+{
+  "port_id": "everythingcopper",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-040e4d7eaced/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "everythingcopper:copper_lantern",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_chain",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_anvil",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:weathering_station",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_bars",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_hopper",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_rail",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_ladder",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_button",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_pressure_plate",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "everythingcopper:copper_nugget_block",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'everythingcopper:copper_nugget_block'\",\"...ck 8 80 2 everythingcopper:copper_nugget_block<"
+    },
+    {
+      "block": "everythingcopper:waxed_copper_lantern",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/everythingcopper_blocks.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

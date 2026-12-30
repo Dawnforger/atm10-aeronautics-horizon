@@ -1,0 +1,135 @@
+{
+  "port_id": "waystones",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-544abedf796e/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "waystones:waystone",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:mossy_waystone",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:sandy_waystone",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:deepslate_waystone",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:blackstone_waystone",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:end_stone_waystone",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:red_sharestone",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:blue_sharestone",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:white_portstone",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:warp_plate",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:black_portstone",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "waystones:sharestone",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'waystones:sharestone'\",\"...k 10 80 2 waystones:sharestone<--[HERE]\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/waystones_blocks.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: block models incomplete (assets/ars_nouveau/models/block/relay_deposit.json); using the missing model",
+    "Horizon: missing block model ars_nouveau:block/relay_deposit: assets/ars_nouveau/models/block/relay_deposit.json",
+    "Horizon: using the missing texture for create:block/creative_casing: assets/create/textures/block/creative_casing.png",
+    "Horizon: using the missing texture for create:block/flap_display_front: assets/create/textures/block/flap_display_front.png"
+  ],
+  "error": null
+}

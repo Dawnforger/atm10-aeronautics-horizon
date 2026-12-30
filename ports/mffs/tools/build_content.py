@@ -234,10 +234,127 @@ def convert_recipe_26(obj: dict) -> dict | None:
 
 
 def clean_generated_dirs() -> None:
-    for rel in ("assets/mffs/items", "data/mffs", "data/minecraft", "data/c", "data/neoforge", "data/oracle_index"):
+    for rel in (
+        "assets/mffs/items",
+        "assets/mffs/models",
+        "assets/minecraft/atlases",
+        "data/mffs",
+        "data/minecraft",
+        "data/c",
+        "data/neoforge",
+        "data/oracle_index",
+    ):
         p = MOD_DIR / rel
         if p.exists():
             shutil.rmtree(p)
+
+
+def make_biometric_model(texture: str) -> dict:
+    """Clean-room vanilla MC 26.4.1 console model replacing neoforge:composite.
+
+    Uses standard `[0, 16]` UVs pointing at `mffs:model/biometric_identifier_{off,on}`
+    from the player's verified local jar (zero upstream model or texture bytes copied).
+    """
+    body_faces = {
+        "north": {"uv": [2, 8.75, 4, 9.5], "texture": "#0"},
+        "east": {"uv": [0, 8.75, 2, 9.5], "texture": "#0"},
+        "south": {"uv": [6, 8.75, 8, 9.5], "texture": "#0"},
+        "west": {"uv": [4, 8.75, 6, 9.5], "texture": "#0"},
+        "up": {"uv": [4, 8.75, 2, 4.75], "texture": "#0"},
+        "down": {"uv": [6, 4.75, 4, 8.75], "texture": "#0"},
+    }
+    deck_faces = {
+        "north": {"uv": [2, 4, 4, 4.75], "texture": "#0"},
+        "east": {"uv": [0, 4, 2, 4.75], "texture": "#0"},
+        "south": {"uv": [6, 4, 8, 4.75], "texture": "#0"},
+        "west": {"uv": [4, 4, 6, 4.75], "texture": "#0"},
+        "up": {"uv": [4, 4, 2, 0], "texture": "#0"},
+        "down": {"uv": [6, 0, 4, 4], "texture": "#0"},
+    }
+    pillar_faces = {
+        "north": {"uv": [0.5, 5.75, 1, 7], "texture": "#0"},
+        "east": {"uv": [0, 5.75, 0.5, 7], "texture": "#0"},
+        "south": {"uv": [1.5, 5.75, 2, 7], "texture": "#0"},
+        "west": {"uv": [1, 5.75, 1.5, 7], "texture": "#0"},
+        "up": {"uv": [1, 5.75, 0.5, 4.75], "texture": "#0"},
+        "down": {"uv": [1.5, 4.75, 1, 5.75], "texture": "#0"},
+    }
+    frame_faces = {
+        "north": {"uv": [6.125, 0.25, 7.125, 0.5], "texture": "#0"},
+        "east": {"uv": [6, 0.25, 6.125, 0.5], "texture": "#0"},
+        "south": {"uv": [7.25, 0.25, 8.25, 0.5], "texture": "#0"},
+        "west": {"uv": [7.125, 0.25, 7.25, 0.5], "texture": "#0"},
+        "up": {"uv": [7.125, 0.25, 6.125, 0], "texture": "#0"},
+        "down": {"uv": [8.125, 0, 7.125, 0.25], "texture": "#0"},
+    }
+    screen_faces = {
+        "north": {"uv": [9.25, 2.5, 10.5, 4], "texture": "#0"},
+        "east": {"uv": [8, 2.5, 9.25, 4], "texture": "#0"},
+        "south": {"uv": [11.75, 2.5, 13, 4], "texture": "#0"},
+        "west": {"uv": [10.5, 2.5, 11.75, 4], "texture": "#0"},
+        "up": {"uv": [10.5, 2.5, 9.25, 0], "texture": "#0"},
+        "down": {"uv": [11.75, 0, 10.5, 2.5], "texture": "#0"},
+    }
+    return {
+        "parent": "minecraft:block/block",
+        "texture_size": [128, 64],
+        "textures": {
+            "0": texture,
+            "particle": texture,
+        },
+        "elements": [
+            {"from": [0, 0, 0], "to": [16, 3, 16], "faces": body_faces},
+            {"from": [1.5, 3, 1.5], "to": [14.5, 5, 14.5], "faces": body_faces},
+            {"from": [0, 5, 0], "to": [16, 8, 16], "faces": deck_faces},
+            {"from": [0, 8, 12], "to": [4, 13, 16], "faces": pillar_faces},
+            {"from": [12, 8, 12], "to": [16, 13, 16], "faces": pillar_faces},
+            {"from": [4, 12, 12], "to": [12, 13, 13], "faces": frame_faces},
+            {
+                "from": [2.5, 8, 3.5],
+                "to": [13.5, 12.5, 11.5],
+                "rotation": {"angle": -22.5, "axis": "x", "origin": [8, 8, 12]},
+                "faces": screen_faces,
+            },
+        ],
+    }
+
+
+def write_clean_room_asset_overrides() -> None:
+    """Override upstream NeoForge/custom-loader models and atlas JSON with vanilla 26.4.1 JSON."""
+    # Replace `loader: "mffs:force_field"` with plain inheritance of `force_field_default`.
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "force_field.json",
+        {"parent": f"{NS}:block/force_field_default"},
+    )
+    # Replace `loader: "neoforge:composite"` on Biometric Identifier (both states + item parent).
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "biometric_identifier.json",
+        make_biometric_model(f"{NS}:model/biometric_identifier_off"),
+    )
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "biometric_identifier_active.json",
+        make_biometric_model(f"{NS}:model/biometric_identifier_on"),
+    )
+    # Replace `neoforge:namespaced_directory` atlas source with vanilla `minecraft:single` entries.
+    model_sprites = [
+        "biometric_identifier_off",
+        "biometric_identifier_on",
+        "coercion_deriver_off",
+        "coercion_deriver_on",
+        "force_cube",
+        "fortron_capacitor_off",
+        "fortron_capacitor_on",
+        "holo_screen",
+        "noise",
+        "projector_off",
+        "projector_on",
+    ]
+    sources = [{"type": "minecraft:single", "resource": f"{NS}:model/{name}"} for name in model_sprites]
+    sources.append({"type": "minecraft:single", "resource": f"{NS}:fluid/fortron"})
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": sources},
+    )
 
 
 def write_registries() -> None:
@@ -256,7 +373,7 @@ def write_registries() -> None:
     cc.write_json(
         MOD_DIR / "data" / NS / "horizon" / "creative_tab" / "mffs.json",
         {
-            "title": "MFFS",
+            "title": "Modular Force Field System",
             "icon": f"{NS}:projector",
             "items": [f"{NS}:{item_id}" for item_id in ALL_ITEM_IDS],
         },
@@ -266,6 +383,8 @@ def write_registries() -> None:
     # target models live in the player's local verified jar via [[jar]] take = ["assets/mffs"]).
     for item_id in ALL_ITEM_IDS:
         cc.write_item_definition(MOD_DIR, NS, item_id, f"{NS}:item/{item_id}")
+
+    write_clean_room_asset_overrides()
 
 
 def write_gameplay_data() -> int:
@@ -333,7 +452,7 @@ def write_gameplay_data() -> int:
     )
     cc.write_json(
         MOD_DIR / "data" / "minecraft" / "tags" / "damage_type" / "bypasses_armor.json",
-        {"values": [f"{NS}:field_shock"]},
+        {"values": [{"id": f"{NS}:field_shock", "required": False}]},
     )
 
     # Convert crafting/smelting recipes from MIT-licensed code/data jar (never touching assets/).
@@ -359,6 +478,9 @@ def write_gameplay_data() -> int:
 
 def main() -> None:
     clean_generated_dirs()
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.is_file():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
     write_registries()
     recipes_written = write_gameplay_data()
     print(

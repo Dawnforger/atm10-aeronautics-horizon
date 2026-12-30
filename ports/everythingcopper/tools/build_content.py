@@ -9,8 +9,10 @@ Asset policy: ARR_USE_JAR
 """
 from __future__ import annotations
 
+import json
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
@@ -20,6 +22,21 @@ JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/everythingcopper-1.
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NS = "everythingcopper"
+
+STANDALONE_ITEMS = [
+    "copper_sword",
+    "copper_shovel",
+    "copper_pickaxe",
+    "copper_axe",
+    "copper_hoe",
+    "copper_helmet",
+    "copper_chestplate",
+    "copper_leggings",
+    "copper_boots",
+    "copper_nugget",
+    "copper_shears",
+    "copper_horse_armor",
+]
 
 STATES = ["", "exposed_", "weathered_", "oxidized_"]
 FAMILIES = [
@@ -202,6 +219,18 @@ def write_tags() -> int:
     return len(tags)
 
 
+def write_mob_effects() -> int:
+    # Exact color from ModEffects.COPPER_POISONING in everythingcopper-1.21.1-2.4.5.jar.
+    cc.write_json(
+        MOD_DIR / "data" / NS / "horizon" / "mob_effect" / "copper_poisoning.json",
+        {
+            "category": "harmful",
+            "color": 12741452,
+        },
+    )
+    return 1
+
+
 def write_loot_tables() -> int:
     loot_dir = MOD_DIR / "data" / NS / "loot_table" / "blocks"
     count = 0
@@ -213,11 +242,11 @@ def write_loot_tables() -> int:
                 "pools": [
                     {
                         "rolls": 1,
-                        "bonus_rolls": 0,
+                        "condition": {"type": "minecraft:survives_explosion"},
                         "entries": [{"type": "minecraft:item", "name": f"{NS}:{bp}"}],
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
                     }
                 ],
+                "random_sequence": f"{NS}:blocks/{bp}",
             },
         )
         count += 1
@@ -251,7 +280,7 @@ def write_recipes() -> int:
     b = "minecraft:copper_block"
     recipes: dict[str, dict] = {
         "copper_nugget": shapeless([c], n, 9),
-        "copper_ingot_from_nuggets": shaped(["###", "###", "###"], {"#": n}, c, 1),
+        "copper_ingot_from_nugget": shaped(["###", "###", "###"], {"#": n}, c, 1),
         "copper_sword": shaped(["#", "#", "S"], {"#": c, "S": s}, f"{NS}:copper_sword", 1, "equipment"),
         "copper_shovel": shaped(["#", "S", "S"], {"#": c, "S": s}, f"{NS}:copper_shovel", 1, "equipment"),
         "copper_pickaxe": shaped(["###", " S ", " S "], {"#": c, "S": s}, f"{NS}:copper_pickaxe", 1, "equipment"),
@@ -261,20 +290,20 @@ def write_recipes() -> int:
         "copper_chestplate": shaped(["# #", "###", "###"], {"#": c}, f"{NS}:copper_chestplate", 1, "equipment"),
         "copper_leggings": shaped(["###", "# #", "# #"], {"#": c}, f"{NS}:copper_leggings", 1, "equipment"),
         "copper_boots": shaped(["# #", "# #"], {"#": c}, f"{NS}:copper_boots", 1, "equipment"),
-        "copper_shears": shaped([" #", "# "], {"#": c}, f"{NS}:copper_shears", 1, "equipment"),
+        "copper_shears": shaped(["# ", " #"], {"#": c}, f"{NS}:copper_shears", 1, "equipment"),
         "copper_bars": shaped(["###", "###"], {"#": c}, f"{NS}:copper_bars", 16),
         "copper_pressure_plate": shaped(["##"], {"#": c}, f"{NS}:copper_pressure_plate", 1, "redstone"),
-        "copper_button": shapeless([c], f"{NS}:copper_button", 1, "redstone"),
+        "copper_button": shaped(["nnn", "nnn"], {"n": n}, f"{NS}:copper_button", 1, "redstone"),
         "copper_chain": shaped(["N", "#", "N"], {"N": n, "#": c}, f"{NS}:copper_chain", 1),
         "copper_lantern": shaped(["NNN", "NTN", "NNN"], {"N": n, "T": "minecraft:torch"}, f"{NS}:copper_lantern", 1),
         "copper_soul_lantern": shaped(["NNN", "NTN", "NNN"], {"N": n, "T": "minecraft:soul_torch"}, f"{NS}:copper_soul_lantern", 1),
         "copper_hopper": shaped(["# #", "#C#", " # "], {"#": c, "C": "minecraft:chest"}, f"{NS}:copper_hopper", 1, "redstone"),
         "copper_anvil": shaped(["BBB", " # ", "###"], {"B": b, "#": c}, f"{NS}:copper_anvil", 1),
         "copper_rail": shaped(["# #", "#S#", "# #"], {"#": c, "S": s}, f"{NS}:copper_rail", 16),
-        "copper_ladder": shaped(["# #", "###", "# #"], {"#": c}, f"{NS}:copper_ladder", 3),
+        "copper_ladder": shaped(["# #", "###", "# #"], {"#": c}, f"{NS}:copper_ladder", 16),
         "weathering_station": shaped(
-            ["# #", "W W", "WWW"],
-            {"#": c, "W": "#minecraft:planks"},
+            ["WCW", "WWW"],
+            {"W": "minecraft:honeycomb", "C": "minecraft:composter"},
             f"{NS}:weathering_station",
             1,
         ),
@@ -296,15 +325,17 @@ def write_recipes() -> int:
     ]
     recipes["copper_nugget_from_smelting"] = {
         "type": "minecraft:smelting",
+        "category": "misc",
         "ingredient": gear,
-        "result": {"id": n},
+        "result": {"id": n, "count": 1},
         "experience": 0.1,
         "cookingtime": 200,
     }
     recipes["copper_nugget_from_blasting"] = {
         "type": "minecraft:blasting",
+        "category": "misc",
         "ingredient": gear,
-        "result": {"id": n},
+        "result": {"id": n, "count": 1},
         "experience": 0.1,
         "cookingtime": 100,
     }
@@ -325,8 +356,110 @@ def write_recipes() -> int:
     return len(recipes)
 
 
+def write_cleanroom_assets() -> tuple[int, int, int]:
+    """Generate clean-room MC 26.4.1 item defs, weathering_station blockstate, and blocks atlas.
+
+    Zero upstream bytes are copied: every file is generated purely from declared IDs
+    and model/texture reference paths checked against the local jar.
+    """
+    blocks = all_block_paths()
+    all_items = blocks + STANDALONE_ITEMS
+
+    # 1. Clean-room MC 26.4.1 assets/everythingcopper/items/<id>.json for all 109 declared items.
+    items_dir = MOD_DIR / "assets" / NS / "items"
+    for item_path in all_items:
+        cc.write_json(
+            items_dir / f"{item_path}.json",
+            {
+                "model": {
+                    "type": "minecraft:model",
+                    "model": f"{NS}:item/{item_path}",
+                }
+            },
+        )
+
+    # 2. Clean-room blockstate override for weathering_station matching its `minecraft:cauldron`
+    # template (which has no `wet` property).
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "blockstates" / "weathering_station.json",
+        {
+            "variants": {
+                "": {
+                    "model": f"{NS}:block/weathering_station_dry",
+                }
+            }
+        },
+    )
+
+    # 2b. Clean-room model override for weathering_station_dry (upstream jar model triggers
+    # `block models incomplete` in Horizon 0342a42; vanilla `composter` is identical geometry).
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "weathering_station_dry.json",
+        {
+            "parent": "minecraft:block/composter",
+        },
+    )
+
+    # 3. Clean-room assets/minecraft/atlases/blocks.json listing all referenced jar sprites.
+    texs: set[str] = set()
+    if JAR_PATH.exists():
+        with zipfile.ZipFile(JAR_PATH) as z:
+            names = set(z.namelist())
+            queue = [f"assets/{NS}/models/item/{x}.json" for x in all_items]
+            for b in blocks:
+                bs_path = f"assets/{NS}/blockstates/{b}.json"
+                if bs_path not in names:
+                    continue
+                bs = json.loads(z.read(bs_path).decode("utf-8"))
+
+                def add_model_ref(ref: str) -> None:
+                    ns, path = ref.split(":", 1) if ":" in ref else ("minecraft", ref)
+                    if ns == NS:
+                        queue.append(f"assets/{NS}/models/{path}.json")
+
+                for v in bs.get("variants", {}).values():
+                    for it in (v if isinstance(v, list) else [v]):
+                        add_model_ref(it["model"])
+                for part in bs.get("multipart", []):
+                    ap = part["apply"]
+                    for it in (ap if isinstance(ap, list) else [ap]):
+                        add_model_ref(it["model"])
+
+            seen: set[str] = set()
+            while queue:
+                mp = queue.pop()
+                if mp in seen or mp not in names:
+                    continue
+                seen.add(mp)
+                data = json.loads(z.read(mp).decode("utf-8"))
+                par = data.get("parent", "")
+                if par.startswith(f"{NS}:"):
+                    queue.append(f"assets/{NS}/models/{par.split(':', 1)[1]}.json")
+                for ov in data.get("overrides", []):
+                    om = ov.get("model", "")
+                    if om.startswith(f"{NS}:"):
+                        queue.append(f"assets/{NS}/models/{om.split(':', 1)[1]}.json")
+                for tv in data.get("textures", {}).values():
+                    if isinstance(tv, str) and tv.startswith(f"{NS}:"):
+                        tp = f"assets/{NS}/textures/{tv.split(':', 1)[1]}.png"
+                        if tp in names:
+                            texs.add(tv)
+
+    if texs:
+        cc.write_json(
+            MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+            {
+                "sources": [
+                    {"type": "minecraft:single", "resource": res}
+                    for res in sorted(texs)
+                ]
+            },
+        )
+    return len(all_items), 2, len(texs)
+
+
 def main() -> None:
-    # Ensure mod/assets stays completely empty (ARR_USE_JAR policy).
+    # Clean & regenerate ONLY clean-room metadata assets (never copy upstream assets).
     assets_dir = MOD_DIR / "assets"
     if assets_dir.exists():
         for child in list(assets_dir.iterdir()):
@@ -344,10 +477,16 @@ def main() -> None:
 
     ensure_use_jar()
     n_dmg = write_damage_types()
+    n_eff = write_mob_effects()
     n_tags = write_tags()
     n_loot = write_loot_tables()
     n_recipes = write_recipes()
-    print(f"[ARR clean-room] damage_types={n_dmg} tags={n_tags} loot_tables={n_loot} recipes={n_recipes}")
+    n_items, n_bs, n_sprites = write_cleanroom_assets()
+    print(
+        f"[ARR clean-room] damage_types={n_dmg} mob_effects={n_eff} tags={n_tags} "
+        f"loot_tables={n_loot} recipes={n_recipes} item_defs={n_items} "
+        f"blockstate_overrides={n_bs} atlas_sprites={n_sprites}"
+    )
 
 
 if __name__ == "__main__":

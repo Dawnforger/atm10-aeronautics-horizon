@@ -7,12 +7,8 @@
     "a  "
   ],
   "key": {
-    "a": {
-      "item": "minecraft:iron_ingot"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "minecraft:iron_ingot",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:iron_plate",

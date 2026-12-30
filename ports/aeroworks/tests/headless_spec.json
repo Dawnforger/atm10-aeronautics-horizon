@@ -6,27 +6,148 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill 0 99 0 16 99 4 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 16 102 4 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p aeroworks:control_desk"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p aeroworks:gyroscope"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p aeroworks:mechanical_servo"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p aeroworks:stepper_servo"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p aeroworks:wheel_module"
+    },
+    {
+      "action": "command",
       "cmd": "give @p aeroworks:wheel_module 1"
     },
     {
-      "action": "command",
-      "cmd": "setblock ~ ~ ~2 aeroworks:control_desk"
+      "action": "assert_inventory",
+      "item": "aeroworks:wheel_module",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock ~2 ~ ~2 aeroworks:gyroscope"
+      "cmd": "setblock 0 100 2 aeroworks:control_desk"
     },
     {
       "action": "command",
-      "cmd": "setblock ~4 ~ ~2 aeroworks:mechanical_servo"
+      "cmd": "setblock 2 100 2 aeroworks:control_stand"
     },
     {
       "action": "command",
-      "cmd": "setblock ~6 ~ ~2 aeroworks:stepper_servo"
+      "cmd": "setblock 4 100 2 aeroworks:copycat_control_desk"
     },
     {
       "action": "command",
-      "cmd": "setblock ~8 ~ ~2 aeroworks:joystick"
+      "cmd": "setblock 6 100 2 aeroworks:copycat_control_stand"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 2 aeroworks:gyroscope"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 2 aeroworks:joystick"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 2 aeroworks:mechanical_servo"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 2 aeroworks:stepper_servo"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 2],
+      "contains": "aeroworks:control_desk"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 2],
+      "contains": "aeroworks:control_stand"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 2],
+      "contains": "aeroworks:copycat_control_desk"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 2],
+      "contains": "aeroworks:copycat_control_stand"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 2],
+      "contains": "aeroworks:gyroscope"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 2],
+      "contains": "aeroworks:joystick"
+    },
+    {
+      "action": "assert_block",
+      "pos": [12, 100, 2],
+      "contains": "aeroworks:mechanical_servo"
+    },
+    {
+      "action": "assert_block",
+      "pos": [14, 100, 2],
+      "contains": "aeroworks:stepper_servo"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeroworks:control_desk",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeroworks:gyroscope",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 12 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeroworks:mechanical_servo",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 14 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeroworks:stepper_servo",
+      "min": 1
     },
     {
       "action": "command",
@@ -62,7 +183,39 @@
     },
     {
       "action": "command",
-      "cmd": "aeroworks gyro 0 64 0 256"
+      "cmd": "aeroworks mount 0 100 2 aeroworks:wheel_module"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mounted aeroworks:wheel_module at socket 0"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks console_channel 0 100 2 0 12"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Console socket 0 set to 12"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks unmount 0 100 2 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unmounted aeroworks:wheel_module from socket 0"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks gyro 8 100 2 256"
+    },
+    {
+      "action": "assert_message",
+      "contains": "output=15"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks inspect 8 100 2"
     },
     {
       "action": "assert_message",
@@ -70,17 +223,58 @@
     },
     {
       "action": "command",
-      "cmd": "aeroworks inspect 0 64 0"
+      "cmd": "aeroworks servo 12 100 2 180"
     },
     {
       "action": "assert_message",
-      "contains": "output=15"
+      "contains": "->180.0"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks servo_signal 12 100 2 15"
+    },
+    {
+      "action": "assert_message",
+      "contains": "target=180.0"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks servo_rpm 12 100 2 128"
+    },
+    {
+      "action": "assert_message",
+      "contains": "WARNING: >96 RPM"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks servo 14 100 2 30"
+    },
+    {
+      "action": "assert_message",
+      "contains": "step=30"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks servo_signal 14 100 2 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "target=120.0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*aeroworks",
     "panicked at.*aeroworks",
     "Part is attached twice",
-    "unregistered recipe serializer"
+    "unregistered recipe serializer",
+    "invalid data file data/aeroworks/loot_table/",
+    "invalid data file data/aeroworks/recipe/",
+    "invalid data file data/aeroworks/tags/",
+    "missing texture.*aeroworks",
+    "missing model.*aeroworks",
+    "unknown model.*aeroworks",
+    "aeroworks.*missing_texture",
+    "aeroworks.*error parsing",
+    "aeroworks.*failed to parse"
   ]
 }

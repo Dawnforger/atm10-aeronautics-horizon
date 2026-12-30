@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/black_ultra_disk_interface"
+        "recipes": "cabletiers:coloring/black_ultra_disk_interface"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

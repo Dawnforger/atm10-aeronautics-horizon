@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:stonecutter",
+  "template": "minecraft:white_wool",
   "item": true,
   "properties": {
     "hardness": 0.5,
@@ -8,5 +8,19 @@
     "requires_tool": false,
     "occludes": false,
     "light": 0
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north"
   }
 }

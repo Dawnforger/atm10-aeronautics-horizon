@@ -32,6 +32,8 @@ mod tests {
         assert!((wind_mill_gp(0, false, false, true, true) - 0.5).abs() < 1e-6);
         assert!((wind_mill_gp(0, true, false, true, true) - 1.5).abs() < 1e-6);
         assert!((wind_mill_gp(0, false, true, true, true) - 2.5).abs() < 1e-6);
+        // In Minecraft, thundering also sets is_raining=true; thunder bonus (+2.0) must win.
+        assert!((wind_mill_gp(0, true, true, true, true) - 2.5).abs() < 1e-6);
         // Peak sine at tick 1500 (quarter of 6000)
         assert!((wind_mill_gp(1500, false, false, true, true) - 1.5).abs() < 1e-4);
     }

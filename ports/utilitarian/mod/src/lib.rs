@@ -16,12 +16,14 @@ use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 /// Commands registered on the server command tree.
-const COMMANDS: [&str; 6] = [
+const COMMANDS: [&str; 8] = [
     "utilitarian",
     "utilitarian status",
     "utilitarian config",
     "utilitarian tps",
     "utilitarian mufflers",
+    "utilitarian slime",
+    "utilitarian slime <seed:word>",
     "utilitarian toggle <feature:word>",
 ];
 
@@ -202,9 +204,77 @@ struct SnadPart(Arc<State>, bool /* is_soul */);
 #[mod_api::horizon_part]
 impl BlockPart for SnadPart {
     fn random_tick(&self, level: &mut dyn LevelWriteHost, event: &mut RandomTickEvent) -> Flow {
+        let cfg = lock(&self.0.config).clone();
         let above = [event.pos.x, event.pos.y + 1, event.pos.z];
-        let _cfg = lock(&self.0.config).clone();
-        let _ = (level, above, self.1);
+        let Some(above_state) = level.block_state(above) else {
+            return Flow::Continue;
+        };
+        let Some(above_block) = level.state_block(above_state).map(str::to_owned) else {
+            return Flow::Continue;
+        };
+
+        if self.1 {
+            // Soul Snad accelerates Nether Wart growth (age 0..=3).
+            if rules::is_soul_sand_growable(&above_block) {
+                let age = level
+                    .state_property(above_state, "age")
+                    .and_then(|v| v.parse::<i32>().ok())
+                    .unwrap_or(0);
+                let (next_age, _grow_up) = rules::snad_next_age(age, 3, cfg.snad_growth_multiplier);
+                if next_age != age {
+                    let _ = level.set_block_property(above, "age", &next_age.to_string(), 3);
+                }
+            }
+            return Flow::Continue;
+        }
+
+        // Snad / Red Snad accelerates sand-growable plants (sugar cane, cactus).
+        if matches!(above_block.as_str(), "minecraft:sugar_cane" | "minecraft:cactus") {
+            let max_h = rules::snad_max_height(cfg.snad_additional_height);
+            let mut height = 1;
+            while height < max_h {
+                let p = [above[0], above[1] + height, above[2]];
+                let matches_same = level
+                    .block_state(p)
+                    .and_then(|st| level.state_block(st))
+                    .is_some_and(|b| b == above_block);
+                if !matches_same {
+                    break;
+                }
+                height += 1;
+            }
+            if height < max_h {
+                let top = [above[0], above[1] + height - 1, above[2]];
+                let top_above = [above[0], above[1] + height, above[2]];
+                let is_air_above = level
+                    .block_state(top_above)
+                    .and_then(|st| level.state_block(st))
+                    .is_some_and(|b| matches!(b, "minecraft:air" | "minecraft:cave_air"));
+                if is_air_above {
+                    if let Some(top_state) = level.block_state(top) {
+                        let age = level
+                            .state_property(top_state, "age")
+                            .and_then(|v| v.parse::<i32>().ok())
+                            .unwrap_or(0);
+                        let (next_age, grow_up) =
+                            rules::snad_next_age(age, 15, cfg.snad_growth_multiplier);
+                        if grow_up {
+                            if let Some(new_state) = level.block_state_id(&above_block) {
+                                let _ = level.set_block(
+                                    top_above,
+                                    new_state,
+                                    BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+                                );
+                                let _ = level.set_block_property(top, "age", "0", 4);
+                            }
+                        } else if next_age != age {
+                            let _ =
+                                level.set_block_property(top, "age", &next_age.to_string(), 4);
+                        }
+                    }
+                }
+            }
+        }
         Flow::Continue
     }
 }
@@ -299,6 +369,7 @@ struct ToggleableItemPart {
     component: &'static str,
     on_msg: &'static str,
     off_msg: &'static str,
+    require_sneak: bool,
 }
 
 #[mod_api::horizon_part]
@@ -307,6 +378,9 @@ impl ItemPart for ToggleableItemPart {
         let HostSide::Server(server) = host else {
             return None;
         };
+        if self.require_sneak && !game::is_sneaking(server, event.player) {
+            return None;
+        }
         let player = server.player(event.player)?;
         let Some(living) = server.living(player.entity()) else {
             return None;
@@ -321,16 +395,137 @@ impl ItemPart for ToggleableItemPart {
     }
 }
 
+struct TrowelItemPart(Arc<State>);
+
+#[mod_api::horizon_part]
+impl ItemPart for TrowelItemPart {
+    fn use_item(&self, host: HostSide<'_>, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
+        let HostSide::Server(server) = host else {
+            return None;
+        };
+        if !game::is_sneaking(server, event.player) {
+            return None;
+        }
+        let player = server.player(event.player)?;
+        let living = server.living(player.entity())?;
+        let mut stack = event.stack.clone();
+        let next = !game::get_bool_component(&stack, COMPONENT_EXTENDED);
+        game::set_bool_component(&mut stack, COMPONENT_EXTENDED, next);
+        let _ = living.set_hand_item(server, event.hand, Some(stack));
+        let msg = if next {
+            "Trowel now pulls from: Inventory and hotbar"
+        } else {
+            "Trowel now pulls from: Hotbar"
+        };
+        game::tell(server, event.player, msg);
+        Some(InteractionResult::Success)
+    }
+
+    fn use_on(&self, host: HostSide<'_>, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
+        let HostSide::Server(server) = host else {
+            return None;
+        };
+        if game::is_sneaking(server, event.player) {
+            let player = server.player(event.player)?;
+            let living = server.living(player.entity())?;
+            let mut stack = event.stack.clone();
+            let next = !game::get_bool_component(&stack, COMPONENT_EXTENDED);
+            game::set_bool_component(&mut stack, COMPONENT_EXTENDED, next);
+            let _ = living.set_hand_item(server, event.hand, Some(stack));
+            let msg = if next {
+                "Trowel now pulls from: Inventory and hotbar"
+            } else {
+                "Trowel now pulls from: Hotbar"
+            };
+            game::tell(server, event.player, msg);
+            return Some(InteractionResult::Success);
+        }
+        let dim = server.dimension().to_owned();
+        let target = rules::trowel_target_pos(event.pos, event.face);
+        let level = server.level(&dim)?;
+        if !game::is_air(server, level, target) {
+            return None;
+        }
+        let extended = game::get_bool_component(event.stack, COMPONENT_EXTENDED);
+        let max_slot = if extended { 36usize } else { 9usize };
+        let entity = server.player(event.player)?.entity();
+        let items = entity.capability(server, &ENTITY_ITEMS, ())?;
+        let limit = items.size(server).min(max_slot);
+        let mut candidates: Vec<(usize, u32, String)> = Vec::new();
+        for slot in 0..limit {
+            let Some(res) = items.resource(server, slot) else {
+                continue;
+            };
+            let count = items.amount(server, slot);
+            if count == 0 {
+                continue;
+            }
+            let item_name = game::item_id(server, res.item());
+            if item_name == "utilitarian:trowel" {
+                continue;
+            }
+            // Only keep items that correspond directly to a registered block state.
+            if server.block_state_id(&item_name).is_some() {
+                candidates.push((slot, count, item_name));
+            }
+        }
+        let weights: Vec<(usize, u32)> = candidates.iter().map(|(s, c, _)| (*s, *c)).collect();
+        let tick = *lock(&self.0.tick_count);
+        let roll = rules::trowel_roll(tick, target, event.player);
+        let chosen_slot = rules::pick_trowel_slot(&weights, roll)?;
+        let block_name = candidates
+            .iter()
+            .find(|(s, _, _)| *s == chosen_slot)
+            .map(|(_, _, name)| name.clone())?;
+        if game::set_block(server, level, target, &block_name) {
+            let _ = game::consume_one_from_slot(server, event.player, chosen_slot);
+            return Some(InteractionResult::Success);
+        }
+        None
+    }
+}
+
 struct SlimeBucketPart(Arc<State>);
 
 #[mod_api::horizon_part]
 impl ItemPart for SlimeBucketPart {
-    fn inventory_tick(&self, _host: &mut dyn ServerHost, _event: &mut InventoryTickEvent<'_>) {
+    fn inventory_tick(&self, host: &mut dyn ServerHost, event: &mut InventoryTickEvent<'_>) {
         let ticks = *lock(&self.0.tick_count);
         if ticks % rules::SLIME_BUCKET_CHECK_INTERVAL != 0 {
             return;
         }
-        // World seed lookup is not yet exposed on ServerHost without world_seed hook cache.
+        let Some(player) = host.acting_player() else {
+            return;
+        };
+        let entity = player.entity();
+        let Some(pos_f) = entity.position(host) else {
+            return;
+        };
+        let dim = host.dimension().to_owned();
+        let Some(level) = host.level(&dim) else {
+            return;
+        };
+        let seed = if let Some(s) = level.seed(host) {
+            *lock(&self.0.world_seed) = s;
+            s
+        } else {
+            *lock(&self.0.world_seed)
+        };
+        let cx = (pos_f[0].floor() as i32).div_euclid(16);
+        let cz = (pos_f[2].floor() as i32).div_euclid(16);
+        let in_slime = rules::is_slime_chunk(seed, cx, cz);
+        let cur = game::get_bool_component(event.stack, COMPONENT_SLIMED);
+        if let Some(next_val) = rules::slime_bucket_update_needed(cur, in_slime) {
+            let mut next = event.stack.clone();
+            game::set_bool_component(&mut next, COMPONENT_SLIMED, next_val);
+            if event.slot >= 0 {
+                let _ = player.set_inventory_slot(host, event.slot as u32, Some(next));
+            } else if event.slot == -106 {
+                if let Some(living) = host.living(entity) {
+                    let _ = living.set_hand_item(host, Hand::Off, Some(next));
+                }
+            }
+        }
     }
 }
 
@@ -441,14 +636,7 @@ impl Hooks for Utilitarian {
         r.item_part(angel_item, AngelBlockItemPart);
 
         let trowel = r.item_key("utilitarian:trowel");
-        r.item_part(
-            trowel,
-            ToggleableItemPart {
-                component: COMPONENT_EXTENDED,
-                on_msg: "Trowel now pulls from: Inventory and hotbar",
-                off_msg: "Trowel now pulls from: Hotbar",
-            },
-        );
+        r.item_part(trowel, TrowelItemPart(s.clone()));
 
         let order = r.item_key("utilitarian:restraining_order");
         r.item_part(
@@ -457,6 +645,7 @@ impl Hooks for Utilitarian {
                 component: COMPONENT_ACTIVE,
                 on_msg: "Restraining Order: active (enforcing no-soliciting radius)",
                 off_msg: "Restraining Order: inactive (draft)",
+                require_sneak: true,
             },
         );
 
@@ -726,10 +915,57 @@ impl Hooks for Utilitarian {
         };
         let stack = event.stack?;
         let item = game::item_id(server, stack.item());
+
+        // 1. Capture a tiny slime (getSize() == 1, NBT Size == 0) into a Slime Bucket.
         if item == "minecraft:bucket" && event.kind == "minecraft:slime" {
+            let ent = event.entity_ref(server)?;
+            let nbt_size = game::entity_nbt_int(server, ent, "Size");
+            if !rules::is_slime_nbt_size_capturable(nbt_size) {
+                return None;
+            }
+            let pos = ent.position(server).unwrap_or([0.0, 64.0, 0.0]);
+            if let Some(player) = server.acting_player() {
+                let uuid = player.uuid();
+                game::shrink_hand_item(server, uuid, event.hand, stack);
+                if !game::give_item(server, uuid, "utilitarian:slime_bucket", 1) {
+                    let bpos = [
+                        pos[0].floor() as i32,
+                        pos[1].floor() as i32,
+                        pos[2].floor() as i32,
+                    ];
+                    game::drop_item_at(server, event.dimension, bpos, "utilitarian:slime_bucket", 1);
+                }
+            }
             let _ = server.kill_mob(event.dimension, event.entity as u32);
             return Some(InteractionResult::Success);
         }
+
+        // 2. Un-Name Tag clears an entity's custom name (consumes 1 tag).
+        if item == "utilitarian:unname_tag" {
+            let ent = event.entity_ref(server)?;
+            let has_name = ent.custom_name(server).ok().flatten().is_some();
+            if !has_name {
+                return None;
+            }
+            let _ = ent.set_custom_name(server, None);
+            let _ = ent.set_custom_name_visible(server, false);
+            if let Some(player) = server.acting_player() {
+                game::shrink_hand_item(server, player.uuid(), event.hand, stack);
+            }
+            return Some(InteractionResult::Success);
+        }
+
+        // 3. Convert a nitwit villager back to unemployed with bookshelf (`#utilitarian:nitwit_convert`).
+        if rules::is_nitwit_convert_item(&item) && event.kind == "minecraft:villager" {
+            let ent = event.entity_ref(server)?;
+            let merchant = server.merchant(ent)?;
+            if merchant.profession(server).as_deref() == Some("minecraft:nitwit") {
+                if merchant.set_profession(server, "minecraft:none") {
+                    return Some(InteractionResult::Success);
+                }
+            }
+        }
+
         None
     }
 
@@ -770,13 +1006,15 @@ impl Hooks for Utilitarian {
             "config" => {
                 let cfg = lock(&self.s.config);
                 format!(
-                    "utilitarian config: snad_height=+{} snad_mult={} drit_dmg={} clock_min={} muffler_range={} banner_chunks={} wind_air={} cursed_earth={}",
+                    "utilitarian config: snad_height=+{} snad_mult={} drit_dmg={} clock_min={} muffler_range={} banner_chunks={} carpet_chunks={} raider_range={} wind_air={} cursed_earth={}",
                     cfg.snad_additional_height,
                     cfg.snad_growth_multiplier,
                     cfg.drit_damage,
                     cfg.redstone_clock_min_frequency,
                     cfg.sound_muffler_block_range,
                     cfg.no_soliciting_banner_chunk_range,
+                    cfg.soliciting_carpet_chunk_range,
+                    cfg.no_raider_block_range,
                     cfg.wind_charge_air_amount,
                     cfg.cursed_earth_enabled,
                 )
@@ -1014,5 +1252,130 @@ mod tests {
         };
         assert_eq!(u.run_mod_command(&mut host, &mut ev2), Flow::Cancel);
         assert!(!lock(&u.s.config).better_sleep_enabled);
+    }
+
+    #[test]
+    fn run_mod_command_config_mufflers_tps_and_slime() {
+        let u = Utilitarian::default();
+        let mut host = FakeHost::new();
+        lock(&u.s.index)
+            .mufflers
+            .insert(("minecraft:overworld".into(), [10, 100, 0]));
+        let src = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+
+        for (lits, args, expect) in [
+            (
+                vec!["utilitarian", "config"],
+                vec![],
+                "raider_range=200",
+            ),
+            (
+                vec!["utilitarian", "mufflers"],
+                vec![],
+                "1 active (range: 8 blocks)",
+            ),
+            (vec!["utilitarian", "tps"], vec![], "redstone signal: 15"),
+            (
+                vec!["utilitarian", "slime"],
+                vec![CommandArgument::new(
+                    "seed".into(),
+                    CommandArgumentValue::String("0".into()),
+                )],
+                "slime chunk (0, 0) seed=0:",
+            ),
+        ] {
+            let cmd = CommandInvocation::new(
+                lits.into_iter().map(String::from).collect(),
+                args,
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ev = RunModCommandEvent {
+                source: &src,
+                command: &cmd,
+                cancelled: false,
+            };
+            assert_eq!(u.run_mod_command(&mut host, &mut ev), Flow::Cancel);
+            assert!(
+                host.commands
+                    .feedback
+                    .iter()
+                    .any(|t| t.plain().contains(expect)),
+                "missing expected feedback '{expect}'"
+            );
+        }
+    }
+
+    #[test]
+    fn trader_llama_and_soliciting_carpet_override_banner() {
+        let u = Utilitarian::default();
+        let mut host = FakeHost::new();
+        {
+            let mut idx = lock(&u.s.index);
+            idx.no_soliciting_banners
+                .insert(("minecraft:overworld".into(), [0, 100, 0]));
+            idx.soliciting_carpets
+                .insert(("minecraft:overworld".into(), [8, 100, 0]), false);
+        }
+        // Normal soliciting carpet overrides banner -> Continue
+        let mut llama = EntityJoinLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 20,
+            kind: "minecraft:trader_llama",
+            pos: [10.0, 100.0, 0.0],
+            loaded_from_disk: false,
+            cancelled: false,
+        };
+        assert_eq!(u.entity_join_level(&mut host, &mut llama), Flow::Continue);
+        assert!(!llama.cancelled);
+
+        // Trapped carpet cancels trader_llama
+        lock(&u.s.index)
+            .soliciting_carpets
+            .insert(("minecraft:overworld".into(), [8, 100, 0]), true);
+        assert_eq!(u.entity_join_level(&mut host, &mut llama), Flow::Cancel);
+        assert!(llama.cancelled);
+    }
+
+    #[test]
+    fn register_commands_includes_slime_subcommand() {
+        let u = Utilitarian::default();
+        let mut host = FakeHost::new();
+        let mut cmds = Vec::new();
+        let mut ev = RegisterCommandsEvent { commands: &mut cmds };
+        u.register_commands(&mut host, &mut ev);
+        assert_eq!(cmds.len(), 8);
+    }
+
+    #[test]
+    fn command_toggle_unknown_feature_reports_error() {
+        let u = Utilitarian::default();
+        let mut host = FakeHost::new();
+        let src = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let cmd = CommandInvocation::new(
+            vec!["utilitarian".into(), "toggle".into()],
+            vec![CommandArgument::new(
+                "feature".into(),
+                CommandArgumentValue::String("not_a_real_feature".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        let mut ev = RunModCommandEvent {
+            source: &src,
+            command: &cmd,
+            cancelled: false,
+        };
+        assert_eq!(u.run_mod_command(&mut host, &mut ev), Flow::Cancel);
+        assert!(
+            host.commands
+                .feedback
+                .iter()
+                .any(|t| t.plain().contains("unknown feature"))
+        );
     }
 }

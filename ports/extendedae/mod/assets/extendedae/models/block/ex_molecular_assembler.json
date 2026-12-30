@@ -1,6 +1,5 @@
 {
   "parent": "minecraft:block/cube_all",
-  "render_type": "cutout",
   "textures": {
     "all": "extendedae:block/ex_molecular_assembler"
   }

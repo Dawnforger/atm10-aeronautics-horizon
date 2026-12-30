@@ -67,22 +67,9 @@ fn place_facing(ctx: &PlacementContext) -> Facing {
     Facing::from_yaw(ctx.yaw)
 }
 
-/// Returns `true` when the block at `pos` has a sturdy top face.
-fn is_face_sturdy(level: &dyn LevelHost, pos: [i32; 3]) -> bool {
-    level
-        .face_sturdy(pos, BlockFace::Up, SupportType::Full)
-        .unwrap_or(false)
-}
-
 /// Step a block position by `(dx, dy, dz)`.
 const fn offset(pos: [i32; 3], dx: i32, dy: i32, dz: i32) -> [i32; 3] {
     [pos[0] + dx, pos[1] + dy, pos[2] + dz]
-}
-
-/// Step a block position horizontally in `dir`.
-const fn step_dir(pos: [i32; 3], dir: Facing) -> [i32; 3] {
-    let (dx, dz) = dir.step_xz();
-    offset(pos, dx, 0, dz)
 }
 
 /// Simple clean-room check for potted plants when `block_in_tag` is unavailable on `LevelHost`.
@@ -349,7 +336,7 @@ impl BlockPart for BlindsPart {
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
         let block_id = level.state_block(event.state)?.to_owned();
-        let facing = place_facing(event.context);
+        let facing = rules::blinds_placement_facing(place_facing(event.context));
         let has_above = is_same_block(level, offset(arr(event.context.pos), 0, 1, 0), &block_id);
         let part = GaragePart::compute(has_above);
         let s1 = level.state_with_property(event.state, "facing", facing.as_str())?;
@@ -426,13 +413,12 @@ impl BlockPart for ShutterPart {
         level: &dyn LevelHost,
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
-        let facing = place_facing(event.context);
+        let look = place_facing(event.context);
+        let facing = rules::shutter_placement_facing(look);
         let pos = arr(event.context.pos);
         let dx = event.context.hit[0] - f64::from(pos[0]);
         let dz = event.context.hit[2] - f64::from(pos[2]);
-        let solid_ccw = is_face_sturdy(level, step_dir(pos, facing.counter_clockwise()));
-        let solid_cw = is_face_sturdy(level, step_dir(pos, facing.clockwise()));
-        let hinge = ShutterHinge::compute(facing, dx, dz, solid_ccw, solid_cw);
+        let hinge = ShutterHinge::compute(look, dx, dz);
         let s1 = level.state_with_property(event.state, "facing", facing.as_str())?;
         let s2 = level.state_with_property(s1, "hinge", hinge.as_str())?;
         Some(Some(s2))
@@ -503,7 +489,7 @@ impl BlockPart for CurtainPart {
         level: &dyn LevelHost,
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
-        let facing = place_facing(event.context);
+        let facing = rules::curtain_placement_facing(place_facing(event.context));
         let next = level.state_with_property(event.state, "facing", facing.as_str())?;
         Some(Some(next))
     }
@@ -530,7 +516,7 @@ impl BlockPart for CurtainPart {
     }
 }
 
-/// Behavior for `CurtainRod`, `OneWayGlass`, `OneWayPane`: sets horizontal `facing` on placement.
+/// Behavior for `OneWayPane`: sets horizontal `facing` (`getHorizontalDirection()`).
 #[derive(Clone, Copy)]
 pub struct HorizontalFacingPart;
 
@@ -541,13 +527,47 @@ impl BlockPart for HorizontalFacingPart {
         level: &dyn LevelHost,
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
-        let facing = place_facing(event.context);
+        let facing = rules::one_way_pane_placement_facing(place_facing(event.context));
         let next = level.state_with_property(event.state, "facing", facing.as_str())?;
         Some(Some(next))
     }
 }
 
-/// Behavior for `ArrowSill`: sets horizontal `facing` and auto-connects vertical `part`.
+/// Behavior for `CurtainRod`: sets opposite horizontal `facing` (`getOpposite()`).
+#[derive(Clone, Copy)]
+pub struct OppositeFacingPart;
+
+#[mod_api::horizon_part]
+impl BlockPart for OppositeFacingPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let facing = rules::curtain_rod_placement_facing(place_facing(event.context));
+        let next = level.state_with_property(event.state, "facing", facing.as_str())?;
+        Some(Some(next))
+    }
+}
+
+/// Behavior for `OneWayGlass`: sets CCW horizontal `facing` (`getCounterClockWise()`).
+#[derive(Clone, Copy)]
+pub struct CounterClockwiseFacingPart;
+
+#[mod_api::horizon_part]
+impl BlockPart for CounterClockwiseFacingPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let facing = rules::one_way_glass_placement_facing(place_facing(event.context));
+        let next = level.state_with_property(event.state, "facing", facing.as_str())?;
+        Some(Some(next))
+    }
+}
+
+/// Behavior for `ArrowSill`: sets CCW `facing` (from `WindowBase`) and auto-connects vertical `part`.
 #[derive(Clone, Copy)]
 pub struct ArrowSillPart;
 
@@ -559,7 +579,7 @@ impl BlockPart for ArrowSillPart {
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
         let block_id = level.state_block(event.state)?.to_owned();
-        let facing = place_facing(event.context);
+        let facing = rules::arrow_slit_placement_facing(place_facing(event.context));
         let pos = arr(event.context.pos);
         let part = WindowPart::compute(
             is_same_block(level, offset(pos, 0, 1, 0), &block_id),
@@ -597,7 +617,7 @@ impl BlockPart for GothicWindowPart {
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
         let block_id = level.state_block(event.state)?.to_owned();
-        let facing = place_facing(event.context);
+        let facing = rules::gothic_placement_facing(place_facing(event.context));
         let pos = arr(event.context.pos);
         let part = WindowPart::compute(
             is_same_block(level, offset(pos, 0, 1, 0), &block_id),
@@ -731,7 +751,7 @@ impl BlockPart for ParapetPart {
         level: &dyn LevelHost,
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
-        let facing = place_facing(event.context).clockwise();
+        let facing = rules::parapet_placement_facing(place_facing(event.context));
         let above_pos = offset(arr(event.context.pos), 0, 1, 0);
         let is_pot = level
             .block_state(above_pos)

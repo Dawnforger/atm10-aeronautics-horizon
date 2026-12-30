@@ -21,5 +21,10 @@
     "waterlogged": {
       "type": "boolean"
     }
+  },
+  "default_state": {
+    "shape": "zo",
+    "turn": "false",
+    "waterlogged": "false"
   }
 }

@@ -3,18 +3,23 @@
   "pkg_id": "crafting_on_a_stick",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 92,
-  "tests_summary": "15/15 logic tests + 11/11 FakeHost SDK tests + content build (9 items, 18 recipes, 1 creative tab, 9 procedural icons/models/selectors, clean-room en_us.json) + cargo-horizon-mod build/check passed (portable, 46413 B, sha256 5bde894c08f7...)",
+  "status": "approved",
+  "parity_pct": 93,
+  "declared_blocks": 0,
+  "declared_items": 9,
+  "texture_score_pct": 100,
+  "texture_ok": true,
+  "tests_summary": "23/23 logic tests + 16/16 FakeHost SDK tests + texture_audit 100% ok=True (blk=0/0 itm=9/9 arr=0) + content build (9 items, 18 recipes, 1 creative tab, 9 procedural icons/handheld_rod models/selectors, blocks.json atlas, clean-room en_us.json) + cargo-horizon-mod build/check passed (portable, 47796 B, sha256 c0669cc37612fa56fc19bb1eaead14a30a6e8352111f209d1684774015933d64), headless 50/50 passed",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/crafting_on_a_stick.hmod",
+  "hmod_sha256": "c0669cc37612fa56fc19bb1eaead14a30a6e8352111f209d1684774015933d64",
   "gaps": [
     "Curios slot integration (`COASCurios`, `data/curios/`) omitted: Horizon 0342a42 has no Curios API and shared `curios` namespace is disallowed.",
     "JEI recipe catalyst integration (`COASJei`) omitted: no JEI API in Horizon 0342a42.",
     "Vanilla creative tab injection (`BuildCreativeModeTabContentsEvent` into `TOOLS_AND_UTILITIES`) unavailable in Horizon 0342a42; uses own creative tab `crafting_on_a_stick:crafting_on_a_stick`.",
     "`Item.canFitInsideContainerItems()` query not exposed on `ServerHost`; `should_store_item_id` blocks self (`crafting_on_a_stick:crafting_table`), shulker boxes, and bundles explicitly.",
     "Client wheel UI uses clean-room round/list geometry without upstream's `PolygonalWheelLayout` 6-tick open tween animation.",
-    "`ARR_USE_JAR`: ships clean-room procedural 16x16 icons, handheld models, and English lang entries (zero upstream assets copied); 18 non-English upstream lang files omitted unless player runs `build_content.py --wire-jar`.",
+    "`ARR_USE_JAR`: ships clean-room procedural 16x16 icons, `handheld_rod` models, `blocks.json` atlas registrations, and English lang entries (zero upstream assets copied); `[[jar]]` layer (`take = [\"assets/crafting_on_a_stick\"]`, exact SHA-512) is wired in `horizon-mod.toml` for local jar assets/translations.",
     "On dedicated servers, `store_items` remains at default `true` because `setting_changed` is a client-only hook."
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "port_id": "polyeng",
+  "verdict": "APPROVED",
+  "parity_pct": 80,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Java Mixin injection into appeng.menu.me.items.CraftingTermMenu, PatternEncodingTermMenu, or MEStorageScreen (replaced with Horizon hooks and /polyeng commands).",
+    "No linked native AE2, AE2WTLib, or Polymorph API crates available yet (detected dynamically via ctx.mods() and coexists non-destructively).",
+    "horizon-mod-api 0342a42 does not expose item_key_id(&ItemKey) on LoopContext or ClientHost, so conflict grid signatures hash ItemKey directly via Fnv1aHasher and tooltips show recipe IDs rather than localized item names.",
+    "Popup row renders at most 9 conflicting recipe buttons simultaneously; indices >= 9 remain accessible via /polyeng list and /polyeng pick <index>."
+  ],
+  "notes": "Verified SHA-512 of polyeng-0.4.1.jar, dist/polyeng.hmod (28,448 B, 13 entries, 6 extracted GUI sprites, LGPLv3.0 UPSTREAM-LICENSE_polyeng + NOTICE preserved), texture_audit 100% ok=True blk=0/0 itm=0/0 arr=0, features=['testing'] dev-only, zero foreign namespaces, and wave_verify.py 29/29 (3.72s, 0 log errors; all 14 feature assertions live: status, select, idempotent select, bogus mode rejection, stonecutting mode persist/restore, list, pick 0/-1, clear/idempotent clear). Adjusted parity 88%->80% to reflect unlinked AE2/AE2WTLib/Polymorph runtime targets and missing item_key_id."
+}

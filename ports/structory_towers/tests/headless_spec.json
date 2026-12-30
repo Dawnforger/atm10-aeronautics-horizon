@@ -13,12 +13,148 @@
       "contains": "Loaded template \"structory_towers:lighthouse\""
     },
     {
+      "action": "assert_block",
+      "x": 3,
+      "y": 70,
+      "z": 5,
+      "contains": "oak_planks"
+    },
+    {
       "action": "command",
-      "cmd": "place template structory_towers:farmer_outpost 40 70 0"
+      "cmd": "place template structory_towers:farmer_outpost 24 70 0"
     },
     {
       "action": "assert_message",
       "contains": "Loaded template \"structory_towers:farmer_outpost\""
+    },
+    {
+      "action": "assert_block",
+      "x": 26,
+      "y": 70,
+      "z": 5,
+      "contains": "oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:small_firetower -24 70 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:small_firetower\""
+    },
+    {
+      "action": "assert_block",
+      "x": -20,
+      "y": 70,
+      "z": 4,
+      "contains": "cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:ocean_pillar 0 70 24"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:ocean_pillar\""
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 70,
+      "z": 27,
+      "contains": "sand"
+    },
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:fortress_tower 0 70 -24"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:fortress_tower\""
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 70,
+      "z": -21,
+      "contains": "netherrack"
+    },
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:end_tower_1 24 70 24"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:end_tower_1\""
+    },
+    {
+      "action": "assert_block",
+      "x": 29,
+      "y": 70,
+      "z": 29,
+      "contains": "end_stone"
+    },
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:wizard_tower -24 70 -24"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:wizard_tower\""
+    },
+    {
+      "action": "assert_block",
+      "x": -20,
+      "y": 70,
+      "z": -17,
+      "contains": "magenta_terracotta"
+    },
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:warped_outpost -24 70 24"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:warped_outpost\""
+    },
+    {
+      "action": "assert_block",
+      "x": -19,
+      "y": 82,
+      "z": 29,
+      "contains": "polished_blackstone_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:basic/forager_basic"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:basic/nomad_basic"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:basic/ocean_pillar_basic"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:basic/small_firetower_basic"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
     },
     {
       "action": "command",
@@ -30,7 +166,27 @@
     },
     {
       "action": "command",
-      "cmd": "loot give @s loot structory_towers:basic/forager_basic"
+      "cmd": "loot give @s loot structory_towers:horse_equipment"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:potions"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Uncraftable Potion"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:potions/bad_omen"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Uncraftable Potion"
     },
     {
       "action": "command",
@@ -38,7 +194,31 @@
     },
     {
       "action": "assert_message",
-      "contains": "Potion"
+      "contains": "Splash Uncraftable Potion"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:potions/death"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Uncraftable Potion"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:potions/eternal_glowing"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Splash Uncraftable Potion"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:potions/heroism"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Uncraftable Potion"
     },
     {
       "action": "command",
@@ -61,6 +241,11 @@
     "failed to load mod.*structory_towers",
     "panicked at.*structory_towers",
     "panicked at",
-    "not read: the world generator does not read this file"
+    "not read: the world generator does not read this file",
+    "invalid data file data/structory_towers/worldgen/",
+    "invalid data file data/structory_towers/structure/",
+    "invalid data file data/structory_towers/tags/",
+    "invalid data file data/structory_towers/function/",
+    "invalid data file data/structory_towers/loot_table/(basic/(forager|nomad|ocean_pillar|small_firetower)_basic|top/ocean_pillar_top|horse_equipment|potions)"
   ]
 }

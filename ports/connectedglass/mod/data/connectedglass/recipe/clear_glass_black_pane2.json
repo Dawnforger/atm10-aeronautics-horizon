@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": "connectedglass:clear_glass_pane",
-    "B": "#c:dyes/black"
+    "B": "minecraft:black_dye"
   },
   "result": {
     "id": "connectedglass:clear_glass_black_pane",

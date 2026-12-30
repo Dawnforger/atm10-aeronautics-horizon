@@ -166,10 +166,10 @@ pub fn evaluate_grave_access(
     owner_uuid: u128,
     owner_name: &str,
 ) -> AccessDecision {
-    if permission_level >= OP_PERMISSION_LEVEL {
-        AccessDecision::OpBypass
-    } else if actor_uuid == owner_uuid {
+    if actor_uuid == owner_uuid {
         AccessDecision::Owner
+    } else if permission_level >= OP_PERMISSION_LEVEL {
+        AccessDecision::OpBypass
     } else {
         AccessDecision::Denied {
             owner_name: owner_name.to_owned(),
@@ -195,6 +195,14 @@ pub fn clamp_grave_y(y: i32, min_y: i32, max_y: i32) -> i32 {
     let lo = min_y + 1;
     let hi = max_y - 1;
     if lo > hi { min_y } else { y.clamp(lo, hi) }
+}
+
+/// Remove any positions matching `is_grave` from an explosion's affected block list.
+pub fn filter_non_grave_positions(
+    blocks: &mut Vec<[i32; 3]>,
+    mut is_grave: impl FnMut([i32; 3]) -> bool,
+) {
+    blocks.retain(|&pos| !is_grave(pos));
 }
 
 /// Squared Euclidean distance between two block positions.
@@ -689,6 +697,35 @@ pub fn parse_uuid_str(raw: &str) -> Option<u128> {
 /// Format coordinates `[x, y, z]` matching Minecraft's `chat.coordinates`.
 pub fn format_coords(pos: [i32; 3]) -> String {
     format!("[{}, {}, {}]", pos[0], pos[1], pos[2])
+}
+
+/// Suggest-command string for teleporting to a grave location (matching upstream `lambda$onLivingDeath$0`).
+pub fn teleport_command(dimension: &str, pos: [i32; 3]) -> String {
+    format!(
+        "/execute in {dimension} run tp @s {} {} {}",
+        pos[0], pos[1], pos[2]
+    )
+}
+
+/// Suggest-command string for highlighting the latest grave.
+pub fn highlight_latest_command() -> &'static str {
+    "/epitaphs highlight latest"
+}
+
+/// Suggest-command string for recovering a backup from `/epitaphs files`.
+pub fn recover_command(is_uuid: bool, target: &str, timestamp_ms: i64) -> String {
+    let kind = if is_uuid { "uuid" } else { "player" };
+    format!("/epitaphs recover {kind} {target} {timestamp_ms}")
+}
+
+/// `message.epitaphs.autofill_command`
+pub fn msg_autofill_command() -> &'static str {
+    "Autofill command"
+}
+
+/// `message.epitaphs.copy_to_clipboard`
+pub fn msg_copy_to_clipboard() -> &'static str {
+    "Copy to clipboard"
 }
 
 /// `message.epitaphs.grave_created`

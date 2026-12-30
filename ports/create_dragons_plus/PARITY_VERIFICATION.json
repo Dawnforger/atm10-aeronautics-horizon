@@ -1,0 +1,20 @@
+{
+  "port_id": "create_dragons_plus",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Create runtime mixins (Encased Fan AirCurrentMixin, OpenEndedPipeMixin, MechanicalMixerBlockEntityMixin, FluidFillingBehaviourMixin, PotionMixingRecipesMixin, ContraptionMixin) require Create ported and exposing extension hooks",
+    "4 cross-namespace tag files (data/create/tags/*, data/sable/tags/*) omitted because listing create/sable in horizon-mod.toml namespaces collides with those mods under Horizon's namespace fence",
+    "Fragile Fluid Tank Dragon's Breath burst currently places Dragon's Breath world fluid on player break (water/lava placement and TNT-style explosive fluid blast with exact upstream lerp(fullness, 1.0, 4.0) power are live); entity AoE harm burst needs living-in-box query hook, and non-player/physics sub-level impacts require Sable",
+    "Dragon's Breath fluid entity damage (Instant Damage II every 5 ticks) and dye-fluid contact coloring (10-tick cooldown) are implemented & tested in rules.rs; not yet wired to per-entity tick hook",
+    "Optional addon/compat integrations omitted standalone: Dye Depot (16 dyes), Dyenamics (18 dyes), Arts & Crafts (1 dye), Create: Garnished, Create: DnDesires, Aether, JEI categories, and Ponder scenes",
+    "Blaze Upgrade Smithing Template crafting duplication works, while Create Blaze Burner smithing-upgrade block entities depend on Create's Blaze Burner",
+    "5 model files referencing create: textures/parents were patched to vanilla fallbacks (copper_block, tinted_glass, iron_block, item/generated) for standalone visual integrity",
+    "38 Create-dependent recipes/advancements and 2 Aeronautics-dependent recipes/advancements are gated in inline mod/src/optional_data.rs via Hooks::data_pack_files so standalone loads have zero skipped-serializer warnings"
+  ],
+  "notes": "PERMISSIVE_EXTRACT (LGPL-3.0-or-later, LICENSE+NOTICE bundled). Verified dist/create_dragons_plus.hmod (216,002 B, 333 entries, SHA-256 221d56cf0572aee0..., 4 declared blocks, 3 standalone items, 17 world fluids/buckets, texture_audit 100% ok=True, STATIC_OK #292). Live wave_verify.py passed 33/33 steps in 8.99s with 0 log_errors: info/config/recipes freezing/process freezing+ending/color/dyes, 4 setblocks, 4/4 loot give mine (Fluid Hatch, Cauldron, Fragile Fluid Tank, Levitite Fragile Fluid Tank), 5 gives. Visual check PASS 4/4 (create_dragons_plus_blocks.png): crisp copper fluid_hatch, pink dragon_breath_cauldron, gold fragile_fluid_tank, teal levitite_fragile_fluid_tank, 0 texture warnings."
+}

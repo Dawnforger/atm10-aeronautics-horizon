@@ -1,6 +1,6 @@
 {
   "mod_id": "fireproofboats",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e50b29b33f0f/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cfee02238387/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,17 +8,17 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":25,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='items=4' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true']"
+      "detail": "needle='items=4' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     },
     {
       "step": "2:command",
@@ -28,60 +28,205 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='fireproofboats:crimson_boat' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true']"
+      "detail": "needle='fireproofboats:crimson_boat' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true\"],\"ok\":true}"
+      "detail": "needle='fireproofboats:crimson_chest_boat' matched=True seen=['[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='fireproof=true' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true']"
+      "detail": "needle='fireproofboats:warped_boat' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false\"],\"ok\":true}"
+      "detail": "needle='fireproofboats:warped_chest_boat' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='fireproof=false' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true']"
+      "detail": "{\"chat\":[\"[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true\"],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.fireproofboats.crimson_boat] to Player93151\"],\"ok\":true}"
+      "detail": "needle='crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0' matched=True seen=['[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     },
     {
       "step": "9:command",
       "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0' matched=True seen=['[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] bamboo (minecraft:bamboo_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='bamboo (minecraft:bamboo_planks) -> fireproof=false, burn_odds=20' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] Warped Chest Boat (fireproofboats:warped_chest_boat) -> fireproof=true, burn_odds=0, can_boat_in_lava=true\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Warped Chest Boat (fireproofboats:warped_chest_boat) -> fireproof=true' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] config change_lava_render_type=true (file: config/fireproofboats-client.toml; note: Horizon 0342a42 has no client fluid render-layer hook)\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='fireproofboats-client.toml' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] Set change_lava_render_type=false (runtime only; edit config/fireproofboats-client.toml for persistence; fluid render-layer override pending Horizon API)\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Set change_lava_render_type=false' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=false\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='change_lava_render_type=false' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] Set change_lava_render_type=true (runtime only; edit config/fireproofboats-client.toml for persistence; fluid render-layer override pending Horizon API)\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Set change_lava_render_type=true' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.fireproofboats.crimson_boat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_inventory",
+      "ok": true,
+      "detail": "fireproofboats:crimson_boat count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"firepr"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.fireproofboats.crimson_chest_boat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_inventory",
+      "ok": true,
+      "detail": "fireproofboats:crimson_chest_boat count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"firepr"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.fireproofboats.warped_boat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_inventory",
+      "ok": true,
+      "detail": "fireproofboats:warped_boat count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"firepr"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [item.fireproofboats.warped_chest_boat] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "10:command",
+      "step": "32:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"[FireproofBoats] Spawned Crimson Boat (entity #5) at 0.5, 69.1, 0.5\"],\"ok\":true}"
+      "detail": "fireproofboats:warped_chest_boat count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"firepr"
     },
     {
-      "step": "11:assert_message",
+      "step": "33:command",
       "ok": true,
-      "detail": "needle='Spawned Crimson Boat' matched=True seen=['Gave 1 [item.fireproofboats.crimson_boat] to Player93151', '[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true']"
+      "detail": "{\"chat\":[\"[FireproofBoats] Spawned Crimson Boat (entity #6) at 0.5, 69.1, 0.5\"],\"ok\":true}"
     },
     {
-      "step": "12:command",
+      "step": "34:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=2 | items=4 | change_lava_render_type=true\"],\"ok\":true}"
+      "detail": "needle='Spawned Crimson Boat' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     },
     {
-      "step": "13:assert_message",
+      "step": "35:command",
       "ok": true,
-      "detail": "needle='tracked_boats=1' matched=True seen=['Gave 1 [item.fireproofboats.crimson_boat] to Player93151', '[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=1 | items=4 | change_lava_render_type=true']"
+      "detail": "{\"chat\":[\"[FireproofBoats] Spawned Crimson Chest Boat (entity #7) at 0.5, 69.1, 0.5\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='Spawned Crimson Chest Boat' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] Spawned Warped Boat (entity #8) at 0.5, 69.1, 0.5\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='Spawned Warped Boat' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] Spawned Warped Chest Boat (entity #9) at 0.5, 69.1, 0.5\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='Spawned Warped Chest Boat' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FireproofBoats] Unknown fireproof boat wood 'oak'. Use 'crimson' or 'warped'.\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='Unknown fireproof boat wood' matched=True seen=['[FireproofBoats] oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20, can_boat_in_lava=false', '[FireproofBoats] warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0, can_boat_in_lava=true', '[FireproofBoats] Items: Crimson Boat (fireproofboats:crimson_boat), Crimson Chest Boat (fireproofboats:crimson_chest_boat), Warped Boat (fireproofboats:warped_boat), Warped Chest Boat (fireproofboats:warped_chest_boat)', '[FireproofBoats] v0.1.0-alpha.1 (upstream 1.21.1-1.0.4) | tracked_boats=0 | items=4 | change_lava_render_type=true']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/pine.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:pine_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:pine_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:pine_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/rainbow_eucalyptus.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/redwood.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/silver_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/skyris.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:green_apple\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/spirit.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_mangrove.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/willow.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:willow_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:willow_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:willow_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/witch_hazel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yucca.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_fruit\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/zelkova.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/aspen.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:aspen_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:aspen_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:aspen_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/baobab.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:baobab_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:baobab_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:baobab_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/blooming_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/chestnut.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/ebony.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:ebony_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:ebony_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:ebony_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fan_palm_sprout.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_sprout; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fir.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fir_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fir_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fir_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/larch.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:larch_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:larch_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:larch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_oak.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_leaves\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: a native mod's command was left out: `cobblegen tickrate <ticks:int>`: unknown kind `int`\nHorizon: a native mod's command was left out: `cobblegen inspect <x:int> <y:int> <z:int>`: unknown kind `int`\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: network recipes key: mods=4c4bbb features=b8acb3 packs=d5dfec resources=a7ea74 defaults=249a58 recipes=a1e61e\nHorizon: the network recipes are built (1281 pack files, inert packs: false)\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 8.12
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/32c96e8f61cb5b01\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.25s\nload pack tables: 2.34s\nload items: 2.48s\nHorizon: resources loaded in 2.5s; 37840 block states, 1690 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-fireproofboats-73030-83567.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=862f99 features=295b9b packs=677866 resources=fd0a75 defaults=6a193f recipes=b3dcdd\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 682.646195ms\nHorizon: live features ready in 743.081347ms\nHorizon: network recipes key: mods=4e9129 features=054574 packs=2cfadf resources=fe1e7d defaults=9634b1 recipes=0e2a46\nHorizon: the network recipes are built (4 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.45
 }

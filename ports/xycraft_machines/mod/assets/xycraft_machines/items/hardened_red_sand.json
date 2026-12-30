@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/hardened_red_sand"
+    "model": "xycraft_machines:block/hardened_red_sand"
   }
 }

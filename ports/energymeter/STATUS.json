@@ -3,9 +3,9 @@
   "pkg_id": "energymeter",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 70,
-  "tests_summary": "16 logic tests passed; 5 FakeHost SDK tests passed; cargo-horizon-mod build+check passed (37452 bytes, portable)",
+  "status": "approved",
+  "parity_pct": 76,
+  "tests_summary": "22 logic + 8 FakeHost SDK + texture_audit ok=True tex=100% (blk=2/2 itm=2/2 arr=0) + wave_verify 37/37 (8.68s, 0 log_errors) + visual PASS 2/2 (energymeter_fronts.png); cargo-horizon-mod build+check passed (40358 bytes, portable)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/energymeter.hmod",
   "gaps": [
@@ -13,6 +13,7 @@
     "Custom 3-tab animated GUI screens (MeterScreen / MonitorScreen) and front digital display BlockEntityRenderer are deferred; right-click displays live status and /energymeter configures all settings",
     "Optional ComputerCraft peripheral (MeterPeripheral) and GuideME book are absent (no Horizon ports yet); all 11 MeterPeripheral.getData() fields are exposed via rules::MeterSnapshot and /energymeter status",
     "Upstream WidgetTooltipMixin is not applicable without vanilla widget screens",
-    "ARR_USE_JAR: upstream textures/models/blockstates/lang are wired via [[jar]] (take = [\"assets/energymeter\"], client-only layer); zero upstream ARR bytes bundled in .hmod"
+    "Monitor blockstate omits upstream horizontal/vertical controller-offset properties (using controller bool + multiblock_type + BE width/height NBT instead); blockstate variants match assets/energymeter/blockstates/monitor.json (bottom,facing,multiblock_type)",
+    "ARR_USE_JAR: upstream textures/models/blockstates/lang are wired via [[jar]] (take = [\"assets/energymeter\"], client-only layer) plus clean-room assets/minecraft/atlases/blocks.json (32 block textures); zero upstream ARR bytes bundled in .hmod"
   ]
 }

@@ -16,7 +16,7 @@ use rules::{MAX_DELETED_ITEMS, TrashCanKind, TrashCanState};
 /// Commands registered by this mod.
 /// Note: `<pos:block_pos>`, `<slot:integer>`, `<limit:integer>`, `<index:integer>`, and `<item:id>`/`<fluid:id>`
 /// follow Horizon's command parser rules.
-const COMMANDS: [&str; 13] = [
+const COMMANDS: [&str; 14] = [
     "trashcans status",
     "trashcans info <pos:block_pos>",
     "trashcans void <pos:block_pos>",
@@ -27,6 +27,7 @@ const COMMANDS: [&str; 13] = [
     "trashcans filter_fluid_clear <pos:block_pos> <slot:integer>",
     "trashcans filter_fluid_mode <pos:block_pos>",
     "trashcans energy_limit <pos:block_pos> <limit:integer>",
+    "trashcans energy_step <pos:block_pos> <delta:integer>",
     "trashcans energy_toggle <pos:block_pos>",
     "trashcans deleted <pos:block_pos>",
     "trashcans restore <pos:block_pos> <index:integer>",
@@ -89,10 +90,9 @@ impl BlockPart for TrashCanPart {
 
 #[mod_api::horizon_part]
 impl BlockEntityPart for TrashCanPart {
-    fn block_entity_ticks(&self, _host: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) {
-        if self.0.ticks_server() {
-            event.ticks = true;
-        }
+    fn block_entity_ticks(&self, _host: &dyn Host, _event: &mut BlockEntityTicksEvent<'_>) {
+        // Held fluid/energy container GUI slots are not backed by a vanilla screen in this port
+        // (API gap documented in STATUS.json); leave server ticking disabled to avoid no-op ticks.
     }
 
     fn block_entity_tick(
@@ -582,6 +582,25 @@ fn run_command(
             game::save_entity_state(host, entity, &state);
             format!("Energy transfer limit set to Max {} FE/t (Limited).", clamped)
         }
+        ["trashcans", "energy_step"] => {
+            let (_, _, entity, _, mut state) = match resolve_trash_can(&*host, command) {
+                Ok(ok) => ok,
+                Err(e) => return Some(e),
+            };
+            if !state.kind.handles_energy() {
+                return Some(format!("{} does not handle energy.", state.kind.display_name()));
+            }
+            let Some(delta) = arg_int(command, "delta") else {
+                return Some("Missing delta integer.".to_owned());
+            };
+            let next = match state.energy.adjust_limit(delta) {
+                Ok(v) => v,
+                Err(err) => return Some(err.to_owned()),
+            };
+            game::save_entity_state(host, entity, &state);
+            let mode = if state.energy.limited { "Limited" } else { "Unlimited" };
+            format!("Energy transfer limit adjusted to Max {} FE/t ({}).", next, mode)
+        }
         ["trashcans", "energy_toggle"] => {
             let (_, _, entity, _, mut state) = match resolve_trash_can(&*host, command) {
                 Ok(ok) => ok,
@@ -620,10 +639,11 @@ fn run_command(
             };
             let given = game::give_item(host, uuid, &entry.item_id, entry.count);
             if given < entry.count {
-                // Put the un-given remainder back at the head so nothing is lost.
+                // Put the un-given remainder back at its original index so ordering is preserved.
                 let mut remainder = entry.clone();
                 remainder.count -= given;
-                state.deleted_items.insert(0, remainder);
+                let insert_at = index.min(state.deleted_items.len());
+                state.deleted_items.insert(insert_at, remainder);
                 state.deleted_items.truncate(MAX_DELETED_ITEMS);
             }
             game::save_entity_state(host, entity, &state);
@@ -676,7 +696,7 @@ mod tests {
                 )
                 .unwrap();
             host.registries
-                .resolve_fluids(["minecraft:water", "minecraft:lava"])
+                .resolve_fluids(["minecraft:water", "minecraft:lava", "mekanism:nuclear_waste"])
                 .unwrap();
             f(&mut host)
         })
@@ -890,6 +910,249 @@ mod tests {
             let saved = game::load_entity_state(&*h, entity, TrashCanKind::Energy);
             assert!(saved.energy.limited);
             assert_eq!(saved.energy.limit, 2500);
+        });
+    }
+
+    #[test]
+    fn filter_item_commands_persist_toggle_clear_and_validate() {
+        with_trashcans(|host| {
+            let item_pos = [11, 100, 10];
+            let energy_pos = [12, 100, 10];
+            host.level.block_entity(item_pos).of_type(rules::BLOCK_ITEM);
+            host.level.block_entity(energy_pos).of_type(rules::BLOCK_ENERGY);
+            let h: &mut dyn ServerHost = host;
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let set_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "filter_item".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(item_pos)),
+                    CommandArgument::new("slot".into(), CommandArgumentValue::Integer(2)),
+                    CommandArgument::new("item".into(), CommandArgumentValue::Id(Identifier::parse("minecraft:diamond_block").unwrap())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &set_inv).unwrap().contains("minecraft:diamond_block"));
+
+            let mode_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "filter_item_mode".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(item_pos))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &mode_inv).unwrap().contains("Whitelist"));
+
+            let clear_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "filter_item_clear".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(item_pos)),
+                    CommandArgument::new("slot".into(), CommandArgumentValue::Integer(2)),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &clear_inv).unwrap().contains("Cleared item filter slot 2"));
+
+            // Reject item filter command on energy trash can.
+            let bad_kind = CommandInvocation::new(
+                vec!["trashcans".into(), "filter_item_mode".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(energy_pos))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &bad_kind).unwrap().contains("no item filter"));
+
+            let level = h.level("minecraft:overworld").unwrap();
+            let entity = h.block_entity(level, item_pos).unwrap();
+            let saved = game::load_entity_state(&*h, entity, TrashCanKind::Item);
+            assert!(saved.item_filter.whitelist);
+            assert_eq!(saved.item_filter.get_slot(2), None);
+        });
+    }
+
+    #[test]
+    fn liquid_filter_commands_and_radioactive_fluid_guard() {
+        with_trashcans(|host| {
+            let pos = [13, 100, 10];
+            host.level.block_entity(pos).of_type(rules::BLOCK_LIQUID);
+            let h: &mut dyn ServerHost = host;
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let set_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "filter_fluid".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new("slot".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("fluid".into(), CommandArgumentValue::Id(Identifier::parse("minecraft:lava").unwrap())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &set_inv).unwrap().contains("minecraft:lava"));
+
+            let mode_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "filter_fluid_mode".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &mode_inv).unwrap().contains("Whitelist"));
+
+            let clear_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "filter_fluid_clear".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new("slot".into(), CommandArgumentValue::Integer(0)),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &clear_inv).unwrap().contains("Cleared fluid filter slot 0"));
+
+            // Even if allowed by filter, radioactive waste is blocked by default config.
+            let level = h.level("minecraft:overworld").unwrap();
+            let cap = level.capability(h, &FLUIDS, pos, None).unwrap();
+            let waste = FluidResource::of(&FluidStack::new(h.fluid_key("mekanism:nuclear_waste").unwrap(), 1000));
+            assert!(!cap.is_valid(h, 0, &waste));
+        });
+    }
+
+    #[test]
+    fn energy_step_and_toggle_commands_work_and_validate() {
+        with_trashcans(|host| {
+            let pos = [14, 100, 10];
+            host.level.block_entity(pos).of_type(rules::BLOCK_ENERGY);
+            let h: &mut dyn ServerHost = host;
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let step_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "energy_step".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new("delta".into(), CommandArgumentValue::Integer(500)),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &step_inv).unwrap().contains("10500 FE/t"));
+
+            let bad_step = CommandInvocation::new(
+                vec!["trashcans".into(), "energy_step".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new("delta".into(), CommandArgumentValue::Integer(0)),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &bad_step).unwrap().contains("1..=100000"));
+
+            let toggle_inv = CommandInvocation::new(
+                vec!["trashcans".into(), "energy_toggle".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &toggle_inv).unwrap().contains("Limited"));
+            assert!(run_command(h, &source, &toggle_inv).unwrap().contains("Unlimited"));
+
+            let level = h.level("minecraft:overworld").unwrap();
+            let entity = h.block_entity(level, pos).unwrap();
+            let saved = game::load_entity_state(&*h, entity, TrashCanKind::Energy);
+            assert!(!saved.energy.limited);
+            assert_eq!(saved.energy.limit, 10_500);
+        });
+    }
+
+    #[test]
+    fn ultimate_trash_can_voids_all_three_with_independent_filters() {
+        with_trashcans(|host| {
+            let pos = [15, 100, 10];
+            host.level.block_entity(pos).of_type(rules::BLOCK_ULTIMATE);
+            let h: &mut dyn ServerHost = host;
+            let level = h.level("minecraft:overworld").unwrap();
+            let entity = h.block_entity(level, pos).unwrap();
+            let mut state = TrashCanState::new(TrashCanKind::Ultimate);
+            state.item_filter.set_slot(0, Some("minecraft:diamond_block".to_owned())).unwrap();
+            state.fluid_filter.set_slot(0, Some("minecraft:lava".to_owned())).unwrap();
+            state.energy.set_limit(800);
+            state.energy.limited = true;
+            game::save_entity_state(h, entity, &state);
+
+            let items = level.capability(h, &ITEMS, pos, None).unwrap();
+            let fluids = level.capability(h, &FLUIDS, pos, None).unwrap();
+            let energy = level.capability(h, &ENERGY, pos, None).unwrap();
+
+            let cobble = ItemResource::of(&ItemStack::of(h.item_key(&Identifier::parse("minecraft:cobblestone").unwrap()).unwrap()));
+            let diamond = ItemResource::of(&ItemStack::of(h.item_key(&Identifier::parse("minecraft:diamond_block").unwrap()).unwrap()));
+            let water = FluidResource::of(&FluidStack::new(h.fluid_key("minecraft:water").unwrap(), 1000));
+            let lava = FluidResource::of(&FluidStack::new(h.fluid_key("minecraft:lava").unwrap(), 1000));
+
+            let (i_ok, i_bad, f_ok, f_bad, e_ok) = h
+                .transaction(|h, tx| {
+                    Ok::<_, ()>((
+                        items.insert(h, tx, 0, &cobble, 10),
+                        items.insert(h, tx, 0, &diamond, 5),
+                        fluids.insert(h, tx, 0, &water, 1500),
+                        fluids.insert(h, tx, 0, &lava, 500),
+                        energy.insert(h, tx, 5000),
+                    ))
+                })
+                .unwrap();
+
+            assert_eq!((i_ok, i_bad, f_ok, f_bad, e_ok), (10, 0, 1500, 0, 800));
+            let updated = game::load_entity_state(&*h, entity, TrashCanKind::Ultimate);
+            assert_eq!(updated.items_voided, 10);
+            assert_eq!(updated.fluids_voided_mb, 1500);
+            assert_eq!(updated.energy_voided_fe, 800);
+        });
+    }
+
+    #[test]
+    fn deleted_and_restore_commands_handle_empty_and_non_item_cans() {
+        with_trashcans(|host| {
+            let item_pos = [16, 100, 10];
+            let energy_pos = [17, 100, 10];
+            host.level.block_entity(item_pos).of_type(rules::BLOCK_ITEM);
+            host.level.block_entity(energy_pos).of_type(rules::BLOCK_ENERGY);
+            let h: &mut dyn ServerHost = host;
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let empty_deleted = CommandInvocation::new(
+                vec!["trashcans".into(), "deleted".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(item_pos))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &empty_deleted).unwrap().contains("(empty)"));
+
+            let energy_deleted = CommandInvocation::new(
+                vec!["trashcans".into(), "deleted".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(energy_pos))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &energy_deleted).unwrap().contains("does not handle items"));
+
+            let restore_console = CommandInvocation::new(
+                vec!["trashcans".into(), "restore".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(item_pos)),
+                    CommandArgument::new("index".into(), CommandArgumentValue::Integer(0)),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(h, &source, &restore_console).unwrap().contains("Only a player"));
         });
     }
 }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/constantan"
-    }
+    "#c:ingots/constantan"
   ],
   "result": {
     "id": "alltheores:constantan_nugget",

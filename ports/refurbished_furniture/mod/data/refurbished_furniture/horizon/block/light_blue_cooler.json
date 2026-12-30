@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:barrel",
+  "template": "minecraft:white_concrete",
   "item": true,
   "properties": {
     "hardness": 1.5,
@@ -8,5 +8,23 @@
     "requires_tool": false,
     "occludes": false,
     "light": 0
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    "open": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "open": "false"
   }
 }

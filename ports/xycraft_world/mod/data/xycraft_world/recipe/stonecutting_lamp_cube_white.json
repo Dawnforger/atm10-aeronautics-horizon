@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "xycraft_world:lamp_lantern_white",
+  "result": {
+    "id": "xycraft_world:lamp_cube_white",
+    "count": 1
+  }
+}

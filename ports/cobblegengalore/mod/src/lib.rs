@@ -30,6 +30,8 @@ pub struct State {
     dirty: Mutex<HashSet<[i32; 3]>>,
     /// Cached merged recipe list keyed by datapack recipe table pointers.
     recipes: Mutex<(Vec<usize>, Arc<[rules::BlockGenRecipe]>)>,
+    /// Per-instance registry ID cache (isolated across tests and safe on dynamic hosts).
+    names: Mutex<game::RegistryCache>,
 }
 
 impl Default for State {
@@ -38,6 +40,7 @@ impl Default for State {
             tick_rate: AtomicU64::new(rules::DEFAULT_TICK_RATE),
             dirty: Mutex::new(HashSet::new()),
             recipes: Mutex::new((Vec::new(), Arc::from(rules::builtin_recipes()))),
+            names: Mutex::new(game::RegistryCache::default()),
         }
     }
 }
@@ -57,6 +60,34 @@ impl State {
 
     fn set_tick_rate(&self, rate: u64) {
         self.tick_rate.store(rate.min(rules::MAX_TICK_RATE), Ordering::Relaxed);
+    }
+
+    fn item_key(&self, host: &dyn Host, item_id: &str) -> Option<ItemKey> {
+        game::lock(&self.names).item_key(host, item_id)
+    }
+
+    fn item_name(&self, host: &dyn Host, item: ItemKey) -> String {
+        game::lock(&self.names).item_name(host, item)
+    }
+
+    fn block_name(&self, host: &dyn Host, block: BlockKey) -> String {
+        game::lock(&self.names).block_name(host, block)
+    }
+
+    fn item_max_stack(&self, host: &dyn ServerHost, item_id: &str) -> u32 {
+        self.item_key(host, item_id)
+            .and_then(|key| host.max_stack_size(key))
+            .unwrap_or(rules::MAX_BUFFER_STACK)
+    }
+
+    fn read_buffer(&self, host: &dyn Host, stack: &Option<ItemStack>) -> rules::BufferState {
+        match stack {
+            Some(s) if s.count() > 0 => rules::BufferState {
+                item: Some(self.item_name(host, s.item())),
+                count: s.count(),
+            },
+            _ => rules::BufferState::default(),
+        }
     }
 
     fn recipes(&self, host: &dyn Host) -> Arc<[rules::BlockGenRecipe]> {
@@ -83,15 +114,15 @@ impl State {
         level: LevelRef,
         pos: [i32; 3],
     ) -> Option<(rules::BlockGenRecipe, rules::HorizontalAxis, bool)> {
-        let north = game::state_id_at(host, level, [pos[0], pos[1], pos[2] - 1], Direction::South);
-        let south = game::state_id_at(host, level, [pos[0], pos[1], pos[2] + 1], Direction::North);
-        let east = game::state_id_at(host, level, [pos[0] + 1, pos[1], pos[2]], Direction::West);
-        let west = game::state_id_at(host, level, [pos[0] - 1, pos[1], pos[2]], Direction::East);
-        let down = game::state_id_at(host, level, [pos[0], pos[1] - 1, pos[2]], Direction::Up);
+        let north = game::state_id_at(host, &self.names, level, [pos[0], pos[1], pos[2] - 1], Direction::South);
+        let south = game::state_id_at(host, &self.names, level, [pos[0], pos[1], pos[2] + 1], Direction::North);
+        let east = game::state_id_at(host, &self.names, level, [pos[0] + 1, pos[1], pos[2]], Direction::West);
+        let west = game::state_id_at(host, &self.names, level, [pos[0] - 1, pos[1], pos[2]], Direction::East);
+        let down = game::state_id_at(host, &self.names, level, [pos[0], pos[1] - 1, pos[2]], Direction::Up);
         let recipes = self.recipes(&*host);
         let matched = rules::select_neighbor_recipe(&recipes, &north, &south, &east, &west, &down)?;
         // Skip cross-mod recipes whose result item isn't registered in this Horizon instance.
-        if game::item_key(&*host, &matched.recipe.result_item).is_none() {
+        if self.item_key(&*host, &matched.recipe.result_item).is_none() {
             return None;
         }
         Some((matched.recipe.clone(), matched.axis, matched.first_is_left))
@@ -115,13 +146,16 @@ impl State {
         let tick_count = game::nbt_long(&entity.nbt, "ticks").unwrap_or(0).max(0) as u64 + 1;
         entity.nbt.insert("ticks".into(), Tag::Long(tick_count as i64));
 
-        // Ensure cached recipe ID is synced if neighbors changed or entity just loaded.
+        // Ensure cached recipe ID is synced if neighbors changed, entity just loaded, or idle recheck fires.
+        let tick_rate = self.current_tick_rate();
         let active_recipe_id = game::nbt_string(&entity.nbt, "recipe");
         let dirty = self.take_dirty(pos) || tick_count == 1;
-        let decision = rules::decide_tick(tick_count, self.current_tick_rate(), active_recipe_id.is_some());
+        let idle_recheck = active_recipe_id.is_none() && tick_count % rules::RECHECK_INTERVAL_TICKS == 0;
 
+        let mut did_refresh = false;
         let mut matched_now = None;
-        if dirty || decision.recheck_idle {
+        if dirty || idle_recheck {
+            did_refresh = true;
             matched_now = self.refresh_recipe(host, level, pos);
             let new_id = matched_now.as_ref().map(|(r, _, _)| r.id.clone());
             if new_id != active_recipe_id {
@@ -136,14 +170,25 @@ impl State {
             }
         }
 
+        let has_recipe = if did_refresh {
+            matched_now.is_some()
+        } else {
+            active_recipe_id.is_some()
+        };
+        let decision = rules::decide_tick(tick_count, tick_rate, has_recipe);
+
         // Produce items on cycle ticks when a recipe is active and the buffer has room.
-        if decision.produce || (dirty && matched_now.is_some() && self.current_tick_rate() > 0 && tick_count % self.current_tick_rate() == 0) {
-            let resolved = matched_now.or_else(|| self.refresh_recipe(host, level, pos));
+        if decision.produce {
+            let resolved = matched_now.or_else(|| {
+                if did_refresh {
+                    None
+                } else {
+                    self.refresh_recipe(host, level, pos)
+                }
+            });
             if let Some((recipe, axis, first_is_left)) = resolved {
-                let mut buf = read_buffer(&*host, &entity.items[0]);
-                let max_stack = host
-                    .item_key_max_stack(&recipe.result_item)
-                    .unwrap_or(rules::MAX_BUFFER_STACK);
+                let mut buf = self.read_buffer(&*host, &entity.items[0]);
+                let max_stack = self.item_max_stack(&*host, &recipe.result_item);
 
                 if buf.has_room(max_stack) {
                     let mut produce_count = recipe.output_count(tier_modifier, max_stack);
@@ -190,7 +235,7 @@ impl State {
                         entity.items[0] = buf
                             .item
                             .as_deref()
-                            .and_then(|id| game::make_stack(&*host, id, buf.count));
+                            .and_then(|id| game::make_stack(&*host, &self.names, id, buf.count));
                     }
                 }
                 entity.nbt.insert("recipe".into(), Tag::String(recipe.id.as_str().into()));
@@ -210,10 +255,10 @@ impl State {
         let mirror = entity.items[0]
             .as_ref()
             .filter(|s| s.count() > 0)
-            .map(|s| (game::item_name(&*host, s.item()), s.count()));
+            .map(|s| (self.item_name(&*host, s.item()), s.count()));
         match mirror {
             Some((id, count)) => {
-                entity.nbt.insert("buffer_item".into(), Tag::String(id.into()));
+                entity.nbt.insert("buffer_item".into(), Tag::String(id.as_str().into()));
                 entity.nbt.insert("buffer_count".into(), Tag::Int(count as i32));
             }
             None => {
@@ -228,6 +273,7 @@ impl State {
         host: &mut dyn ServerHost,
         state: BlockState,
         click: &BlockClick<'_>,
+        with_item: bool,
     ) -> Option<InteractionResult> {
         let level = host.level(click.dimension.key().id())?;
         let pos = click.pos;
@@ -239,31 +285,35 @@ impl State {
         let sneaking = player_ref.entity().is_crouching(&*host).unwrap_or(false);
 
         let slot0 = be.item_slot(&*host, 0).ok().flatten();
-        let mut buf = read_buffer(&*host, &slot0);
+        let mut buf = self.read_buffer(&*host, &slot0);
 
         let hand_stack = living.hand_item(&*host, Hand::Main);
-        let hand_id = hand_stack.as_ref().map(|s| game::item_name(&*host, s.item()));
+        let hand_id = hand_stack.as_ref().map(|s| self.item_name(&*host, s.item()));
         let hand_count = hand_stack.as_ref().map_or(0, ItemStack::count);
         let hand_max = buf
             .item
             .as_deref()
-            .and_then(|id| host.item_key_max_stack(id))
-            .unwrap_or(rules::MAX_BUFFER_STACK);
+            .map_or(rules::MAX_BUFFER_STACK, |id| self.item_max_stack(&*host, id));
 
-        let outcome = buf.extract_for_hand(hand_id, hand_count, hand_max);
+        // When sneaking with an item in hand, let vanilla block placement proceed (e.g. hopper/chest on top).
+        if with_item && sneaking && hand_stack.is_some() {
+            return None;
+        }
+
+        let outcome = buf.extract_for_hand(hand_id.as_deref(), hand_count, hand_max);
         match outcome {
             rules::ExtractOutcome::Moved {
                 item,
                 moved,
                 new_hand_count,
             } => {
-                let Some(new_hand) = game::make_stack(&*host, &item, new_hand_count) else {
+                let Some(new_hand) = game::make_stack(&*host, &self.names, &item, new_hand_count) else {
                     return Some(InteractionResult::SuccessServer);
                 };
                 let new_buf = buf
                     .item
                     .as_deref()
-                    .and_then(|id| game::make_stack(&*host, id, buf.count));
+                    .and_then(|id| game::make_stack(&*host, &self.names, id, buf.count));
                 let stored = host
                     .transaction(|host, tx| be.set_item_slot(host, tx, 0, new_buf))
                     .unwrap_or(false);
@@ -272,11 +322,16 @@ impl State {
                     let _ = be.set_changed(host);
                     let _ = moved;
                 }
+                Some(InteractionResult::SuccessServer)
             }
             rules::ExtractOutcome::Nothing => {
+                if with_item {
+                    // Pass through so buckets/blocks/tools can interact normally with or against the generator.
+                    return None;
+                }
                 if sneaking && hand_stack.is_none() {
-                    let tier_id = game::block_name(&*host, state.block());
-                    let tier = rules::modifier_for_block(tier_id);
+                    let tier_id = self.block_name(&*host, state.block());
+                    let tier = rules::modifier_for_block(&tier_id);
                     let data = be.data(&*host).unwrap_or_default();
                     let recipe = game::nbt_string(&data, "recipe").unwrap_or_else(|| "none".into());
                     let buf_label = match (&buf.item, buf.count) {
@@ -291,30 +346,9 @@ impl State {
                         ),
                     );
                 }
+                Some(InteractionResult::SuccessServer)
             }
         }
-        Some(InteractionResult::SuccessServer)
-    }
-}
-
-fn read_buffer(host: &dyn Host, stack: &Option<ItemStack>) -> rules::BufferState {
-    match stack {
-        Some(s) if s.count() > 0 => rules::BufferState {
-            item: Some(game::item_name(host, s.item()).to_string()),
-            count: s.count(),
-        },
-        _ => rules::BufferState::default(),
-    }
-}
-
-trait HostStackLookup {
-    fn item_key_max_stack(&self, item_id: &str) -> Option<u32>;
-}
-
-impl HostStackLookup for dyn ServerHost + '_ {
-    fn item_key_max_stack(&self, item_id: &str) -> Option<u32> {
-        let key = game::item_key(self, item_id)?;
-        self.max_stack_size(key)
     }
 }
 
@@ -331,6 +365,7 @@ fn generator_container() -> ModContainer {
 }
 
 /// Shared block + block-entity Part for all 7 generator tiers.
+/// `BlockEntityPart: BlockPart`, so attaching once via `r.block_entity_part` covers both block and BE hooks.
 pub struct BlockGenPart(pub Arc<State>);
 
 #[mod_api::horizon_part]
@@ -340,7 +375,7 @@ impl BlockPart for BlockGenPart {
         host: &mut dyn ServerHost,
         event: &mut UseItemOnEvent<'_>,
     ) -> Option<InteractionResult> {
-        self.0.interact(host, event.state, event.click)
+        self.0.interact(host, event.state, event.click, true)
     }
 
     fn use_without_item(
@@ -348,7 +383,7 @@ impl BlockPart for BlockGenPart {
         host: &mut dyn ServerHost,
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
-        self.0.interact(host, event.state, event.click)
+        self.0.interact(host, event.state, event.click, false)
     }
 
     fn neighbor_changed(&self, _level: &mut dyn LevelTicksHost, event: &mut NeighborChangedEvent) {
@@ -370,7 +405,7 @@ impl BlockEntityPart for BlockGenPart {
         let tier_modifier = host
             .level(host.dimension())
             .and_then(|l| l.block_state(&*host, event.pos))
-            .map_or(1, |st| rules::modifier_for_block(game::block_name(&*host, st.block())));
+            .map_or(1, |st| rules::modifier_for_block(&self.0.block_name(&*host, st.block())));
         self.0.tick_generator(host, event.pos, &mut event.entity, tier_modifier);
     }
 }
@@ -405,6 +440,7 @@ impl Hooks for Cobblegengalore {
             .block_entity_type("blockgen")
             .blocks(&block_ids)
             .build();
+        // BlockEntityPart is a subtrait of BlockPart, so this single attachment covers both block and BE hooks.
         let _ = r.block_entity_part(&be_key, BlockGenPart(self.s.clone()));
 
         for tier in rules::TIERS {
@@ -441,7 +477,7 @@ fn handle_command(
 ) -> Option<String> {
     let words: Vec<&str> = cmd.literals.iter().map(String::as_str).collect();
     let ticks_arg = cmd.argument("ticks").and_then(|v| match v {
-        CommandArgumentValue::Integer(n) if *n >= 0 => Some(*n as u64),
+        CommandArgumentValue::Integer(n) => Some(i64::from(*n)),
         _ => None,
     });
     let coord = |name| {
@@ -457,7 +493,7 @@ fn handle_command_parts(
     s: &State,
     host: &mut dyn ServerHost,
     words: &[&str],
-    ticks_arg: Option<u64>,
+    ticks_arg: Option<i64>,
     coords: (Option<i32>, Option<i32>, Option<i32>),
 ) -> Option<String> {
     if words.first() != Some(&"cobblegen") {
@@ -468,7 +504,7 @@ fn handle_command_parts(
             let recipes = s.recipes(&*host);
             let active = recipes
                 .iter()
-                .filter(|r| game::item_key(&*host, &r.result_item).is_some())
+                .filter(|r| s.item_key(&*host, &r.result_item).is_some())
                 .count();
             Some(format!(
                 "Cobblegen Galore (Horizon clean-room port): {} tiers, {}/{} recipes active, tickRate={}",
@@ -482,7 +518,7 @@ fn handle_command_parts(
             let recipes = s.recipes(&*host);
             let names: Vec<String> = recipes
                 .iter()
-                .filter(|r| game::item_key(&*host, &r.result_item).is_some())
+                .filter(|r| s.item_key(&*host, &r.result_item).is_some())
                 .map(|r| {
                     let short = r.id.rsplit('/').next().unwrap_or(&r.id);
                     if r.consume_left || r.consume_right {
@@ -494,12 +530,12 @@ fn handle_command_parts(
                 .collect();
             Some(format!("Cobblegen recipes ({}): {}", names.len(), names.join(", ")))
         }
-        ["cobblegen", "tickrate", ..] if ticks_arg.is_some() => match ticks_arg {
-            Some(n) if n <= rules::MAX_TICK_RATE => {
+        ["cobblegen", "tickrate", ..] if ticks_arg.is_some() => match ticks_arg.and_then(rules::parse_tick_rate_arg) {
+            Some(n) => {
                 s.set_tick_rate(n);
                 Some(format!("Cobblegen tickRate set to {n} ticks"))
             }
-            _ => Some(format!(
+            None => Some(format!(
                 "Invalid tickRate (expected 0..={})",
                 rules::MAX_TICK_RATE
             )),
@@ -518,20 +554,21 @@ fn handle_command_parts(
             let pos = [x, y, z];
             let block = level
                 .block_state(&*host, pos)
-                .map(|st| game::block_name(&*host, st.block()))
-                .unwrap_or("unknown");
+                .map(|st| s.block_name(&*host, st.block()))
+                .filter(|id| !id.is_empty())
+                .unwrap_or_else(|| "unknown".to_string());
             let Some(be) = host.block_entity(level, pos) else {
                 return Some(format!("Block at ({x}, {y}, {z}) is {block} (no generator block entity)"));
             };
             let data = be.data(&*host).unwrap_or_default();
             let recipe = game::nbt_string(&data, "recipe").unwrap_or_else(|| "none".into());
             let slot0 = be.item_slot(&*host, 0).ok().flatten();
-            let buf = read_buffer(&*host, &slot0);
+            let buf = s.read_buffer(&*host, &slot0);
             let buf_label = match (&buf.item, buf.count) {
                 (Some(id), c) if c > 0 => format!("{c}x {id}"),
                 _ => "empty".into(),
             };
-            let tier = rules::modifier_for_block(block);
+            let tier = rules::modifier_for_block(&block);
             Some(format!(
                 "Generator at ({x}, {y}, {z}): {block} ({tier}x) | recipe: {recipe} | buffer: {buf_label}"
             ))
@@ -545,6 +582,27 @@ mod tests {
     use super::*;
     use mod_api::testing::{self, FakeHost};
 
+    fn resolve_vanilla_items(host: &mut FakeHost) {
+        host.registries
+            .resolve_items([
+                Identifier::parse("minecraft:cobblestone").unwrap(),
+                Identifier::parse("minecraft:stone").unwrap(),
+                Identifier::parse("minecraft:andesite").unwrap(),
+                Identifier::parse("minecraft:obsidian").unwrap(),
+                Identifier::parse("minecraft:granite").unwrap(),
+                Identifier::parse("minecraft:diorite").unwrap(),
+                Identifier::parse("minecraft:tuff").unwrap(),
+                Identifier::parse("minecraft:calcite").unwrap(),
+                Identifier::parse("minecraft:end_stone").unwrap(),
+                Identifier::parse("minecraft:basalt").unwrap(),
+                Identifier::parse("minecraft:cobbled_deepslate").unwrap(),
+                Identifier::parse("minecraft:blackstone").unwrap(),
+                Identifier::parse("minecraft:netherrack").unwrap(),
+                Identifier::parse("minecraft:mud").unwrap(),
+            ])
+            .unwrap();
+    }
+
     #[test]
     fn registers_cleanly_on_fake_host() {
         let entries = vec![ModEntry::new(
@@ -552,7 +610,8 @@ mod tests {
             Box::new(Cobblegengalore::default()),
         )];
         testing::with_mods(entries.into(), || {
-            let _host = FakeHost::new();
+            let mut host = FakeHost::new();
+            resolve_vanilla_items(&mut host);
             let s = State::default();
             assert_eq!(rules::TIERS.len(), 7);
             assert_eq!(rules::builtin_recipes().len(), 23);
@@ -570,6 +629,7 @@ mod tests {
         )];
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
+            resolve_vanilla_items(&mut host);
             let s = State::default();
 
             let cur = handle_command_parts(&s, &mut host, &["cobblegen", "tickrate"], None, (None, None, None))
@@ -581,14 +641,93 @@ mod tests {
             assert!(set_out.contains("10"), "unexpected output: {set_out}");
             assert_eq!(s.current_tick_rate(), 10);
 
+            let neg_out = handle_command_parts(&s, &mut host, &["cobblegen", "tickrate", "ticks"], Some(-1), (None, None, None))
+                .expect("handled");
+            assert!(neg_out.contains("Invalid tickRate"), "unexpected negative output: {neg_out}");
+            assert_eq!(s.current_tick_rate(), 10);
+
             let bad_out = handle_command_parts(&s, &mut host, &["cobblegen", "tickrate", "ticks"], Some(99_999), (None, None, None))
                 .expect("handled");
-            assert!(bad_out.contains("Invalid"), "unexpected output: {bad_out}");
+            assert!(bad_out.contains("Invalid tickRate"), "unexpected output: {bad_out}");
             assert_eq!(s.current_tick_rate(), 10);
+
+            let usage = handle_command_parts(&s, &mut host, &["cobblegen", "unknown"], None, (None, None, None))
+                .expect("handled");
+            assert!(usage.contains("Usage:"), "unexpected usage: {usage}");
 
             let other = handle_command_parts(&s, &mut host, &["other", "cmd"], None, (None, None, None));
             assert!(other.is_none());
         });
+    }
+
+    #[test]
+    fn fluid_tanks_resolve_recipe_and_push_up_end_to_end() {
+        use mod_api::prelude::{BlockStatesHost, ItemsHost};
+        let mut host = FakeHost::new();
+        resolve_vanilla_items(&mut host);
+        host.registries
+            .resolve_fluids(["minecraft:water", "minecraft:lava"])
+            .unwrap();
+        let water_key = host.fluid_key("minecraft:water").unwrap();
+        let lava_key = host.fluid_key("minecraft:lava").unwrap();
+        let cobble_id = Identifier::parse("minecraft:cobblestone").unwrap();
+        let cobble_key = host.item_key(&cobble_id).unwrap();
+
+        let mut north_tank = testing::FakeTank::new(4000);
+        north_tank.held = Some(FluidStack::new(water_key, 2000));
+        let mut south_tank = testing::FakeTank::new(4000);
+        south_tank.held = Some(FluidStack::new(lava_key, 2000));
+        host.level.block_entity([2, 105, -1]).tanks = vec![north_tank];
+        host.level.block_entity([2, 105, 1]).tanks = vec![south_tank];
+        host.level.block_entity([2, 106, 0]).with_items(1);
+
+        let s = State::default();
+        let level = host.level.level();
+        // Verify both tanks expose 2 buckets (2000 mB) and draining 1 bucket leaves 1000 mB.
+        assert_eq!(game::available_to_consume(&mut host, level, [2, 105, -1], Direction::South, 4), 2);
+        assert_eq!(game::available_to_consume(&mut host, level, [2, 105, 1], Direction::North, 4), 2);
+        assert_eq!(game::consume_at(&mut host, level, [2, 105, -1], Direction::South, 1), 1);
+        assert_eq!(
+            host.level.block_entity_at([2, 105, -1]).unwrap().tanks[0].held.as_ref().unwrap().amount,
+            1000
+        );
+
+        let recipes = rules::builtin_recipes();
+        let matched = rules::select_neighbor_recipe(
+            &recipes,
+            "minecraft:water",
+            "minecraft:lava",
+            "minecraft:air",
+            "minecraft:air",
+            "minecraft:air",
+        )
+        .expect("expected cobblestone recipe");
+        assert_eq!(matched.axis, rules::HorizontalAxis::NorthSouth);
+        assert_eq!(matched.recipe.result_item, "minecraft:cobblestone");
+        let _ = &s;
+
+        // Iron tier (4x) * cobblestone speed (2.0) = 8 items pushed upward into container.
+        let count = matched.recipe.output_count(4, 64);
+        assert_eq!(count, 8);
+        let stack = ItemStack::new(cobble_key, count).unwrap();
+        let leftover = game::push_up(&mut host, level, [2, 105, 0], stack);
+        assert!(leftover.is_none());
+        let chest = host.level.block_entity_at([2, 106, 0]).unwrap().items.as_ref().unwrap();
+        assert_eq!(chest.count("minecraft:cobblestone"), 8);
+    }
+
+    #[test]
+    fn empty_fluid_tank_reports_air_not_tank_block() {
+        let mut host = FakeHost::new();
+        resolve_vanilla_items(&mut host);
+        let level = host.level.level();
+        let s = State::default();
+        host.level.set_block([4, 105, 0], "minecraft:stone");
+        let empty_tank = testing::FakeTank::new(4000);
+        host.level.block_entity([4, 105, 0]).tanks = vec![empty_tank];
+
+        let state_id = game::state_id_at(&mut host, &s.names, level, [4, 105, 0], Direction::West);
+        assert_eq!(state_id, "minecraft:air");
     }
 
     #[test]
@@ -631,6 +770,18 @@ mod tests {
             .as_ref()
             .unwrap();
         assert_eq!(rem.amount, 1500);
+    }
+
+    #[test]
+    fn registry_cache_is_isolated_per_state() {
+        let s1 = State::default();
+        let s2 = State::default();
+        s1.set_tick_rate(7);
+        assert_eq!(s1.current_tick_rate(), 7);
+        assert_eq!(s2.current_tick_rate(), rules::DEFAULT_TICK_RATE);
+        s1.mark_dirty([0, 100, 0]);
+        assert!(!s2.take_dirty([0, 100, 0]));
+        assert!(s1.take_dirty([0, 100, 0]));
     }
 
     #[test]

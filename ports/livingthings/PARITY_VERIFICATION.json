@@ -1,0 +1,21 @@
+{
+  "port_id": "livingthings",
+  "verdict": "APPROVED",
+  "parity_pct": 84,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom 3D entity models/animations/renderers (entities inherit Horizon vanilla living templates via data/<ns>/horizon/entity_type/*.json; ARR assets layered only via [[jar]]).",
+    "Custom Java AI goals (PeacockDestroyCropBlocks, ShroomiePlantMushroomGoal, Ostrich LayEggGoal/riding, Flamingo LiftLegsGoal, Baby Ender Dragon collar/taming/fireball projectile, aquatic steering).",
+    "Shark (1.05) and Mantaray (1.0) aquatic speed multipliers capped to 0.50 on minecraft:guardian template for playable land/water movement.",
+    "Nether Knight fortress-structure-only natural spawn restriction (potential_spawns does not expose structure IDs, so Nether Knight is summon/spawn-egg only rather than flooding all Nether biomes).",
+    "Giraffe attackDamage (4.0) omitted on minecraft:wandering_trader template (template lacks minecraft:attack_damage).",
+    "Entity visual variants, gender, and random scaling (IGenderedMob, IMobVariants, IScaleableMob) and seahorse water-bucket catch/release interaction.",
+    "OstrichNestBlock random_tick uses LevelWriteHost which lacks day_time, so incubation uses the exact 1/175 fallback roll from OstrichNestBlock.canGrow (dusk boost 0.6<tod<0.7 is modeled and unit-tested in rules.rs).",
+    "Patchouli Lexicon GUI not ported (clean-room in-game chat guide implemented on Lexicon right-click and /livingthings info/list/ritual).",
+    "Ancient Blaze boss bar not wired to custom Horizon entity parts."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 1 declared block livingthings:ostrich_nest, 21 entities, 37 items, 18 recipes, 18 adv, 54 tags, 23 loot tables). Verified dist/livingthings.hmod (99,696 B, 218 entries, SHA-256 758f12c1..., texture_audit 100% ok=True, STATIC_OK #432). Live wave_verify.py passed 36/36 steps in 4.12s with 0 log_errors (all 23 MC 26.4.1 loot tables clean, ostrich_nest dropped 2 sticks, entity summons). Visual check PASS 1/1 (3D woven twig ostrich_nest) in livingthings_blocks.png, 0 checkerboards, 0 texture warnings."
+}

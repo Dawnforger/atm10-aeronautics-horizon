@@ -1,0 +1,18 @@
+{
+  "port_id": "struts",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No custom BlockEntityRenderer / procedural mesh quad-clipping or cap extrusion (StrutBlockEntityRenderer, StrutModelManipulator, StrutPlaneClipper, CapAccumulator, BakedQuadHelper, DiffuseHelper, IAntiClippedShadowLighter)",
+    "No client outline rendering or placement preview (Microliner, LevelStrutOutlineStore, DefaultStrutConnectionShape, CableStrutConnectionShape, StrutInteractionHandler, StrutPlacementEffects)",
+    "No Flywheel instanced rendering compat (com.cake.struts.compat.flywheel.*)",
+    "No Create contraption/wrench Java mixins (StrutTransformCompat, StrutWrenchCompat, StrutRenderSystemAccessor)",
+    "No sable-companion sublevel coordinate/transform integration (no Sable physics engine in Horizon 0342a42)",
+    "Dynamic per-position VoxelShape slicing for GirderStrutStructureBlock is not applied statically (static empty shapes declared in girder_strut_structure.json; runtime BlockEntityRef::set_shapes exists only for block-entity blocks)"
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT, NOTICE bundled). Verified dist/struts.hmod (30,910 B, 13 entries, SHA-256 1fb854c3ba355901e8cb21ff77a57b24d846e703d56ec620207a9d2437d7949b, 1 declared particle-only block item:false, 0 items, texture_audit 100% ok=True arr=0, STATIC_OK #234). Live wave_verify.py passed 25/25 steps in 7.42s with 0 log_errors: info, stats, validate (VALID 10.00, PurelyVertical, VALID 30.00, ThreeAxisDiagonal, ExceedsMaxSpan, FromAngleExceeded, invalid face 'sideways'), setblock girder_strut_structure waterlogged=false/true, and air clear. Visual check n/a (particle-only structural block, item:false)."
+}

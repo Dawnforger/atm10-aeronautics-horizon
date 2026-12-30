@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/platinum"
-  },
+  "ingredient": "#c:ores/platinum",
   "result": {
     "id": "alltheores:platinum_ingot",
     "count": 1

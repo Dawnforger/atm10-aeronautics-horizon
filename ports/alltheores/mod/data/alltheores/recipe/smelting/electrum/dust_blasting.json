@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/electrum"
-  },
+  "ingredient": "#c:dusts/electrum",
   "result": {
     "id": "alltheores:electrum_ingot",
     "count": 1

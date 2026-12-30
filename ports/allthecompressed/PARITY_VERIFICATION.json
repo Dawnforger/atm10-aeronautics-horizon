@@ -1,0 +1,15 @@
+{
+  "port_id": "allthecompressed",
+  "verdict": "APPROVED",
+  "parity_pct": 94,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "16 powah:energizing recipes skipped (custom Powah recipe type not present in Horizon)",
+    "104 modded-parent families (936 blocks) use original procedural 16x16 fallback base textures under allthecompressed:block/compat/ (108 PNGs, beneath upstream layer_1..9 overlays) so zero ARR textures are copied and zero missing-texture pink/black cubes render standalone; their 1,874 cross-mod recipes and 1,874 advancements are gated inline in mod/src/optional_data.rs until each parent mod is loaded",
+    "OverlayPillarBlock axis property omitted because AllTheCompressed's own shipped blockstates only declare the default empty variant"
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 1,794 declared blocks, 1,794 block items). Verified dist/allthecompressed.hmod (5,108,617 B, 14,354 entries, SHA-256 539b73686dc87a688a429f50a7fab4cfbf575a06a5edaf475938b2d52d6ce5a5, texture_audit 100% ok=True, STATIC_OK #341, all 1,794 loot tables use MC 26.4.1 pool-level singular condition). Live wave_verify.py passed 35/35 steps in 8.42s with 0 log_errors (7/7 loot drops with English names). Visual check PASS 12/12 diverse blocks in allthecompressed_blocks.png (vanilla, logs, sand, grass, flint, allthemodium, xychorium, ancient_log, blaze_rod, antimatter, 9x gold & diamond), 0 checkerboards, 0 texture warnings. Parity adjusted slightly 97->94% for 16 skipped powah:energizing recipes + 936 procedural compat base textures + omitted OverlayPillarBlock axis."
+}

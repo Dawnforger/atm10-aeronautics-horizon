@@ -1,0 +1,25 @@
+{
+  "values": [
+    "sawmill:carpenter/3/iron_axe_emerald",
+    "sawmill:carpenter/3/sapling_oak_emerald",
+    "sawmill:carpenter/3/sapling_spruce_emerald",
+    "sawmill:carpenter/3/sapling_birch_emerald",
+    "sawmill:carpenter/3/sapling_jungle_emerald",
+    "sawmill:carpenter/3/sapling_acacia_emerald",
+    "sawmill:carpenter/3/sapling_dark_oak_emerald",
+    "sawmill:carpenter/3/sapling_mangrove_emerald",
+    "sawmill:carpenter/3/sapling_cherry_emerald",
+    "sawmill:carpenter/3/emerald_planks_oak",
+    "sawmill:carpenter/3/strip_log_oak",
+    "sawmill:carpenter/3/emerald_planks_birch",
+    "sawmill:carpenter/3/strip_log_birch",
+    "sawmill:carpenter/3/emerald_planks_jungle",
+    "sawmill:carpenter/3/strip_log_jungle",
+    "sawmill:carpenter/3/emerald_planks_bamboo",
+    "sawmill:carpenter/3/strip_log_bamboo",
+    "sawmill:carpenter/3/emerald_planks_spruce",
+    "sawmill:carpenter/3/strip_log_spruce",
+    "sawmill:carpenter/3/emerald_planks_mangrove",
+    "sawmill:carpenter/3/strip_log_mangrove"
+  ]
+}

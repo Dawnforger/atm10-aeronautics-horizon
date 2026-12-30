@@ -1,0 +1,16 @@
+{
+  "port_id": "mcwlights",
+  "verdict": "APPROVED",
+  "parity_pct": 94,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Client ambient flame/smoke particles (Block.animateTick) on TikiTorch, TorchObject, and candles not yet wired to hook:block_animate_tick.",
+    "Exact per-part Java VoxelShape outlines (shapes) are not yet emitted; lanterns, slabs, and chains inherit vanilla templates, torches use empty collision, and custom lights use occludes=false.",
+    "Redstone-triggered toggle click sound (LightBaseShort.neighborChanged) is not played in TickBlockEvent because LevelWriteHost does not expose play_sound directly.",
+    "ARR_USE_JAR: upstream textures, remaining models, sounds, blockstates, lang, and tags require the player's local mcw-lights-1.1.5-mc1.21.1neoforge.jar (SHA-512 verified via [[jar]])."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 140 declared blocks, 140 items, 140 flat recipes, 14 advancements fixing ceiling_light typos, 140 MC 26.4.1 loot tables incl. 4 double slabs, 10 clean-room chain/wall_lantern overrides, 66-sprite blocks.json atlas). Verified dist/mcwlights.hmod (225,336 B, 593 entries, SHA-256 30a253df..., texture_audit 100% ok=True, STATIC_OK #541). After #554 spec property-order fix, live wave_verify.py passed 48/48 steps in 15.53s (0 log_errors, 314 pack files). Visual check PASS 12/12 sampled blocks in mcwlights_blocks.png (incl. copper_chain, golden_chain, bell_lantern, bell_wall_lantern, double_street_lamp, lava_lamp), 0 checkerboards, 0 texture warnings."
+}

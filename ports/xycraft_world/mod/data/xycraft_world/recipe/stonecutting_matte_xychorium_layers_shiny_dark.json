@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "xycraft_world:inverted_bricks_cloud_dark",
+  "result": {
+    "id": "xycraft_world:matte_xychorium_layers_shiny_dark",
+    "count": 1
+  }
+}

@@ -146,10 +146,16 @@ impl Ftbranks {
 
             match lits.as_slice() {
                 ["ftbranks", "reload"] => {
-                    st.spawn_protection_radius = game::read_spawn_protection_radius(host);
-                    game::load_store(host, &mut st.store);
-                    feedback_lines.push("Ranks reloaded from disk!".to_owned());
-                    needs_refresh = true;
+                    match game::reload_store(host, &mut st.store) {
+                        Ok((_ranks, _players)) => {
+                            st.spawn_protection_radius = game::read_spawn_protection_radius(host);
+                            feedback_lines.push("Ranks reloaded from disk!".to_owned());
+                            needs_refresh = true;
+                        }
+                        Err(e) => {
+                            error_msg = Some(format!("Failed to reload ranks: {e}"));
+                        }
+                    }
                 }
                 ["ftbranks", "refresh_readme"] => {
                     do_readme = true;
@@ -209,6 +215,7 @@ impl Ftbranks {
                         game::fail(host, "FTB Ranks state lock unavailable");
                         return;
                     };
+                    let norm_id = rules::normalize_rank_name(&rank_id);
                     let ts = game::now_unix_secs();
                     match st
                         .store
@@ -216,12 +223,12 @@ impl Ftbranks {
                     {
                         Ok(true) => {
                             feedback_lines
-                                .push(format!("Player {resolved_name} added to rank '{rank_id}'!"));
+                                .push(format!("Player {resolved_name} added to rank '{norm_id}'!"));
                             needs_refresh = true;
                         }
                         Ok(false) => {
                             feedback_lines.push(format!(
-                                "Player {resolved_name} already has rank '{rank_id}'."
+                                "Player {resolved_name} already has rank '{norm_id}'."
                             ));
                         }
                         Err(e) => error_msg = Some(e),
@@ -256,16 +263,17 @@ impl Ftbranks {
                         game::fail(host, "FTB Ranks state lock unavailable");
                         return;
                     };
+                    let norm_id = rules::normalize_rank_name(&rank_id);
                     match st.store.remove_player_from_rank(uuid, &rank_id) {
                         Ok(true) => {
                             feedback_lines.push(format!(
-                                "Player {resolved_name} removed from rank '{rank_id}'!"
+                                "Player {resolved_name} removed from rank '{norm_id}'!"
                             ));
                             needs_refresh = true;
                         }
                         Ok(false) => {
                             feedback_lines.push(format!(
-                                "Player {resolved_name} did not have rank '{rank_id}'."
+                                "Player {resolved_name} did not have rank '{norm_id}'."
                             ));
                         }
                         Err(e) => error_msg = Some(e),
@@ -667,9 +675,15 @@ impl Hooks for Ftbranks {
         st.ensure_initialized(host);
         let snap = st.snapshot_uuid(host, event.player);
         if st.store.check_command_line(&snap, event.command) == Some(false) {
+            let root = event
+                .command
+                .trim()
+                .trim_start_matches('/')
+                .split_whitespace()
+                .next()
+                .unwrap_or(event.command);
             event.replies.push(Text::literal(format!(
-                "You do not have permission to run '/{}'",
-                event.command.split_whitespace().next().unwrap_or(event.command)
+                "You do not have permission to run '/{root}'"
             )));
             event.cancelled = true;
             return Flow::Cancel;
@@ -930,5 +944,117 @@ mod tests {
             let _host = FakeHost::new();
             assert!(rules::is_valid_id(MOD_ID));
         });
+    }
+
+    #[test]
+    fn run_mod_command_ignores_other_namespaces() {
+        let mod_inst = Ftbranks::default();
+        let mut host = FakeHost::new();
+        let cmd = CommandInvocation::new(
+            vec!["other".to_owned(), "sub".to_owned()],
+            Vec::new(),
+            DimensionKey::OVERWORLD,
+            [0.0; 3],
+        );
+        let source = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let flow = mod_inst.run_mod_command(
+            &mut host,
+            &mut RunModCommandEvent {
+                source: &source,
+                command: &cmd,
+                cancelled: false,
+            },
+        );
+        assert_eq!(flow, Flow::Continue);
+    }
+
+    #[test]
+    fn spans_to_text_preserves_hex_color_with_bold_and_escapes() {
+        let spans = rules::parse_formatted_name(r"&l&#12ab34[VIP] \& \{name\} {name}&r", "Bob")
+            .unwrap();
+        let text = game::spans_to_text(&spans);
+        assert_eq!(text.plain(), "[VIP] & {name} Bob");
+        assert_eq!(text.style.color.as_deref(), Some("#12ab34"));
+        assert_eq!(text.style.bold, Some(true));
+    }
+
+    #[test]
+    fn perm_to_horizon_supports_text_and_rejects_mismatched_types() {
+        let text_val = game::perm_to_horizon(
+            &PermValue::Str("&6Hello".to_owned()),
+            PermissionValueType::Text,
+        );
+        match text_val {
+            Some(PermissionValue::Text(t)) => {
+                assert_eq!(t.plain(), "Hello");
+                assert_eq!(t.style.color.as_deref(), Some("gold"));
+            }
+            other => panic!("expected Text permission value, got {other:?}"),
+        }
+        assert_eq!(
+            game::perm_to_horizon(&PermValue::Str("nope".into()), PermissionValueType::Integer),
+            None
+        );
+        assert_eq!(
+            game::perm_to_horizon(&PermValue::Str("maybe".into()), PermissionValueType::Boolean),
+            None
+        );
+        assert_eq!(
+            game::evaluate_default(&NodeDefault::Value(PermissionValue::Integer(7)), 0),
+            Ok(PermissionValue::Integer(7))
+        );
+    }
+
+    #[test]
+    fn name_cache_clears_when_format_node_is_removed() {
+        let mod_inst = Ftbranks::default();
+        let alice: u128 = 0xaaaa_bbbb_cccc_dddd_0000_1111_2222_3333;
+        let snap = PlayerSnapshot {
+            uuid: alice,
+            name: "Alice".to_owned(),
+            ..PlayerSnapshot::default()
+        };
+        let mut st = mod_inst.state.lock().unwrap();
+        st.initialized = true;
+        st.store
+            .add_player_to_rank(alice, "Alice", "vip", 10)
+            .unwrap();
+        st.update_name_cache_for(&snap);
+        assert!(st.name_cache_by_uuid.contains_key(&alice));
+        assert!(st.name_cache_by_name.contains_key("alice"));
+
+        st.store.remove_player_from_rank(alice, "vip").unwrap();
+        st.update_name_cache_for(&snap);
+        assert!(!st.name_cache_by_uuid.contains_key(&alice));
+        assert!(!st.name_cache_by_name.contains_key("alice"));
+    }
+
+    #[test]
+    fn reserved_fields_and_wildcard_migration_work_through_store() {
+        let mut store = RankStore::default();
+        assert!(
+            store
+                .set_rank_permission("vip", "condition", PermValue::Str("op".into()))
+                .is_err()
+        );
+        assert!(
+            store
+                .set_rank_permission("vip", "name", PermValue::Str("Fake".into()))
+                .is_err()
+        );
+        assert!(
+            store
+                .set_rank_permission("vip", "power", PermValue::Int(999))
+                .is_err()
+        );
+        store
+            .set_rank_permission("vip", "command.fly.*", PermValue::Bool(true))
+            .unwrap();
+        assert_eq!(
+            store.get_rank("vip").unwrap().get_permission("command.fly"),
+            &PermValue::Bool(true)
+        );
     }
 }

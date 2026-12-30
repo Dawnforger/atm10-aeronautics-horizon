@@ -1,0 +1,22 @@
+{
+  "port_id": "mob_grinding_utils",
+  "verdict": "APPROVED",
+  "parity_pct": 80,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No custom GUI screens (GuiAbsorptionHopper, GuiFan, GuiSaw, GuiMGUSpawner, GuiXPSolidifier); upgrades and toggles use right-click block interaction and /mgu commands",
+    "No animated 3D block entity renderers (spinning fan/saw blades, dynamic fluid height in tanks, ChickenSyncPacket, TapParticlePacket, RenderChickenSwell); static clean-room 3D models replace upstream block/blank placeholders",
+    "BossBarHidingEvent has no boss_bar hook in Horizon 0342a42",
+    "Custom mob_grinding_utils:fluid crafting ingredients adapted to mob_grinding_utils:fluid_xp_bucket and mob_grinding_utils:chicken_feed serializer adapted to shapeless fallback",
+    "Optional Tinkers' Construct beheading recipes (legacy data/mob_grinding_utils/recipes/beheading/*.json) omitted because tconstruct is absent",
+    "ZombieMixin JVM bytecode mixin omitted (no JVM mixins in Horizon)",
+    "Absorption Hopper absorbs XP orbs (approximate 5 XP / 100 mB per orb because EntityRef does not expose raw orb XP value) and pushes Fluid XP into adjacent tracked MGU tanks; ground item-entity pickup and vanilla container insertion not yet wired",
+    "EntityInteractEvent has no player UUID field in Horizon 0342a42 (falls back to first online server player); EnderEntityTeleportEvent has no dimension field (checks active inhibitors across all 3 vanilla dimensions)",
+    "Entity Conveyor pushes along -Z (block template minecraft:iron_block has no facing property)",
+    "Tank fluid copy_components retention on break is not wired"
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/mob_grinding_utils.hmod (108,876 B, 223 entries, SHA-256 96168a9a01e3d6d9..., 20 declared blocks, 26 items / 45 item forms, texture_audit 100% ok=True arr=0, STATIC_OK #263). Live wave_verify.py passed 45/45 steps in 7.92s with 0 log_errors: info, xp math (500 XP = 10000 mB), beheading wither_skeleton, tank fill/inspect (2000/32000 mB), 9 setblocks, 4/4 loot give mine dropping exact items (saw, tank, ender_inhibitor_on, dirt), jumbo tank fill (50000/1024000 mB), and stats (tanks=3 fans=1 saws=1 solidifiers=1 inhibitors=1 dirt=2). Visual check PASS 20/20 across mob_grinding_utils_blocks.png (12/12), mob_grinding_utils_extra.png (6/6), and mob_grinding_utils_last2.png (2/2): crisp fan, saw, mufflers, tanks, dirt, xp_tap, xpsolidifier, solid_xp_block (zero checkerboards; pre-pack builtin/entity warning is benign)."
+}

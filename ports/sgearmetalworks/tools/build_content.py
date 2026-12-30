@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Generate 100% clean-room Horizon 26.4.1 data and procedural assets for Silent Gear Metalworks.
+"""Generate clean-room Horizon 26.4.1 data and layer assets for Silent Gear Metalworks.
 
 Asset policy: ARR_USE_JAR
 - NEVER copies textures, models, sounds, lang files, or data files from the upstream jar.
-- Emits ONLY `sgearmetalworks` namespace files plus standard `c` and `minecraft` tags.
-- All PNG textures are procedurally synthesized with Python stdlib (`struct` + `zlib`).
+- Lets `[[jar]]` (`take = ["assets/sgearmetalworks"]`) serve the authentic upstream textures
+  (including the 139-frame animated `uru_metal_block.png` and all 34 `textures/item/silentgear/*_cast.png`).
+- Emits ONLY clean-room Horizon 26.4.1 `items/*.json` definitions, fallback animated molten sprites
+  (replacing missing `productivemetalworks:block/fluid/molten_metal`), `models/block/molten_*.json`
+  overrides, clean-room `en_us.json` (adding `itemGroup.sgearmetalworks.sgearmetalworks`), and
+  clean-room `data/` under `sgearmetalworks`, `c`, and `minecraft`.
 """
 from __future__ import annotations
 
@@ -145,79 +149,6 @@ def write_png(path: Path, width: int, height: int, rgba_rows: list[bytes]) -> No
     path.write_bytes(png)
 
 
-def make_grid(w: int = 16, h: int = 16) -> list[list[tuple[int, int, int, int]]]:
-    return [[(0, 0, 0, 0) for _ in range(w)] for _ in range(h)]
-
-
-def save_grid(path: Path, grid: list[list[tuple[int, int, int, int]]]) -> None:
-    h = len(grid)
-    w = len(grid[0])
-    rows = [bytes(c for px in row for c in px) for row in grid]
-    write_png(path, w, h, rows)
-
-
-def gen_uru_metal_block(path: Path) -> None:
-    """Clean-room 16x16 dark navy-teal forged metallic block."""
-    g = make_grid()
-    for y in range(16):
-        for x in range(16):
-            border = x in (0, 15) or y in (0, 15)
-            bevel = x in (1, 14) or y in (1, 14)
-            diag = ((x + y) % 5 == 0)
-            vein = ((x * 3 + y * 5) % 11 == 0) and not border
-            if border:
-                g[y][x] = (10, 22, 38, 255)
-            elif bevel:
-                g[y][x] = (28, 72, 92, 255) if (x < 8 or y < 8) else (12, 34, 54, 255)
-            elif vein:
-                g[y][x] = (18, 102, 76, 255)
-            elif diag:
-                g[y][x] = (22, 50, 74, 255)
-            else:
-                g[y][x] = (14, 34, 58, 255)
-    save_grid(path, g)
-
-
-def gen_uru_metal_ingot(path: Path) -> None:
-    """Clean-room 16x16 dark navy-teal ingot with specular ridge."""
-    g = make_grid()
-    for y in range(5, 12):
-        for x in range(2, 14):
-            if (y == 5 and (x < 4 or x > 11)) or (y == 11 and (x < 3 or x > 12)):
-                continue
-            if y == 5 or x == 2:
-                g[y][x] = (46, 118, 112, 255)
-            elif y == 11 or x == 13 or (y == 10 and x > 10):
-                g[y][x] = (8, 18, 32, 255)
-            elif y == 6 and 4 <= x <= 10:
-                g[y][x] = (42, 128, 96, 255)
-            elif y in (7, 8):
-                g[y][x] = (18, 46, 74, 255)
-            else:
-                g[y][x] = (12, 32, 55, 255)
-    save_grid(path, g)
-
-
-def gen_uru_metal_nugget(path: Path) -> None:
-    """Clean-room 16x16 dark navy-teal nugget."""
-    g = make_grid()
-    mask = [
-        (6, 5), (7, 5), (8, 5),
-        (5, 6), (6, 6), (7, 6), (8, 6), (9, 6),
-        (5, 7), (6, 7), (7, 7), (8, 7), (9, 7), (10, 7),
-        (5, 8), (6, 8), (7, 8), (8, 8), (9, 8), (10, 8),
-        (6, 9), (7, 9), (8, 9), (9, 9),
-    ]
-    for x, y in mask:
-        if (x, y) in ((6, 6), (7, 6), (6, 7)):
-            g[y][x] = (46, 128, 98, 255)
-        elif y == 9 or x == 10:
-            g[y][x] = (8, 18, 32, 255)
-        else:
-            g[y][x] = (15, 38, 64, 255)
-    save_grid(path, g)
-
-
 def gen_molten_sprites(still_path: Path, flow_path: Path) -> None:
     """Clean-room grayscale molten fluid sprites (tinted by each fluid's exact ARGB color)."""
     # 4-frame vertical strip (16x64) for subtle molten shimmer.
@@ -246,101 +177,6 @@ def gen_molten_sprites(still_path: Path, flow_path: Path) -> None:
     write_png(flow_path, 16, 16 * frames, flow_rows)
     write_json(still_path.with_suffix(".png.mcmeta"), {"animation": {"frametime": 6, "interpolate": True}})
     write_json(flow_path.with_suffix(".png.mcmeta"), {"animation": {"frametime": 4, "interpolate": True}})
-
-
-def cast_cavity_pixels(cast_id: str) -> set[tuple[int, int]]:
-    """Return a clean-room recognizable 16x16 silhouette inside the steel cast plate (3..12)."""
-    pts: set[tuple[int, int]] = set()
-    if any(k in cast_id for k in ("sword", "katana", "machete", "knife", "dagger", "spear")):
-        for i in range(4, 12):
-            pts.add((i, 15 - i))
-            pts.add((i + 1 if i < 11 else i, 15 - i))
-        if "sword" in cast_id or "machete" in cast_id:
-            pts.update([(4, 9), (6, 11)])
-    elif "pickaxe" in cast_id or "prospector" in cast_id:
-        for x in range(4, 12):
-            pts.add((x, 5))
-        pts.update([(3, 6), (4, 6), (11, 6), (12, 6), (7, 6), (8, 6)])
-    elif "axe" in cast_id or "paxel" in cast_id:
-        for y in range(4, 10):
-            pts.update([(6, y), (7, y), (8, y)])
-        for y in range(5, 9):
-            pts.update([(9, y), (10, y)])
-    elif "hammer" in cast_id or "mattock" in cast_id:
-        for y in range(4, 9):
-            for x in range(4, 12):
-                pts.add((x, y))
-    elif "shovel" in cast_id or "excavator" in cast_id:
-        for y in range(4, 11):
-            for x in range(6, 10):
-                pts.add((x, y))
-        pts.update([(7, 11), (8, 11)])
-    elif "hoe" in cast_id or "sickle" in cast_id or "saw" in cast_id:
-        for x in range(4, 12):
-            pts.add((x, 5))
-            if x > 7:
-                pts.add((x, 6))
-                pts.add((x, 7))
-    elif any(k in cast_id for k in ("helmet", "chestplate", "leggings", "boots", "shield")):
-        for y in range(4, 12):
-            for x in range(4, 12):
-                if "helmet" in cast_id and y >= 9 and 6 <= x <= 9:
-                    continue
-                if "leggings" in cast_id and y >= 7 and x in (7, 8):
-                    continue
-                if "boots" in cast_id and y < 7:
-                    continue
-                if "boots" in cast_id and x in (7, 8) and y < 10:
-                    continue
-                pts.add((x, y))
-    elif any(k in cast_id for k in ("ring", "bracelet", "necklace")):
-        for y in range(5, 11):
-            for x in range(5, 11):
-                if y in (5, 10) or x in (5, 10):
-                    pts.add((x, y))
-    elif any(k in cast_id for k in ("bow", "crossbow", "slingshot", "fishing")):
-        for i in range(4, 12):
-            pts.add((5 + (i % 2), i))
-        pts.update([(7, 4), (8, 5), (9, 7), (8, 10), (7, 11)])
-    elif "trident" in cast_id:
-        for y in range(4, 10):
-            pts.update([(5, y), (8, y), (11, y)])
-        for x in range(5, 12):
-            pts.add((x, 9))
-    elif "arrow" in cast_id or "tip" in cast_id:
-        for y in range(4, 11):
-            span = max(0, (y - 4) // 2)
-            for x in range(8 - span, 8 + span + 1):
-                pts.add((x, y))
-    elif "shears" in cast_id:
-        for i in range(4, 11):
-            pts.add((i, i))
-            pts.add((15 - i, i))
-    else:  # tool_rod_cast
-        for y in range(4, 12):
-            pts.update([(7, y), (8, y)])
-    return {(x, y) for (x, y) in pts if 3 <= x <= 12 and 3 <= y <= 12}
-
-
-def gen_cast_texture(path: Path, cast_id: str) -> None:
-    """Clean-room steel-gray casting mold with recessed cavity silhouette."""
-    g = make_grid()
-    cavity = cast_cavity_pixels(cast_id)
-    for y in range(2, 14):
-        for x in range(2, 14):
-            if (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13)):
-                continue
-            if (x, y) in cavity:
-                g[y][x] = (36, 40, 46, 255)
-            elif (x - 1, y) in cavity or (x, y - 1) in cavity:
-                g[y][x] = (64, 72, 82, 255)
-            elif x == 2 or y == 2:
-                g[y][x] = (158, 168, 180, 255)
-            elif x == 13 or y == 13:
-                g[y][x] = (62, 68, 76, 255)
-            else:
-                g[y][x] = (114, 122, 134, 255)
-    save_grid(path, g)
 
 
 def clean_dir(path: Path) -> None:
@@ -408,17 +244,16 @@ def main() -> None:
         },
     )
 
-    # 2. Loot table for uru_metal_block (Horizon 26.4.1)
+    # 2. Loot table for uru_metal_block (MC 26.4.1 schema)
     write_json(
         MOD_DIR / "data" / NS / "loot_table" / "blocks" / "uru_metal_block.json",
         {
             "type": "minecraft:block",
             "pools": [
                 {
-                    "bonus_rolls": 0.0,
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                    "condition": {"type": "minecraft:survives_explosion"},
                     "entries": [{"type": "minecraft:item", "name": f"{NS}:uru_metal_block"}],
-                    "rolls": 1.0,
+                    "rolls": 1,
                 }
             ],
             "random_sequence": f"{NS}:blocks/uru_metal_block",
@@ -476,10 +311,14 @@ def main() -> None:
         MOD_DIR / "data" / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json",
         {"values": [f"{NS}:uru_metal_block"]},
     )
+    write_json(
+        MOD_DIR / "data" / "minecraft" / "tags" / "block" / "needs_diamond_tool.json",
+        {"values": [f"{NS}:uru_metal_block"]},
+    )
     write_json(MOD_DIR / "data" / "c" / "tags" / "item" / "casts.json", {"values": [f"#{NS}:casts"]})
     write_json(
         MOD_DIR / "data" / "c" / "tags" / "item" / "blueprint_override.json",
-        {"values": BLUEPRINT_OVERRIDES},
+        {"values": [{"id": bid, "required": False} for bid in BLUEPRINT_OVERRIDES]},
     )
     write_json(
         MOD_DIR / "data" / "c" / "tags" / "block" / "storage_blocks.json",
@@ -519,47 +358,28 @@ def main() -> None:
             {"values": [f"{NS}:{f_path}"]},
         )
 
-    # 5. Clean-room procedural assets under mod/assets/sgearmetalworks/
-    gen_uru_metal_block(MOD_DIR / "assets" / NS / "textures" / "block" / "uru_metal_block.png")
-    gen_uru_metal_ingot(MOD_DIR / "assets" / NS / "textures" / "item" / "uru_metal_ingot.png")
-    gen_uru_metal_nugget(MOD_DIR / "assets" / NS / "textures" / "item" / "uru_metal_nugget.png")
+    # 5. Minimal clean-room layer assets under mod/assets/sgearmetalworks/.
+    #    Do NOT shadow authentic upstream blockstates/models/textures for uru_metal_block,
+    #    uru_metal_ingot, uru_metal_nugget, or the 34 casts — [[jar]] serves those directly
+    #    (including the 139-frame animated uru_metal_block.png and silentgear/*_cast.png).
     gen_molten_sprites(
         MOD_DIR / "assets" / NS / "textures" / "block" / "molten_metal_still.png",
         MOD_DIR / "assets" / NS / "textures" / "block" / "molten_metal_flow.png",
     )
-    for cast_id, _cast_name in CASTS:
-        gen_cast_texture(MOD_DIR / "assets" / NS / "textures" / "item" / f"{cast_id}.png", cast_id)
 
-    # Blockstate + block model for uru_metal_block
-    write_json(
-        MOD_DIR / "assets" / NS / "blockstates" / "uru_metal_block.json",
-        {"variants": {"": {"model": f"{NS}:block/uru_metal_block"}}},
-    )
-    write_json(
-        MOD_DIR / "assets" / NS / "models" / "block" / "uru_metal_block.json",
-        {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"{NS}:block/uru_metal_block"},
-        },
-    )
-    write_json(
-        MOD_DIR / "assets" / NS / "models" / "item" / "uru_metal_block.json",
-        {"parent": f"{NS}:block/uru_metal_block"},
-    )
-    write_json(
-        MOD_DIR / "assets" / NS / "items" / "uru_metal_block.json",
-        {"model": {"type": "minecraft:model", "model": f"{NS}:item/uru_metal_block"}},
-    )
-
-    # Item models + 26.4.1 item definitions for ingot, nugget, and 34 casts
-    for item_id in ["uru_metal_ingot", "uru_metal_nugget"] + [c[0] for c in CASTS]:
+    # Override the 28 molten block models so none reference missing productivemetalworks textures.
+    for f_path, _f_name, _f_color, _f_kind in MOLTEN_FLUIDS:
         write_json(
-            MOD_DIR / "assets" / NS / "models" / "item" / f"{item_id}.json",
+            MOD_DIR / "assets" / NS / "models" / "block" / f"{f_path}.json",
             {
-                "parent": "minecraft:item/generated",
-                "textures": {"layer0": f"{NS}:item/{item_id}"},
+                "parent": "minecraft:block/cube_all",
+                "textures": {"all": f"{NS}:block/molten_metal_still"},
             },
         )
+
+    # MC 26.4.1 item definitions for uru_metal_block, ingot, nugget, and 34 casts
+    # (pointing at the upstream jar's models/item/*.json).
+    for item_id in ["uru_metal_block", "uru_metal_ingot", "uru_metal_nugget"] + [c[0] for c in CASTS]:
         write_json(
             MOD_DIR / "assets" / NS / "items" / f"{item_id}.json",
             {"model": {"type": "minecraft:model", "model": f"{NS}:item/{item_id}"}},
@@ -582,13 +402,21 @@ def main() -> None:
             },
         )
 
-    # Clean-room English localization
+    # Clean-room English localization (supplements jar en_us.json with creative tab title & groups).
     lang: dict[str, str] = {
         f"itemGroup.{NS}.{NS}": "Silent Gear Metalworks",
         f"block.{NS}.uru_metal_block": "Uru Metal Block",
         f"item.{NS}.uru_metal_ingot": "Uru Metal Ingot",
         f"item.{NS}.uru_metal_nugget": "Uru Metal Nugget",
-        f"tooltip.{NS}.blueprint": "All metal and gem tool parts require casting in a foundry from Productive Metalworks",
+        f"tooltip.{NS}.blueprint": "Metal and gem Silent Gear parts must be cast in a Productive Metalworks foundry",
+        f"jei.{NS}.sg_casting": "Silent Gear Casting",
+        f"material.{NS}.meat": "Meat",
+        f"material.{NS}.uru_metal": "Uru Metal",
+        "material.group.silentgear.casting": "Casting",
+        "material.group.silentgear.crude": "Crude",
+        "material.group.silentgear.infusing": "Infusing",
+        "trait.silentgear.sting_resist": "Sting Resist",
+        "trait.silentgear.sting_resist.desc": "Reduces bee sting damage and grants fire immunity on armor",
     }
     for cast_id, cast_name in CASTS:
         lang[f"item.{NS}.{cast_id}"] = cast_name
@@ -600,8 +428,9 @@ def main() -> None:
 
     print(
         f"[CLEAN-ROOM] Generated 1 block, {len(MOLTEN_FLUIDS)} fluids/buckets, "
-        f"{len(CASTS)} casts, 2 uru items, 4 crafting recipes, 1 loot table, "
-        f"tags ({NS}/c/minecraft), and procedural PNG assets."
+        f"{len(CASTS)} casts, 2 uru items, 4 crafting recipes, 1 MC 26.4.1 loot table, "
+        f"tags ({NS}/c/minecraft incl. needs_diamond_tool), 65 items/*.json, 28 molten block models, "
+        f"and animated molten sprites (authentic ARR textures served via [[jar]])."
     )
 
 

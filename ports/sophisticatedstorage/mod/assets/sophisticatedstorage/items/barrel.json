@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sophisticatedstorage:item/barrel"
+    "model": "sophisticatedstorage:block/barrel"
   }
 }

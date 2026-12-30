@@ -737,6 +737,18 @@ impl TreaterState {
 
     /// Consume 1 unit of the first available treater food and return its additive boost (`boost - 1.0`).
     pub fn consume_boost(&mut self) -> f32 {
+        self.consume_boost_for_bees(1)
+    }
+
+    /// Exact port of `TileBeehiveTreater.getBoostAndConsume(int bees)`.
+    ///
+    /// Consumes up to `bees` units of the first available treater food, produces
+    /// `consumed` byproducts (e.g., glass bottles or buckets), and returns the
+    /// proportional additive boost `(boost - 1.0) * (consumed / bees)`.
+    pub fn consume_boost_for_bees(&mut self, bees: u32) -> f32 {
+        if bees == 0 {
+            return 0.0;
+        }
         let Some(idx) = self.slots.iter().position(|(_, c)| *c > 0) else {
             return 0.0;
         };
@@ -744,15 +756,21 @@ impl TreaterState {
         let Some(food) = lookup_treater_food(id) else {
             return 0.0;
         };
-        if count <= 1 {
+        let consumed = count.min(bees);
+        if count <= consumed {
             self.slots.remove(idx);
         } else {
-            self.slots[idx].1 -= 1;
+            self.slots[idx].1 -= consumed;
         }
         if let Some(by) = food.byproduct {
-            *self.byproducts.entry(by).or_insert(0) += 1;
+            *self.byproducts.entry(by).or_insert(0) += consumed;
         }
-        (food.boost - 1.0).max(0.0)
+        let bonus = (food.boost - 1.0).max(0.0);
+        if consumed == bees {
+            bonus
+        } else {
+            bonus * (consumed as f32 / bees as f32)
+        }
     }
 }
 
@@ -937,23 +955,42 @@ impl CentrifugeState {
 
     /// Advance the centrifuge by one tick.
     /// Mirrors `TileModularCentrifuge.logicTick`:
-    /// - active heater multiplies speed by `HEATER_SPEED_MULTIPLIER` (3.0×)
-    /// - overclockers add their bonus (`power - 1.0`)
-    /// - gearbox multiplies output by `gearbox_boost` (1.5× default) on cycle finish.
+    /// - if a heater is present and unpowered (`!heated`), the centrifuge stalls
+    /// - active heater sets base speed to `HEATER_SPEED_MULTIPLIER` (3.0×), then
+    ///   overclockers add their bonus (`power - 1.0`)
+    /// - gearbox bonus is additive on top of `1.0` (`1.0 + bonus`, default 2.5×
+    ///   for one active gearbox) and is applied/consumed ONLY on cycle finish.
     pub fn tick(
         &mut self,
         heated: bool,
         overclocker_bonus: f32,
-        gearbox_mult: f32,
+        gearbox_bonus: f32,
+        config: &MbConfig,
+    ) -> bool {
+        self.tick_with_gearbox(heated, overclocker_bonus, config, || gearbox_bonus)
+    }
+
+    /// Advance the centrifuge by one tick, invoking `consume_gearbox_bonus` ONLY
+    /// when a processing cycle finishes (matching `TileModularCentrifuge.logicTick`
+    /// offsets 608-709 so gearbox wax is consumed once per cycle, not per tick).
+    pub fn tick_with_gearbox(
+        &mut self,
+        heated: bool,
+        overclocker_bonus: f32,
         _config: &MbConfig,
+        consume_gearbox_bonus: impl FnOnce() -> f32,
     ) -> bool {
         if self.combs_queued == 0 {
             return false;
         }
-        let mut mult = 1.0_f32 + overclocker_bonus.max(0.0);
-        if heated && self.components.heaters > 0 {
+        let mut mult = 1.0_f32;
+        if self.components.heaters > 0 {
+            if !heated {
+                return false;
+            }
             mult *= HEATER_SPEED_MULTIPLIER;
         }
+        mult = (mult + overclocker_bonus.max(0.0)).max(1.0);
         self.process += mult * self.tick_speed;
         if self.process < self.waiting_ticks as f32 {
             return false;
@@ -962,9 +999,9 @@ impl CentrifugeState {
         self.combs_queued -= 1;
         self.completed_cycles += 1;
 
-        let out_mult = if gearbox_mult > 1.0 { gearbox_mult } else { 1.0 };
-        self.wax_produced = self.wax_produced.saturating_add((1.0 * out_mult) as u32);
-        self.honey_mb = self.honey_mb.saturating_add((50.0 * out_mult) as u32);
+        let out_mult = (1.0 + consume_gearbox_bonus().max(0.0)).max(1.0);
+        self.wax_produced = self.wax_produced.saturating_add((1.0 * out_mult).round() as u32);
+        self.honey_mb = self.honey_mb.saturating_add((50.0 * out_mult).round() as u32);
         true
     }
 
@@ -1056,10 +1093,8 @@ impl WorldMachines {
                         oc_bonuses.push(b);
                     }
                 }
-                if treat_bonus == 0.0 {
-                    if let Some(tr) = self.treaters.get_mut(&(dim.clone(), pos)) {
-                        treat_bonus = tr.peek_boost();
-                    }
+                if let Some(tr) = self.treaters.get(&(dim.clone(), pos)) {
+                    treat_bonus += tr.peek_boost();
                 }
             }
             let speed = hive.compute_speed(&oc_bonuses);
@@ -1068,9 +1103,7 @@ impl WorldMachines {
                 if treat_bonus > 0.0 {
                     for pos in cube_positions(*core, hive.facing) {
                         if let Some(tr) = self.treaters.get_mut(&(dim.clone(), pos)) {
-                            if tr.consume_boost() > 0.0 {
-                                break;
-                            }
+                            let _ = tr.consume_boost_for_bees(active);
                         }
                     }
                 }
@@ -1081,25 +1114,38 @@ impl WorldMachines {
             if cent.combs_queued == 0 {
                 continue;
             }
+            let positions = cube_positions(*core, cent.facing);
             let mut heated = false;
-            let mut oc_bonus = 0.0_f32;
-            let mut gearbox_mult = 0.0_f32;
-            for pos in cube_positions(*core, cent.facing) {
-                if let Some(h) = self.heaters.get_mut(&(dim.clone(), pos)) {
-                    if h.try_heat(1, &self.config) {
-                        heated = true;
+            if cent.components.heaters > 0 {
+                for pos in &positions {
+                    if let Some(h) = self.heaters.get_mut(&(dim.clone(), *pos)) {
+                        if h.try_heat(1, &self.config) {
+                            heated = true;
+                        }
+                        break;
                     }
                 }
-                if let Some(oc) = self.overclockers.get_mut(&(dim.clone(), pos)) {
-                    oc_bonus += oc.get_boost_and_consume(1, &self.config);
-                }
-                if gearbox_mult == 0.0 {
-                    if let Some(gb) = self.gearboxes.get_mut(&(dim.clone(), pos)) {
-                        gearbox_mult = gb.get_boost_and_consume(&self.config);
-                    }
+                if !heated {
+                    continue;
                 }
             }
-            if cent.tick(heated, oc_bonus, gearbox_mult, &self.config) {
+            let mut oc_bonus = 0.0_f32;
+            for pos in &positions {
+                if let Some(oc) = self.overclockers.get_mut(&(dim.clone(), *pos)) {
+                    oc_bonus += oc.get_boost_and_consume(1, &self.config);
+                }
+            }
+            let cfg = self.config;
+            let gearboxes = &mut self.gearboxes;
+            if cent.tick_with_gearbox(heated, oc_bonus, &cfg, || {
+                let mut total_bonus = 0.0_f32;
+                for pos in &positions {
+                    if let Some(gb) = gearboxes.get_mut(&(dim.clone(), *pos)) {
+                        total_bonus += gb.get_boost_and_consume(&cfg);
+                    }
+                }
+                total_bonus
+            }) {
                 cent_done += 1;
             }
         }

@@ -6,8 +6,8 @@
     "2": "numismatics:block/shop/vendor/creative_display_case_front",
     "3": "numismatics:block/shop/vendor/framed_glass_small",
     "4": "numismatics:block/shop/vendor/creative_display_case_plate",
-    "5": "create:block/creative_casing",
-    "particle": "create:block/creative_casing"
+    "5": "numismatics:block/shop/vendor/creative_casing",
+    "particle": "numismatics:block/shop/vendor/creative_casing"
   },
   "elements": [
     {

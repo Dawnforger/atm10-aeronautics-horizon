@@ -7,7 +7,7 @@
   ],
   "key": {
     "X": "minecraft:iron_ingot",
-    "S": "#c:rods/wooden"
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "structurize:sceptersteel",

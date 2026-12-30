@@ -894,4 +894,152 @@ mod tests {
         let net = &st.xynergy["minecraft:overworld"];
         assert!(net.nodes[&[1, 64, 0]].powered);
     }
+
+    #[test]
+    fn collector_and_lightfield_and_inspect_commands() {
+        let m = XycraftMachines::default();
+        let mut host = FakeHost::new();
+        let dim = DimensionKey::OVERWORLD;
+        {
+            let mut st = lock(&m.state);
+            st.track_block_change(
+                "minecraft:overworld",
+                [4, 100, 0],
+                None,
+                Some("xycraft_machines:extractor"),
+            );
+            st.track_block_change(
+                "minecraft:overworld",
+                [6, 100, 0],
+                None,
+                Some("xycraft_machines:collector"),
+            );
+            st.track_block_change(
+                "minecraft:overworld",
+                [16, 100, 0],
+                None,
+                Some("xycraft_machines:item_io"),
+            );
+            st.track_block_change(
+                "minecraft:overworld",
+                [18, 100, 0],
+                None,
+                Some("xycraft_machines:void_container"),
+            );
+        }
+
+        // Verify collector volume covers nearby drop and excludes far drop
+        {
+            let st = lock(&m.state);
+            assert!(st.nearest_collector("minecraft:overworld", [7.0, 100.5, 1.0]).is_some());
+            assert!(st.nearest_collector("minecraft:overworld", [20.0, 100.5, 0.0]).is_none());
+            assert!(st.nearest_collector("minecraft:the_nether", [6.5, 100.5, 0.5]).is_none());
+        }
+
+        // Verify lightfield command registers field and inspect reports each machine
+        let lf_cmd = CommandInvocation::new(
+            vec!["xycraft_machines".into(), "lightfield".into()],
+            vec![CommandArgument::new(
+                "pos".into(),
+                CommandArgumentValue::BlockPos([20, 100, 0]),
+            )],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(m.handle_command(&mut host, &lf_cmd).unwrap().contains("Light Field active at (20, 100, 0)"));
+        assert!(lock(&m.state).is_in_light_field("minecraft:overworld", [25.0, 105.0, -5.0]));
+
+        let inspect_ext = CommandInvocation::new(
+            vec!["xycraft_machines".into(), "inspect".into()],
+            vec![CommandArgument::new(
+                "pos".into(),
+                CommandArgumentValue::BlockPos([4, 100, 0]),
+            )],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(m.handle_command(&mut host, &inspect_ext).unwrap().contains("[xycraft_machines] Extractor"));
+
+        let inspect_io = CommandInvocation::new(
+            vec!["xycraft_machines".into(), "inspect".into()],
+            vec![CommandArgument::new(
+                "pos".into(),
+                CommandArgumentValue::BlockPos([16, 100, 0]),
+            )],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(m.handle_command(&mut host, &inspect_io).unwrap().contains("mode=fill"));
+
+        let inspect_void = CommandInvocation::new(
+            vec!["xycraft_machines".into(), "inspect".into()],
+            vec![CommandArgument::new(
+                "pos".into(),
+                CommandArgumentValue::BlockPos([18, 100, 0]),
+            )],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(m.handle_command(&mut host, &inspect_void).unwrap().contains("VoidContainer"));
+
+        // Cell charge command clamps at capacity
+        let charge_cmd = CommandInvocation::new(
+            vec!["xycraft_machines".into(), "cell".into()],
+            vec![CommandArgument::new(
+                "amount".into(),
+                CommandArgumentValue::Integer(100),
+            )],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(m.handle_command(&mut host, &charge_cmd).unwrap().contains("stored=500/500"));
+
+        // Invalid tank size rejected cleanly
+        let bad_tank = CommandInvocation::new(
+            vec!["xycraft_machines".into(), "tank".into(), "form".into()],
+            vec![
+                CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([0, 100, 0])),
+                CommandArgument::new("sx".into(), CommandArgumentValue::Integer(2)),
+                CommandArgument::new("sy".into(), CommandArgumentValue::Integer(3)),
+                CommandArgument::new("sz".into(), CommandArgumentValue::Integer(3)),
+            ],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert!(m.handle_command(&mut host, &bad_tank).unwrap().contains("Tank invalid"));
+
+        // Status reflects all tracked machines
+        let status_cmd = CommandInvocation::new(
+            vec!["xycraft_machines".into(), "status".into()],
+            vec![],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let status = m.handle_command(&mut host, &status_cmd).unwrap();
+        assert!(status.contains("light_fields=1"));
+        assert!(status.contains("extractors=1"));
+        assert!(status.contains("collectors=1"));
+        assert!(status.contains("voids=1"));
+    }
+
+    #[test]
+    fn dimension_cleanup_and_flight_zone_isolation() {
+        let mut st = MachinesState::default();
+        st.track_block_change(
+            "minecraft:overworld",
+            [10, 100, 10],
+            None,
+            Some("xycraft_machines:hover_pylon"),
+        );
+        assert!(st.is_in_flight_zone("minecraft:overworld", [20.0, 100.0, 10.0]));
+        assert!(!st.is_in_flight_zone("minecraft:the_nether", [10.0, 100.0, 10.0]));
+        st.track_block_change(
+            "minecraft:overworld",
+            [10, 100, 10],
+            Some("xycraft_machines:hover_pylon"),
+            Some("minecraft:air"),
+        );
+        assert!(!st.is_in_flight_zone("minecraft:overworld", [10.0, 100.0, 10.0]));
+        assert!(st.xynergy["minecraft:overworld"].nodes.is_empty());
+    }
 }

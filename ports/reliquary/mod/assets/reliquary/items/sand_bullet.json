@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/sand_bullet"
+    "model": "reliquary:item/bullets/sand_bullet"
   }
 }

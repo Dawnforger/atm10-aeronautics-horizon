@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": "productivebees:honeycomb_powdery"
+  },
+  "result": {
+    "id": "productivebees:comb_powdery"
+  }
+}

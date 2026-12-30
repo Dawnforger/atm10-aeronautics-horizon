@@ -1,0 +1,75 @@
+{
+  "port_id": "mffs",
+  "pkg_id": "mffs",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "c",
+    "mffs"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 49,
+  "blocks": {
+    "total": 6,
+    "blockstates_present": 6,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 45,
+    "item_defs_present": 45,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 3,
+    "samples": [
+      {
+        "path": "assets/mffs/models/block/biometric_identifier_active.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/mffs/models/block/biometric_identifier.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/mffs/models/block/force_field.json",
+        "loader": "mffs:force_field"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/mffs/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

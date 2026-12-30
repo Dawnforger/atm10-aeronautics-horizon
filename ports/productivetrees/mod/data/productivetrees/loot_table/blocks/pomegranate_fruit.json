@@ -9,35 +9,32 @@
           "name": "productivetrees:pomegranate_leaves"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     },
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "productivetrees:pomegranate_fruit",
+        "state": {
+          "age": "7"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:pomegranate",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "name": "productivetrees:pomegranate"
         }
       ],
-      "conditions": [
+      "modifier": [
         {
-          "condition": "minecraft:match_block",
-          "block": "productivetrees:pomegranate_fruit",
-          "properties": {
-            "age": "7"
-          }
+          "type": "minecraft:set_count",
+          "count": 1
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/pomegranate_fruit"
 }

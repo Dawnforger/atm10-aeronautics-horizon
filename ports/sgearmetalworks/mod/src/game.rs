@@ -47,6 +47,35 @@ pub fn read_uru_defense_tag(stack: &ItemStack) -> (u8, bool) {
     (level, fireproof)
 }
 
+/// Append clean-room tooltip lines for a molten fluid (shared by buckets and `fluid_tooltip`).
+/// Returns the number of lines appended.
+pub fn append_fluid_tooltip(fluid: &rules::MoltenFluidDef, lines: &mut Vec<(Text, u32)>) -> usize {
+    let before = lines.len();
+    let temp_str = if fluid.max_temp == 0 {
+        format!("{}+ C", fluid.min_temp)
+    } else {
+        format!("{}-{} C", fluid.min_temp, fluid.max_temp)
+    };
+    lines.push((
+        Text::literal(format!(
+            "Molten {} | Temp: {} | {} ({} mB/unit, {} mB/block)",
+            fluid.kind.label(),
+            temp_str,
+            rules::format_argb(fluid.color),
+            fluid.kind.unit_mb(),
+            fluid.kind.block_mb(),
+        )),
+        0xFFFF_AA00,
+    ));
+    if fluid.infusing_only {
+        lines.push((
+            Text::literal("Requires infusing onto a Tyrian Steel cast"),
+            0xFFAA_00FF,
+        ));
+    }
+    lines.len() - before
+}
+
 /// Append clean-room tooltip lines for blueprints, casts, molten buckets, and Uru Metal items.
 /// Returns the number of lines appended.
 pub fn append_item_tooltip(item_id: &str, lines: &mut Vec<(Text, u32)>) -> usize {
@@ -75,28 +104,7 @@ pub fn append_item_tooltip(item_id: &str, lines: &mut Vec<(Text, u32)>) -> usize
             ));
         }
     } else if let Some(fluid) = rules::find_fluid_by_bucket(item_id) {
-        let temp_str = if fluid.max_temp == 0 {
-            format!("{}+ C", fluid.min_temp)
-        } else {
-            format!("{}-{} C", fluid.min_temp, fluid.max_temp)
-        };
-        lines.push((
-            Text::literal(format!(
-                "Molten {} | Temp: {} | {} ({} mB/unit, {} mB/block)",
-                fluid.kind.label(),
-                temp_str,
-                rules::format_argb(fluid.color),
-                fluid.kind.unit_mb(),
-                fluid.kind.block_mb(),
-            )),
-            0xFFFF_AA00,
-        ));
-        if fluid.infusing_only {
-            lines.push((
-                Text::literal("Requires infusing onto a Tyrian Steel cast"),
-                0xFFAA_00FF,
-            ));
-        }
+        append_fluid_tooltip(fluid, lines);
     } else if matches!(
         item_id,
         "sgearmetalworks:uru_metal_ingot"

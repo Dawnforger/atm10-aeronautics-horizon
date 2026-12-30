@@ -3,18 +3,17 @@
   "pkg_id": "structurize",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 45,
-  "tests_summary": "11 logic + 5 FakeHost SDK tests passed; cargo-horizon-mod build & check passed (portable, 474637 bytes)",
+  "status": "approved",
+  "parity_pct": 55,
+  "tests_summary": "12 logic + 6 FakeHost SDK tests passed; 66/66 live headless steps passed (log_errors=[]); visual check 4/4 clean (texture_warnings=[]); tex=100% ok=True arr=0; NOTICE bundled",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/structurize.hmod",
   "gaps": [
     "BlockUI client GUIs (14 XML windows depending on blockui mod) replaced by right-click tool actions and typed /structurize server commands",
     "In-world holographic blueprint preview renderer and shaders/alpha.frag custom shader not yet ported",
     "Disk-backed StructurePacks browser, runtime gzipped-NBT .blueprint file I/O, and 26 sync network packets not ported (bundled big_well.blueprint pre-decoded to .sbp; scans stored in bounded in-memory BlueprintStore)",
-    "29 specialized NeoForge/domum_ornamentum placement handlers, block-state property rotation, and entity/chest NBT copy simplified to block-id placement + placeholder resolution; legacy clay_oak_shingle/clay_shingle_slab in big_well.blueprint map to minecraft:brick_stairs/minecraft:brick_slab",
-    "Custom overlaid block model loader (structurize:overlaid) stripped from blocktagsubstitution.json to render standard overlay model",
-    "Horizon 0342a42 FakeHost does not implement Backend::dimension_key_id or Host::dimension (tests use cfg(test) overworld fallback in game::dimension_id)",
-    "Headless server verification pending wave-level horizon-launcher native-build"
+    "29 specialized NeoForge/domum_ornamentum placement handlers, block-state property rotation, and entity/chest NBT copy simplified to block-id placement + placeholder resolution + rotated anchor tag restoration; legacy clay_oak_shingle/clay_shingle_slab in big_well.blueprint map to minecraft:brick_stairs/minecraft:brick_slab",
+    "Custom overlaid block model loader (structurize:overlaid) stripped from blocktagsubstitution.json to render standard cutout overlay model",
+    "Horizon 0342a42 FakeHost does not implement Backend::dimension_key_id or Host::dimension (tests use cfg(test) overworld fallback in game::dimension_id)"
   ]
 }

@@ -80,6 +80,9 @@ mod tests {
         assert!(!cfg.flowing_fluid_protection);
         assert!(!cfg.fire_spread_protection);
         assert_eq!(cfg.long_range_tracker_interval, 20);
+        assert!(cfg.protect_unknown_explosions);
+        assert_eq!(cfg.max_idle_days_before_unclaim, 0.0);
+        assert_eq!(cfg.max_idle_days_before_unforce, 0.0);
         assert!(cfg.block_interact_whitelist.contains("minecraft:crafting_table"));
         assert!(cfg.block_interact_whitelist.contains("minecraft:bell"));
         assert!(cfg.item_right_click_blacklist.contains("minecraft:bucket"));
@@ -308,12 +311,13 @@ mod tests {
         let tid = mgr.ensure_player_team(ALICE, "Alice", 0);
         mgr.claim(&tid, DimChunkPos::from_block_pos(OW, [0, 64, 0]), 0, false).unwrap();
 
-        // Explosions.
+        // Explosions (upstream protects unknown explosions by default).
         assert!(!mgr.can_explosion_affect(OW, [0, 64, 0], Some(BOB)));
         assert!(mgr.can_explosion_affect(OW, [0, 64, 0], Some(ALICE)));
-        assert!(mgr.can_explosion_affect(OW, [0, 64, 0], None)); // protect_unknown_explosions default false
-        mgr.config.protect_unknown_explosions = true;
         assert!(!mgr.can_explosion_affect(OW, [0, 64, 0], None));
+        mgr.config.protect_unknown_explosions = false;
+        assert!(mgr.can_explosion_affect(OW, [0, 64, 0], None));
+        mgr.config.protect_unknown_explosions = true;
 
         // Pistons.
         assert!(!mgr.can_piston_move(OW, [-1, 64, 0], &[[0, 64, 0]], &[]));
@@ -327,15 +331,96 @@ mod tests {
         assert!(!mgr.can_block_spread(OW, [-1, 64, 0], [0, 64, 0], false));
         assert!(mgr.can_block_spread(OW, [1, 64, 0], [2, 64, 0], true));
 
-        // PvP modes.
+        // PvP modes (upstream Never protects claimed chunks, wilderness remains unprotected).
         assert!(mgr.can_pvp(OW, [0, 64, 0], BOB, ALICE));
         mgr.config.pvp_mode = PvPMode::Never;
         assert!(!mgr.can_pvp(OW, [0, 64, 0], BOB, ALICE));
+        assert!(mgr.can_pvp(OW, [500, 64, 500], BOB, ALICE)); // wilderness allowed
         mgr.config.pvp_mode = PvPMode::PerTeam;
         assert!(mgr.can_pvp(OW, [0, 64, 0], BOB, ALICE)); // default allow_pvp = true
         mgr.set_team_property(&tid, "allow_pvp", "false").unwrap();
         assert!(!mgr.can_pvp(OW, [0, 64, 0], BOB, ALICE));
         assert!(mgr.can_pvp(OW, [500, 64, 500], BOB, ALICE)); // wilderness allowed
+    }
+
+    #[test]
+    fn mob_griefing_blacklist_matches_upstream() {
+        let mut mgr = ChunkManager::default();
+        let tid = mgr.ensure_player_team(ALICE, "Alice", 0);
+        mgr.claim(&tid, DimChunkPos::from_block_pos(OW, [0, 64, 0]), 0, false).unwrap();
+
+        // Default blacklist protects against enderman, not non-blacklisted mobs.
+        assert!(!mgr.can_mob_grief(OW, [0, 64, 0], "minecraft:enderman"));
+        assert!(mgr.can_mob_grief(OW, [0, 64, 0], "minecraft:sheep"));
+        // Wilderness always allows.
+        assert!(mgr.can_mob_grief(OW, [500, 64, 500], "minecraft:enderman"));
+        // Team opting in allows enderman griefing.
+        mgr.set_team_property(&tid, "allow_mob_griefing", "true").unwrap();
+        assert!(mgr.can_mob_grief(OW, [0, 64, 0], "minecraft:enderman"));
+    }
+
+    #[test]
+    fn piston_public_claim_and_same_team_allowed() {
+        let mut mgr = ChunkManager::default();
+        let tid = mgr.ensure_player_team(ALICE, "Alice", 0);
+        mgr.claim(&tid, DimChunkPos::from_block_pos(OW, [0, 64, 0]), 0, false).unwrap();
+        // Default allies privacy blocks cross-claim push from wilderness.
+        assert!(!mgr.can_piston_move(OW, [-1, 64, 0], &[[0, 64, 0]], &[]));
+        // Setting block_edit_mode to public allows piston pushes across claim boundary.
+        mgr.set_team_property(&tid, "block_edit_mode", "public").unwrap();
+        assert!(mgr.can_piston_move(OW, [-1, 64, 0], &[[0, 64, 0]], &[]));
+    }
+
+    #[test]
+    fn pvp_between_attacker_and_victim_chunks() {
+        let mut mgr = ChunkManager::default();
+        mgr.config.pvp_mode = PvPMode::PerTeam;
+        let tid = mgr.ensure_player_team(ALICE, "Alice", 0);
+        mgr.claim(&tid, DimChunkPos::from_block_pos(OW, [0, 64, 0]), 0, false).unwrap();
+        mgr.set_team_property(&tid, "allow_pvp", "false").unwrap();
+
+        // Attacker in protected claim shooting victim in wilderness -> blocked.
+        assert!(!mgr.can_pvp_between(OW, [0, 64, 0], OW, [500, 64, 500], ALICE, BOB));
+        // Attacker in wilderness shooting victim in protected claim -> blocked.
+        assert!(!mgr.can_pvp_between(OW, [500, 64, 500], OW, [0, 64, 0], BOB, ALICE));
+        // Both in wilderness -> allowed.
+        assert!(mgr.can_pvp_between(OW, [500, 64, 500], OW, [520, 64, 520], BOB, ALICE));
+    }
+
+    #[test]
+    fn expire_idle_claims_with_owners_and_touch_login() {
+        let mut mgr = ChunkManager::default();
+        mgr.config.max_idle_days_before_unforce = 5.0;
+        let tid = mgr.ensure_player_team(ALICE, "Alice", 0);
+        let p = DimChunkPos::new(OW, ChunkPos::new(2, 2));
+        mgr.claim(&tid, p.clone(), 0, false).unwrap();
+        mgr.force_load(&tid, &p, 0, false).unwrap();
+
+        mgr.touch_team_login(ALICE, 4 * SECONDS_PER_DAY);
+        let (_, uf_early) = mgr.expire_idle_claims_with_owners(6 * SECONDS_PER_DAY);
+        assert!(uf_early.is_empty());
+
+        let (_, uf_late) = mgr.expire_idle_claims_with_owners(10 * SECONDS_PER_DAY);
+        assert_eq!(uf_late, vec![(tid, p)]);
+    }
+
+    #[test]
+    fn force_loaded_queries_and_team_property_fake_players_by_id() {
+        let mut mgr = ChunkManager::default();
+        let tid = mgr.ensure_player_team(ALICE, "Alice", 0);
+        let ow = DimChunkPos::new(OW, ChunkPos::new(0, 0));
+        let ne = DimChunkPos::new(NETHER, ChunkPos::new(1, 0));
+        mgr.claim(&tid, ow.clone(), 0, false).unwrap();
+        mgr.claim(&tid, ne.clone(), 0, false).unwrap();
+        mgr.force_load(&tid, &ow, 0, false).unwrap();
+        mgr.force_load(&tid, &ne, 0, false).unwrap();
+
+        assert_eq!(mgr.force_loaded_in_dimension(OW), vec![(tid.clone(), ow)]);
+        assert_eq!(mgr.all_force_loaded().len(), 2);
+
+        mgr.set_team_property(&tid, "allow_fake_players_by_id", "false").unwrap();
+        assert!(!mgr.teams.get(&tid).unwrap().properties.allow_fake_players_by_id);
+        assert!(mgr.set_team_property(&tid, "nonexistent", "true").is_err());
     }
 
     #[test]

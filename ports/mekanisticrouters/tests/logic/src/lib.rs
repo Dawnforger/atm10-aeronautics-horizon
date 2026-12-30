@@ -107,15 +107,16 @@ mod tests {
         );
 
         assert_eq!(RefillSection::default(), RefillSection::Armor);
-        let mut sec = RefillSection::Armor;
-        sec = sec.cycle();
-        assert_eq!(sec, RefillSection::Main);
+        // Matches upstream ChemicalRefillModule.Section enum ordinal cycle.
+        let mut sec = RefillSection::Main;
         sec = sec.cycle();
         assert_eq!(sec, RefillSection::MainNoHotbar);
         sec = sec.cycle();
+        assert_eq!(sec, RefillSection::Armor);
+        sec = sec.cycle();
         assert_eq!(sec, RefillSection::Offhand);
         sec = sec.cycle();
-        assert_eq!(sec, RefillSection::Armor);
+        assert_eq!(sec, RefillSection::Main);
 
         for s in [
             RefillSection::Main,
@@ -374,5 +375,169 @@ mod tests {
         assert!(target.is_within_range("minecraft:overworld", [0, 64, 0], 12));
         assert!(!target.is_within_range("minecraft:overworld", [0, 64, 0], 11));
         assert!(!target.is_within_range("minecraft:the_nether", [0, 64, 0], 24));
+    }
+
+    #[test]
+    fn get_stored_chemical_and_filter_item_validation() {
+        let empty_no_tanks = ChemicalHandler { tanks: vec![] };
+        assert!(empty_no_tanks.get_stored_chemical().is_none());
+        assert!(!is_item_valid_for_filter(1, false, Some(&empty_no_tanks)));
+
+        // Upstream getStoredChemical reads tank 0 only.
+        let tank0_empty = ChemicalHandler {
+            tanks: vec![
+                ChemicalTank::empty(1000),
+                ChemicalTank::with_stack(1000, ChemicalStack::new("mekanism:oxygen", 500)),
+            ],
+        };
+        assert!(tank0_empty.get_stored_chemical().unwrap().is_empty());
+        assert!(!is_item_valid_for_filter(1, false, Some(&tank0_empty)));
+
+        let tank0_h2 = ChemicalHandler::single(1000, ChemicalStack::new("mekanism:hydrogen", 250));
+        assert_eq!(tank0_h2.get_stored_chemical().unwrap().id, "mekanism:hydrogen");
+        assert!(is_item_valid_for_filter(1, false, Some(&tank0_h2)));
+        assert!(!is_item_valid_for_filter(2, false, Some(&tank0_h2)));
+        assert!(is_item_valid_for_filter(0, false, None));
+        assert!(is_item_valid_for_filter(4, true, None));
+
+        // Empty filter never matches empty stack.
+        let empty_filter = ChemicalFilter::from_handler(None);
+        assert!(!empty_filter.match_chemical(
+            &ChemicalStack::empty(),
+            FilterFlags {
+                whitelist: true,
+                match_tags: true,
+            }
+        ));
+
+        let h2_filter = ChemicalFilter::from_handler(Some(&tank0_h2));
+        assert!(h2_filter.match_item(Some(&tank0_h2), FilterFlags::default()));
+        assert!(!h2_filter.match_item(Some(&tank0_empty), FilterFlags::default()));
+        assert!(!h2_filter.match_item(None, FilterFlags::default()));
+    }
+
+    #[test]
+    fn max_transfer_presets_and_refill_validation() {
+        let mut s = ChemicalSettings::default();
+        let mut seen = Vec::new();
+        for _ in 0..MAX_TRANSFER_PRESETS.len() {
+            s.max_transfer = s.next_max_transfer_preset();
+            seen.push(s.max_transfer);
+        }
+        assert_eq!(seen, vec![100, 500, 1000, 2000, 4000, 0]);
+        s.max_transfer = 999;
+        assert_eq!(s.next_max_transfer_preset(), 0);
+
+        assert_eq!(
+            validate_refill_dimension("minecraft:overworld", &["minecraft:the_end"]),
+            RefillValidation::Ok
+        );
+        assert_eq!(
+            validate_refill_dimension("minecraft:the_end", &["minecraft:the_end"]),
+            RefillValidation::BadDimension
+        );
+    }
+
+    #[test]
+    fn chemical_module_filter_and_nothing_to_transfer_and_multitank() {
+        let cfg = MrConfig::default();
+        let h2 = ChemicalStack::new("mekanism:hydrogen", 500);
+        let o2 = ChemicalStack::new("mekanism:oxygen", 500);
+
+        // Filter blocks disallowed chemical.
+        let mut router = ChemicalHandler::single_empty(2000);
+        let mut tank = ChemicalHandler::single(2000, o2);
+        let allow_only_h2 = [ChemicalFilter::from_stack(&h2)];
+        let blocked = execute_chemical_module(
+            cfg,
+            ChemicalSettings::default(),
+            0,
+            0,
+            &allow_only_h2,
+            FilterFlags {
+                whitelist: true,
+                match_tags: false,
+            },
+            &mut router,
+            &mut tank,
+        );
+        assert_eq!(blocked, TransferOutcome::BlockedByFilter);
+        assert_eq!(router.total_amount(), 0);
+
+        // Empty source yields NothingToTransfer.
+        let mut empty_tank = ChemicalHandler::single_empty(2000);
+        let none = execute_chemical_module(
+            cfg,
+            ChemicalSettings::default(),
+            0,
+            0,
+            &[],
+            FilterFlags::default(),
+            &mut router,
+            &mut empty_tank,
+        );
+        assert_eq!(none, TransferOutcome::NothingToTransfer);
+
+        // Multi-tank spillover insert and matching extract.
+        let mut multi_src = ChemicalHandler {
+            tanks: vec![
+                ChemicalTank::with_stack(500, ChemicalStack::new("mekanism:hydrogen", 400)),
+                ChemicalTank::with_stack(500, ChemicalStack::new("mekanism:hydrogen", 400)),
+            ],
+        };
+        let mut multi_dst = ChemicalHandler {
+            tanks: vec![
+                ChemicalTank::with_stack(500, ChemicalStack::new("mekanism:hydrogen", 200)),
+                ChemicalTank::empty(500),
+            ],
+        };
+        let moved = multi_src.extract_matching(&ChemicalStack::new("mekanism:hydrogen", 600), true);
+        assert_eq!(moved.amount, 600);
+        let rem = multi_dst.insert(&moved, true);
+        assert!(rem.is_empty());
+        assert_eq!(multi_dst.tanks[0].contents.amount, 500);
+        assert_eq!(multi_dst.tanks[1].contents.amount, 300);
+    }
+
+    #[test]
+    fn refill_module_blocks_radiation_and_router_dimension_blacklist() {
+        let cfg = MrConfig::default();
+        let mut waste = ChemicalHandler::single(
+            4000,
+            ChemicalStack::new("mekanism:nuclear_waste", 1000).with_radioactive(true),
+        );
+        let mut slots = vec![RefillSlot {
+            item_id: "mekanism:scuba_tank".into(),
+            handler: Some(ChemicalHandler::single_empty(1000)),
+        }];
+
+        let dim_bl = execute_refill_module(
+            cfg,
+            0,
+            RefillSection::Armor,
+            "minecraft:the_nether",
+            "minecraft:overworld",
+            &["minecraft:the_nether"],
+            &mut waste,
+            &mut slots,
+            |_| true,
+        );
+        assert!(dim_bl.blocked_by_dimension);
+        assert_eq!(dim_bl.total_transferred, 0);
+
+        let rad_bl = execute_refill_module(
+            cfg,
+            0,
+            RefillSection::Armor,
+            "minecraft:overworld",
+            "minecraft:overworld",
+            &[],
+            &mut waste,
+            &mut slots,
+            |_| true,
+        );
+        assert!(rad_bl.blocked_by_radiation);
+        assert_eq!(rad_bl.total_transferred, 0);
+        assert_eq!(rad_bl.slots_refilled, 0);
     }
 }

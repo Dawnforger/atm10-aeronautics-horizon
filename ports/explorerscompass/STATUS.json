@@ -3,9 +3,9 @@
   "pkg_id": "explorerscompass",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 88,
-  "tests_summary": "16/16 logic tests, 7/7 FakeHost SDK tests, content build OK (75 assets, 11 lang, 2 recipes, 4 advancements, 32 frames), cargo-horizon-mod build+check OK (portable, 123304 bytes)",
+  "status": "approved",
+  "parity_pct": 91,
+  "tests_summary": "19/19 logic tests, 9/9 FakeHost SDK tests, content build OK (75 assets, 11 lang, 2 recipes, 4 advancements [plural recipes], 32 frames + blocks.json atlas, NOTICE bundled), texture_audit tex=100% ok=True (blk=0/0 itm=1/1), cargo-horizon-mod build+check OK (portable, 125386 bytes), headless 35/35 passed",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/explorerscompass.hmod",
   "gaps": [
@@ -14,6 +14,6 @@
     "Structure search uses Horizon's synchronous LevelRef::find_nearest_structure rather than upstream's async ConcentricRings/RandomSpread workers; Search for Next probes offset origins around the player instead of skipping exact positions inside the generator.",
     "Cross-dimension structure generation map and StructureType grouping are not exposed by Horizon's datapack entry listing; dimension and group are inferred by ID heuristic (non-vanilla defaults to current dimension).",
     "Item-frame compass needle orientation is unavailable because ItemModelOwner does not expose framed item-frame entity direction; unowned stacks render frame 16.",
-    "FakeHost in Horizon 0342a42 does not implement Backend::player_inventory_slots or pre-populated resolved_blocks; server inventory command/teleport execution awaits live headless verification after orchestrator native-build."
+    "Fallback Y when no safe teleport column is found uses sea_level.clamp(min_y, max_y) instead of upstream's hardcoded 256."
   ]
 }

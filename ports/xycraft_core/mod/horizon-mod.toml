@@ -17,4 +17,5 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 id = "xycraft_core"
 version = "0.7.53"
 sha512 = "745676905fa84c980cf0840e05ea9cfd0d957bd6cb213d6a815a67ace255682d5ef30d73e6e0e50372ff9dad134193d0efc23cc4e285e2ecaffb03e67ccd2cac"
-take = ["assets/xycraft_core", "assets/minecraft/atlases"]
+url = "https://mediafilez.forgecdn.net/files/6872/525/xycraft_core-0.7.53-all.jar"
+take = ["assets/xycraft_core"]

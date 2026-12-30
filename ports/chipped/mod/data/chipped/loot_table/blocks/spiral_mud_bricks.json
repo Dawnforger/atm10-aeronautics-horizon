@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chipped:spiral_mud_bricks"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "chipped:blocks/spiral_mud_bricks"
+}

@@ -52,9 +52,16 @@ def main() -> None:
     else:
         data_dir.mkdir(parents=True, exist_ok=True)
 
+    # Bundle NOTICE inside mod/ so cargo-horizon-mod packs it into the .hmod (PERMISSIVE_EXTRACT).
+    notice_src = PORT_DIR / "NOTICE"
+    notice_bundled = False
+    if notice_src.exists():
+        shutil.copyfile(notice_src, MOD_DIR / "NOTICE")
+        notice_bundled = True
+
     print(
         f"[PERMISSIVE] data={counts} assets={assets} "
-        f"logo={logo_extracted} license_files={license_files}"
+        f"logo={logo_extracted} notice_bundled={notice_bundled} license_files={license_files}"
     )
 
 

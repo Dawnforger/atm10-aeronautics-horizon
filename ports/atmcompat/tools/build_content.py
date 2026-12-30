@@ -156,6 +156,12 @@ def generate_data() -> dict[str, int]:
                 "requires_tool": False,
                 "occludes": False,
             },
+            "shapes": {
+                "default": [[0.125, 0.0, 0.125, 0.875, 0.9375, 0.875]],
+            },
+            "collision_shapes": {
+                "default": [[0.125, 0.0, 0.125, 0.875, 0.9375, 0.875]],
+            },
             "components": {
                 "minecraft:rarity": "epic",
             },
@@ -182,11 +188,11 @@ def generate_data() -> dict[str, int]:
         )
         counts["items"] += 1
 
-    # Items: 3 Grinding Balls
+    # Items: 3 Grinding Balls (upstream EnderIOItems uses registerSimpleItem -> common rarity)
     grinding_balls = [
-        ("allthemodium_grinding_ball", "uncommon"),
-        ("vibranium_grinding_ball", "rare"),
-        ("unobtainium_grinding_ball", "epic"),
+        ("allthemodium_grinding_ball", "common"),
+        ("vibranium_grinding_ball", "common"),
+        ("unobtainium_grinding_ball", "common"),
     ]
     for item_id, rarity in grinding_balls:
         write_json(
@@ -228,23 +234,19 @@ def generate_data() -> dict[str, int]:
             "type": "minecraft:block",
             "pools": [
                 {
-                    "bonus_rolls": 0.0,
-                    "rolls": 1.0,
+                    "rolls": 1,
                     "entries": [
                         {
                             "type": "minecraft:item",
-                            "functions": [
-                                {
-                                    "function": "minecraft:copy_name",
-                                    "source": "block_entity",
-                                },
-                                {
-                                    "function": "minecraft:copy_components",
-                                    "include": [f"{NS}:source_contents"],
-                                    "source": "block_entity",
-                                },
-                            ],
                             "name": f"{NS}:allthemodium_source_jar",
+                            "modifier": {
+                                "type": "minecraft:copy_components",
+                                "source": "block_entity",
+                                "include": [
+                                    "minecraft:custom_name",
+                                    f"{NS}:source_contents",
+                                ],
+                            },
                         }
                     ],
                 }
@@ -371,20 +373,38 @@ def generate_assets() -> dict[str, int]:
         )
         counts["items"] += 1
 
-    # Clean-room en_us lang file (authored fresh, NOT copied from upstream jar)
+    # Clean-room en_us lang file (matching upstream display names, authored fresh)
     write_json(
         MOD_DIR / "assets" / NS / "lang" / "en_us.json",
         {
             f"block.{NS}.allthemodium_source_jar": "Unobtainium Source Jar",
-            f"item.{NS}.allthemodium_capacitor": "Allthemodium Capacitor",
-            f"item.{NS}.vibranium_capacitor": "Vibranium Capacitor",
-            f"item.{NS}.unobtainium_capacitor": "Unobtainium Capacitor",
-            f"item.{NS}.allthemodium_grinding_ball": "Allthemodium Grinding Ball",
+            f"item.{NS}.allthemodium_capacitor": "Modial Capacitor",
+            f"item.{NS}.vibranium_capacitor": "Vibranic Capacitor",
+            f"item.{NS}.unobtainium_capacitor": "Unobtained Capacitor",
+            f"item.{NS}.allthemodium_grinding_ball": "Modium Grinding Ball",
             f"item.{NS}.vibranium_grinding_ball": "Vibranium Grinding Ball",
             f"item.{NS}.unobtainium_grinding_ball": "Unobtainium Grinding Ball",
         },
     )
     counts["lang"] += 1
+
+    # Atlas definition registering all owned textures into minecraft:blocks
+    atlas_resources = [
+        f"{NS}:block/source_jar_frame",
+        f"{NS}:block/source_jar_source",
+        *[f"{NS}:item/{item_id}" for item_id in cap_palettes],
+        *[f"{NS}:item/{item_id}" for item_id in ball_palettes],
+    ]
+    write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "single", "resource": res}
+                for res in atlas_resources
+            ]
+        },
+    )
+    counts["atlas"] = 1
 
     return counts
 

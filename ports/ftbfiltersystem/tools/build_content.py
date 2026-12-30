@@ -63,6 +63,19 @@ def main():
         {"model": {"type": "minecraft:model", "model": f"{NAMESPACE}:item/smart_filter"}},
     )
 
+    # 3b. Clean-room atlas entry so Horizon's sprite atlas explicitly includes the jar sprite
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {
+                    "type": "minecraft:single",
+                    "resource": f"{NAMESPACE}:item/smart_filter",
+                }
+            ]
+        },
+    )
+
     # 4. Wire player's local jar for client-only assets/lang (zero ARR bytes in .hmod)
     if JAR_PATH.is_file():
         manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")

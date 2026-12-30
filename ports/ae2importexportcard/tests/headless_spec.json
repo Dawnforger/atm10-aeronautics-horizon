@@ -1,8 +1,7 @@
 {
   "mod_id": "ae2importexportcard",
   "namespaces": [
-    "ae2importexportcard",
-    "ae2"
+    "ae2importexportcard"
   ],
   "steps": [
     {
@@ -35,11 +34,43 @@
     },
     {
       "action": "command",
+      "cmd": "ae2iec import filter add minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "import filter added: minecraft:cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec import mode blacklist"
+    },
+    {
+      "action": "assert_message",
+      "contains": "import mode = Blacklist"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec import mode whitelist"
+    },
+    {
+      "action": "assert_message",
+      "contains": "import mode = Whitelist"
+    },
+    {
+      "action": "command",
       "cmd": "ae2iec export slot 1 32"
     },
     {
       "action": "assert_message",
       "contains": "export slot 1 target = 32"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec export filter add minecraft:stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "export filter added: minecraft:stone"
     },
     {
       "action": "command",
@@ -51,15 +82,81 @@
     },
     {
       "action": "command",
+      "cmd": "ae2iec upgrade capacity 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "filter slots=36"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec fuzzy percent_75"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fuzzy mode = percent_75"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec buffer"
+    },
+    {
+      "action": "assert_message",
+      "contains": "network buffer"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec run"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sweep complete"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec config allow_energy false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allow_energy_export = false"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec config block_item minecraft:tnt"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocked export item: minecraft:tnt"
+    },
+    {
+      "action": "command",
       "cmd": "ae2iec config show"
     },
     {
       "action": "assert_message",
-      "contains": "allow_energy_export=true"
+      "contains": "allow_energy_export=false"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec config unblock_item minecraft:tnt"
+    },
+    {
+      "action": "assert_message",
+      "contains": "unblocked export item: minecraft:tnt"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec config allow_energy true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allow_energy_export = true"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ae2importexportcard",
-    "panicked at.*ae2importexportcard"
+    "panicked at.*ae2importexportcard",
+    "invalid data file.*ae2importexportcard",
+    "skipped: recipe.*ae2importexportcard"
   ]
 }

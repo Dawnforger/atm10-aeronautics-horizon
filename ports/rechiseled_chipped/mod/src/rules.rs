@@ -321,6 +321,16 @@ impl fmt::Display for RecipeError {
     }
 }
 
+/// Parse a `rechiseled:chiseling` recipe from raw UTF-8 JSON bytes.
+pub fn parse_chiseling_recipe_bytes(
+    recipe_id: &str,
+    bytes: &[u8],
+) -> Result<ChiselingRecipe, RecipeError> {
+    let text = std::str::from_utf8(bytes)
+        .map_err(|e| RecipeError::InvalidJson(format!("invalid utf-8: {e}")))?;
+    parse_chiseling_recipe_json(recipe_id, text)
+}
+
 /// Parse a `rechiseled:chiseling` recipe JSON document without external dependencies.
 ///
 /// Supports both the legacy `{"item": "..."}` shape used by all 275 `rechiseled_chipped`
@@ -481,10 +491,10 @@ impl ChiselingIndex {
             self.remove_group(&recipe.id);
         }
         let group = self.groups.entry(recipe.id.clone()).or_default();
-        if let Some(base) = recipe.base_item() {
-            self.bases
-                .entry(recipe.id.clone())
-                .or_insert_with(|| base.to_owned());
+        if let Some(raw_base) = recipe.base_item() {
+            if let Some(base) = normalize_id(raw_base) {
+                self.bases.entry(recipe.id.clone()).or_insert(base);
+            }
         }
         let mut inserted_for_group = Vec::new();
         for entry in &recipe.entries {
@@ -562,6 +572,43 @@ impl ChiselingIndex {
     /// Look up the entries belonging to a specific group id.
     pub fn group(&self, id: &str) -> Option<&[String]> {
         self.groups.get(id).map(Vec::as_slice)
+    }
+
+    /// Return the normalized base item for a specific group id, if known.
+    pub fn base_of_group(&self, id: &str) -> Option<&str> {
+        self.bases.get(id).map(String::as_str)
+    }
+
+    /// Return the sorted group ids containing `item_id`.
+    pub fn groups_for(&self, item_id: &str) -> Vec<&str> {
+        let Some(norm) = normalize_id(item_id) else {
+            return Vec::new();
+        };
+        self.item_to_groups
+            .get(&norm)
+            .map(|groups| groups.iter().map(String::as_str).collect())
+            .unwrap_or_default()
+    }
+
+    /// Return the sorted group ids shared by both `from_item` and `to_item` (excluding self).
+    pub fn shared_groups(&self, from_item: &str, to_item: &str) -> Vec<&str> {
+        let (Some(from), Some(to)) = (normalize_id(from_item), normalize_id(to_item)) else {
+            return Vec::new();
+        };
+        if from == to {
+            return Vec::new();
+        }
+        let (Some(from_groups), Some(to_groups)) = (
+            self.item_to_groups.get(&from),
+            self.item_to_groups.get(&to),
+        ) else {
+            return Vec::new();
+        };
+        from_groups
+            .iter()
+            .filter(|g| to_groups.contains(*g))
+            .map(String::as_str)
+            .collect()
     }
 
     /// Return every unique variant reachable from `item_id` across all groups containing it.
@@ -893,6 +940,15 @@ impl<'a> JsonParser<'a> {
         Err(RecipeError::InvalidJson("unterminated string".into()))
     }
 
+    fn parse_optional_string(&mut self) -> Result<Option<String>, RecipeError> {
+        if self.bytes[self.pos..].starts_with(b"null") {
+            self.pos += 4;
+            Ok(None)
+        } else {
+            self.parse_string().map(Some)
+        }
+    }
+
     fn parse_bool(&mut self) -> Result<bool, RecipeError> {
         if self.bytes[self.pos..].starts_with(b"true") {
             self.pos += 4;
@@ -957,16 +1013,21 @@ impl<'a> JsonParser<'a> {
                     }
                 }
                 "connecting_item" | "connecting_block" => {
-                    let val = self.parse_string()?;
-                    if key == "connecting_item" || connecting_item.is_none() {
-                        connecting_item = Some(val);
+                    if let Some(val) = self.parse_optional_string()? {
+                        if key == "connecting_item" || connecting_item.is_none() {
+                            connecting_item = Some(val);
+                        }
                     }
                 }
                 "slab" => {
-                    slab = Some(self.parse_string()?);
+                    if let Some(val) = self.parse_optional_string()? {
+                        slab = Some(val);
+                    }
                 }
                 "stairs" => {
-                    stairs = Some(self.parse_string()?);
+                    if let Some(val) = self.parse_optional_string()? {
+                        stairs = Some(val);
+                    }
                 }
                 _ => {
                     self.skip_value()?;

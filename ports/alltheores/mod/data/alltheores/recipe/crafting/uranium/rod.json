@@ -7,12 +7,8 @@
     "ha "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/uranium"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/uranium",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:uranium_rod",

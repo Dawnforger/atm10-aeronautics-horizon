@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:laser_pointer"
+    },
+    "title": {
+      "translate": "advancement.simulated.big_beam"
+    },
+    "description": {
+      "translate": "advancement.simulated.big_beam.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:no_pressure",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "port_id": "cosmeticarmorreworked",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 `render_worn_equipment` only supports hide/tint (`EquipmentRender`), not swapping the worn `ItemStack` drawn by `HumanoidArmorLayer`; `is_skin_armor` hiding and PVP disable toggle work fully, while visual replacement of armor pieces with arbitrary cosmetic armor models awaits a Horizon API replacement hook.",
+    "ARR_USE_JAR policy: upstream `cosarmorinventory.png` and `assets/cosmeticarmorreworked/lang/*.json` are not bundled (wired via `[[jar]]` with exact SHA-512); GUI uses a clean-room 9-slot chest menu (`open_menu`) with vanilla icons and Horizon `screen_widgets` buttons instead of the custom player-preview `GuiCosArmorInventory` screen with recipe book.",
+    "`horizon-mod check <hmod>` returns `not found by SHA-512` on remote Modrinth lookup because `cosmeticarmorreworked-1.21.1-v1-neoforge.jar` is CurseForge-only (`horizon-mod check --uses` exits 0, portable).",
+    "`FakeHost` leaves `send_payload_to_players`, `player_send_payload`, `item_keys`, `game_rule`, `mod_slot_changed`, and `entity_previous_position` unimplemented, so unit tests route them through thin `#[cfg(test)]` hooks in `game.rs`.",
+    "Config is loaded from `<world_dir>/cosmeticarmorreworked/config.txt` (key=value) instead of NeoForge TOML config screens; `CosArmorDeathDrops` NeoForge event has no cross-mod event bus equivalent (only `mod_slot_will_change` / `mod_slot_changed` are emitted)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 0 declared items, 11 commands). Verified dist/cosmeticarmorreworked.hmod (41,781 B, 7 entries, SHA-256 d9ac67dc..., texture_audit 100% ok=True, STATIC_OK #533). Live wave_verify.py passed 32/32 steps in 5.52s (0 log_errors), verifying status, hide/show head & all, invalid slot refusal, empty unequip, curios hidden flag idempotency, toggle disabled/enabled state, and clearcosarmor. Parity adjusted 88% -> 78% honestly because Horizon 0342a42 render_worn_equipment only hides/tints armor and cannot yet swap worn ItemStack models. Visual check n/a (0 declared blocks)."
+}

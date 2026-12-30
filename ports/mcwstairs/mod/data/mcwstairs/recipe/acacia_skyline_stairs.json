@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_skyline_stairs",
+  "pattern": [
+    "W  ",
+    "ZW "
+  ],
+  "key": {
+    "W": "minecraft:stripped_acacia_log",
+    "Z": "minecraft:acacia_log"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwstairs:acacia_skyline_stairs"
+  }
+}

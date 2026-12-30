@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/exorcism_bullet"
+    "model": "reliquary:item/bullets/exorcism_bullet"
   }
 }

@@ -7,12 +7,8 @@
     "a  "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/signalum"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/signalum",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:signalum_plate",

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:storage_blocks/platinum"
-    }
+    "#c:storage_blocks/platinum"
   ],
   "result": {
     "id": "alltheores:platinum_ingot",

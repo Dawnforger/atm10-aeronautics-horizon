@@ -3,9 +3,10 @@
   "pkg_id": "rechiseled",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 88,
-  "tests_summary": "12/12 logic, 4/4 FakeHost SDK, build+check OK (3627 blocks, 44 families, 708 entries, 3627 loot tables, 271 tags, 3628 item defs)",
+  "status": "approved",
+  "parity_pct": 93,
+  "declared_blocks": 3627,
+  "tests_summary": "18/18 logic, 9/9 FakeHost SDK, texture_audit 100% ok=True arr=0, build+check OK (3627 blocks, 44 families, 708 entries, 3627 loot tables, 271 tags, 1 recipe, 1 advancement, 3628 item defs, 3632 clean-room lang keys, 654 atlas sprites)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/rechiseled.hmod",
   "gaps": [
@@ -13,6 +14,7 @@
     "ChiselItemRenderer dynamic stored-block overlay and ChiselItemHighlighter in-world selection outline are not implemented.",
     "BushBlockMixin (allowing vanilla plants/bushes on decorative dirt variants) is not implemented (no Mixin bytecode in Horizon native mods).",
     "JEI/REI/EMI recipe-category compat plugins and dynamic datapack chiseling_recipes reload (PacketUpdateChiselingRecipes) are not implemented; all 44 ATM10A recipes are baked into a static Rust index.",
-    "Horizon menu_set_items refreshes slots in place without updating the window title when toggling shape/connecting/family."
+    "Horizon menu_set_items refreshes slots in place without updating the window title when toggling shape/connecting/family.",
+    "In-world left-click flood-fill matches the exact clicked block ID within a 3x3 face (max 9) rather than swapping arbitrary same-family variants."
   ]
 }

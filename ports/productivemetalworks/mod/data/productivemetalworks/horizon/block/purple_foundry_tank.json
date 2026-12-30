@@ -7,5 +7,19 @@
     "sounds": "minecraft:glass",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north"
   }
 }

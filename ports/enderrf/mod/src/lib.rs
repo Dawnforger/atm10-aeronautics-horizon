@@ -205,7 +205,15 @@ impl State {
     }
 
     /// Push up to `ENDER_BATTERY_EJECT_RATE` FE/tick to every adjacent `ENERGY` capability.
-    fn eject_energy(&self, host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], freq: &Frequency) -> u32 {
+    fn eject_energy(
+        &self,
+        host: &mut dyn ServerHost,
+        level: LevelRef,
+        dim: &str,
+        pos: [i32; 3],
+        freq: &Frequency,
+    ) -> u32 {
+        let src_key = freq.storage_key();
         let mut total_pushed = 0u32;
         for (idx, off) in ALL_OFFSETS.iter().enumerate() {
             let available = self.lock_net().extract_energy(freq, ENDER_BATTERY_EJECT_RATE, true);
@@ -213,6 +221,12 @@ impl State {
                 break;
             }
             let neighbor = [pos[0] + off[0], pos[1] + off[1], pos[2] + off[2]];
+            // Skip net-zero transfer into another Ender Battery on the exact same channel.
+            if self.cached_tile(dim, neighbor).is_some_and(|(k, t)| {
+                k == DeviceKind::Battery && t.frequency.storage_key() == src_key
+            }) {
+                continue;
+            }
             let dir = game::direction_from_index(idx);
             let Some(target) = level.capability(host, &ENERGY, neighbor, Some(game::opposite_direction(dir))) else {
                 continue;
@@ -230,13 +244,27 @@ impl State {
     }
 
     /// Push up to `ENDER_FLASK_EJECT_RATE` mB/tick to every adjacent `enderrf:chemical` capability.
-    fn eject_chemical(&self, host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], freq: &Frequency) -> u64 {
+    fn eject_chemical(
+        &self,
+        host: &mut dyn ServerHost,
+        level: LevelRef,
+        dim: &str,
+        pos: [i32; 3],
+        freq: &Frequency,
+    ) -> u64 {
+        let src_key = freq.storage_key();
         let mut total_pushed = 0u64;
         for (idx, off) in ALL_OFFSETS.iter().enumerate() {
             let Some(sim) = self.lock_net().extract_chemical(freq, ENDER_FLASK_EJECT_RATE, true) else {
                 break;
             };
             let neighbor = [pos[0] + off[0], pos[1] + off[1], pos[2] + off[2]];
+            // Skip net-zero transfer into another Ender Flask on the exact same channel.
+            if self.cached_tile(dim, neighbor).is_some_and(|(k, t)| {
+                k == DeviceKind::Flask && t.frequency.storage_key() == src_key
+            }) {
+                continue;
+            }
             let dir = game::direction_from_index(idx);
             let Some(target) = level.capability(host, &CHEMICALS, neighbor, Some(game::opposite_direction(dir))) else {
                 continue;
@@ -286,13 +314,13 @@ impl State {
             let mode = tile.pressure.toggle();
             game::save_tile_to_ref(host, be, &tile);
             self.cache_tile(dim, pos, kind, tile);
-            host.block_entity_sync(pos);
+            game::sync_block_entity(host, pos);
             game::action_bar(host, click.player, kind.mode_message(mode));
             return true;
         }
 
-        // Diamond in hand: lock / unlock private frequency.
-        if held_id == "minecraft:diamond_block" {
+        // Diamond in hand: lock / unlock private frequency (matches EnderStorage personalItem default).
+        if held_id == "minecraft:diamond" {
             if !tile.frequency.can_access(Some(actor.as_str())) {
                 game::action_bar(host, click.player, "Frequency is locked by another player");
                 return true;
@@ -301,7 +329,7 @@ impl State {
                 tile.frequency.owner = None;
                 game::save_tile_to_ref(host, be, &tile);
                 self.cache_tile(dim, pos, kind, tile.clone());
-                host.block_entity_sync(pos);
+                game::sync_block_entity(host, pos);
                 game::action_bar(
                     host,
                     click.player,
@@ -311,7 +339,7 @@ impl State {
                 tile.frequency.owner = Some(actor);
                 game::save_tile_to_ref(host, be, &tile);
                 self.cache_tile(dim, pos, kind, tile.clone());
-                host.block_entity_sync(pos);
+                game::sync_block_entity(host, pos);
                 game::action_bar(
                     host,
                     click.player,
@@ -333,7 +361,7 @@ impl State {
             tile.frequency = tile.frequency.with_slot(slot, color);
             game::save_tile_to_ref(host, be, &tile);
             self.cache_tile(dim, pos, kind, tile.clone());
-            host.block_entity_sync(pos);
+            game::sync_block_entity(host, pos);
             game::action_bar(
                 host,
                 click.player,
@@ -365,8 +393,20 @@ impl State {
         false
     }
 
-    /// Execute a parsed `/enderrf` command and return the response line.
+    /// Execute a parsed `/enderrf` command in the host's current dimension.
     fn exec_command(&self, host: &mut dyn ServerHost, source: &CommandSource, cmd: EnderRfCmd) -> String {
+        let dim = host.dimension().to_owned();
+        self.exec_command_in_dim(host, &dim, source, cmd)
+    }
+
+    /// Execute a parsed `/enderrf` command against explicit dimension `dim`.
+    fn exec_command_in_dim(
+        &self,
+        host: &mut dyn ServerHost,
+        dim: &str,
+        source: &CommandSource,
+        cmd: EnderRfCmd,
+    ) -> String {
         match cmd {
             EnderRfCmd::Status => self.lock_net().status_summary(),
             EnderRfCmd::BatteryGet { freq } => {
@@ -432,7 +472,6 @@ impl State {
                 }
             }
             EnderRfCmd::AtInfo { pos } => {
-                let dim = host.dimension();
                 let Some(level) = host.level(dim) else {
                     return "enderrf: dimension unavailable".into();
                 };
@@ -461,7 +500,7 @@ impl State {
                 tile.summary(kind, stored, cap)
             }
             EnderRfCmd::AtFreq { pos, freq } => {
-                self.update_tile_at(host, pos, |tile| {
+                self.update_tile_in_dim(host, dim, pos, |tile| {
                     tile.frequency.left = freq.left;
                     tile.frequency.middle = freq.middle;
                     tile.frequency.right = freq.right;
@@ -472,13 +511,13 @@ impl State {
                 })
             }
             EnderRfCmd::AtMode { pos } => {
-                self.update_tile_at(host, pos, |tile| {
+                self.update_tile_in_dim(host, dim, pos, |tile| {
                     let mode = tile.pressure.toggle();
                     format!("Mode set to: {mode}")
                 })
             }
             EnderRfCmd::AtRotate { pos } => {
-                self.update_tile_at(host, pos, |tile| {
+                self.update_tile_in_dim(host, dim, pos, |tile| {
                     let rot = tile.rotate();
                     format!("Rotation set to: {rot}")
                 })
@@ -488,13 +527,13 @@ impl State {
                     CommandSource::Player { player, .. } => player.uuid().to_string(),
                     _ => "console".into(),
                 };
-                self.update_tile_at(host, pos, |tile| {
+                self.update_tile_in_dim(host, dim, pos, |tile| {
                     tile.frequency.owner = Some(owner.clone());
                     format!("Frequency locked: {}", tile.frequency.display())
                 })
             }
             EnderRfCmd::AtUnlock { pos } => {
-                self.update_tile_at(host, pos, |tile| {
+                self.update_tile_in_dim(host, dim, pos, |tile| {
                     tile.frequency.owner = None;
                     format!("Frequency unlocked: {}", tile.frequency.display())
                 })
@@ -502,13 +541,13 @@ impl State {
         }
     }
 
-    fn update_tile_at(
+    fn update_tile_in_dim(
         &self,
         host: &mut dyn ServerHost,
+        dim: &str,
         pos: [i32; 3],
         mutate: impl FnOnce(&mut TileState) -> String,
     ) -> String {
-        let dim = host.dimension();
         let Some(level) = host.level(dim) else {
             return "enderrf: dimension unavailable".into();
         };
@@ -516,6 +555,18 @@ impl State {
         let Some(kind) = Self::device_kind(&block) else {
             return format!("enderrf: no Ender Battery/Flask at {} {} {}", pos[0], pos[1], pos[2]);
         };
+        self.update_tile_with_kind(host, dim, level, pos, kind, mutate)
+    }
+
+    fn update_tile_with_kind(
+        &self,
+        host: &mut dyn ServerHost,
+        dim: &str,
+        level: LevelRef,
+        pos: [i32; 3],
+        kind: DeviceKind,
+        mutate: impl FnOnce(&mut TileState) -> String,
+    ) -> String {
         let Some(be) = host.block_entity(level, pos) else {
             return format!("enderrf: missing block entity at {} {} {}", pos[0], pos[1], pos[2]);
         };
@@ -523,7 +574,7 @@ impl State {
         let msg = mutate(&mut tile);
         game::save_tile_to_ref(host, be, &tile);
         self.cache_tile(dim, pos, kind, tile);
-        host.block_entity_sync(pos);
+        game::sync_block_entity(host, pos);
         match kind {
             DeviceKind::Battery => format!("Ender Battery: {msg}"),
             DeviceKind::Flask => format!("Ender Flask: {msg}"),
@@ -643,14 +694,15 @@ impl ResourceHandler<Chemical> for FlaskChemicalHandler {
     }
 }
 
-/// Shared Part attached to both `enderrf:ender_battery` and `enderrf:ender_flask`.
-struct EnderrfPart {
+/// Dedicated `BlockPart` attached via `r.block_part` so comparator hooks dispatch properly.
+/// (Horizon dispatches `has_analog_output` / `analog_output` on `block_part`, not `block_entity_part`.)
+struct EnderrfBlockPart {
     state: Arc<State>,
     kind: DeviceKind,
 }
 
 #[mod_api::horizon_part]
-impl BlockPart for EnderrfPart {
+impl BlockPart for EnderrfBlockPart {
     fn has_analog_output(&self, _level: &dyn LevelHost, event: &mut HasAnalogOutputEvent) {
         event.output = true;
     }
@@ -664,31 +716,68 @@ impl BlockPart for EnderrfPart {
     }
 }
 
-#[mod_api::horizon_part]
-impl BlockEntityPart for EnderrfPart {
-    fn block_entity_ticks(&self, _host: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) {
-        event.ticks = true;
-    }
+/// Dedicated `ItemPart` attached via `r.item_part` to apply initial yaw rotation on placement
+/// (matches upstream `TileEnderBattery.onPlaced` / `TileEnderFlask.onPlaced`).
+struct EnderrfItemPart {
+    state: Arc<State>,
+    kind: DeviceKind,
+}
 
-    fn block_entity_tick(&self, host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
-        let dim = host.dimension();
+#[mod_api::horizon_part]
+impl ItemPart for EnderrfItemPart {
+    fn on_block_placed_by(&self, host: &mut dyn ServerHost, event: &mut OnBlockPlacedByEvent<'_>) {
+        let dim = host.dimension().to_owned();
+        let Some(level) = host.level(&dim) else {
+            return;
+        };
+        let Some(be) = host.block_entity(level, event.pos) else {
+            return;
+        };
+        let yaw = event
+            .placer
+            .and_then(|p| p.entity().rotation(&*host))
+            .map_or(0.0, |[y, _]| y);
+        let tile = TileState::placed(yaw);
+        game::save_tile_to_ref(host, be, &tile);
+        self.state.cache_tile(&dim, event.pos, self.kind, tile);
+        game::sync_block_entity(host, event.pos);
+    }
+}
+
+/// Dedicated `BlockEntityPart` attached via `r.block_entity_part`.
+/// Kept distinct from `EnderrfBlockPart` so the same part struct is never attached twice.
+struct EnderrfPart {
+    state: Arc<State>,
+    kind: DeviceKind,
+}
+
+impl EnderrfPart {
+    fn tick_with_signal(
+        &self,
+        host: &mut dyn ServerHost,
+        dim: &str,
+        powered: bool,
+        game_time: u64,
+        event: &mut BlockEntityTickEvent<'_>,
+    ) {
         let Some(level) = host.level(dim) else {
             *event.reply = BlockEntityTickReply::Unchanged;
             return;
         };
         let mut tile = game::load_tile_state_from_view(&event.entity.data_view());
-        let powered = level.has_neighbor_signal(&*host, event.pos);
         let mode_changed = tile.pressure.update_server(powered);
         self.state.cache_tile(dim, event.pos, self.kind, tile.clone());
 
         let transferred = if tile.pressure.a_pressure {
             match self.kind {
                 DeviceKind::Battery => {
-                    self.state.eject_energy(host, level, event.pos, &tile.frequency) > 0
+                    self.state
+                        .eject_energy(host, level, dim, event.pos, &tile.frequency)
+                        > 0
                 }
                 DeviceKind::Flask => {
                     self.state
-                        .eject_chemical(host, level, event.pos, &tile.frequency)
+                        .eject_chemical(host, level, dim, event.pos, &tile.frequency)
                         > 0
                 }
             }
@@ -696,18 +785,40 @@ impl BlockEntityPart for EnderrfPart {
             false
         };
 
-        let game_time = level.game_time(&*host).unwrap_or(0) as u64;
         if mode_changed {
             let patch = game::encode_tile_state(&tile);
+            // Persist directly into server NBT; set_client_update_fields alone is one-shot and unsaved.
+            game::merge_into_compound(&mut event.entity.nbt, &patch);
             event.entity.set_client_update_fields(patch);
-            host.block_entity_sync(event.pos);
+            game::sync_block_entity(host, event.pos);
             *event.reply = BlockEntityTickReply::Changed;
         } else if transferred || should_sync_tick(game_time) {
-            host.block_entity_sync(event.pos);
+            game::sync_block_entity(host, event.pos);
             *event.reply = BlockEntityTickReply::Unchanged;
         } else {
             *event.reply = BlockEntityTickReply::Unchanged;
         }
+    }
+}
+
+#[mod_api::horizon_part]
+impl BlockPart for EnderrfPart {}
+
+#[mod_api::horizon_part]
+impl BlockEntityPart for EnderrfPart {
+    fn block_entity_ticks(&self, _host: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) {
+        event.ticks = true;
+    }
+
+    fn block_entity_tick(&self, host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
+        let dim = host.dimension().to_owned();
+        let Some(level) = host.level(&dim) else {
+            *event.reply = BlockEntityTickReply::Unchanged;
+            return;
+        };
+        let powered = level.has_neighbor_signal(&*host, event.pos);
+        let game_time = level.game_time(&*host).unwrap_or(0) as u64;
+        self.tick_with_signal(host, &dim, powered, game_time, event);
     }
 
     fn block_entity_update_tag(&self, event: &mut BlockEntityUpdateTagEvent<'_>) -> Option<Compound> {
@@ -737,6 +848,40 @@ impl Hooks for Enderrf {
             .block_entity_type("ender_flask")
             .blocks(&[ENDER_FLASK_ID])
             .build();
+
+        let battery_block = r.block_key(ENDER_BATTERY_ID);
+        let flask_block = r.block_key(ENDER_FLASK_ID);
+        r.block_part(
+            battery_block,
+            EnderrfBlockPart {
+                state: self.state.clone(),
+                kind: DeviceKind::Battery,
+            },
+        );
+        r.block_part(
+            flask_block,
+            EnderrfBlockPart {
+                state: self.state.clone(),
+                kind: DeviceKind::Flask,
+            },
+        );
+
+        let battery_item = r.item_key(ENDER_BATTERY_ID);
+        let flask_item = r.item_key(ENDER_FLASK_ID);
+        r.item_part(
+            battery_item,
+            EnderrfItemPart {
+                state: self.state.clone(),
+                kind: DeviceKind::Battery,
+            },
+        );
+        r.item_part(
+            flask_item,
+            EnderrfItemPart {
+                state: self.state.clone(),
+                kind: DeviceKind::Flask,
+            },
+        );
 
         let _ = r.block_entity_part(
             &battery_be,
@@ -940,7 +1085,7 @@ mod tests {
             let dim = "minecraft:overworld".to_owned();
             let server: &mut dyn ServerHost = &mut host;
             let level = server.level(&dim).unwrap();
-            let pushed = state.eject_energy(server, level, src, &freq);
+            let pushed = state.eject_energy(server, level, &dim, src, &freq);
             assert_eq!(pushed, ENDER_BATTERY_EJECT_RATE);
             assert_eq!(state.lock_net().energy_stored(&freq), 6_000);
             assert_eq!(
@@ -1103,37 +1248,317 @@ mod tests {
             };
             let server: &mut dyn ServerHost = &mut host;
 
-            let r1 = state.exec_command(
+            // Verify exec_command_in_dim works for battery/flask commands without dimension lookup.
+            let r1 = state.exec_command_in_dim(
                 server,
+                "minecraft:overworld",
                 &src,
                 parse_command("/enderrf battery set red:green:blue 50000").unwrap(),
             );
             assert!(r1.contains("50000/100000 FE"));
 
-            let r2 = state.exec_command(
+            let r2 = state.exec_command_in_dim(
                 server,
+                "minecraft:overworld",
                 &src,
                 parse_command("/enderrf battery get red:green:blue").unwrap(),
             );
             assert!(r2.contains("cmp=8"));
 
-            let r3 = state.exec_command(
+            let r3 = state.exec_command_in_dim(
                 server,
+                "minecraft:overworld",
                 &src,
                 parse_command("/enderrf flask set cyan:cyan:cyan mekanism:steam 16000").unwrap(),
             );
             assert!(r3.contains("16000/64000 mB"));
 
-            let r4 = state.exec_command(server, &src, parse_command("/enderrf status").unwrap());
+            let r4 = state.exec_command_in_dim(
+                server,
+                "minecraft:overworld",
+                &src,
+                parse_command("/enderrf status").unwrap(),
+            );
             assert!(r4.contains("1 energy ch (50000 FE)"));
             assert!(r4.contains("1 chemical ch (16000 mB)"));
 
-            let r5 = state.exec_command(
+            let r5 = state.exec_command_in_dim(
                 server,
+                "minecraft:overworld",
                 &src,
                 parse_command("/enderrf battery clear red:green:blue").unwrap(),
             );
             assert!(r5.contains("cleared"));
+        });
+    }
+
+    #[test]
+    fn block_entity_tick_persists_redstone_mode_to_nbt() {
+        let mod_inst = Enderrf::default();
+        let state = mod_inst.state.clone();
+        let part = EnderrfPart {
+            state: state.clone(),
+            kind: DeviceKind::Battery,
+        };
+        let entries = vec![ModEntry::new("enderrf", Box::new(mod_inst))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let pos = [0, 100, 0];
+            host.level.block_entity(pos).of_type(ENDER_BATTERY_ID);
+
+            let initial = TileState {
+                frequency: Frequency::public(Color::Red, Color::Red, Color::Red),
+                rotation: 1,
+                pressure: rules::PressureState::new(false, false),
+            };
+            let mut entity = ModBlockEntity::new(
+                ENDER_BATTERY_ID.to_owned(),
+                mod_api::item::containers::ModBlockEntityFields {
+                    nbt: game::encode_tile_state(&initial),
+                    items: Vec::new(),
+                    data: Vec::new(),
+                },
+            );
+
+            let dim = "minecraft:overworld";
+            // Tick 1: powered redstone flips Input -> Output AND persists directly in server NBT!
+            let mut reply = BlockEntityTickReply::Unchanged;
+            {
+                let mut event = BlockEntityTickEvent {
+                    reply: &mut reply,
+                    pos,
+                    entity: ModBlockEntityView::new(&mut entity),
+                };
+                part.tick_with_signal(&mut host, dim, true, 1, &mut event);
+            }
+            assert_eq!(reply, BlockEntityTickReply::Changed);
+            let nbt_after_power = ModBlockEntityView::new(&mut entity).nbt.clone();
+            assert_eq!(
+                nbt_after_power.get(&rules::NBT_OUTPUT_MODE.into()),
+                Some(&Tag::Byte(1))
+            );
+            assert!(game::load_tile_state(&nbt_after_power).pressure.a_pressure);
+
+            // Tick 2: unpowered keeps sticky Output mode per upstream rule without reverting NBT.
+            reply = BlockEntityTickReply::Changed;
+            {
+                let mut event = BlockEntityTickEvent {
+                    reply: &mut reply,
+                    pos,
+                    entity: ModBlockEntityView::new(&mut entity),
+                };
+                part.tick_with_signal(&mut host, dim, false, 2, &mut event);
+            }
+            assert_eq!(reply, BlockEntityTickReply::Unchanged);
+            assert_eq!(
+                state.cached_tile(dim, pos).unwrap().1.pressure.mode_name(),
+                "Output"
+            );
+            assert!(
+                game::load_tile_state(&ModBlockEntityView::new(&mut entity).nbt)
+                    .pressure
+                    .a_pressure
+            );
+
+            // Verify block_entity_update_tag includes frequency + live energy amount.
+            let freq = initial.frequency;
+            state.lock_net().set_energy(&freq, 42_000);
+            let server: &dyn ServerHost = &host;
+            let level = server.level(dim).unwrap();
+            let mut tag_ev = BlockEntityUpdateTagEvent {
+                pos,
+                level,
+                entity: &entity,
+            };
+            let tag = part.block_entity_update_tag(&mut tag_ev).unwrap();
+            assert_eq!(tag.get(&"energy".into()), Some(&Tag::Int(42_000)));
+            assert_eq!(tag.get(&rules::NBT_OUTPUT_MODE.into()), Some(&Tag::Byte(1)));
+        });
+    }
+
+    #[test]
+    fn block_part_reports_comparator_analog_output() {
+        let mod_inst = Enderrf::default();
+        let state = mod_inst.state.clone();
+        let entries = vec![ModEntry::new("enderrf", Box::new(mod_inst))];
+        testing::with_mods(entries.into(), || {
+            let dim = "minecraft:overworld";
+            let freq = Frequency::public(Color::Green, Color::White, Color::Yellow);
+            let tile = TileState {
+                frequency: freq.clone(),
+                rotation: 0,
+                pressure: rules::PressureState::new(false, false),
+            };
+            state.cache_tile(dim, [0, 100, 0], DeviceKind::Battery, tile.clone());
+            state.cache_tile(dim, [2, 100, 0], DeviceKind::Flask, tile);
+
+            assert_eq!(state.analog_signal(dim, [0, 100, 0], DeviceKind::Battery), 0);
+            assert_eq!(state.analog_signal(dim, [2, 100, 0], DeviceKind::Flask), 0);
+
+            state.lock_net().set_energy(&freq, 50_000);
+            state.lock_net().set_chemical(&freq, "mekanism:steam", 64_000);
+            assert_eq!(state.analog_signal(dim, [0, 100, 0], DeviceKind::Battery), 8);
+            assert_eq!(state.analog_signal(dim, [2, 100, 0], DeviceKind::Flask), 15);
+            assert_eq!(LevelDimension::of_level(LevelKey::OVERWORLD).key().id(), dim);
+        });
+    }
+
+    #[test]
+    fn battery_skips_same_frequency_neighbor_eject() {
+        let mod_inst = Enderrf::default();
+        let state = mod_inst.state.clone();
+        let entries = vec![ModEntry::new("enderrf", Box::new(mod_inst))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let dim = "minecraft:overworld".to_owned();
+            let src = [0, 100, 0];
+            let dst = [1, 100, 0];
+            let freq = Frequency::public(Color::Red, Color::Red, Color::Red);
+            host.level.block_entity(src).of_type(ENDER_BATTERY_ID);
+            host.level.block_entity(dst).of_type(ENDER_BATTERY_ID);
+            host.level.block_entity(dst).energy = Some(FakeBattery::new(0, 100_000));
+            state.cache_tile(
+                &dim,
+                dst,
+                DeviceKind::Battery,
+                TileState {
+                    frequency: freq.clone(),
+                    rotation: 0,
+                    pressure: rules::PressureState::new(false, false),
+                },
+            );
+            state.lock_net().set_energy(&freq, 10_000);
+
+            let server: &mut dyn ServerHost = &mut host;
+            let level = server.level(&dim).unwrap();
+            let pushed = state.eject_energy(server, level, &dim, src, &freq);
+            assert_eq!(pushed, 0);
+            assert_eq!(state.lock_net().energy_stored(&freq), 10_000);
+        });
+    }
+
+    #[test]
+    fn all_at_commands_work_end_to_end() {
+        let mod_inst = Enderrf::default();
+        let state = mod_inst.state.clone();
+        let entries = vec![ModEntry::new("enderrf", Box::new(mod_inst))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let dim = "minecraft:overworld";
+            let pos = [2, 100, -3];
+            host.level.set_block(pos, ENDER_FLASK_ID);
+            host.level.block_entity(pos).of_type(ENDER_FLASK_ID);
+            let src = CommandSource::Console {
+                permission: PermissionLevel::from_level(4),
+            };
+            let server: &mut dyn ServerHost = &mut host;
+            let level = server.level(dim).unwrap();
+
+            let freq = state.update_tile_with_kind(
+                server,
+                dim,
+                level,
+                pos,
+                DeviceKind::Flask,
+                |tile| {
+                    let parsed = Frequency::parse("cyan:magenta:lime").unwrap();
+                    tile.frequency.left = parsed.left;
+                    tile.frequency.middle = parsed.middle;
+                    tile.frequency.right = parsed.right;
+                    format!("Frequency set to: {}", tile.frequency.display())
+                },
+            );
+            assert!(freq.contains("Ender Flask: Frequency set to: cyan/magenta/lime"));
+
+            let mode = state.update_tile_with_kind(
+                server,
+                dim,
+                level,
+                pos,
+                DeviceKind::Flask,
+                |tile| format!("Mode set to: {}", tile.pressure.toggle()),
+            );
+            assert!(mode.contains("Ender Flask: Mode set to: Output"));
+
+            let rot = state.update_tile_with_kind(
+                server,
+                dim,
+                level,
+                pos,
+                DeviceKind::Flask,
+                |tile| format!("Rotation set to: {}", tile.rotate()),
+            );
+            assert!(rot.contains("Rotation set to: 1"));
+
+            let lock = state.update_tile_with_kind(
+                server,
+                dim,
+                level,
+                pos,
+                DeviceKind::Flask,
+                |tile| {
+                    tile.frequency.owner = Some("console".into());
+                    format!("Frequency locked: {}", tile.frequency.display())
+                },
+            );
+            assert!(lock.contains("[private]"));
+
+            let unlock = state.update_tile_with_kind(
+                server,
+                dim,
+                level,
+                pos,
+                DeviceKind::Flask,
+                |tile| {
+                    tile.frequency.owner = None;
+                    format!("Frequency unlocked: {}", tile.frequency.display())
+                },
+            );
+            assert!(!unlock.contains("[private]"));
+
+            let cached = state.cached_tile(dim, pos).unwrap().1;
+            assert_eq!(cached.rotation, 1);
+            assert!(cached.pressure.a_pressure);
+            assert_eq!(cached.frequency.colors_string(), "cyan:magenta:lime");
+            assert!(!cached.frequency.is_locked());
+
+            let add = state.exec_command_in_dim(
+                server,
+                dim,
+                &src,
+                parse_command("/enderrf battery add blue:blue:blue 1234").unwrap(),
+            );
+            assert!(add.contains("+1234 FE"));
+
+            let fset = state.exec_command_in_dim(
+                server,
+                dim,
+                &src,
+                parse_command("/enderrf flask set cyan:magenta:lime mekanism:oxygen 8000").unwrap(),
+            );
+            assert!(fset.contains("8000/64000 mB"));
+            let fget = state.exec_command_in_dim(
+                server,
+                dim,
+                &src,
+                parse_command("/enderrf flask get cyan:magenta:lime").unwrap(),
+            );
+            assert!(fget.contains("mekanism:oxygen 8000/64000 mB (cmp=2)"));
+            let fclr = state.exec_command_in_dim(
+                server,
+                dim,
+                &src,
+                parse_command("/enderrf flask clear cyan:magenta:lime").unwrap(),
+            );
+            assert!(fclr.contains("cleared"));
+
+            let missing = state.exec_command_in_dim(
+                server,
+                dim,
+                &src,
+                parse_command("/enderrf at 99 100 99 info").unwrap(),
+            );
+            assert!(missing.contains("no Ender Battery/Flask"));
         });
     }
 }

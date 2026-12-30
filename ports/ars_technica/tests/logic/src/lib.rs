@@ -230,4 +230,28 @@ mod tests {
             4.0
         );
     }
+
+    #[test]
+    fn tooltips_and_item_info_cover_all_36_entries() {
+        let mut count = 0usize;
+        for id in rules::BLOCK_IDS
+            .iter()
+            .chain(rules::ITEM_IDS.iter())
+            .copied()
+            .chain(rules::GLYPHS.iter().map(|g| g.id))
+        {
+            let lines = rules::tooltip_lines(id);
+            assert!(!lines.is_empty(), "expected tooltip for {id}");
+            let info = rules::format_item_info(&format!("ars_technica:{id}"));
+            assert!(info.starts_with(&format!("ars_technica:{id}:")), "bad info: {info}");
+            count += 1;
+        }
+        assert_eq!(count, 36);
+        assert!(rules::format_item_info("ars_technica:nope").contains("Unknown ars_technica id"));
+        assert_eq!(rules::SIMPLE_DUNGEON_LOOT_TABLE, "minecraft:chests/simple_dungeon");
+        assert_eq!(rules::POCKET_FACTORY_ITEM_ID, "ars_technica:pocket_factory");
+        assert_eq!(rules::tooltip_lines("pocket_factory").len(), 2);
+        assert!(rules::tooltip_lines("giant_experience_gem")[0].contains("+48"));
+        assert!(rules::tooltip_lines("gargantuan_experience_gem")[0].contains("+192"));
+    }
 }

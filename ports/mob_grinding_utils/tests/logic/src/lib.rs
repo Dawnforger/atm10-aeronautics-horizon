@@ -194,4 +194,47 @@ mod tests {
         assert_eq!(Facing::Up.offset(), [0, 1, 0]);
         assert_eq!(Facing::Down.offset(), [0, -1, 0]);
     }
+
+    #[test]
+    fn beheading_roll_spawn_eggs_conveyor_and_block_lifecycle() {
+        let mut rng = Rng::new(12345);
+        let mut saw = SawState::default();
+        // 0 beheading upgrades -> never drops a head
+        for _ in 0..20 {
+            assert!(roll_beheading(&saw, "minecraft:zombie", &mut rng).is_none());
+        }
+        // 10 beheading upgrades -> 100% head drop
+        for _ in 0..MASHER_MAX_UPGRADES {
+            assert!(saw.add_upgrade("mob_grinding_utils:saw_upgrade_beheading"));
+        }
+        assert_eq!(
+            roll_beheading(&saw, "minecraft:wither_skeleton", &mut rng),
+            Some("minecraft:wither_skeleton_skull")
+        );
+        assert!(roll_beheading(&saw, "minecraft:cow", &mut rng).is_none());
+
+        // Spawn egg mapping
+        assert_eq!(spawn_egg_for("minecraft:zombie"), Some("minecraft:zombie_spawn_egg"));
+        assert_eq!(spawn_egg_for("minecraft:blaze"), Some("minecraft:blaze_spawn_egg"));
+        assert_eq!(spawn_egg_for("minecraft:creeper"), Some("minecraft:creeper_spawn_egg"));
+        assert_eq!(spawn_egg_for("minecraft:ender_dragon"), None);
+
+        // Conveyor push direction
+        assert_eq!(conveyor_push_vector(Facing::North), [0.0, 0.0, -CONVEYOR_SPEED]);
+        assert_eq!(conveyor_push_vector(Facing::South), [0.0, 0.0, CONVEYOR_SPEED]);
+        assert_eq!(conveyor_push_vector(Facing::East), [CONVEYOR_SPEED, 0.0, 0.0]);
+
+        // WorldState place / remove lifecycle
+        let mut ws = WorldState::default();
+        let coord = ("minecraft:overworld".to_owned(), [10, 100, 10]);
+        ws.register_placed_block("tank", coord.clone());
+        assert_eq!(ws.tanks.get(&coord).unwrap().capacity_mb, TANK_CAPACITY_MB);
+        ws.register_placed_block("dreadful_dirt", ("minecraft:overworld".to_owned(), [11, 100, 10]));
+        ws.register_placed_block("delightful_dirt", ("minecraft:overworld".to_owned(), [12, 100, 10]));
+        assert_eq!(ws.dirt_blocks.len(), 2);
+        assert_eq!(ws.total_machines(), 1);
+        ws.remove_placed_block(&coord);
+        assert!(ws.tanks.is_empty());
+        assert_eq!(XP_ORB_DEFAULT_MB, 100);
+    }
 }

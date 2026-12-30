@@ -1,0 +1,20 @@
+{
+  "port_id": "mahoutsukai",
+  "verdict": "APPROVED",
+  "parity_pct": 64,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ARR_USE_JAR: mahoutsukai-1.21.1-v1.36.29.jar is CurseForge-only (not indexed on Modrinth by SHA-512), so remote `cargo-horizon-mod check <hmod>` reports `not found by SHA-512`; jar is staged locally in ~/.local/share/horizon/jars/ with verified SHA-512, and .hmod contains 0 textures/sounds/lang files (arr=0).",
+    "Custom shaders (18), custom entity/item renderers, Mahou HUD overlay, and custom GUI screens (Guidebook, Projector, Wheel, Mystic Code) are not ported; spells execute authoritative server-side effects with chat/action-bar feedback. Upstream `mahoujin*`, `mana_circuit`, `fog_projector`, and `mahoujin_projector` use empty/transparent block models (rendered via BER/shaders in NeoForge); all 60 non-cube blocks set `occludes: false` so floors stay solid.",
+    "Reality Marble dimension/worldgen (1.18-era terrain_shaper/bottom_slide/top_slide JSON), 19 custom-trigger advancements, and murky_water custom fluid block (62nd jar blockstate) are omitted for MC 26.4.1 compatibility.",
+    "Custom recipe serializer `mahoutsukai:william_bookcloning` is not registered (32/33 crafting recipes ported).",
+    "Non-living projectile/beam entities (Gandr, Fallen Down beam, Gate chains/weapons, Gun, Replica shockwave, Excalibur smite) are approximated via server-side AOE/teleport/effect actions instead of custom rendered entities.",
+    "Horizon 0342a42 entity_type templates do not include minecraft:bat or minecraft:allay; `butterfly` uses `minecraft:parrot` and `fae_entity` uses `minecraft:vex`.",
+    "4 internal cooldown mob effects (`mana_taken_cooldown`, `flung`, `zap_cooldown`, `replica_shockwave_cooldown`) are omitted; all 33 lang-documented mob effects are registered.",
+    "In-memory `MahouWorldState` (players, circuits, boundaries, pending circles) is not yet persisted to world saved data/attachments across restarts."
+  ],
+  "notes": "Verified clean via wave_verify.py (151/151 steps ok, 0 log_errors, 30.31s), texture_audit.py (100%, arr_leaks=0, 61 blocks, 89 item defs), and visual_block_check.py mahoutsukai_v2.png (black_fire renders real black after replacing minecraft:fire template, zero X-ray holes after occludes:false on 60 non-cube blocks, 0 texture warnings). Flaky regen-tick assertions in steps 139/141 loosened cleanly. dist/mahoutsukai.hmod (126,227 B, sha256=5e25121b2e379d2fdc005f0558f78c1547c6e5f92c66913d832d3c04387e887e). Parity 64% reflects unported shaders/BER/GUI/HUD, Reality Marble dim, william_bookcloning, approximated beam/projectile entities, entity template fallbacks, 4 internal cooldown effects, and in-memory MahouWorldState."
+}

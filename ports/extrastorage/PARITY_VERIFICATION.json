@@ -1,0 +1,15 @@
+{
+  "port_id": "extrastorage",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Refined Storage runtime API (autocrafting pattern grid execution, network storage bus/disk integration, advanced importer/exporter network ticks, custom container GUIs/sync packets) awaits a Horizon port of refinedstorage.",
+    "52 RS-dependent recipes (36 crafting + 16 extrastorage:upgrade_recipe) and 36 RS-dependent advancements are gated in src/gated_data.rs via Hooks::data_pack_files on ctx.mods().",
+    "46 cross-mod tags and Jade/TOP integration are omitted until those parent/viewer mods are ported."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (AGPLv3, NOTICE bundled). Verified dist/extrastorage.hmod (204,074 B, 216 entries, SHA-256 ecb997fc4450008b0c02ecb2b8d927ddac369a582c2f00365f7365f165e15025, 14 declared blocks, 18 standalone items / 32 item forms, texture_audit 100% ok=True arr=0, STATIC_OK #243 after #234 MC 26.4.1 schema fixes). Live wave_verify.py passed 29/29 steps in 3.98s with 0 log_errors: info, crafter netherite 4 (125x, 81 slots), storage 16384k, upgrade disk_256k+storagepart_1024k->disk_1024k, 6 setblocks, 5/5 loot give mine dropping exact items (Iron Autocrafter, 256k Storage Block, Advanced Importer, Advanced Exporter, 1048576b Fluid Storage Block), and 3 gives. Visual check PASS 14/14 across extrastorage_blocks.png (12/12) and extrastorage_crafters.png (2/2), 0 texture warnings."
+}

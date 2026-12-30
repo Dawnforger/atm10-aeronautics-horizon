@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:lantern",
+  "template": "minecraft:iron_block",
   "item": true,
   "properties": {
     "hardness": 1.0,
@@ -7,5 +7,30 @@
     "sounds": "minecraft:iron_block",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "active": {
+      "type": "boolean"
+    },
+    "facing": {
+      "type": "enum",
+      "values": [
+        "down",
+        "up"
+      ]
+    }
+  },
+  "default_state": {
+    "active": "false",
+    "facing": "up"
+  },
+  "state_light": {
+    "properties": [
+      "active"
+    ],
+    "values": {
+      "false": 0,
+      "true": 15
+    }
   }
 }

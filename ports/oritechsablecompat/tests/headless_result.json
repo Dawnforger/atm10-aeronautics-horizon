@@ -1,6 +1,6 @@
 {
   "mod_id": "oritechsablecompat",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-4800cef94e40/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='oritechsablecompat active: plots=0' matched=True seen=['oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='oritechsablecompat active: plots=0' matched=True seen=['oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
     },
     {
       "step": "2:command",
@@ -28,50 +28,100 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='plot added osc:ship' matched=True seen=['plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='plot added osc:ship' matched=True seen=['oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"projected via osc:ship: (120.50, 74.00, 100.00)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"plots (1): osc:ship\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='projected via osc:ship: (120.50, 74.00, 100.00)' matched=True seen=['projected via osc:ship: (120.50, 74.00, 100.00)', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='plots (1): osc:ship' matched=True seen=['oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', 'plots (1): osc:ship', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"laser_energy=500 fast=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"projected via osc:ship: (120.50, 74.00, 100.00)\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='laser_energy=500' matched=True seen=['projected via osc:ship: (120.50, 74.00, 100.00)', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='projected via osc:ship: (120.50, 74.00, 100.00)' matched=True seen=['projected via osc:ship: (120.50, 74.00, 100.00)', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"nuke_plan boring pos=(120.5,74.5,100.5) power=3.0 fire=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"laser_energy=500 fast=true\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='nuke_plan boring pos=(120.5,74.5,100.5) power=3.0 fire=true' matched=True seen=['projected via osc:ship: (120.50, 74.00, 100.00)', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='laser_energy=500' matched=True seen=['laser_energy=500 fast=true', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"plots cleared: 1\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"sound_params atten=0.500 vol=0.250 pitch=1.000\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='plots cleared: 1' matched=True seen=['projected via osc:ship: (120.50, 74.00, 100.00)', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='sound_params atten=0.500 vol=0.250 pitch=1.000' matched=True seen=['laser_energy=500 fast=true', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"nuke_plan boring pos=(120.5,74.5,100.5) power=3.0 fire=true sound=minecraft:block.lava.pop\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='nuke_plan boring pos=(120.5,74.5,100.5) power=3.0 fire=true' matched=True seen=['laser_energy=500 fast=true', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"nuke_plan reactor block=oritech:reactor_explosion_medium at=(1020,64,1050) sound=minecraft:entity.tnt.primed\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='nuke_plan reactor block=oritech:reactor_explosion_medium at=(1020,64,1050)' matched=True seen=['laser_energy=500 fast=true', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"plot removed osc:ship\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='plot removed osc:ship' matched=True seen=['laser_energy=500 fast=true', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"plot added osc:temp bounds=(0,0,0)..(10,10,10) offset=(5,0,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='plot added osc:temp' matched=True seen=['laser_energy=500 fast=true', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"plots cleared: 1\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='plots cleared: 1' matched=True seen=['laser_energy=500 fast=true', 'projected via osc:ship: (120.50, 74.00, 100.00)', 'plots (1): osc:ship', 'plot added osc:ship bounds=(1000,0,1000)..(1100,100,1100) offset=(-900,10,-950)', 'oritechsablecompat active: plots=0 cmds=1 sounds=0/0 explosions=0/0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.57s\nload pack tables: 0.67s\nload items: 0.82s\nHorizon: resources loaded in 0.9s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-oritechsablecompat-1121909-18242.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 353.70921ms\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 413.843388ms\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.88
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c40dd1c75eef1ea0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.54s\nload pack tables: 2.63s\nload items: 2.77s\nHorizon: resources loaded in 2.8s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-oritechsablecompat-441736-96504.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6d62d3 features=f586a8 packs=0e92cb resources=9f0724 defaults=cacc89 recipes=0efedf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 638.721447ms\nHorizon: live features ready in 697.832235ms\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 6.13
 }

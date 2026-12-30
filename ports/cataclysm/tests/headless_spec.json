@@ -46,25 +46,194 @@
     },
     {
       "action": "command",
+      "cmd": "cataclysm clear_cooldowns"
+    },
+    {
+      "action": "command",
       "cmd": "give @p cataclysm:the_incinerator 1"
     },
     {
       "action": "assert_inventory",
       "item": "cataclysm:the_incinerator",
-      "min": 1
+      "min_count": 1
     },
     {
       "action": "command",
-      "cmd": "setblock 0 100 0 cataclysm:altar_of_fire"
+      "cmd": "give @p cataclysm:ravenous_fang 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cataclysm:ravenous_fang",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p cataclysm:abyss_eye 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cataclysm:abyss_eye",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p cataclysm:void_forge 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cataclysm:void_forge",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 99 0 11 99 2 minecraft:stone replace"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 11 101 2 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 cataclysm:altar_of_fire replace"
     },
     {
       "action": "assert_block",
       "pos": [0, 100, 0],
-      "contains": "cataclysm:altar_of_fire"
+      "block": "cataclysm:altar_of_fire"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 cataclysm:sandstone_poison_dart_trap[facing=south,lit=true] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 0],
+      "block": "cataclysm:sandstone_poison_dart_trap"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 cataclysm:sandstone_spear_trap replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "cataclysm:sandstone_spear_trap"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 cataclysm:spear_block replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "block": "cataclysm:spear_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 cataclysm:melting_netherrack[age=2] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "cataclysm:melting_netherrack"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 cataclysm:chiseled_azure_seastone_pillar[facing=north,top=true] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "block": "cataclysm:chiseled_azure_seastone_pillar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 cataclysm:azure_seastone_mural_cindaria[face=floor,facing=east] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "cataclysm:azure_seastone_mural_cindaria"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 cataclysm:mechanical_fusion_anvil replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "block": "cataclysm:mechanical_fusion_anvil"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 cataclysm:azure_seastone_slab[type=double] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "block": "cataclysm:azure_seastone_slab"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 cataclysm:void_crystal replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 100, 0],
+      "block": "cataclysm:void_crystal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 cataclysm:pointed_icicle[thickness=tip,vertical_direction=up] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "block": "cataclysm:pointed_icicle"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 cataclysm:azure_seastone_bricks replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 0],
+      "block": "cataclysm:azure_seastone_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cataclysm:sandstone_poison_dart_trap",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cataclysm:azure_seastone_slab",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 11 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cataclysm:azure_seastone_bricks",
+      "min_count": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*cataclysm",
-    "panicked at.*cataclysm"
+    "panicked at.*cataclysm",
+    "unregistered.*cataclysm",
+    "recipes: invalid ingredient.*cataclysm",
+    "invalid data file.*cataclysm",
+    "using the missing texture for cataclysm:"
   ]
 }

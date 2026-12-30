@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/coagulated_lava"
+    "model": "xycraft_machines:block/coagulated_lava"
   }
 }

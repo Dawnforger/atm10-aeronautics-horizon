@@ -1,6 +1,6 @@
 {
   "mod_id": "trashcans",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-2403e08ae7f9/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,75 +23,215 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Item Trash Can at [0, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "4:assert_message",
+      "step": "4:command",
       "ok": true,
-      "detail": "needle='Item Trash Can' matched=True seen=['Changed the block at 0, 64, 0', 'Item Trash Can at [0, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Item Trash Can at [0, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 0, 64, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Set item filter slot 0 to minecraft:diamond (Blacklist).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "6:assert_message",
+      "step": "6:command",
       "ok": true,
-      "detail": "needle='minecraft:diamond' matched=True seen=['Set item filter slot 0 to minecraft:diamond (Blacklist).', 'Set item filter slot 0 to minecraft:diamond (Blacklist).', 'Item Trash Can at [0, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 0, 64, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+      "detail": "{\"chat\":[\"Item Trash Can at [0, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6)\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Item filter mode: Whitelist.\"],\"ok\":true}"
+      "detail": "needle='Item Trash Can' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
     },
     {
-      "step": "8:assert_message",
+      "step": "8:command",
       "ok": true,
-      "detail": "needle='Whitelist' matched=True seen=['Item filter mode: Whitelist.', 'Set item filter slot 0 to minecraft:diamond (Blacklist).', 'Item Trash Can at [0, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 0, 64, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+      "detail": "{\"chat\":[\"Fluid Trash Can at [1, 100, 0] | fluids=0mB (filter: Blacklist 0)\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+      "detail": "needle='Fluid Trash Can' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Energy transfer limit set to Max 2500 FE/t (Limited).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Energy Trash Can at [2, 100, 0] | energy=0FE (unlimited)\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='2500 FE/t' matched=True seen=['Item filter mode: Whitelist.', 'Set item filter slot 0 to minecraft:diamond (Blacklist).', 'Item Trash Can at [0, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 0, 64, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+      "detail": "needle='Energy Trash Can' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Ultimate Trash Can at [3, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6) | fluids=0mB (filter: Blacklist 0) | energy=0FE (unlimited)\"],\"ok\":true}"
     },
     {
-      "step": "13:command",
+      "step": "13:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Ultimate Trash Can at [2, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6) | fluids=0mB (filter: Blacklist 0) | energy=0FE (unlimited)\"],\"ok\":true}"
+      "detail": "needle='Ultimate Trash Can' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
     },
     {
-      "step": "14:assert_message",
+      "step": "14:command",
       "ok": true,
-      "detail": "needle='Ultimate Trash Can' matched=True seen=['Item filter mode: Whitelist.', 'Set item filter slot 0 to minecraft:diamond (Blacklist).', 'Item Trash Can at [0, 64, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 0, 64, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+      "detail": "{\"chat\":[\"Set item filter slot 0 to minecraft:diamond (Blacklist).\"],\"ok\":true}"
     },
     {
-      "step": "15:command",
+      "step": "15:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.trashcans.liquid_trash_can] to Player93151\"],\"ok\":true}"
+      "detail": "needle='minecraft:diamond' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Item filter mode: Whitelist.\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Whitelist' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared item filter slot 0.\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared item filter slot 0' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set fluid filter slot 0 to minecraft:lava (Blacklist).\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:lava' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fluid filter mode: Whitelist.\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Whitelist' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared fluid filter slot 0.\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared fluid filter slot 0' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Energy transfer limit set to Max 2500 FE/t (Limited).\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='2500 FE/t' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Energy transfer limit adjusted to Max 3000 FE/t (Limited).\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='3000 FE/t' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Energy transfer limit: Unlimited.\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='Unlimited' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deleted items: (empty)\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='(empty)' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Trash Cans v0.1.0-alpha.1 | 4 blocks (item, liquid, energy, ultimate) | filter slots: 9 | max history: 6 | energy limit range: 1..=10000000 FE/t (default 10000)']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Item Trash Can] from loot table trashcans:blocks/item_trash_can\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Item Trash Can' matched=True seen=['Item Trash Can at [0, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Fluid Trash Can] from loot table trashcans:blocks/liquid_trash_can\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Fluid Trash Can' matched=True seen=['Fluid Trash Can at [1, 100, 0] | fluids=0mB (filter: Blacklist 0)', 'Item Trash Can at [0, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Energy Trash Can] from loot table trashcans:blocks/energy_trash_can\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Energy Trash Can' matched=True seen=['Energy Trash Can at [2, 100, 0] | energy=0FE (unlimited)', 'Fluid Trash Can at [1, 100, 0] | fluids=0mB (filter: Blacklist 0)', 'Item Trash Can at [0, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6)', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Ultimate Trash Can] from loot table trashcans:blocks/ultimate_trash_can\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Ultimate Trash Can' matched=True seen=['Set item filter slot 0 to minecraft:diamond (Blacklist).', 'Ultimate Trash Can at [3, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6) | fluids=0mB (filter: Blacklist 0) | energy=0FE (unlimited)', 'Energy Trash Can at [2, 100, 0] | energy=0FE (unlimited)', 'Fluid Trash Can at [1, 100, 0] | fluids=0mB (filter: Blacklist 0)', 'Item Trash Can at [0, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6)']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Fluid Trash Can] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Fluid Trash Can' matched=True seen=['Item filter mode: Whitelist.', 'Set item filter slot 0 to minecraft:diamond (Blacklist).', 'Ultimate Trash Can at [3, 100, 0] | items=0 (filter: Blacklist 0, history: 0/6) | fluids=0mB (filter: Blacklist 0) | energy=0FE (unlimited)', 'Energy Trash Can at [2, 100, 0] | energy=0FE (unlimited)', 'Fluid Trash Can at [1, 100, 0] | fluids=0mB (filter: Blacklist 0)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.51s\nload pack tables: 0.61s\nload items: 0.79s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-trashcans-1239044-3922.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 363.809447ms\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 430.008591ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.14
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/ab10c6943d0913d4\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4949 images in 4696 places (253 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.44s\nload pack tables: 0.52s\nload items: 0.67s\nHorizon: resources loaded in 0.7s; 37856 block states, 1691 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-trashcans-265192-7253.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 110.937282ms\nHorizon: network recipes key: mods=f57330 features=1988d7 packs=3000dd resources=1250e6 defaults=e8872e recipes=838531\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 149.787976ms\nHorizon: network recipes key: mods=2cf50b features=e1edc6 packs=24f789 resources=b23257 defaults=4d469a recipes=d7c2b2\nHorizon: the network recipes are built (87 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[07:48:31] [Server thread/INFO]: System chat: Player93151 has made the advancement [Clean Disposal]\n[07:48:31] [Server thread/INFO]: System chat: Player93151 has made the advancement [All-in-One Void]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.5
 }

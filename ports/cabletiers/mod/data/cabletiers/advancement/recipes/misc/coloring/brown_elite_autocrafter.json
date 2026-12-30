@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/brown_elite_autocrafter"
+        "recipes": "cabletiers:coloring/brown_elite_autocrafter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -275,4 +275,110 @@ mod tests {
         assert!(hv.accepts("minecraft:dirt"));
         assert!(!hv.accepts("minecraft:stone"));
     }
+
+    #[test]
+    fn ender_source_fill_level_matches_jar_variants() {
+        let mut pool = EnderSourcePool::new(10_000);
+        assert_eq!(pool.fill_level(9), 0);
+        pool.set(9, 1);
+        assert_eq!(pool.fill_level(9), 1);
+        pool.set(9, 999);
+        assert_eq!(pool.fill_level(9), 1);
+        pool.set(9, 1_000);
+        assert_eq!(pool.fill_level(9), 2);
+        pool.set(9, 5_000);
+        assert_eq!(pool.fill_level(9), 6);
+        pool.set(9, 9_999);
+        assert_eq!(pool.fill_level(9), 10);
+        pool.set(9, 10_000);
+        assert_eq!(pool.fill_level(9), 11);
+    }
+
+    #[test]
+    fn command_usages_avoid_word_and_greedy_pitfalls() {
+        for usage in COMMAND_USAGES {
+            assert!(!usage.contains(":word>"), "bad placeholder in {usage}");
+            assert!(!usage.contains(":greedy>"), "bad placeholder in {usage}");
+        }
+        assert!(COMMAND_USAGES.iter().any(|u| u.contains("<loot:id>")));
+    }
+
+    #[test]
+    fn data_and_asset_schemas_are_horizon_26_4_1_clean() {
+        use std::fs;
+        use std::path::Path;
+        let mod_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../mod");
+
+        // NOTICE must be bundled inside mod/ for PERMISSIVE_EXTRACT
+        let notice = fs::read_to_string(mod_dir.join("NOTICE")).expect("mod/NOTICE missing");
+        assert!(notice.contains("LGPLv3"));
+
+        // Block atlas must exist and include clean-room textures
+        let atlas = fs::read_to_string(mod_dir.join("assets/minecraft/atlases/blocks.json"))
+            .expect("blocks.json atlas missing");
+        assert!(atlas.contains("ars_additions:block/mana_still"));
+        assert!(atlas.contains("ars_additions:block/warp_nexus"));
+
+        // ender_source_jar must declare state_properties.fill 0..11
+        let jar_decl = fs::read_to_string(
+            mod_dir.join("data/ars_additions/horizon/block/ender_source_jar.json"),
+        )
+        .expect("ender_source_jar decl missing");
+        assert!(jar_decl.contains("\"state_properties\""));
+        assert!(jar_decl.contains("\"fill\""));
+        assert!(jar_decl.contains("\"11\""));
+
+        // Active loot tables must follow MC 26.4.1 schema (no 1.21.1 keys or copy_name)
+        let loot_dir = mod_dir.join("data/ars_additions/loot_table/blocks");
+        let mut loot_count = 0usize;
+        for entry in fs::read_dir(loot_dir).expect("loot_table/blocks") {
+            let path = entry.expect("entry").path();
+            if path.extension().and_then(|s| s.to_str()) != Some("json") {
+                continue;
+            }
+            loot_count += 1;
+            let text = fs::read_to_string(&path).expect("read loot");
+            for bad in [
+                "\"conditions\":",
+                "\"functions\":",
+                "\"bonus_rolls\":",
+                "\"copy_name\"",
+                "\"copy_custom_data\"",
+                "\"block_state_property\"",
+                "ars_nouveau:",
+            ] {
+                assert!(!text.contains(bad), "forbidden {bad} in {}", path.display());
+            }
+            if text.contains("match_block") {
+                assert!(text.contains("\"blocks\":"), "expected blocks key in {}", path.display());
+                assert!(text.contains("\"state\":"), "expected state key in {}", path.display());
+            }
+        }
+        assert_eq!(loot_count, 35);
+
+        // No builtin/entity or cube_top anywhere in models
+        fn walk_json(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
+            for e in fs::read_dir(dir).expect("dir") {
+                let p = e.expect("e").path();
+                if p.is_dir() {
+                    walk_json(&p, out);
+                } else if p.extension().and_then(|s| s.to_str()) == Some("json") {
+                    out.push(p);
+                }
+            }
+        }
+        let mut models = Vec::new();
+        walk_json(&mod_dir.join("assets/ars_additions/models"), &mut models);
+        for m in models {
+            let txt = fs::read_to_string(&m).expect("read model");
+            assert!(!txt.contains("builtin/entity"), "builtin/entity in {}", m.display());
+            assert!(!txt.contains("cube_top"), "cube_top in {}", m.display());
+            assert!(!txt.contains("\"minecraft:block/chain\""), "renamed 26.4.1 chain parent in {}", m.display());
+            assert!(!txt.contains("ars_nouveau:"), "foreign ref in {}", m.display());
+        }
+
+        // Worldgen/structure dirs must be omitted standalone (ars_nouveau dependencies)
+        assert!(!mod_dir.join("data/ars_additions/worldgen").exists());
+        assert!(!mod_dir.join("data/ars_additions/structure").exists());
+    }
 }

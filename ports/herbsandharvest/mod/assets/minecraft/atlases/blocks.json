@@ -1,0 +1,242 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "source": "block",
+      "prefix": "block/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "entity/conduit",
+      "prefix": "entity/conduit/"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/bell/bell_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/enchantment/enchanting_table_book"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/basket",
+      "prefix": "block/basket/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/cauldron",
+      "prefix": "block/cauldron/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/cheese",
+      "prefix": "block/cheese/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/cheese/cauldron_states",
+      "prefix": "block/cheese/cauldron_states/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/churn",
+      "prefix": "block/churn/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/dessert",
+      "prefix": "block/dessert/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/dessert/cake",
+      "prefix": "block/dessert/cake/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/dessert/pie",
+      "prefix": "block/dessert/pie/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/dessert/pudding",
+      "prefix": "block/dessert/pudding/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/dinner",
+      "prefix": "block/dinner/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/fd_textures",
+      "prefix": "block/fd_textures/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/jars",
+      "prefix": "block/jars/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/leaves",
+      "prefix": "block/leaves/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/salt_basin",
+      "prefix": "block/salt_basin/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/savory_pie",
+      "prefix": "block/savory_pie/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/service",
+      "prefix": "block/service/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/service/juices",
+      "prefix": "block/service/juices/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/soup",
+      "prefix": "block/soup/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/tray",
+      "prefix": "block/tray/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/tree/cinnamon",
+      "prefix": "block/tree/cinnamon/"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/aged_cheddar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/apple_muffin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/asparagus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/black_forest_cupcake"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/blueberry_muffin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/caravane_wedge"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/carrot_cupcake"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/cheddar_wedge"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/cinnamon_roll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/cooked_mutton"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/cooked_porkchop"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/cooked_salmon_steak"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/grapes"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/honey_cookie"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/oatmeal_raisin_cookie"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/peanut_butter_cookie"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/pepperoni_slice"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/pot_roast"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/pumpkin_muffin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/salami_slice"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/sliced_apples"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/sliced_potato"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/snickerdoodle_cookie"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/strawberry_cupcake"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/sugar_cookie"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/sweet_berry_cookie"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/sweet_berry_muffin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/sweet_roll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/wellington"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "herbsandharvest:item/yellow_cupcake"
+    }
+  ]
+}

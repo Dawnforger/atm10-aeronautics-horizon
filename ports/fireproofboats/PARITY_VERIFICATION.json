@@ -1,0 +1,17 @@
+{
+  "port_id": "fireproofboats",
+  "verdict": "APPROVED",
+  "parity_pct": 82,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No custom Boat$Type enum / boat wood variant API in Horizon 0342a42: spawned fireproof boats use tagged minecraft:oak_boat / minecraft:oak_chest_boat backing entities and render with oak wood hull textures (crimson/warped textures wired via [[jar]]).",
+    "No client fluid render-layer hook (ItemBlockRenderTypes.setRenderLayer): config/fireproofboats-client.toml (changeLavaRenderType = true) is registered, loaded, and live-reloaded, and toggleable via /fireproofboats config, but cannot switch lava to translucent.",
+    "No IBoatExtension.canBoatInFluid hook: lava buoyancy is driven server-side via entity_tick_post rather than client-predicted fluid physics.",
+    "Chest boat recipes use minecraft:chest instead of NeoForge #c:chests/wooden.",
+    "Headless server chat formats modded item names as raw translation keys (client [[jar]] lang carries upstream typo 'Crimsom Boat with Chest')."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (9222f8abe4da...eff8) and dist/fireproofboats.hmod (34,708 B, 19 entries, only 4 clean-room items/*.json pointers, portable native library). texture_audit.py passed (100%, blk=0/0, itm=4/4, 0 ARR leaks, lang from jar:assets/fireproofboats/lang/en_us.json). 14/14 logic + 10/10 FakeHost tests (register_configs, last_pos leave/destroy fix, bare boat kind checks). wave_verify.py passed 44/44 steps (8.45s, 0 log errors): status/list, check crimson/warped/oak/bamboo/warped_chest_boat, config toggle round-trip (snake_case & camelCase), give+assert_inventory for all 4 items, spawn all 4 variants (#6-#9), and spawn oak rejection. Honest parity graded 82%. visual: n/a (0 declared blocks)."
+}

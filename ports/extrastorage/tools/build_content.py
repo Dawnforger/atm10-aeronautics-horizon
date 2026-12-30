@@ -48,6 +48,22 @@ RS_SELF_TAG_REMAP = {
     "#refinedstorage:parts/fluids/65536b": "extrastorage:storagepart_65536b_fluid",
     "#refinedstorage:parts/fluids/262144b": "extrastorage:storagepart_262144b_fluid",
     "#refinedstorage:parts/fluids/1048576b": "extrastorage:storagepart_1048576b_fluid",
+    "#refinedstorage:disks/items/256k": "extrastorage:disk_256k",
+    "#refinedstorage:disks/items/1024k": "extrastorage:disk_1024k",
+    "#refinedstorage:disks/items/4096k": "extrastorage:disk_4096k",
+    "#refinedstorage:disks/items/16384k": "extrastorage:disk_16384k",
+    "#refinedstorage:disks/fluids/16384b": "extrastorage:disk_16384b_fluid",
+    "#refinedstorage:disks/fluids/65536b": "extrastorage:disk_65536b_fluid",
+    "#refinedstorage:disks/fluids/262144b": "extrastorage:disk_262144b_fluid",
+    "#refinedstorage:disks/fluids/1048576b": "extrastorage:disk_1048576b_fluid",
+    "#refinedstorage:storage_blocks/items/256k": "extrastorage:block_256k",
+    "#refinedstorage:storage_blocks/items/1024k": "extrastorage:block_1024k",
+    "#refinedstorage:storage_blocks/items/4096k": "extrastorage:block_4096k",
+    "#refinedstorage:storage_blocks/items/16384k": "extrastorage:block_16384k",
+    "#refinedstorage:storage_blocks/fluids/16384b": "extrastorage:block_16384b_fluid",
+    "#refinedstorage:storage_blocks/fluids/65536b": "extrastorage:block_65536b_fluid",
+    "#refinedstorage:storage_blocks/fluids/262144b": "extrastorage:block_262144b_fluid",
+    "#refinedstorage:storage_blocks/fluids/1048576b": "extrastorage:block_1048576b_fluid",
 }
 
 
@@ -77,7 +93,18 @@ def normalize_recipes_26(data_dir: Path) -> int:
         rtype = doc.get("type", "")
         if rtype == "extrastorage:upgrade_recipe":
             # Custom recipe serializer handled natively in Rust (UpgradeRecipeKind).
-            # Keep original schema intact for native decoder.
+            # Resolve ExtraStorage self-tags inside base_disk while preserving schema.
+            if isinstance(doc.get("base_disk"), list):
+                new_bases = []
+                for entry in doc["base_disk"]:
+                    if isinstance(entry, dict) and "tag" in entry:
+                        remapped = RS_SELF_TAG_REMAP.get(f"#{entry['tag']}")
+                        if remapped:
+                            new_bases.append({"item": remapped})
+                            continue
+                    new_bases.append(entry)
+                doc["base_disk"] = new_bases
+            path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
             count += 1
             continue
         if rtype == "minecraft:crafting_shaped" and isinstance(doc.get("key"), dict):
@@ -92,38 +119,194 @@ def normalize_recipes_26(data_dir: Path) -> int:
     return count
 
 
-def _strip_custom_loot_functions(node):
-    """Remove non-vanilla loot functions (handled natively by Rust loot_drops hook)."""
-    if isinstance(node, list):
-        return [_strip_custom_loot_functions(x) for x in node]
-    if isinstance(node, dict):
-        out = {}
-        for k, v in node.items():
-            if k == "functions" and isinstance(v, list):
-                kept = [
-                    _strip_custom_loot_functions(fn)
-                    for fn in v
-                    if not (isinstance(fn, dict) and fn.get("function", "").startswith("extrastorage:"))
-                ]
-                if kept:
-                    out[k] = kept
-            else:
-                out[k] = _strip_custom_loot_functions(v)
-        return out
-    return node
+def _convert_condition_26(cond: dict) -> dict:
+    """Convert a single MC 1.21.1 loot condition to Horizon 26.4.1 `{type: ...}`."""
+    out = dict(cond)
+    if "condition" in out and "type" not in out:
+        out["type"] = out.pop("condition")
+    if "terms" in out and isinstance(out["terms"], list):
+        out["terms"] = [_convert_condition_26(t) if isinstance(t, dict) else t for t in out["terms"]]
+    if "term" in out and isinstance(out["term"], dict):
+        out["term"] = _convert_condition_26(out["term"])
+    return out
+
+
+def _convert_loot_functions_26(funcs: list) -> list:
+    """Strip extrastorage:* custom loot functions and convert `function` -> `type`."""
+    kept = []
+    for fn in funcs:
+        if not isinstance(fn, dict):
+            continue
+        fid = fn.get("type") or fn.get("function", "")
+        if fid.startswith("extrastorage:"):
+            continue
+        out = dict(fn)
+        if "function" in out and "type" not in out:
+            out["type"] = out.pop("function")
+        if "conditions" in out and isinstance(out["conditions"], list):
+            conds = [_convert_condition_26(c) for c in out.pop("conditions") if isinstance(c, dict)]
+            if len(conds) == 1:
+                out["condition"] = conds[0]
+            elif len(conds) > 1:
+                out["condition"] = {"type": "minecraft:all_of", "terms": conds}
+        kept.append(out)
+    return kept
 
 
 def normalize_loot_tables(data_dir: Path) -> int:
+    """Convert all loot tables to Horizon 26.4.1 schema (int rolls, condition:{type})."""
     loot_root = data_dir / "extrastorage" / "loot_table"
     if not loot_root.exists():
         return 0
     count = 0
     for path in sorted(loot_root.rglob("*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
-        cleaned = _strip_custom_loot_functions(doc)
-        path.write_text(json.dumps(cleaned, indent=2) + "\n", encoding="utf-8")
+        top_funcs = []
+        if isinstance(doc.get("functions"), list):
+            top_funcs = _convert_loot_functions_26(doc.pop("functions"))
+        if isinstance(doc.get("pools"), list):
+            new_pools = []
+            for pool in doc["pools"]:
+                if not isinstance(pool, dict):
+                    continue
+                p = dict(pool)
+                if isinstance(p.get("rolls"), float) and p["rolls"].is_integer():
+                    p["rolls"] = int(p["rolls"])
+                if p.get("bonus_rolls") in (0, 0.0):
+                    p.pop("bonus_rolls", None)
+                if "conditions" in p and isinstance(p["conditions"], list):
+                    conds = [_convert_condition_26(c) for c in p.pop("conditions") if isinstance(c, dict)]
+                    if len(conds) == 1:
+                        p["condition"] = conds[0]
+                    elif len(conds) > 1:
+                        p["condition"] = {"type": "minecraft:all_of", "terms": conds}
+                elif isinstance(p.get("condition"), dict):
+                    p["condition"] = _convert_condition_26(p["condition"])
+                if isinstance(p.get("functions"), list):
+                    kept = _convert_loot_functions_26(p["functions"])
+                    if kept:
+                        p["functions"] = kept
+                    else:
+                        p.pop("functions", None)
+                if isinstance(p.get("entries"), list):
+                    new_entries = []
+                    for entry in p["entries"]:
+                        if not isinstance(entry, dict):
+                            continue
+                        e = dict(entry)
+                        if "conditions" in e and isinstance(e["conditions"], list):
+                            conds = [_convert_condition_26(c) for c in e.pop("conditions") if isinstance(c, dict)]
+                            if len(conds) == 1:
+                                e["condition"] = conds[0]
+                            elif len(conds) > 1:
+                                e["condition"] = {"type": "minecraft:all_of", "terms": conds}
+                        efuncs = []
+                        if isinstance(e.get("functions"), list):
+                            efuncs.extend(_convert_loot_functions_26(e["functions"]))
+                        if top_funcs:
+                            efuncs.extend(top_funcs)
+                        if efuncs:
+                            e["modifier"] = efuncs[0] if len(efuncs) == 1 else efuncs
+                        e.pop("functions", None)
+                        new_entries.append(e)
+                    p["entries"] = new_entries
+                new_pools.append(p)
+            doc["pools"] = new_pools
+        path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
         count += 1
     return count
+
+
+def normalize_advancements_26(data_dir: Path) -> int:
+    """Convert MC 1.21.1 `recipe_unlocked` `conditions.recipe` -> `conditions.recipes`."""
+    adv_root = data_dir / "extrastorage" / "advancement"
+    if not adv_root.exists():
+        return 0
+    count = 0
+    for path in sorted(adv_root.rglob("*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        criteria = doc.get("criteria")
+        if isinstance(criteria, dict):
+            for crit in criteria.values():
+                if not isinstance(crit, dict):
+                    continue
+                if crit.get("trigger") == "minecraft:recipe_unlocked":
+                    conds = crit.get("conditions")
+                    if isinstance(conds, dict) and "recipe" in conds and "recipes" not in conds:
+                        conds["recipes"] = conds.pop("recipe")
+        path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+        count += 1
+    return count
+
+
+def _rust_raw_str(text: str) -> str:
+    hashes = "#"
+    while f'"{hashes}' in text:
+        hashes += "#"
+    return f'r{hashes}"{text}"{hashes}'
+
+
+def gate_cross_mod_data(data_dir: Path, mod_src_dir: Path) -> tuple[int, int]:
+    """Move `refinedstorage:` recipes & advancements into `mod/src/gated_data.rs`.
+
+    Horizon 0342a42 logs errors for recipes/advancements referencing missing mods
+    like `refinedstorage`; gating them via `Hooks::data_pack_files` loads them
+    automatically when `refinedstorage` is present.
+    """
+    entries: list[tuple[str, str]] = []
+    n_recipes = 0
+    n_advs = 0
+    for folder in ("recipe", "advancement"):
+        root = data_dir / "extrastorage" / folder
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*.json")):
+            txt = path.read_text(encoding="utf-8")
+            if "refinedstorage:" not in txt:
+                continue
+            compact = json.dumps(json.loads(txt), separators=(",", ":"), sort_keys=True)
+            rel = path.relative_to(root).with_suffix("").as_posix()
+            overlay_path = f"{folder}/extrastorage:{rel}"
+            entries.append((overlay_path, compact))
+            path.unlink()
+            if folder == "recipe":
+                n_recipes += 1
+            else:
+                n_advs += 1
+        # Prune empty subdirectories after moving gated JSONs.
+        for d in sorted(root.rglob("*"), reverse=True):
+            if d.is_dir() and not any(d.iterdir()):
+                d.rmdir()
+
+    lines = [
+        "//! Generated by `tools/build_content.py` — do not edit by hand.",
+        "//!",
+        "//! Cross-mod recipes and recipe-unlock advancements referencing `refinedstorage`.",
+        "//! Injected via `Hooks::data_pack_files` only when `refinedstorage` is loaded,",
+        "//! so standalone Horizon produces zero missing-ingredient errors.",
+        "",
+        "/// Generated gated data pack entries `(overlay_path, json)`.",
+        "pub const GATED_ENTRIES: &[(&str, &str)] = &[",
+    ]
+    for overlay_path, compact in entries:
+        lines.append(f'    ("{overlay_path}", {_rust_raw_str(compact)}),')
+    lines.extend([
+        "];",
+        "",
+        "/// Return overlay `(path, bytes)` entries enabled when `refinedstorage` is loaded.",
+        "pub fn collect_gated_files(has_refinedstorage: bool) -> Vec<(String, Vec<u8>)> {",
+        "    if !has_refinedstorage {",
+        "        return Vec::new();",
+        "    }",
+        "    GATED_ENTRIES",
+        "        .iter()",
+        "        .map(|(path, json)| ((*path).to_string(), json.as_bytes().to_vec()))",
+        "        .collect()",
+        "}",
+        "",
+    ])
+    (mod_src_dir / "gated_data.rs").write_text("\n".join(lines), encoding="utf-8")
+    return n_recipes, n_advs
 
 
 def write_horizon_declarations(data_dir: Path) -> tuple[int, int]:
@@ -205,7 +388,11 @@ def write_horizon_declarations(data_dir: Path) -> tuple[int, int]:
 
 
 def _cutout_cube_model(emissive: bool) -> dict:
-    """Self-contained replacement for refinedstorage:block/{emissive_,}sides_cutout."""
+    """Self-contained replacement for refinedstorage:block/{emissive_,}sides_cutout.
+
+    Omits `down` from the overlay cube because crafter models bind `cutout_down`
+    to the fully opaque `base/bottom` texture (which otherwise Z-fights).
+    """
     shade = not emissive
     overlay_faces = {
         "north": {"texture": "#cutout_north", "cullface": "north"},
@@ -213,7 +400,6 @@ def _cutout_cube_model(emissive: bool) -> dict:
         "west": {"texture": "#cutout_west", "cullface": "west"},
         "east": {"texture": "#cutout_east", "cullface": "east"},
         "up": {"texture": "#cutout_up", "cullface": "up"},
-        "down": {"texture": "#cutout_down", "cullface": "down"},
     }
     if emissive:
         for face in overlay_faces.values():
@@ -293,6 +479,7 @@ def make_assets_self_contained(assets_dir: Path) -> None:
         if item_model.exists():
             txt = item_model.read_text(encoding="utf-8")
             txt = txt.replace("refinedstorage:block/cable/gray", "extrastorage:block/cable_part_border")
+            txt = txt.replace('"parent": "block/block"', '"parent": "minecraft:block/block"')
             item_model.write_text(txt, encoding="utf-8")
 
     # MC 26.4.1 item model definitions (assets/extrastorage/items/<id>.json)
@@ -308,6 +495,23 @@ def make_assets_self_contained(assets_dir: Path) -> None:
         (items_def_dir / f"{item_id}.json").write_text(
             json.dumps(definition, indent=2) + "\n", encoding="utf-8"
         )
+
+    # Emit assets/minecraft/atlases/blocks.json listing every block texture so
+    # Horizon 0342a42 always stitches custom/nested block textures into the atlas.
+    block_tex_dir = es / "textures" / "block"
+    atlas_sources = []
+    if block_tex_dir.exists():
+        for png in sorted(block_tex_dir.rglob("*.png")):
+            rel = png.relative_to(es / "textures").with_suffix("").as_posix()
+            atlas_sources.append({
+                "type": "minecraft:single",
+                "resource": f"extrastorage:{rel}",
+            })
+    atlas_dir = assets_dir / "minecraft" / "atlases"
+    atlas_dir.mkdir(parents=True, exist_ok=True)
+    (atlas_dir / "blocks.json").write_text(
+        json.dumps({"sources": atlas_sources}, indent=2) + "\n", encoding="utf-8"
+    )
 
     # Ensure creative tab title is present in en_us.json
     en_us = es / "lang" / "en_us.json"
@@ -340,12 +544,20 @@ def main() -> None:
 
     n_recipes = normalize_recipes_26(data_dir)
     n_loot = normalize_loot_tables(data_dir)
+    n_advs = normalize_advancements_26(data_dir)
+    n_gated_recipes, n_gated_advs = gate_cross_mod_data(data_dir, MOD_DIR / "src")
     n_blocks, n_items = write_horizon_declarations(data_dir)
     make_assets_self_contained(assets_dir)
 
+    # Bundle NOTICE inside mod/ so cargo-horizon-mod packs it into the .hmod.
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
+
     print(
         f"[PERMISSIVE] data={counts} assets={assets} "
-        f"recipes={n_recipes} loot={n_loot} declared_blocks={n_blocks} declared_items={n_items}"
+        f"recipes={n_recipes} (gated_rs={n_gated_recipes}) advs={n_advs} (gated_rs={n_gated_advs}) "
+        f"loot={n_loot} declared_blocks={n_blocks} declared_items={n_items}"
     )
 
 

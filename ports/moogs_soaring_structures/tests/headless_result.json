@@ -10,7 +10,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -20,7 +20,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='castle_tower' matched=True seen=['Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+      "detail": "needle='mss:1_21_9/castle_tower' matched=True seen=['Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
     },
     {
       "step": "2:command",
@@ -30,45 +30,190 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='arena/arena_2' matched=True seen=['Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+      "detail": "needle='mss:1_21_9/arena/arena_2' matched=True seen=['Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 6 items\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Loaded template \\\"mss:1_21_0/arena/arena_13\\\" at 0, 89, 20\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='item' matched=True seen=['Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Dropped 6 items', 'Dropped 6 items', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+      "detail": "needle='mss:1_21_0/arena/arena_13' matched=True seen=['Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 6 items\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Loaded template \\\"mss:1_21_9/large_tower\\\" at 20, 139, 0\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 5 items\"],\"ok\":true}"
+      "detail": "needle='mss:1_21_9/large_tower' matched=True seen=['Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 9 items\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Loaded template \\\"mss:1_21_9/desert_pyramid\\\" at -20, 139, 0\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"[Player57165] headless_probe_moogs_soaring_structures\"],\"ok\":true}"
+      "detail": "needle='mss:1_21_9/desert_pyramid' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
     },
     {
-      "step": "10:assert_message",
+      "step": "10:command",
       "ok": true,
-      "detail": "needle='headless_probe_moogs_soaring_structures' matched=True seen=['Dropped 6 items', 'Player57165 has made the advancement [Acquire Hardware]', 'Dropped 6 items', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+      "detail": "{\"chat\":[\"Loaded template \\\"mss:1_21_9/taiga\\\" at 0, 109, 20\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='mss:1_21_9/taiga' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mss:1_21_0/muddy_water_hole\\\" at 0, 109, -20\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='mss:1_21_0/muddy_water_hole' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 5 items\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 6 items\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 5 items\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 10 items\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 3 items\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 0 items\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 6 items\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 3 items\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0', 'Loaded template \"mss:1_21_9/castle_tower\" at 20, 89, 0']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 3 items\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mss:1_21_9/taiga\" at 0, 109, 20', 'Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20', 'Loaded template \"mss:1_21_9/arena/arena_2\" at -20, 89, 0']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Trial Key]\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [Trial Key]' matched=True seen=['Loaded template \"mss:1_21_0/muddy_water_hole\" at 0, 109, -20', 'Loaded template \"mss:1_21_9/taiga\" at 0, 109, 20', 'Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0', 'Loaded template \"mss:1_21_0/arena/arena_13\" at 0, 89, 20']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [String]\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Player85252 has made the advancement [Suit Up]', 'Loaded template \"mss:1_21_0/muddy_water_hole\" at 0, 109, -20', 'Loaded template \"mss:1_21_9/taiga\" at 0, 109, 20', 'Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0', 'Loaded template \"mss:1_21_9/large_tower\" at 20, 139, 0']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player85252] headless_probe_moogs_soaring_structures\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='headless_probe_moogs_soaring_structures' matched=True seen=['Dropped 5 items', 'Player85252 has made the advancement [Suit Up]', 'Loaded template \"mss:1_21_0/muddy_water_hole\" at 0, 109, -20', 'Loaded template \"mss:1_21_9/taiga\" at 0, 109, 20', 'Loaded template \"mss:1_21_9/desert_pyramid\" at -20, 139, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-moogs_soaring_structures-_p21u6o_/game/.horizon-cache/mod-content/4ba9c03fa7b88bc3\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.03s\nload pack tables: 4.13s\nload items: 4.30s\nHorizon: resources loaded in 4.4s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-moogs_soaring_structures-212822-47672.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=fea925 features=4ec60a packs=2695a8 resources=dd7a64 defaults=ba0f4e recipes=76dbb0\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.163044605s\nHorizon: live features ready in 1.206676626s\nHorizon: network recipes key: mods=2a5af9 features=8e8570 packs=30403b resources=fcf456 defaults=61b765 recipes=b15cad\nHorizon: the network recipes are built (45 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[12:59:17] [Server thread/INFO]: System chat: Player57165 has made the advancement [Acquire Hardware]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 9.96
+  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-moogs_soaring_structures-svzv_is1/game/.horizon-cache/mod-content/e81ea1005d991c93\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.07s\nload pack tables: 2.15s\nload items: 2.29s\nHorizon: resources loaded in 2.3s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-moogs_soaring_structures-38911-14010.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=fea925 features=4ec60a packs=2695a8 resources=af62a4 defaults=a050fa recipes=10ecb7\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 655.884753ms\nHorizon: live features ready in 713.766934ms\nHorizon: network recipes key: mods=2a5af9 features=8e8570 packs=0ee2e7 resources=c0261e defaults=adc19c recipes=286701\nHorizon: the network recipes are built (45 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[18:38:40] [Server thread/INFO]: System chat: Player85252 has made the advancement [Suit Up]\n[18:38:41] [Server thread/INFO]: System chat: Player85252 has made the advancement [Acquire Hardware]\n[18:38:41] [Server thread/INFO]: System chat: Player85252 has made the advancement [Diamonds!]\n[18:38:41] [Server thread/INFO]: System chat: Player85252 has made the advancement [Cover Me with Diamonds]",
+  "elapsed_s": 8.53
 }

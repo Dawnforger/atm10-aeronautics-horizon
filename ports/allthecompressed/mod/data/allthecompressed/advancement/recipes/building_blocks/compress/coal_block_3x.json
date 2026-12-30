@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/coal_block_3x"
+        "recipes": [
+          "allthecompressed:compress/coal_block_3x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

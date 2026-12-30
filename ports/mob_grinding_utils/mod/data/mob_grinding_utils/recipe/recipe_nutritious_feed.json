@@ -3,16 +3,16 @@
   "category": "misc",
   "pattern": [
     "BCB",
-    "FSW",
-    "BGB"
+    "PSX",
+    "BWB"
   ],
   "key": {
     "B": "mob_grinding_utils:fluid_xp_bucket",
     "C": "minecraft:carrot",
-    "F": "minecraft:apple",
-    "W": "minecraft:wheat",
+    "P": "minecraft:potato",
     "S": "#c:seeds",
-    "G": "minecraft:gold_ingot"
+    "W": "minecraft:wheat",
+    "X": "minecraft:beetroot"
   },
   "result": {
     "id": "mob_grinding_utils:nutritious_chicken_feed",

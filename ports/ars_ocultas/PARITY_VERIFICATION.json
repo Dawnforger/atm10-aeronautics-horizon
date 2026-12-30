@@ -1,0 +1,17 @@
+{
+  "port_id": "ars_ocultas",
+  "verdict": "APPROVED",
+  "parity_pct": 80,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Cross-mod Ars Nouveau API gap: MobJarTile, JarBehaviorRegistry, and SourceUtil are not exposed by Horizon 0342a42; SpiritJarBehaviour (40t item pickup, SpiritMenuWrapper/SpiritScreenWrapper, adjacent push on Crusher/Smelter/Crystallizer/Trader events), live mob pickup/placement into jars, fragile gem shatter sound on success, and actual Source draining await an Ars Nouveau native API.",
+    "Cross-mod Occultism API gap: GoldenSacrificialBowlBlockEntity.notifySacrifice/notifyItemUse and SpiritEntity.setFilterBlacklist are not exposed; the altar records last_action/last_slot/last_source_cost NBT markers and spirit filter mode is stored per (dimension, pos) in mod state.",
+    "Custom recipe types (ars_nouveau:enchanting_apparatus, ars_nouveau:imbuement, occultism:ritual) are normalized to 26.4.1 recipe/ format under data/ars_ocultas/recipe/ (with forge:storage_blocks/iesnium normalized to c:storage_blocks/iesnium) and skipped by Horizon until parent mods register their serializers.",
+    "DocumentationHandler (Patchouli/Modonomicon) and FamiliarDragon/FamiliarDragonHolder (dead code unused by upstream 2.6.2 IntegrationRegistrar) are not wired; IntegrationRegistrar.registerGlyphs and registerSounds are empty upstream.",
+    "Upstream BlockRegistrar uses BlockBehaviour.Properties.of() while data/minecraft/tags/block/ tags it mineable/pickaxe + needs_iron_tool; Horizon block JSON intentionally sets template minecraft:stone, hardness 3.0, explosion_resistance 6.0, requires_tool true, sounds minecraft:stone."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 1 declared block ars_ocultas:altar). Verified dist/ars_ocultas.hmod (35,141 B, 20 entries, SHA-256 92ea0734ddcaa5b3bc6147460420917126d0f027c8615b21cbb3332814c7687e, texture_audit 100% ok=True, STATIC_OK #366, clean-room cube_bottom_top override fixed missing cube_top.json checkerboard). Live wave_verify.py passed 29/29 steps in 6.75s with 0 log_errors. Visual check PASS 1/1 in ars_ocultas_v2.png (purple stone brick altar with gold trim/ring), 0 missing textures, 0 texture warnings."
+}

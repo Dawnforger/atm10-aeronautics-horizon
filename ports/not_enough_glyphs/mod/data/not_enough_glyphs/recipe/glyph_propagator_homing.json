@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:lapis_lazuli",
+    "not_enough_glyphs:glyph_homing_projectile"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_propagator_homing",
+    "count": 1
+  }
+}

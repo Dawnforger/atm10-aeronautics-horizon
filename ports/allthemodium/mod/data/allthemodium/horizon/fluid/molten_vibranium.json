@@ -1,6 +1,7 @@
 {
   "sprite": "minecraft:block/lava_still",
   "tint": 4280790624,
+  "light_level": 15,
   "world": {
     "tick_delay": 15,
     "drop_off": 2,

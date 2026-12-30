@@ -21,7 +21,7 @@ JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/rechiseled_chipped-
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 ASSET_POLICY = "ARR_USE_JAR"
-TAKE_PREFIXES = ["data/rechiseled_chipped/chiseling_recipes"]
+TAKE_PREFIXES = ["data/rechiseled_chipped/chiseling_recipes", "assets/rechiseled_chipped"]
 
 
 def ensure_clean_arr_dirs() -> None:

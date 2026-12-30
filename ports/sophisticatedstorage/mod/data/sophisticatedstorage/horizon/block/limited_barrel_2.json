@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:barrel",
+  "template": "minecraft:oak_planks",
   "item": true,
   "properties": {
     "hardness": 2.5,
@@ -7,5 +7,21 @@
     "sounds": "minecraft:oak_planks",
     "requires_tool": false,
     "occludes": true
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west",
+        "up",
+        "down"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "up"
   }
 }

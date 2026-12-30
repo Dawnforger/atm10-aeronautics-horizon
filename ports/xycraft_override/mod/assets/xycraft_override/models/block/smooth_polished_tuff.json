@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "xycraft_override:block/connected/smooth_polished_tuff_single"
+  }
+}

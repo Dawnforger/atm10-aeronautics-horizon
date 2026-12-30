@@ -1726,6 +1726,32 @@ pub fn clibano_fire_upgrade(item_id: &str) -> Option<ClibanoFireType> {
     }
 }
 
+/// Map a smithing addition item ID to its `ItemModifier` (matches `recipe/smithing/apply_*.json`).
+pub fn modifier_from_addition(item_id: &str) -> Option<ItemModifier> {
+    match item_id {
+        "forbidden_arcanus:sea_prism" => Some(ItemModifier::Aquatic),
+        "forbidden_arcanus:terrastomp_prism" => Some(ItemModifier::Demolishing),
+        "forbidden_arcanus:eternal_stella" => Some(ItemModifier::Eternal),
+        "forbidden_arcanus:smelter_prism" => Some(ItemModifier::Fiery),
+        "forbidden_arcanus:ferrognetic_mixture" => Some(ItemModifier::Magnetized),
+        "forbidden_arcanus:soul_binding_crystal" => Some(ItemModifier::Soulbound),
+        _ => None,
+    }
+}
+
+/// Check whether an item ID is one of the 6 Obsidian Skull variants granting fire resistance.
+pub fn is_obsidian_skull(item_id: &str) -> bool {
+    matches!(
+        item_id,
+        "forbidden_arcanus:obsidian_skull"
+            | "forbidden_arcanus:aurealic_obsidian_skull"
+            | "forbidden_arcanus:cracked_obsidian_skull"
+            | "forbidden_arcanus:eternal_obsidian_skull"
+            | "forbidden_arcanus:fading_obsidian_skull"
+            | "forbidden_arcanus:fragmented_obsidian_skull"
+    )
+}
+
 /// Repair step for Eternal Stella (`3` uses). Returns `Some(remaining_uses)` if consumed.
 pub fn use_eternal_stella(uses_left: u8) -> Option<u8> {
     if uses_left == 0 {

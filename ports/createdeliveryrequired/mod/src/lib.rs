@@ -90,15 +90,21 @@ fn open_market(state: &State, host: &mut dyn ServerHost, player: u128) {
     tell(host, player, msg);
 }
 
-fn open_p2p_terminal(state: &State, host: &mut dyn ServerHost, player: u128) {
+fn open_p2p_terminal(state: &State, host: &mut dyn ServerHost, player: u128, pos: [i32; 3]) {
     let dim = host.dimension().to_string();
     let msg = {
         let w = lock(&state.world);
-        let listings = w.p2p_listings.iter().filter(|l| l.dimension == dim).count();
-        let reqs = w.p2p_requests.iter().filter(|r| r.dimension == dim).count();
-        format!(
-            "[CDR P2P Terminal] {listings} listings, {reqs} requests in {dim} — use /cadr p2p listings|requests"
-        )
+        if let Some(owner) = w.p2p_terminal_owner(&dim, pos)
+            && owner != player
+        {
+            "[CDR] This P2P Terminal belongs to another player.".to_string()
+        } else {
+            let listings = w.p2p_listings.iter().filter(|l| l.dimension == dim).count();
+            let reqs = w.p2p_requests.iter().filter(|r| r.dimension == dim).count();
+            format!(
+                "[CDR P2P Terminal] {listings} listings, {reqs} requests in {dim} — use /cadr p2p listings|requests"
+            )
+        }
     };
     tell(host, player, msg);
 }
@@ -125,17 +131,44 @@ fn bind_p2p_link(state: &State, host: &mut dyn ServerHost, player: u128, pos: [i
     }
 }
 
+fn interact_p2p_link(state: &State, host: &mut dyn ServerHost, player: u128, pos: [i32; 3]) {
+    let dim = host.dimension().to_string();
+    let existing = {
+        let w = lock(&state.world);
+        w.p2p_link_at(&dim, pos).cloned()
+    };
+    match existing {
+        Some(link) if link.owner != player => {
+            tell(host, player, "[CDR] This P2P Link belongs to another player.");
+        }
+        Some(link) => {
+            tell(
+                host,
+                player,
+                format!(
+                    "[CDR P2P Link] #{} '{}' at ({}, {}, {}) — owned by you.",
+                    link.id, link.name, pos[0], pos[1], pos[2]
+                ),
+            );
+        }
+        None => {
+            // Unbound link (e.g. placed via /setblock without set_placed_by) binds on first interact.
+            bind_p2p_link(state, host, player, pos, true);
+        }
+    }
+}
+
 fn open_admin_market(
     state: &State,
     host: &mut dyn ServerHost,
     player: u128,
     held: Option<&ItemStack>,
 ) {
-    let is_creative = host
-        .player(player)
-        .and_then(|p| p.is_creative(&*host))
-        .unwrap_or(false);
-    if !is_creative {
+    let allowed = host.player(player).is_some_and(|p| {
+        p.is_creative(&*host).unwrap_or(false)
+            || p.permission_level(&*host).unwrap_or(0) >= 2
+    });
+    if !allowed {
         tell(
             host,
             player,
@@ -235,7 +268,7 @@ impl BlockPart for MarketBlockPart {
     }
 }
 
-/// P2P Terminal block part: horizontal facing + P2P listing/request summary on right-click.
+/// P2P Terminal block part: horizontal facing + placer ownership + P2P listing/request summary on right-click.
 struct P2PTerminalBlockPart(Arc<State>);
 
 #[mod_api::horizon_part]
@@ -248,12 +281,19 @@ impl BlockPart for P2PTerminalBlockPart {
         placed_facing(level, event)
     }
 
+    fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>) {
+        if let Some(uuid) = event.placer.and_then(|placer| placer.uuid(host)) {
+            let dim = host.dimension().to_string();
+            lock(&self.0.world).register_p2p_terminal(uuid, dim, event.pos);
+        }
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
-        open_p2p_terminal(&self.0, host, event.click.player);
+        open_p2p_terminal(&self.0, host, event.click.player, event.click.pos);
         Some(InteractionResult::SuccessServer)
     }
 
@@ -265,12 +305,12 @@ impl BlockPart for P2PTerminalBlockPart {
         if event.click.hand != Hand::Main {
             return None;
         }
-        open_p2p_terminal(&self.0, host, event.click.player);
+        open_p2p_terminal(&self.0, host, event.click.player, event.click.pos);
         Some(InteractionResult::SuccessServer)
     }
 }
 
-/// P2P Link block part: horizontal facing + binds to placing player + re-bind/status on right-click.
+/// P2P Link block part: horizontal facing + binds to placing player + ownership-checked status on right-click.
 struct P2PLinkBlockPart(Arc<State>);
 
 #[mod_api::horizon_part]
@@ -294,7 +334,7 @@ impl BlockPart for P2PLinkBlockPart {
         host: &mut dyn ServerHost,
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
-        bind_p2p_link(&self.0, host, event.click.player, event.click.pos, true);
+        interact_p2p_link(&self.0, host, event.click.player, event.click.pos);
         Some(InteractionResult::SuccessServer)
     }
 
@@ -306,7 +346,7 @@ impl BlockPart for P2PLinkBlockPart {
         if event.click.hand != Hand::Main {
             return None;
         }
-        bind_p2p_link(&self.0, host, event.click.player, event.click.pos, true);
+        interact_p2p_link(&self.0, host, event.click.player, event.click.pos);
         Some(InteractionResult::SuccessServer)
     }
 }
@@ -521,8 +561,8 @@ impl Hooks for Createdeliveryrequired {
     ) {
         let dim = host.dimension().to_string();
         let mut w = lock(&self.state.world);
-        w.p2p_links
-            .retain(|l| !(l.dimension == dim && l.pos == event.pos));
+        let _ = w.remove_p2p_link_at(&dim, event.pos);
+        let _ = w.remove_p2p_terminal_at(&dim, event.pos);
     }
 
     fn register_commands(
@@ -1223,13 +1263,29 @@ mod tests {
                 &["cadr", "admin", "prices", "check"],
                 vec![CommandArgument::new(
                     "item".into(),
-                    CommandArgumentValue::String("minecraft:diamond_block".into()),
+                    CommandArgumentValue::String("minecraft:diamond".into()),
                 )],
             ),
             "minecraft:overworld",
         )
         .expect("prices check should match");
         assert!(price.contains("100sp"));
+
+        let emerald = run_cadr_command_in_dim(
+            &mod_impl.state,
+            &mut host,
+            &console,
+            &make_cmd(
+                &["cadr", "admin", "prices", "check"],
+                vec![CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::String("minecraft:emerald".into()),
+                )],
+            ),
+            "minecraft:overworld",
+        )
+        .expect("emerald price check should match");
+        assert!(emerald.contains("80sp") && emerald.contains("240sp"));
 
         let fluids = run_cadr_command_in_dim(
             &mod_impl.state,
@@ -1424,5 +1480,37 @@ mod tests {
         )
         .unwrap();
         assert!(ok.contains("160sp total"));
+    }
+
+    #[test]
+    fn p2p_link_and_terminal_ownership_and_cascade_remove() {
+        let mod_impl = Createdeliveryrequired::default();
+        let owner = 0xAAAu128;
+        let other = 0xBBBu128;
+        let pos_link = [4, 64, 8];
+        let pos_term = [6, 64, 8];
+
+        {
+            let mut w = lock(&mod_impl.state.world);
+            w.register_p2p_link(owner, "minecraft:overworld", pos_link, "Owner's Link");
+            w.create_p2p_request(owner, "minecraft:overworld", "minecraft:diamond", 2, 100)
+                .unwrap();
+            w.create_p2p_listing(owner, "minecraft:overworld", "minecraft:emerald", 3, 80)
+                .unwrap();
+            w.register_p2p_terminal(owner, "minecraft:overworld", pos_term);
+
+            assert_eq!(w.p2p_link_at("minecraft:overworld", pos_link).unwrap().owner, owner);
+            assert_eq!(w.p2p_terminal_owner("minecraft:overworld", pos_term), Some(owner));
+            assert_ne!(w.p2p_terminal_owner("minecraft:overworld", pos_term), Some(other));
+
+            let (removed, reqs, lists) = w.remove_p2p_link_at("minecraft:overworld", pos_link);
+            assert!(removed);
+            assert_eq!(reqs, 1);
+            assert_eq!(lists, 1);
+            assert!(w.p2p_requests.is_empty());
+            assert!(w.p2p_listings.is_empty());
+            assert!(w.remove_p2p_terminal_at("minecraft:overworld", pos_term));
+            assert_eq!(w.p2p_terminal_owner("minecraft:overworld", pos_term), None);
+        }
     }
 }

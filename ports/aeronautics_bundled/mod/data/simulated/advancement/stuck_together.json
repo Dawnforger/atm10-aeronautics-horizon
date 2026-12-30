@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:plunger_launcher"
+    },
+    "title": {
+      "translate": "advancement.simulated.stuck_together"
+    },
+    "description": {
+      "translate": "advancement.simulated.stuck_together.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simulated:plunger_launcher"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "simulated:learning_the_ropes",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

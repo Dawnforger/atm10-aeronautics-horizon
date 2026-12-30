@@ -1,0 +1,16 @@
+{
+  "port_id": "botanypotsmystical",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "content::clash forbids owning botanypots namespace; handled via data_pack_files (farmland entries marked required: false while mysticalagriculture is absent, 12 block_derived_soil recipes gated off until registered).",
+    "bookshelf:load_conditions stripped from normalized recipe JSONs and retained as metadata in data_catalog.rs.",
+    "Live in-pot growing does not work yet: botanypots v0.2.43 uses a hardcoded vanilla crop list and does not yet register block_derived_soil or consume mystical_crop recipes; mysticalagriculture and mysticalagradditions are not yet ported.",
+    "No cross-mod Java SPI (BotanyPotsPlugin/CropRegistry/ModConfigs); Prickle paths map to Horizon TOML configs."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (e328c7abc75c...7d3a) and dist/botanypotsmystical.hmod (97,251 B, 174 entries, LGPL-2.1 LICENSE/NOTICE bundled at root and data/botanypotsmystical/license/, icon.png included, namespaces=[]). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 16/16 logic + 9/9 FakeHost tests. wave_verify.py passed 48/48 steps (7.05s, 0 log errors, zero Couldn't load tag botanypots:soil/dirt errors): status/bpm status, soils, tiers, generate across all 3 namespaces, resolve tier 1/5/6-crux, and set/restore across all 5 config keys verified live. Honest parity graded 78%. visual: n/a (0 declared blocks)."
+}

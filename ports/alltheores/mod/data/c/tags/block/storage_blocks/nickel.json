@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:nickel_block",
-      "required": false
-    }
+    "alltheores:nickel_block"
   ]
 }

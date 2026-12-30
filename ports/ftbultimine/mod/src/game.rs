@@ -63,6 +63,20 @@ pub fn main_hand_stack(host: &dyn Host, player: PlayerRef) -> Option<ItemStack> 
         .map(|(_, s)| s)
 }
 
+/// Read the player's currently held off-hand stack (if non-empty).
+pub fn off_hand_stack(host: &dyn Host, player: PlayerRef) -> Option<ItemStack> {
+    host.living(player.entity())
+        .and_then(|living| living.equipment(host, EquipmentSlot::OffHand))
+        .filter(|s| s.count() > 0)
+}
+
+/// Swing the player's hand so batch right-click actions match upstream feedback.
+pub fn swing_hand(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand) {
+    if let Some(living) = host.living(player.entity()) {
+        let _ = living.swing(host, hand, true);
+    }
+}
+
 /// Infer the player's horizontal [`Face`] direction from `EntityRef::direction`.
 pub fn player_facing(host: &dyn Host, player: PlayerRef) -> Face {
     match player.entity().direction(host) {
@@ -124,44 +138,111 @@ pub fn item_in_tag(host: &dyn Host, item_id: &str, tag_id: &str) -> bool {
 }
 
 /// Check whether `stack` is allowed as an Ultimine tool under `cfg` and tags.
-pub fn is_allowed_tool(host: &dyn Host, stack: Option<&ItemStack>, cfg: &ServerConfig) -> bool {
-    let Some(stack) = stack else {
-        return !cfg.require_tool;
-    };
-    let item_id = stack.item().id(host);
-    if item_in_tag(host, &item_id, "ftbultimine:excluded_tools") {
-        return false;
+/// Matches `FTBUltimine.canUltimine`: checks `ftbultimine:excluded_tools/strict` on BOTH hands,
+/// `ftbultimine:excluded_tools` on main hand, and `require_tool` (damageable or `included_tools`).
+pub fn is_allowed_tool(
+    host: &dyn Host,
+    main_hand: Option<&ItemStack>,
+    off_hand: Option<&ItemStack>,
+    cfg: &ServerConfig,
+) -> bool {
+    if let Some(main) = main_hand {
+        let main_id = main.item().id(host);
+        if item_in_tag(host, &main_id, "ftbultimine:excluded_tools/strict")
+            || item_in_tag(host, &main_id, "ftbultimine:excluded_tools")
+        {
+            return false;
+        }
+    }
+    if let Some(off) = off_hand {
+        let off_id = off.item().id(host);
+        if item_in_tag(host, &off_id, "ftbultimine:excluded_tools/strict") {
+            return false;
+        }
     }
     if !cfg.require_tool {
         return true;
     }
-    host.max_damage(stack.item()).unwrap_or(0) > 0
-        || item_in_tag(host, &item_id, "ftbultimine:included_tools")
+    let Some(main) = main_hand else {
+        return false;
+    };
+    let main_id = main.item().id(host);
+    ItemResource::of(main).damageable(host)
+        || host.max_damage(main.item()).unwrap_or(0) > 0
+        || item_in_tag(host, &main_id, "ftbultimine:included_tools")
 }
 
-/// Check if a block is excluded from Ultimine breaking by the `ftbultimine:excluded_blocks` tag
-/// (or disallowed when `ftbultimine:block_whitelist` is non-empty).
+/// Check if a block is allowed by `ftbultimine:block_whitelist` (when non-empty)
+/// and not excluded by `ftbultimine:excluded_blocks` (matches `BlockMatcher.check`).
 pub fn is_block_allowed(host: &dyn Host, block_id: &str) -> bool {
-    if block_in_tag(host, block_id, "ftbultimine:excluded_blocks") {
+    if let Ok(wl_id) = Identifier::parse("ftbultimine:block_whitelist")
+        && let Some(wl_key) = host.tags().key(&wl_id)
+        && let Some(members) = host.tags().blocks(wl_key)
+        && !members.is_empty()
+        && !block_in_tag(host, block_id, "ftbultimine:block_whitelist")
+    {
         return false;
     }
-    true
+    !block_in_tag(host, block_id, "ftbultimine:excluded_blocks")
 }
 
-/// Read the player's current block hardness at `pos` (`< 0.0` means unbreakable like bedrock).
-pub fn block_hardness(
+/// Read the block's true destroy speed (hardness) via `BlockStates::destroy_speed`
+/// (`BlockState.getDestroySpeed`: stone 1.5, obsidian 50.0, bedrock -1.0).
+/// Returns `None` only when the host does not expose block metadata (e.g. `FakeHost`).
+pub fn block_hardness(host: &dyn Host, level: LevelRef, pos: Pos3) -> Option<f32> {
+    let state = level.block_state(host, pos)?;
+    host.block_states().destroy_speed(state)
+}
+
+/// Check whether two blocks match for `shape`, consulting live merged block tags
+/// (`merge_tags` / `merge_tags_shaped`) when authoritative tags are loaded, and
+/// falling back to [`rules::blocks_match_for_shape`] otherwise.
+pub fn blocks_match_live(
     host: &dyn Host,
-    level: LevelRef,
-    pos: Pos3,
-    tool: Option<&ItemStack>,
-) -> f32 {
-    let speed = level.block_break_speed(host, pos, tool).unwrap_or(1.0);
-    if speed <= 0.0 {
-        -1.0
-    } else {
-        // Approximate hardness monotonically from break speed (higher speed = softer).
-        1.0 / speed
+    origin_id: &str,
+    candidate_id: &str,
+    shape: ShapeKind,
+    is_crop: bool,
+    cfg: &ServerConfig,
+) -> bool {
+    if is_crop {
+        return origin_id == candidate_id;
     }
+    if origin_id == candidate_id {
+        return true;
+    }
+    let patterns = if shape.is_shaped() {
+        &cfg.merge_tags_shaped
+    } else {
+        &cfg.merge_tags_shapeless
+    };
+    if patterns.iter().any(|p| p.trim() == "*") {
+        return true;
+    }
+    if patterns.is_empty() {
+        return false;
+    }
+    let tags = host.tags();
+    if let (Some(o_key), Some(c_key)) = (host.block_key(origin_id), host.block_key(candidate_id))
+        && let (Some(o_tags), Some(c_tags)) = (tags.block_tags(o_key), tags.block_tags(c_key))
+    {
+        for tag in o_tags {
+            if !c_tags.contains(&tag) {
+                continue;
+            }
+            if let Some(name) = tags.name(tag) {
+                let name_str = name.to_string();
+                if patterns
+                    .iter()
+                    .any(|p| rules::tag_pattern_matches(p, &name_str))
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    rules::blocks_match_for_shape(origin_id, candidate_id, shape, is_crop, cfg)
 }
 
 /// Merge dropped item stacks preserving order, folding stackable items up to `max_stack_size`.
@@ -203,9 +284,8 @@ pub fn find_matching_blocks(
     let facing = player_facing(host, player);
     let is_crop = rules::crop_max_age(origin_id).is_some();
     let max_blocks = cfg.max_blocks.clamp(1, rules::MAX_BLOCKS_HARD_LIMIT);
-    let tool = main_hand_stack(host, player);
     let is_creative = player.is_creative(host).unwrap_or(false);
-    let origin_hardness = block_hardness(host, level, origin, tool.as_ref());
+    let origin_hardness = block_hardness(host, level, origin);
 
     rules::compute_shape(
         shape,
@@ -224,14 +304,14 @@ pub fn find_matching_blocks(
             if !is_block_allowed(host, &id) {
                 return false;
             }
-            if !rules::blocks_match_for_shape(origin_id, &id, shape, is_crop, cfg) {
+            if !blocks_match_live(host, origin_id, &id, shape, is_crop, cfg) {
                 return false;
             }
-            if pos != origin {
-                let neighbor_hardness = block_hardness(host, level, pos, tool.as_ref());
-                if !rules::can_break_neighbor(is_creative, origin_hardness, neighbor_hardness) {
-                    return false;
-                }
+            if pos != origin
+                && let (Some(oh), Some(nh)) = (origin_hardness, block_hardness(host, level, pos))
+                && !rules::can_break_neighbor(is_creative, oh, nh)
+            {
+                return false;
             }
             true
         },
@@ -239,6 +319,8 @@ pub fn find_matching_blocks(
 }
 
 /// Compute the mature crop positions around `origin` for right-click multi-harvest.
+/// Traverses all blocks of the same crop ID (matching `MATCH_BY_CROP_TYPE`) so BFS bridges
+/// across immature crops, then filters the result to mature crops (`age >= max_age`).
 pub fn find_mature_crops(
     host: &dyn Host,
     level: LevelRef,
@@ -253,7 +335,7 @@ pub fn find_mature_crops(
         return Vec::new();
     };
     let facing = player_facing(host, player);
-    rules::compute_shape(
+    let candidates = rules::compute_shape(
         shape,
         origin,
         face,
@@ -267,16 +349,19 @@ pub fn find_mature_crops(
             if id != origin_id {
                 return false;
             }
-            if block_in_tag(host, &id, "ftbultimine:single_crop_harvesting_blacklist") {
-                return false;
-            }
+            is_block_allowed(host, &id)
+        },
+    );
+    candidates
+        .into_iter()
+        .filter(|&pos| {
             let age = level
                 .block_property(host, pos, "age")
                 .and_then(|s| s.parse::<i32>().ok())
                 .unwrap_or(-1);
             age >= max_age
-        },
-    )
+        })
+        .collect()
 }
 
 /// Harvest a single mature crop block by resetting its `age` property and popping its drop.
@@ -359,9 +444,17 @@ where
         let Some(target) = transform(&id) else {
             continue;
         };
-        let Some(target_state) = host.block_state_id(target) else {
+        let Some(mut target_state) = host.block_state_id(target) else {
             continue;
         };
+        let states = host.block_states();
+        for &prop in rules::PRESERVED_TRANSFORM_PROPERTIES {
+            if let Some(val) = level.block_property(host, pos, prop)
+                && let Ok(updated) = target_state.with(&states, prop, &val)
+            {
+                target_state = updated;
+            }
+        }
         let ok = level
             .set_block(
                 host,

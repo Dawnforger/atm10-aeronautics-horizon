@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/nickel"
-    }
+    "a": "#c:nuggets/nickel"
   },
   "result": {
     "id": "alltheores:nickel_ingot",

@@ -6,6 +6,10 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill -6 99 -6 6 99 6 minecraft:stone"
+    },
+    {
+      "action": "command",
       "cmd": "sophisticatedstorage info"
     },
     {
@@ -38,11 +42,111 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 100 0 sophisticatedstorage:limited_iron_barrel_1"
+      "cmd": "setblock 0 100 0 sophisticatedstorage:controller"
     },
     {
       "action": "command",
-      "cmd": "sophisticatedstorage limited deposit 0 100 0 minecraft:cobblestone 500"
+      "cmd": "setblock 1 100 0 sophisticatedstorage:oak_storage_connector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 sophisticatedstorage:iron_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 1 sophisticatedstorage:diamond_chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 sophisticatedstorage:netherite_shulker_box"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -1 100 0 sophisticatedstorage:storage_io"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -2 100 0 sophisticatedstorage:storage_input"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -3 100 0 sophisticatedstorage:storage_output"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 sophisticatedstorage:storage_link"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -1 100 2 sophisticatedstorage:decoration_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 -2 sophisticatedstorage:barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 -2 sophisticatedstorage:copper_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 -2 sophisticatedstorage:gold_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 -2 sophisticatedstorage:diamond_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 -2 sophisticatedstorage:netherite_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 -3 sophisticatedstorage:chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 -3 sophisticatedstorage:iron_chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 -3 sophisticatedstorage:shulker_box"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 -3 sophisticatedstorage:gold_shulker_box"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -2 100 -2 sophisticatedstorage:limited_barrel_1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -3 100 -2 sophisticatedstorage:limited_copper_barrel_2"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -4 100 -2 sophisticatedstorage:limited_gold_barrel_3"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -5 100 -2 sophisticatedstorage:limited_diamond_barrel_4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 1 sophisticatedstorage:limited_iron_barrel_1"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage controller scan 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 connectors"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage limited deposit 0 100 1 minecraft:cobblestone 500"
     },
     {
       "action": "assert_message",
@@ -50,7 +154,7 @@
     },
     {
       "action": "command",
-      "cmd": "sophisticatedstorage upgrade 0 100 0 sophisticatedstorage:iron_to_diamond_tier_upgrade"
+      "cmd": "sophisticatedstorage upgrade 0 100 1 sophisticatedstorage:iron_to_diamond_tier_upgrade"
     },
     {
       "action": "assert_message",
@@ -58,17 +162,130 @@
     },
     {
       "action": "command",
-      "cmd": "sophisticatedstorage inspect 0 100 0"
+      "cmd": "sophisticatedstorage upgrade 0 100 1 sophisticatedstorage:stack_upgrade_tier_2"
     },
     {
       "action": "assert_message",
-      "contains": "minecraft:cobblestone x500"
+      "contains": "1/4 upgrade slots"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage limited withdraw 0 100 1 0 64"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Withdrew minecraft:cobblestone x64"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage inspect 0 100 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:cobblestone x436"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:iron_barrel",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:diamond_chest",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:netherite_shulker_box",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:controller",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:storage_link",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:oak_storage_connector",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sophisticatedstorage:storage_tool 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:storage_tool",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sophisticatedstorage:packing_tape 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:packing_tape",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sophisticatedstorage:hopper_upgrade 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:hopper_upgrade",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sophisticatedstorage:void_upgrade 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedstorage:void_upgrade",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*sophisticatedstorage",
     "panicked at.*sophisticatedstorage",
     "Part is attached twice",
-    "refused.*sophisticatedstorage"
+    "refused.*sophisticatedstorage",
+    "recipes: invalid ingredient",
+    "invalid data file.*sophisticatedstorage",
+    "using the missing texture for sophisticatedstorage:(?!block/|entity/(?:chest|shulker_box)/)"
   ]
 }

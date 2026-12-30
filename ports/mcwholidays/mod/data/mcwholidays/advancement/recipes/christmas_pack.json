@@ -261,9 +261,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:snowball"
-            ]
+            "items": "minecraft:snowball"
           }
         ]
       }
@@ -271,7 +269,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "minecraft:garland"
+        "recipes": "minecraft:garland"
       }
     }
   },

@@ -17,4 +17,4 @@ id = "allthemodium"
 version = "3.2.1"
 sha512 = "836967c2e535a27d35bd4db035d5006b122823a70caafe4a5cc1fc87b4b4e1082a30f6dc0794aac2f8be328358f2aa7a66837b15f5fc2acd40de62732f7a4a88"
 url = "https://mediafilez.forgecdn.net/files/9143/638/allthemodium-3.2.1_mc_1.21.1.jar"
-take = ["assets/allthemodium", "assets/minecraft/atlases"]
+take = ["assets/allthemodium"]

@@ -251,4 +251,70 @@ mod tests {
         assert!(reg.remove("minecraft:overworld", [0, 64, 0]).is_some());
         assert_eq!(reg.len(), 1);
     }
+
+    #[test]
+    fn coil_registry_honors_advanced_filter_and_durability() {
+        let cfg = Config::default();
+        let mut reg = CoilRegistry::new();
+        let mut adv = CoilSettings::new(CoilTier::Advanced, &cfg);
+        adv.filter_whitelist = true;
+        // default filter_durability = true on Demagnetization Coil
+        adv.set_filter_slot(
+            0,
+            Some(FilterEntry::with_components("minecraft:iron_pickaxe", "dmg:0")),
+        );
+        reg.insert("minecraft:overworld", [0, 100, 0], adv);
+
+        let fresh = FilterEntry::with_components("minecraft:iron_pickaxe", "dmg:0");
+        let worn = FilterEntry::with_components("minecraft:iron_pickaxe", "dmg:12");
+        let gold = FilterEntry::simple("minecraft:gold_ingot");
+
+        assert!(reg.is_demagnetized("minecraft:overworld", [0.5, 100.5, 0.5], Some(&fresh), &cfg));
+        assert!(!reg.is_demagnetized("minecraft:overworld", [0.5, 100.5, 0.5], Some(&worn), &cfg));
+        assert!(!reg.is_demagnetized("minecraft:overworld", [0.5, 100.5, 0.5], Some(&gold), &cfg));
+        // Outside range 3 => inflate(2,2,2) => [-2..3]
+        assert!(!reg.is_demagnetized("minecraft:overworld", [3.5, 100.5, 0.5], Some(&fresh), &cfg));
+    }
+
+    #[test]
+    fn tooltips_and_coil_filter_commands_formatted_cleanly() {
+        let cfg = Config::default();
+        assert!(format_magnet_tooltip(MagnetKind::Basic, &cfg).contains("5 blocks"));
+        assert!(format_magnet_tooltip(MagnetKind::Advanced, &cfg).contains("11 blocks"));
+        assert!(format_magnet_tooltip(MagnetKind::Advanced, &cfg).contains("filtered"));
+        assert!(format_coil_tooltip(CoilTier::Basic, &cfg).contains("3 blocks"));
+        assert!(!format_coil_tooltip(CoilTier::Basic, &cfg).contains("filtered"));
+        assert!(format_coil_tooltip(CoilTier::Advanced, &cfg).contains("5 blocks"));
+        assert!(format_coil_tooltip(CoilTier::Advanced, &cfg).contains("filtered"));
+
+        let mut slots: [Option<FilterEntry>; FILTER_SLOTS] = std::array::from_fn(|_| None);
+        assert_eq!(format_filter_list("Coil filter", &slots, false), "Coil filter (blacklist): empty");
+        slots[0] = Some(FilterEntry::simple("minecraft:diamond"));
+        slots[8] = Some(FilterEntry::with_components("minecraft:iron_sword", "dmg:5"));
+        let out = format_filter_list("Coil filter", &slots, true);
+        assert!(out.contains("whitelist"));
+        assert!(out.contains("0:minecraft:diamond"));
+        assert!(out.contains("8:minecraft:iron_sword|dmg:5"));
+
+        assert_eq!(parse_command(&["coil", "filter"]), Ok(MagnetCommand::CoilFilterList));
+        assert_eq!(parse_command(&["coil", "filter", "list"]), Ok(MagnetCommand::CoilFilterList));
+        assert_eq!(parse_command(&["coil", "mode", "toggle"]), Ok(MagnetCommand::CoilMode(ToggleArg::Toggle)));
+        assert_eq!(parse_command(&["coil", "durability", "off"]), Ok(MagnetCommand::CoilDurability(ToggleArg::Off)));
+        assert_eq!(parse_command(&["coil", "show_range", "on"]), Ok(MagnetCommand::CoilShowRange(ToggleArg::On)));
+        assert_eq!(parse_command(&["coil", "filter", "clear", "0"]), Ok(MagnetCommand::CoilFilterClear { slot: Some(0) }));
+        assert!(parse_command(&["coil", "filter", "set", "9", "minecraft:diamond"]).is_err());
+        assert!(parse_command(&["coil", "filter", "clear", "9"]).is_err());
+    }
+
+    #[test]
+    fn normalize_dimension_canonicalizes_short_and_empty_ids() {
+        assert_eq!(normalize_dimension(""), "minecraft:overworld");
+        assert_eq!(normalize_dimension("overworld"), "minecraft:overworld");
+        assert_eq!(normalize_dimension("minecraft:overworld"), "minecraft:overworld");
+        assert_eq!(normalize_dimension("the_nether"), "minecraft:the_nether");
+        assert_eq!(normalize_dimension("nether"), "minecraft:the_nether");
+        assert_eq!(normalize_dimension("the_end"), "minecraft:the_end");
+        assert_eq!(normalize_dimension("end"), "minecraft:the_end");
+        assert_eq!(normalize_dimension("custom:arena"), "custom:arena");
+    }
 }

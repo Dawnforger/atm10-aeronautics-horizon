@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/charcuterie_board"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/board/charcuterie_board"
+      }
     }
-  }
+  ]
 }

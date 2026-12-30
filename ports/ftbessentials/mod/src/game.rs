@@ -1,7 +1,7 @@
 //! Thin helpers bridging `rules.rs` and Horizon's `ServerHost` traits.
 
 use crate::rules::{
-    self, Kit, KitItem, TeleportPos, WorldData,
+    self, FtbeConfig, Kit, KitItem, TeleportPos, WorldData,
 };
 use mod_api::*;
 use std::collections::BTreeSet;
@@ -281,8 +281,85 @@ fn find_surface_y(
     None
 }
 
+/// Read a player's current health if available.
+pub fn player_health(host: &dyn ServerHost, player: PlayerRef) -> Option<f32> {
+    LivingRef::new(EntityRef::from(player)).health(host)
+}
+
+/// Raycast for the block a player is looking at (within `max_dist` blocks).
+pub fn focused_block(host: &dyn ServerHost, player: PlayerRef, max_dist: f64) -> Option<(LevelRef, [i32; 3])> {
+    let entity = EntityRef::from(player);
+    let hit = entity.pick(host, max_dist)?;
+    if hit.miss {
+        return None;
+    }
+    let level = player.level(host)?;
+    Some((level, hit.block))
+}
+
+/// Read all non-empty item stacks from a block container via Horizon's `ITEMS` capability.
+pub fn read_block_container_items(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+) -> Result<Vec<KitItem>, &'static str> {
+    let Some(cap) = level.capability(host, &ITEMS, pos, None) else {
+        return Err("Target block does not expose a readable container inventory.");
+    };
+    let size = cap.size(host);
+    let mut items = Vec::new();
+    for slot in 0..size {
+        let Some(resource) = cap.resource(host, slot) else {
+            continue;
+        };
+        let amount = cap.amount(host, slot);
+        if amount == 0 {
+            continue;
+        }
+        let mut stack = resource.as_stack().clone();
+        if stack.set_count(amount).is_ok() {
+            items.push(stack_to_kit_item(host, &stack));
+        }
+    }
+    Ok(items)
+}
+
+/// Insert all items of `kit` into the block container at `(level, pos)` inside a transaction
+/// via Horizon's `STORAGE` capability.
+///
+/// Returns `(items_inserted, items_skipped)`.
+pub fn put_kit_in_block_container(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    kit: &Kit,
+) -> Result<(u64, u64), String> {
+    let Some(storage) = level.capability(host, &STORAGE, pos, None) else {
+        return Err("Target block does not expose a writable container inventory.".to_owned());
+    };
+    let mut stacks = Vec::new();
+    for ki in &kit.items {
+        if let Some(stack) = kit_item_to_stack(host, ki) {
+            let count = u64::from(stack.count());
+            stacks.push((ItemResource::of(&stack), count));
+        }
+    }
+    run_transaction(host, |h, tx| {
+        let mut inserted = 0u64;
+        let mut skipped = 0u64;
+        for (resource, count) in stacks {
+            let put = storage.insert(h, tx, &resource, count);
+            inserted += put;
+            skipped += count.saturating_sub(put);
+        }
+        Ok((inserted, skipped))
+    })
+}
+
 /// World-save file path inside `<world>/horizon-mod-data/ftbessentials/`.
 const STATE_FILE: &str = "state.tsv";
+/// Runtime config file path inside `<world>/horizon-mod-data/ftbessentials/`.
+const CONFIG_FILE: &str = "config.toml";
 
 /// Load persisted world data from `world_data_files()`.
 pub fn load_world_data(host: &dyn ServerHost) -> WorldData {
@@ -304,5 +381,28 @@ pub fn save_world_data(host: &dyn ServerHost, data: &WorldData) {
         return;
     };
     let encoded = rules::encode_world_data(data);
+    let _ = host.world_data_files().write(&path, encoded.as_bytes());
+}
+
+/// Load runtime configuration from `world_data_files()`, returning `(config, loaded_from_disk)`.
+pub fn load_config(host: &dyn ServerHost) -> (FtbeConfig, bool) {
+    let Ok(path) = ConfigPath::new(CONFIG_FILE) else {
+        return (FtbeConfig::default(), false);
+    };
+    let Ok(bytes) = host.world_data_files().read(&path) else {
+        return (FtbeConfig::default(), false);
+    };
+    let Ok(text) = std::str::from_utf8(&bytes) else {
+        return (FtbeConfig::default(), false);
+    };
+    (rules::decode_config(text), true)
+}
+
+/// Persist runtime configuration defaults into `world_data_files()`.
+pub fn save_config(host: &dyn ServerHost, cfg: &FtbeConfig) {
+    let Ok(path) = ConfigPath::new(CONFIG_FILE) else {
+        return;
+    };
+    let encoded = rules::encode_config(cfg);
     let _ = host.world_data_files().write(&path, encoded.as_bytes());
 }

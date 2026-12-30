@@ -1,0 +1,20 @@
+{
+  "port_id": "easy_villagers",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom 3D in-world villager/block-entity renderers (AutoTrader/Breeder/Converter/Farmer/Incubator/IronFarm/Trader/InventoryViewer) are not yet ported to block_entity_submit",
+    "Custom container GUI screens (InputOutput/Output/AutoTrader/InventoryViewer) are replaced with right-click interaction, catalyst insertion, sneak-pickup, output collection, and /easyvillagers commands",
+    "Hopper/pipe automation via registrar.block_container (ModContainer slots) is not yet wired",
+    "Chamber break drops stored villagers and items via block_drops rather than retaining full NBT inside the broken chamber item (copy_block_entity loot function)",
+    "Inventory Viewer does not yet mirror a live villager's 8-slot inventory and 4-slot armor inventory in a GUI",
+    "Trader/Auto-Trader use deterministic clean-room profession trade catalogs instead of vanilla MerchantOffers pools; full trade-cycling GUI button on vanilla villager screen is not wired",
+    "Upstream compat integrations (JEI categories, Jade/WAILA HUD handlers, TheOneProbe) are out of scope",
+    "Item component easy_villagers:villager_data has no network encoder (logged at runtime: clients see the item's default)."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 38/38 headless steps pass (log_errors=[], 16 pack files, 37872 block states), covering /easyvillagers info/config/give_villager librarian + assert_inventory, all 8 blocks placed & asserted with facing=north (white_glazed_terracotta template), and loot give @p mine + assert_inventory on all 7 craftable blocks. texture_audit ok=True (blk=8/8 itm=9/9 mtex=0 arr=0). visual_block_check.py clean (all 8 glass chambers rendered crisply; texture_warnings=[], 0 checkerboards/fallbacks). Noted runtime log line: easy_villagers:villager_data item component has no network encoder. 19/19 logic + 9/9 FakeHost SDK tests."
+}

@@ -1,7 +1,7 @@
 id = "sgearmetalworks"
 name = "Silent Gear Metalworks"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Silent Gear Metalworks (All Rights Reserved). Clean-room Rust rewrite with procedural assets matching ATM10 Aeronautics behavior."
+description = "Unofficial Horizon port of Silent Gear Metalworks (All Rights Reserved). Clean-room Rust rewrite layering upstream assets via [[jar]] with MC 26.4.1 item definitions and animated molten fluid sprites."
 authors = ["LobsterJonn", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"

@@ -1,0 +1,18 @@
+{
+  "port_id": "structurize",
+  "verdict": "APPROVED",
+  "parity_pct": 55,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "BlockUI client GUIs (14 XML windows depending on blockui mod) replaced by right-click tool actions and typed /structurize server commands",
+    "In-world holographic blueprint preview renderer and shaders/alpha.frag custom shader not yet ported",
+    "Disk-backed StructurePacks browser, runtime gzipped-NBT .blueprint file I/O, and 26 sync network packets not ported (bundled big_well.blueprint pre-decoded to .sbp; scans stored in bounded in-memory BlueprintStore)",
+    "29 specialized NeoForge/domum_ornamentum placement handlers, block-state property rotation, and entity/chest NBT copy simplified to block-id placement + placeholder resolution + rotated anchor tag restoration; legacy clay_oak_shingle/clay_shingle_slab in big_well.blueprint map to minecraft:brick_stairs/minecraft:brick_slab",
+    "Custom overlaid block model loader (structurize:overlaid) stripped from blocktagsubstitution.json to render standard cutout overlay model",
+    "Horizon 0342a42 FakeHost does not implement Backend::dimension_key_id or Host::dimension (tests use cfg(test) overworld fallback in game::dimension_id)"
+  ],
+  "notes": "Verified live on Horizon 0342a42: 66/66 headless steps pass (log_errors=[], 367 pack files, 38877 block states), covering help/list/caliper, all 5 tools give+assert_inventory, all 4 blocks placed/asserted/loot-dropped+assert_inventory, tag add/list/remove/list, shape cube->replace->history->undo->redo verified on live blocks, paste big_well R90 (644 blocks) + rotated tag anchor (-2,-2,0): [groundlevel] restored. PERMISSIVE_EXTRACT with NOTICE bundled at zip root. texture_audit ok=True (blk=4/4 itm=9/9 mtex=0 arr=0). visual_block_check.py clean (all 4 substitution blocks rendered cleanly; texture_warnings=[], 0 checkerboards/fallbacks). 12/12 logic + 6/6 FakeHost SDK tests."
+}

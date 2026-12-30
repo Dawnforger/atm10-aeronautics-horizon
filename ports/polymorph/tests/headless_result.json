@@ -1,6 +1,6 @@
 {
   "mod_id": "polymorph",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-549dd42fd274/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-21a972f86dc7/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -38,20 +38,90 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:iron_ingot_from_smelting_iron_ore' matched=True seen=['Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+      "detail": "needle='minecraft:iron_ingot_from_smelting_iron_ore' matched=True seen=['Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Cleared Polymorph recipe selection at [0, 64, 0].\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Cleared Polymorph recipe selection' matched=True seen=['Cleared Polymorph recipe selection at [0, 64, 0].', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+      "detail": "needle='1 persisted block(s)' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared Polymorph recipe selection at [0, 64, 0].\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared Polymorph recipe selection' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No Polymorph selection set at [0, 64, 0].\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='No Polymorph selection set' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No active crafting conflicts recorded yet.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='conflicts' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Selected recipe minecraft:oak_planks.\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Selected recipe minecraft:oak_planks' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Polymorph status: 1 player selection(s), 0 persisted block(s), recipe gen 1.\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='1 player selection(s)' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared 1 Polymorph selection(s).\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared 1 Polymorph selection(s)' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='0 player selection(s)' matched=True seen=['Polymorph status: 0 player selection(s), 1 persisted block(s), recipe gen 1.', 'Set block [0, 64, 0] recipe to minecraft:iron_ingot_from_smelting_iron_ore.', 'Found 3 potential conflicts. Check logs/conflicts.log for more details.', 'Searching for recipe conflicts...', 'Polymorph status: 0 player selection(s), 0 persisted block(s), recipe gen 1.']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_coffee_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_coffee_table.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_covered_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_covered_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_cupboard_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_cupboard_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_end_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_end_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_end_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_sink.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_sink.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_large_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_large_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_stool_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_stool_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_striped_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_striped_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_coffee_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nHorizon: resources loaded in 10.2s; 185554 block states, 6575 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-polymorph-1153553-67875.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a976b features=cd21c8 packs=6afffa resources=66ece9 defaults=5f3a90 recipes=621a4a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.675823148s\nHorizon: live features ready in 1.794481314s\nHorizon: network recipes key: mods=7207e0 features=2ae3b8 packs=e1325b resources=f900d8 defaults=87bb93 recipes=7b5138\nHorizon: the network recipes are built (5242 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 16.94
+  "log_tail": "Horizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_ultramarine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/top_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/side_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_wine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_wine: assets/dyenamicsandfriends/textures/block/create/seat/top_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_wine: assets/dyenamicsandfriends/textures/block/create/seat/side_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/amber_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/amber_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/aquamarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/aquamarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/bubblegum_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/bubblegum_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/cherenkov_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/cherenkov_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/conifer_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/conifer_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/fluorescent_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/fluorescent_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/honey_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/honey_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/icy_blue_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/icy_blue_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/lavender_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/lavender_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/maroon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/maroon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/mint_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/mint_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/navy_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/navy_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/peach_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/peach_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/persimmon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/persimmon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/rose_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/rose_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/spring_green_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/spring_green_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/ultramarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/ultramarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/wine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/wine_cushion.png\nHorizon: block sprites: 1917 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.60s\nload pack tables: 0.72s\nload items: 0.91s\nHorizon: resources loaded in 1.0s; 57514 block states, 2641 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-polymorph-327320-1354.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=41cfa2 features=135262 packs=2a631f resources=a3557c defaults=25f1d5 recipes=9fb617\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 471.749359ms\nHorizon: live features ready in 548.515059ms\nHorizon: network recipes key: mods=992b39 features=aaa166 packs=91ab21 resources=0f83f0 defaults=d5a495 recipes=8745cc\nHorizon: the network recipes are built (1415 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.74
 }

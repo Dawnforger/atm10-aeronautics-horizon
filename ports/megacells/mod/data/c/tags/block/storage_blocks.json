@@ -1,16 +1,7 @@
 {
   "values": [
-    {
-      "id": "#c:storage_blocks/sky_steel",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/sky_bronze",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/sky_osmium",
-      "required": false
-    }
+    "#c:storage_blocks/sky_steel",
+    "#c:storage_blocks/sky_bronze",
+    "#c:storage_blocks/sky_osmium"
   ]
 }

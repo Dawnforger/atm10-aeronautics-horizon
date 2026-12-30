@@ -14,11 +14,83 @@
     },
     {
       "action": "command",
+      "cmd": "give @p pylons:protection_pylon 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:protection_pylon",
+      "min_count": 1
+    },
+    {
+      "action": "command",
       "cmd": "give @p pylons:expulsion_pylon 1"
     },
     {
       "action": "assert_inventory",
       "item": "pylons:expulsion_pylon",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:infusion_pylon 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:infusion_pylon",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:interdiction_pylon 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:interdiction_pylon",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:harvester_pylon 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:harvester_pylon",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:block_filter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:block_filter",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:lifeless_filter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:lifeless_filter",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:mob_filter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:mob_filter",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:player_filter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:player_filter",
       "min_count": 1
     },
     {
@@ -41,11 +113,163 @@
     },
     {
       "action": "command",
+      "cmd": "setblock 2 100 0 pylons:expulsion_pylon"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "pylons:expulsion_pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 pylons:infusion_pylon"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "pylons:infusion_pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 pylons:interdiction_pylon"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "pylons:interdiction_pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 pylons:harvester_pylon"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "block": "pylons:harvester_pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:protection_pylon",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:expulsion_pylon",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:infusion_pylon",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:interdiction_pylon",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:harvester_pylon",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "pylons status 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Protection Pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons bind_block 0 100 0 minecraft:chest"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added block filter"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons bind_mob 6 100 0 minecraft:creeper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added mob filter"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons bind_potion 4 100 0 minecraft:speed 1 3600"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added potion filter"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons bind_lifeless 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Installed Lifeless Filter"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons toggle 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "paused"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons range 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "3x3 chunks"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons clear 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared filters"
+    },
+    {
+      "action": "command",
       "cmd": "pylons list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Protection Pylon"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*pylons",
-    "panicked at.*pylons"
+    "panicked at.*pylons",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for pylons:"
   ]
 }

@@ -137,7 +137,7 @@ def write_horizon_definitions() -> None:
         },
     )
 
-    # Self-drop loot tables for all 4 blocks (26.4.1 format)
+    # Self-drop loot tables for all 4 blocks (MC 26.4.1 schema)
     for block_id in ("chorus_glass", "menril_glass", "part_terminal_storage", "part_terminal_crafting_job"):
         cc.write_json(
             MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{block_id}.json",
@@ -146,16 +146,13 @@ def write_horizon_definitions() -> None:
                 "pools": [
                     {
                         "rolls": 1,
-                        "bonus_rolls": 0,
+                        "condition": {
+                            "type": "minecraft:survives_explosion"
+                        },
                         "entries": [
                             {
                                 "type": "minecraft:item",
                                 "name": f"{NS}:{block_id}",
-                            }
-                        ],
-                        "conditions": [
-                            {
-                                "condition": "minecraft:survives_explosion"
                             }
                         ],
                     }
@@ -186,6 +183,12 @@ def extract_and_normalize_assets() -> int:
     copied = 0
     with zipfile.ZipFile(JAR_PATH) as z:
         for name in z.namelist():
+            if name == "assets/minecraft/atlases/blocks.json":
+                dest = MOD_DIR / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(z.read(name))
+                copied += 1
+                continue
             if not name.startswith(f"assets/{NS}/") or name.endswith("/") or name.endswith(".gitkeep"):
                 continue
             dest = MOD_DIR / name
@@ -194,6 +197,9 @@ def extract_and_normalize_assets() -> int:
                 obj = json.loads(raw.decode("utf-8"))
                 # Normalize missing integrateddynamics:block/part parent to vanilla block parent
                 obj["parent"] = "minecraft:block/block"
+                # Set particle sprite to #front so breaking particles don't fall back to missing texture
+                textures = obj.setdefault("textures", {})
+                textures.setdefault("particle", "#front")
                 cc.write_json(dest, obj)
             elif name == f"assets/{NS}/models/item/terminal_storage_portable.json":
                 obj = json.loads(raw.decode("utf-8"))
@@ -207,6 +213,16 @@ def extract_and_normalize_assets() -> int:
                 obj = json.loads(raw.decode("utf-8"))
                 if obj.get("parent") == "block/cube_all":
                     obj["parent"] = "minecraft:block/cube_all"
+                cc.write_json(dest, obj)
+            elif name.startswith(f"assets/{NS}/lang/") and name.endswith(".json"):
+                obj = json.loads(raw.decode("utf-8"))
+                # Horizon resolves block item names from block.<ns>.<id>; mirror upstream parttype.* keys.
+                storage_name = obj.get(f"parttype.{NS}.terminal_storage")
+                if storage_name and f"block.{NS}.part_terminal_storage" not in obj:
+                    obj[f"block.{NS}.part_terminal_storage"] = storage_name
+                crafting_name = obj.get(f"parttype.{NS}.terminal_crafting_job")
+                if crafting_name and f"block.{NS}.part_terminal_crafting_job" not in obj:
+                    obj[f"block.{NS}.part_terminal_crafting_job"] = crafting_name
                 cc.write_json(dest, obj)
             else:
                 dest.parent.mkdir(parents=True, exist_ok=True)
@@ -248,7 +264,11 @@ def extract_and_normalize_data() -> dict[str, int]:
                     cc.write_json(MOD_DIR / name, obj)
                     counts["copied"] += 1
                 elif name == f"data/{NS}/advancement/root.json":
-                    # Replace missing integrateddynamics:part_display_panel icon/criterion with our own block
+                    # Remove missing integrateddynamics parent & dangling recipe rewards;
+                    # MC 26.4.1 requires visible root advancements to specify a background sprite.
+                    obj.pop("parent", None)
+                    obj.pop("rewards", None)
+                    obj["display"]["background"] = "minecraft:gui/advancements/backgrounds/stone"
                     obj["display"]["icon"]["id"] = f"{NS}:part_terminal_storage"
                     obj["criteria"]["criteria_0"]["conditions"]["items"] = [
                         {"items": [f"{NS}:menril_glass", f"{NS}:part_terminal_storage"]}
@@ -282,6 +302,11 @@ def main() -> None:
     asset_count = extract_and_normalize_assets()
     write_horizon_definitions()
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Bundle attribution files inside mod/ so cargo-horizon-mod packs them into the .hmod.
+    for attr in ("NOTICE", "LICENSE", "LICENSE.txt", "LICENSE.md"):
+        src = PORT_DIR / attr
+        if src.is_file():
+            shutil.copy2(src, MOD_DIR / attr)
     print(f"[PERMISSIVE] data={data_counts} assets={asset_count} licenses={licenses}")
 
 

@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:adjustable_burner"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.head_in_the_clouds"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.head_in_the_clouds.desc"
+    }
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "aeronautics:root",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

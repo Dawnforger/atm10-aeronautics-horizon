@@ -3,18 +3,22 @@
   "pkg_id": "allthemodium",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "logic: 9/9 passed; FakeHost SDK: 3/3 passed; cargo-horizon-mod build + check: OK (jar SHA-512 verified, 152542 bytes, 0 assets bundled)",
+  "status": "approved",
+  "parity_pct": 72,
+  "declared_blocks": 99,
+  "texture_score_pct": 100,
+  "tests_summary": "logic: 10/10 passed; FakeHost SDK: 3/3 passed (0 warnings); content build: 99 blocks, 4 fluids, 94 items, 176 recipes, 176 advancements, 100 loot tables, 37 tags, 195 items/*.json, 5 clean-room models, 198-texture blocks.json atlas; texture_audit: tex=100% ok=True blk=99/99 itm=191/191 ldr=0(up:9) mtex=0 arr=0; .hmod: 329553 B portable native (SHA-256 9427a722b0311b47ac5667b70c0da3072168182761feab78917622a75f300a10, jar SHA-512 verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/allthemodium.hmod",
   "gaps": [
     "Custom dimensions (allthemodium:mining with custom flat chunk generator, the_other, the_beyond), custom biomes, worldgen structures (AP/Dungeon/PV), and custom sky renderers not yet ported",
     "Piglich GeckoLib model/renderer/glow layer and custom PigLichAttackGoal AI not ported (uses minecraft:piglin template with exact 9999 HP / 12 dmg / 24 armor / 24 toughness attributes)",
-    "ThrownTrident entity/renderer and custom item-class overrides for ATMBow, Unobow, Vib_Shield, ATMMace, and ATMPaxel use vanilla template behavior",
-    "ATMBrushableBlockEntity archaeology brushing and optional lootr/mekanism/tconstruct/jade/apotheosis/iceandfire/mysticalagriculture/patchouli compat omitted",
+    "ThrownTrident entity/renderer and custom item-class overrides for ATMBow, Unobow, Vib_Shield, ATMMace, and ATMPaxel use vanilla template behavior (2D GUI models use upstream sprites; held special trident/shield use vanilla 3D models)",
+    "The 7 fluid/vapor bucket items use vanilla bucket models (minecraft:item/lava_bucket and minecraft:item/powder_snow_bucket) because Horizon does not support NeoForge neoforge:fluid_container / bucket_drip loaders",
+    "The 3 crushed_* items lack models/textures in the upstream jar; clean-room item models reuse raw_* sprites from the jar layer",
+    "The 4 fluids use tinted minecraft:block/lava_still (light_level 15) instead of the jar's animated fluid PNGs to avoid pre-pack missing texture warnings",
+    "ATMBrushableBlockEntity archaeology brushing and optional lootr/mekanism/tconstruct/jade/apotheosis/iceandfire/mysticalagriculture/patchouli compat recipes omitted (133 mekanism/tconstruct recipes + ore_hammers + patchouli book)",
     "Horizon 0342a42 lacks a block get_destroy_progress hook; exact (digSpeed/2)/(250|1500) formula is tested in rules.rs and approximated in-world via hardness 12.0, requires_tool, push_reaction IMMOVEABLE, and OrePart/break_block",
-    "Source 1.21.1 jar lacks MC 26.4.1 assets/allthemodium/items/*.json definitions; mod/assets/ kept empty per strict ARR_USE_JAR policy",
-    "Live headless test spec ready at tests/headless_spec.json; awaiting orchestrator wave-level native-build"
+    "Live headless + visual verification pending serialized @verifier run using updated tests/headless_spec.json"
   ]
 }

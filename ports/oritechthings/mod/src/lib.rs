@@ -4,6 +4,7 @@
 //! Asset policy: ARR_USE_JAR (upstream `assets/oritechthings` wired via client-only `[[jar]]`).
 
 mod game;
+mod optional_data;
 pub mod rules;
 
 use mod_api::*;
@@ -11,7 +12,8 @@ use rules::{
     AddonType, CardinalDir, SensorComparison, TargetRef, WorldState, BLOCK_INFESTED_AMETHYST,
     BLOCK_MAGNETIC_FIELD, BLOCK_SPEED_SENSOR, COMP_TARGET_DIMENSION, COMP_TARGET_POSITION,
     ENTITY_AMETHYST_FISH, ITEM_ADVANCED_TARGET_DESIGNATOR, ITEM_AMETHYST_FISH_SPAWN_EGG,
-    ITEM_FRAME_PLACER, MAG_FIELD_BASE_CAPACITY,
+    ITEM_FRAME_PLACER, MAG_FIELD_BASE_CAPACITY, MAG_FIELD_BASE_EXTRACTION,
+    MAG_FIELD_BASE_INSERTION,
 };
 use std::sync::{Arc, Mutex};
 
@@ -21,11 +23,24 @@ const COMMANDS: &[&str] = &[
     "oritechthings info",
     "oritechthings addon <addon:id> <tier:integer>",
     "oritechthings magcost <speed:integer> <missing_bend:integer>",
+    "oritechthings magcharge <x:integer> <y:integer> <z:integer> <amount:integer>",
     "oritechthings sensor <x:integer> <y:integer> <z:integer> <speed_limit:integer>",
     "oritechthings sensor_mode <x:integer> <y:integer> <z:integer> <mode:id>",
+    "oritechthings sensor_speed <x:integer> <y:integer> <z:integer> <speed:integer>",
     "oritechthings frame <x_dim:integer> <y_dim:integer>",
     "oritechthings designator_clear",
 ];
+
+/// Appends optional `oritech`-dependent recipes only when `oritech` is loaded.
+pub fn append_oritech_recipes(oritech_loaded: bool, files: &mut Vec<(String, Vec<u8>)>) -> usize {
+    if !oritech_loaded {
+        return 0;
+    }
+    for (path, json) in optional_data::ORITECH_GATED_RECIPES {
+        files.push(((*path).to_string(), json.as_bytes().to_vec()));
+    }
+    optional_data::ORITECH_GATED_RECIPES.len()
+}
 
 /// Shared mod state held across hooks and registered Parts.
 #[derive(Default)]
@@ -42,7 +57,11 @@ impl BlockPart for InfestedAmethystPart {
         host: &mut dyn ServerHost,
         event: &mut OnDestroyedByPlayerEvent<'_>,
     ) -> Option<bool> {
-        let _ = game::summon_at_block(host, ENTITY_AMETHYST_FISH, event.pos);
+        let is_creative = game::is_player_creative(host, event.player);
+        let enchants = game::tool_enchantments(event.tool);
+        if rules::should_spawn_amethyst_fish(is_creative, &enchants) {
+            let _ = game::summon_at_block(host, ENTITY_AMETHYST_FISH, event.pos);
+        }
         // Let vanilla finish removing the block and dropping minecraft:amethyst_block.
         None
     }
@@ -52,6 +71,33 @@ struct MagneticFieldPart(Arc<Mutex<WorldState>>);
 
 #[mod_api::horizon_part]
 impl BlockPart for MagneticFieldPart {
+    fn has_analog_output(&self, _level: &dyn LevelHost, event: &mut HasAnalogOutputEvent) {
+        event.output = true;
+    }
+
+    fn analog_output(&self, _level: &dyn LevelHost, event: &mut AnalogOutputEvent) {
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        let st = game::lock(&self.0);
+        if let Some(field) = st.magnetic_fields.get(&pos) {
+            event.output = field.comparator_output().clamp(0, 15);
+        } else {
+            event.output = 0;
+        }
+    }
+
+    fn is_signal_source(&self, _level: &dyn LevelHost, event: &mut IsSignalSourceEvent) {
+        event.source = true;
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        game::lock(&self.0).remove_mag_field(event.pos);
+        None
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
@@ -130,6 +176,29 @@ struct SpeedSensorPart(Arc<Mutex<WorldState>>);
 
 #[mod_api::horizon_part]
 impl BlockPart for SpeedSensorPart {
+    fn is_signal_source(&self, _level: &dyn LevelHost, event: &mut IsSignalSourceEvent) {
+        event.source = true;
+    }
+
+    fn block_signal(&self, _level: &dyn LevelHost, event: &mut BlockSignalEvent) {
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        let st = game::lock(&self.0);
+        event.signal = st
+            .speed_sensors
+            .get(&pos)
+            .map(rules::SpeedSensorState::current_redstone_power)
+            .unwrap_or(0);
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        game::lock(&self.0).remove_sensor(event.pos);
+        None
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
@@ -144,13 +213,15 @@ impl BlockPart for SpeedSensorPart {
             let s = st.sensor_mut(pos);
             let mode = if s.check_greater { ">=" } else { "<=" };
             format!(
-                "Speed Sensor [{}, {}, {}]: enabled={}, limit={} {}, auto={}, controller={}",
+                "Speed Sensor [{}, {}, {}]: enabled={}, limit={} {}, speed={}, power={}, auto={}, controller={}",
                 pos[0],
                 pos[1],
                 pos[2],
                 s.enabled,
                 mode,
                 s.speed_limit,
+                s.last_speed,
+                s.current_redstone_power(),
                 s.automatic_mode,
                 s.target_controller
                     .map(|p| format!("[{}, {}, {}]", p[0], p[1], p[2]))
@@ -301,6 +372,19 @@ pub fn run_command(state: &Arc<Mutex<WorldState>>, command: &CommandInvocation) 
                 "Magnetic field cost (speed={speed}, missing_bend={missing_bend}, eff=1.0): {cost} RF"
             )
         }
+        ["oritechthings", "magcharge"] => {
+            let x = game::cmd_int_arg(command, "x")?;
+            let y = game::cmd_int_arg(command, "y")?;
+            let z = game::cmd_int_arg(command, "z")?;
+            let amount = game::cmd_int_arg(command, "amount")?;
+            let mut st = game::lock(state);
+            let field = st.mag_field_mut([x, y, z]);
+            let accepted = field.insert_energy(i64::from(amount));
+            format!(
+                "Magnetic Field [{x}, {y}, {z}] accepted={accepted} RF, energy={}/{} RF, comparator={}",
+                field.energy, MAG_FIELD_BASE_CAPACITY, field.comparator_output()
+            )
+        }
         ["oritechthings", "sensor"] => {
             let x = game::cmd_int_arg(command, "x")?;
             let y = game::cmd_int_arg(command, "y")?;
@@ -325,6 +409,19 @@ pub fn run_command(state: &Arc<Mutex<WorldState>>, command: &CommandInvocation) 
             let s = st.sensor_mut([x, y, z]);
             s.check_greater = mode == SensorComparison::GreaterOrEqual;
             format!("Speed Sensor [{x}, {y}, {z}] mode set to {}.", mode.as_str())
+        }
+        ["oritechthings", "sensor_speed"] => {
+            let x = game::cmd_int_arg(command, "x")?;
+            let y = game::cmd_int_arg(command, "y")?;
+            let z = game::cmd_int_arg(command, "z")?;
+            let speed = game::cmd_int_arg(command, "speed")?;
+            let mut st = game::lock(state);
+            let s = st.sensor_mut([x, y, z]);
+            let power = s.set_observed_speed(speed);
+            format!(
+                "Speed Sensor [{x}, {y}, {z}] speed={}, power={power} (enabled={}, limit={}).",
+                s.last_speed, s.enabled, s.speed_limit
+            )
         }
         ["oritechthings", "frame"] => {
             let x_dim = game::cmd_int_arg(command, "x_dim")?.clamp(1, 64);
@@ -353,6 +450,16 @@ impl Hooks for Oritechthings {
 
         let mag_field = r.block_key(BLOCK_MAGNETIC_FIELD);
         r.block_part(mag_field, MagneticFieldPart(self.state.clone()));
+        r.block_energy(
+            &mag_field,
+            ModEnergyBuffer {
+                capacity: MAG_FIELD_BASE_CAPACITY as i32,
+                max_insert: MAG_FIELD_BASE_INSERTION as i32,
+                max_extract: MAG_FIELD_BASE_EXTRACTION as i32,
+                insert_faces: [true; 6],
+                extract_faces: [false; 6],
+            },
+        );
 
         let sensor = r.block_key(BLOCK_SPEED_SENSOR);
         r.block_part(sensor, SpeedSensorPart(self.state.clone()));
@@ -365,6 +472,11 @@ impl Hooks for Oritechthings {
 
         let egg = r.item_key(ITEM_AMETHYST_FISH_SPAWN_EGG);
         r.item_part(egg, AmethystFishEggPart);
+    }
+
+    fn data_pack_files(&self, host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let oritech_loaded = host.mods().get("oritech").is_some();
+        append_oritech_recipes(oritech_loaded, event.files);
     }
 
     fn component_types(&self, _context: &RegistrationContext, event: &mut ComponentTypesEvent<'_>) {
@@ -521,6 +633,7 @@ mod tests {
 
     #[test]
     fn command_usage_strings_follow_horizon_rules() {
+        assert_eq!(COMMANDS.len(), 9);
         for usage in COMMANDS {
             assert!(!usage.contains(":int>"), "use :integer not :int in {usage}");
             for token in usage.split_whitespace() {
@@ -528,6 +641,67 @@ mod tests {
                     assert!(token.contains(':'), "typed arg required in {usage}: {token}");
                 }
             }
+        }
+    }
+
+    #[test]
+    fn magcharge_and_sensor_speed_commands_work() {
+        let state = Arc::new(Mutex::new(WorldState::default()));
+
+        let charge_cmd = inv(
+            &["oritechthings", "magcharge"],
+            vec![
+                ("x", CommandArgumentValue::Integer(0)),
+                ("y", CommandArgumentValue::Integer(100)),
+                ("z", CommandArgumentValue::Integer(0)),
+                ("amount", CommandArgumentValue::Integer(50_000)),
+            ],
+        );
+        let reply = run_command(&state, &charge_cmd).unwrap();
+        assert!(reply.contains("accepted=20000 RF"), "unexpected reply: {reply}");
+        assert!(reply.contains("comparator=1"), "unexpected reply: {reply}");
+
+        let speed_cmd = inv(
+            &["oritechthings", "sensor_speed"],
+            vec![
+                ("x", CommandArgumentValue::Integer(4)),
+                ("y", CommandArgumentValue::Integer(100)),
+                ("z", CommandArgumentValue::Integer(0)),
+                ("speed", CommandArgumentValue::Integer(1200)),
+            ],
+        );
+        let sreply = run_command(&state, &speed_cmd).unwrap();
+        assert!(sreply.contains("speed=1200"), "unexpected reply: {sreply}");
+        assert!(sreply.contains("power=0"), "unexpected reply: {sreply}");
+
+        // Link sensor and verify power flips to 15 when speed >= 1000
+        state
+            .lock()
+            .unwrap()
+            .sensor_mut([4, 100, 0])
+            .link_controller([4, 100, 0], [0, 100, 0])
+            .unwrap();
+        let sreply2 = run_command(&state, &speed_cmd).unwrap();
+        assert!(sreply2.contains("power=15"), "unexpected reply: {sreply2}");
+    }
+
+    #[test]
+    fn gated_oritech_recipes_only_load_when_oritech_is_present() {
+        let mut files = Vec::new();
+        assert_eq!(append_oritech_recipes(false, &mut files), 0);
+        assert!(files.is_empty());
+
+        assert_eq!(append_oritech_recipes(true, &mut files), 8);
+        assert_eq!(files.len(), 8);
+        for (path, bytes) in &files {
+            assert!(
+                path.starts_with("recipe/oritechthings:") && !path.ends_with(".json"),
+                "bad data_pack_files overlay key: {path}"
+            );
+            let text = std::str::from_utf8(bytes).expect("utf-8 recipe json");
+            assert!(text.contains("oritechthings:"), "missing namespace in {path}");
+            assert!(!text.contains("{\"item\""), "unflattened 1.21.1 ingredient in {path}");
+            assert!(!text.contains("{\"tag\""), "unflattened 1.21.1 tag ingredient in {path}");
         }
     }
 }

@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "allthemodium:block/unobtainium_allthemodium_alloy_block",
+    "all": "allthecompressed:block/compat/unobtainium_allthemodium_alloy_block",
     "overlay": "allthecompressed:block/layer_3",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/unobtainium_allthemodium_alloy_block"
   }
 }

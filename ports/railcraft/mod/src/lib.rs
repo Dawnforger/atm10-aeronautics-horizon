@@ -24,6 +24,7 @@ const COMMANDS: &[&str] = &[
     "railcraft track <kind:id>",
     "railcraft boiler <pressure:id>",
     "railcraft fuel <item:id>",
+    "railcraft crush <item:id>",
     "railcraft tank <width:integer> <height:integer> <depth:integer>",
 ];
 
@@ -856,8 +857,10 @@ fn run_command(s: &State, command: &CommandInvocation) -> Option<String> {
         }
         ["railcraft", "track"] => {
             let kind = arg_string(command, "kind").unwrap_or_default();
+            let bare = kind.strip_prefix("minecraft:").unwrap_or(&kind);
             if let Some(spec) = rules::find_track_spec(&kind)
-                .or_else(|| rules::find_track_spec(&format!("railcraft:{kind}")))
+                .or_else(|| rules::find_track_spec(bare))
+                .or_else(|| rules::find_track_spec(&format!("railcraft:{}", rules::strip_ns(bare))))
             {
                 format!(
                     "Track {}: family={}, max_speed={:.2}, slopes={}, flexible={}",
@@ -867,7 +870,7 @@ fn run_command(s: &State, command: &CommandInvocation) -> Option<String> {
                     spec.kind.can_make_slopes(),
                     spec.kind.is_flexible()
                 )
-            } else if let Some(fam) = rules::TrackFamily::from_name(&kind) {
+            } else if let Some(fam) = rules::TrackFamily::from_name(bare) {
                 format!(
                     "Track family {}: max_speed={:.2}, high_speed={}, reinforced={}",
                     fam.name(),
@@ -896,9 +899,44 @@ fn run_command(s: &State, command: &CommandInvocation) -> Option<String> {
         }
         ["railcraft", "fuel"] => {
             let item = arg_string(command, "item").unwrap_or_default();
+            let bare = item.strip_prefix("minecraft:").unwrap_or(&item);
+            let display = if item.starts_with("railcraft:") {
+                item.clone()
+            } else {
+                format!("railcraft:{}", rules::strip_ns(bare))
+            };
             match rules::furnace_burn_time(&item) {
-                Some(t) => format!("Fuel {item}: burn_time={t} ticks"),
+                Some(t) => format!("Fuel {display}: burn_time={t} ticks"),
                 None => format!("No Railcraft fuel entry for: {item}"),
+            }
+        }
+        ["railcraft", "crush"] => {
+            let item = arg_string(command, "item").unwrap_or_default();
+            let bare = item.strip_prefix("minecraft:").unwrap_or(&item);
+            let recipe = rules::lookup_crusher_recipe(&item)
+                .or_else(|| rules::lookup_crusher_recipe(&format!("minecraft:{bare}")))
+                .or_else(|| rules::lookup_crusher_recipe(&format!("railcraft:{}", rules::strip_ns(bare))));
+            match recipe {
+                Some(r) => match r.bonus_output {
+                    Some((bid, bcnt, bprob)) => format!(
+                        "Crush {}: {} x{} ({:.0}%), bonus={} x{} ({:.0}%)",
+                        r.input,
+                        r.output,
+                        r.count,
+                        r.probability * 100.0,
+                        bid,
+                        bcnt,
+                        bprob * 100.0
+                    ),
+                    None => format!(
+                        "Crush {}: {} x{} ({:.0}%)",
+                        r.input,
+                        r.output,
+                        r.count,
+                        r.probability * 100.0
+                    ),
+                },
+                None => format!("No Railcraft crusher recipe for: {item}"),
             }
         }
         ["railcraft", "tank"] => {
@@ -973,7 +1011,7 @@ mod tests {
         let recipes = run_command(&s, &cmd(&["railcraft", "recipes"], vec![])).unwrap();
         assert!(recipes.contains("coking=3"));
         assert!(recipes.contains("blasting=25"));
-        assert!(recipes.contains("crushing=7"));
+        assert!(recipes.contains("crushing=36"));
 
         let machines = run_command(&s, &cmd(&["railcraft", "machines"], vec![])).unwrap();
         assert!(machines.contains("crushers=0"));
@@ -1002,6 +1040,21 @@ mod tests {
         )
         .unwrap();
         assert!(track.contains("0.60"));
+
+        // Horizon <x:id> prepends `minecraft:` when no namespace is typed.
+        let track_prefixed = run_command(
+            &s,
+            &cmd(
+                &["railcraft", "track"],
+                vec![(
+                    "kind",
+                    CommandArgumentValue::String("minecraft:high_speed_track".into()),
+                )],
+            ),
+        )
+        .unwrap();
+        assert!(track_prefixed.contains("railcraft:high_speed_track"));
+        assert!(track_prefixed.contains("0.60"));
 
         let hse = run_command(
             &s,
@@ -1040,6 +1093,34 @@ mod tests {
         )
         .unwrap();
         assert!(fuel.contains("3200"));
+
+        let fuel_prefixed = run_command(
+            &s,
+            &cmd(
+                &["railcraft", "fuel"],
+                vec![(
+                    "item",
+                    CommandArgumentValue::String("minecraft:coal_coke".into()),
+                )],
+            ),
+        )
+        .unwrap();
+        assert!(fuel_prefixed.contains("railcraft:coal_coke"));
+        assert!(fuel_prefixed.contains("3200"));
+
+        let crush = run_command(
+            &s,
+            &cmd(
+                &["railcraft", "crush"],
+                vec![(
+                    "item",
+                    CommandArgumentValue::String("minecraft:obsidian".into()),
+                )],
+            ),
+        )
+        .unwrap();
+        assert!(crush.contains("railcraft:crushed_obsidian x1"));
+        assert!(crush.contains("railcraft:obsidian_dust x1 (25%)"));
 
         let tank = run_command(
             &s,

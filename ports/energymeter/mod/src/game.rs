@@ -1,6 +1,6 @@
 //! Thin Horizon host helpers bridging `rules.rs` and `horizon-mod-api`.
 
-use crate::rules::{self, Direction, MeterNbt};
+use crate::rules::{self, Direction, MeterNbt, MonitorNbt};
 use mod_api::*;
 use std::sync::{Mutex, MutexGuard};
 
@@ -98,6 +98,29 @@ pub fn encode_meter_nbt(nbt: &mut Compound, data: &MeterNbt) {
     nbt.insert(rules::NBT_TRANSFER_LIMIT.into(), Tag::Long(data.transfer_limit));
     nbt.insert(rules::NBT_ENERGY_RATE.into(), Tag::Double(data.energy_rate.to_bits()));
     nbt.insert(rules::NBT_TOTAL_ENERGY.into(), Tag::Long(data.total_energy));
+}
+
+/// Decode a `MonitorNbt` snapshot (`width`, `height`) from a block entity NBT `Compound`.
+pub fn decode_monitor_nbt(nbt: &Compound) -> MonitorNbt {
+    MonitorNbt {
+        width: nbt_i32(nbt, rules::NBT_MULTIBLOCK_WIDTH).unwrap_or(0).max(0),
+        height: nbt_i32(nbt, rules::NBT_MULTIBLOCK_HEIGHT).unwrap_or(0).max(0),
+    }
+}
+
+/// Write a `MonitorNbt` snapshot into a block entity NBT `Compound`.
+/// When `width` or `height` is 0, those keys are removed (matching `MonitorBlockEntity.saveAdditional`).
+pub fn encode_monitor_nbt(nbt: &mut Compound, data: MonitorNbt) {
+    if data.width > 0 {
+        nbt.insert(rules::NBT_MULTIBLOCK_WIDTH.into(), Tag::Int(data.width));
+    } else {
+        nbt.remove(&rules::NBT_MULTIBLOCK_WIDTH.into());
+    }
+    if data.height > 0 {
+        nbt.insert(rules::NBT_MULTIBLOCK_HEIGHT.into(), Tag::Int(data.height));
+    } else {
+        nbt.remove(&rules::NBT_MULTIBLOCK_HEIGHT.into());
+    }
 }
 
 /// Compute `(facing, bottom)` from a `PlacementContext`'s yaw & pitch (looking toward player).

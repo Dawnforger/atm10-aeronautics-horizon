@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/boss_respawner"
+    "model": "cataclysm:block/boss_respawner"
   }
 }

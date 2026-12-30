@@ -3,14 +3,14 @@
   "pkg_id": "interdimensionalwirelesstransmitter",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 82,
-  "tests_summary": "logic: 9/9 passed; FakeHost SDK: 3/3 passed; cargo-horizon-mod build+check: OK (106897 bytes, portable, SHA-256 ae63f215f7b776df5663e9846d2d27f0e4fcfdba59d09fd18f2948b2a08144d9)",
+  "status": "approved",
+  "parity_pct": 86,
+  "tests_summary": "13/13 logic, 6/6 FakeHost, 31/31 headless (8.91s, 0 log errors; challenge popped live, mode high/low/ignore flips active=false/true, 2/2 loot give mine dropped 1), visual_block_check PASS (12/12 crisp transmitters, 0 warnings), texture_audit 100% (16/16 blks/itms, 0 ARR leaks), MIT NOTICE bundled, dist/interdimensionalwirelesstransmitter.hmod 111,955 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/interdimensionalwirelesstransmitter.hmod",
   "gaps": [
     "Refined Storage NetworkNode graph & live FE energy drain integration await the refinedstorage Horizon port; transmitters default to network_connected=true (gated by RedstoneMode) and account FE/t usage logically.",
     "Original InterdimensionalWirelessTransmitterScreen GUI reuses refinedstorage textures/sprites (textures/gui/wireless_transmitter.png, transmitting/0..3) not present in this addon jar; replaced by right-click RedstoneMode toggle, sneak-right-click status telemetry, and /iwt commands. The TransmittingIcon animation state machine is implemented in rules.rs.",
-    "Main shaped crafting recipe preserves upstream ingredient refinedstorage:wireless_transmitter, so survival crafting requires refinedstorage to be installed/ported."
+    "Main shaped crafting recipe requires refinedstorage:wireless_transmitter, so it is staged in optional_data/refinedstorage/recipe/ and emitted dynamically via Hooks::data_pack_files only when refinedstorage is loaded (standalone runs stay at 0 invalid data files); coloring recipes work standalone."
   ]
 }

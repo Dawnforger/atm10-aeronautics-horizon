@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:yellow_concrete",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:yellow_concrete_roof"
+  }
+}

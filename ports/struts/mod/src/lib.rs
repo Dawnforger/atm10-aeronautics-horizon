@@ -33,7 +33,7 @@ pub struct StrutsState {
     structure_key: Mutex<Option<BlockKey>>,
     /// Active strut connection graph keyed by dimension id.
     graphs: Mutex<BTreeMap<String, StrutGraph>>,
-    /// Structure/anchor block removals noticed in read-only `block_changed`, flushed on server tick.
+    /// Structure/anchor block removals noticed in read-only `block_changed` or piston destroy, flushed on server tick.
     pending_cleanup: Mutex<Vec<(String, BlockPos)>>,
 }
 
@@ -69,7 +69,7 @@ impl StrutsState {
             graphs
                 .entry(dim.to_string())
                 .or_default()
-                .break_strut(payload.target, creative)
+                .break_strut_with_mode(payload.target, creative, payload.is_wrench)
         };
         self.apply_outcome(host, dim, &outcome);
         outcome
@@ -105,6 +105,13 @@ impl StrutsState {
             structs += g.structure_block_count();
         }
         (dims, anchors, conns, structs)
+    }
+
+    /// Flush queued block removals during `server_tick` (only on `ServerTickEnd`).
+    fn on_tick_phase(&self, host: &mut dyn ServerHost, phase: ServerTickPhase) {
+        if matches!(phase, ServerTickPhase::ServerTickEnd { .. }) {
+            self.flush_pending(host);
+        }
     }
 
     /// Flush queued block removals during `server_tick`.
@@ -146,11 +153,40 @@ impl IPayloadHandler for BreakStrutHandler {
     }
 }
 
-/// Block part attached to `struts:girder_strut_structure` to restore/clean up connections when broken.
+/// Block part attached to `struts:girder_strut_structure` matching `GirderStrutStructureBlock`
+/// and `StrutBlocks.GIRDER_STRUT_STRUCTURE` properties (`PushReaction.DESTROY`, `MapColor.METAL`).
 struct StructureBlockPart(Arc<StrutsState>);
+
+impl StructureBlockPart {
+    fn piston_reaction(&self) -> PushReaction {
+        PushReaction::Popped
+    }
+
+    fn metal_map_color(&self) -> u8 {
+        rules::MAP_COLOR_METAL
+    }
+}
 
 #[mod_api::horizon_part]
 impl BlockPart for StructureBlockPart {
+    fn piston_push_reaction(&self, _event: &mut PistonPushReactionEvent) -> Option<PushReaction> {
+        Some(self.piston_reaction())
+    }
+
+    fn map_color(&self, _host: &dyn Host, event: &mut MapColorEvent) {
+        event.color = self.metal_map_color();
+    }
+
+    fn on_destroyed_by_push_reaction(
+        &self,
+        _host: &mut dyn LevelWriteHost,
+        event: &mut OnDestroyedByPushReactionEvent,
+    ) {
+        let pos = BlockPos::new(event.pos.x, event.pos.y, event.pos.z);
+        let dim = event.dimension.key().to_string();
+        game::lock(&self.0.pending_cleanup).push((dim, pos));
+    }
+
     fn on_destroyed_by_player(
         &self,
         host: &mut dyn ServerHost,
@@ -264,7 +300,7 @@ fn run_struts_command(state: &StrutsState, cmd: &CommandInvocation) -> Option<St
 impl Hooks for Struts {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
         r.payload_handlers()
-            .registrar("1")
+            .registrar(rules::PROTOCOL_VERSION)
             .play_to_server(break_channel(), Arc::new(BreakStrutHandler(self.state.clone())));
         let structure_key = r.block_key(rules::STRUCTURE_BLOCK);
         *game::lock(&self.state.structure_key) = Some(structure_key);
@@ -276,8 +312,10 @@ impl Hooks for Struts {
     }
 
     fn block_changed(&self, level: &dyn LevelHost, event: &mut BlockChangedEvent) {
+        // Matches GirderStrutStructureBlock.onRemove: only clear connections when replaced with air,
+        // not when a replaceable structure voxel is overwritten by another block.
         if game::is_block(level, event.old, rules::STRUCTURE_BLOCK)
-            && !game::is_block(level, event.new, rules::STRUCTURE_BLOCK)
+            && game::is_block(level, event.new, "minecraft:air")
         {
             let pos = BlockPos::new(event.pos.x, event.pos.y, event.pos.z);
             let dim = event.dimension.key().to_string();
@@ -286,9 +324,7 @@ impl Hooks for Struts {
     }
 
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
-        if matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
-            self.state.flush_pending(host);
-        }
+        self.state.on_tick_phase(host, event.phase);
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -418,7 +454,39 @@ mod tests {
         assert_eq!(outcome.destroyed_anchors.len(), 2);
         assert_eq!(outcome.cleared_structures.len(), 5);
         assert_eq!(outcome.drop_count, 2);
+        assert!(outcome.deliver_to_inventory, "wrench breaks deliver drops to inventory first");
         assert_eq!(state.stats(), (1, 0, 0, 0));
+
+        // Non-wrench survival break drops at midpoint instead of inventory.
+        {
+            let mut graphs = game::lock(&state.graphs);
+            graphs
+                .entry(dim.to_string())
+                .or_default()
+                .connect(a, Direction::East, b, Direction::West)
+                .unwrap();
+        }
+        let non_wrench = BreakStrutPayload {
+            target: rules::ConnectionKey::new(a, b),
+            is_wrench: false,
+        };
+        let nw_out = state.handle_break_payload(&mut host, dim, non_wrench, false);
+        assert_eq!(nw_out.drop_count, 2);
+        assert!(!nw_out.deliver_to_inventory);
+        assert_eq!(nw_out.drop_pos, Some(BlockPos::new(3, 64, 0)));
+
+        // Creative break yields zero drops even with wrench.
+        {
+            let mut graphs = game::lock(&state.graphs);
+            graphs
+                .entry(dim.to_string())
+                .or_default()
+                .connect(a, Direction::East, b, Direction::West)
+                .unwrap();
+        }
+        let cr_out = state.handle_break_payload(&mut host, dim, payload, true);
+        assert_eq!(cr_out.drop_count, 0);
+        assert!(!cr_out.deliver_to_inventory);
 
         // Now connect two crossing struts through (3, 64, 0) and break the shared structure block.
         let c = BlockPos::new(3, 64, -3);
@@ -434,5 +502,72 @@ mod tests {
         assert_eq!(cascade.removed_connections.len(), 2);
         assert_eq!(cascade.destroyed_anchors.len(), 4);
         assert_eq!(state.stats(), (1, 0, 0, 0));
+    }
+
+    #[test]
+    fn structure_part_properties_and_pending_cleanup_flush() {
+        let state = Arc::new(StrutsState::default());
+        let part = StructureBlockPart(state.clone());
+        let mut host = FakeHost::new();
+
+        // Piston push reaction matches PushReaction.DESTROY -> PushReaction::Popped.
+        assert_eq!(part.piston_reaction(), PushReaction::Popped);
+        // Map color matches MapColor.METAL (6).
+        assert_eq!(part.metal_map_color(), 6);
+
+        // Queued cleanup flushes only on ServerTickEnd.
+        let dim = "struts:test_dim";
+        let a = BlockPos::new(0, 100, 0);
+        let b = BlockPos::new(4, 100, 0);
+        {
+            let mut graphs = game::lock(&state.graphs);
+            graphs
+                .entry(dim.to_string())
+                .or_default()
+                .connect(a, Direction::East, b, Direction::West)
+                .unwrap();
+        }
+        game::lock(&state.pending_cleanup).push((dim.to_string(), BlockPos::new(2, 100, 0)));
+
+        state.on_tick_phase(&mut host, ServerTickPhase::ServerTickStart { world_running: true });
+        assert_eq!(state.stats().2, 1, "start phase must not flush pending cleanup");
+
+        state.on_tick_phase(&mut host, ServerTickPhase::ServerTickEnd { world_running: true });
+        assert_eq!(state.stats().2, 0, "end phase must flush pending cleanup");
+    }
+
+    #[test]
+    fn commands_validate_eight_arg_and_flow_routing() {
+        let state = StrutsState::default();
+        let dim = DimensionKey::OVERWORLD;
+        let mk_validate = |x1, y1, z1, x2, y2, z2, f1: &str, f2: &str| {
+            CommandInvocation::new(
+                vec!["struts".into(), "validate".into()],
+                vec![
+                    CommandArgument::new("x1".into(), CommandArgumentValue::Integer(x1)),
+                    CommandArgument::new("y1".into(), CommandArgumentValue::Integer(y1)),
+                    CommandArgument::new("z1".into(), CommandArgumentValue::Integer(z1)),
+                    CommandArgument::new("x2".into(), CommandArgumentValue::Integer(x2)),
+                    CommandArgument::new("y2".into(), CommandArgumentValue::Integer(y2)),
+                    CommandArgument::new("z2".into(), CommandArgumentValue::Integer(z2)),
+                    CommandArgument::new("f1".into(), CommandArgumentValue::String(f1.into())),
+                    CommandArgument::new("f2".into(), CommandArgumentValue::String(f2.into())),
+                ],
+                dim.clone(),
+                [0.0; 3],
+            )
+        };
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 18, 124, 0, "east", "west")).unwrap().contains("dist=30.00"));
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 5, 100, 0, "west", "west")).unwrap().contains("FromAngleExceeded"));
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 5, 100, 0, "east", "east")).unwrap().contains("ToAngleExceeded"));
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 3, 103, 3, "east", "west")).unwrap().contains("ThreeAxisDiagonal"));
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 31, 100, 0, "east", "west")).unwrap().contains("ExceedsMaxSpan"));
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 0, 100, 0, "east", "west")).unwrap().contains("SamePosition"));
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 5, 100, 0, "bad", "west")).unwrap().contains("invalid face 'bad'"));
+        assert!(run_struts_command(&state, &mk_validate(0, 100, 0, 5, 100, 0, "east", "bad")).unwrap().contains("invalid face 'bad'"));
+
+        // Non-struts commands must return None so run_mod_command returns Flow::Continue.
+        let other = CommandInvocation::new(vec!["help".into()], vec![], dim, [0.0; 3]);
+        assert!(run_struts_command(&state, &other).is_none());
     }
 }

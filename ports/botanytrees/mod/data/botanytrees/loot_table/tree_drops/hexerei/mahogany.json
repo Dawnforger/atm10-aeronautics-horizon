@@ -8,7 +8,6 @@
           "name": "hexerei:mahogany_log",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,
@@ -41,7 +40,6 @@
           "condition": "minecraft:tool/can_shear",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 3,

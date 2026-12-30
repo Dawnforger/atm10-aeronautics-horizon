@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "cataclysm:block/poison_spear_block",
+    "bottom": "cataclysm:block/polished_sandstone",
+    "side": "cataclysm:block/polished_sandstone"
+  }
+}

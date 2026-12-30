@@ -694,13 +694,31 @@ impl Requester {
         }
     }
 
-    /// Updates `known_amount` for all slots whose key matches `key` (`IStorageWatcherNode`).
+    /// Updates `known_amount` and resets `pending_amount` for all slots whose key matches `key`
+    /// (`IStorageWatcherNode.onStackChange`).
     pub fn on_storage_changed(&mut self, key: &str, new_amount: i64) {
+        let clamped = new_amount.max(0);
         for (req, st) in self.requests.iter().zip(self.storage.iter_mut()) {
             if req.key() == Some(key) {
-                st.known_amount = new_amount.max(0);
+                st.known_amount = clamped;
+                st.pending_amount = 0;
             }
         }
+    }
+
+    /// Returns any crafted items currently sitting in export buffers (key, amount) for block drops.
+    /// Intentionally excludes `pending_amount` (already inserted into ME storage) to avoid item dupes.
+    pub fn drain_drops(&self) -> Vec<(String, i64)> {
+        let mut drops = Vec::new();
+        for st in &self.storage {
+            let amt = st.get_buffer_amount();
+            if amt > 0
+                && let Some(key) = st.buffer_key.as_ref()
+            {
+                drops.push((key.clone(), amt));
+            }
+        }
+        drops
     }
 
     /// Configures a request slot unless locked in `LINK` or `EXPORT`.
@@ -799,12 +817,31 @@ impl Requester {
         }
     }
 
-    /// Advances all request slots once, matching `RequesterBlockEntity.handleRequests()`.
+    /// Advances all request slots by one step (useful for deterministic unit tests).
     /// Returns `true` if any slot changed state.
     pub fn handle_requests(
         &mut self,
         net: &mut dyn NetworkAdapter,
         config: &Config,
+    ) -> bool {
+        self.handle_requests_inner(net, config, false)
+    }
+
+    /// Advances all request slots, recursively chaining non-`Idle` state transitions within the
+    /// same tick to match `RequesterBlockEntity.handleRequest(int)`.
+    pub fn handle_requests_chained(
+        &mut self,
+        net: &mut dyn NetworkAdapter,
+        config: &Config,
+    ) -> bool {
+        self.handle_requests_inner(net, config, true)
+    }
+
+    fn handle_requests_inner(
+        &mut self,
+        net: &mut dyn NetworkAdapter,
+        config: &Config,
+        chain: bool,
     ) -> bool {
         if !self.online || (config.require_channel && !self.has_channel) {
             self.tick_rate = TickRateModulation::Idle;
@@ -814,11 +851,61 @@ impl Requester {
         let mut max_rate = TickRateModulation::Idle;
         for i in 0..self.states.len() {
             if let Some(key) = self.requests[i].key().map(str::to_string) {
-                self.storage[i].known_amount = net.stored_amount(&key).max(0);
+                let live = net.stored_amount(&key).max(0);
+                if self.storage[i].known_amount != live {
+                    self.storage[i].known_amount = live;
+                    // Matches StorageManager.onStackChange: once network storage reports the new
+                    // total, previously exported items are no longer pending.
+                    self.storage[i].pending_amount = 0;
+                }
             }
-            let prev = self.states[i].clone();
-            let next = self.step_slot(i, &prev, net);
-            if next != prev {
+            let initial = self.states[i].clone();
+            let mut next = self.step_slot(i, &initial, net);
+            if chain {
+                // Match upstream recursive handleRequest(int) without looping infinitely on
+                // BlockingState updating simulated_plan in place.
+                let mut prev = initial.clone();
+                let mut steps = 0usize;
+                while steps < 8 && next.status() != RequestStatus::Idle {
+                    let is_blocking_plan_poll = matches!(
+                        (&prev, &next),
+                        (
+                            SlotState::Missing {
+                                simulated_plan: None
+                            },
+                            SlotState::Missing {
+                                simulated_plan: Some(_)
+                            }
+                        ) | (
+                            SlotState::Cpu {
+                                simulated_plan: None
+                            },
+                            SlotState::Cpu {
+                                simulated_plan: Some(_)
+                            }
+                        )
+                    );
+                    if !is_blocking_plan_poll
+                        && std::mem::discriminant(&next) == std::mem::discriminant(&prev)
+                    {
+                        break;
+                    }
+                    // Refresh known_amount if an Export just inserted items into the network.
+                    if let Some(key) = self.requests[i].key().map(str::to_string) {
+                        let live = net.stored_amount(&key).max(0);
+                        if self.storage[i].known_amount != live {
+                            self.storage[i].known_amount = live;
+                            self.storage[i].pending_amount = 0;
+                        }
+                    }
+                    self.states[i] = next.clone();
+                    self.requests[i].set_client_status(next.status());
+                    prev = next;
+                    next = self.step_slot(i, &prev, net);
+                    steps += 1;
+                }
+            }
+            if next != initial {
                 changed = true;
             }
             let rate = next.tick_rate(net);
@@ -832,13 +919,13 @@ impl Requester {
         changed
     }
 
-    /// Runs cooldown-gated tick logic (`tickingRequest`).
+    /// Runs cooldown-gated tick logic (`tickingRequest`), chaining transitions like upstream.
     pub fn tick(&mut self, net: &mut dyn NetworkAdapter, config: &Config) -> bool {
         if self.tick_cooldown > 0 {
             self.tick_cooldown -= 1;
             return false;
         }
-        let changed = self.handle_requests(net, config);
+        let changed = self.handle_requests_chained(net, config);
         self.tick_cooldown = self
             .tick_rate
             .interval_ticks()

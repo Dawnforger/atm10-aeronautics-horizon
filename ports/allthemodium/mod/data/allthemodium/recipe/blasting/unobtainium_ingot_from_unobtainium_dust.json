@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:blasting",
-  "ingredient": "allthemodium:unobtainium_dust",
-  "result": {
-    "id": "allthemodium:unobtainium_ingot"
-  },
-  "experience": 1.0,
-  "cookingtime": 100
-}

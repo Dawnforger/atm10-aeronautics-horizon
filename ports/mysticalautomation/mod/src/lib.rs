@@ -6,16 +6,19 @@
 pub mod rules;
 mod game;
 mod machines;
+mod optional_data;
 
 use machines::{FARMER_RECIPE_TYPE, MachineMenuPart, MachinePart, Machines};
 use mod_api::*;
-use rules::MachineKind;
+use rules::{MachineConfig, MachineKind};
 use std::sync::Arc;
 
-const COMMANDS: [&str; 3] = [
+const COMMANDS: [&str; 5] = [
     "mysticalautomation status",
     "mysticalautomation recipes",
     "mysticalautomation machines",
+    "mysticalautomation config",
+    "mysticalautomation info <machine:word>",
 ];
 
 #[derive(Default)]
@@ -24,6 +27,12 @@ pub struct Mysticalautomation {
 }
 
 impl Mysticalautomation {
+    fn apply_config(&self, mod_id: &str, file: &str, text: &str) {
+        if mod_id == rules::MOD_ID && file == MachineConfig::FILE_NAME {
+            self.machines.set_config(MachineConfig::parse_toml(text));
+        }
+    }
+
     fn handle_command(
         &self,
         host: &dyn ServerHost,
@@ -31,11 +40,14 @@ impl Mysticalautomation {
     ) -> Option<String> {
         let trimmed = cmd.trim().trim_start_matches('/');
         let args = trimmed.strip_prefix("mysticalautomation")?.trim();
-        match args {
-            "" | "status" => {
+        let mut parts = args.split_whitespace();
+        let sub = parts.next().unwrap_or("status");
+        match sub {
+            "status" => {
                 let (total, vanilla) = self.machines.farmer_recipe_summary(host);
+                let (has_ma, has_madd) = self.machines.optional_deps();
                 Some(format!(
-                    "Mystical Automation: {} machines registered, {} farmer recipes loaded ({} vanilla-ready)",
+                    "Mystical Automation: {} machines registered, {} farmer recipes loaded ({} vanilla-ready), deps: ma={has_ma}, madd={has_madd}",
                     MachineKind::ALL.len(),
                     total,
                     vanilla
@@ -62,20 +74,55 @@ impl Mysticalautomation {
                 ))
             }
             "machines" => {
+                let cfg = self.machines.config();
                 let list: Vec<String> = MachineKind::ALL
                     .iter()
-                    .map(|k| format!("{} ({}t, {} FE/t)", k.path(), k.base_operation_time(), k.base_fuel_usage()))
+                    .map(|k| {
+                        let state = if cfg.is_enabled(*k) { "on" } else { "off" };
+                        format!(
+                            "{} ({}t, {} FE/t, {})",
+                            k.path(),
+                            k.base_operation_time(),
+                            k.base_fuel_usage(),
+                            state
+                        )
+                    })
                     .collect();
                 Some(format!("Machines: {}", list.join(", ")))
             }
-            _ => Some("Usage: /mysticalautomation <status|recipes|machines>".to_string()),
+            "config" => Some(self.machines.config().summary()),
+            "info" => {
+                let Some(name) = parts.next() else {
+                    return Some("Usage: /mysticalautomation info <machine>".to_string());
+                };
+                let Some(kind) = MachineKind::parse(name) else {
+                    return Some(format!("Unknown machine: {name}"));
+                };
+                let enabled = self.machines.is_enabled(kind);
+                Some(format!(
+                    "{}: enabled={enabled}, op_time={}t, usage={} FE/t, cap={} FE, slots={}, fuel_slot={}, outputs={:?}, upgrade_slot={}",
+                    kind.id(),
+                    kind.base_operation_time(),
+                    kind.base_fuel_usage(),
+                    kind.fuel_capacity(rules::UpgradeTier::None),
+                    kind.slot_count(),
+                    kind.fuel_slot(),
+                    kind.output_slots(),
+                    kind.upgrade_slot()
+                ))
+            }
+            _ => Some("Usage: /mysticalautomation <status|recipes|machines|config|info <machine>>".to_string()),
         }
     }
 }
 
 #[mod_api::horizon_mod]
 impl Hooks for Mysticalautomation {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        let has_ma = ctx.mods().get("mysticalagriculture").is_some();
+        let has_madd = ctx.mods().get("mysticalagradditions").is_some();
+        self.machines.set_optional_deps(has_ma, has_madd);
+
         r.register_recipe_type(FARMER_RECIPE_TYPE);
         r.register_raw_recipe_serializer(FARMER_RECIPE_TYPE, FARMER_RECIPE_TYPE);
 
@@ -97,6 +144,32 @@ impl Hooks for Mysticalautomation {
         }
     }
 
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let (has_ma, has_madd) = self.machines.optional_deps();
+        event
+            .files
+            .extend(machines::optional_data_pack_files(has_ma, has_madd));
+    }
+
+    fn register_configs(&self, _side: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        event.configs.push(
+            Config::new(
+                rules::MOD_ID,
+                ConfigKind::Common,
+                &MachineConfig::default_toml(),
+            )
+            .file(MachineConfig::FILE_NAME),
+        );
+    }
+
+    fn config_loading(&self, _side: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        self.apply_config(&event.config.mod_id, &event.config.file, &event.config.text);
+    }
+
+    fn config_reloading(&self, _side: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        self.apply_config(&event.config.mod_id, &event.config.file, &event.config.text);
+    }
+
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         for usage in COMMANDS {
             event.commands.push(Command::new(usage));
@@ -104,7 +177,13 @@ impl Hooks for Mysticalautomation {
     }
 
     fn run_mod_command(&self, host: &mut dyn ServerHost, event: &mut RunModCommandEvent<'_>) -> Flow {
-        let cmd_line = event.command.literals.join(" ");
+        let mut tokens = event.command.literals.clone();
+        for arg in &event.command.arguments {
+            if let CommandArgumentValue::String(s) = &arg.value {
+                tokens.push(s.clone());
+            }
+        }
+        let cmd_line = tokens.join(" ");
         let Some(msg) = self.handle_command(host, &cmd_line) else {
             return Flow::Continue;
         };
@@ -147,8 +226,129 @@ mod tests {
                 usage_msg.as_deref().is_some_and(|s| s.contains("Usage:")),
                 "unexpected usage output: {usage_msg:?}"
             );
+            let cfg_msg = mod_ref.handle_command(&host, "mysticalautomation config");
+            assert!(
+                cfg_msg.as_deref().is_some_and(|s| s.contains("farmer=on")),
+                "unexpected config output: {cfg_msg:?}"
+            );
+            let info_msg = mod_ref.handle_command(&host, "mysticalautomation info farmer");
+            assert!(
+                info_msg.as_deref().is_some_and(|s| s.contains("op_time=800t")),
+                "unexpected info output: {info_msg:?}"
+            );
+            let bad_info = mod_ref.handle_command(&host, "mysticalautomation info bogus");
+            assert!(
+                bad_info.as_deref().is_some_and(|s| s.contains("Unknown machine")),
+                "unexpected unknown machine output: {bad_info:?}"
+            );
             assert_eq!(mod_ref.handle_command(&host, "say hi"), None);
         });
+    }
+
+    #[test]
+    fn optional_recipes_gate_on_dependencies_and_parse_as_json() {
+        let none = machines::optional_data_pack_files(false, false);
+        assert!(none.is_empty());
+
+        let ma_only = machines::optional_data_pack_files(true, false);
+        assert_eq!(ma_only.len(), 13);
+
+        let both = machines::optional_data_pack_files(true, true);
+        assert_eq!(both.len(), 14);
+        let mut expected_keys = rules::optional_recipe_keys(true, true);
+        let mut actual_keys: Vec<&str> = both.iter().map(|(k, _)| k.as_str()).collect();
+        expected_keys.sort();
+        actual_keys.sort();
+        assert_eq!(actual_keys, expected_keys);
+
+        for (key, bytes) in &both {
+            assert!(!key.ends_with(".json"), "overlay key must omit .json: {key}");
+            let parsed: serde_json::Value =
+                serde_json::from_slice(bytes).unwrap_or_else(|e| panic!("bad JSON in {key}: {e}"));
+            assert!(parsed.get("type").is_some(), "missing type in {key}");
+        }
+    }
+
+    #[test]
+    fn config_hooks_register_and_apply_machine_flags() {
+        let m = Mysticalautomation::default();
+        let mut fake = FakeHost::new();
+        let mut configs = Vec::new();
+        let mut ev = RegisterConfigsEvent {
+            configs: &mut configs,
+        };
+        m.register_configs(HostSide::Server(&mut fake), &mut ev);
+        assert_eq!(configs.len(), 1);
+        assert_eq!(configs[0].mod_id, rules::MOD_ID);
+        assert_eq!(configs[0].file, MachineConfig::FILE_NAME);
+        assert!(m.machines.is_enabled(MachineKind::Farmer));
+
+        let mut loaded = MachineConfig::default();
+        loaded.set_enabled(MachineKind::Farmer, false);
+        loaded.farmer_dynamic_mystical_agriculture_recipes = false;
+        m.apply_config(rules::MOD_ID, MachineConfig::FILE_NAME, &loaded.to_toml());
+        assert!(!m.machines.is_enabled(MachineKind::Farmer));
+        assert!(!m.machines.config().farmer_dynamic_mystical_agriculture_recipes);
+        assert!(m.machines.is_enabled(MachineKind::Infuser));
+        let info = m.handle_command(&fake, "mysticalautomation info farmer");
+        assert!(info.as_deref().is_some_and(|s| s.contains("enabled=false")));
+
+        let mut reload_cfg = MachineConfig::default();
+        reload_cfg.set_enabled(MachineKind::Farmer, true);
+        m.apply_config(
+            rules::MOD_ID,
+            MachineConfig::FILE_NAME,
+            &reload_cfg.to_toml(),
+        );
+        assert!(m.machines.is_enabled(MachineKind::Farmer));
+        // Wrong file / mod_id ignored.
+        m.apply_config("other_mod", MachineConfig::FILE_NAME, &loaded.to_toml());
+        assert!(m.machines.is_enabled(MachineKind::Farmer));
+    }
+
+    #[test]
+    fn energy_nbt_helpers_read_legacy_and_write_upstream_key() {
+        let mut nbt = Compound::new();
+        nbt.insert("energy".into(), Tag::Int(1234));
+        assert_eq!(game::read_energy_nbt(&nbt), 1234);
+
+        game::write_energy_nbt(&mut nbt, 5678);
+        assert_eq!(game::read_energy_nbt(&nbt), 5678);
+        assert_eq!(game::nbt_int(&nbt, "Energy"), 5678);
+
+        assert_eq!(game::nbt_int_or(&nbt, "LastScanIndex", -1), -1);
+    }
+
+    #[test]
+    fn data_pack_files_respects_optional_deps() {
+        let m = Mysticalautomation::default();
+        let mut host = FakeHost::new();
+        let mut files = Vec::new();
+        m.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert!(files.is_empty());
+
+        m.machines.set_optional_deps(true, false);
+        m.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert_eq!(files.len(), 13);
+
+        files.clear();
+        m.machines.set_optional_deps(true, true);
+        m.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert_eq!(files.len(), 14);
+    }
+
+    #[test]
+    fn commands_use_valid_typed_placeholders() {
+        for cmd in COMMANDS {
+            for tok in cmd.split_whitespace() {
+                if tok.starts_with('<') || tok.starts_with('[') {
+                    assert!(
+                        tok.starts_with('<') && tok.ends_with('>') && tok.contains(':'),
+                        "invalid COMMANDS placeholder {tok} in `{cmd}`"
+                    );
+                }
+            }
+        }
     }
 
     #[test]

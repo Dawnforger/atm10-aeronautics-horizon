@@ -264,6 +264,9 @@ mod tests {
         assert!(trunc.truncated);
 
         assert!(is_blacklisted_block("minecraft:bedrock"));
+        assert!(is_blacklisted_block("minecraft:spawner"));
+        assert!(is_blacklisted_block("minecraft:barrier"));
+        assert!(is_blacklisted_block("minecraft:end_gateway"));
         assert!(!is_blacklisted_block("createpropulsion:thruster"));
         assert!((block_distance([0, 0, 0], [3, 4, 0]) - 5.0).abs() < 1e-6);
     }

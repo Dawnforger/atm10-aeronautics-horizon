@@ -1,6 +1,6 @@
 {
   "mod_id": "sophisticateditemactions",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-d43e520a2346/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -99,9 +99,84 @@
       "step": "17:assert_message",
       "ok": true,
       "detail": "needle='Restocked 20x minecraft:cobblestone' matched=True seen=['Changed the block at 2, 69, 0', '[SIA] Nudges shown=0/3 | highlight(uses=0,sup=false) restock(uses=0,sup=false) deposit(uses=0,sup=false)', '[SIA] recipe_restock set to true.', '[SIA] recipe_restock set to false.', '[SIA] highlight_range=32 interaction_range=10 recipe_restock=true nudges=true']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] discovery nudges set to false.\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='discovery nudges set to false' matched=True seen=['Changed the block at 2, 69, 0', '[SIA] Nudges shown=0/3 | highlight(uses=0,sup=false) restock(uses=0,sup=false) deposit(uses=0,sup=false)', '[SIA] recipe_restock set to true.', '[SIA] recipe_restock set to false.', '[SIA] highlight_range=32 interaction_range=10 recipe_restock=true nudges=true']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] discovery nudges set to true.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='discovery nudges set to true' matched=True seen=['Changed the block at 2, 69, 0', '[SIA] Nudges shown=0/3 | highlight(uses=0,sup=false) restock(uses=0,sup=false) deposit(uses=0,sup=false)', '[SIA] recipe_restock set to true.', '[SIA] recipe_restock set to false.', '[SIA] highlight_range=32 interaction_range=10 recipe_restock=true nudges=true']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] Discovery nudge history reset.\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Discovery nudge history reset' matched=True seen=['Changed the block at 2, 69, 0', '[SIA] Nudges shown=0/3 | highlight(uses=0,sup=false) restock(uses=0,sup=false) deposit(uses=0,sup=false)', '[SIA] recipe_restock set to true.', '[SIA] recipe_restock set to false.', '[SIA] highlight_range=32 interaction_range=10 recipe_restock=true nudges=true']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Modified block data of 2, 69, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] recipe_restock set to false.\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] Recipe restocking is disabled by the server.\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='disabled by the server' matched=True seen=['Changed the block at 2, 69, 0', '[SIA] Nudges shown=0/3 | highlight(uses=0,sup=false) restock(uses=0,sup=false) deposit(uses=0,sup=false)', '[SIA] recipe_restock set to true.', '[SIA] recipe_restock set to false.', '[SIA] highlight_range=32 interaction_range=10 recipe_restock=true nudges=true']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] recipe_restock set to true.\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] Restocked 2 recipe item(s) for minecraft:stick from 1 storage(s).\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='Restocked 2 recipe item(s) for minecraft:stick' matched=True seen=['Changed the block at 2, 69, 0', '[SIA] Nudges shown=0/3 | highlight(uses=0,sup=false) restock(uses=0,sup=false) deposit(uses=0,sup=false)', '[SIA] recipe_restock set to true.', '[SIA] recipe_restock set to false.', '[SIA] highlight_range=32 interaction_range=10 recipe_restock=true nudges=true']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[SIA] Recipe ingredients for minecraft:stick are already available.\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='already available' matched=True seen=['Changed the block at 2, 69, 0', '[SIA] Nudges shown=0/3 | highlight(uses=0,sup=false) restock(uses=0,sup=false) deposit(uses=0,sup=false)', '[SIA] recipe_restock set to true.', '[SIA] recipe_restock set to false.', '[SIA] highlight_range=32 interaction_range=10 recipe_restock=true nudges=true']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.63s\nload items: 0.80s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticateditemactions-1239044-87629.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 137.861526ms\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 178.877776ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\n[23:43:10] [Server thread/INFO]: System chat: Player93151 has made the advancement [Stone Age]",
-  "elapsed_s": 3.92
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/49fb8e7c01ca5682\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4770 images in 4577 places (193 repeats share one)\nHorizon: block sprites: 1364 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.46s\nload pack tables: 2.56s\nload items: 2.71s\nHorizon: resources loaded in 2.8s; 41613 block states, 1786 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticateditemactions-407488-17164.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=11c9f3 features=a94b50 packs=5a36bd resources=f527f1 defaults=59fa82 recipes=46d846\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 686.380846ms\nHorizon: live features ready in 752.322302ms\nHorizon: network recipes key: mods=39e3e5 features=a0797c packs=ada510 resources=817257 defaults=4fc294 recipes=b797a2\nHorizon: the network recipes are built (256 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[08:10:22] [Server thread/INFO]: System chat: Player93151 has made the advancement [Stone Age]",
+  "elapsed_s": 6.96
 }

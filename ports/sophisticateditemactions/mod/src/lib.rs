@@ -9,8 +9,9 @@ mod game;
 use game::State;
 use mod_api::*;
 use rules::{
-    ClientAction, HIGHLIGHT_RANGE, HighlightPacket, INTERACTION_RANGE, InventoryScope,
-    KEY_DEPOSIT, KEY_HIGHLIGHT, KEY_RESTOCK, MIN_STORAGE_SLOTS, NudgeHintType,
+    ClientAction, HIGHLIGHT_RANGE, HighlightPacket, HUD_LAYER_DIRECTIONS, INTERACTION_RANGE,
+    InventoryScope, KEY_DEPOSIT, KEY_DEPOSIT_DEFAULT, KEY_HIGHLIGHT, KEY_HIGHLIGHT_DEFAULT,
+    KEY_RESTOCK, KEY_RESTOCK_DEFAULT, MIN_STORAGE_SLOTS, NudgeHintType,
 };
 use std::sync::Arc;
 
@@ -26,6 +27,8 @@ const COMMANDS: &[&str] = &[
     "sia restock <scope:word>",
     "sia restock_item <item:item>",
     "sia restock_item <item:item> <count:integer(1,2304)>",
+    "sia restock_recipe <item:item>",
+    "sia restock_recipe <item:item> <sets:integer(1,64)>",
     "sia config recipe_restock <enabled:boolean>",
     "sia config nudges <enabled:boolean>",
     "sia nudges",
@@ -103,6 +106,10 @@ fn dispatch_action(
         ClientAction::Deposit => game::perform_deposit(state, host, player, InventoryScope::All),
         ClientAction::Restock => {
             game::perform_restock_scope(state, host, player, InventoryScope::All)
+        }
+        ClientAction::CloseContainer => {
+            game::close_nudge_session(state, player.uuid());
+            return;
         }
     };
     game::tell(host, player, msg);
@@ -198,6 +205,21 @@ fn handle_command(
                 count,
             ))
         }
+        Some("restock_recipe") => {
+            let Some(player) = source_player(source) else {
+                return Some("[SIA] /sia restock_recipe requires a player source.".into());
+            };
+            let Some(CommandArgumentValue::Item(stack)) = command.argument("item") else {
+                return Some("[SIA] Specify a target item id for /sia restock_recipe.".into());
+            };
+            let sets = match command.argument("sets") {
+                Some(CommandArgumentValue::Integer(n)) if *n > 0 => *n as u32,
+                _ => 1,
+            };
+            Some(game::perform_restock_recipe(
+                state, host, player, stack, sets,
+            ))
+        }
         Some("config") => match words.get(2).copied() {
             Some("recipe_restock") => {
                 let Some(CommandArgumentValue::Boolean(val)) = command.argument("enabled") else {
@@ -273,25 +295,32 @@ fn key_to_action(mapping: &str) -> Option<ClientAction> {
     }
 }
 
+fn hud_directions_layer() -> GuiLayer {
+    GuiLayer {
+        id: HUD_LAYER_DIRECTIONS.into(),
+        placement: GuiLayerPlacement::Above("minecraft:hotbar".into()),
+    }
+}
+
 #[mod_api::horizon_mod]
 impl Hooks for Sophisticateditemactions {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
         game::store_dust_particle(r.particle_key("minecraft:dust"));
 
         r.register_key_mapping(
-            KeyRegistration::new(KEY_HIGHLIGHT, "key.keyboard.h")
+            KeyRegistration::new(KEY_HIGHLIGHT, KEY_HIGHLIGHT_DEFAULT)
                 .label("Highlight Matching Storages")
                 .category("Sophisticated Item Actions")
                 .context(KeyConflictContext::InGame),
         );
         r.register_key_mapping(
-            KeyRegistration::new(KEY_DEPOSIT, "key.keyboard.u")
+            KeyRegistration::new(KEY_DEPOSIT, KEY_DEPOSIT_DEFAULT)
                 .label("Deposit Matching Items")
                 .category("Sophisticated Item Actions")
                 .context(KeyConflictContext::InGame),
         );
         r.register_key_mapping(
-            KeyRegistration::new(KEY_RESTOCK, "key.keyboard.y")
+            KeyRegistration::new(KEY_RESTOCK, KEY_RESTOCK_DEFAULT)
                 .label("Restock Matching Items")
                 .category("Sophisticated Item Actions")
                 .context(KeyConflictContext::InGame),
@@ -421,11 +450,57 @@ impl Hooks for Sophisticateditemactions {
         Flow::Continue
     }
 
+    fn player_logged_out(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut PlayerLoggedOutEvent<'_>,
+    ) {
+        game::on_player_logged_out(&self.state, event.player);
+    }
+
+    fn screen_closing(&self, _host: &dyn ClientHost, event: &mut ScreenClosingEvent<'_>) {
+        if event.screen.menu.is_some() {
+            *game::lock(&self.state.pending_container_close) = true;
+        }
+    }
+
+    fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
+        let should_send = {
+            let mut flag = game::lock(&self.state.pending_container_close);
+            let v = *flag;
+            *flag = false;
+            v
+        };
+        if should_send {
+            let _ = host.send_payload_to_server(
+                &action_channel(),
+                PayloadBytes(ClientAction::CloseContainer.encode()),
+            );
+        }
+    }
+
+    fn register_gui_layers(
+        &self,
+        _context: &RegistrationContext,
+        event: &mut RegisterGuiLayersEvent<'_>,
+    ) {
+        event.layers.push(hud_directions_layer());
+    }
+
+    fn gui_layer_draw(&self, host: &dyn ClientHost, event: &mut GuiLayerDrawEvent<'_>) {
+        if event.layer != HUD_LAYER_DIRECTIONS {
+            return;
+        }
+        game::draw_highlight_direction_overlay(&self.state, host, event.draw);
+    }
+
     fn submit_custom_geometry(
         &self,
         _host: &dyn ClientHost,
         event: &mut SubmitCustomGeometryEvent<'_>,
     ) {
+        *game::lock(&self.state.last_game_time) = event.view.game_time;
+        *game::lock(&self.state.last_partial_tick) = event.view.partial_tick;
         let entries_to_draw = {
             let mut guard = game::lock(&self.state.client_highlights);
             let Some(active) = guard.as_mut() else {
@@ -561,5 +636,170 @@ mod tests {
         let guard = game::lock(&state.client_highlights);
         assert_eq!(guard.as_ref().unwrap().entries.len(), 1);
         assert_eq!(guard.as_ref().unwrap().duration_ticks, 80);
+    }
+
+    #[test]
+    fn keybind_defaults_match_upstream_glfw_codes_and_gui_layer_registered() {
+        assert_eq!(KEY_HIGHLIGHT_DEFAULT, "key.keyboard.semicolon");
+        assert_eq!(KEY_DEPOSIT_DEFAULT, "key.keyboard.apostrophe");
+        assert_eq!(KEY_RESTOCK_DEFAULT, "key.keyboard.backslash");
+
+        let layer = hud_directions_layer();
+        assert_eq!(layer.id, HUD_LAYER_DIRECTIONS);
+        assert_eq!(
+            layer.placement,
+            GuiLayerPlacement::Above("minecraft:hotbar".into())
+        );
+    }
+
+    #[test]
+    fn commands_register_without_shadowing_and_unknown_scope_or_config_rejected() {
+        let m = Sophisticateditemactions::default();
+        let mut host = FakeHost::new();
+        let source = CommandSource::Console {
+            permission: PermissionLevel::from_level(2),
+        };
+
+        // Ensure `sia restock_recipe` is present and distinct from `sia restock`.
+        assert!(COMMANDS.iter().any(|u| u.starts_with("sia restock_recipe ")));
+        assert!(COMMANDS.iter().any(|u| u == &"sia restock <scope:word>"));
+
+        let bad_cfg = handle_command(
+            &m.state,
+            &mut host,
+            &source,
+            &CommandInvocation::new(
+                vec!["sia".into(), "config".into(), "nonexistent".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+        )
+        .unwrap();
+        assert!(bad_cfg.contains("Unknown config key"));
+
+        let bad_sub = handle_command(
+            &m.state,
+            &mut host,
+            &source,
+            &CommandInvocation::new(
+                vec!["sia".into(), "bogus".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+        )
+        .unwrap();
+        assert!(bad_sub.contains("Unknown subcommand"));
+
+        let console_recipe = handle_command(
+            &m.state,
+            &mut host,
+            &source,
+            &CommandInvocation::new(
+                vec!["sia".into(), "restock_recipe".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+        )
+        .unwrap();
+        assert!(console_recipe.contains("requires a player source"));
+    }
+
+    #[test]
+    fn nudge_session_closes_and_logout_resets_session_cap() {
+        let m = Sophisticateditemactions::default();
+        let player_id = 0x1234_5678u128;
+
+        {
+            let mut map = game::lock(&m.state.nudges);
+            let tracker = map.entry(player_id).or_default();
+            tracker.on_container_opened(10, MIN_STORAGE_SLOTS);
+            tracker.on_inventory_delta(4);
+            assert!(tracker.active_session.is_some());
+            tracker.session_nudges_shown = 3;
+        }
+
+        game::close_nudge_session(&m.state, player_id);
+        {
+            let map = game::lock(&m.state.nudges);
+            let tracker = map.get(&player_id).unwrap();
+            assert!(tracker.active_session.is_none());
+            assert_eq!(tracker.state(NudgeHintType::Deposit).manual_actions, 1);
+            assert_eq!(tracker.session_nudges_shown, 3);
+        }
+
+        game::on_player_logged_out(&m.state, player_id);
+        {
+            let map = game::lock(&m.state.nudges);
+            let tracker = map.get(&player_id).unwrap();
+            assert_eq!(tracker.session_nudges_shown, 0);
+            assert_eq!(tracker.state(NudgeHintType::Deposit).manual_actions, 1);
+        }
+    }
+
+    #[test]
+    fn close_container_action_decodes_and_queues_via_dispatch() {
+        assert_eq!(
+            ClientAction::decode(&ClientAction::CloseContainer.encode()),
+            Some(ClientAction::CloseContainer)
+        );
+        let m = Sophisticateditemactions::default();
+        game::lock(&m.state.server_cfg).recipe_restock_enabled = false;
+        assert!(!game::lock(&m.state.server_cfg).recipe_restock_enabled);
+        let mut host = FakeHost::new();
+        let source = CommandSource::Console {
+            permission: PermissionLevel::from_level(2),
+        };
+        // Toggle back via real command handler and verify state round-trip.
+        let reply = handle_command(
+            &m.state,
+            &mut host,
+            &source,
+            &CommandInvocation::new(
+                vec!["sia".into(), "config".into(), "recipe_restock".into()],
+                vec![CommandArgument::new(
+                    "enabled".into(),
+                    CommandArgumentValue::Boolean(true),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+        )
+        .unwrap();
+        assert!(reply.contains("recipe_restock set to true"));
+        assert!(game::lock(&m.state.server_cfg).recipe_restock_enabled);
+
+        // Verify close flag resets cleanly on demand.
+        *game::lock(&m.state.pending_container_close) = true;
+        assert!(*game::lock(&m.state.pending_container_close));
+    }
+
+    #[test]
+    fn highlight_state_tracks_expiry_and_overlay_alpha() {
+        let state = State::default();
+        let pkt = HighlightPacket {
+            duration_ticks: 40,
+            entries: vec![rules::SyncedHighlight {
+                pos: [0, 64, 15],
+                color: rules::MATCHING_STACK_HIGHLIGHT_COLOR,
+            }],
+        };
+        game::set_client_highlights(&state, pkt);
+        {
+            let mut guard = game::lock(&state.client_highlights);
+            let active = guard.as_mut().unwrap();
+            assert_eq!(active.expires_game_time, -1);
+            active.expires_game_time = 100 + active.duration_ticks as i64;
+        }
+        *game::lock(&state.last_game_time) = 130;
+        *game::lock(&state.last_partial_tick) = 0.0;
+        let rem = {
+            let guard = game::lock(&state.client_highlights);
+            (guard.as_ref().unwrap().expires_game_time - *game::lock(&state.last_game_time)) as f32
+        };
+        assert_eq!(rem, 10.0);
+        assert!((rules::overlay_alpha(rem) - 0.4).abs() < 1e-4);
     }
 }

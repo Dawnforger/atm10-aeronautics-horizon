@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:storage_blocks/sapphire"
-    }
+    "#c:storage_blocks/sapphire"
   ],
   "result": {
     "id": "alltheores:sapphire",

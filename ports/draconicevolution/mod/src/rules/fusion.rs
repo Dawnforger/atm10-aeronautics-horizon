@@ -601,8 +601,12 @@ pub const FUSION_RECIPES: &[FusionRecipe] = &[
 ];
 
 /// Looks up a fusion recipe by bare id (e.g. `"awakened_core"`) or qualified id.
+/// Also strips Brigadier's default `minecraft:` namespace prefix from `<recipe:id>`.
 pub fn find_recipe(id: &str) -> Option<&'static FusionRecipe> {
-    let bare = id.strip_prefix("draconicevolution:").unwrap_or(id);
+    let bare = id
+        .strip_prefix("draconicevolution:")
+        .or_else(|| id.strip_prefix("minecraft:"))
+        .unwrap_or(id);
     FUSION_RECIPES.iter().find(|r| r.id == bare)
 }
 

@@ -3,18 +3,21 @@
   "pkg_id": "xycraft_machines",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 45,
-  "tests_summary": "16/16 logic tests passed, 4/4 FakeHost SDK tests passed, cargo-horizon-mod check (project) passed (portable), .hmod built & audited (0 assets/, 0 foreign data/)",
+  "status": "approved",
+  "parity_pct": 62,
+  "declared_blocks": 37,
+  "declared_standalone_items": 67,
+  "tests_summary": "18/18 logic tests passed, 6/6 FakeHost SDK tests passed, texture_audit 100% ok=True (blk=37/37 itm=103/103 furn=0 fb=0 ldr=0(up:96) mtex=0 arr=0), cargo-horizon-mod check (project) passed (portable, 343 API items), dist/xycraft_machines.hmod built & audited (152,449 B, 405 entries, 193 clean-room assets/, 0 ARR leaks, 0 foreign data/, 42 recipes, 36 loot tables, 3 mineable tags, 62 atlas sprites).",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_machines.hmod",
   "gaps": [
     "IlluminationFieldBlock volumetric lighting requires LevelLightEngineMixin/LightEngineMixin (not available in Horizon 0342a42); falls back to block light_emission=15.",
     "LoopContext in ender_entity_teleport lacks a dimension getter in Horizon 0342a42; Enderman warp blocking checks tracked light fields across dimensions conservatively.",
+    "OBJ/composite/pipe/connected_textures loaders (96 upstream models) and animated CloudFX fxsprite shaders are replaced by clean-room MC 26.4.1 models + 4 procedural 16x16 RGBA cloud_*.png backdrops (inset 0.02..15.98, shade=false) over jar textures.",
     "Machine GUIs/menus (Tank, Collector, Buffer, Charger, Fabricator, EngineeringTable, Proto, SoarynBox), custom laser/flare rendering, and fluid/energy/item pipe routing graphs are not yet ported.",
+    "7 upstream blockstates omitted from registry (energy_selector, fabricator_old, pipe_item, pipe_item_color_shifter, pipe_item_filter, pipe_item_resistive, pipe_item_sorter).",
     "Gauntlet 3x3 Area Survey, Vein Search, and Vulcanization auto-smelt rules live in rules.rs but are not yet wired to per-item module NBT components or break_block/block_drops hooks.",
     "Custom recipe types (extractor data recipes, refinery, solidifier, blender, ark_melter, centrifuge, crusher, isolator, mekanism compat) and foreign-namespace tags (xycraft, ae2, create) are omitted to prevent namespace collisions and broken refs.",
-    "No Modrinth SHA-512 entry exists for CurseForge-only xycraft_machines-0.7.53.jar; `cargo-horizon-mod check <file.hmod>` reports not found by SHA-512 even though the jar is staged locally in ~/.local/share/horizon/jars/ and project `cargo-horizon-mod check` passes.",
-    "Live headless test pending wave-level `horizon-launcher native-build` by orchestrator."
+    "No Modrinth SHA-512 entry exists for CurseForge-only xycraft_machines-0.7.53.jar; `cargo-horizon-mod check <file.hmod>` reports not found by SHA-512 even though the jar is staged locally in ~/.local/share/horizon/jars/ and project `cargo-horizon-mod check` passes."
   ]
 }

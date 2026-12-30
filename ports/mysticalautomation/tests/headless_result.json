@@ -1,6 +1,6 @@
 {
   "mod_id": "mysticalautomation",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f90fcfb02b38/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-4a09134587f4/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,50 +8,210 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Mystical Automation: 7 machines registered, 17 farmer recipes loaded (10 vanilla-ready)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='7 machines registered' matched=True seen=['Mystical Automation: 7 machines registered, 17 farmer recipes loaded (10 vanilla-ready)', 'Mystical Automation: 7 machines registered, 17 farmer recipes loaded (10 vanilla-ready)']"
+      "detail": "needle='7 machines registered' matched=True seen=['Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false']"
     },
     {
-      "step": "2:command",
+      "step": "2:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Farmer recipes: 17 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds\"],\"ok\":true}"
+      "detail": "needle='10 farmer recipes loaded (10 vanilla-ready)' matched=True seen=['Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false']"
     },
     {
-      "step": "3:assert_message",
+      "step": "3:command",
       "ok": true,
-      "detail": "needle='minecraft:wheat_seeds' matched=True seen=['Mystical Automation: 7 machines registered, 17 farmer recipes loaded (10 vanilla-ready)', 'Mystical Automation: 7 machines registered, 17 farmer recipes loaded (10 vanilla-ready)', 'Farmer recipes: 17 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds', 'Mystical Automation: 7 machines registered, 17 farmer recipes loaded (10 vanilla-ready)']"
+      "detail": "{\"chat\":[\"Farmer recipes: 10 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds\"],\"ok\":true}"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Farmer] to Player93151\"],\"ok\":true}"
+      "detail": "needle='minecraft:wheat_seeds' matched=True seen=['Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false', 'Farmer recipes: 10 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds', 'Farmer recipes: 10 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false']"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Machines: infuser (100t, 20 FE/t, on), crafter (200t, 20 FE/t, on), farmer (800t, 20 FE/t, on), fertilizer (200t, 40 FE/t, on), enchanternator (200t, 20 FE/t, on), infusion_altarnator (200t, 20 FE/t, on), awakening_altarnator (200t, 20 FE/t, on)\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Machines: infuser (100t, 20 FE/t), crafter (200t, 20 FE/t), farmer (800t, 20 FE/t), fertilizer (200t, 40 FE/t), enchanternator (200t, 20 FE/t), infusion_altarnator (200t, 20 FE/t), awakening_altarnator (200t, 20 FE/t)\"],\"ok\":true}"
+      "detail": "needle='awakening_altarnator' matched=True seen=['Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false', 'Machines: infuser (100t, 20 FE/t, on), crafter (200t, 20 FE/t, on), farmer (800t, 20 FE/t, on), fertilizer (200t, 40 FE/t, on), enchanternator (200t, 20 FE/t, on), infusion_altarnator (200t, 20 FE/t, on), awakening_altarnator (200t, 20 FE/t, on)', 'Machines: infuser (100t, 20 FE/t, on), crafter (200t, 20 FE/t, on), farmer (800t, 20 FE/t, on), fertilizer (200t, 40 FE/t, on), enchanternator (200t, 20 FE/t, on), infusion_altarnator (200t, 20 FE/t, on), awakening_altarnator (200t, 20 FE/t, on)', 'Farmer recipes: 10 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false']"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='awakening_altarnator' matched=True seen=['Machines: infuser (100t, 20 FE/t), crafter (200t, 20 FE/t), farmer (800t, 20 FE/t), fertilizer (200t, 40 FE/t), enchanternator (200t, 20 FE/t), infusion_altarnator (200t, 20 FE/t), awakening_altarnator (200t, 20 FE/t)', 'Changed the block at 0, 64, 0', 'Gave 1 [Farmer] to Player93151', 'Farmer recipes: 17 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds', 'Mystical Automation: 7 machines registered, 17 farmer recipes loaded (10 vanilla-ready)']"
+      "detail": "{\"chat\":[\"Config (mysticalautomation-common.toml): infuser=on, crafter=on, farmer=on, fertilizer=on, enchanternator=on, infusion_altarnator=on, awakening_altarnator=on, dynamicMA=true\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='farmer=on' matched=True seen=['Config (mysticalautomation-common.toml): infuser=on, crafter=on, farmer=on, fertilizer=on, enchanternator=on, infusion_altarnator=on, awakening_altarnator=on, dynamicMA=true', 'Config (mysticalautomation-common.toml): infuser=on, crafter=on, farmer=on, fertilizer=on, enchanternator=on, infusion_altarnator=on, awakening_altarnator=on, dynamicMA=true', 'Machines: infuser (100t, 20 FE/t, on), crafter (200t, 20 FE/t, on), farmer (800t, 20 FE/t, on), fertilizer (200t, 40 FE/t, on), enchanternator (200t, 20 FE/t, on), infusion_altarnator (200t, 20 FE/t, on), awakening_altarnator (200t, 20 FE/t, on)', 'Farmer recipes: 10 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"mysticalautomation:farmer: enabled=true, op_time=800t, usage=20 FE/t, cap=80000 FE, slots=14, fuel_slot=3, outputs=[4, 5, 6, 7, 8, 9, 10, 11, 12], upgrade_slot=13\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='op_time=800t' matched=True seen=['mysticalautomation:farmer: enabled=true, op_time=800t, usage=20 FE/t, cap=80000 FE, slots=14, fuel_slot=3, outputs=[4, 5, 6, 7, 8, 9, 10, 11, 12], upgrade_slot=13', 'Config (mysticalautomation-common.toml): infuser=on, crafter=on, farmer=on, fertilizer=on, enchanternator=on, infusion_altarnator=on, awakening_altarnator=on, dynamicMA=true', 'Machines: infuser (100t, 20 FE/t, on), crafter (200t, 20 FE/t, on), farmer (800t, 20 FE/t, on), fertilizer (200t, 40 FE/t, on), enchanternator (200t, 20 FE/t, on), infusion_altarnator (200t, 20 FE/t, on), awakening_altarnator (200t, 20 FE/t, on)', 'Farmer recipes: 10 total (10 vanilla): minecraft:beetroot_seeds, minecraft:cactus, minecraft:carrot, minecraft:cocoa_beans, minecraft:melon_seeds, minecraft:nether_wart, minecraft:potato, minecraft:pumpkin_seeds, minecraft:sugar_cane, minecraft:wheat_seeds', 'Mystical Automation: 7 machines registered, 10 farmer recipes loaded (10 vanilla-ready), deps: ma=false, madd=false']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mysticalautomation:infuser\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"mysticalautomation:infuser[facing=north,running=false]\"}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mysticalautomation:crafter\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"mysticalautomation:crafter[facing=north,running=false]\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mysticalautomation:farmer\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"mysticalautomation:farmer[facing=north,running=false]\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mysticalautomation:fertilizer\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"mysticalautomation:fertilizer[facing=north,running=false]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mysticalautomation:enchanternator\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"mysticalautomation:enchanternator[facing=north,running=false]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mysticalautomation:infusion_altarnator\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"mysticalautomation:infusion_altarnator[facing=north,running=false]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mysticalautomation:awakening_altarnator\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"mysticalautomation:awakening_altarnator[facing=north,running=false]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Infuser] from loot table mysticalautomation:blocks/infuser\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_inventory",
+      "ok": true,
+      "detail": "mysticalautomation:infuser count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mystic"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Crafter] from loot table mysticalautomation:blocks/crafter\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "mysticalautomation:crafter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mystic"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Farmer] from loot table mysticalautomation:blocks/farmer\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_inventory",
+      "ok": true,
+      "detail": "mysticalautomation:farmer count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mystic"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Fertilizer] from loot table mysticalautomation:blocks/fertilizer\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_inventory",
+      "ok": true,
+      "detail": "mysticalautomation:fertilizer count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mystic"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Enchanternator] from loot table mysticalautomation:blocks/enchanternator\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_inventory",
+      "ok": true,
+      "detail": "mysticalautomation:enchanternator count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mystic"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Infusion Altarnator] from loot table mysticalautomation:blocks/infusion_altarnator\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_inventory",
+      "ok": true,
+      "detail": "mysticalautomation:infusion_altarnator count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mystic"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Awakening Altarnator] from loot table mysticalautomation:blocks/awakening_altarnator\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_inventory",
+      "ok": true,
+      "detail": "mysticalautomation:awakening_altarnator count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mystic"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/yellow_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/yellow_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nHorizon: a native mod's command was left out: `/extendedae wireless_calc <distance> [energy_cards]`: `<distance>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae speed <cards>`: `<cards>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae matrix <min_x> <min_y> <min_z> <max_x> <max_y> <max_z>`: `<min_x>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae fixer_check <x> <y> <z>`: `<x>` is not `<name:kind>`\nHorizon: network recipes key: mods=ae15d9 features=901928 packs=122432 resources=df73ae defaults=f5b7b0 recipes=3709a8\nHorizon: the network recipes are built (820 pack files, inert packs: false)\nrecipes: modularbees:bottle/dragon_breath skipped: recipe serializer productivebees:bottler is not registered by any mod\nrecipes: modularbees:centrifuge/honey_jelly skipped: recipe serializer productivebees:centrifuge is not registered by any mod\nrecipes: create_dragons_plus:emptying/dragon_breath skipped: recipe serializer create:emptying is not registered by any mod\nrecipes: create_dragons_plus:filling/dragon_breath skipped: recipe serializer create:filling is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `ae2ct open`: vanilla has /ae2ct\nHorizon: a client command was left out: `ae2ct settings`: vanilla has /ae2ct",
-  "elapsed_s": 3.78
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/eaa6dda55cc01d23\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4735 images in 4543 places (192 repeats share one)\nHorizon: block sprites: 1338 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.68s\nload pack tables: 3.78s\nload items: 3.95s\nHorizon: resources loaded in 4.0s; 37896 block states, 1693 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mysticalautomation-294125-16445.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=e9baf6 features=4fafb1 packs=0c2b99 resources=4ab5db defaults=40e72f recipes=0de7fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 717.622423ms\nHorizon: live features ready in 777.723638ms\nHorizon: network recipes key: mods=674599 features=d3975d packs=3e52c1 resources=95f676 defaults=cfd362 recipes=836d20\nHorizon: the network recipes are built (19 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 13.24
 }

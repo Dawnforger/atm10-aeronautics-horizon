@@ -1,0 +1,15 @@
+{
+  "port_id": "refinedstorage_curios_integration",
+  "verdict": "APPROVED",
+  "parity_pct": 75,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No upstream curios GUI, CuriosApi, or curios:slots/entities datapack loader in Horizon 0342a42 (replaced with persistent player attachment refinedstorage_curios_integration:slots, PlaceProvider, mod_slot_* events, and /rscurios).",
+    "No upstream refinedstorage mod or RefinedStorageApi in Horizon 0342a42 (factory/provider implemented cleanly in Rust and ready to wire).",
+    "Target 6 RS grid items are not yet registered in Horizon 0342a42; emitted with required: false via data_pack_files (tags/curios:item/refinedstorage_curios_integration) without claiming foreign curios namespace."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (7cbf5101e2a4...f564) and dist/refinedstorage_curios_integration.hmod (27,927 B, 11 entries, PERMISSIVE_EXTRACT MIT, clean namespaces without foreign curios claim, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 14/14 logic + 16/16 FakeHost tests. wave_verify.py passed 17/17 steps (6.05s, 0 log errors, 1 pack file loaded cleanly with zero Couldn't load tag errors): status, find, empty equip/unequip, clear, and ineligible minecraft:dirt equip rejection all verified live. Honest parity graded 75%. visual: n/a (0 declared blocks)."
+}

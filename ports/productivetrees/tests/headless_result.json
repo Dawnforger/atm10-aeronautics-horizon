@@ -1,6 +1,6 @@
 {
   "mod_id": "productivetrees",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-850d4f40045f/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-48907aabfb66/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -33,40 +33,225 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='alder_sapling' matched=True seen=['Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
+      "detail": "needle='minecraft:firework_rocket' matched=True seen=['Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='haematoxylin' matched=True seen=['Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
+      "detail": "needle='alder_sapling' matched=True seen=['Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
     },
     {
       "step": "8:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='haematoxylin' matched=True seen=['Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Strip productivetrees:cinnamon_log -> productivetrees:cinnamon_stripped_log (bark: productivetrees:cinnamon)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='productivetrees:cinnamon_stripped_log' matched=True seen=['Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [block.productivetrees.sawmill] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_block",
+      "step": "15:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"productivetrees:sawmill\",\"loaded\":true,\"pos\":[0,80,0],\"state\":\"productivetrees:sawmill\"}"
+      "detail": "{\"block\":\"productivetrees:sawmill\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"productivetrees:sawmill\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivetrees.sawmill] from loot table productivetrees:blocks/sawmill\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1' matched=True seen=['Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:stripper\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"productivetrees:stripper\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:pollen_sifter\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"productivetrees:pollen_sifter\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:alder_log\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"productivetrees:alder_log[axis=y]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivetrees.alder_log] from loot table productivetrees:blocks/alder_log\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1' matched=True seen=['Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:alder_planks\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"productivetrees:alder_planks\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:cinnamon_stripped_log\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"productivetrees:cinnamon_stripped_log[axis=x]\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:beech_leaves\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"productivetrees:beech_leaves[distance=1,persistent=false,waterlogged=false]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:beech_sapling\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"productivetrees:beech_sapling[stage=0]\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:alder_slab\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"productivetrees:alder_slab[type=double,waterlogged=false]\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 [block.productivetrees.alder_slab] from loot table productivetrees:blocks/alder_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 2' matched=True seen=['Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none', 'Tree beech: leaf=#1c4316 log=#776f62 plank=#d0ad91 fireproof=false fruit=[productivetrees:beechnut x3 (speed 0.5)] mutation=[productivetrees:copper_beech (5%)] strip_drop=none', 'Productive Trees: 163 species (82 fruiting, 8 mutating, 3 strip-drop), 148 pollination recipes, 173 sawmill recipes (pollen sieve 2%)']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:allspice_fruit\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"productivetrees:allspice_fruit[age=7,distance=7,persistent=false,waterlogged=false]\"}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 items from loot table productivetrees:blocks/allspice_fruit\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['No blocks were filled', 'Strip productivetrees:cinnamon_log -> productivetrees:cinnamon_stripped_log (bark: productivetrees:cinnamon)', 'Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1', 'Pollination productivetrees:beech_leaves + minecraft:birch_leaves -> productivetrees:alder_sapling x1 (10%)', 'Tree firecracker: leaf=#dcceb3 log=#831e24 plank=#c40510 fireproof=true fruit=[minecraft:firework_rocket x1 (speed 0.5)] mutation=[none] strip_drop=none']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:firecracker_fruit\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"productivetrees:firecracker_fruit[age=7,distance=7,persistent=false,waterlogged=false]\"}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 items from loot table productivetrees:blocks/firecracker_fruit\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [block.productivetrees.sawmill] to Player93151', 'No blocks were filled', 'Strip productivetrees:cinnamon_log -> productivetrees:cinnamon_stripped_log (bark: productivetrees:cinnamon)', 'Sawmill productivetrees:logwood_log -> productivetrees:logwood_planks x6 + productivetrees:sawdust x2 + productivetrees:haematoxylin x1']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"productivetrees:brown_amber_puddle\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"productivetrees:brown_amber_puddle[layers=2]\"}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nload items: 1.77s\nHorizon: resources loaded in 1.8s; 134231 block states, 4504 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-productivetrees-876988-13039.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: worldgen data loaded in 323.568251ms\nHorizon: network recipes key: mods=75d064 features=c824d7 packs=8807c2 resources=9b9e3d defaults=503f08 recipes=261ab1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: live features ready in 438.604346ms\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/andesite_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/brass_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_large_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:large_cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_truss_pipe.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:fluid_pipe\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_truss_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_large_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:large_cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_metal_girder_encased_shaft.json skipped: .pools[1].entries[0].name: Unknown minecraft:item create:shaft\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: network recipes key: mods=46f7cd features=bb774d packs=4eb2e2 resources=3ce583 defaults=661a25 recipes=b820f6\nHorizon: the network recipes are built (3515 pack files, inert packs: false)\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 6.2
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/2e66fd8f53bb32d2\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 6.24s\nload pack tables: 6.47s\nload items: 6.78s\nHorizon: resources loaded in 6.8s; 113039 block states, 4245 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-productivetrees-358837-1698.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=820a19 features=02bdf8 packs=2ed291 resources=4b2c04 defaults=5ffdee recipes=4cd40e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.291268888s\nHorizon: live features ready in 1.392814322s\nHorizon: network recipes key: mods=e4c390 features=8a02fa packs=9511e4 resources=d59d3a defaults=2c2c3f recipes=5a053b\nHorizon: the network recipes are built (3257 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 17.31
 }

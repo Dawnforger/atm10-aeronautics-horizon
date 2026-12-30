@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:mounted_potato_cannon"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.heavier_artillery"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.heavier_artillery.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "aeronautics:root",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

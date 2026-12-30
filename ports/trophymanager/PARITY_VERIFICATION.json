@@ -1,0 +1,19 @@
+{
+  "port_id": "trophymanager",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom 3D entity/item trophy renderers (TrophyBlockEntityRenderer, PlayerTrophyRenderer, TrophyItemStackRenderer, RenderPlayer) not ported; uses clean-room vanilla smooth_stone_slab fallback.",
+    "Client configuration GUI (TrophyScreen) and custom packets (PacketOpenGui/PacketUpdateTrophy) replaced by /trophymanager set, /trophymanager setblock, /trophymanager inspect, and sneak+right-click pose/spin toggles.",
+    "horizon-mod.toml declares passive [[jar]] with exact SHA-512 and take=[\"assets/trophymanager\"]; cargo-horizon-mod horizon-mod check <file.hmod> exits 1 offline because the CurseForge-only SHA-512 is absent from Modrinth (jar is staged locally in ~/.local/share/horizon/jars/ and .work/horizon-home/jars/).",
+    "Curios head slot tag (data/curios/), JEI plugin, Cobblemon compat, and mod-gated entries in nbt_map/properties_map (incl. shiny ender_dragon, sussysniffers sniffer) omitted.",
+    "OP_BLOCKS creative tab population of the 78 prebuilt mob trophies not yet wired; use /trophymanager list and /trophymanager give entity.",
+    "CraftingRecipeKind::assemble receives no &dyn Host, so crafted item trophies cannot resolve registry IDs/localized item names directly in assemble (item_id left unset, label \"Item\").",
+    "neighbor_changed_v2 reads the in-memory placed-trophy cache (LevelWriteHost has no block_entity reader), so redstone sounds for pre-existing trophies require re-read after server restart."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 1 declared block trophymanager:trophy). Verified dist/trophymanager.hmod (45,242 B, 16 entries, SHA-256 344492df4a14edc59c4eb129716f046bf7522b3dd3c8ce7d20c2afe54acab2d7, texture_audit 100% ok=True, STATIC_OK #358, loot table uses MC 26.4.1 modifier copy_components, <value:text> fix verified). Live wave_verify.py passed 31/31 steps in 6.27s with 0 log_errors (Scale = 2.50, Base = minecraft:oak_slab, Spin = true). Visual check PASS 1/1 in trophymanager_blocks.png, 0 missing textures, 0 texture warnings."
+}

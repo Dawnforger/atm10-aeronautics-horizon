@@ -112,8 +112,22 @@ fn build_item_declarations() -> Vec<Item> {
                 food.insert("can_always_eat".into(), Tag::Byte(1));
                 item.components
                     .push(("minecraft:food".to_string(), Some(Tag::Compound(food))));
+                let mut effect_entry = Compound::new();
+                effect_entry.insert("type".into(), Tag::String(COPPER_POISONING_EFFECT.into()));
+                effect_entry.insert(
+                    "amplifier".into(),
+                    Tag::Int(rules::NUGGET_POISON_AMPLIFIER as i32),
+                );
+                effect_entry.insert(
+                    "duration".into(),
+                    Tag::Int(rules::NUGGET_POISON_DURATION_TICKS),
+                );
                 let mut consumable = Compound::new();
                 consumable.insert("consume_seconds".into(), Tag::Float(1.6_f32.to_bits()));
+                consumable.insert(
+                    "on_consume_effects".into(),
+                    Tag::List(vec![Tag::Compound(effect_entry)]),
+                );
                 item.components.push((
                     "minecraft:consumable".to_string(),
                     Some(Tag::Compound(consumable)),
@@ -182,7 +196,7 @@ fn try_weather_block(
     if rules::should_block_weather(age, waxed, less, more, base_roll, chance_roll)
         && let Some(next_id) = rules::next_oxidized_block(&name)
     {
-        if game::set_block_write(level, coords, &next_id) {
+        if game::set_block_write_preserving_state(level, coords, block_state, &next_id) {
             state_bag
                 .weather_transitions
                 .fetch_add(1, Ordering::Relaxed);
@@ -202,14 +216,10 @@ fn handle_copper_block_use(
     let stack = click.stack?;
     let held_id = game::stack_item_id(&*host, stack);
     let level = host.level(click.dimension.key().id())?;
-    let block_name = level
-        .block_state(&*host, click.pos)
-        .and_then(|s| Some(format!("{s:?}")));
-    let _ = block_name;
-    // Resolve block ID via host block_keys lookup on `block_state`.
     let resolved = resolve_block_id(&*host, block_state)?;
     let transform = rules::interact_copper_block(&resolved, held_id)?;
-    if !game::set_block(host, level, click.pos, &transform.next_block) {
+    if !game::set_block_preserving_state(host, level, click.pos, block_state, &transform.next_block)
+    {
         return None;
     }
     state_bag
@@ -539,18 +549,24 @@ impl ItemPart for CopperItemPart {
         }
         let roll = game::roll_unit(&self.0.rng);
         if st.tick_roll(roll) {
-            self.0.weather_transitions.fetch_add(1, Ordering::Relaxed);
-            // Horizon 0342a42 lends `stack` read-only in `InventoryTickEvent`; mutate selected main-hand stack when acting.
-            if let Some(player) = host.players().acting_player() {
-                let entity = player.entity();
-                if let Some(living) = host.living(entity)
-                    && event.selected
-                    && let Some(mut hand) = living.hand_item(host, Hand::Main)
-                    && game::stack_item_id(&*host, &hand) == item_id
-                {
-                    game::write_item_age(&mut hand, st.age);
-                    let _ = living.set_hand_item(host, Hand::Main, Some(hand));
-                }
+            let next_age = st.age;
+            let updated = if let Some(player) = host.players().acting_player() {
+                let place = ItemPlace::PlayerSlot {
+                    player: player.uuid(),
+                    slot: event.slot,
+                };
+                host.transaction(|host, tx| {
+                    let changed = place.edit(host, tx, |stack| {
+                        game::write_item_age(stack, next_age);
+                    });
+                    if changed { Ok(()) } else { Err(()) }
+                })
+                .is_ok()
+            } else {
+                false
+            };
+            if updated {
+                self.0.weather_transitions.fetch_add(1, Ordering::Relaxed);
             }
         }
     }
@@ -648,7 +664,7 @@ fn dispatch_command(
             };
             match next {
                 Some(target) => {
-                    if game::set_block(host, level, pos, &target) {
+                    if game::set_block_preserving_state(host, level, pos, cur_state, &target) {
                         state.weather_transitions.fetch_add(1, Ordering::Relaxed);
                         format!("{action}: {cur_name} -> {target} at {x} {y} {z}")
                     } else {
@@ -840,11 +856,30 @@ impl Hooks for Everythingcopper {
         Some(InteractionResult::SuccessServer)
     }
 
-    fn consume_effect(&self, _host: &mut dyn ServerHost, event: &mut ConsumeEffectEvent<'_>) {
-        if event.kind == COPPER_POISONING_EFFECT {
-            self.state
-                .weather_transitions
-                .fetch_add(1, Ordering::Relaxed);
+    fn consume_effect(&self, host: &mut dyn ServerHost, event: &mut ConsumeEffectEvent<'_>) {
+        if event.kind != COPPER_POISONING_EFFECT {
+            return;
+        }
+        let (amplifier, duration) = match event.data {
+            Tag::Compound(c) => (
+                game::nbt_u32(c, "amplifier") as i32,
+                game::nbt_u32(c, "duration").max(1) as i32,
+            ),
+            _ => (
+                rules::NUGGET_POISON_AMPLIFIER as i32,
+                rules::NUGGET_POISON_DURATION_TICKS,
+            ),
+        };
+        let effect_key = *game::lock(&self.state.poison_effect_key);
+        if let (Some(key), Some(player)) = (effect_key, host.players().acting_player())
+            && let Some(living) = host.living(player.entity())
+        {
+            let eff = ActiveEffect::new(key, duration, amplifier, false, true, true);
+            if living.add_effect(host, &eff) {
+                self.state
+                    .weather_transitions
+                    .fetch_add(1, Ordering::Relaxed);
+            }
         }
     }
 
@@ -853,17 +888,30 @@ impl Hooks for Everythingcopper {
             .is_some_and(|key| key == event.effect);
         if is_copper_poison {
             let amp = event.amplifier.max(0) as u32;
-            let dmg_type = rules::copper_poisoning_damage_type(amp);
+            let roll = (game::roll_unit(&self.state.rng) * 4.0) as u32;
+            let dmg_type = rules::copper_poisoning_damage_type(roll);
             let amount = rules::copper_poisoning_damage(amp);
             event.hurt(dmg_type, amount);
         }
     }
 
-    fn anvil_damaged(&self, _host: &mut dyn ServerHost, event: &mut AnvilDamagedEvent<'_>) {
-        if event.from.starts_with("everythingcopper:") {
-            self.state
-                .anvil_damage_events
-                .fetch_add(1, Ordering::Relaxed);
+    fn anvil_damaged(&self, host: &mut dyn ServerHost, event: &mut AnvilDamagedEvent<'_>) {
+        if !event.from.starts_with("everythingcopper:") {
+            return;
+        }
+        self.state
+            .anvil_damage_events
+            .fetch_add(1, Ordering::Relaxed);
+        // Restore the matching copper anvil variant if vanilla template swapped to a vanilla damaged stage.
+        if (event.to == "minecraft:chipped_anvil" || event.to == "minecraft:damaged_anvil")
+            && let Some(next_id) = rules::damage_copper_anvil(event.from)
+            && let Some(level) = host.level(event.dimension)
+        {
+            if let Some(cur_state) = level.block_state(&*host, event.pos) {
+                let _ = game::set_block_preserving_state(host, level, event.pos, cur_state, &next_id);
+            } else {
+                let _ = game::set_block(host, level, event.pos, &next_id);
+            }
         }
     }
 }
@@ -1004,5 +1052,95 @@ mod tests {
         let out = out.expect("finishes at tick 200");
         assert_eq!(out.age, WeatherState::Exposed);
         assert_eq!(work.water_mb, 900);
+    }
+
+    #[test]
+    fn copper_nugget_declares_consume_effect() {
+        let items = build_item_declarations();
+        let nugget = items
+            .iter()
+            .find(|i| i.id == "everythingcopper:copper_nugget")
+            .unwrap();
+        let consumable = nugget
+            .components
+            .iter()
+            .find(|(k, _)| k == "minecraft:consumable")
+            .and_then(|(_, v)| v.as_ref())
+            .expect("consumable component");
+        let Tag::Compound(c) = consumable else {
+            panic!("consumable must be compound");
+        };
+        assert!(matches!(
+            c.get(&"on_consume_effects".into()),
+            Some(Tag::List(list)) if !list.is_empty()
+        ));
+    }
+
+    #[test]
+    fn all_blocks_use_valid_horizon_templates_and_unique_ids() {
+        let blocks = build_block_declarations();
+        assert_eq!(blocks.len(), 97);
+        let mut seen = std::collections::HashSet::new();
+        for b in &blocks {
+            assert!(seen.insert(b.id.clone()), "duplicate block {}", b.id);
+            assert!(
+                b.template.starts_with("minecraft:"),
+                "template must be vanilla: {}",
+                b.template
+            );
+            assert_ne!(b.template, "minecraft:chain", "26.4.1 renamed to iron_chain");
+        }
+    }
+
+    #[test]
+    fn anvil_damage_and_command_arg_helpers_work_on_fake_host() {
+        let entries = vec![ModEntry::new(
+            "everythingcopper",
+            Box::new(Everythingcopper::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mod_impl = Everythingcopper::default();
+
+            let inspect_item = dispatch_command(
+                &mod_impl.state,
+                &mut host,
+                None,
+                Some("inspect"),
+                Some("everythingcopper:copper_pickaxe"),
+                (None, None, None),
+            )
+            .expect("inspect item replies");
+            assert!(inspect_item.contains("durability=Some(180)"));
+
+            let inspect_miss = dispatch_command(
+                &mod_impl.state,
+                &mut host,
+                None,
+                Some("inspect"),
+                Some("minecraft:stone"),
+                (None, None, None),
+            )
+            .expect("inspect miss replies");
+            assert!(inspect_miss.contains("not an everythingcopper"));
+
+            let mut ev_break = AnvilDamagedEvent {
+                dimension: "minecraft:overworld",
+                pos: [0, 100, 0],
+                from: "everythingcopper:damaged_copper_anvil",
+                to: "minecraft:air",
+            };
+            mod_impl.anvil_damaged(&mut host, &mut ev_break);
+            assert_eq!(mod_impl.state.anvil_damage_events.load(Ordering::Relaxed), 1);
+
+            let mut ev_vanilla = AnvilDamagedEvent {
+                dimension: "minecraft:overworld",
+                pos: [0, 100, 0],
+                from: "minecraft:anvil",
+                to: "minecraft:chipped_anvil",
+            };
+            mod_impl.anvil_damaged(&mut host, &mut ev_vanilla);
+            assert_eq!(mod_impl.state.anvil_damage_events.load(Ordering::Relaxed), 1);
+        });
     }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/door_of_seal"
+    "model": "cataclysm:block/door_of_seal"
   }
 }

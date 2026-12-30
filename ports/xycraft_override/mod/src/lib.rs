@@ -11,7 +11,7 @@
 //! - 10 `PillarColoredBlock`s: axis orientation from clicked face on placement,
 //!   axis rotation in structure templates, `allow_spawns=false` default, closest `MapColor`.
 //! - 110 `ColoredBlock`s: `allow_spawns=false` natural spawn prevention, closest `MapColor`.
-//! - 2 `ConnectedOverrideBlock`s: gray tooltip line (`block.xycraft_override.<id>.tooltip0`).
+//! - 2 `ConnectedOverrideBlock`s: gray tooltip line (`block.xycraft_override.<id>.tooltip.0`).
 //! - Commands: `/xycraft_override info`, `/xycraft_override list <category:word>`,
 //!   `/xycraft_override check <block:id>`.
 
@@ -43,6 +43,8 @@ pub struct State {
     smoke_particle: OnceLock<ParticleKey>,
     /// Particle key for `minecraft:dripping_obsidian_tear` (sent by `block_animate_tick`).
     tear_particle: OnceLock<ParticleKey>,
+    /// Fluid key for `minecraft:water` (used to filter `MagmaPart::random_tick` extinguish checks).
+    water_fluid: OnceLock<FluidKey>,
 }
 
 impl State {
@@ -50,6 +52,14 @@ impl State {
         self.pending_magma_hits
             .lock()
             .unwrap_or_else(|e| e.into_inner())
+    }
+
+    fn is_water_key(&self, amount: u8, fluid: FluidKey) -> bool {
+        amount > 0 && self.water_fluid.get() == Some(&fluid)
+    }
+
+    fn is_water_fluid(&self, fluid: &FluidState) -> bool {
+        self.is_water_key(fluid.amount, fluid.fluid)
     }
 
     fn magma_key(&self, id: &str) -> Option<BlockKey> {
@@ -187,10 +197,12 @@ impl BlockPart for MagmaPart {
     }
 
     fn random_tick(&self, level: &mut dyn LevelWriteHost, event: &mut RandomTickEvent) -> Flow {
-        // Matches MagmaOverrideBlock.randomTick: check if fluid at pos is water-like.
+        // Matches MagmaOverrideBlock.randomTick: check if fluid at pos can extinguish (water, not lava).
         let pos = game::pos_array(event.pos);
-        let has_fluid = level.fluid_state(pos).is_some_and(|f| !f.is_empty());
-        if !has_fluid {
+        let has_water = level
+            .fluid_state(pos)
+            .is_some_and(|f| self.state.is_water_fluid(&f));
+        if !has_water {
             return Flow::Cancel;
         }
         let (r1, r2) = if let Some(mut rng) = level.random() {
@@ -202,6 +214,11 @@ impl BlockPart for MagmaPart {
             (0.5, 0.5)
         };
         let pitch = rules::extinguish_sound_pitch(r1, r2);
+        let center = [
+            f64::from(pos[0]) + 0.5,
+            f64::from(pos[1]) + 0.5,
+            f64::from(pos[2]) + 0.5,
+        ];
         let above = [
             f64::from(pos[0]) + 0.5,
             f64::from(pos[1] + 1) + 0.25,
@@ -209,7 +226,7 @@ impl BlockPart for MagmaPart {
         ];
         level.play_sound(
             "minecraft:block.fire.extinguish",
-            above,
+            center,
             SoundSource::Blocks as usize,
             0.5,
             pitch,
@@ -402,6 +419,7 @@ impl Hooks for XycraftOverride {
             .s
             .tear_particle
             .set(r.particle_key("minecraft:dripping_obsidian_tear"));
+        let _ = self.s.water_fluid.set(r.fluid_key("minecraft:water"));
 
         let mut magma_keys = self.s.magma_keys.lock().unwrap_or_else(|e| e.into_inner());
         for spec in rules::all_blocks() {
@@ -646,5 +664,96 @@ mod tests {
             process_magma_hits(&state, &mut host);
             assert!(state.pending_magma_hits.lock().unwrap().is_empty());
         });
+    }
+
+    #[test]
+    fn water_fluid_filter_rejects_empty_and_lava() {
+        struct CaptureFluids {
+            water: Arc<OnceLock<FluidKey>>,
+            lava: Arc<OnceLock<FluidKey>>,
+        }
+        #[mod_api::__subscriptions]
+        impl Hooks for CaptureFluids {
+            fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+                let _ = self.water.set(r.fluid_key("minecraft:water"));
+                let _ = self.lava.set(r.fluid_key("minecraft:lava"));
+            }
+        }
+        let water_out = Arc::new(OnceLock::new());
+        let lava_out = Arc::new(OnceLock::new());
+        let entries = vec![ModEntry::new(
+            "xycraft_override",
+            Box::new(CaptureFluids {
+                water: water_out.clone(),
+                lava: lava_out.clone(),
+            }),
+        )];
+        testing::with_mods(entries.into(), || {
+            let water_key = *water_out.get().expect("water key registered");
+            let lava_key = *lava_out.get().expect("lava key registered");
+            let state = State::default();
+            assert!(!state.is_water_key(0, water_key));
+            assert!(!state.is_water_key(8, water_key));
+            let _ = state.water_fluid.set(water_key);
+            assert!(state.is_water_key(8, water_key));
+            assert!(state.is_water_key(3, water_key));
+            assert!(!state.is_water_key(8, lava_key));
+            assert!(!state.is_water_key(0, water_key));
+        });
+    }
+
+    #[test]
+    fn list_and_check_cover_all_categories() {
+        for (cat, expected_count) in [
+            ("all", "(132)"),
+            ("colored", "(110)"),
+            ("pillar", "(10)"),
+            ("magma", "(5)"),
+            ("crying_obsidian", "(5)"),
+            ("connected", "(2)"),
+        ] {
+            let reply = run_command(&format!("xycraft_override list {cat}"))
+                .flatten()
+                .expect("list reply");
+            assert!(
+                reply.contains(expected_count),
+                "cat={cat} reply={reply}"
+            );
+        }
+        let bad = run_command("xycraft_override list bogus")
+            .flatten()
+            .expect("bad category reply");
+        assert!(bad.contains("Unknown category"));
+
+        let conn = run_command("xycraft_override check xycraft_override:smooth_smooth_stone")
+            .flatten()
+            .expect("connected check");
+        assert!(conn.contains("kind=connected"));
+        assert!(conn.contains("spawn_proof=false"));
+
+        let pillar = run_command("xycraft_override check xycraft_override:purpur_pillar_blue")
+            .flatten()
+            .expect("pillar check");
+        assert!(pillar.contains("kind=pillar"));
+        assert!(pillar.contains("xycraft_override:purpur_blocks"));
+
+        let usage = run_command("xycraft_override")
+            .flatten()
+            .expect("usage reply");
+        assert!(usage.contains("Usage:"));
+    }
+
+    #[test]
+    fn connected_tooltip_key_matches_upstream_lang() {
+        for id in [
+            "xycraft_override:smooth_smooth_stone",
+            "xycraft_override:smooth_polished_tuff",
+        ] {
+            let key = rules::tooltip_key(id).expect("connected tooltip key");
+            assert!(
+                key.ends_with(".tooltip.0"),
+                "expected .tooltip.0 suffix matching en_us.json, got {key}"
+            );
+        }
     }
 }

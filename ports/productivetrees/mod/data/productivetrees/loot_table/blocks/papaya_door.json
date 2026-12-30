@@ -3,18 +3,23 @@
   "pools": [
     {
       "rolls": 1,
-      "bonus_rolls": 0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:papaya_door"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
+          "name": "productivetrees:papaya_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "productivetrees:papaya_door",
+            "state": {
+              "half": "lower"
+            }
+          }
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/papaya_door"
 }

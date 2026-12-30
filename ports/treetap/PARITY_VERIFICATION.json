@@ -1,0 +1,15 @@
+{
+  "port_id": "treetap",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Optional external mod compat recipes and integrations (tfc seasonal life_cycle, integrateddynamics menril resin, pamhc2trees maple syrup, woodenbucket/ceramicbucket, JEI/Jade) are gated off when those mods are absent; treetap:tap_extract recipe type + raw serializer are registered so any unconditional datapack tap_extract recipes load natively",
+    "SapCollectorBlockEntity internal 1-slot inventoryHandler is not exposed as an ITEMS capability (matches upstream ModEventHandler.registerCapabilities, which only registers Capabilities.FluidHandler.BLOCK)",
+    "TapItem.appendHoverText is a no-op upstream when tfc is absent (item.treetap.tap.modifier key is retained in en_us.json)"
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 4 declared blocks, 1 item, treetap:tap_extract recipe serializer natively registered, custom tinted treetap:colored_drip_particle, transactional drain-only FLUIDS capability). Verified dist/treetap.hmod (57,729 B, 46 entries, SHA-256 9ccc10d0..., texture_audit 100% ok=True, STATIC_OK #516). Live wave_verify.py passed 24/24 steps in 4.31s (0 log_errors), verifying native water_from_crying_obsidian loading, tap+collector auto-linking, and loot drops. Initial standalone visual_block_check correctly triggered 4-tick unsupported self-pop; verified attached crying_obsidian + tap + all 3 collectors in treetap_setup.png (PASS 4/4 incl. live blue colored_drip_particle teardrops!), 0 checkerboards, 0 texture warnings."
+}

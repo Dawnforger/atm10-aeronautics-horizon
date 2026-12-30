@@ -3,7 +3,7 @@
   "random_sequence": "bits_n_bobs:blocks/calcite_tiles",
   "pools": [
     {
-      "rolls": 1.0,
+      "rolls": 1,
       "condition": {
         "type": "minecraft:survives_explosion"
       },

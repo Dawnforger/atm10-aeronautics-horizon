@@ -16,6 +16,12 @@ mod tests {
         assert!(is_valid_id(COMPONENT_SCALE));
         assert!(is_valid_id(COMPONENT_ENTITY_NAME));
         assert!(is_valid_id(COMPONENT_ENERGY));
+        assert_eq!(COMPONENT_SCALE, "shrink:scale");
+        assert_eq!(COMPONENT_ENTITY_NAME, "shrink:entity_name");
+        assert_eq!(
+            SCALE_MODIFIER_ID,
+            "shrink:e4388c41-4cf8-4631-98b4-b26eeaedcbdc"
+        );
         assert!(!is_valid_id(""));
         assert!(!is_valid_id("Shrink:Bad"));
         assert!(!is_valid_id("bad space"));
@@ -191,9 +197,10 @@ mod tests {
             format_bottle_tooltip(Some("Pig"), Some("")),
             "Contains : Pig"
         );
+        // Matches upstream ItemShrinkBottle.appendHoverText arg order: (customName, entityName)
         assert_eq!(
             format_bottle_tooltip(Some("Pig"), Some("Wilbur")),
-            "Contains : Pig (Wilbur)"
+            "Contains : Wilbur (Pig)"
         );
     }
 
@@ -226,7 +233,32 @@ mod tests {
     #[test]
     fn menu_extra_roundtrip() {
         let bytes = encode_menu_extra(-0.75, 42_500);
+        assert_eq!(bytes.len(), 16);
         assert_eq!(decode_menu_extra(&bytes), Some((-0.75, 42_500)));
         assert_eq!(decode_menu_extra(&[0, 1, 2]), None);
+    }
+
+    #[test]
+    fn bar_color_boundary_and_energy_tooltip_clamp() {
+        assert_eq!(bar_color(24_999, 100_000), BAR_COLOR_LOW);
+        assert_eq!(bar_color(25_000, 100_000), BAR_COLOR_HIGH);
+        assert_eq!(bar_color(0, 0), BAR_COLOR_LOW);
+        assert_eq!(bar_width(0, 0), 0);
+        assert_eq!(bar_width(99_999, 100_000), 12);
+        assert_eq!(format_energy_tooltip(100, -5), "100 / 0 RF");
+    }
+
+    #[test]
+    fn scale_step_and_format_edge_cases() {
+        let cfg = ShrinkConfig::default();
+        assert_eq!(cfg.clamp_scale(f64::NEG_INFINITY), 0.0);
+        assert_eq!(format_scale(f64::NAN), "0.00");
+        assert_eq!(format_scale(f64::INFINITY), "0.00");
+        assert_eq!(cfg.step_scale(10.0, true, false), 10.0);
+        assert_eq!(cfg.step_scale(-1.0, false, false), -1.0);
+        assert_eq!(cfg.consume_power(true, 0), 0);
+        assert_eq!(cfg.consume_power(false, 100), 0);
+        assert_eq!(effective_scale(1.0, -0.95), 0.0625);
+        assert_eq!(effective_scale(1.0, 15.0), 16.0);
     }
 }

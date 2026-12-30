@@ -14,11 +14,11 @@
     },
     {
       "action": "command",
-      "cmd": "give @s cookingforblockheads:recipe_book 1"
+      "cmd": "give @p cookingforblockheads:recipe_book 1"
     },
     {
       "action": "command",
-      "cmd": "give @s minecraft:wheat 3"
+      "cmd": "give @p minecraft:wheat 3"
     },
     {
       "action": "command",
@@ -30,6 +30,30 @@
     },
     {
       "action": "command",
+      "cmd": "cfb recipes all hunger"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cake"
+    },
+    {
+      "action": "command",
+      "cmd": "cfb favorite minecraft:cake"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Favorited Cake"
+    },
+    {
+      "action": "command",
+      "cmd": "cfb favorites"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:cake"
+    },
+    {
+      "action": "command",
       "cmd": "cfb craft minecraft:bread"
     },
     {
@@ -38,15 +62,87 @@
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 cookingforblockheads:sink"
+      "cmd": "cfb milk"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Tracked milk jars:"
     },
     {
       "action": "command",
-      "cmd": "setblock ~1 ~ ~2 cookingforblockheads:cooking_table"
+      "cmd": "cfb oven"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Tracked ovens:"
     },
     {
       "action": "command",
-      "cmd": "setblock ~2 ~ ~2 cookingforblockheads:white_oven"
+      "cmd": "fill 0 100 0 15 102 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 cookingforblockheads:sink"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 cookingforblockheads:cooking_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 cookingforblockheads:white_oven"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 cookingforblockheads:red_fridge"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 cookingforblockheads:white_kitchen_floor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 cookingforblockheads:counter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 cookingforblockheads:cabinet"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 cookingforblockheads:connector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 cookingforblockheads:toaster"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 cookingforblockheads:milk_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 cookingforblockheads:cow_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 cookingforblockheads:fruit_basket"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 cookingforblockheads:spice_rack"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 cookingforblockheads:tool_rack"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 cookingforblockheads:cutting_board"
+    },
+    {
+      "action": "command",
+      "cmd": "tp @p 1 100 1"
     },
     {
       "action": "command",
@@ -54,11 +150,94 @@
     },
     {
       "action": "assert_message",
-      "contains": "Kitchen:"
+      "contains": "Kitchen: 15 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sink"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cooking_table"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "white_oven"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "red_fridge"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "white_kitchen_floor"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "toaster"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 9 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "milk_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cow_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 11 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fruit_basket"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 14 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cutting_board"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*cookingforblockheads",
-    "panicked at.*cookingforblockheads"
+    "panicked at.*cookingforblockheads",
+    "recipes: invalid ingredient",
+    "invalid data file.*cookingforblockheads",
+    "using the missing texture for cookingforblockheads:"
   ]
 }

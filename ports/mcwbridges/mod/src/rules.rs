@@ -660,6 +660,50 @@ pub fn light_facing_for_stair(conn: StairConnection, stair_facing: Dir) -> Optio
     }
 }
 
+/// Result of updating a bridge light (`bridge_torch` / `bridge_lantern`) when the block below changes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LightUpdateAction {
+    /// Support block below became air — break the light (with drops).
+    Break,
+    /// Keep light and set its `lightstate` property.
+    SetLightState(LightState),
+}
+
+/// Compute how a `Bridge_Torch` / `Bridge_Lantern` reacts to a downward shape update.
+pub fn light_update_down(below_is_air: bool, below_kind: Option<BlockKind>) -> LightUpdateAction {
+    if below_is_air {
+        return LightUpdateAction::Break;
+    }
+    let state = below_kind
+        .map(light_state_for_support)
+        .unwrap_or(LightState::Bridge);
+    LightUpdateAction::SetLightState(state)
+}
+
+/// Return true if a horizontal neighbor update should recalculate a `Bridge_Block`'s connection.
+/// Matches upstream `Bridge_Block.updateShape`: only horizontal updates from another `Bridge_Block`
+/// family block recalculate, preserving pliers-customized shapes next to unrelated blocks.
+pub fn bridge_should_update(is_horizontal: bool, neighbor_kind: Option<BlockKind>) -> bool {
+    is_horizontal && neighbor_kind.is_some_and(BlockKind::is_bridge_family)
+}
+
+/// Return true if placing `kind` directly on top of `below_kind` is refused by upstream rules.
+/// `Bridge_Block`, `Bridge_Block_Rope`, and `Bridge_Stairs` refuse stacking directly on their own family.
+pub fn placement_blocked_by_below(kind: BlockKind, below_kind: Option<BlockKind>) -> bool {
+    let Some(below) = below_kind else {
+        return false;
+    };
+    if kind.is_bridge_family() {
+        below.is_bridge_family()
+    } else if kind.is_rope_family() {
+        below.is_rope_family()
+    } else if kind == BlockKind::Stair {
+        below == BlockKind::Stair
+    } else {
+        false
+    }
+}
+
 /// Helper: format a status summary for `/mcwbridges status`.
 pub fn status_summary(block_count: usize, fuel_count: usize) -> String {
     format!(

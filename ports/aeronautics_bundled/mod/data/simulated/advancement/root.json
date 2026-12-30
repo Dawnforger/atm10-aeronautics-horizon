@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:contraption_diagram"
+    },
+    "title": {
+      "translate": "advancement.simulated.root"
+    },
+    "description": {
+      "translate": "advancement.simulated.root.desc"
+    },
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

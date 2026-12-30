@@ -163,10 +163,11 @@ mod tests {
 
     #[test]
     fn big_drawer_creative_mode_never_consumes_or_dirties_on_extract() {
-        // Upstream extractBig clamps by amounts[slot], so a populated creative drawer stores i32::MAX
+        // Upstream getStackInSlot returns i32::MAX in creative regardless of internal amount;
+        // extractBig clamps by amounts[slot], so a populated creative drawer stores i32::MAX.
         let mut s = MountedDrawerStorage::new_big(
             vec![ItemStackData::new("minecraft:gold_ingot", 1)],
-            vec![i32::MAX],
+            vec![1],
             1.0,
             false,
             false,
@@ -179,22 +180,88 @@ mod tests {
         assert_eq!(s.multiplier(), 1.0);
         assert!(s.parent().is_empty());
         assert_eq!(s.slot_limit(0), i32::MAX);
+        // Creative getStackInSlot reports i32::MAX even when internal amount is 1
+        assert_eq!(s.stored_amount(0), 1);
+        assert_eq!(s.stack_in_slot(0).count, i32::MAX);
         let out = s.extract(0, 64, false);
-        assert_eq!(out.count, 64);
+        assert_eq!(out.count, 1);
+        assert_eq!(s.stored_amount(0), 1);
         assert_eq!(s.stack_in_slot(0).count, i32::MAX);
         assert!(!s.is_dirty());
+        // Inserting an item already present anywhere in creative drawer voids & leaves clean
         assert!(s.insert(0, &ItemStackData::new("minecraft:gold_ingot", 100), false, false).is_empty());
+        assert!(!s.is_dirty());
+        // Inserting a non-matching item into an occupied slot is rejected
+        assert_eq!(s.insert(0, &ItemStackData::new("minecraft:diamond", 5), false, false).count, 5);
 
-        // set_stack_in_slot clamps to i32::MAX in creative and clears when unlocked empty
+        // set_stack_in_slot enforces matchesSlot (cannot overwrite gold_ingot with diamond)
         s.set_stack_in_slot(0, ItemStackData::new("minecraft:diamond", 5));
-        assert_eq!(s.stack_in_slot(0).id, "minecraft:diamond");
-        assert_eq!(s.stack_in_slot(0).count, 5);
-        assert_eq!(s.extract(0, 64, false).count, 5);
+        assert_eq!(s.stack_in_slot(0).id, "minecraft:gold_ingot");
         assert!(s.is_dirty());
+
+        // Matching set_stack_in_slot clamps to bigSlotLimit (64) even in creative
+        s.set_stack_in_slot(0, ItemStackData::new("minecraft:gold_ingot", 500));
+        assert_eq!(s.stored_amount(0), 64);
+        assert_eq!(s.stack_in_slot(0).count, i32::MAX);
+
+        // Clearing an unlocked drawer allows inserting a new item (delegates to insertBig)
+        s.set_stack_in_slot(0, ItemStackData::empty());
+        assert!(s.stack_in_slot(0).is_empty());
+        let rem = s.insert(0, &ItemStackData::new("minecraft:diamond", 70), false, false);
+        assert_eq!(rem.count, 6); // 70 - 64 bigSlotLimit = 6 remainder
+        assert_eq!(s.stored_amount(0), 64);
+        assert_eq!(s.stack_in_slot(0).id, "minecraft:diamond");
+        assert_eq!(s.stack_in_slot(0).count, i32::MAX);
 
         // Constants sanity check
         assert_eq!(RAYTRACE_DISTANCE, 32.0);
         assert_eq!(HIGHLIGHT_ALPHA, 0.5);
+    }
+
+    #[test]
+    fn compacting_drawer_set_stack_guards_matches_slot_and_creative_void() {
+        let mut c2 = MountedDrawerStorage::new_compacting(
+            vec![
+                ItemStackData::new("minecraft:iron_block", 1),
+                ItemStackData::new("minecraft:iron_ingot", 1),
+            ],
+            90,
+            vec![9, 1],
+            ItemStackData::new("minecraft:iron_ingot", 1),
+            1.0,
+            false,
+            false,
+            false,
+        );
+        // Mismatched set_stack_in_slot leaves amount untouched but marks dirty (upstream exact)
+        c2.set_stack_in_slot(0, ItemStackData::new("minecraft:gold_block", 10));
+        assert_eq!(c2.compacting_amount(), 90);
+        assert!(c2.is_dirty());
+        // Matching set_stack_in_slot clamps to total capacity (576)
+        c2.mark_clean();
+        c2.set_stack_in_slot(0, ItemStackData::new("minecraft:iron_block", 100));
+        assert_eq!(c2.compacting_amount(), 576);
+        assert!(c2.is_dirty());
+
+        // Creative compacting drawer reports i32::MAX from stack_in_slot and voids matching inserts
+        let mut cc = MountedDrawerStorage::new_compacting(
+            vec![
+                ItemStackData::new("minecraft:iron_block", 1),
+                ItemStackData::new("minecraft:iron_ingot", 1),
+            ],
+            1,
+            vec![9, 1],
+            ItemStackData::new("minecraft:iron_ingot", 1),
+            1.0,
+            false,
+            false,
+            true,
+        );
+        assert_eq!(cc.stack_in_slot(0).count, i32::MAX);
+        assert_eq!(cc.stack_in_slot(1).count, i32::MAX);
+        assert!(cc.insert(0, &ItemStackData::new("minecraft:iron_ingot", 32), false, false).is_empty());
+        assert!(!cc.is_dirty());
+        assert_eq!(cc.insert(0, &ItemStackData::new("minecraft:diamond", 3), false, false).count, 3);
     }
 
     #[test]
@@ -273,22 +340,54 @@ mod tests {
         // Denylisted fluid rejected
         assert_eq!(f.fill_tank(0, &FluidStackData::new("minecraft:lava", 1000), false, true), 0);
 
-        // Fill across tanks
+        // Fill uses upstream two-pass single-tank semantics:
+        // matches tank 1 first (water), fills ONLY tank 1 up to capacity, leaves tank 0 empty.
         let filled = f.fill(&FluidStackData::new("minecraft:water", 5000), false, false);
-        assert_eq!(filled, 5000);
-        assert_eq!(f.fluid_in_tank(0).amount, 4000);
-        assert_eq!(f.fluid_in_tank(1).amount, 3000);
+        assert_eq!(filled, 2000);
+        assert_eq!(f.fluid_in_tank(0).amount, 0);
+        assert_eq!(f.fluid_in_tank(1).amount, 4000);
         assert!(f.is_dirty());
 
-        // Drain matching
+        // Fill lava goes to first empty valid tank (tank 0) and stops at capacity
+        let filled_lava = f.fill(&FluidStackData::new("minecraft:lava", 5000), false, false);
+        assert_eq!(filled_lava, 4000);
+        assert_eq!(f.fluid_in_tank(0).id, "minecraft:lava");
+        assert_eq!(f.fluid_in_tank(0).amount, 4000);
+
+        // Drain matching drains from first matching tank (tank 1 = water)
         let drained = f.drain_matching(&FluidStackData::new("minecraft:water", 1500), false);
         assert_eq!(drained.amount, 1500);
-        assert_eq!(f.fluid_in_tank(0).amount, 2500);
+        assert_eq!(f.fluid_in_tank(1).amount, 2500);
 
-        // Drain by amount from first non-empty tank
+        // Drain by amount from first non-empty tank (tank 0 = lava)
         let drained2 = f.drain_amount(500, false);
+        assert_eq!(drained2.id, "minecraft:lava");
         assert_eq!(drained2.amount, 500);
-        assert_eq!(f.fluid_in_tank(0).amount, 2000);
+        assert_eq!(f.fluid_in_tank(0).amount, 3500);
+
+        // Locked tank with amount=0 stops drain_amount/drain_matching immediately (upstream exact)
+        let mut lf = MountedFluidDrawerStorage::new(
+            vec![
+                FluidStackData::new("minecraft:water", 1),
+                FluidStackData::new("minecraft:water", 1),
+            ],
+            vec![0, 1000],
+            vec![
+                FluidStackData::new("minecraft:water", 1),
+                FluidStackData::new("minecraft:water", 1),
+            ],
+            4000,
+            false,
+            true,
+            false,
+        );
+        assert!(lf.is_locked());
+        assert!(!lf.is_voided());
+        assert!(!lf.is_creative());
+        assert_eq!(lf.capacity(), 4000);
+        assert_eq!(lf.filter_in_tank(0).id, "minecraft:water");
+        assert!(lf.drain_matching(&FluidStackData::new("minecraft:water", 500), false).is_empty());
+        assert!(lf.drain_amount(500, false).is_empty());
 
         // Voiding + locked accepts overflow even past capacity
         let mut vf = MountedFluidDrawerStorage::new(
@@ -304,7 +403,7 @@ mod tests {
         assert_eq!(vf.fill_tank(0, &FluidStackData::new("minecraft:lava", 5000), false, false), 5000);
         assert_eq!(vf.fluid_in_tank(0).amount, 1000);
 
-        // Creative tank sets amount to 1 on initial fill and never depletes
+        // Creative tank sets internal amount to 1 on initial fill, reports i32::MAX, never depletes
         let mut cf = MountedFluidDrawerStorage::new(
             vec![FluidStackData::empty()],
             vec![0],
@@ -316,10 +415,12 @@ mod tests {
         );
         assert_eq!(cf.tank_capacity(0), i32::MAX);
         assert_eq!(cf.fill_tank(0, &FluidStackData::new("minecraft:water", 500), false, false), 500);
-        assert_eq!(cf.fluid_in_tank(0).amount, 1);
+        assert_eq!(cf.stored_amount(0), 1);
+        assert_eq!(cf.fluid_in_tank(0).amount, i32::MAX);
         cf.mark_clean();
         assert_eq!(cf.drain_tank(0, 10_000, false).amount, 10_000);
-        assert_eq!(cf.fluid_in_tank(0).amount, 1);
+        assert_eq!(cf.stored_amount(0), 1);
+        assert_eq!(cf.fluid_in_tank(0).amount, i32::MAX);
         assert!(!cf.is_dirty());
     }
 
@@ -390,5 +491,20 @@ mod tests {
             ]
         );
         assert!(tracker.finish().is_empty());
+    }
+
+    #[test]
+    fn relocation_tag_file_contains_all_44_removed_drawers() {
+        let tag_path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../mod/data/c/tags/block/relocation_not_supported.json"
+        );
+        let raw = std::fs::read_to_string(tag_path).expect("relocation_not_supported.json exists");
+        assert!(raw.contains("\"replace\": false"), "expected replace:false");
+        assert!(raw.contains("\"remove\""), "tag file is missing NeoForge remove array!");
+        for id in RELOCATABLE_DRAWERS {
+            let needle = format!("\"{id}\"");
+            assert!(raw.contains(&needle), "tag file missing removal entry {id}");
+        }
     }
 }

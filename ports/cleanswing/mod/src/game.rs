@@ -84,6 +84,7 @@ pub fn collect_server_targets(
 
     let player_entity_id = player.entity().id();
     let player_uuid = Some(player.uuid());
+    let attacker_is_creative = player.is_creative(host).unwrap_or(false);
     let mut selected = Vec::new();
 
     for entity in entities {
@@ -97,6 +98,8 @@ pub fn collect_server_targets(
             .kind(host)
             .map(|k| k.id(host))
             .unwrap_or_default();
+        let is_marker_armor_stand = rules::is_armor_stand_id(&kind)
+            && entity.armor_stand_flags(host).is_some_and(|f| f.marker);
         let uuid = entity.known_uuid(host);
         let owner_uuid = living.owner(host);
 
@@ -106,13 +109,18 @@ pub fn collect_server_targets(
             is_alive,
             is_spectator,
             is_permanently_invulnerable,
+            is_marker_armor_stand,
             kind: &kind,
             uuid,
             owner_uuid,
             is_tamed_client_unknown_owner: false,
         };
-        if rules::is_eligible_target(player_entity_id, player_uuid, &candidate)
-            && !selected.contains(&entity.id())
+        if rules::is_eligible_target(
+            player_entity_id,
+            player_uuid,
+            attacker_is_creative,
+            &candidate,
+        ) && !selected.contains(&entity.id())
         {
             selected.push(entity.id());
             if !can_sweep || selected.len() >= rules::MAX_TARGETS_PER_SWING {
@@ -143,8 +151,24 @@ pub fn flush_pending_attacks(
         }
 
         let player_entity = player.entity();
+        if player.is_spectator(host) == Some(true)
+            || player_entity.spectator(host) == Some(true)
+            || host
+                .living(player_entity)
+                .and_then(|l| l.alive(host))
+                == Some(false)
+        {
+            continue;
+        }
+        if let Some(player_pos) = player_entity.position(host)
+            && !rules::is_within_flush_range(player_pos, entry.block_pos)
+        {
+            continue;
+        }
+
         let player_entity_id = player_entity.id();
         let player_uuid = Some(player.uuid());
+        let attacker_is_creative = player.is_creative(host).unwrap_or(false);
         let mut attacked_any = false;
 
         for target_id in entry.target_ids {
@@ -158,21 +182,29 @@ pub fn flush_pending_attacks(
                 .kind(host)
                 .map(|k| k.id(host))
                 .unwrap_or_default();
+            let is_marker_armor_stand = rules::is_armor_stand_id(&kind)
+                && target.armor_stand_flags(host).is_some_and(|f| f.marker);
             let candidate = rules::CandidateTarget {
                 entity_id: target.id(),
                 is_living: true,
                 is_alive: target_living.alive(host).unwrap_or(false),
                 is_spectator: target.spectator(host).unwrap_or(false),
                 is_permanently_invulnerable: target.permanently_invulnerable(host).unwrap_or(false),
+                is_marker_armor_stand,
                 kind: &kind,
                 uuid: target.known_uuid(host),
                 owner_uuid: target_living.owner(host),
                 is_tamed_client_unknown_owner: false,
             };
-            if !rules::is_eligible_target(player_entity_id, player_uuid, &candidate) {
+            if !rules::is_eligible_target(
+                player_entity_id,
+                player_uuid,
+                attacker_is_creative,
+                &candidate,
+            ) {
                 continue;
             }
-            if player.attack(host, target).is_ok() {
+            if matches!(player.attack(host, target), Ok(true)) {
                 attacked_any = true;
             }
         }
@@ -185,9 +217,10 @@ pub fn flush_pending_attacks(
 
 /// Collect eligible client-side target entities inside the clicked block's outline AABB.
 ///
-/// Mirrors Clean Swing's filter conservatively: because `living_owner` is server-only,
-/// tamed entities (`snapshot.tamed == Some(true)`) are skipped on the client so the
-/// authoritative server `left_click_block` path can check `living_owner`.
+/// Mirrors Clean Swing's filter conservatively: because `living_owner`, `entity_spectator`,
+/// and `entity_permanently_invulnerable` are server-only in Horizon 0342a42, tamed entities
+/// (`snapshot.tamed == Some(true)`) are skipped on the client so the authoritative server
+/// `left_click_block` path can check `living_owner`.
 pub fn collect_client_targets(
     host: &dyn ClientHost,
     pos: [i32; 3],
@@ -207,7 +240,15 @@ pub fn collect_client_targets(
         return Vec::new();
     }
 
-    let local_id = host.camera_entity().map(|e| e.id()).unwrap_or(u32::MAX);
+    let local_player = host.local_player();
+    let local_id = local_player
+        .map(|p| p.entity().id())
+        .or_else(|| host.camera_entity().map(|e| e.id()))
+        .unwrap_or(u32::MAX);
+    let local_uuid = local_player.map(|p| p.uuid());
+    let attacker_is_creative = local_player
+        .and_then(|p| p.is_creative(host))
+        .unwrap_or(false);
     let held = host.local_held_stack(Hand::Main);
     let can_sweep = is_sword_stack(host, held.as_ref());
     let mut selected = Vec::new();
@@ -221,18 +262,21 @@ pub fn collect_client_targets(
             .or_else(|| entity.kind(host))
             .map(|k| k.id(host))
             .unwrap_or_default();
+        let is_marker_armor_stand = rules::is_armor_stand_id(&kind)
+            && entity.armor_stand_flags(host).is_some_and(|f| f.marker);
         let candidate = rules::CandidateTarget {
             entity_id: entity.id(),
             is_living: true,
             is_alive: snap.alive.unwrap_or(false),
             is_spectator: false,
             is_permanently_invulnerable: false,
+            is_marker_armor_stand,
             kind: &kind,
             uuid: entity.known_uuid(host),
             owner_uuid: None,
             is_tamed_client_unknown_owner: snap.tamed == Some(true),
         };
-        if rules::is_eligible_target(local_id, None, &candidate)
+        if rules::is_eligible_target(local_id, local_uuid, attacker_is_creative, &candidate)
             && !selected.iter().any(|e: &EntityRef| e.id() == entity.id())
         {
             selected.push(entity);

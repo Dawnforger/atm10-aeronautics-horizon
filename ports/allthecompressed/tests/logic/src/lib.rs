@@ -138,5 +138,50 @@ mod tests {
         assert!(s.contains("11,664,000 ticks"));
         assert!(s.contains("next: allthecompressed:coal_block_4x"));
         assert_eq!(rules::compression_summary("minecraft:dirt"), None);
+
+        let base = rules::compression_summary("  antimatter_block  ").expect("base valid");
+        assert!(base.contains("allthecompressed:antimatter_block"));
+        assert!(base.contains("base block"));
+        assert!(base.contains("next: allthecompressed:antimatter_block_1x"));
+
+        let max = rules::compression_summary("allthecompressed:cobblestone_9x").expect("max valid");
+        assert!(max.contains("387,420,489 base blocks"));
+        assert!(!max.contains("next:"));
+    }
+
+    #[test]
+    fn normalize_and_prefix_edge_cases() {
+        assert_eq!(rules::strip_mod_prefix("allthecompressed:"), None);
+        assert_eq!(rules::strip_mod_prefix("minecraft:stone"), None);
+        assert_eq!(rules::normalize_mod_id("   "), None);
+        assert_eq!(
+            rules::normalize_mod_id("flint_block").as_deref(),
+            Some("allthecompressed:flint_block")
+        );
+        assert_eq!(
+            rules::normalize_mod_id("allthecompressed:xychorium_storage_blue_3x").as_deref(),
+            Some("allthecompressed:xychorium_storage_blue_3x")
+        );
+        assert_eq!(rules::normalize_mod_id("minecraft:cobblestone_1x"), None);
+        assert_eq!(rules::normalize_mod_id("allthecompressed:cobblestone_0x"), None);
+        assert_eq!(rules::normalize_mod_id("allthecompressed:cobblestone_10x"), None);
+    }
+
+    #[test]
+    fn fuel_burn_time_tier_progression() {
+        let mut prev = rules::furnace_burn_time("allthecompressed:blaze_rod_block").unwrap();
+        for tier in 1u8..=5 {
+            let cur = rules::furnace_burn_time(&format!("allthecompressed:blaze_rod_block_{tier}x"))
+                .unwrap();
+            assert_eq!(cur, prev * 9, "blaze_rod_block_{tier}x should be 9x previous");
+            prev = cur;
+        }
+        let mut prev_coal = 16_000i32; // vanilla minecraft:coal_block
+        for tier in 1u8..=5 {
+            let cur = rules::furnace_burn_time(&format!("allthecompressed:coal_block_{tier}x"))
+                .unwrap();
+            assert_eq!(cur, prev_coal * 9, "coal_block_{tier}x should be 9x previous");
+            prev_coal = cur;
+        }
     }
 }

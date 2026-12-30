@@ -1,8 +1,7 @@
 {
   "mod_id": "createstockbridge",
   "namespaces": [
-    "createstockbridge",
-    "ae2"
+    "createstockbridge"
   ],
   "steps": [
     {
@@ -15,7 +14,31 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 createstockbridge:ae_bridge replace"
+      "cmd": "fill -2 99 -2 4 103 2 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 createstockbridge:ae_bridge replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 createstockbridge:ae_bridge replace"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p createstockbridge:ae_bridge"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p createstockbridge:ae_bridge 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
     },
     {
       "action": "command",
@@ -27,7 +50,7 @@
     },
     {
       "action": "command",
-      "cmd": "stockbridge address 0 65 0 frogport_test"
+      "cmd": "stockbridge address 0 100 0 frogport_test"
     },
     {
       "action": "assert_message",
@@ -35,7 +58,15 @@
     },
     {
       "action": "command",
-      "cmd": "stockbridge bind 0 65 0 new"
+      "cmd": "stockbridge priority 0 100 0 250"
+    },
+    {
+      "action": "assert_message",
+      "contains": "to 250"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge bind 0 100 0 new"
     },
     {
       "action": "assert_message",
@@ -43,15 +74,50 @@
     },
     {
       "action": "command",
-      "cmd": "stockbridge request 0 65 0 minecraft:iron_ingot 16"
+      "cmd": "stockbridge stock 2 100 0 minecraft:iron_ingot 64"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added 64x minecraft:iron_ingot"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge request 0 100 0 minecraft:iron_ingot 16"
     },
     {
       "action": "assert_message",
       "contains": "Queued virtual pattern request"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge info 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[AE Stock Bridge @ 0,100,0]"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge patterns 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[AE Stock Bridge @ 0,100,0]"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge links"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Active frequencies"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*createstockbridge",
-    "panicked at.*createstockbridge"
+    "panicked at.*createstockbridge",
+    "invalid data file.*createstockbridge",
+    "Couldn't parse data file.*createstockbridge",
+    "command was left out.*stockbridge"
   ]
 }

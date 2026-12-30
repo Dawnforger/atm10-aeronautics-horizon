@@ -1,0 +1,268 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/acacia_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/bell_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/birch_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/black_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/black_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/blue_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/blue_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/brown_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/brown_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/candle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/chain_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/cherry_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/copper_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/copper_chain_hanging"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/covered_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/crimson_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/cross_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/cyan_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/cyan_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/dark_oak_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/festive_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/garden_light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/golden_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/golden_chain_hanging"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/gray_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/gray_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/green_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/green_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/iron_chain_hanging"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/jungle_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/light_blue_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/light_blue_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/light_gray_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/light_gray_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/lime_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/lime_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/magenta_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/magenta_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/mangrove_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/metal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/oak_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/orange_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/orange_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/pink_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/pink_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/purple_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/purple_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/red_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/red_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/spruce_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/striped_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/tavern_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/warped_ceiling_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/white_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/white_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/yellow_paper_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:block/yellow_paper_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/bell_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/chain_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/copper_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/covered_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/cross_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/festive_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/golden_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/striped_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mcwlights:item/tavern_lantern"
+    }
+  ]
+}

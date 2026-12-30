@@ -9,35 +9,32 @@
           "name": "productivetrees:grandidiers_baobab_leaves"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     },
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "productivetrees:grandidiers_baobab_fruit",
+        "state": {
+          "age": "7"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:baobab_fruit",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "name": "productivetrees:baobab_fruit"
         }
       ],
-      "conditions": [
+      "modifier": [
         {
-          "condition": "minecraft:match_block",
-          "block": "productivetrees:grandidiers_baobab_fruit",
-          "properties": {
-            "age": "7"
-          }
+          "type": "minecraft:set_count",
+          "count": 1
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/grandidiers_baobab_fruit"
 }

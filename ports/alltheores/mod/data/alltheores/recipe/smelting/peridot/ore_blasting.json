@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/peridot"
-  },
+  "ingredient": "#c:ores/peridot",
   "result": {
     "id": "alltheores:peridot",
     "count": 1

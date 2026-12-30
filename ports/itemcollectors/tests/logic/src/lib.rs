@@ -266,4 +266,60 @@ mod tests {
         assert!(!is_valid_id(""));
         assert!(!is_valid_id("Bad:ID"));
     }
+
+    #[test]
+    fn collector_boxes_all_facings_valid_and_attached_to_face() {
+        let facings = [
+            Facing::Down,
+            Facing::Up,
+            Facing::North,
+            Facing::South,
+            Facing::West,
+            Facing::East,
+        ];
+        for facing in facings {
+            let boxes = collector_boxes(facing);
+            assert_eq!(boxes.len(), 13);
+            for b in boxes {
+                assert!(b[0] < b[3] && b[1] < b[4] && b[2] < b[5], "degenerate box for {facing:?}: {b:?}");
+                for c in b {
+                    assert!((0.0..=1.0).contains(&c), "out of unit cube for {facing:?}: {b:?}");
+                }
+            }
+            // Base plate (index 0) must sit flush against the attached block face.
+            let base = boxes[0];
+            match facing {
+                Facing::Down => assert!((base[1] - 0.0).abs() < 1e-9),
+                Facing::Up => assert!((base[4] - 1.0).abs() < 1e-9),
+                Facing::North => assert!((base[2] - 0.0).abs() < 1e-9),
+                Facing::South => assert!((base[5] - 1.0).abs() < 1e-9),
+                Facing::West => assert!((base[0] - 0.0).abs() < 1e-9),
+                Facing::East => assert!((base[3] - 1.0).abs() < 1e-9),
+            }
+        }
+    }
+
+    #[test]
+    fn multiple_filter_slots_and_range_action_saturation() {
+        let cfg = CollectorConfig::default();
+        let mut adv = CollectorState::with_config(CollectorKind::Advanced, cfg);
+        adv.filter_whitelist = true;
+        adv.set_filter_slot(0, Some(FilterEntry::simple("minecraft:diamond")));
+        adv.set_filter_slot(8, Some(FilterEntry::simple("minecraft:emerald")));
+        assert_eq!(active_filter_count(&adv.filter), 2);
+        assert!(adv.matches_filter("minecraft:diamond", "", cfg));
+        assert!(adv.matches_filter("minecraft:emerald", "", cfg));
+        assert!(!adv.matches_filter("minecraft:coal", "", cfg));
+
+        assert!(adv.set_filter_slot(0, None));
+        assert!(!adv.set_filter_slot(0, None));
+        assert!(!adv.matches_filter("minecraft:diamond", "", cfg));
+        assert!(adv.matches_filter("minecraft:emerald", "", cfg));
+
+        assert!(adv.apply_action(CollectorAction::AdjustRange(Axis::X, 100), cfg));
+        assert_eq!(adv.range_x, 7);
+        assert!(!adv.apply_action(CollectorAction::AdjustRange(Axis::X, 1), cfg));
+        assert!(adv.apply_action(CollectorAction::AdjustRange(Axis::Z, -100), cfg));
+        assert_eq!(adv.range_z, 1);
+    }
 }

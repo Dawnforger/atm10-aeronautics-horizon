@@ -1,6 +1,12 @@
 WaystonesSable Horizon Port
-Original mod: WaystonesSable (waystonessable)
+Original mod: WaystonesSable (waystonessable) 1.0.7
 Authors: Shinonome Shakusora
-License: MIT
-URL: https://github.com/
+License: MIT (declared in META-INF/neoforge.mods.toml; no standalone LICENSE file is shipped inside waystonessable-1.0.7.jar)
 Asset policy: PERMISSIVE_EXTRACT
+Included upstream assets:
+  - assets/waystonessable/lang/en_us.json (from waystonessable-1.0.7.jar)
+  - assets/waystonessable/lang/zh_cn.json (from waystonessable-1.0.7.jar)
+  - assets/waystonessable/textures/gui/sprites/groups/sable.png (relocated from assets/waystones/textures/gui/sprites/groups/sable.png inside waystonessable-1.0.7.jar)
+Omitted upstream files:
+  - data/waystonessable/structure/*.gravity.nbt (5 NeoForge GameTest templates)
+

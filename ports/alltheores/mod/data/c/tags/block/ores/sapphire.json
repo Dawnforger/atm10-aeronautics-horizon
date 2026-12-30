@@ -1,24 +1,9 @@
 {
   "values": [
-    {
-      "id": "alltheores:deepslate_sapphire_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_sapphire_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_sapphire_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_sapphire_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:sapphire_ore",
-      "required": false
-    }
+    "alltheores:deepslate_sapphire_ore",
+    "alltheores:end_sapphire_ore",
+    "alltheores:nether_sapphire_ore",
+    "alltheores:other_sapphire_ore",
+    "alltheores:sapphire_ore"
   ]
 }

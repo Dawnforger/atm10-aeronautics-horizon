@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "lower",
+  "pattern": [
+    " WW",
+    "WWS"
+  ],
+  "key": {
+    "W": "minecraft:bamboo_block",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwroofs:bamboo_lower_roof"
+  }
+}

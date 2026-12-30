@@ -219,4 +219,71 @@ mod tests {
         assert!(rules::is_railing_id("mcwstairs:quartz_railing"));
         assert!(!rules::is_railing_id("mcwstairs:quartz_platform"));
     }
+
+    #[test]
+    fn facing_from_yaw_handles_sector_boundaries_and_wrapping() {
+        assert_eq!(Facing::from_yaw(44.9), Facing::South);
+        assert_eq!(Facing::from_yaw(45.0), Facing::West);
+        assert_eq!(Facing::from_yaw(134.9), Facing::West);
+        assert_eq!(Facing::from_yaw(135.0), Facing::North);
+        assert_eq!(Facing::from_yaw(225.0), Facing::East);
+        assert_eq!(Facing::from_yaw(315.0), Facing::South);
+        assert_eq!(Facing::from_yaw(360.0), Facing::South);
+        assert_eq!(Facing::from_yaw(-45.0), Facing::South);
+        assert_eq!(Facing::from_yaw(-45.1), Facing::East);
+        assert_eq!(Facing::from_yaw(-135.0), Facing::East);
+        assert_eq!(Facing::from_yaw(-135.1), Facing::North);
+    }
+
+    #[test]
+    fn stair_railing_exact_half_boundaries_match_bytecode() {
+        // Exact 0.5 boundary follows <= vs > comparisons in StairRailing.getStateForPlacement.
+        assert_eq!(
+            rules::railing_placement(Some(Facing::North), Facing::South, 0.5, 0.0),
+            (Facing::North, true)
+        );
+        assert_eq!(
+            rules::railing_placement(Some(Facing::South), Facing::North, 0.5, 0.0),
+            (Facing::South, false)
+        );
+        assert_eq!(
+            rules::railing_placement(Some(Facing::West), Facing::East, 0.0, 0.5),
+            (Facing::West, false)
+        );
+        assert_eq!(
+            rules::railing_placement(Some(Facing::East), Facing::West, 0.0, 0.5),
+            (Facing::East, true)
+        );
+    }
+
+    #[test]
+    fn balcony_and_platform_boxes_match_bytecode_constants() {
+        assert_eq!(rules::PLATFORM_BOX, [[0.0, 13.0 / 16.0, 0.0, 1.0, 1.0, 1.0]]);
+        assert_eq!(rules::BALCONY_BASE_BOX, [0.0, 0.0, 0.0, 1.0, 0.01 / 16.0, 1.0]);
+        assert_eq!(rules::BALCONY_EAST_BOX, [1.0, 0.0, 0.0, 18.0 / 16.0, 15.0 / 16.0, 1.0]);
+        assert_eq!(rules::BALCONY_WEST_BOX, [-2.0 / 16.0, 0.0, 0.0, 0.0, 15.0 / 16.0, 1.0]);
+        assert_eq!(rules::BALCONY_NORTH_BOX, [0.0, 0.0, -2.0 / 16.0, 1.0, 15.0 / 16.0, 0.0]);
+        assert_eq!(rules::BALCONY_SOUTH_BOX, [0.0, 0.0, 1.0, 1.0, 15.0 / 16.0, 18.0 / 16.0]);
+        assert_eq!(rules::BALCONY_EAST_COLLISION, [14.0 / 16.0, 0.0, 0.0, 1.0, 26.0 / 16.0, 1.0]);
+        assert_eq!(rules::BALCONY_WEST_COLLISION, [0.0, 0.0, 0.0, 1.0 / 16.0, 26.0 / 16.0, 1.0]);
+        assert_eq!(rules::BALCONY_NORTH_COLLISION, [0.0, 0.0, 0.0, 1.0, 26.0 / 16.0, 1.0 / 16.0]);
+        assert_eq!(rules::BALCONY_SOUTH_COLLISION, [0.0, 0.0, 14.0 / 16.0, 1.0, 26.0 / 16.0, 1.0]);
+    }
+
+    #[test]
+    fn lookup_and_id_validation_reject_malformed_inputs() {
+        assert_eq!(rules::lookup_block(""), None);
+        assert_eq!(rules::lookup_block("minecraft:oak_balcony"), None);
+        assert_eq!(rules::lookup_block("mcwstairs:oak_unknown"), None);
+        assert_eq!(rules::lookup_block("mcwstairs:cobbled_deepslate_brick_balcony"), None);
+        assert_eq!(rules::lookup_block("mcwstairs:OAK_balcony"), None);
+        assert_eq!(rules::lookup_block("oak_balcony"), None);
+        assert!(rules::lookup_block("mcwstairs:cobbled_deepslate_balcony").is_some());
+
+        assert!(!rules::is_valid_id(""));
+        assert!(!rules::is_valid_id("mcwstairs:Oak_Balcony"));
+        assert!(!rules::is_valid_id("mcwstairs:oak balcony"));
+        assert!(!rules::is_valid_id("mcwstairs:oak/balcony"));
+        assert!(rules::is_valid_id("mcwstairs:cobbled_deepslate_terrace_stairs"));
+    }
 }

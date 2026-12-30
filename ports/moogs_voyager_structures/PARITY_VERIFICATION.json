@@ -1,0 +1,17 @@
+{
+  "port_id": "moogs_voyager_structures",
+  "verdict": "APPROVED",
+  "parity_pct": 96,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ARR_USE_JAR strictly enforced over upstream LGPL-3.0-only: assets/mvs, 355 .nbt templates, and 4 original biome tags are layered at runtime from the local jar.",
+    "No runtime config for Moog's Structure Lib 1.65x spacing multiplier or replace_vanilla.json metadata.",
+    "Clean-room #mvs:c/* biome tags cover vanilla 26.4.1 biomes only.",
+    "dead_tree_dark_oak.json salt 22201927364 (> i32::MAX) preserved verbatim (registers cleanly via locate).",
+    "24 enchant_with_levels modifiers retain treasure: true alongside #minecraft:on_random_loot (tested live with 0 errors)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (80e9e4a6543e...0457) and dist/moogs_voyager_structures.hmod (197,715 B, 478 entries, 0 .nbt, 0 assets; strict ARR_USE_JAR). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 11/11 logic tests reviewed; wave_verify.py passed 41/41 steps (6.74s, 0 log errors): 4 locate commands, 9/9 templates across 1_21_0/1_21_5/1_21_9 with 3 exact assert_block checks, and 10/10 loot give tables dropping real items (11/8/7/5/3/2/2/8/5/0[empty]). Honest parity graded 96%. visual: n/a (0 declared blocks)."
+}

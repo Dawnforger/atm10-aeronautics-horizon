@@ -3,15 +3,16 @@
   "pkg_id": "ftbfiltersystem",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 78,
-  "tests_summary": "logic 9/9 passed; FakeHost SDK 8/8 passed; check.sh .hmod build + SHA-512 jar check passed (29563 bytes, portable native)",
+  "status": "approved",
+  "parity_pct": 82,
+  "tests_summary": "logic 14/14 passed; FakeHost SDK 11/11 passed; check.sh .hmod build + SHA-512 jar check passed (31770 bytes, portable native); texture_audit 100% ok=True (blk=0/0 itm=1/1 arr=0), headless 13/13 passed",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbfiltersystem.hmod",
   "gaps": [
-    "Interactive client GUI screens (FilterScreen + 12 sub-config screens) and JEI ghost-handler integration: Horizon 0342a42 lacks an arbitrary interactive client screen widget framework and JEI API. Standing right-click prints the current filter and /ftbfiltersystem set_filter usage hint; crouch right-click matches offhand item.",
+    "Interactive client GUI screens (FilterScreen + 12 sub-config screens) and JEI ghost-handler integration: Horizon 0342a42 lacks an arbitrary interactive client screen widget framework and JEI API. Standing right-click (main hand or offhand) prints the current filter and /ftbfiltersystem set_filter usage hint; crouch right-click (main hand) matches the offhand item.",
     "Custom DataComponentType registration (ftbfiltersystem:filter): Horizon 0342a42 does not expose custom data component registration; filter strings persist in minecraft:custom_data[\"ftbfiltersystem:filter\"] (with read fallback for raw ftbfiltersystem:filter components).",
-    "Strict component filter default-component iteration: Horizon's ItemStack exposes the patch map directly without enumerating every default prototype component; fuzzy: queries ItemResource::value per requested key (patch over default), while strict: compares the stack's patch map, and dump_components all checks a fixed list of core components.",
-    "Cross-mod Java event bus (FilterRegistrationEvent, CustomFilterEvent): replaced with Rust register_custom_matcher(event_id, fn) callback API inside the native mod."
+    "Strict component filter default-component iteration: Horizon's ItemStack exposes the patch map directly without enumerating every default prototype component; fuzzy: queries ItemResource::value per requested key (patch over default), while strict: compares the stack's patch map, and dump_components all probes a fixed list of 18 core MC 26.4.1 components.",
+    "Cross-mod Java event bus (FilterRegistrationEvent, CustomFilterEvent): replaced with Rust register_custom_matcher(event_id, fn) callback API inside the native mod.",
+    "Item registry validation scope: /ftbfiltersystem parse and set_filter reject unregistered item(...) IDs via Host::item_key (matching upstream ItemFilter.fromString), while try_match and pure-Rust test_raw_stack stay syntactic so saved filters containing removed-mod items in or(...) branches do not fail parsing."
   ]
 }

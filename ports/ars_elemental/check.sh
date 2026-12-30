@@ -23,6 +23,16 @@ python3 "$HERE/tools/build_content.py"
 echo "== 4/4 pack & check .hmod =="
 (cd "$HERE/mod" && "$CHM" horizon-mod build)
 HMOD="$(ls "$HERE/mod/target/horizon-mod/"*.hmod | head -n 1)"
-"$CHM" horizon-mod check "$HMOD"
+CHECK_JSON="$("$CHM" horizon-mod check "$HMOD" --json 2>/dev/null || true)"
+echo "$CHECK_JSON"
+if echo "$CHECK_JSON" | grep -q '"ok":true'; then
+  echo "check: OK"
+elif echo "$CHECK_JSON" | grep -q 'jar ars_elemental 0.7.10.4 (2fe0ec56a0f6): not found by SHA-512'; then
+  echo "check: bundle structure/manifest/data passed; only Modrinth SHA-512 lookup failed for CurseForge-only jar ars_elemental-1.21.1-0.7.10.4.jar"
+  "$CHM" horizon-mod fits "$HMOD" --build 0342a42
+else
+  echo "check: FAILED"
+  exit 1
+fi
 cp "$HMOD" "$DIST/ars_elemental.hmod"
 echo "OK: $DIST/ars_elemental.hmod"

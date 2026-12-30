@@ -300,5 +300,79 @@ mod tests {
             assert_eq!(silkless_coral_drop(coral), Some(*coral));
         }
         assert_eq!(silkless_coral_drop("minecraft:stone"), None);
+        assert_eq!(silkless_coral_drop("minecraft:brain_coral_wall_fan"), None);
+    }
+
+    #[test]
+    fn potion_bottle_mapping_and_feeding() {
+        assert_eq!(POTION_BOTTLE_MB, 250);
+        assert_eq!(
+            potion_id_to_effects("minecraft:strength"),
+            &[("minecraft:strength", 0)]
+        );
+        assert_eq!(
+            potion_id_to_effects("minecraft:strong_strength"),
+            &[("minecraft:strength", 1)]
+        );
+        assert_eq!(
+            potion_id_to_effects("minecraft:long_night_vision"),
+            &[("minecraft:night_vision", 0)]
+        );
+        assert_eq!(
+            potion_id_to_effects("minecraft:strong_turtle_master"),
+            &[("minecraft:slowness", 5), ("minecraft:resistance", 3)]
+        );
+        assert_eq!(potion_id_to_effects("minecraft:water"), &[]);
+        assert_eq!(potion_id_to_effects("minecraft:healing"), &[]);
+        assert_eq!(potion_id_to_effects("unknown:elixir"), &[]);
+
+        // Feeding a 250mB bottle of strong turtle master adds 75s (1500 ticks) of both effects
+        let cfg = ConduitCageConfig::default();
+        let mut state = MechanicalConduitState::default();
+        let matched = state.feed_fluid(
+            "minecraft:potion",
+            POTION_BOTTLE_MB,
+            potion_id_to_effects("minecraft:strong_turtle_master"),
+            cfg,
+        );
+        assert_eq!(matched, 2);
+        assert_eq!(state.awakened_ticks, 1500);
+        assert_eq!(
+            state
+                .effects
+                .get("create_aquatic_ambitions:resistance")
+                .unwrap()
+                .amplifier,
+            3
+        );
+        assert_eq!(
+            state
+                .effects
+                .get("create_aquatic_ambitions:slowness")
+                .unwrap()
+                .amplifier,
+            5
+        );
+    }
+
+    #[test]
+    fn all_channeling_recipe_ids_and_effect_ids_unique() {
+        let mut eff_ids = std::collections::BTreeSet::new();
+        for def in CONDUIT_EFFECTS {
+            assert!(is_valid_id(def.id), "invalid effect id {}", def.id);
+            assert!(eff_ids.insert(def.id), "duplicate effect id {}", def.id);
+        }
+        let mut rec_ids = std::collections::BTreeSet::new();
+        for r in CHANNELING_RECIPES {
+            assert!(is_valid_id(r.id), "invalid recipe id {}", r.id);
+            assert!(is_valid_id(r.input), "invalid input id {}", r.input);
+            assert!(rec_ids.insert(r.id), "duplicate recipe id {}", r.id);
+            assert!(!r.outputs.is_empty(), "empty outputs for {}", r.id);
+            for o in r.outputs {
+                assert!(is_valid_id(o.item_id), "invalid output id {}", o.item_id);
+                assert!(o.count > 0);
+                assert!(o.chance > 0.0 && o.chance <= 1.0);
+            }
+        }
     }
 }

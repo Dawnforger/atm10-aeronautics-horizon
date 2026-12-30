@@ -6,15 +6,386 @@
   "steps": [
     {
       "action": "command",
-      "cmd": "give @p createthrusters_bundled:thruster 1"
+      "cmd": "fill 0 99 0 12 99 10 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 12 103 10 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 createthrusters_bundled:thruster"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 createthrusters_bundled:rcs_thruster"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 createthrusters_bundled:creative_rcs_thruster"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 createthrusters_bundled:fuel_oxidizer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 createthrusters_bundled:thruster_bearing"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 createthrusters_bundled:aileron_bearing"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 createthrusters_bundled:vector_bearing"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 createthrusters_bundled:bidirectional_gearbox"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 createthrusters_bundled:variable_transmission"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 createthrusters_bundled:bi_directional_gearshift"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 createthrusters_bundled:ratchet_cogwheel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 createthrusters_bundled:large_ratchet_cogwheel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 2 createthrusters_bundled:scissor_piston"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 createthrusters_bundled:scissor_piston_arm"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 createthrusters_bundled:scissor_piston_link"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 createthrusters_bundled:alternator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 createthrusters_bundled:industrial_motor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 createthrusters_bundled:smart_battery"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 2 createthrusters_bundled:smart_tank"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 2 createthrusters_bundled:smart_vault"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 2 createthrusters_bundled:andesite_cable"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 2 createthrusters_bundled:gyroscope_link"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 4 createthrusters_bundled:analogue_joystick"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 4 createthrusters_bundled:analogue_contraption_controller"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 4 createthrusters_bundled:advanced_contraption_controller"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 4 createthrusters_bundled:advanced_navigation_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 4 createthrusters_bundled:ship_control_module"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 4 createthrusters_bundled:ship_coupler"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 4 createthrusters_bundled:ship_dock"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 4 createthrusters_bundled:shipping_manifest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 4 createthrusters_bundled:acc_display"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 4 createthrusters_bundled:acc_display_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 4 createthrusters_bundled:acc_display_half_panel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 6 createthrusters_bundled:acc_display_panel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 6 createthrusters_bundled:acc_display_slab"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 6 createthrusters_bundled:universal_display_adapter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 6 createthrusters_bundled:camera"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 6 createthrusters_bundled:claw"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 6 createthrusters_bundled:copycat_double_button"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 6 createthrusters_bundled:double_button"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 6 createthrusters_bundled:entity_launcher_anchor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 6 createthrusters_bundled:powered_zipline"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 6 createthrusters_bundled:rope_knot"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 6 createthrusters_bundled:physics_gantry_belt_wheel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 8 createthrusters_bundled:physics_gantry_carriage"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 8 createthrusters_bundled:physics_gantry_shaft"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 8 createthrusters_bundled:blackstone_alloy_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 8 createthrusters_bundled:blackstone_casing"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 8 createthrusters_bundled:blackstone_encased_shaft"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 8 createthrusters_bundled:blackstone_encased_cogwheel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 8 createthrusters_bundled:blackstone_encased_large_cogwheel"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        0
+      ],
+      "contains": "thruster"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        2
+      ],
+      "contains": "smart_tank"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        10,
+        100,
+        2
+      ],
+      "contains": "gyroscope_link"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        9,
+        100,
+        2
+      ],
+      "contains": "andesite_cable"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        2
+      ],
+      "contains": "scissor_piston_arm"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        4
+      ],
+      "contains": "analogue_joystick"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        6
+      ],
+      "contains": "double_button"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        8
+      ],
+      "contains": "blackstone_alloy_block"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:thruster",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:fuel_oxidizer",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:smart_battery",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 7 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:smart_tank",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:gyroscope_link",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 9 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:andesite_cable",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 8"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:blackstone_alloy_block",
+      "min": 1
     },
     {
       "action": "command",
       "cmd": "give @p createthrusters_bundled:diagnostic_tablet 1"
     },
     {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:diagnostic_tablet",
+      "min": 1
+    },
+    {
       "action": "command",
-      "cmd": "setblock ~ ~ ~1 createthrusters_bundled:thruster"
+      "cmd": "give @p createthrusters_bundled:contraption_network_linker 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:contraption_network_linker",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p createthrusters_bundled:propulsion_upgrade_t4 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:propulsion_upgrade_t4",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p createthrusters_bundled:oxidized_solid_fuel 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createthrusters_bundled:oxidized_solid_fuel",
+      "min": 1
     },
     {
       "action": "command",
@@ -34,11 +405,11 @@
     },
     {
       "action": "command",
-      "cmd": "createthrusters battery 81"
+      "cmd": "createthrusters focused 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "capacity=5000000000FE"
+      "contains": "fe=30FE/t"
     },
     {
       "action": "command",
@@ -47,11 +418,65 @@
     {
       "action": "assert_message",
       "contains": "burn=3200t"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters alternator 256"
+    },
+    {
+      "action": "assert_message",
+      "contains": "output=5000FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters motor 256"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cost=5883FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters battery 81"
+    },
+    {
+      "action": "assert_message",
+      "contains": "capacity=5000000000FE"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters tank 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "capacity=64000mB"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters mass createthrusters_bundled:acc_display_half_panel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mass=0.025"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters graph 512"
+    },
+    {
+      "action": "assert_message",
+      "contains": "valid"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*createthrusters_bundled",
     "panicked at.*createthrusters_bundled",
-    "Part is attached twice"
+    "Part is attached twice",
+    "missing texture.*createthrusters_bundled",
+    "unknown model.*createthrusters_bundled",
+    "unknown blockstate.*createthrusters_bundled",
+    "loot_table.*createthrusters_bundled.*(error|invalid|failed)",
+    "recipe.*createthrusters_bundled.*(error|invalid|failed)",
+    "Unknown block or item"
   ]
 }

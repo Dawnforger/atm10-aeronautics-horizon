@@ -27,6 +27,25 @@ pub fn build_item_key_map(host: &dyn Host) -> HashMap<ItemKey, String> {
     map
 }
 
+/// Format a deterministic canonical component summary for an `ItemStack`.
+///
+/// Includes `damage_component()` plus the sorted `BTreeMap`-backed component patch so outputs
+/// that differ only by enchantments, potions, custom names, or trims remain distinct in sorting,
+/// deduplication, and crafting signatures.
+pub fn format_stack_components(stack: &ItemStack) -> String {
+    let mut parts = Vec::new();
+    if let Some(dmg) = stack.damage_component() {
+        parts.push(format!("dmg={dmg}"));
+    }
+    if let Some(comp) = stack.components() {
+        let nbt = comp.as_nbt();
+        if !nbt.is_empty() {
+            parts.push(format!("cmp={nbt:?}"));
+        }
+    }
+    parts.join(";")
+}
+
 /// Convert a Horizon `ItemStack` to a pure `StackKey` using a pre-built `ItemKey -> String` map.
 /// Safe to call inside `crafting_recipe_choice` where only `&dyn LoopContext` is available.
 pub fn stack_key_cached(stack: &ItemStack, item_names: &HashMap<ItemKey, String>) -> StackKey {
@@ -34,21 +53,13 @@ pub fn stack_key_cached(stack: &ItemStack, item_names: &HashMap<ItemKey, String>
         .get(&stack.item())
         .cloned()
         .unwrap_or_else(|| format!("{:?}", stack.item()));
-    let comp = stack
-        .damage_component()
-        .map(|d| format!("dmg={d}"))
-        .unwrap_or_default();
-    StackKey::new(id, stack.count(), comp)
+    StackKey::new(id, stack.count(), format_stack_components(stack))
 }
 
 /// Convert a Horizon `ItemStack` to a pure `StackKey` via `&dyn Host`.
 pub fn stack_key_with_host(host: &dyn Host, stack: &ItemStack) -> StackKey {
     let id = stack.item().id(host);
-    let comp = stack
-        .damage_component()
-        .map(|d| format!("dmg={d}"))
-        .unwrap_or_default();
-    StackKey::new(id, stack.count(), comp)
+    StackKey::new(id, stack.count(), format_stack_components(stack))
 }
 
 /// Convert a Horizon `Ingredient` into a pure `IngredientSpec`.
@@ -308,7 +319,11 @@ pub fn client_matching_pairs(
                                 .item
                                 .clone()
                                 .unwrap_or_else(|| base_stack.item().id(host));
-                            Some(StackKey::simple(item_id, result.count.max(1)))
+                            Some(StackKey::new(
+                                item_id,
+                                result.count.max(1),
+                                format_stack_components(base_stack),
+                            ))
                         } else {
                             None
                         }
@@ -351,7 +366,25 @@ pub fn client_matching_pairs(
     }
 }
 
-/// Find matching smithing transform recipe outputs on the server.
+/// Copy base item damage/components and apply a `RecipeTemplate` patch onto `target`.
+pub fn apply_smithing_template_components(
+    target: &mut ItemStack,
+    base_stack: &ItemStack,
+    result_components: Option<&Tag>,
+) {
+    if let Some(dmg) = base_stack.damage_component() {
+        target.set_damage(dmg);
+    }
+    if let Some(base_comp) = base_stack.components() {
+        let _ = target.apply_components(base_comp.as_nbt());
+    }
+    if let Some(Tag::Compound(patch)) = result_components {
+        let _ = target.apply_components(patch);
+    }
+}
+
+/// Find matching smithing transform recipe outputs on the server, preserving base item
+/// components/enchantments and sorting deterministically to match client display order.
 pub fn server_matching_smithing(
     host: &dyn ServerHost,
     inputs: &[Option<ItemStack>],
@@ -364,7 +397,7 @@ pub fn server_matching_smithing(
     };
 
     let recipes = host.recipes_of_type("minecraft:smithing");
-    let mut matches = Vec::new();
+    let mut matches: Vec<(RecipePair, ItemStack)> = Vec::new();
     for r in recipes.iter() {
         if let Some(RecipeRule::SmithingTransform {
             template,
@@ -391,13 +424,20 @@ pub fn server_matching_smithing(
                     .and_then(|id| Identifier::parse(id).ok())
                     .and_then(|ident| host.item_key(&ident))
                     .unwrap_or_else(|| base_stack.item());
-                if let Some(replaced) = ItemStack::new(target_key, result.count.max(1)) {
-                    matches.push((r.id.clone(), replaced));
+                if let Some(mut replaced) = ItemStack::new(target_key, result.count.max(1)) {
+                    apply_smithing_template_components(
+                        &mut replaced,
+                        base_stack,
+                        result.components.as_ref(),
+                    );
+                    let pair = RecipePair::new(r.id.clone(), stack_key_with_host(host, &replaced));
+                    matches.push((pair, replaced));
                 }
             }
         }
     }
-    matches
+    matches.sort_by(|(a, _), (b, _)| a.cmp_upstream(b).then_with(|| a.recipe_id.cmp(&b.recipe_id)));
+    matches.into_iter().map(|(p, s)| (p.recipe_id, s)).collect()
 }
 
 /// Draw Polymorph's selector button and (when expanded) output button strip.

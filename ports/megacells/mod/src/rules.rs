@@ -108,6 +108,98 @@ pub const PORTABLE_ITEM_CELLS: &[&str] = &[
     "megacells:portable_item_cell_256m",
 ];
 
+/// Tiered fluid storage cell ids.
+pub const FLUID_STORAGE_CELLS: &[&str] = &[
+    "megacells:fluid_storage_cell_1m",
+    "megacells:fluid_storage_cell_4m",
+    "megacells:fluid_storage_cell_16m",
+    "megacells:fluid_storage_cell_64m",
+    "megacells:fluid_storage_cell_256m",
+];
+
+/// Tiered portable fluid cell ids.
+pub const PORTABLE_FLUID_CELLS: &[&str] = &[
+    "megacells:portable_fluid_cell_1m",
+    "megacells:portable_fluid_cell_4m",
+    "megacells:portable_fluid_cell_16m",
+    "megacells:portable_fluid_cell_64m",
+    "megacells:portable_fluid_cell_256m",
+];
+
+/// Addon-integration storage & portable cell ids (registered with honest info interactions).
+pub const ADDON_INFO_CELLS: &[&str] = &[
+    "megacells:chemical_storage_cell_1m",
+    "megacells:chemical_storage_cell_4m",
+    "megacells:chemical_storage_cell_16m",
+    "megacells:chemical_storage_cell_64m",
+    "megacells:chemical_storage_cell_256m",
+    "megacells:portable_chemical_cell_1m",
+    "megacells:portable_chemical_cell_4m",
+    "megacells:portable_chemical_cell_16m",
+    "megacells:portable_chemical_cell_64m",
+    "megacells:portable_chemical_cell_256m",
+    "megacells:experience_storage_cell_1m",
+    "megacells:experience_storage_cell_4m",
+    "megacells:experience_storage_cell_16m",
+    "megacells:experience_storage_cell_64m",
+    "megacells:experience_storage_cell_256m",
+    "megacells:portable_experience_cell_1m",
+    "megacells:portable_experience_cell_4m",
+    "megacells:portable_experience_cell_16m",
+    "megacells:portable_experience_cell_64m",
+    "megacells:portable_experience_cell_256m",
+    "megacells:mana_storage_cell_1m",
+    "megacells:mana_storage_cell_4m",
+    "megacells:mana_storage_cell_16m",
+    "megacells:mana_storage_cell_64m",
+    "megacells:mana_storage_cell_256m",
+    "megacells:portable_mana_cell_1m",
+    "megacells:portable_mana_cell_4m",
+    "megacells:portable_mana_cell_16m",
+    "megacells:portable_mana_cell_64m",
+    "megacells:portable_mana_cell_256m",
+    "megacells:soul_storage_cell_1m",
+    "megacells:soul_storage_cell_4m",
+    "megacells:soul_storage_cell_16m",
+    "megacells:soul_storage_cell_64m",
+    "megacells:soul_storage_cell_256m",
+    "megacells:source_storage_cell_1m",
+    "megacells:source_storage_cell_4m",
+    "megacells:source_storage_cell_16m",
+    "megacells:source_storage_cell_64m",
+    "megacells:source_storage_cell_256m",
+    "megacells:portable_source_cell_1m",
+    "megacells:portable_source_cell_4m",
+    "megacells:portable_source_cell_16m",
+    "megacells:portable_source_cell_64m",
+    "megacells:portable_source_cell_256m",
+];
+
+/// Return true if `id` names a standard or portable fluid storage cell.
+pub fn is_fluid_cell_id(id: &str) -> bool {
+    id.contains("fluid_storage_cell_") || id.contains("portable_fluid_cell_")
+}
+
+/// Identify an addon-integration cell's required foreign mod label, tier, and portability.
+pub fn addon_cell_info(id: &str) -> Option<(&'static str, CellTier, bool)> {
+    let tier = CellTier::from_item_id(id)?;
+    let portable = id.contains("portable_");
+    let addon = if id.contains("chemical_") {
+        "AppMek (Mekanism)"
+    } else if id.contains("experience_") {
+        "Applied Experienced (Experience Obelisk)"
+    } else if id.contains("mana_") {
+        "Applied Botanics (Botania)"
+    } else if id.contains("soul_") {
+        "Applied Soul"
+    } else if id.contains("source_") {
+        "Ars Énergistique (Ars Nouveau)"
+    } else {
+        return None;
+    };
+    Some((addon, tier, portable))
+}
+
 /// Check whether a string is a valid namespaced or plain identifier.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -599,8 +691,8 @@ impl CompressionRegistry {
                 c(&[("megacells:sky_bronze_ingot", 1), ("megacells:sky_bronze_block", 9)]),
                 c(&[("megacells:sky_osmium_ingot", 1), ("megacells:sky_osmium_block", 9)]),
                 // Gem/mineral chains
-                c(&[("minecraft:diamond_block", 1), ("minecraft:diamond_block", 9)]),
-                c(&[("minecraft:emerald_block", 1), ("minecraft:emerald_block", 9)]),
+                c(&[("minecraft:diamond", 1), ("minecraft:diamond_block", 9)]),
+                c(&[("minecraft:emerald", 1), ("minecraft:emerald_block", 9)]),
                 c(&[("minecraft:lapis_lazuli", 1), ("minecraft:lapis_block", 9)]),
                 c(&[("minecraft:redstone", 1), ("minecraft:redstone_block", 9)]),
                 c(&[("minecraft:coal", 1), ("minecraft:coal_block", 9)]),

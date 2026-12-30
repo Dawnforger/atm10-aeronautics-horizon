@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/light_gray_mega_destructor"
+        "recipes": "cabletiers:coloring/light_gray_mega_destructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

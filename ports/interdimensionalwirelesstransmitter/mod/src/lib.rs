@@ -7,9 +7,10 @@ mod game;
 pub mod rules;
 
 use mod_api::*;
-use rules::{DyeColor, RedstoneMode, TransmitterKey, TransmitterRegistry};
+use rules::{DyeColor, RedstoneMode, TransmitterConfig, TransmitterKey, TransmitterRegistry};
 use std::fs;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 const STORE_REL_PATH: &str = "data/interdimensionalwirelesstransmitter.dat";
@@ -23,15 +24,31 @@ const COMMANDS: [&str; 6] = [
     "iwt mode <x:integer> <y:integer> <z:integer> <mode:word>",
 ];
 
-/// Persistent mod state shared between global hooks and attached block parts.
+/// Persistent mod state shared between global hooks and attached block/item parts.
 #[derive(Default)]
 pub struct State {
     registry: Mutex<TransmitterRegistry>,
     loaded_dir: Mutex<Option<PathBuf>>,
     dirty: Mutex<bool>,
+    rs_loaded: AtomicBool,
+    config_warnings: Mutex<Vec<String>>,
 }
 
 impl State {
+    fn rs_loaded(&self) -> bool {
+        self.rs_loaded.load(Ordering::Relaxed)
+    }
+
+    fn apply_config_text(&self, text: &str) {
+        let (cfg, warnings) = TransmitterConfig::parse_toml(text);
+        {
+            let mut reg = self.registry.lock().unwrap_or_else(|e| e.into_inner());
+            reg.config = cfg;
+        }
+        let mut warn_guard = self.config_warnings.lock().unwrap_or_else(|e| e.into_inner());
+        *warn_guard = warnings;
+    }
+
     fn store_path(world_dir: &std::path::Path) -> PathBuf {
         world_dir.join(STORE_REL_PATH)
     }
@@ -182,6 +199,17 @@ impl BlockPart for TransmitterPart {
     }
 }
 
+/// Item behavior attached to all 16 transmitter block items for upstream help tooltip parity.
+#[derive(Clone, Copy)]
+struct TransmitterItemPart;
+
+#[mod_api::horizon_part]
+impl ItemPart for TransmitterItemPart {
+    fn tooltip(&self, _host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
+        event.lines.push(game::help_tooltip());
+    }
+}
+
 #[derive(Default)]
 pub struct Interdimensionalwirelesstransmitter {
     state: Arc<State>,
@@ -189,17 +217,52 @@ pub struct Interdimensionalwirelesstransmitter {
 
 #[mod_api::horizon_mod]
 impl Hooks for Interdimensionalwirelesstransmitter {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.state
+            .rs_loaded
+            .store(ctx.mods().get(rules::RS_MOD_ID).is_some(), Ordering::Relaxed);
         for color in DyeColor::ALL {
-            let key = r.block_key(color.block_id());
+            let block_key = r.block_key(color.block_id());
             r.block_part(
-                key,
+                block_key,
                 TransmitterPart {
                     state: self.state.clone(),
                     color,
                 },
             );
+            let item_key = r.item_key(color.block_id());
+            r.item_part(item_key, TransmitterItemPart);
         }
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        event
+            .files
+            .extend(rules::conditional_data_pack_files(self.state.rs_loaded()));
+    }
+
+    fn register_configs(&self, _host: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        event.configs.push(Config::new(
+            rules::MOD_ID,
+            ConfigKind::Common,
+            &TransmitterConfig::default_toml(),
+        ));
+    }
+
+    fn config_loading(&self, _host: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        if event.config.mod_id == rules::MOD_ID {
+            self.state.apply_config_text(&event.config.text);
+        }
+    }
+
+    fn config_reloading(&self, _host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        if event.config.mod_id == rules::MOD_ID {
+            self.state.apply_config_text(&event.config.text);
+        }
+    }
+
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
+        self.state.ensure_loaded(host.world_dir().as_deref());
     }
 
     fn block_changed(&self, level: &dyn LevelHost, event: &mut BlockChangedEvent) {
@@ -557,5 +620,145 @@ mod tests {
         assert!(node.is_active());
 
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn data_pack_files_gates_main_recipe_on_refinedstorage() {
+        let m = Interdimensionalwirelesstransmitter::default();
+        let mut host = FakeHost::new();
+
+        // Without refinedstorage: emit zero dynamic files so standalone runs log 0 unknown-item errors.
+        let mut without_rs = Vec::new();
+        {
+            let mut ev = DataPackFilesEvent {
+                files: &mut without_rs,
+            };
+            m.data_pack_files(&mut host, &mut ev);
+        }
+        assert!(without_rs.is_empty(), "expected no files without RS, got {without_rs:?}");
+
+        // With refinedstorage present: emit exact upstream recipe converted to 26.4.1 format.
+        m.state.rs_loaded.store(true, Ordering::Relaxed);
+        let mut with_rs = Vec::new();
+        {
+            let mut ev = DataPackFilesEvent {
+                files: &mut with_rs,
+            };
+            m.data_pack_files(&mut host, &mut ev);
+        }
+        assert_eq!(with_rs.len(), 1);
+        assert_eq!(with_rs[0].0, rules::MAIN_RECIPE_KEY);
+        let recipe = std::str::from_utf8(&with_rs[0].1).expect("utf-8 recipe");
+        assert!(recipe.contains("\"W\": \"refinedstorage:wireless_transmitter\""));
+        assert!(recipe.contains("\"N\": \"minecraft:nether_star\""));
+        assert!(recipe.contains("\"E\": \"minecraft:elytra\""));
+    }
+
+    #[test]
+    fn config_hooks_register_and_reload_energy_usage() {
+        let m = Interdimensionalwirelesstransmitter::default();
+        let mut host = FakeHost::new();
+
+        let mut configs = Vec::new();
+        {
+            let mut ev = RegisterConfigsEvent {
+                configs: &mut configs,
+            };
+            m.register_configs(HostSide::Server(&mut host), &mut ev);
+        }
+        assert_eq!(configs.len(), 1);
+        assert_eq!(configs[0].mod_id, rules::MOD_ID);
+        assert_eq!(configs[0].kind, ConfigKind::Common);
+        assert!(configs[0].default.contains("energyUsage = 100"));
+
+        // Ignore configs for other mods via apply_config_entry semantics.
+        assert_eq!(m.state.with_registry(|r| r.config.energy_usage), 100);
+        m.state.apply_config_text("[interdimensionalWirelessTransmitter]\nenergyUsage = 420\n");
+        assert_eq!(m.state.with_registry(|r| r.config.energy_usage), 420);
+
+        // Reload updates runtime energy usage cleanly and resets warnings.
+        m.state.apply_config_text("[interdimensionalWirelessTransmitter]\nenergyUsage = 75\n");
+        assert_eq!(m.state.with_registry(|r| r.config.energy_usage), 75);
+        assert!(m.state.config_warnings.lock().unwrap().is_empty());
+
+        // Invalid TOML records a warning and preserves default energy usage.
+        m.state.apply_config_text("[interdimensionalWirelessTransmitter]\nenergyUsage = nope\n");
+        assert_eq!(m.state.with_registry(|r| r.config.energy_usage), 100);
+        assert_eq!(m.state.config_warnings.lock().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn command_edge_cases_and_help_tooltip() {
+        let m = Interdimensionalwirelesstransmitter::default();
+        let host = FakeHost::new();
+        let dim = DimensionKey::OVERWORLD;
+        let console = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+
+        // Empty list and read-only energy query.
+        let (list_empty, _) = run_command(
+            &m.state,
+            &host,
+            &console,
+            &CommandInvocation::new(vec!["iwt".into(), "list".into()], Vec::new(), dim.clone(), [0.0; 3]),
+        )
+        .unwrap();
+        assert!(list_empty.contains("No Interdimensional Wireless Transmitters"));
+
+        let (energy_query, _) = run_command(
+            &m.state,
+            &host,
+            &console,
+            &CommandInvocation::new(vec!["iwt".into(), "energy".into()], Vec::new(), dim.clone(), [0.0; 3]),
+        )
+        .unwrap();
+        assert!(energy_query.contains("100 FE/t"));
+
+        // Invalid redstone mode and missing coordinates return informative messages without block updates.
+        let (bad_mode, upd) = run_command(
+            &m.state,
+            &host,
+            &console,
+            &CommandInvocation::new(
+                vec!["iwt".into(), "mode".into()],
+                vec![
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(1)),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(100)),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(1)),
+                    CommandArgument::new("mode".into(), CommandArgumentValue::String("pulse".into())),
+                ],
+                dim.clone(),
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(bad_mode.contains("Invalid redstone mode"));
+        assert!(upd.is_none());
+
+        let (missing, upd2) = run_command(
+            &m.state,
+            &host,
+            &console,
+            &CommandInvocation::new(
+                vec!["iwt".into(), "mode".into()],
+                vec![
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(9)),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(100)),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(9)),
+                    CommandArgument::new("mode".into(), CommandArgumentValue::String("low".into())),
+                ],
+                dim,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(missing.contains("No transmitter registered"));
+        assert!(upd2.is_none());
+
+        // Help tooltip matches upstream lang key and gray color.
+        let (tip, argb) = game::help_tooltip();
+        assert_eq!(argb, rules::HELP_TOOLTIP_GRAY_ARGB);
+        assert_eq!(tip.style.color.as_deref(), Some(rules::HELP_TOOLTIP_GRAY_COLOR));
     }
 }

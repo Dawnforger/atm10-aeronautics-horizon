@@ -26,6 +26,7 @@ const COMMANDS: &[&str] = &[
     "sbp remove <slot:integer>",
     "sbp toggle <slot:integer>",
     "sbp filter <item:id>",
+    "sbp mode",
 ];
 
 /// Open multi-page menu context so `menu_closed` stays tidy and block menus track positions.
@@ -73,7 +74,6 @@ impl State {
             .unwrap_or_default()
     }
 
-    #[allow(dead_code)]
     fn set_block_meta(&self, dim: &str, pos: [i32; 3], meta: BackpackMeta) {
         self.block_meta
             .lock()
@@ -297,36 +297,73 @@ fn tick_held_backpack_upgrades(
         }
     }
 
-    // 4. XP Pump Mending Upgrade (every 5 ticks): mend damaged held stack using player XP.
+    // 4. XP Pump Mending Upgrade (every 5 ticks): mend damaged main-hand (or off-hand) stack using player XP.
     if tick % XP_PUMP_INTERVAL_TICKS == 0
         && meta.has_enabled(UpgradeCategory::Xp)
         && let Some(xp) = pref.experience(host)
         && xp.total > 0
-        && let Some(main_hand) = game::hand_stack(host, pref, Hand::Main)
-        && main_hand.damage() > 0
     {
-        let (spent, repaired) = rules::xp_points_for_mending(main_hand.damage(), xp.total as u32);
-        if spent > 0 && repaired > 0 {
-            let mut repaired_stack = main_hand.clone();
-            let new_damage = repaired_stack.damage().saturating_sub(repaired);
-            repaired_stack.set_damage(new_damage);
-            let hand_place = game::hand_place(host, pref, Hand::Main);
-            if game::replace_place_stack(host, hand_place, &main_hand, Some(repaired_stack)) {
-                let _ = pref.set_experience_points(host, (xp.total - spent as i32).max(0));
+        for hand in [Hand::Main, Hand::Off] {
+            let Some(held) = game::hand_stack(host, pref, hand) else {
+                continue;
+            };
+            if held.damage() == 0 {
+                continue;
+            }
+            let (spent, repaired) = rules::xp_points_for_mending(held.damage(), xp.total as u32);
+            if spent > 0 && repaired > 0 {
+                let mut repaired_stack = held.clone();
+                let new_damage = repaired_stack.damage().saturating_sub(repaired);
+                repaired_stack.set_damage(new_damage);
+                let hand_place = game::hand_place(host, pref, hand);
+                if game::replace_place_stack(host, hand_place, &held, Some(repaired_stack)) {
+                    let _ = pref.set_experience_points(host, (xp.total - spent as i32).max(0));
+                }
+                break;
             }
         }
     }
 
-    // 5. Magnet Upgrade (every 10 ticks): scan nearby entities within configured radius (3 or 5).
+    // 5. Magnet Upgrade (every 10 ticks): pull nearby dropped ItemEntities within configured radius (3 or 5).
     if tick % MAGNET_INTERVAL_TICKS == 0
         && let Some(range) = meta.magnet_range()
-        && let Some(pos) = pref.entity().position(host)
+        && let Some(player_pos) = pref.entity().position(host)
         && let Some(level) = pref.level(host)
+        && let Some(items) = level.item_entities(host)
     {
-        let r = f64::from(range);
-        let min = [pos[0] - r, pos[1] - r, pos[2] - r];
-        let max = [pos[0] + r, pos[1] + r, pos[2] + r];
-        let _entities = level.entities_in(host, min, max);
+        let r2 = f64::from(range) * f64::from(range);
+        for (entity, stack) in items {
+            let Some(epos) = entity.position(host) else {
+                continue;
+            };
+            let dx = epos[0] - player_pos[0];
+            let dy = epos[1] - player_pos[1];
+            let dz = epos[2] - player_pos[2];
+            if dx * dx + dy * dy + dz * dz > r2 {
+                continue;
+            }
+            let id = game::stack_id(host, &stack);
+            if !meta.should_magnet(&id) {
+                continue;
+            }
+            if game::is_never_pickup_entity(host, entity) {
+                continue;
+            }
+            let res = ItemResource::of(&stack);
+            let total = stack.count();
+            let inserted = game::insert_into_backpack_place(host, &place, &res, total);
+            if inserted == 0 {
+                continue;
+            }
+            if inserted >= total {
+                let _ = entity.discard(host);
+            } else {
+                let mut leftover = stack.clone();
+                if leftover.set_count(total - inserted).is_ok() && entity.discard(host) {
+                    let _ = level.spawn_item(host, epos[0], epos[1], epos[2], leftover, 0);
+                }
+            }
+        }
     }
 }
 
@@ -463,6 +500,18 @@ struct BackpackBlockPart {
 
 #[mod_api::__subscriptions]
 impl BlockPart for BackpackBlockPart {
+    fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>) {
+        let Some(stack) = event.stack else {
+            return;
+        };
+        let meta = game::read_meta(stack);
+        let dim = host.dimension().to_string();
+        self.state.set_block_meta(&dim, event.pos, meta.clone());
+        if let Some(be) = host.block_entity(event.level, event.pos) {
+            let _ = be.merge_data(host, game::make_be_meta_patch(&meta));
+        }
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
@@ -509,6 +558,21 @@ impl BlockPart for BackpackBlockPart {
 
 #[mod_api::__subscriptions]
 impl BlockEntityPart for BackpackBlockPart {
+    fn block_entity_on_load(
+        &self,
+        host: HostSide<'_>,
+        event: &mut BlockEntityOnLoadEvent,
+    ) {
+        let HostSide::Server(host) = host else {
+            return;
+        };
+        if let Some(nbt) = event.entity.data(host)
+            && let Some(meta) = game::read_be_meta(&nbt)
+        {
+            self.state.set_block_meta(host.dimension(), event.pos, meta);
+        }
+    }
+
     fn block_entity_ticks(&self, _host: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) {
         event.ticks = true;
     }
@@ -520,12 +584,113 @@ impl BlockEntityPart for BackpackBlockPart {
             return;
         }
         let dim = host.dimension();
-        let meta = self.state.get_block_meta(dim, event.pos);
+        let meta = game::read_be_meta(event.entity.data_view().nbt())
+            .unwrap_or_else(|| self.state.get_block_meta(dim, event.pos));
         if meta.upgrades.is_empty() {
             *event.reply = BlockEntityTickReply::Unchanged;
             return;
         }
-        *event.reply = BlockEntityTickReply::Unchanged;
+        let mut changed = false;
+
+        // 1. Void Upgrade (every 20 ticks): delete items matching explicit void filter.
+        if tick % VOID_INTERVAL_TICKS == 0 && meta.has_enabled(UpgradeCategory::Void) {
+            for slot in &mut event.entity.items {
+                let Some(stack) = slot.as_ref() else {
+                    continue;
+                };
+                if meta.should_void(&game::stack_id(host, stack)) {
+                    *slot = None;
+                    changed = true;
+                }
+            }
+        }
+
+        // 2. Compacting Upgrade (every 40 ticks): compact 3x3 / 2x2 compressible items.
+        if tick % COMPACTING_INTERVAL_TICKS == 0 && meta.has_enabled(UpgradeCategory::Compacting) {
+            let len = event.entity.items.len();
+            for idx in 0..len {
+                let (input_id, amt) = match event.entity.items[idx].as_ref() {
+                    Some(st) if st.count() > 0 => (game::stack_id(host, st), st.count()),
+                    _ => continue,
+                };
+                if !meta.should_compact(&input_id) {
+                    continue;
+                }
+                let Some(rule) = rules::find_compact_rule(&input_id) else {
+                    continue;
+                };
+                if amt < rule.count {
+                    continue;
+                }
+                let batches = amt / rule.count;
+                let Some(out_stack) = game::make_stack(host, rule.output, batches) else {
+                    continue;
+                };
+                let max_stack = 64u32;
+                // Place compacted output into matching existing stack or an empty slot (or this slot if exact).
+                let mut remaining_out = batches;
+                let mut consumed_batches = 0u32;
+                let out_item = out_stack.item();
+                for dst in 0..len {
+                    if remaining_out == 0 {
+                        break;
+                    }
+                    if let Some(existing) = event.entity.items[dst].as_mut()
+                        && existing.item() == out_item
+                        && existing.count() < max_stack
+                        && existing.is_stackable_with(&out_stack)
+                    {
+                        let space = max_stack - existing.count();
+                        let add = space.min(remaining_out);
+                        if existing.set_count(existing.count() + add).is_ok() {
+                            remaining_out -= add;
+                            consumed_batches += add;
+                        }
+                    }
+                }
+                if remaining_out > 0 {
+                    // Use an empty slot first, or reuse idx if all inputs in idx are consumed.
+                    let target_slot = (0..len)
+                        .find(|&dst| event.entity.items[dst].is_none())
+                        .or_else(|| {
+                            if amt == (consumed_batches + remaining_out) * rule.count
+                                && remaining_out <= max_stack
+                            {
+                                Some(idx)
+                            } else {
+                                None
+                            }
+                        });
+                    if let Some(dst) = target_slot {
+                        let add = remaining_out.min(max_stack);
+                        let mut placed = out_stack.clone();
+                        if placed.set_count(add).is_ok() {
+                            event.entity.items[dst] = Some(placed);
+                            consumed_batches += add;
+                            if dst == idx {
+                                changed = true;
+                                continue;
+                            }
+                        }
+                    }
+                }
+                if consumed_batches > 0 {
+                    let final_left = amt.saturating_sub(consumed_batches * rule.count);
+                    if final_left == 0 {
+                        event.entity.items[idx] = None;
+                    } else if let Some(src) = event.entity.items[idx].as_mut() {
+                        let _ = src.set_count(final_left);
+                    }
+                    changed = true;
+                }
+            }
+        }
+
+        *event.reply = if changed {
+            BlockEntityTickReply::Changed
+        } else {
+            BlockEntityTickReply::Unchanged
+        };
     }
 }
 
@@ -787,6 +952,28 @@ fn run_command(
                 Err(e) => Some(format!("Cannot edit filter: {e:?}")),
             }
         }
+        ["sbp", "mode"] => {
+            let Some(pref) = player_ref else {
+                return Some("No player available.".into());
+            };
+            let Some(stack) = game::hand_stack(host, pref, Hand::Main) else {
+                return Some("Hold a backpack in your main hand.".into());
+            };
+            let mut meta = game::read_meta(&stack);
+            match meta.toggle_filter_mode() {
+                Ok((up_name, allow_list)) => {
+                    let mut next = stack.clone();
+                    game::write_meta(&mut next, &meta);
+                    let place = game::hand_place(host, pref, Hand::Main);
+                    let _ = game::replace_place_stack(host, place, &stack, Some(next));
+                    Some(format!(
+                        "Set {up_name} filter mode to {}.",
+                        if allow_list { "ALLOW-LIST" } else { "BLOCK-LIST" }
+                    ))
+                }
+                Err(e) => Some(format!("Cannot switch filter mode: {e:?}")),
+            }
+        }
         _ => None,
     }
 }
@@ -863,6 +1050,63 @@ impl Hooks for Sophisticatedbackpacks {
         }
     }
 
+    fn item_picked_up(&self, host: &mut dyn ServerHost, event: &mut ItemPickedUpEvent<'_>) {
+        if event.item.pickup_delay(host) != Some(0) {
+            return;
+        }
+        if let Some(target) = event.item.target(host)
+            && target != event.player
+        {
+            return;
+        }
+        let Some(ground_stack) = event.item.stack(host) else {
+            return;
+        };
+        let item_id = game::stack_id(host, &ground_stack);
+        let Some(pref) = host.player(event.player) else {
+            return;
+        };
+        let Some(inv_slots) = pref.inventory_slots(host) else {
+            return;
+        };
+        let mut remaining = ground_stack.count();
+        let res = ItemResource::of(&ground_stack);
+        for (slot, stack) in inv_slots {
+            if remaining == 0 {
+                break;
+            }
+            let sid = game::stack_id(host, &stack);
+            if BackpackTier::from_id(&sid).is_none() {
+                continue;
+            }
+            let meta = game::read_meta(&stack);
+            if !meta.should_pickup(&item_id) {
+                continue;
+            }
+            let Some(place) = game::player_place(event.player, slot as i32) else {
+                continue;
+            };
+            let inserted = game::insert_into_backpack_place(host, &place, &res, remaining);
+            remaining = remaining.saturating_sub(inserted);
+        }
+        if remaining == 0 {
+            let _ = event.item.entity().discard(host);
+            *event.can_pickup = TriState::False;
+        } else if remaining < ground_stack.count() {
+            let mut left = ground_stack.clone();
+            if left.set_count(remaining).is_ok() {
+                let _ = event.item.set_stack(host, left);
+            }
+        }
+    }
+
+    fn item_expire(&self, _host: &mut dyn ServerHost, event: &mut ItemExpireEvent<'_>) {
+        let meta = game::read_meta(event.stack);
+        if meta.has_everlasting() {
+            event.extra_life = 32_766;
+        }
+    }
+
     fn block_drops(&self, host: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) -> Flow {
         let dim = match event.dimension {
             LevelDimension::Overworld => "minecraft:overworld",
@@ -871,20 +1115,18 @@ impl Hooks for Sophisticatedbackpacks {
             LevelDimension::Custom(name) => name.id(),
         };
         let pos = [event.pos.x, event.pos.y, event.pos.z];
-        let saved_meta = self.state.take_block_meta(dim, pos);
-        let be_items = event
+        let side_meta = self.state.take_block_meta(dim, pos);
+        let be_meta = event
             .block_entity
             .and_then(|be| host.block_entity_data(be))
-            .and_then(|nbt| nbt.get(&"Items".into()).cloned());
+            .and_then(|nbt| game::read_be_meta(&nbt));
+        let saved_meta = be_meta.or(side_meta);
 
-        for drop in event.drops.iter_mut() {
-            if let Some(ref meta) = saved_meta {
+        // Contents are preserved authoritatively by `r.block_container_keeps_contents(&bkey)`;
+        // only restore `sbp_meta` (upgrades, filters, dye colors, tank/battery metadata) here.
+        if let Some(ref meta) = saved_meta {
+            for drop in event.drops.iter_mut() {
                 game::write_meta(&mut drop.stack, meta);
-            }
-            if let Some(ref items_tag) = be_items {
-                let _ = drop
-                    .stack
-                    .set(&game::NbtComponent("minecraft:container"), items_tag.clone());
             }
         }
         Flow::Continue
@@ -1064,5 +1306,80 @@ mod tests {
         assert!(info.contains("4 filled"));
         assert!(info.contains("1/5"));
         assert!(info.contains("advanced_magnet_upgrade (ON)"));
+    }
+
+    #[test]
+    fn block_entity_meta_patch_round_trips_and_commands_do_not_shadow() {
+        let mut meta = BackpackMeta::default();
+        meta.install_upgrade(BackpackTier::Gold, "void_upgrade")
+            .unwrap();
+        meta.toggle_filter_item("minecraft:cobblestone").unwrap();
+        meta.toggle_filter_mode().unwrap();
+        meta.install_upgrade(BackpackTier::Gold, "everlasting_upgrade")
+            .unwrap();
+
+        let patch = game::make_be_meta_patch(&meta);
+        let restored = game::read_be_meta(&patch).expect("be meta round-trip");
+        assert_eq!(restored, meta);
+        assert!(restored.has_everlasting());
+        assert!(!restored.should_void("minecraft:cobblestone")); // block-list mode
+        assert!(restored.should_void("minecraft:granite"));
+
+        // Verify side-table meta persistence and clean removal
+        let state = State::default();
+        let pos = [10, 100, -5];
+        state.set_block_meta("minecraft:overworld", pos, meta.clone());
+        assert_eq!(state.get_block_meta("minecraft:overworld", pos), meta);
+        assert_eq!(state.take_block_meta("minecraft:overworld", pos), Some(meta));
+        assert!(state.take_block_meta("minecraft:overworld", pos).is_none());
+
+        // Verify COMMANDS have no literal-prefix shadowing (all second tokens unique)
+        let mut seen = std::collections::BTreeSet::new();
+        for usage in COMMANDS {
+            let lits: Vec<&str> = usage
+                .split_whitespace()
+                .filter(|tok| !tok.starts_with('<'))
+                .collect();
+            assert!(seen.insert(lits.clone()), "shadowed command literals: {lits:?}");
+        }
+    }
+
+    #[test]
+    fn item_expire_extends_only_everlasting_backpacks() {
+        let entries = vec![ModEntry::new(
+            "sophisticatedbackpacks",
+            Box::new(Sophisticatedbackpacks::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            host.registries
+                .resolve_items([
+                    Identifier::parse("sophisticatedbackpacks:backpack").unwrap(),
+                    Identifier::parse("sophisticatedbackpacks:everlasting_upgrade").unwrap(),
+                ])
+                .expect("resolve items");
+
+            let plain = game::make_stack(&host, "sophisticatedbackpacks:backpack", 1).unwrap();
+            let mut ev_plain = ItemExpireEvent {
+                entity: 1,
+                stack: &plain,
+                extra_life: 0,
+            };
+            Sophisticatedbackpacks::default().item_expire(&mut host, &mut ev_plain);
+            assert_eq!(ev_plain.extra_life, 0);
+
+            let mut everlasting = plain.clone();
+            let mut meta = BackpackMeta::default();
+            meta.install_upgrade(BackpackTier::Leather, "everlasting_upgrade")
+                .unwrap();
+            game::write_meta(&mut everlasting, &meta);
+            let mut ev_ev = ItemExpireEvent {
+                entity: 2,
+                stack: &everlasting,
+                extra_life: 0,
+            };
+            Sophisticatedbackpacks::default().item_expire(&mut host, &mut ev_ev);
+            assert_eq!(ev_ev.extra_life, 32_766);
+        });
     }
 }

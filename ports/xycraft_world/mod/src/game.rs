@@ -59,8 +59,9 @@ pub fn to_horizon_block(spec: &BlockSpec) -> Block {
                 default: Some(Vec::new()),
             });
         }
-        BlockKind::AluminumPillar | BlockKind::KiviPillar => {
-            // minecraft:quartz_pillar already provides `axis`; add `allow_spawns`.
+        BlockKind::AluminumPillar | BlockKind::KiviPillar | BlockKind::RgbGlass => {
+            // Add `allow_spawns` boolean state property (pillars inherit `axis` from quartz_pillar;
+            // RGBGlassBlock mirrors CoreStateProperties.Spawnable).
             b.state_properties
                 .insert("allow_spawns".into(), BlockStateProperty::Boolean);
             b.default_state.insert("allow_spawns".into(), "false".into());

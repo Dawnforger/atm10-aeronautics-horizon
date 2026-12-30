@@ -5,36 +5,102 @@
   ],
   "steps": [
     {
-      "action": "command",
-      "cmd": "blueflame status"
+      "action": "raw",
+      "args": ["command", "blueflame status"],
+      "contains": "blueflame: active=0"
     },
     {
-      "action": "assert_message",
-      "contains": "blueflame: active="
+      "action": "raw",
+      "args": ["command", "blueflame status"],
+      "contains": "tag=blueflame:soul_flame_source"
     },
     {
-      "action": "command",
-      "cmd": "blueflame set on"
+      "action": "raw",
+      "args": ["command", "blueflame status"],
+      "contains": "default_fluids=allthemodium:soul_lava,allthemodium:flowing_soul_lava"
     },
     {
-      "action": "assert_message",
+      "action": "raw",
+      "args": ["command", "blueflame set on"],
+      "contains": "blue_fire=on changed=true"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.0
+    },
+    {
+      "action": "raw",
+      "args": ["command", "blueflame check"],
       "contains": "blue_fire=on"
     },
     {
-      "action": "command",
-      "cmd": "blueflame check"
+      "action": "raw",
+      "args": ["command", "blueflame set on"],
+      "contains": "blue_fire=on changed=false"
     },
     {
-      "action": "assert_message",
-      "contains": "blue_fire=on"
+      "action": "raw",
+      "args": ["command", "blueflame status"],
+      "contains": "blueflame: active=1"
     },
     {
-      "action": "command",
-      "cmd": "blueflame set off"
+      "action": "raw",
+      "args": ["command", "blueflame set off"],
+      "contains": "blue_fire=off changed=true"
     },
     {
-      "action": "assert_message",
+      "action": "raw",
+      "args": ["command", "blueflame check"],
       "contains": "blue_fire=off"
+    },
+    {
+      "action": "raw",
+      "args": ["command", "blueflame set blue"],
+      "contains": "blue_fire=on changed=true"
+    },
+    {
+      "action": "raw",
+      "args": ["command", "blueflame set normal"],
+      "contains": "blue_fire=off changed=true"
+    },
+    {
+      "action": "raw",
+      "args": ["command", "blueflame check"],
+      "contains": "blue_fire=off"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 0 minecraft:soul_sand"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:soul_fire"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "minecraft:soul_fire"
+    },
+    {
+      "action": "command",
+      "cmd": "summon minecraft:husk 0.5 100.0 0.5"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.5
+    },
+    {
+      "action": "raw",
+      "args": ["command", "blueflame status"],
+      "contains": "blueflame: active=1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 0 minecraft:air"
     }
   ],
   "forbidden_log_patterns": [

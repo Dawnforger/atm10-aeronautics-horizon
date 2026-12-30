@@ -3,9 +3,9 @@
 //! Clean-room reimplementation of the ATM10 Aeronautics mod `hardenedarmadillos-1.21.1-0.2.0`:
 //! - `MixinArmadillo.customServerAiStep`: prevents periodic scute shedding by keeping `scuteTime`
 //!   frozen at `48001` (mirrored on Horizon by emptying `minecraft:gameplay/armadillo_shed`).
-//! - `MixinArmadillo.brushOffScute`: always returns `false` (mirrored on Horizon by blocking
-//!   player brush interaction, dispenser brushing of adult armadillos, and emptying
-//!   `minecraft:brush/armadillo`).
+//! - `MixinArmadillo.brushOffScute`: always returns `false` (mirrored on Horizon by attaching an
+//!   `ItemPart` to `minecraft:brush` that denies the `brush_brush` item ability on both sides,
+//!   blocking dispenser brushing of adult armadillos, and emptying `minecraft:brush/armadillo`).
 //! - `IngredientModifier` (`data/hardenedarmadillos/loot_modifiers/armadillo_scute.json`):
 //!   on `minecraft:entities/armadillo` death loot, with chance `1.0`, adds `1..=3`
 //!   `minecraft:armadillo_scute` (`replace: false`).
@@ -23,6 +23,9 @@ pub const ARMADILLO_SCUTE_ITEM: &str = "minecraft:armadillo_scute";
 
 /// Vanilla brush item ID.
 pub const BRUSH_ITEM: &str = "minecraft:brush";
+
+/// Horizon `ItemPart::can_perform_action` ability name checked by `Armadillo.mobInteract`.
+pub const BRUSH_ABILITY: &str = "brush_brush";
 
 /// Loot table rolled by `Armadillo.customServerAiStep` when periodically shedding a scute.
 pub const SHED_LOOT_TABLE: &str = "minecraft:gameplay/armadillo_shed";
@@ -45,12 +48,15 @@ pub const SCUTE_DROP_MAX: i32 = 3;
 /// Vanilla `LevelEvent.SOUND_DISPENSER_FAIL` returned when a dispenser refuses an action.
 pub const DISPENSER_FAIL_EVENT: i32 = 1001;
 
-/// Clean-room tooltip line shown on `minecraft:armadillo_scute` (RGB color: warm gold).
+/// Clean-room tooltip line shown on `minecraft:armadillo_scute`.
 pub const SCUTE_TOOLTIP_TEXT: &str =
     "Hardened Armadillos: no shedding or brushing; drops 1-3 on kill.";
 
-/// ARGB tooltip color for the clean-room scute notice (soft amber/gold).
-pub const SCUTE_TOOLTIP_COLOR: u32 = 0xFFFF_C864;
+/// Component `#RRGGBB` tooltip color for the clean-room scute notice (warm amber/gold).
+pub const SCUTE_TOOLTIP_HEX: &str = "#FFC864";
+
+/// Sentinel line color telling Horizon's tooltip renderer to keep `TextStyle.color`.
+pub const SCUTE_TOOLTIP_LINE_COLOR: u32 = u32::MAX;
 
 /// Command usages registered by this mod.
 pub const COMMAND_USAGES: &[&str] = &["hardenedarmadillos", "hardenedarmadillos info"];
@@ -95,9 +101,21 @@ pub fn should_suppress_loot_drops(table_id: &str) -> bool {
     matches!(table_id, SHED_LOOT_TABLE | BRUSH_LOOT_TABLE)
 }
 
-/// Whether a player right-click entity interaction should be blocked as armadillo brushing.
+/// Whether a player right-click entity interaction matches armadillo brushing.
 pub fn should_block_brush_interaction(entity_kind: &str, held_item: Option<&str>) -> bool {
     entity_kind == ARMADILLO_ENTITY && held_item == Some(BRUSH_ITEM)
+}
+
+/// Evaluates `ItemPart::can_perform_action` for `minecraft:brush`.
+///
+/// Denies only `brush_brush` (checked by `Armadillo.mobInteract` on both server and client
+/// prediction), leaving all other abilities and archaeology untouched.
+pub fn can_perform_brush_action(ability: &str, default_allowed: bool) -> bool {
+    if ability == BRUSH_ABILITY {
+        false
+    } else {
+        default_allowed
+    }
 }
 
 /// Whether a dispenser firing `item_id` should fail because an adult armadillo is directly in front.

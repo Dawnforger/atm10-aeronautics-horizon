@@ -6,9 +6,9 @@
     "C  "
   ],
   "key": {
-    "A": "#c:ender_pearls",
-    "B": "#c:gems/diamond",
-    "C": "#c:obsidians"
+    "A": "minecraft:ender_pearl",
+    "B": "minecraft:diamond",
+    "C": "minecraft:obsidian"
   },
   "result": {
     "id": "entangled:item"

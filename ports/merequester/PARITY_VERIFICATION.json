@@ -1,0 +1,17 @@
+{
+  "port_id": "merequester",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Horizon ae2 or ae2wtlib native API exists yet; ME Requester runs against a clean-room standalone virtual StandaloneNetwork backend (stock, patterns, simulated crafting completion) instead of live AE2 grids, channels, crafting CPUs, and storage buses.",
+    "AE2-style interactive GUIs (RequesterScreen, RequesterTerminalScreen, ReqWirelessTerminalScreen) with drag-and-drop ghost slots and AE2 memory-card exported settings (ae2:exported_settings tag) are substituted with /merequester commands and right-click block/terminal chat summaries.",
+    "ae2wtlib:combine (3) and ae2wtlib:upgrade (1) custom recipe serializers are omitted; the 3 crafting recipes and 3 MC 26.4.1 recipe advancements are gated in Hooks::data_pack_files on host.mods().get(\"ae2\") (and \"ae2wtlib\" for wireless).",
+    "ARR_USE_JAR: real block/requester, animated block/requester_active (+ .mcmeta), and item/wireless_requester_terminal textures layer from the verified local [[jar]]; clean-room orientable block models use vanilla iron_block housing (zero ae2:* refs) and requester_terminal uses a crisp procedural icon (upstream part/requester_terminal.png is a 44px overlay requiring ae2:item/display_base and outside vanilla atlases).",
+    "break_block drops only buffered export items (buffer_amount) and intentionally excludes pending_amount (already inserted into ME storage) to avoid upstream duplication."
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/merequester.hmod (37,805 B, 24 entries, SHA-256 9c41b7f34884ace5a92bd489d54760f534d9e8d4c0ad1b9d1781f8ddeba65389, 1 declared block, 3 items, texture_audit 100% ok=True arr=0, STATIC_OK #224 after #216 fixes). Live wave_verify.py passed 25/25 steps in 4.17s with 0 log_errors: give all 3 items, setblock, set slot 0, pattern true, tick 1 -> status=link, tick 2 -> stock=16 status=link, tick 3 -> stock=32 status=idle, rename/list Lab, clear -> 0/5 configured, and loot give mine (Dropped 1 [ME Requester]). Visual check PASS (merequester_front.png, facing=south): crisp authentic jar front face rendered on iron_block housing (pre-pack 'using the missing texture' lines are benign early-pass warnings)."
+}

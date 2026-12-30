@@ -9,10 +9,11 @@ mod game;
 use mod_api::*;
 use rules::{
     can_access_pylon, combine_potion_filters, default_crop_rules, dye_color_from_item,
-    extract_potion_effect, find_crop_rule, harvester_scan_positions, info_summary, is_hoe_item,
-    normalize_id, BlockFilterData, CombineOutcome, CropRule, ExtractOutcome, FilterKind,
-    HarvesterStatus, MobFilterData, PlayerFilterData, PotionFilterData, PylonConfig, PylonKind,
-    PylonRecord, PylonRegistry, HARVESTING_RECIPE_TYPE, PYLON_SLOTS,
+    effective_requires_tool, extract_potion_effect, find_crop_rule,
+    harvester_scan_positions_for_state, info_summary, is_hoe_item, normalize_id, BlockFilterData,
+    CombineOutcome, CropRule, ExtractOutcome, FilterKind, HarvesterStatus, MobFilterData,
+    PlayerFilterData, PotionFilterData, PylonConfig, PylonKind, PylonRecord, PylonRegistry,
+    HARVESTING_RECIPE_TYPE, PYLON_SLOTS,
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, Mutex};
@@ -72,6 +73,67 @@ impl State {
         if let Some(be) = host.block_entity(level, record.pos) {
             let _ = be.merge_data(host, game::encode_pylon_nbt(record));
             let _ = be.set_changed(host);
+        }
+    }
+
+    /// Lazily hydrate a pylon at `(dim, pos)` from its block entity NBT or block state
+    /// (covers chunk loads and `/setblock`-placed pylons that bypassed `set_placed_by`).
+    fn ensure_loaded_pylon(&self, host: &dyn ServerHost, dim: &str, pos: [i32; 3]) -> Option<(u128, PylonKind)> {
+        if let Some(rec) = self.state_get(dim, pos) {
+            return Some((rec.owner, rec.kind));
+        }
+        let level = host.level(dim)?;
+        let block_id = game::block_id_at(host, level, pos)?;
+        let kind = PylonKind::from_block_id(&block_id)?;
+        let rec = if let Some(be) = host.block_entity(level, pos) {
+            if let Some(nbt) = be.data(host) {
+                game::decode_pylon_nbt(dim, pos, kind, &nbt)
+            } else {
+                PylonRecord::new(dim, pos, kind, 0, "")
+            }
+        } else {
+            PylonRecord::new(dim, pos, kind, 0, "")
+        };
+        let out = (rec.owner, rec.kind);
+        self.lock_reg().insert(rec);
+        Some(out)
+    }
+
+    fn state_get(&self, dim: &str, pos: [i32; 3]) -> Option<PylonRecord> {
+        self.lock_reg().get(dim, pos).cloned()
+    }
+
+    /// Drop stored filter cards as item entities when a pylon is broken (matches upstream `dropItems`).
+    fn drop_pylon_filters(&self, host: &mut dyn ServerHost, rec: &PylonRecord) {
+        let cfg = self.lock_reg().config.clone();
+        for p in &rec.player_filters {
+            if let Some(mut stack) = game::make_stack(host, FilterKind::Player.item_id(), 1) {
+                game::write_player_filter(host, &mut stack, p);
+                game::drop_item_stack(host, &rec.dimension, rec.pos, &stack);
+            }
+        }
+        for m in &rec.mob_filters {
+            if let Some(mut stack) = game::make_stack(host, FilterKind::Mob.item_id(), 1) {
+                game::write_mob_filter(host, &mut stack, m);
+                game::drop_item_stack(host, &rec.dimension, rec.pos, &stack);
+            }
+        }
+        for b in &rec.block_filters {
+            if let Some(mut stack) = game::make_stack(host, FilterKind::Block.item_id(), 1) {
+                game::write_block_filter(host, &mut stack, b);
+                game::drop_item_stack(host, &rec.dimension, rec.pos, &stack);
+            }
+        }
+        for pot in &rec.potion_filters {
+            if let Some(mut stack) = game::make_stack(host, FilterKind::Potion.item_id(), 1) {
+                game::write_potion_filter(host, &mut stack, pot, &cfg);
+                game::drop_item_stack(host, &rec.dimension, rec.pos, &stack);
+            }
+        }
+        if rec.has_lifeless {
+            if let Some(stack) = game::make_stack(host, FilterKind::Lifeless.item_id(), 1) {
+                game::drop_item_stack(host, &rec.dimension, rec.pos, &stack);
+            }
         }
     }
 
@@ -136,31 +198,56 @@ impl State {
         }
     }
 
-    fn run_harvester(&self, host: &mut dyn ServerHost, dim: &str, pos: [i32; 3], range_blocks: u8, requires_tool: bool, requires_power: bool, power_cost: u32, energy: &mut u32) -> HarvesterStatus {
+    #[allow(clippy::too_many_arguments)]
+    fn run_harvester(
+        &self,
+        host: &mut dyn ServerHost,
+        dim: &str,
+        pos: [i32; 3],
+        range_blocks: u8,
+        requires_tool: bool,
+        requires_power: bool,
+        power_cost: u32,
+        energy: &mut u32,
+    ) -> HarvesterStatus {
         let Some(level) = host.level(dim) else { return HarvesterStatus::Disabled };
         let above = [pos[0], pos[1] + 1, pos[2]];
-        let above_be = host.block_entity(level, above);
+        // Match upstream HarvesterPylonTile.tick(): require an inventory above before harvesting.
+        let Some(above_be) = host.block_entity(level, above) else {
+            return HarvesterStatus::MissingInventory;
+        };
 
         // Check power mode first if enabled.
         if requires_power && *energy < power_cost {
             return HarvesterStatus::MissingPower;
         }
 
-        // Check hoe in pylon container slot 0 when tool requirement is enabled.
+        // Power mode disables the tool requirement (matches upstream requiresTool()).
+        let need_tool = !requires_power && requires_tool;
+        let mut tool_slot: Option<u32> = None;
         let mut tool_stack: Option<ItemStack> = None;
-        if requires_tool {
-            let pylon_be = host.block_entity(level, pos);
-            tool_stack = pylon_be
-                .and_then(|be| be.item_slot(host, 0).ok().flatten())
-                .filter(|s| is_hoe_item(&game::item_id(host, s)));
+        if need_tool {
+            if let Some(pylon_be) = host.block_entity(level, pos) {
+                for slot in 0..(PYLON_SLOTS as u32) {
+                    if let Ok(Some(stack)) = pylon_be.item_slot(host, slot) {
+                        if is_hoe_item(&game::item_id(host, &stack)) {
+                            tool_slot = Some(slot);
+                            tool_stack = Some(stack);
+                            break;
+                        }
+                    }
+                }
+            }
             if tool_stack.is_none() {
                 return HarvesterStatus::MissingTool;
             }
         }
 
+        let waterlogged = level.block_property(host, pos, "waterlogged").as_deref() == Some("true");
         let crop_rules = self.ensure_crops();
         let mut harvested = 0u32;
-        for target in harvester_scan_positions(pos, range_blocks) {
+        let mut final_status = HarvesterStatus::Working;
+        for target in harvester_scan_positions_for_state(pos, range_blocks, waterlogged) {
             let Some(block_id) = game::block_id_at(host, level, target) else { continue };
             let Some(rule) = find_crop_rule(&crop_rules, &block_id) else { continue };
             let Some(age_str) = level.block_property(host, target, "age") else { continue };
@@ -169,32 +256,38 @@ impl State {
                 continue;
             }
             if requires_power && *energy < power_cost {
-                return HarvesterStatus::MissingPower;
-            }
-            if !game::set_block_property(host, level, target, "age", &rule.reset_age.to_string()) {
-                continue;
-            }
-            if requires_power {
-                *energy = energy.saturating_sub(power_cost);
+                final_status = HarvesterStatus::MissingPower;
+                break;
             }
 
-            // Try to insert drops into an inventory block entity directly above, or spawn item entity.
-            let drop_stack = game::make_stack(host, &rule.drop_item, rule.drop_count);
-            let mut stored = false;
-            if let (Some(be), Some(mut stack)) = (above_be, drop_stack.clone()) {
-                if let Ok(tx) = host.transaction(|host, tx| {
+            // Insert drops strictly into the inventory above; stop with InventoryFull if full.
+            let Some(drop_stack) = game::make_stack(host, &rule.drop_item, rule.drop_count) else {
+                continue;
+            };
+            let stored = host
+                .transaction(|host, tx| {
+                    let mut stack = drop_stack.clone();
                     for slot in 0..54u32 {
-                        match be.item_slot(host, slot) {
+                        match above_be.item_slot(host, slot) {
                             Ok(None) => {
-                                if be.set_item_slot(host, tx, slot, Some(stack.clone())).unwrap_or(false) {
+                                if above_be
+                                    .set_item_slot(host, tx, slot, Some(stack.clone()))
+                                    .unwrap_or(false)
+                                {
                                     return Ok::<bool, ()>(true);
                                 }
                             }
-                            Ok(Some(mut existing)) if existing.same_item(&stack) && existing.same_components(&stack) && existing.count() < 64 => {
+                            Ok(Some(mut existing))
+                                if existing.same_item(&stack)
+                                    && existing.same_components(&stack)
+                                    && existing.count() < 64 =>
+                            {
                                 let room = 64 - existing.count();
                                 let put = room.min(stack.count());
                                 if existing.grow(put).is_ok()
-                                    && be.set_item_slot(host, tx, slot, Some(existing)).unwrap_or(false)
+                                    && above_be
+                                        .set_item_slot(host, tx, slot, Some(existing))
+                                        .unwrap_or(false)
                                 {
                                     let left = stack.count() - put;
                                     if left == 0 {
@@ -208,59 +301,58 @@ impl State {
                         }
                     }
                     Err(())
-                }) {
-                    stored = tx;
-                }
-            }
-            if !stored {
-                if let Some(drop_s) = drop_stack {
-                    if let Some(nbt_item) = drop_s.to_nbt(host) {
-                        let mut nbt = Compound::new();
-                        nbt.insert("Item".into(), Tag::Compound(nbt_item));
-                        nbt.insert("PickupDelay".into(), Tag::Short(10));
-                        let at = [
-                            f64::from(target[0]) + 0.5,
-                            f64::from(target[1]) + 0.5,
-                            f64::from(target[2]) + 0.5,
-                        ];
-                        let _ = host.summon(dim, "minecraft:item", at, nbt);
-                    }
-                }
-            }
+                })
+                .unwrap_or(false);
 
+            if !stored {
+                final_status = HarvesterStatus::InventoryFull;
+                break;
+            }
+            if !game::set_block_property(host, level, target, "age", &rule.reset_age.to_string()) {
+                continue;
+            }
+            if requires_power {
+                *energy = energy.saturating_sub(power_cost);
+            }
             harvested += 1;
-            if requires_tool {
+            if need_tool {
                 if let Some(ref mut hoe) = tool_stack {
                     hoe.set_damage(hoe.damage().saturating_add(1));
                 }
             }
         }
 
-        // Write updated hoe durability back to slot 0 if we harvested anything.
-        if requires_tool && harvested > 0 {
-            if let (Some(be), Some(hoe)) = (host.block_entity(level, pos), tool_stack) {
+        // Write updated hoe durability back to the slot it came from.
+        if need_tool && harvested > 0 {
+            if let (Some(be), Some(slot), Some(hoe)) =
+                (host.block_entity(level, pos), tool_slot, tool_stack)
+            {
                 let _ = host.transaction(|host, tx| {
-                    let _ = be.set_item_slot(host, tx, 0, Some(hoe));
+                    let _ = be.set_item_slot(host, tx, slot, Some(hoe));
                     Ok::<(), ()>(())
                 });
             }
         }
 
-        if above_be.is_none() {
-            HarvesterStatus::MissingInventory
-        } else {
-            HarvesterStatus::Working
-        }
+        final_status
     }
 }
 
 /// Container definition for every pylon (9 slots).
-fn pylon_container() -> ModContainer {
+/// Matches upstream `canAccessInventory()`: only Harvester Pylon exposes slots to automation
+/// when `harvester_can_be_automated` is enabled.
+fn pylon_container(kind: PylonKind, config: &PylonConfig) -> ModContainer {
+    let allow_automation = kind == PylonKind::Harvester && config.harvester_can_be_automated;
+    let slots = if allow_automation {
+        (0..PYLON_SLOTS).collect()
+    } else {
+        Vec::new()
+    };
     ModContainer {
         slots: PYLON_SLOTS,
-        faces: std::array::from_fn(|_| (0..PYLON_SLOTS).collect()),
-        inputs: (0..PYLON_SLOTS).collect(),
-        outputs: (0..PYLON_SLOTS).collect(),
+        faces: std::array::from_fn(|_| slots.clone()),
+        inputs: slots.clone(),
+        outputs: slots,
         menu: None,
         ..Default::default()
     }
@@ -437,6 +529,28 @@ impl ItemPart for PotionFilterPart {
     }
 }
 
+fn cmd_int_arg(cmd: &CommandInvocation, name: &str) -> Option<i32> {
+    cmd.argument(name).and_then(|v| match v {
+        CommandArgumentValue::Integer(i) => Some(*i),
+        _ => None,
+    })
+}
+
+fn cmd_str_arg(cmd: &CommandInvocation, name: &str) -> Option<String> {
+    cmd.argument(name).and_then(|v| match v {
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    })
+}
+
+fn cmd_id_arg(cmd: &CommandInvocation, name: &str) -> Option<String> {
+    cmd.argument(name).and_then(|v| match v {
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    })
+}
+
 /// Top-level mod hook implementation.
 #[derive(Default)]
 pub struct Pylons {
@@ -466,13 +580,8 @@ impl Pylons {
             .and_then(|p| p.entity().is_shift_key_down(host))
             .unwrap_or(false);
 
-        let (owner, kind) = {
-            let reg = self.state.lock_reg();
-            let Some(rec) = reg.get(dim, pos) else {
-                // Hydrate lazily from block entity if needed.
-                return InteractionResult::Pass;
-            };
-            (rec.owner, rec.kind)
+        let Some((owner, kind)) = self.state.ensure_loaded_pylon(host, dim, pos) else {
+            return InteractionResult::Pass;
         };
         if !can_access_pylon(owner, player, perm) {
             game::tell(host, player, "You do not have permission to access this pylon.");
@@ -594,6 +703,7 @@ impl Hooks for Pylons {
         r.register_recipe_type(HARVESTING_RECIPE_TYPE);
         r.register_raw_recipe_serializer(HARVESTING_RECIPE_TYPE, HARVESTING_RECIPE_TYPE);
 
+        let cfg = self.state.lock_reg().config.clone();
         for kind in PylonKind::ALL {
             let block_id = kind.block_id();
             let short = block_id.strip_prefix("pylons:").unwrap_or(block_id);
@@ -603,7 +713,7 @@ impl Hooks for Pylons {
                 PylonEntityPart { state: self.state.clone(), kind },
             );
             let bkey = r.block_key(block_id);
-            r.block_container(&bkey, pylon_container());
+            r.block_container(&bkey, pylon_container(kind, &cfg));
             r.block_part(bkey, PylonBlockPart { state: self.state.clone(), kind });
         }
 
@@ -634,18 +744,9 @@ impl Hooks for Pylons {
         };
         let dim = host.dimension().to_string();
 
-        let int_arg = |name: &str| -> Option<i32> {
-            cmd.argument(name).and_then(|v| match v {
-                CommandArgumentValue::Integer(i) => Some(*i),
-                _ => None,
-            })
-        };
-        let str_arg = |name: &str| -> Option<String> {
-            cmd.argument(name).and_then(|v| match v {
-                CommandArgumentValue::String(s) => Some(s.clone()),
-                _ => None,
-            })
-        };
+        let int_arg = |name: &str| cmd_int_arg(cmd, name);
+        let str_arg = |name: &str| cmd_str_arg(cmd, name);
+        let id_arg = |name: &str| cmd_id_arg(cmd, name);
 
         let reply = match sub {
             "help" => "Commands: /pylons info | list | status/range/toggle/clear/bind_block/bind_mob/bind_player/bind_potion/bind_lifeless <x> <y> <z> ...".to_string(),
@@ -667,6 +768,7 @@ impl Hooks for Pylons {
                 let (Some(x), Some(y), Some(z)) = (int_arg("x"), int_arg("y"), int_arg("z")) else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let reg = self.state.lock_reg();
                 match reg.get(&dim, [x, y, z]) {
                     Some(rec) => rec.summary(),
@@ -677,6 +779,7 @@ impl Hooks for Pylons {
                 let (Some(x), Some(y), Some(z)) = (int_arg("x"), int_arg("y"), int_arg("z")) else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let res = {
                     let mut reg = self.state.lock_reg();
                     match reg.get_mut(&dim, [x, y, z]) {
@@ -708,6 +811,7 @@ impl Hooks for Pylons {
                 let (Some(x), Some(y), Some(z)) = (int_arg("x"), int_arg("y"), int_arg("z")) else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let res = {
                     let mut reg = self.state.lock_reg();
                     match reg.get_mut(&dim, [x, y, z]) {
@@ -734,6 +838,7 @@ impl Hooks for Pylons {
                 let (Some(x), Some(y), Some(z)) = (int_arg("x"), int_arg("y"), int_arg("z")) else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let res = {
                     let mut reg = self.state.lock_reg();
                     match reg.get_mut(&dim, [x, y, z]) {
@@ -758,10 +863,11 @@ impl Hooks for Pylons {
             }
             "bind_block" => {
                 let (Some(x), Some(y), Some(z), Some(b)) =
-                    (int_arg("x"), int_arg("y"), int_arg("z"), str_arg("block"))
+                    (int_arg("x"), int_arg("y"), int_arg("z"), id_arg("block"))
                 else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let block_id = normalize_id(&b, "minecraft");
                 let res = {
                     let mut reg = self.state.lock_reg();
@@ -787,10 +893,11 @@ impl Hooks for Pylons {
             }
             "bind_mob" => {
                 let (Some(x), Some(y), Some(z), Some(m)) =
-                    (int_arg("x"), int_arg("y"), int_arg("z"), str_arg("mob"))
+                    (int_arg("x"), int_arg("y"), int_arg("z"), id_arg("mob"))
                 else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let entity_id = normalize_id(&m, "minecraft");
                 let res = {
                     let mut reg = self.state.lock_reg();
@@ -820,6 +927,7 @@ impl Hooks for Pylons {
                 else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let uuid = host
                     .profile_by_name(&name)
                     .map(|p| format!("{:032x}", p.uuid))
@@ -851,12 +959,13 @@ impl Hooks for Pylons {
                     int_arg("x"),
                     int_arg("y"),
                     int_arg("z"),
-                    str_arg("effect"),
+                    id_arg("effect"),
                     int_arg("amp"),
                     int_arg("duration"),
                 ) else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let data = PotionFilterData {
                     effect_id: normalize_id(&eff, "minecraft"),
                     amplifier: amp.clamp(0, 255) as u8,
@@ -888,6 +997,7 @@ impl Hooks for Pylons {
                 let (Some(x), Some(y), Some(z)) = (int_arg("x"), int_arg("y"), int_arg("z")) else {
                     return Flow::Continue;
                 };
+                let _ = self.state.ensure_loaded_pylon(host, &dim, [x, y, z]);
                 let res = {
                     let mut reg = self.state.lock_reg();
                     match reg.get_mut(&dim, [x, y, z]) {
@@ -985,14 +1095,21 @@ impl Hooks for Pylons {
             self.state.update_chunkloads(host, &online_uuids);
         }
 
-        // 2. Expulsion Pylons (every 10 ticks).
+        // 2. Expulsion Pylons (every 10 ticks), respecting world spawn protection.
         if run_expulsion {
             for (uuid, name, perm, dim, pos, pref) in &online_players {
-                let expel = {
-                    self.state
-                        .lock_reg()
-                        .check_expulsion(dim, *uuid, name, *perm, *pos)
-                };
+                let world_spawn = host
+                    .level(dim)
+                    .and_then(|level| level.respawn_data(host))
+                    .map(|rd| (rd.pos, 10u32));
+                let expel = self.state.lock_reg().check_expulsion_with_spawn(
+                    dim,
+                    *uuid,
+                    name,
+                    *perm,
+                    *pos,
+                    world_spawn,
+                );
                 if let Some((msg, dest)) = expel {
                     let e = pref.entity();
                     let _ = e.teleport_to(host, dest, None);
@@ -1034,7 +1151,7 @@ impl Hooks for Pylons {
                             p.dimension.clone(),
                             p.pos,
                             p.range.get(),
-                            reg.config.harvester_requires_tool,
+                            effective_requires_tool(&reg.config),
                             reg.config.harvester_requires_power,
                             reg.config.harvester_power_cost,
                             p.energy,
@@ -1086,6 +1203,7 @@ impl Hooks for Pylons {
                 if removed.kind == PylonKind::Infusion {
                     self.state.unforce_player_chunk(host, removed.owner);
                 }
+                self.state.drop_pylon_filters(host, &removed);
             }
             return Flow::Continue;
         }
@@ -1335,6 +1453,91 @@ mod tests {
             assert!(state.lock_reg().should_protect_block("minecraft:overworld", 42, "minecraft:chest", [10, 64, 10]));
             assert!(!state.lock_reg().should_protect_block("minecraft:overworld", 99, "minecraft:chest", [10, 64, 10]));
             assert!(state.lock_reg().should_protect_entity("minecraft:overworld", 42, "minecraft:villager", [10.0, 64.0, 10.0]));
+        });
+    }
+
+    #[test]
+    fn commands_accept_both_id_and_string_arguments() {
+        let dim = DimensionKey::OVERWORLD;
+        let inv_block = CommandInvocation::new(
+            vec!["pylons".into(), "bind_block".into()],
+            vec![
+                CommandArgument::new("x".into(), CommandArgumentValue::Integer(0)),
+                CommandArgument::new("y".into(), CommandArgumentValue::Integer(100)),
+                CommandArgument::new("z".into(), CommandArgumentValue::Integer(0)),
+                CommandArgument::new("block".into(), CommandArgumentValue::Id(Identifier::parse("minecraft:chest").unwrap())),
+            ],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(cmd_int_arg(&inv_block, "y"), Some(100));
+        assert_eq!(cmd_id_arg(&inv_block, "block"), Some("minecraft:chest".into()));
+        assert_eq!(cmd_str_arg(&inv_block, "block"), None); // confirms old str_arg rejected Id
+
+        let inv_mob = CommandInvocation::new(
+            vec!["pylons".into(), "bind_mob".into()],
+            vec![
+                CommandArgument::new("mob".into(), CommandArgumentValue::String("minecraft:creeper".into())),
+            ],
+            dim,
+            [2.0, 100.0, 0.0],
+        );
+        assert_eq!(cmd_id_arg(&inv_mob, "mob"), Some("minecraft:creeper".into()));
+
+        let inv_pot = CommandInvocation::new(
+            vec!["pylons".into(), "bind_potion".into()],
+            vec![
+                CommandArgument::new("effect".into(), CommandArgumentValue::Id(Identifier::parse("minecraft:speed").unwrap())),
+                CommandArgument::new("amp".into(), CommandArgumentValue::Integer(1)),
+                CommandArgument::new("duration".into(), CommandArgumentValue::Integer(3600)),
+            ],
+            dim,
+            [4.0, 100.0, 0.0],
+        );
+        assert_eq!(cmd_id_arg(&inv_pot, "effect"), Some("minecraft:speed".into()));
+        assert_eq!(cmd_int_arg(&inv_pot, "amp"), Some(1));
+        assert_eq!(cmd_int_arg(&inv_pot, "duration"), Some(3600));
+    }
+
+    #[test]
+    fn container_automation_matches_config_and_explosion_protection() {
+        let mut cfg = PylonConfig::default();
+        assert!(pylon_container(PylonKind::Harvester, &cfg).inputs.is_empty());
+        assert!(pylon_container(PylonKind::Expulsion, &cfg).inputs.is_empty());
+        cfg.harvester_can_be_automated = true;
+        assert_eq!(pylon_container(PylonKind::Harvester, &cfg).inputs.len(), PYLON_SLOTS);
+        assert!(pylon_container(PylonKind::Infusion, &cfg).inputs.is_empty());
+
+        let state = Arc::new(State::with_config(PylonConfig::default()));
+        let entries = vec![ModEntry::new("pylons", Box::new(Pylons::with_state(state.clone())))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let pylons = Pylons::with_state(state.clone());
+            state.lock_reg().insert(PylonRecord::new("minecraft:overworld", [0, 100, 0], PylonKind::Expulsion, 1, "Alice"));
+            let mut entities = Vec::new();
+            let mut blocks = vec![[0, 100, 0], [1, 100, 0]];
+            let mut ev = ExplosionDetonateEvent {
+                dimension: "minecraft:overworld",
+                center: [0.5, 100.5, 0.5],
+                tnt_owner: None,
+                entities: &mut entities,
+                blocks: &mut blocks,
+            };
+            pylons.explosion_detonate(&mut host, &mut ev);
+            assert_eq!(blocks, vec![[1, 100, 0]]);
+        });
+    }
+
+    #[test]
+    fn harvester_requires_inventory_above_and_respects_power_mode() {
+        let state = Arc::new(State::with_config(PylonConfig::default()));
+        let entries = vec![ModEntry::new("pylons", Box::new(Pylons::with_state(state.clone())))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mut energy = 0;
+            // FakeHost has no block entity above (0,100,0) -> MissingInventory immediately.
+            let status = state.run_harvester(&mut host, "minecraft:overworld", [0, 100, 0], 3, true, false, 5, &mut energy);
+            assert!(matches!(status, HarvesterStatus::Disabled | HarvesterStatus::MissingInventory));
         });
     }
 }

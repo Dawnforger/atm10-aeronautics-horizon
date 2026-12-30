@@ -28,7 +28,25 @@ pub fn lock<T>(m: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Try to set a block state property (`key=value`) on an existing block if the host supports it.
+/// Read a single property value from the block currently placed at `pos`, if available.
+pub fn get_block_prop(
+    host: &mut dyn ServerHost,
+    dim: LevelDimension,
+    pos: [i32; 3],
+    prop: &str,
+) -> Option<String> {
+    let dim_name = match dim {
+        LevelDimension::Overworld => "minecraft:overworld",
+        LevelDimension::Nether => "minecraft:the_nether",
+        LevelDimension::End => "minecraft:the_end",
+        LevelDimension::Custom(_) => return None,
+    };
+    let current = host.level(dim_name)?.block_state(&*host, pos)?;
+    let state_str = host.block_state_string(current)?;
+    crate::rules::parse_block_state_prop(&state_str, prop).map(str::to_string)
+}
+
+/// Set a block state property (`key=value`) on an existing block while preserving other properties.
 pub fn set_block_prop(
     host: &mut dyn ServerHost,
     dim: LevelDimension,
@@ -37,15 +55,26 @@ pub fn set_block_prop(
     prop: &str,
     value: &str,
 ) -> bool {
-    let target = format!("{block_id}[{prop}={value}]");
-    let Some(state) = host.block_state_id(&target) else {
-        return false;
-    };
     let dim_name = match dim {
         LevelDimension::Overworld => "minecraft:overworld",
         LevelDimension::Nether => "minecraft:the_nether",
         LevelDimension::End => "minecraft:the_end",
         LevelDimension::Custom(_) => return false,
+    };
+    let target = host
+        .level(dim_name)
+        .and_then(|level| level.block_state(&*host, pos))
+        .and_then(|state| host.block_state_string(state))
+        .and_then(|state_str| {
+            if state_str.starts_with(block_id) {
+                crate::rules::replace_block_state_prop(&state_str, prop, value)
+            } else {
+                None
+            }
+        })
+        .unwrap_or_else(|| format!("{block_id}[{prop}={value}]"));
+    let Some(state) = host.block_state_id(&target) else {
+        return false;
     };
     if let Some(level) = host.level(dim_name) {
         return level

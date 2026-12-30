@@ -137,6 +137,23 @@ pub fn snapshot_inventory(host: &dyn ServerHost, player: u128) -> std::collectio
     map
 }
 
+/// Resolve an item tag (with or without `#`) into member registry IDs via Horizon's tag store.
+pub fn tag_items(host: &dyn Host, tag: &str) -> Vec<String> {
+    let clean = tag.strip_prefix('#').unwrap_or(tag);
+    let Ok(id) = Identifier::parse(clean) else {
+        return Vec::new();
+    };
+    let Some(key) = host.tags().key(&id) else {
+        return Vec::new();
+    };
+    host.tags()
+        .items(key)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|k| k.id(host))
+        .collect()
+}
+
 /// Play a sound effect at a block position in `dim`.
 pub fn play_sound(host: &mut dyn ServerHost, dim: &str, sound: &str, pos: [i32; 3], volume: f32, pitch: f32) {
     let at = [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 0.5, f64::from(pos[2]) + 0.5];

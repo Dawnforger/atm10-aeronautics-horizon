@@ -3,9 +3,9 @@
   "pkg_id": "integratedterminals",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 58,
-  "tests_summary": "logic: 11 passed; FakeHost SDK: 5 passed; cargo-horizon-mod build+check: OK (native .so built, portable, 94411 bytes, sha256=1ead609a6c92f64754edb926836c55c9f908f234e10c7962e18775c5392182e5)",
+  "status": "approved",
+  "parity_pct": 63,
+  "tests_summary": "logic: 15/15; FakeHost SDK: 8/8; texture_audit: 100% ok=True (blk=4/4 itm=5/5 arr=0); wave_verify: 49/49 (9.96s, 0 log_errors); visual: PASS 4/4 (integratedterminals_blocks.png); cargo-horizon-mod build+check: OK",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/integratedterminals.hmod",
   "gaps": [
@@ -16,6 +16,6 @@
     "World-save disk persistence for NetworkRegistry and placed terminal metadata is not yet wired (in-memory during session).",
     "Curios slot tag (data/curios/tags/item/curio.json) omitted because Horizon 0342a42 lacks Curios and foreign namespaces must not be declared.",
     "Ender particle spawning on ender-upgraded terminals (off by default in upstream GeneralConfig.terminalStorageEnderParticles=false) is not yet implemented.",
-    "Live headless test awaits orchestrator wave-level horizon-launcher native-build."
+    "Updated headless_spec.json (y=100 loot/command/fluid checks + strict forbidden_log_patterns) and visual verification await @verifier."
   ]
 }

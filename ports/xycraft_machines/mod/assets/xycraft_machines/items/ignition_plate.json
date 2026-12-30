@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/ignition_plate"
+    "model": "xycraft_machines:block/ignition_plate"
   }
 }

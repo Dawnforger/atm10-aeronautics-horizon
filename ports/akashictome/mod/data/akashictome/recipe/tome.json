@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "minecraft:book",
-    "#c:bookshelves"
+    "minecraft:bookshelf"
   ],
   "result": {
     "id": "akashictome:tome"

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
-    },
-    "P": {
-      "item": "modularbees:scented_plank"
-    }
+    "B": "minecraft:iron_bars",
+    "P": "modularbees:scented_plank"
   },
   "pattern": [
     "PPP",

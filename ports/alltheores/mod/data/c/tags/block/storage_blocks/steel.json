@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:steel_block",
-      "required": false
-    }
+    "alltheores:steel_block"
   ]
 }

@@ -16,4 +16,4 @@ namespaces = ["mss"]
 id = "mss"
 version = "2.2.0"
 sha512 = "1460cbb932e8f39c00bc7f980322696107c965094e00b9a05aa6b4ce6bc9babff5c3444b2135b8a6e7b88285dabbe3426cc4780fd1e3a8b64cc1b2cd8adb9dca"
-take = ["data/mss/structure", "data/mss/loot_table", "data/mss/tags/worldgen", "data/mss/trial_spawner", "assets/mss"]
+take = ["data/mss/structure", "data/mss/loot_table", "data/mss/tags/worldgen", "data/mss/trial_spawner"]

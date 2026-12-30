@@ -9,7 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "xycraft_world:glass_viewer_rgb_light_gray"
+          "name": "xycraft_world:glass_viewer_rgb_white"
         }
       ]
     }

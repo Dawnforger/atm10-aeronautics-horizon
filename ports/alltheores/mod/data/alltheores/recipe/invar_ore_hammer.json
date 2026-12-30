@@ -7,12 +7,8 @@
     "s  "
   ],
   "key": {
-    "a": {
-      "tag": "c:storage_blocks/invar"
-    },
-    "s": {
-      "item": "minecraft:stick"
-    }
+    "a": "#c:storage_blocks/invar",
+    "s": "minecraft:stick"
   },
   "result": {
     "id": "alltheores:invar_ore_hammer",

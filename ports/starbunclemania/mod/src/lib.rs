@@ -471,6 +471,11 @@ pub fn run_command(
             };
             let steps = steps.clamp(1, 100);
             let mut world = lock(&s.world);
+            if !world.machines.contains_key(&[x, y, z]) {
+                return Some(Some(Text::literal(format!(
+                    "No Starbunclemania machine tracked at ({x}, {y}, {z})."
+                ))));
+            }
             let mut events = Vec::new();
             for _ in 0..steps {
                 if let Some(ev) = world.tick_machine([x, y, z], 0, true) {
@@ -703,5 +708,94 @@ mod tests {
             cancelled: false,
         };
         assert_eq!(m.run_mod_command(&mut host, &mut event), Flow::Continue);
+    }
+
+    #[test]
+    fn commands_handle_id_args_errors_and_deny_filter() {
+        let s = State::default();
+        {
+            let mut w = lock(&s.world);
+            w.ensure([0, 100, 0], BLOCK_FLUID_JAR);
+        }
+        let mut host = FakeHost::new();
+        let src = console_src();
+
+        // rate with CommandArgumentValue::Id for optional mod fluid
+        let cmd = make_cmd(
+            &["starbunclemania", "rate"],
+            vec![(
+                "fluid",
+                CommandArgumentValue::Id(Identifier::from_parts("create", "chocolate").unwrap()),
+            )],
+        );
+        let reply = run_command(&s, &mut host, &src, &cmd).flatten().unwrap();
+        assert!(format!("{reply:?}").contains("0.5"));
+
+        // fill invalid amount & untracked pos
+        let bad_amt = make_cmd(
+            &["starbunclemania", "fill"],
+            vec![
+                ("x", CommandArgumentValue::Integer(0)),
+                ("y", CommandArgumentValue::Integer(100)),
+                ("z", CommandArgumentValue::Integer(0)),
+                ("fluid", CommandArgumentValue::String("minecraft:lava".into())),
+                ("amount", CommandArgumentValue::Integer(0)),
+            ],
+        );
+        assert!(format!("{:?}", run_command(&s, &mut host, &src, &bad_amt)).contains("positive"));
+
+        let missing = make_cmd(
+            &["starbunclemania", "tick"],
+            vec![
+                ("x", CommandArgumentValue::Integer(9)),
+                ("y", CommandArgumentValue::Integer(100)),
+                ("z", CommandArgumentValue::Integer(9)),
+                ("steps", CommandArgumentValue::Integer(1)),
+            ],
+        );
+        assert!(format!("{:?}", run_command(&s, &mut host, &src, &missing)).contains("No Starbunclemania machine"));
+
+        // toggle on non-condenser
+        let tog = make_cmd(
+            &["starbunclemania", "toggle"],
+            vec![
+                ("x", CommandArgumentValue::Integer(0)),
+                ("y", CommandArgumentValue::Integer(100)),
+                ("z", CommandArgumentValue::Integer(0)),
+            ],
+        );
+        assert!(format!("{:?}", run_command(&s, &mut host, &src, &tog)).contains("No Source Condenser"));
+
+        // invalid direction
+        let bad_dir = make_cmd(
+            &["starbunclemania", "direction"],
+            vec![("face", CommandArgumentValue::String("sideways".into()))],
+        );
+        assert!(format!("{:?}", run_command(&s, &mut host, &src, &bad_dir)).contains("Unknown direction"));
+
+        // scroll_deny
+        let deny = make_cmd(
+            &["starbunclemania", "scroll_deny"],
+            vec![("fluid", CommandArgumentValue::String("minecraft:lava".into()))],
+        );
+        let reply = run_command(&s, &mut host, &src, &deny).flatten().unwrap();
+        assert!(format!("{reply:?}").contains("Deny"));
+        assert!(format!("{reply:?}").contains("minecraft:lava"));
+    }
+
+    #[test]
+    fn machine_part_nbt_and_tick_flag_cover_all_blocks() {
+        let s = Arc::new(State::default());
+        for &bid in rules::ALL_BLOCKS {
+            let ticks = matches!(bid, BLOCK_FLUID_SOURCELINK | BLOCK_SOURCE_CONDENSER);
+            let part = MachinePart {
+                block_id: bid,
+                state: s.clone(),
+                ticks,
+            };
+            let nbt = game::machine_to_nbt(&Machine::for_block(bid).unwrap());
+            assert!(nbt.contains_key(&"kind".into()));
+            assert_eq!(part.block_entity_subscribed().len(), if ticks { 4 } else { 2 });
+        }
     }
 }

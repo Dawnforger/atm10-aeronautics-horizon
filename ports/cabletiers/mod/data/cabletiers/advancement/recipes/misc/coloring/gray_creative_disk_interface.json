@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/gray_creative_disk_interface"
+        "recipes": "cabletiers:coloring/gray_creative_disk_interface"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

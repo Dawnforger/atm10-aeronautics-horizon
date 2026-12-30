@@ -168,6 +168,63 @@ mod tests {
         assert_eq!(rules::breeding_shiny_chance(false, true, false), 0.5);
         assert_eq!(rules::breeding_shiny_chance(true, true, false), 1.0);
         assert_eq!(rules::breeding_shiny_chance(true, true, true), 0.0);
+
+        // Full breeding chance also applies base spawn chance when neither parent is shiny.
+        assert_eq!(
+            rules::effective_breeding_shiny_chance(false, false, false, 0.002),
+            0.002
+        );
+        assert_eq!(
+            rules::effective_breeding_shiny_chance(true, false, false, 0.002),
+            0.5
+        );
+        assert_eq!(
+            rules::effective_breeding_shiny_chance(true, true, false, 0.002),
+            1.0
+        );
+        assert_eq!(
+            rules::effective_breeding_shiny_chance(false, false, true, 1.0),
+            0.0
+        );
+        assert_eq!(
+            rules::effective_breeding_shiny_chance(false, false, false, f64::NAN),
+            0.0
+        );
+    }
+
+    #[test]
+    fn join_and_finalize_routing_prevents_double_roll() {
+        assert!(rules::should_skip_finalize_spawn("minecraft:ender_dragon"));
+        assert!(rules::should_skip_finalize_spawn("ender_dragon"));
+        assert!(!rules::should_skip_finalize_spawn("minecraft:pig"));
+        assert!(!rules::should_skip_finalize_spawn("minecraft:armor_stand"));
+
+        assert!(rules::should_roll_on_join("minecraft:ender_dragon"));
+        assert!(rules::should_roll_on_join("minecraft:armor_stand"));
+        assert!(rules::should_roll_on_join("armor_stand"));
+        assert!(!rules::should_roll_on_join("minecraft:cow"));
+    }
+
+    #[test]
+    fn conversion_name_updates_only_unnamed_or_auto_shiny_names() {
+        assert!(rules::should_update_shiny_name(None));
+        assert!(rules::should_update_shiny_name(Some("Shiny Zombie")));
+        assert!(rules::should_update_shiny_name(Some("Shiny Villager")));
+        assert!(!rules::should_update_shiny_name(Some("Bob")));
+        assert!(!rules::should_update_shiny_name(Some("Mr. Pig")));
+    }
+
+    #[test]
+    fn canonical_entity_id_handles_case_and_missing_namespace() {
+        assert_eq!(rules::canonical_entity_id("Pig"), "minecraft:pig");
+        assert_eq!(
+            rules::canonical_entity_id("Minecraft:Ender_Dragon"),
+            "minecraft:ender_dragon"
+        );
+        assert_eq!(rules::canonical_entity_id("shiny:shiny_cow"), "shiny:shiny_cow");
+        assert!(!rules::is_shiny_eligible("minecraft:boat"));
+        assert!(!rules::is_shiny_eligible("minecraft:player"));
+        assert!(!rules::is_shiny_eligible("shiny:shiny_killer_bunny"));
     }
 
     #[test]

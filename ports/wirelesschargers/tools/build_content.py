@@ -242,7 +242,7 @@ def main() -> None:
         # 2. Clean-room 26.4.1 recipe (using vanilla items for standalone compatibility)
         write_json(MOD_DIR / "data" / NS / "recipe" / f"{name}.json", spec["recipe"])
 
-        # 3. Clean-room 26.4.1 block loot table (`condition: {type: ...}`)
+        # 3. Clean-room 26.4.1 block loot table (`condition: {type: ...}` + `modifier: copy_components`)
         write_json(
             MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{name}.json",
             {
@@ -251,7 +251,17 @@ def main() -> None:
                     {
                         "rolls": 1,
                         "condition": {"type": "minecraft:survives_explosion"},
-                        "entries": [{"type": "minecraft:item", "name": block_id}],
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "modifier": {
+                                    "type": "minecraft:copy_components",
+                                    "include": ["minecraft:custom_data"],
+                                    "source": "block_entity",
+                                },
+                                "name": block_id,
+                            }
+                        ],
                     }
                 ],
                 "random_sequence": f"{NS}:blocks/{name}",
@@ -375,10 +385,38 @@ def main() -> None:
         },
     )
 
+    # 7b. Clean-room 26.4.1 recipe unlock advancements (matching upstream recipes/misc/*)
+    recipe_triggers = [
+        ("basic_wireless_block_charger", "minecraft:ender_pearl"),
+        ("basic_wireless_player_charger", "minecraft:ender_pearl"),
+        ("advanced_wireless_block_charger", f"{NS}:basic_wireless_block_charger"),
+        ("advanced_wireless_player_charger", f"{NS}:basic_wireless_player_charger"),
+    ]
+    for name, trigger_item in recipe_triggers:
+        recipe_id = f"{NS}:{name}"
+        write_json(
+            MOD_DIR / "data" / NS / "advancement" / "recipes" / "misc" / f"{name}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": {
+                    "has_the_recipe": {
+                        "trigger": "minecraft:recipe_unlocked",
+                        "conditions": {"recipes": recipe_id},
+                    },
+                    "recipe_condition": {
+                        "trigger": "minecraft:inventory_changed",
+                        "conditions": {"items": [{"items": trigger_item}]},
+                    },
+                },
+                "requirements": [["has_the_recipe", "recipe_condition"]],
+                "rewards": {"recipes": [recipe_id]},
+            },
+        )
+
     # 8. Clean-room en_us.json
     write_json(MOD_DIR / "assets" / NS / "lang" / "en_us.json", lang)
 
-    print(f"[CLEAN-ROOM ARR] Generated {len(CHARGERS)} blocks/items, 4 recipes, 4 loot tables, 3 advancements, 2 tags, 12 procedural PNG textures.")
+    print(f"[CLEAN-ROOM ARR] Generated {len(CHARGERS)} blocks/items, 4 recipes, 4 loot tables, 7 advancements, 2 tags, 12 procedural PNG textures.")
 
 
 if __name__ == "__main__":

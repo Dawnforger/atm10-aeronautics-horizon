@@ -1,0 +1,16 @@
+{
+  "port_id": "functionalstoragecreateaero",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Horizon 0342a42 Create MountedItemStorageType / MountedFluidStorageType runtime registry for cross-mod contraption mounting",
+    "No Horizon 0342a42 Sable SubLevel / SubLevelAssemblyHelper / BlockSubLevelAssemblyListener runtime APIs for sublevel link restoration or sublevel block-entity lookup",
+    "No Horizon 0342a42 Titanium BasicBlock / RenderHighlightEvent Mixin targets; block_highlight hook tracks targeted drawers without rendering custom per-slot sublevel wireframes",
+    "Upstream FunctionalStorage drawer blocks/block entities (Drawer, ItemControllableDrawerTile, FluidDrawerTile, StorageControllerTile) are external parent-mod types; pure-Rust rules mirror exact bytecode storage/hit/assembly semantics until parent ports expose Horizon APIs"
+  ],
+  "notes": "Verified live on Horizon 0342a42: 21/21 headless steps pass (log_errors=[], 1 pack file \u2014 44-entry relocation_not_supported.json remove tag loaded cleanly), covering all 6 commands (status, list, check oak_4/ender_drawer/fluid_2/chest, sim_slot, sim_fluid two-pass tank0=4000 tank1=0, hit slot=0 and miss slot=-1). PERMISSIVE_EXTRACT with NOTICE bundled at zip root. 14/14 logic + 7/7 FakeHost SDK tests, 7 bytecode storage/fluid parity fixes. texture_audit ok=True (0 declared blocks, arr=0); visual check n/a (0 declared blocks)."
+}

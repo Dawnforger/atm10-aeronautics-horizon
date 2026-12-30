@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/black_concrete_8x"
+        "recipes": [
+          "allthecompressed:compress/black_concrete_8x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

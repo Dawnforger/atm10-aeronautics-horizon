@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "mahoutsukai:attuner",
-    "minecraft:diamond"
+    "minecraft:diamond_block"
   ],
   "result": {
     "id": "mahoutsukai:attuned_diamond"

@@ -152,9 +152,21 @@ impl BlockPart for LightPart {
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
         let key = (game::dim_key(event.click.dimension), event.click.pos);
+        let existing_forced =
+            game::get_block_prop(host, event.click.dimension, event.click.pos, "forced_on")
+                .map(|v| v == "true");
+        let existing_power =
+            game::get_block_prop(host, event.click.dimension, event.click.pos, "power")
+                .map(|v| rules::parse_power_prop(&v));
         let (forced, light) = {
             let mut map = game::lock(&self.state.lights);
             let entry = map.entry(key).or_default();
+            if let Some(f) = existing_forced {
+                entry.forced_on = f;
+            }
+            if let Some(p) = existing_power {
+                entry.set_power(p);
+            }
             let forced = entry.toggle_forced_on();
             (forced, entry.effective_light_level())
         };
@@ -192,9 +204,16 @@ impl BlockPart for LightPart {
             return None;
         }
         let key = (game::dim_key(event.click.dimension), event.click.pos);
+        let existing_cage =
+            game::get_block_prop(host, event.click.dimension, event.click.pos, "cage")
+                .map(|v| v == "true");
         let caged = {
             let mut map = game::lock(&self.state.lights);
-            map.entry(key).or_default().toggle_cage()
+            let entry = map.entry(key).or_default();
+            if let Some(c) = existing_cage {
+                entry.caged = c;
+            }
+            entry.toggle_cage()
         };
         let _ = game::set_block_prop(
             host,
@@ -212,7 +231,12 @@ impl BlockPart for LightPart {
         Some(InteractionResult::Success)
     }
 
-    fn light_emission(&self, _host: &dyn Host, event: &mut LightEmissionEvent) -> Option<u8> {
+    fn light_emission(&self, host: &dyn Host, event: &mut LightEmissionEvent) -> Option<u8> {
+        if let Some(state_str) = host.block_state_string(event.state) {
+            if let Some(level) = rules::effective_light_from_state_str(&state_str) {
+                return Some(level);
+            }
+        }
         let key = (game::dim_key(event.dimension), [event.pos.x, event.pos.y, event.pos.z]);
         let map = game::lock(&self.state.lights);
         map.get(&key).map(|l| l.effective_light_level())
@@ -333,20 +357,39 @@ impl BlockPart for ChairPart {
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
         let key = (game::dim_key(event.click.dimension), event.click.pos);
+        let existing_flat = game::get_block_prop(
+            host,
+            event.click.dimension,
+            event.click.pos,
+            "forced_back_flat",
+        )
+        .map(|v| v == "true");
         let flat = {
             let mut map = game::lock(&self.state.chairs);
             let chair = map
                 .entry(key)
                 .or_insert_with(|| ChairState::new(Facing::North));
+            if let Some(f) = existing_flat {
+                chair.forced_back_flat = f;
+            }
             chair.toggle_forced_back_flat()
         };
+        let val = if flat { "true" } else { "false" };
         let _ = game::set_block_prop(
             host,
             event.click.dimension,
             event.click.pos,
             &self.block_id,
             "forced_back_flat",
-            if flat { "true" } else { "false" },
+            val,
+        );
+        let _ = game::set_block_prop(
+            host,
+            event.click.dimension,
+            event.click.pos,
+            &self.block_id,
+            "back_flat",
+            val,
         );
         game::tell(
             host,
@@ -487,6 +530,68 @@ mod tests {
         };
         mod_inst.register_commands(&mut host, &mut event);
         assert_eq!(commands.len(), COMMANDS.len());
+        // Verify every placeholder uses `<name:kind>` format.
+        for usage in COMMANDS {
+            for tok in usage.split_whitespace() {
+                if tok.starts_with('<') {
+                    assert!(tok.ends_with('>'), "unclosed placeholder in {usage}");
+                    assert!(tok.contains(':'), "placeholder missing :kind in {usage}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn command_handlers_clamp_negative_and_report_unknown() {
+        let state = State::default();
+        let fw = execute_command(&state, &["bitsnbobs", "flywheel"], &[("mass", -5.0), ("rpm", -10.0)]).unwrap();
+        assert!(fw.contains("0 cg·m²"));
+        assert!(fw.contains("rpm=0.0"));
+
+        let cost = execute_command(&state, &["bitsnbobs", "chain_cost"], &[("length", -20.0)]).unwrap();
+        assert!(cost.contains("length=0.00"));
+        assert!(cost.contains("=> 1 chain(s)"));
+
+        let unk = execute_command(&state, &["bitsnbobs", "bogus"], &[]).unwrap();
+        assert!(unk.contains("unknown subcommand 'bogus'"));
+    }
+
+    #[test]
+    fn run_command_parses_typed_arguments() {
+        let state = State::default();
+        let dim = DimensionKey::OVERWORLD;
+        let inv = CommandInvocation::new(
+            vec!["bitsnbobs".to_string(), "flywheel".to_string()],
+            vec![
+                CommandArgument::new("mass".to_string(), CommandArgumentValue::Integer(10)),
+                CommandArgument::new("rpm".to_string(), CommandArgumentValue::Number(64.0)),
+            ],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let out = run_command(&state, &inv).unwrap();
+        assert!(out.contains("transfer_cap=50.0 SU/t"));
+
+        let inv_cost = CommandInvocation::new(
+            vec!["bitsnbobs".to_string(), "chain_cost".to_string()],
+            vec![CommandArgument::new("length".to_string(), CommandArgumentValue::Long(25))],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let out_cost = run_command(&state, &inv_cost).unwrap();
+        assert!(out_cost.contains("=> 5 chain(s)"));
+    }
+
+    #[test]
+    fn light_and_chair_state_helpers_preserve_properties() {
+        let bulb = "bits_n_bobs:lightbulb[cage=false,facing=up,forced_on=false,power=7]";
+        let forced = rules::replace_block_state_prop(bulb, "forced_on", "true").unwrap();
+        assert_eq!(
+            forced,
+            "bits_n_bobs:lightbulb[cage=false,facing=up,forced_on=true,power=7]"
+        );
+        assert_eq!(rules::effective_light_from_state_str(bulb), Some(7));
+        assert_eq!(rules::effective_light_from_state_str(&forced), Some(15));
     }
 
     #[test]

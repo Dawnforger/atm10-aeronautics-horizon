@@ -1,0 +1,19 @@
+{
+  "port_id": "modularbees",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom container GUIs (MBModularBeehiveGui, MBModularCentrifugeGui, overclocker/treater/feeder/gearbox/heater/extractor screens) and BlockEntity capability transfer hatches are not yet wired.",
+    "Live ProductiveBees entity/bee NBT integration (BeeDataMixin, gene sampling, alveary flower lookup, comb centrifuge recipe resolution) awaits the productivebees Horizon port.",
+    "WorldMachines runtime state is held in memory and not yet persisted to world SavedData / BlockEntity NBT across restarts.",
+    "Custom NeoForge model loader modularbees:connect_model is converted to standard minecraft:block/cube and cube_bottom_top models without dynamic connected-texture borders.",
+    "dragon_breath fluid is declared as an invisible water-template block plus bucket item without custom flowing fluid physics/rendering.",
+    "Optional cross-mod integrations (AE2 ME hatch recipes, Patchouli guide book, CC:Tweaked peripheral, KubeJS recipe schemas, Mekanism Cardboard Box mixin) are omitted; 16 recipes and 12 advancements referencing productivebees/productivelib are gated in mod/src/optional_data.rs via Hooks::data_pack_files.",
+    "Potion ingredients using neoforge:components in royal_treat, ender_treat, and soul_treat recipes are simplified to plain minecraft:potion."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (LGPL-3.0, NOTICE bundled). Verified dist/modularbees.hmod (157,318 B, 272 entries, SHA-256 08839f3d780f7e933c93de17906df6a34435593d367780e248d0164535eec10b, 22 declared blocks, 9 standalone items / 30 item forms, texture_audit 100% ok=True arr=0, STATIC_OK #267 after #263 gating fix). Live wave_verify.py passed 36/36 steps in 8.09s with 0 log_errors: status, config, electrodes (Netherite x5.0), treater foods (soul_treat), 6 gives, setblock beehive/centrifuge (unformed checks), 3/3 loot give mine + assert_inventory min=1 (modular_beehive_core, scented_plank, bee_extractor). Visual check PASS 22/22 across modularbees_blocks.png (12/12) and modularbees_extra.png (10/10), 0 texture warnings."
+}

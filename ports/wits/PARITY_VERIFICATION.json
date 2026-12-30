@@ -1,0 +1,14 @@
+{
+  "port_id": "wits",
+  "verdict": "APPROVED",
+  "parity_pct": 98,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "LevelRef::structures_at does not load unloaded chunks or build missing structure starts on demand (returns None); Wits reports an honest mod_command_fail message.",
+    "Jar-root banner wits_logo_wide.png is not bundled under mod/assets/wits/ (no in-game asset lookup)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (8bf6da87a6fc...7ba1) and dist/wits.hmod (19,581 B, 8 entries, PERMISSIVE_EXTRACT MIT, wits_logo.png, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 13/13 logic + 16/16 FakeHost tests. wave_verify.py passed 6/6 steps (2.41s, 0 log errors): wits, witsop overworld 0 64 0, witsop overworld ~ ~ ~, and execute in minecraft:overworld run wits all verified live. Honest parity graded 98%. visual: n/a (0 declared blocks)."
+}

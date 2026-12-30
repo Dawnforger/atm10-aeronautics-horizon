@@ -3,20 +3,20 @@
   "pkg_id": "draconicevolution",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 38.0,
-  "tests_summary": "logic: 9/9 passed; FakeHost SDK: 7/7 passed; build_content: 51 blocks + 133 items (0 upstream assets copied); cargo-horizon-mod build+check: OK (140863 bytes, portable, jar sha512 verified)",
+  "status": "approved",
+  "parity_pct": 42,
+  "tests_summary": "9/9 logic + 7/7 FakeHost SDK tests; 133/133 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[]); tex=100% ok=True furn=0 ldr=0 arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/draconicevolution.hmod",
   "gaps": [
     "Custom GUIs/menus for machines, cores, reactor, chest, flow gates, dislocator, and modular item grid are not implemented (status/control via right-click chat and commands).",
     "In-world multiblock scanning and formation (Energy Core sphere, Reactor stabilizer/injector ring, Fusion injector item consumption/output, Portal frame activation) are not yet wired to chunk blocks.",
-    "Custom GLSL shaders (50), animated 3D item/tile renderers (82 classes), and custom particle classes (34) are not ported; ARR assets are wired via client-only [[jar]].",
+    "Custom GLSL shaders (50), animated 3D item/tile renderers (82 classes), and custom particle classes (34) are not ported; 46 upstream codechickenlib:class item models and 18 dummy BER blockstates are replaced with clean-room JSON models/overrides over [[jar]] textures.",
     "Chaos Island / End Comet worldgen (Mixin-based EndIslandDensityFunctionMixin / TheEndBiomeSourceMixin) and full multi-phase DraconicGuardianEntity AI are not ported.",
     "Live modular armor/tool effects (creative/elytra flight, shield interception, AOE mining, tree harvest, projectile modifiers, magnet, auto-feed) and Curios slots (no Curios API in Horizon 0342a42) are not ported.",
-    "Shaped/shapeless/smelting recipes (140), loot tables (51), worldgen JSONs (10), damage types (14), and Reaper enchantment (1) are not copied from the ARR source jar (client-only [[jar]] covers assets/ only).",
+    "Upstream shaped/shapeless/smelting recipes (140), worldgen JSONs (10), damage types (14), and Reaper enchantment (1) are not copied from the ARR source jar (51 clean-room block loot tables and 2 pickaxe/diamond block tags are generated; chaos_crystal shards drop via loot_drops hook).",
     "ComputerCraft peripheral integration is not ported (optional dependency).",
     "Persistent world save/load (NBT/attachments) for reactor, energy cores, crystal network, dislocator waypoints, and active fusion jobs is not yet implemented.",
-    "Live headless test awaits wave-level orchestrator native-build (do not run horizon-launcher native-build per-port)."
+    "Updated idempotent tests/headless_spec.json (132/132 steps passed live; 18 benign pre-[[jar]] missing-texture log lines confirmed loaded as 1323->1341 GPU atlas layers after [[jar]] mount, visual_block_check 12/12 spotless) awaits verifier wave_verify.py re-run."
   ]
 }

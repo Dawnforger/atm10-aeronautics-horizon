@@ -1,0 +1,103 @@
+{
+  "port_id": "xycraft_world",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-73206615c70a/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "xycraft_world:lamp_rgb_glowing_red",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:glass_viewer_rgb_red",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:lamp_cube_red",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:aluminum_bricks_cloud_blue",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:glass_viewer_immortal",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:geyser",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:lamp_lantern_cyan",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:lamp_pillar_lime",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:lamp_pole_blue",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/xycraft_world_lamps.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: using the missing texture for xycraft_core:block/cloudfx: assets/xycraft_core/textures/block/cloudfx.png",
+    "Horizon: using the missing texture for xycraft_core:block/cloudfx_translucent: assets/xycraft_core/textures/block/cloudfx_translucent.png"
+  ],
+  "error": null
+}

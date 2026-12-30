@@ -31,9 +31,7 @@ MOD_DIR = PORT_DIR / "mod"
 
 TAKE_PREFIXES = [
     "assets/mcwwindows",
-    "data/mcwwindows/loot_table",
     "data/mcwwindows/tags",
-    "data/mcwwindows/advancement",
     "data/minecraft/tags",
 ]
 
@@ -305,17 +303,40 @@ def build_block_decl(bid: str, cls: str, props: dict, is_fuel: bool) -> dict:
             "west": [px(7, 0, 0, 9, 16, 16)],
         },
     }
+    axis_window_collision = {
+        "properties": ["facing", "windowstate"],
+        "values": {
+            "north,closed": [px(0, 0, 7, 16, 16, 9)],
+            "north,locked": [px(0, 0, 7, 16, 16, 9)],
+            "north,open_left": [],
+            "north,open_right": [],
+            "south,closed": [px(0, 0, 7, 16, 16, 9)],
+            "south,locked": [px(0, 0, 7, 16, 16, 9)],
+            "south,open_left": [],
+            "south,open_right": [],
+            "east,closed": [px(7, 0, 0, 9, 16, 16)],
+            "east,locked": [px(7, 0, 0, 9, 16, 16)],
+            "east,open_left": [],
+            "east,open_right": [],
+            "west,closed": [px(7, 0, 0, 9, 16, 16)],
+            "west,locked": [px(7, 0, 0, 9, 16, 16)],
+            "west,open_left": [],
+            "west,open_right": [],
+        },
+    }
 
     if cls == "WindowBarred":
         template = "minecraft:glass"
         state_props = {"facing": facing4, "windowstate": win_state}
         default_state = {"facing": "north", "windowstate": "closed"}
         shapes = axis_window_shapes
+        collision_shapes = axis_window_collision
     elif cls == "Window":
         template = "minecraft:glass"
         state_props = {"facing": facing4, "part": ext_part4, "windowstate": win_state}
         default_state = {"facing": "north", "part": "base", "windowstate": "closed"}
         shapes = axis_window_shapes
+        collision_shapes = axis_window_collision
     elif cls == "ConnectedWindow":
         template = "minecraft:glass"
         state_props = {"facing": facing2, "part": conn_part16}
@@ -330,7 +351,7 @@ def build_block_decl(bid: str, cls: str, props: dict, is_fuel: bool) -> dict:
     elif cls == "Blinds":
         template = "minecraft:oak_planks"
         state_props = {"facing": facing4, "part": blinds_part, "blindsstate": blinds_state}
-        default_state = {"facing": "north", "part": "top", "blindsstate": "open"}
+        default_state = {"facing": "north", "part": "bottom", "blindsstate": "open"}
         shapes = {
             "properties": ["facing"],
             "values": {
@@ -400,7 +421,15 @@ def build_block_decl(bid: str, cls: str, props: dict, is_fuel: bool) -> dict:
         template = "minecraft:stone"
         state_props = {"facing": facing4, "part": win_part4, "open": {"type": "boolean"}}
         default_state = {"facing": "north", "part": "base", "open": "false"}
-        shapes = axis_window_shapes
+        shapes = {
+            "properties": ["facing"],
+            "values": {
+                "north": [px(0, 0, 3, 16, 16, 13)],
+                "south": [px(0, 0, 3, 16, 16, 13)],
+                "east": [px(3, 0, 0, 13, 16, 16)],
+                "west": [px(3, 0, 0, 13, 16, 16)],
+            },
+        }
     elif cls == "MosaicBlock":
         dye = bid.removesuffix("_mosaic_glass")
         template = DYE_TO_GLASS.get(dye, "minecraft:white_stained_glass")
@@ -430,9 +459,9 @@ def build_block_decl(bid: str, cls: str, props: dict, is_fuel: bool) -> dict:
         shapes = {
             "properties": ["facing"],
             "values": {
-                "north": [px(0, 12, 0, 16, 16, 7)],
+                "north": [px(0, 12, 0, 7, 16, 16)],
+                "east": [px(0, 12, 0, 16, 16, 7)],
                 "south": [px(9, 12, 0, 16, 16, 16)],
-                "east": [px(0, 12, 0, 7, 16, 16)],
                 "west": [px(0, 12, 9, 16, 16, 16)],
             },
         }
@@ -482,6 +511,62 @@ def convert_recipe(obj: dict) -> dict:
         out["key"] = {k: convert_ingredient(v) for k, v in out["key"].items()}
     if "ingredients" in out and isinstance(out["ingredients"], list):
         out["ingredients"] = [convert_ingredient(v) for v in out["ingredients"]]
+    return out
+
+
+def convert_loot_table_26(obj: dict) -> dict:
+    """Convert 1.21.1 block loot tables to Horizon 26.4.1 schema.
+
+    Converts silk-touch pools (`bonus_rolls`, float `rolls`, plural
+    `conditions: [match_tool]`) to `condition: "minecraft:tool/can_silk_touch"`
+    with integer `rolls`.
+    """
+    out = {"type": obj.get("type", "minecraft:block"), "pools": []}
+    for pool in obj.get("pools", []):
+        p: dict = {
+            "rolls": int(pool.get("rolls", 1)),
+            "entries": pool.get("entries", []),
+        }
+        conds = pool.get("conditions", [])
+        if len(conds) == 1 and conds[0].get("condition") == "minecraft:match_tool":
+            pred = conds[0].get("predicate", {})
+            enchs = pred.get("enchantments", [])
+            if any(e.get("enchantment") == "minecraft:silk_touch" for e in enchs):
+                p["condition"] = "minecraft:tool/can_silk_touch"
+        elif "condition" in pool:
+            p["condition"] = pool["condition"]
+        out["pools"].append(p)
+    return out
+
+
+def convert_advancement_26(obj: dict) -> dict:
+    """Convert 1.21.1 recipe advancements to Horizon 26.4.1 schema.
+
+    - `inventory_changed`: flatten single-element `items: ["minecraft:x"]` -> `"minecraft:x"`
+    - `recipe_unlocked`: rename singular `"recipe"` -> plural `"recipes"`
+    """
+    out = dict(obj)
+    new_criteria = {}
+    for cname, cval in obj.get("criteria", {}).items():
+        c = dict(cval)
+        conds = dict(c.get("conditions", {}))
+        trig = c.get("trigger", "")
+        if trig == "minecraft:inventory_changed" and "items" in conds:
+            new_items = []
+            for entry in conds["items"]:
+                if isinstance(entry, dict) and isinstance(entry.get("items"), list):
+                    e = dict(entry)
+                    if len(e["items"]) == 1:
+                        e["items"] = e["items"][0]
+                    new_items.append(e)
+                else:
+                    new_items.append(entry)
+            conds["items"] = new_items
+        elif trig == "minecraft:recipe_unlocked" and "recipe" in conds:
+            conds["recipes"] = conds.pop("recipe")
+        c["conditions"] = conds
+        new_criteria[cname] = c
+    out["criteria"] = new_criteria
     return out
 
 
@@ -579,6 +664,8 @@ def main() -> None:
     for rel in (
         "data/mcwwindows/horizon",
         "data/mcwwindows/recipe",
+        "data/mcwwindows/loot_table",
+        "data/mcwwindows/advancement",
         "assets/mcwwindows/items",
     ):
         target = MOD_DIR / rel
@@ -619,8 +706,11 @@ def main() -> None:
         },
     )
 
-    # 4. Convert all recipes to Horizon 26.4.1 flat string ingredient format
+    # 4. Convert all recipes, loot tables, and advancements to Horizon 26.4.1 schema
     recipe_count = 0
+    loot_count = 0
+    silk_loot_count = 0
+    adv_count = 0
     with zipfile.ZipFile(JAR_PATH) as z:
         for name in sorted(z.namelist()):
             if name.startswith("data/mcwwindows/recipe/") and name.endswith(".json"):
@@ -628,6 +718,18 @@ def main() -> None:
                 conv = convert_recipe(obj)
                 cc.write_json(MOD_DIR / name, conv)
                 recipe_count += 1
+            elif name.startswith("data/mcwwindows/loot_table/") and name.endswith(".json"):
+                obj = json.loads(z.read(name).decode("utf-8"))
+                conv = convert_loot_table_26(obj)
+                if any(p.get("condition") == "minecraft:tool/can_silk_touch" for p in conv.get("pools", [])):
+                    silk_loot_count += 1
+                cc.write_json(MOD_DIR / name, conv)
+                loot_count += 1
+            elif name.startswith("data/mcwwindows/advancement/") and name.endswith(".json"):
+                obj = json.loads(z.read(name).decode("utf-8"))
+                conv = convert_advancement_26(obj)
+                cc.write_json(MOD_DIR / name, conv)
+                adv_count += 1
 
     # 5. Generate pure-Rust catalog
     write_rust_catalog(catalog_blocks, standalone_items)
@@ -638,13 +740,12 @@ def main() -> None:
         cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
         print(f"[ARR_USE_JAR] Wired [[jar]] with take={TAKE_PREFIXES}")
     else:
-        # Ensure jar is staged in default game home without duplicating manifest entry
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-        print("[ARR_USE_JAR] Verified existing [[jar]] entry & staged jar")
+        print("[ARR_USE_JAR] Verified existing [[jar]] entry")
 
     print(
         f"DONE: {len(catalog_blocks)} blocks, {len(standalone_items)} items, "
-        f"{recipe_count} recipes (26.4.1), {len(catalog_blocks) + len(standalone_items)} item defs"
+        f"{recipe_count} recipes, {loot_count} loot_tables ({silk_loot_count} silk_touch), "
+        f"{adv_count} advancements (all 26.4.1), {len(catalog_blocks) + len(standalone_items)} item defs"
     )
 
 

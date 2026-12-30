@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:raw_materials/osmium"
-  },
+  "ingredient": "#c:raw_materials/osmium",
   "result": {
     "id": "alltheores:osmium_ingot",
     "count": 1

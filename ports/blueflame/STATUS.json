@@ -4,12 +4,12 @@
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
   "status": "verified",
-  "parity_pct": 82,
-  "tests_summary": "11 logic + 12 FakeHost SDK passed; build_content OK (0 copied files); hmod check OK (26565 bytes, portable)",
+  "parity_pct": 90,
+  "tests_summary": "11 logic + 16 FakeHost SDK passed (0 warnings); build_content OK (0 copied files); hmod check OK (32719 bytes, portable); wave_verify.py 22/22 passed (8.67s, 0 log errors, strict raw assertions + live soul_fire husk)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/blueflame.hmod",
   "gaps": [
     "MixinEntityRenderDispatcher: Horizon 0342a42 has no hook to suppress or swap EntityRenderDispatcher's burning-entity orange fire billboard sprites (block/fire_0, block/fire_1 -> block/soul_fire_0, block/soul_fire_1); render_living_pre keeps vanilla flames. Workaround: client emits rate-limited minecraft:soul_fire_flame cue particles around blue-burning entities.",
-    "BlueFlameHandler persistence: Horizon 0342a42 exposes player persistent_data reads and block/chunk/level attachments, but no generic serializable NeoForge entity attachment write API for arbitrary non-player entities; non-player blue-flame state is tracked in memory while loaded and cleared on entity_leave_level."
+    "Non-player attachment fallback: blueflame:blue_flame_handler persists via AttachmentType<bool> (NBT key isOnFire) on supported holders (players and entities), falling back to in-memory tracking only when Horizon returns UnsupportedHolder/HolderBusy/MissingHolder."
   ]
 }

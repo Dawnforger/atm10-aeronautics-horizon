@@ -295,7 +295,7 @@ impl Hooks for Mffs {
         if matrices.is_empty() {
             return;
         }
-        let players: Vec<(u128, bool, bool, [i32; 3], String)> = host
+        let players: Vec<(u128, bool, [i32; 3], String)> = host
             .players()
             .server_players()
             .into_iter()
@@ -307,38 +307,37 @@ impl Hooks for Mffs {
                     pos_f[2].floor() as i32,
                 ];
                 let creative = p.is_creative(&*host) == Some(true);
-                let is_op = p.permission_level(&*host).unwrap_or(0) >= 2;
                 let dim = host.dimension().to_string();
-                Some((p.uuid(), creative, is_op, pos, dim))
+                Some((p.uuid(), creative, pos, dim))
             })
             .collect();
         let cfg = lock(&self.s.grid).config.clone();
         for (dim, mpos, istate) in matrices {
-            for (uuid, creative, is_op, ppos, pdim) in &players {
+            for (uuid, creative, ppos, pdim) in &players {
                 if pdim != &dim {
                     continue;
                 }
-                let bypass_def = !machines::check_player_permission(
+                let bypass_def = machines::check_player_permission(
                     &self.s,
                     host,
                     &dim,
-                    mpos,
+                    *ppos,
                     *uuid,
                     FieldPermission::BypassDefense,
                 );
-                let bypass_conf = !machines::check_player_permission(
+                let bypass_conf = machines::check_player_permission(
                     &self.s,
                     host,
                     &dim,
-                    mpos,
+                    *ppos,
                     *uuid,
                     FieldPermission::BypassConfiscation,
                 );
                 match istate.evaluate_player(
                     mpos,
                     *ppos,
-                    *is_op || !bypass_def,
-                    *is_op || !bypass_conf,
+                    bypass_def,
+                    bypass_conf,
                     *creative,
                     &cfg,
                 ) {

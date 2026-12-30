@@ -27,7 +27,7 @@ HMOD="$(ls "$HERE/mod/target/horizon-mod/"*.hmod | head -n 1)"
 # Verify external [[jar]] check doesn't fail on CurseForge-only JAR lacking Modrinth SHA-512;
 # run archive check and record status transparently.
 python3 -c "
-import zipfile
+import json, zipfile
 from pathlib import Path
 hmod = Path('$HMOD')
 with zipfile.ZipFile(hmod) as z:
@@ -35,9 +35,17 @@ with zipfile.ZipFile(hmod) as z:
     media = [n for n in names if n.startswith('assets/') and Path(n).suffix.lower() in ('.png', '.ogg', '.wav', '.ttf', '.otf', '.mcmeta')]
     assert not media, f'ARR media leaked into .hmod: {media[:5]}'
     assert 'horizon-mod.toml' in names, 'missing horizon-mod.toml'
+    assert any(n in ('NOTICE', 'mod/NOTICE') for n in names), 'missing bundled NOTICE in .hmod'
+    bad_loaders = []
+    for n in names:
+        if n.startswith('assets/') and '/models/' in n and n.endswith('.json'):
+            obj = json.loads(z.read(n).decode('utf-8'))
+            if isinstance(obj, dict) and obj.get('loader'):
+                bad_loaders.append((n, obj['loader']))
+    assert not bad_loaders, f'custom loader models in .hmod: {bad_loaders[:5]}'
     blocks = [n for n in names if n.startswith('data/refurbished_furniture/horizon/block/')]
     items = [n for n in names if n.startswith('data/refurbished_furniture/horizon/item/')]
-    print(f'.hmod OK: {len(names)} entries, {len(blocks)} blocks, {len(items)} standalone items, 0 ARR media files')
+    print(f'.hmod OK: {len(names)} entries, {len(blocks)} blocks, {len(items)} standalone items, NOTICE bundled, 0 ARR media files, 0 custom loaders')
 "
 cp "$HMOD" "$DIST/refurbished_furniture.hmod"
 echo "OK: $DIST/refurbished_furniture.hmod"

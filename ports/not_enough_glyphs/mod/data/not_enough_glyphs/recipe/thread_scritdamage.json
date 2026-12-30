@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:golden_sword",
+    "minecraft:dragon_breath"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_scritdamage",
+    "count": 1
+  }
+}

@@ -4,11 +4,13 @@
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
   "status": "verified",
-  "parity_pct": 100,
-  "tests_summary": "8/8 logic tests, 5/5 FakeHost SDK tests, .hmod integrity audit passed, cargo-horizon-mod build+check passed (portable, 636,269 bytes)",
+  "parity_pct": 98,
+  "tests_summary": "11/11 logic tests (incl. 26.4.1 loot/advancement schema), 6/6 FakeHost SDK tests, texture_audit 100% ok=True, visual_block_check 12/12 PASS, cargo-horizon-mod build+check passed (portable, 635,237 bytes), wave_verify.py 46/46 passed (10.4s, 0 log errors, 4/4 loot drops verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/luminax.hmod",
   "gaps": [
-    "Horizon 0342a42 SDK FakeHost leaves Host::block_state_id unimplemented; unit tests inject a resolver closure while live runtime uses Host::block_state_id (to be verified in wave-level native-build + headless_spec.json)."
+    "Horizon 0342a42 SDK FakeHost leaves Host::block_state_id unimplemented; unit tests inject a resolver closure while live runtime uses Host::block_state_id (verified in headless_spec.json).",
+    "Source jar ships no LICENSE/NOTICE file (LGPL-3.0-only attribution to Satherov recorded in NOTICE and horizon-mod.toml).",
+    "Upstream LuminaxLootTableProvider uses dropSelf on slabs (drops 1 even when double; preserved verbatim)."
   ]
 }

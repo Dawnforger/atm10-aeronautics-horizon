@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "ars_polymorphia:"
+      "contains": "ars_polymorphia: selected=(default)"
     },
     {
       "action": "command",
@@ -18,7 +18,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "ars_polymorphia:"
+      "contains": "no active recipe conflicts"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia cycle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no active recipe conflict to cycle"
     },
     {
       "action": "command",
@@ -27,6 +35,14 @@
     {
       "action": "assert_message",
       "contains": "minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "selected=minecraft:oak_planks"
     },
     {
       "action": "command",
@@ -43,11 +59,24 @@
     {
       "action": "assert_message",
       "contains": "cleared"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "selected=(default)"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_polymorphia",
     "panicked at.*ars_polymorphia",
-    "refused.*ars_polymorphia"
+    "refused.*ars_polymorphia",
+    "invalid data file.*ars_polymorphia",
+    "recipes: ars_polymorphia:.*skipped:",
+    "recipes: invalid ingredient",
+    "command was left out: `ars_polymorphia",
+    "using the missing texture for ars_polymorphia:"
   ]
 }

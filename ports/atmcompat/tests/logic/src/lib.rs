@@ -243,4 +243,63 @@ mod tests {
         let specs = rules::format_specs_report();
         assert_eq!(specs.len(), 10);
     }
+
+    #[test]
+    fn display_names_match_upstream_en_us_lang() {
+        assert_eq!(CAPACITORS[0].display_name, "Modial Capacitor");
+        assert_eq!(CAPACITORS[1].display_name, "Vibranic Capacitor");
+        assert_eq!(CAPACITORS[2].display_name, "Unobtained Capacitor");
+        assert_eq!(GRINDING_BALLS[0].display_name, "Modium Grinding Ball");
+        assert_eq!(GRINDING_BALLS[1].display_name, "Vibranium Grinding Ball");
+        assert_eq!(GRINDING_BALLS[2].display_name, "Unobtainium Grinding Ball");
+    }
+
+    #[test]
+    fn all_ids_namespaced_and_valid_and_clamping_extremes() {
+        assert!(rules::is_valid_id(SOURCE_JAR_BLOCK));
+        assert!(SOURCE_JAR_BLOCK.starts_with("atmcompat:"));
+        assert!(SOURCE_JAR_LEGACY_ID.starts_with("allthemodium:"));
+        for c in &CAPACITORS {
+            assert!(rules::is_valid_id(c.id));
+            assert!(c.id.starts_with("atmcompat:"));
+            assert!(c.legacy_id.starts_with("allthemodium:"));
+        }
+        for g in &GRINDING_BALLS {
+            assert!(rules::is_valid_id(g.id));
+            assert!(g.id.starts_with("atmcompat:"));
+            assert!(g.legacy_id.starts_with("allthemodium:"));
+        }
+        for k in &CONDUITS {
+            assert!(rules::is_valid_id(k.id));
+            assert!(k.id.starts_with("atmcompat:"));
+            assert!(k.legacy_id.starts_with("allthemodium:"));
+        }
+
+        let mut jar = SourceJarState::new();
+        assert_eq!(jar.apply_delta(0), 0);
+        assert_eq!(jar.apply_delta(i32::MAX), SOURCE_JAR_CAPACITY);
+        assert_eq!(jar.apply_delta(i32::MIN), -SOURCE_JAR_CAPACITY);
+        assert!(jar.is_empty());
+
+        let mut prev_cmp = 0;
+        let mut prev_fill = 0;
+        for step in (0..=SOURCE_JAR_CAPACITY).step_by(5_000) {
+            let s = SourceJarState::from_amount(step);
+            assert!(s.comparator_signal() >= prev_cmp);
+            assert!(s.fill_level() >= prev_fill);
+            prev_cmp = s.comparator_signal();
+            prev_fill = s.fill_level();
+        }
+        assert_eq!(prev_cmp, 15);
+        assert_eq!(prev_fill, 11);
+    }
+
+    #[test]
+    fn grinding_ball_chance_clamps_to_unit_interval() {
+        let uno = &GRINDING_BALLS[2];
+        assert_eq!(uno.adjusted_output_chance(0.9), 1.0);
+        assert_eq!(uno.adjusted_output_chance(-0.5), 0.0);
+        assert_eq!(uno.adjusted_bonus_chance(0.9), 1.0);
+        assert_eq!(uno.adjusted_bonus_chance(-0.1), 0.0);
+    }
 }

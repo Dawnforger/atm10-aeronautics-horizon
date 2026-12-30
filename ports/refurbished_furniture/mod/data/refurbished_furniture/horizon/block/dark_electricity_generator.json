@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:furnace",
+  "template": "minecraft:iron_block",
   "item": true,
   "properties": {
     "hardness": 3.5,
@@ -8,5 +8,32 @@
     "requires_tool": true,
     "occludes": false,
     "light": 0
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    "powered": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "powered": "false"
+  },
+  "state_light": {
+    "properties": [
+      "powered"
+    ],
+    "values": {
+      "false": 0,
+      "true": 4
+    }
   }
 }

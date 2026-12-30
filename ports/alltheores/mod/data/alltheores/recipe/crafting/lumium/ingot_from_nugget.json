@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/lumium"
-    }
+    "a": "#c:nuggets/lumium"
   },
   "result": {
     "id": "alltheores:lumium_ingot",

@@ -1,6 +1,6 @@
 {
   "mod_id": "ftbultimine",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-21a972f86dc7/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='FTB Ultimine:' matched=True seen=['FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='FTB Ultimine:' matched=True seen=['FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
     },
     {
       "step": "2:command",
@@ -28,7 +28,7 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='max_blocks=64' matched=True seen=['[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, prevent_break=0, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='max_blocks=64' matched=True seen=['FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
     },
     {
       "step": "4:command",
@@ -38,7 +38,7 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='max_blocks set to 32' matched=True seen=['FTB Ultimine max_blocks set to 32', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, prevent_break=0, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='cancel_on_fail=false' matched=True seen=['FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
     },
     {
       "step": "6:command",
@@ -48,10 +48,80 @@
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='max_blocks=32' matched=True seen=['FTB Ultimine max_blocks set to 32', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, prevent_break=0, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='render_outline=true' matched=True seen=['FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Small Tunnel' matched=True seen=['FTB Ultimine shape set to Small Tunnel (ftbultimine:small_tunnel)', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Small Square' matched=True seen=['FTB Ultimine shape set to Small Tunnel (ftbultimine:small_tunnel)', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Small Tunnel' matched=True seen=['FTB Ultimine shape set to Small Tunnel (ftbultimine:small_tunnel)', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Shapeless' matched=True seen=['FTB Ultimine shape set to Small Tunnel (ftbultimine:small_tunnel)', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='max_blocks set to 32' matched=True seen=['FTB Ultimine shape set to Small Tunnel (ftbultimine:small_tunnel)', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='max_blocks=32' matched=True seen=['FTB Ultimine shape set to Small Tunnel (ftbultimine:small_tunnel)', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='max_blocks set to 64' matched=True seen=['FTB Ultimine shape set to Small Tunnel (ftbultimine:small_tunnel)', 'FTB Ultimine client config: render_outline=true, overlay_enabled=true, overlay=(6,6), max_outline_blocks=256', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine config: max_blocks=64, exhaustion=20.0, xp=0.0, cooldown=0t, require_tool=false, require_valid_tool=false, prevent_break=0, cancel_on_fail=false, axe=true, shovel=true, hoe=true, harvest=true, single_crop=true', 'FTB Ultimine: active=false, shape=Shapeless (shapeless), max_blocks=64, exhaustion=20.0, cooldown=0t']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.62s\nload items: 0.78s\nHorizon: resources loaded in 0.8s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbultimine-1121909-6830.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 367.721585ms\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 429.119081ms\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.7
+  "log_tail": "Horizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_ultramarine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/top_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/side_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_wine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_wine: assets/dyenamicsandfriends/textures/block/create/seat/top_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_wine: assets/dyenamicsandfriends/textures/block/create/seat/side_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/amber_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/amber_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/aquamarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/aquamarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/bubblegum_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/bubblegum_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/cherenkov_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/cherenkov_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/conifer_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/conifer_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/fluorescent_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/fluorescent_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/honey_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/honey_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/icy_blue_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/icy_blue_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/lavender_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/lavender_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/maroon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/maroon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/mint_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/mint_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/navy_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/navy_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/peach_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/peach_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/persimmon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/persimmon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/rose_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/rose_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/spring_green_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/spring_green_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/ultramarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/ultramarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/wine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/wine_cushion.png\nHorizon: block sprites: 1917 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.61s\nload pack tables: 0.74s\nload items: 0.93s\nHorizon: resources loaded in 1.0s; 57514 block states, 2641 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbultimine-327320-12206.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 367.521966ms\nHorizon: live features ready in 451.446874ms\nHorizon: network recipes key: mods=41cfa2 features=135262 packs=2a631f resources=a3557c defaults=25f1d5 recipes=9fb617\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=992b39 features=aaa166 packs=91ab21 resources=0f83f0 defaults=d5a495 recipes=8745cc\nHorizon: the network recipes are built (1415 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.46
 }

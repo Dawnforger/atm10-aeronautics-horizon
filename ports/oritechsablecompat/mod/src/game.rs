@@ -11,9 +11,11 @@ pub fn arg_i32(cmd: &CommandInvocation, name: &str) -> Option<i32> {
 }
 
 /// Extract a floating-point number argument from a command invocation.
+/// Accepts both `Number` and `Integer` literals defensively.
 pub fn arg_f64(cmd: &CommandInvocation, name: &str) -> Option<f64> {
     match cmd.argument(name)? {
         CommandArgumentValue::Number(v) => Some(*v),
+        CommandArgumentValue::Integer(v) => Some(*v as f64),
         _ => None,
     }
 }
@@ -27,9 +29,11 @@ pub fn arg_bool(cmd: &CommandInvocation, name: &str) -> Option<bool> {
 }
 
 /// Extract a string (`id`, `word`, or `text`) argument from a command invocation.
-pub fn arg_str<'a>(cmd: &'a CommandInvocation, name: &str) -> Option<&'a str> {
+/// Horizon `<name:id>` arguments may arrive as either `Id` or `String`.
+pub fn arg_str(cmd: &CommandInvocation, name: &str) -> Option<String> {
     match cmd.argument(name)? {
-        CommandArgumentValue::String(s) => Some(s.as_str()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
         _ => None,
     }
 }

@@ -1,8 +1,7 @@
 {
   "mod_id": "refinedstorage_curios_integration",
   "namespaces": [
-    "refinedstorage_curios_integration",
-    "curios"
+    "refinedstorage_curios_integration"
   ],
   "steps": [
     {
@@ -11,7 +10,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "refinedstorage_curios_integration: id=refinedstorage_curios_integration display=\"Refined Storage\" order=5 size=2"
+      "contains": "refinedstorage_curios_integration: id=refinedstorage_curios_integration display=\"Refined Storage\" order=5 size=2 icon=refinedstorage_curios_integration:slot/curios factory=refinedstorage_curios_integration:curios tag=curios:refinedstorage_curios_integration"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slot[0]: (empty)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slot[1]: (empty)"
     },
     {
       "action": "command",
@@ -20,11 +27,53 @@
     {
       "action": "assert_message",
       "contains": "refinedstorage_curios_integration: 0 matching slot references"
+    },
+    {
+      "action": "command",
+      "cmd": "rscurios equip 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "hold an eligible Refined Storage grid item in your main hand"
+    },
+    {
+      "action": "command",
+      "cmd": "rscurios unequip 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slot[0] is empty"
+    },
+    {
+      "action": "command",
+      "cmd": "rscurios clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared 0 slot(s), kept 0 slot(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s minecraft:dirt 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:dirt",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "rscurios equip 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:dirt is not eligible for refinedstorage_curios_integration (expected tag curios:refinedstorage_curios_integration)"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*refinedstorage_curios_integration",
     "panicked at.*refinedstorage_curios_integration",
-    "Failed to load tag curios:refinedstorage_curios_integration"
+    "Failed to load tag curios:refinedstorage_curios_integration",
+    "Couldn't load tag curios:refinedstorage_curios_integration"
   ]
 }

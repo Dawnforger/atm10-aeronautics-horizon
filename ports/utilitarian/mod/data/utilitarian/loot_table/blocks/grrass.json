@@ -2,19 +2,27 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "rolls": 1.0,
+      "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "conditions": [
+          "type": "minecraft:alternatives",
+          "children": [
             {
-              "condition": "minecraft:survives_explosion"
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "name": "utilitarian:grrass"
+            },
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:survives_explosion"
+              },
+              "name": "utilitarian:drit"
             }
-          ],
-          "name": "utilitarian:grrass"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "utilitarian:blocks/grrass"
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "CGC",
+    "CPC"
+  ],
+  "key": {
+    "C": "minecraft:iron_ingot",
+    "P": "xycraft_machines:port_fluid",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "xycraft_machines:pipe_fluid",
+    "count": 6
+  }
+}

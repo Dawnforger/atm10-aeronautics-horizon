@@ -764,7 +764,7 @@ mod tests {
 
             let craft_cmd = CommandInvocation::new(
                 vec!["reliquary".into(), "tome".into(), "craft".into()],
-                vec![CommandArgument::new("item".into(), CommandArgumentValue::String("minecraft:diamond_block".into()))],
+                vec![CommandArgument::new("item".into(), CommandArgumentValue::String("minecraft:diamond".into()))],
                 dim,
                 [0.0; 3],
             );
@@ -853,5 +853,124 @@ mod tests {
             assert!(!lock(&mod_inst.state.altars)[&("minecraft:overworld".into(), [0, 64, 0])].active);
             let _ = &mut host;
         });
+    }
+
+    #[test]
+    fn additional_commands_and_id_arguments_work() {
+        let entries = vec![ModEntry::new("reliquary", Box::new(Reliquary::default()))];
+        testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mod_inst = Reliquary::default();
+            let mut host = FakeHost::new();
+            let dim = DimensionKey::OVERWORLD;
+
+            let status = mod_inst
+                .run_command(&mut host, &CommandInvocation::new(vec!["reliquary".into(), "status".into()], vec![], dim, [0.0; 3]), Some(7))
+                .unwrap();
+            assert!(status.contains("Tome: 0/1000"));
+            assert!(status.contains("Medallion XP: 0 (OFF)"));
+
+            let add_xp = mod_inst
+                .run_command(
+                    &mut host,
+                    &CommandInvocation::new(
+                        vec!["reliquary".into(), "medallion".into(), "add".into()],
+                        vec![CommandArgument::new("xp".into(), CommandArgumentValue::Integer(125))],
+                        dim,
+                        [0.0; 3],
+                    ),
+                    Some(7),
+                )
+                .unwrap();
+            assert!(add_xp.contains("total: 125"));
+
+            let withdraw_xp = mod_inst
+                .run_command(
+                    &mut host,
+                    &CommandInvocation::new(
+                        vec!["reliquary".into(), "medallion".into(), "withdraw".into()],
+                        vec![CommandArgument::new("xp".into(), CommandArgumentValue::Integer(50))],
+                        dim,
+                        [0.0; 3],
+                    ),
+                    Some(7),
+                )
+                .unwrap();
+            assert!(withdraw_xp.contains("Withdrew 50 XP"));
+            assert!(withdraw_xp.contains("remaining: 75"));
+
+            let coin_on = mod_inst
+                .run_command(&mut host, &CommandInvocation::new(vec!["reliquary".into(), "coin".into(), "toggle".into()], vec![], dim, [0.0; 3]), Some(7))
+                .unwrap();
+            assert!(coin_on.contains("ON"));
+
+            let charms = mod_inst
+                .run_command(&mut host, &CommandInvocation::new(vec!["reliquary".into(), "charm".into(), "list".into()], vec![], dim, [0.0; 3]), Some(7))
+                .unwrap();
+            assert!(charms.contains("Mob Charms (14)"));
+            assert!(charms.contains("guardian"));
+
+            let altar = mod_inst
+                .run_command(&mut host, &CommandInvocation::new(vec!["reliquary".into(), "altar".into(), "status".into()], vec![], dim, [0.0; 3]), Some(7))
+                .unwrap();
+            assert!(altar.contains("No active Alkahestry Altars"));
+
+            let bad_mag = mod_inst
+                .run_command(
+                    &mut host,
+                    &CommandInvocation::new(
+                        vec!["reliquary".into(), "handgun".into(), "load".into()],
+                        vec![CommandArgument::new("magazine".into(), CommandArgumentValue::String("reliquary:fake_magazine".into()))],
+                        dim,
+                        [0.0; 3],
+                    ),
+                    Some(7),
+                )
+                .unwrap();
+            assert!(bad_mag.contains("Unknown magazine"));
+
+            let tear_diamond = mod_inst
+                .run_command(
+                    &mut host,
+                    &CommandInvocation::new(
+                        vec!["reliquary".into(), "tear".into(), "value".into()],
+                        vec![CommandArgument::new("item".into(), CommandArgumentValue::String("minecraft:diamond".into()))],
+                        dim,
+                        [0.0; 3],
+                    ),
+                    Some(7),
+                )
+                .unwrap();
+            assert!(tear_diamond.contains("32 XP"));
+        });
+    }
+
+    #[test]
+    fn phoenix_down_and_stale_passive_cache_reset() {
+        let state = State::default();
+        lock(&state.entity_to_player).insert(11, 101);
+        state.note_passive(11, "reliquary:phoenix_down");
+        assert!(state.should_cancel_fall(11));
+        assert!(state.try_death_protection(11));
+        assert_eq!(state.player_state(101, |p| p.phoenix_down_saves), 1);
+
+        // Advancing past the 2-tick window clears stale protections on next note_passive.
+        *lock(&state.tick) = 10;
+        state.note_passive(11, "reliquary:fortune_coin");
+        assert!(!state.should_cancel_fall(11));
+        assert!(!state.try_death_protection(11));
+    }
+
+    #[test]
+    fn handgun_cooldown_ticks_down_and_fires_again() {
+        let state = State::default();
+        state.player_state(3, |p| p.handgun.load_magazine(BulletType::Neutral, 0));
+        assert_eq!(state.player_state(3, |p| p.handgun.cooldown_ticks), rules::config::HANDGUN_BASE_RELOAD_TICKS);
+        for _ in 0..rules::config::HANDGUN_BASE_RELOAD_TICKS {
+            state.tick_world();
+        }
+        let fired = state.player_state(3, |p| p.handgun.try_fire(0));
+        assert_eq!(fired, Some(BulletType::Neutral));
+        assert_eq!(state.player_state(3, |p| p.handgun.rounds), 7);
     }
 }

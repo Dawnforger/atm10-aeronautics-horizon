@@ -164,6 +164,34 @@ mod tests {
         assert_eq!(pick_merchant_name(0), "Swap-O-Matic");
         assert_eq!(pick_merchant_name(1), "Emerald Muncher");
         assert_eq!(pick_merchant_name(2), "Weathered Salesperson");
+        assert_eq!(yaw_to_facing(0.0), "south");
+        assert_eq!(yaw_to_facing(90.0), "west");
+        assert_eq!(yaw_to_facing(180.0), "north");
+        assert_eq!(yaw_to_facing(-90.0), "east");
+        assert_eq!(yaw_to_facing(360.0), "south");
+    }
+
+    #[test]
+    fn currency_and_animal_foods_match_upstream() {
+        assert_eq!(ITEM_EMERALD, "minecraft:emerald");
+        assert_eq!(ITEM_DIAMOND, "minecraft:diamond");
+        for l in MARKET_LISTINGS {
+            assert!(
+                matches!(l.payment_item(), "minecraft:emerald" | "minecraft:diamond"),
+                "unexpected currency {} for {}",
+                l.payment_item(),
+                l.item
+            );
+        }
+        assert!(is_food_for_animal("minecraft:hoglin", "minecraft:crimson_fungus"));
+        assert!(is_food_for_animal("minecraft:strider", "minecraft:warped_fungus"));
+        assert!(is_food_for_animal("minecraft:bee", "minecraft:torchflower"));
+        assert!(is_any_breeding_food("minecraft:wheat"));
+        assert!(is_any_breeding_food("minecraft:crimson_fungus"));
+        assert!(!is_any_breeding_food("minecraft:cobblestone"));
+        assert!(!is_any_breeding_food("minecraft:diamond_pickaxe"));
+        assert!(is_water_block_id("minecraft:water"));
+        assert!(!is_water_block_id("minecraft:air"));
     }
 
     #[test]

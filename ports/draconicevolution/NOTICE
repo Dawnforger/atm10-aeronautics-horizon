@@ -1,6 +1,7 @@
 Draconic Evolution Horizon Port
-Original mod: Draconic Evolution (draconicevolution)
+Original mod: Draconic Evolution (draconicevolution 3.1.4.633)
 Authors: brandon3055
-License: CoFH \
-URL: https://github.com/
-Asset policy: ARR_USE_JAR
+Original license: CoFH "Don't Be a Jerk" License (All Rights Reserved / restricted assets)
+Port code license: MIT (clean-room Rust implementation)
+Asset policy: ARR_USE_JAR (client-side [[jar]] SHA-512 layer + clean-room JSON overrides only; zero upstream assets bundled in .hmod)
+Update URL: https://version-check.covers1624.net/check/?mod=Draconic-Evolution&mc=1.21.1

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "special_torches",
+  "pattern": [
+    "NCN",
+    " S ",
+    " N "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "C": [
+      "minecraft:coal",
+      "minecraft:charcoal"
+    ],
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "mcwlights:framed_torch",
+    "count": 4
+  }
+}

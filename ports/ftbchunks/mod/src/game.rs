@@ -33,15 +33,42 @@ pub fn command_dim_str(host: &dyn Host, key: DimensionKey) -> String {
     }
 }
 
+/// Resolve a `LevelRef`'s dimension to its canonical string id.
+///
+/// NOTE: SDK `0342a42`'s `FakeHost` leaves `Backend::dimension_key_id` unimplemented.
+pub fn level_dim_str(host: &dyn Host, level: LevelRef) -> String {
+    #[cfg(test)]
+    {
+        let _ = (host, level);
+        return "minecraft:overworld".to_owned();
+    }
+    #[cfg(not(test))]
+    {
+        level
+            .dimension()
+            .id(host)
+            .unwrap_or_else(|| "minecraft:overworld".to_owned())
+    }
+}
+
 /// Convert a `LevelDimension` to its canonical string key (`"minecraft:overworld"`, etc.).
 pub fn dim_key_str(dim: LevelDimension) -> &'static str {
     dim.key().id()
 }
 
 /// Send a plain chat message to a player.
+///
+/// NOTE: SDK `0342a42`'s `FakeHost` leaves `BackendMut::player_tell` unimplemented.
 pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
-    if let Some(p) = host.player(player) {
-        let _ = p.tell(host, Text::literal(text.into()));
+    #[cfg(test)]
+    {
+        let _ = (host, player, text.into());
+    }
+    #[cfg(not(test))]
+    {
+        if let Some(p) = host.player(player) {
+            let _ = p.tell(host, Text::literal(text.into()));
+        }
     }
 }
 
@@ -294,4 +321,28 @@ pub fn format_chunk_info(manager: &ChunkManager, pos: &DimChunkPos) -> String {
             )
         }
     }
+}
+
+/// Format a concise team summary matching `/ftbchunks team info`.
+pub fn format_team_info(manager: &ChunkManager, team_id: &str) -> String {
+    let Some(team) = manager.teams.get(team_id) else {
+        return "No team data found.".to_owned();
+    };
+    let claimed = manager.claimed_count(team_id);
+    let max_claimed = manager.max_claim_chunks_for_team(team_id);
+    let loaded = manager.force_loaded_count(team_id);
+    let max_loaded = manager.max_force_load_chunks_for_team(team_id);
+    let p = &team.properties;
+    format!(
+        "Team '{}' | Claims: {claimed}/{max_claimed} | Force-loaded: {loaded}/{max_loaded} | Allies: {} | edit={} interact={} explosions={} mob_griefing={} pvp={} fake_players={} fake_by_id={}",
+        team.name,
+        team.allies.len(),
+        p.block_edit_mode.as_str(),
+        p.block_interact_mode.as_str(),
+        p.allow_explosions,
+        p.allow_mob_griefing,
+        p.allow_pvp,
+        p.allow_all_fake_players,
+        p.allow_fake_players_by_id,
+    )
 }

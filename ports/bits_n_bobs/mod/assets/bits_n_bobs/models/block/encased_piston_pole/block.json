@@ -1,11 +1,11 @@
 {
   "format_version": "1.21.11",
   "credit": "Made with Blockbench",
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "#casing",
     "1": "#opening",
-    "2": "block/piston_side",
+    "2": "minecraft:block/piston_side",
     "3": "minecraft:block/iron_block"
   },
   "elements": [

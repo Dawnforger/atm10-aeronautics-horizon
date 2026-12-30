@@ -14,6 +14,30 @@
     },
     {
       "action": "command",
+      "cmd": "xycraft_override list magma"
+    },
+    {
+      "action": "assert_message",
+      "contains": "xycraft_override:magma_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_override list connected"
+    },
+    {
+      "action": "assert_message",
+      "contains": "xycraft_override:smooth_smooth_stone"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_override list invalid_cat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown category"
+    },
+    {
+      "action": "command",
       "cmd": "xycraft_override check xycraft_override:magma_blue"
     },
     {
@@ -30,19 +54,135 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 100 0 xycraft_override:purpur_pillar_green[axis=x]"
+      "cmd": "xycraft_override check xycraft_override:chiseled_wood_pillar_dark"
+    },
+    {
+      "action": "assert_message",
+      "contains": "kind=pillar"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 100 0 xycraft_override:magma_blue"
+      "cmd": "xycraft_override check xycraft_override:smooth_polished_tuff"
+    },
+    {
+      "action": "assert_message",
+      "contains": "kind=connected"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 6 102 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 xycraft_override:purpur_pillar_green[axis=x]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 0, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 xycraft_override:chiseled_wood_pillar_dark[allow_spawns=true,axis=z]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 1, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 xycraft_override:magma_blue"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 2, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 xycraft_override:crying_obsidian_red"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 3, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 xycraft_override:smooth_smooth_stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 4, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 xycraft_override:bricks_light"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 5, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if block 0 100 0 xycraft_override:purpur_pillar_green[axis=x]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Test passed"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if block 1 100 0 xycraft_override:chiseled_wood_pillar_dark[allow_spawns=true,axis=z]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Test passed"
     },
     {
       "action": "command",
       "cmd": "give @p xycraft_override:smooth_smooth_stone 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p xycraft_override:chiseled_stone_bricks_red 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "xycraft_override:bricks_light",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "xycraft_override:purpur_pillar_green",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "xycraft_override:magma_blue",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*xycraft_override",
-    "panicked at.*xycraft_override"
+    "panicked at.*xycraft_override",
+    "invalid data file.*xycraft_override"
   ]
 }

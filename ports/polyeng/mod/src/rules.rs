@@ -159,6 +159,9 @@ pub fn is_valid_id(id: &str) -> bool {
 
 /// Returns `true` if `id` is a valid namespaced resource identifier (`ns:path`).
 pub fn is_valid_resource_id(id: &str) -> bool {
+    if id.len() > MAX_RECIPE_ID_LEN {
+        return false;
+    }
     let Some((ns, path)) = id.split_once(':') else {
         return false;
     };
@@ -382,27 +385,56 @@ pub struct ConflictSnapshot {
     pub width: u32,
 }
 
+/// Deterministic FNV-1a hasher suitable for reproducible crafting-grid signatures.
+#[derive(Clone, Copy, Debug)]
+pub struct Fnv1aHasher(u64);
+
+impl Default for Fnv1aHasher {
+    fn default() -> Self {
+        Self(0xcbf2_9ce4_8422_2325)
+    }
+}
+
+impl Fnv1aHasher {
+    /// Hash raw bytes in order.
+    pub fn write_bytes(&mut self, bytes: &[u8]) {
+        for &b in bytes {
+            self.0 ^= u64::from(b);
+            self.0 = self.0.wrapping_mul(0x0000_0100_0000_01b3);
+        }
+    }
+
+    /// Return the accumulated 64-bit hash.
+    pub fn finish_u64(self) -> u64 {
+        self.0
+    }
+}
+
+impl std::hash::Hasher for Fnv1aHasher {
+    fn finish(&self) -> u64 {
+        self.0
+    }
+
+    fn write(&mut self, bytes: &[u8]) {
+        self.write_bytes(bytes);
+    }
+}
+
 /// Deterministic FNV-1a signature for a crafting grid (item IDs + counts + width).
 pub fn grid_signature(width: u32, cells: &[(Option<&str>, u32)]) -> u64 {
-    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
-    let mix = |h: &mut u64, bytes: &[u8]| {
-        for &b in bytes {
-            *h ^= u64::from(b);
-            *h = h.wrapping_mul(0x0000_0100_0000_01b3);
-        }
-    };
-    mix(&mut hash, &width.to_le_bytes());
+    let mut hasher = Fnv1aHasher::default();
+    hasher.write_bytes(&width.to_le_bytes());
     for (item, count) in cells {
         match item {
             Some(id) => {
-                mix(&mut hash, &[1]);
-                mix(&mut hash, id.as_bytes());
-                mix(&mut hash, &count.to_le_bytes());
+                hasher.write_bytes(&[1]);
+                hasher.write_bytes(id.as_bytes());
+                hasher.write_bytes(&count.to_le_bytes());
             }
-            None => mix(&mut hash, &[0]),
+            None => hasher.write_bytes(&[0]),
         }
     }
-    hash
+    hasher.finish_u64()
 }
 
 /// Client->server payload messages sent on [`SELECT_CHANNEL`].

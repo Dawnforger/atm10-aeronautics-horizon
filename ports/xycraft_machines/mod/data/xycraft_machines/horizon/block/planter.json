@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:farmland",
+  "template": "minecraft:dirt",
   "item": true,
   "properties": {
     "hardness": 2.0,

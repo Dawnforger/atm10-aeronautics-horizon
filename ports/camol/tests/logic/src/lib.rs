@@ -388,5 +388,70 @@ mod tests {
             Some("camol:block/camo_configurator")
         );
         assert_eq!(rules::camo_block_sprite("unknown:mystery_block"), None);
+
+        // Expanded verified 26.4.1 vanilla full-cube blocks
+        for (block_id, expected) in [
+            ("minecraft:red_terracotta", "minecraft:block/red_terracotta"),
+            ("minecraft:cyan_concrete_powder", "minecraft:block/cyan_concrete_powder"),
+            ("minecraft:blue_stained_glass", "minecraft:block/blue_stained_glass"),
+            ("minecraft:tuff_bricks", "minecraft:block/tuff_bricks"),
+            ("minecraft:oxidized_copper", "minecraft:block/oxidized_copper"),
+            ("minecraft:deepslate_diamond_ore", "minecraft:block/deepslate_diamond_ore"),
+            ("minecraft:pale_oak_planks", "minecraft:block/pale_oak_planks"),
+            ("minecraft:resin_bricks", "minecraft:block/resin_bricks"),
+            ("minecraft:ochre_froglight", "minecraft:block/ochre_froglight_side"),
+            ("minecraft:ancient_debris", "minecraft:block/ancient_debris_side"),
+            ("minecraft:stripped_spruce_wood", "minecraft:block/stripped_spruce_log"),
+        ] {
+            assert_eq!(rules::camo_block_sprite(block_id), Some(expected), "{block_id}");
+        }
+    }
+
+    #[test]
+    fn move_camo_to_air_and_recipe_edge_cases() {
+        let mut store = CamoStore::new();
+        store.set(
+            OVERWORLD,
+            [2, 100, 2],
+            CamoPosition::new(CamoType::Solid, "minecraft:stone"),
+        );
+        let dirty = store.move_camo(
+            OVERWORLD,
+            OVERWORLD,
+            [[2, 100, 2]],
+            |pos| [pos[0] + 1, pos[1], pos[2]],
+            |_| AIR_BLOCK.to_string(),
+        );
+        assert_eq!(dirty, vec![(OVERWORLD.to_string(), [0, 0])]);
+        assert_eq!(store.total_count(), 0);
+
+        // Flat string form & missing fields for custom recipe JSON parsers
+        assert_eq!(
+            rules::parse_simple_recipe_json(r#"{"camo_item":"camol:solid_camo_item"}"#),
+            Ok(rules::SimpleCamoRecipe {
+                camo_item_id: SOLID_CAMO_ITEM.to_string(),
+            })
+        );
+        assert!(rules::parse_simple_recipe_json("{}").is_err());
+        assert!(rules::parse_convert_recipe_json(r#"{"camo_input":"camol:camo_item"}"#).is_err());
+
+        // Simple camo rejects duplicate camo items or two blocks
+        let recipe = rules::SimpleCamoRecipe {
+            camo_item_id: CAMO_ITEM.to_string(),
+        };
+        let c1 = GridItem {
+            item_id: CAMO_ITEM.into(),
+            tuned_block: None,
+            is_block_item: false,
+            is_blacklisted: false,
+        };
+        let b1 = GridItem {
+            item_id: "minecraft:stone".into(),
+            tuned_block: None,
+            is_block_item: true,
+            is_blacklisted: false,
+        };
+        assert_eq!(rules::match_simple_camo(&recipe, &[c1.clone(), c1]), None);
+        assert_eq!(rules::match_simple_camo(&recipe, &[b1.clone(), b1]), None);
     }
 }

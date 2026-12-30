@@ -14,4 +14,4 @@ capabilities = ["registries"]
 id = "nullscape"
 version = "1.2.14"
 sha512 = "b35a9dfdc7180ca851aea378ee4687e18b3aae717c16870a7762afc67dc0c77598fb2c4a62cb12d6ed0eacf7c9166520e0a3e7dce20da09817065d27e62c8b44"
-take = ["data/nullscape/tags", "data/nullscape/structure", "data/nullscape/worldgen/structure", "data/nullscape/worldgen/structure_set", "data/nullscape/worldgen/template_pool", "data/nullscape/worldgen/processor_list", "data/nullscape/worldgen/placed_feature", "data/nullscape/function", "data/minecraft/tags", "data/minecraft/loot_table", "data/minecraft/worldgen/structure_set", "data/c/tags", "data/forge/tags"]
+take = ["data/nullscape/tags", "data/nullscape/structure", "data/nullscape/worldgen/structure", "data/nullscape/worldgen/structure_set", "data/nullscape/worldgen/template_pool", "data/nullscape/worldgen/processor_list", "data/nullscape/function", "data/minecraft/tags", "data/minecraft/worldgen/structure_set", "data/c/tags", "data/forge/tags"]

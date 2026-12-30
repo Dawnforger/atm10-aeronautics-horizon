@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "alltheores:block/raw_osmium_block",
+    "all": "allthecompressed:block/compat/raw_osmium_block",
     "overlay": "allthecompressed:block/layer_9",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/raw_osmium_block"
   }
 }

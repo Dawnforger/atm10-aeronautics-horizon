@@ -63,7 +63,11 @@ mod tests {
         assert!(rules::is_arrow_type("minecraft:arrow"));
         assert!(rules::is_arrow_type("arrow"));
         assert!(rules::is_arrow_type("minecraft:spectral_arrow"));
+        assert!(rules::is_arrow_type("minecraft:trident"));
         assert!(!rules::is_arrow_type("minecraft:snowball"));
+        assert!(rules::is_mob_attack_damage("minecraft:mob_attack"));
+        assert!(rules::is_mob_attack_damage("mob_attack_no_knockback"));
+        assert!(!rules::is_mob_attack_damage("minecraft:thorns"));
     }
 
     #[test]
@@ -157,7 +161,8 @@ mod tests {
         assert!(s.is_on_fire(99));
         assert!(s.drain_pending().is_empty());
 
-        // Remove drops entity and pending lava/zombie checks cleanly.
+        // Remove drops entity and pending lava/zombie checks, and queues a false packet
+        // only if the entity was actively blue-burning (prevents reused ID leaks on clients).
         s.queue_lava_check(77);
         s.queue_lava_check(99); // already burning -> skipped
         assert_eq!(s.drain_lava_checks(), vec![77]);
@@ -167,12 +172,35 @@ mod tests {
         s.queue_zombie_check(91);
         assert!(!s.remove(91));
         assert!(s.drain_zombie_checks().is_empty());
+        assert!(s.drain_pending().is_empty());
         assert!(s.remove(99));
         assert!(!s.is_on_fire(99));
+        assert_eq!(
+            s.drain_pending(),
+            vec![FirePacket {
+                entity_id: 99,
+                is_on_fire: false,
+            }]
+        );
+        // Deferred persistence queue preserves FIFO order.
+        s.queue_persist(12, true);
+        s.queue_persist(12, false);
+        assert_eq!(s.drain_persist_updates(), vec![(12, true), (12, false)]);
+        assert!(s.drain_persist_updates().is_empty());
+        // Pin protects manual set-on flags until unpinned, unset, or removed.
+        assert!(s.set_on_fire(120));
+        s.pin(120);
+        assert!(s.is_pinned(120));
+        s.unpin(120);
+        assert!(!s.is_pinned(120));
+        s.pin(120);
+        assert!(s.unset_on_fire(120));
+        assert!(!s.is_pinned(120));
         assert_eq!(s.count(), 1);
         s.clear();
         assert_eq!(s.count(), 0);
         assert!(s.drain_pending().is_empty());
+        assert!(s.drain_persist_updates().is_empty());
     }
 
     #[test]
@@ -185,9 +213,10 @@ mod tests {
 
         assert!(rules::should_arrow_transfer("minecraft:arrow", true, true));
         assert!(rules::should_arrow_transfer("minecraft:spectral_arrow", true, true));
+        assert!(rules::should_arrow_transfer("minecraft:trident", true, true));
         assert!(!rules::should_arrow_transfer("minecraft:arrow", false, true));
         assert!(!rules::should_arrow_transfer("minecraft:arrow", true, false));
-        assert!(!rules::should_arrow_transfer("minecraft:trident", true, true));
+        assert!(!rules::should_arrow_transfer("minecraft:snowball", true, true));
 
         assert!(rules::should_extinguish(Some(0), Some(true)));
         assert!(rules::should_extinguish(Some(-5), Some(true)));

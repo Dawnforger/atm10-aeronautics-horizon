@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "herbsandharvest:block/pear_fruit_sapling"
-  }
-}

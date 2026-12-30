@@ -22,14 +22,16 @@ pub const FILTER_DATA_KEY: &str = "ftbfiltersystem:filter";
 pub const FILTER_CACHE_MAX_SIZE: usize = 1000;
 
 /// Command usages registered with Horizon's server command dispatcher.
+/// Longer literal subcommands precede shorter prefixes so literal dispatch
+/// never shadows `get_filter pretty` or `dump_components all`.
 pub const COMMAND_USAGES: &[(&str, u8)] = &[
     ("ftbfiltersystem parse <expr:text>", 0),
-    ("ftbfiltersystem get_filter", 0),
     ("ftbfiltersystem get_filter pretty", 0),
+    ("ftbfiltersystem get_filter", 0),
     ("ftbfiltersystem set_filter <expr:text>", 0),
     ("ftbfiltersystem try_match", 0),
-    ("ftbfiltersystem dump_components", 2),
     ("ftbfiltersystem dump_components all", 2),
+    ("ftbfiltersystem dump_components", 2),
     ("ftbfiltersystem cache clear", 2),
 ];
 
@@ -1153,7 +1155,13 @@ fn parse_single_filter(full_id: &str, arg: &str) -> Result<Filter, FilterError> 
             } else {
                 (true, arg)
             };
-            let components = parse_snbt_compound(body)?;
+            let raw_components = parse_snbt_compound(body)?;
+            let mut components = BTreeMap::new();
+            for (k, v) in raw_components {
+                let norm = normalize_minecraft_id(&k)
+                    .ok_or_else(|| FilterError::new(format!("Invalid component ID: '{k}'")))?;
+                components.insert(norm, v);
+            }
             Ok(Filter::Component { fuzzy, components })
         }
         "ftbfiltersystem:custom" => {
@@ -1286,7 +1294,7 @@ pub fn format_dump_lines(filter: &Filter) -> Vec<String> {
             } else {
                 format!("{}┣ ", "┃".repeat(d.indent - 1))
             };
-            if d.is_compound {
+            if d.is_compound || d.display_arg.is_empty() {
                 format!("{prefix}{}", d.name)
             } else {
                 format!("{prefix}{} {}", d.name, d.display_arg)

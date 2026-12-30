@@ -147,3 +147,20 @@ pub fn load_tile_from_ref(host: &dyn Host, be: BlockEntityRef) -> TileState {
 pub fn save_tile_to_ref(host: &mut dyn ServerHost, be: BlockEntityRef, state: &TileState) -> bool {
     be.merge_data(host, encode_tile_state(state)).unwrap_or(false)
 }
+
+/// Merge every entry of `patch` directly into `dst` (used inside `block_entity_tick` so
+/// server NBT persists across ticks instead of relying on one-shot client update fields).
+pub fn merge_into_compound(dst: &mut Compound, patch: &Compound) {
+    for (k, v) in patch {
+        dst.insert(k.clone(), v.clone());
+    }
+}
+
+/// Request a client block-entity sync packet (no-op under `FakeHost` unit tests, which run in `ModPhase::Packages`).
+#[cfg(not(test))]
+pub fn sync_block_entity(host: &mut dyn ServerHost, pos: [i32; 3]) {
+    host.block_entity_sync(pos);
+}
+
+#[cfg(test)]
+pub fn sync_block_entity(_host: &mut dyn ServerHost, _pos: [i32; 3]) {}

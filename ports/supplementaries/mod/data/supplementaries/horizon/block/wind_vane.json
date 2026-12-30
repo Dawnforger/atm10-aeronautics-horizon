@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:iron_bars",
+  "template": "minecraft:glass",
   "item": true,
   "properties": {
     "hardness": 1.5,

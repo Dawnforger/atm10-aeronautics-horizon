@@ -1,0 +1,21 @@
+{
+  "port_id": "herbsandharvest",
+  "verdict": "APPROVED",
+  "parity_pct": 82,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "CurseForge-only jar: herbsandharvest-1.21.1-24.jar (SHA-512 b2e404800392...) is locally staged for [[jar]] layering, so cargo-horizon-mod check <file.hmod> fails only on online Modrinth SHA-512 lookup.",
+    "Custom BlockEntityRenderers (ChurnDasherModel, CropBasket, DinnerPlate, Jar, SpiceJar), custom container GUI screens (CheeseShelfScreen, JarScreen, SpiceJarScreen), and interactive guide-book client UI are not ported yet (server-side interaction & chat feedback implemented).",
+    "Worldgen biome modifiers (9 fruit/cinnamon trees, thistle, 5 village trellis NBT structures), 2,438 NeoForge global loot modifiers (chest seeds / bacon drops), and villager/wandering trader trades are not ported yet.",
+    "53 farmersdelight:cutting recipes and 47 botanypots recipes omitted per foreign-namespace exclusion rules (all 196 herbsandharvest crafting/smelting recipes ARE converted to MC 26.4.1 flat format with zero unresolved #c: tags).",
+    "Multi-serving cookware, dessert, drinkware, and plate interactive serving state transitions are rendered with clean-room full/bites blockstate overrides rather than full per-dish/per-serving NBT states.",
+    "Salt Basin rain/water-drip refill check in random_tick currently passes (false, false) because LevelWriteHost does not expose is_raining_at/neighbor drip checks; players refill via water bucket.",
+    "Cheese Shelf blockstate omits output_0/output_1 properties (kept in BE NBT) via clean-room override to stay compact (50 states vs 1250).",
+    "Food nutrition/saturation component patches use vanilla item templates rather than per-item custom nutrition tables.",
+    "Headless pre-pack load logs benign missing-model lines for the 44 clean-room blockstate overrides before [[jar]] mounts; all sampled blocks incl. cheese_wheel, cheese_cauldron, salt_basin, cheese_shelf, crop_basket, butter_churn, cup, jar, chicken_pan, cake_block, cake_stand, avocado_fruit_leaves, charcuterie_board render cleanly in GUI."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #646 stringifying cheese_wheel.json and cheese_cauldron.json multipart `when` values (0 non-string `when` values remain across all 143 declared blocks): 54/54 headless steps pass (log_errors=[], 350 pack files, 38873 block states), covering status/cheese/guide/starter, 22 diverse blocks, and 5 loot give @p mine + assert_inventory (butter_churn, salt_basin->minecraft:sand, asparagus_crop, thistle, chicken_pan). texture_audit ok=True (Rust-declared 143 blocks, 389 items, arr=0). Visual checks clean: herbsandharvest_v2.png + unobstructed single-row herbsandharvest_cheese.png confirm golden cheddar cheese_wheel renders cleanly alongside cheese_cauldron, salt_basin, cup, butter_churn, cheese_shelf, crop_basket, jar, chicken_pan, cake_block, cake_stand, avocado_fruit_leaves, charcuterie_board (texture_warnings=[], 0 checkerboards/fallbacks). 15/15 logic + 6/6 FakeHost SDK tests."
+}

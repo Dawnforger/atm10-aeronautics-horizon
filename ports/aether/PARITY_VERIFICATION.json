@@ -1,0 +1,21 @@
+{
+  "port_id": "aether",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom entities & boss fights (Slider, Valkyrie Queen, Sun Spirit, Moa, Aerbunny, Aerwhale, Swet, Zephyr, Cockatrice, Aechor Plant, Mimic, Sentry, Sheepuff, Phyg, Flying Cow, Whirlwind, Fire Minion) use vanilla placeholders/spawn eggs until custom entity models & AI APIs are ported.",
+    "Bronze, Silver, and Gold dungeon structure generation is not yet placed by SkylandsGenerator (dungeon rules/block sets/keys/traps are implemented).",
+    "Dedicated Accessories/Curios slot UI & active passive accessory effects (gloves/rings/pendants/capes/shield of repulsion/iron bubble/regeneration stone/golden feather) require an accessory-slot API not in Horizon 0342a42.",
+    "Altar, Freezer, and Incubator use right-click interaction & chat status rather than custom GUI screens/recipe books; Sun Altar uses chat feedback rather than SunAltarScreen; Book of Lore UI and Valkyrie Queen dialogue screen are not implemented.",
+    "Gravitite tool right-click shifts eligible blocks upward by 1 block instead of spawning a FloatingBlockEntity.",
+    "Present loot functions aether:spawn_tnt and aether:spawn_xp were replaced with minecraft:empty entries (aether:double_drops is reimplemented in Hooks::loot_drops).",
+    "Vampire Blade lifesteal is computed in rules.rs but not yet applied to the attacker inside living_incoming_damage (no ServerHost heal handle on LevelRandomHost).",
+    "Life Shard max-health target is tracked per player via ItemPart/commands, pending persistent attribute modifier write API on PlayerRef.",
+    "horizon-mod.toml [[jar]] pins the local ATM10A CurseForge aether 1.5.10 SHA-512 (6265af9d4bb6..., 40,223,909 B, staged in ~/.local/share/horizon/jars/) so runtime layering and texture_audit verify cleanly; `cargo-horizon-mod check` only queries Modrinth API by SHA-512 and therefore reports not found for the CurseForge hash."
+  ],
+  "notes": "Verified clean after #774 fixes (#778): overrode aether_farmland* (template_cube_bottom_top_indented) and all 10 remaining aerogel_wall_* models (nitrogen_internals=0, missing_mc_parent=0 across all 812 models). wave_verify.py passed (62/62 steps ok, 0 log_errors, 9.01s), texture_audit.py (100%, ok=True, arr=0), NOTICE bundled (split license: Assets ARR, Code LGPL-3.0), visual_block_check.py aether_v2.png CLEAN (12/12 crisp blocks incl. aether_farmland, aerogel, aerogel_wall, carved/angelic/hellfire_stone, pillar_top, berry_bush_stem, treasure_chest, chest_mimic, altar; 0 texture_warnings, 0 X-ray holes). dist/aether.hmod (324,075 B, sha256=e82be40e8d0dda6e9ce405691d778d7a568fc9b94bf44711d05411deb45ecd41). Parity 58% reflects custom entities/bosses, dungeon worldgen, Curios UI, machine/altar/lore GUIs, FloatingBlockEntity, present spawn_tnt/xp->empty, Vampire Blade/Life Shard, CurseForge-only SHA-512."
+}

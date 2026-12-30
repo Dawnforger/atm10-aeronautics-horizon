@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:blue_carpet",
-    "minecraft:emerald"
+    "#minecraft:small_flowers"
   ],
   "result": {
     "id": "utilitarian:blue_soliciting_carpet",

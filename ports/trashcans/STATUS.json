@@ -3,16 +3,19 @@
   "pkg_id": "trashcans",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 78,
-  "tests_summary": "15 logic tests passed, 9 FakeHost SDK tests passed, content build + cargo-horizon-mod build/check passed (36665 bytes, portable, 0 warnings)",
+  "status": "approved",
+  "parity_pct": 84,
+  "declared_blocks": 4,
+  "expected_items": 4,
+  "texture_score_pct": 100,
+  "hmod_sha256": "8370165a3742a33b21c109250c541223410ed226b3b28dd41cb62dc4c59bf50c",
+  "tests_summary": "20 logic tests passed, 14 FakeHost SDK tests passed, content build + cargo-horizon-mod build/check passed (40970 bytes, portable, 0 warnings), texture_audit tex=100% ok=True blk=4/4 itm=4/4 arr=0, headless 44/44 passed, visual check PASS 4/4",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/trashcans.hmod",
   "gaps": [
     "Custom GUI screens (Item/Liquid/Energy/UltimateTrashCanScreen) with ghost filters, arrow buttons, checkboxes, and deleted-items drawer replaced by /trashcans commands and right-click status/bucket drain.",
     "Held fluid/energy item draining slots inside the screen during block_entity_tick are inactive without the custom container menu; pipes (ITEMS/FLUIDS/ENERGY capabilities) and right-click fluid containers void directly.",
     "Optional soft-compat for Mekanism gas/chemical capability (compat.mekanism) and JEI ghost-ingredient dragging (compat.jei) not ported.",
-    "Advancement JSONs (data/trashcans/advancement/*.json) omitted in this pass.",
     "supermartijn642configlib TOML config loading uses upstream default values (retrieve_deleted_items=true, allow_voiding_nuclear_waste=false)."
   ]
 }

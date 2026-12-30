@@ -37,11 +37,18 @@ const COMMANDS: [&str; 9] = [
     "fireproofboats config <key:word> <value:word>",
 ];
 
+/// Tracked fireproof boat metadata kept in memory for O(1) checks and safe drop matching.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct TrackedBoat {
+    variant: BoatVariant,
+    last_pos: Option<[f64; 3]>,
+}
+
 /// Shared runtime state held by `Fireproofboats` and its registered `ItemPart`s.
 #[derive(Default)]
 pub struct State {
     /// Live fireproof boats indexed by entity ID for O(1) invulnerability checks & ticking.
-    pub(crate) boats: Mutex<HashMap<u32, BoatVariant>>,
+    pub(crate) boats: Mutex<HashMap<u32, TrackedBoat>>,
     /// Pending drop replacements recorded on `vehicle_destroy`, consumed by `item_spawn`.
     pub(crate) pending_drops: Mutex<DropReplacementMatcher>,
     /// Monotonic server tick counter for TTL pruning of pending drop matchers.
@@ -61,19 +68,44 @@ impl State {
         }
     }
 
-    /// Track a fireproof boat entity by ID and variant.
+    /// Track a fireproof boat entity by ID and variant, preserving any known position.
     pub fn track_boat(&self, entity_id: u32, variant: BoatVariant) {
-        game::lock(&self.boats).insert(entity_id, variant);
+        self.track_boat_at(entity_id, variant, None);
     }
 
-    /// Stop tracking a fireproof boat entity.
+    /// Track a fireproof boat entity by ID, variant, and optional world position.
+    pub fn track_boat_at(&self, entity_id: u32, variant: BoatVariant, pos: Option<[f64; 3]>) {
+        let mut boats = game::lock(&self.boats);
+        let entry = boats.entry(entity_id).or_insert(TrackedBoat {
+            variant,
+            last_pos: pos,
+        });
+        entry.variant = variant;
+        if pos.is_some() {
+            entry.last_pos = pos;
+        }
+    }
+
+    /// Update the cached world position of a tracked fireproof boat.
+    pub fn update_boat_pos(&self, entity_id: u32, pos: [f64; 3]) {
+        if let Some(entry) = game::lock(&self.boats).get_mut(&entity_id) {
+            entry.last_pos = Some(pos);
+        }
+    }
+
+    /// Stop tracking a fireproof boat entity, returning its variant.
     pub fn untrack_boat(&self, entity_id: u32) -> Option<BoatVariant> {
+        game::lock(&self.boats).remove(&entity_id).map(|t| t.variant)
+    }
+
+    /// Stop tracking a fireproof boat entity, returning its variant and last known position.
+    fn untrack_boat_entry(&self, entity_id: u32) -> Option<TrackedBoat> {
         game::lock(&self.boats).remove(&entity_id)
     }
 
-    /// Lookup a tracked fireproof boat variant by signed or unsigned entity ID.
+    /// Lookup a tracked fireproof boat variant by unsigned entity ID.
     pub fn boat_variant(&self, entity_id: u32) -> Option<BoatVariant> {
-        game::lock(&self.boats).get(&entity_id).copied()
+        game::lock(&self.boats).get(&entity_id).map(|t| t.variant)
     }
 
     /// Number of currently tracked fireproof boat entities.
@@ -86,6 +118,20 @@ impl State {
         self.change_lava_render_type.load(Ordering::Relaxed)
     }
 
+    /// Apply parsed client TOML config text if `(mod_id, file)` belongs to `fireproofboats`.
+    fn apply_config_text(&self, mod_id: &str, file: &str, text: &str) {
+        if mod_id == rules::MOD_ID && file == rules::CONFIG_FILE {
+            let parsed = rules::parse_client_config_toml(text);
+            self.change_lava_render_type
+                .store(parsed.change_lava_render_type, Ordering::Relaxed);
+        }
+    }
+
+    /// Apply parsed client TOML config text if `cfg` belongs to `fireproofboats`.
+    fn apply_config_file(&self, cfg: &ConfigFile) {
+        self.apply_config_text(&cfg.mod_id, &cfg.file, &cfg.text);
+    }
+
     /// Spawn a fireproof boat at `pos` in `dimension` and immediately register it in `boats`.
     pub fn spawn_boat(
         &self,
@@ -96,7 +142,7 @@ impl State {
         variant: BoatVariant,
     ) -> Option<u32> {
         let entity_id = game::summon_fireproof_boat(host, dimension, pos, yaw, variant)?;
-        self.track_boat(entity_id, variant);
+        self.track_boat_at(entity_id, variant, Some(pos));
         Some(entity_id)
     }
 
@@ -112,21 +158,27 @@ impl State {
     }
 
     /// Try to record a pending drop replacement for the nearest tracked fireproof boat near `pos`.
+    /// Falls back to each boat's cached `last_pos` if its entity handle is no longer readable.
     pub fn record_destroyed_at(&self, host: &dyn Host, pos: [f64; 3]) -> Option<BoatVariant> {
         let now = self.tick.load(Ordering::Relaxed);
         let max_sq = rules::DROP_MATCH_RADIUS * rules::DROP_MATCH_RADIUS;
         let matched = {
             let boats = game::lock(&self.boats);
             let mut best: Option<(u32, BoatVariant, f64)> = None;
-            for (&id, &variant) in boats.iter() {
-                if let Some(ep) = host.entity(id).and_then(|e| e.position(host)) {
-                    let dx = ep[0] - pos[0];
-                    let dy = ep[1] - pos[1];
-                    let dz = ep[2] - pos[2];
-                    let d2 = dx * dx + dy * dy + dz * dz;
-                    if d2 <= max_sq && best.is_none_or(|(_, _, bd2)| d2 < bd2) {
-                        best = Some((id, variant, d2));
-                    }
+            for (&id, &tracked) in boats.iter() {
+                let Some(ep) = host
+                    .entity(id)
+                    .and_then(|e| e.position(host))
+                    .or(tracked.last_pos)
+                else {
+                    continue;
+                };
+                let dx = ep[0] - pos[0];
+                let dy = ep[1] - pos[1];
+                let dz = ep[2] - pos[2];
+                let d2 = dx * dx + dy * dy + dz * dz;
+                if d2 <= max_sq && best.is_none_or(|(_, _, bd2)| d2 < bd2) {
+                    best = Some((id, tracked.variant, d2));
                 }
             }
             best
@@ -140,7 +192,7 @@ impl State {
     }
 
     /// Run one authoritative lava-buoyancy tick on a fireproof boat entity.
-    fn tick_fireproof_boat(&self, host: &mut dyn ServerHost, entity: EntityRef) {
+    fn tick_fireproof_boat(&self, host: &mut dyn ServerHost, entity_id: u32, entity: EntityRef) {
         if entity.is_on_fire(host).unwrap_or(false)
             || entity.fire_ticks(host).unwrap_or(0) > 0
         {
@@ -149,6 +201,7 @@ impl State {
         let Some(pos) = entity.position(host) else {
             return;
         };
+        self.update_boat_pos(entity_id, pos);
         let Some(level) = entity.level(host) else {
             return;
         };
@@ -166,6 +219,7 @@ impl State {
         entity.set_velocity(host, step.velocity);
         if step.lift_dy > 0.001 {
             entity.move_self(host, [0.0, step.lift_dy, 0.0]);
+            self.update_boat_pos(entity_id, [pos[0], pos[1] + step.lift_dy, pos[2]]);
         }
     }
 }
@@ -263,6 +317,22 @@ impl Hooks for Fireproofboats {
         }
     }
 
+    fn register_configs(&self, _host: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        event.configs.push(Config::new(
+            rules::MOD_ID,
+            ConfigKind::Client,
+            rules::DEFAULT_CLIENT_CONFIG_TOML,
+        ));
+    }
+
+    fn config_loading(&self, _host: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        self.s.apply_config_file(event.config);
+    }
+
+    fn config_reloading(&self, _host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        self.s.apply_config_file(event.config);
+    }
+
     fn server_tick(&self, _host: &mut dyn ServerHost, _event: &mut ServerTickEvent<'_>) {
         let tick = self.s.tick.fetch_add(1, Ordering::Relaxed) + 1;
         if tick % 20 == 0 {
@@ -288,7 +358,7 @@ impl Hooks for Fireproofboats {
             && let Some(tags) = entity.tags(&*host)
             && let Some(variant) = BoatVariant::from_tags(&tags)
         {
-            self.s.track_boat(event.entity, variant);
+            self.s.track_boat_at(event.entity, variant, Some(event.pos));
         }
         Flow::Continue
     }
@@ -298,15 +368,16 @@ impl Hooks for Fireproofboats {
         host: &mut dyn ServerHost,
         event: &mut EntityLeaveLevelEvent<'_>,
     ) {
-        if let Some(variant) = self.s.untrack_boat(event.entity) {
-            // If a tracked fireproof boat leaves due to destruction, queue drop replacement.
-            if matches!(event.reason, LeaveReason::Killed) {
-                let pos = host
+        if let Some(tracked) = self.s.untrack_boat_entry(event.entity) {
+            // Only queue a drop replacement when we have a real position; never fabricate [0,0,0].
+            if matches!(event.reason, LeaveReason::Killed)
+                && let Some(pos) = host
                     .entity(event.entity)
                     .and_then(|e| e.position(&*host))
-                    .unwrap_or([0.0; 3]);
+                    .or(tracked.last_pos)
+            {
                 let now = self.s.tick.load(Ordering::Relaxed);
-                game::lock(&self.s.pending_drops).record_destroy(pos, variant, now);
+                game::lock(&self.s.pending_drops).record_destroy(pos, tracked.variant, now);
             }
         }
     }
@@ -323,12 +394,13 @@ impl Hooks for Fireproofboats {
             if let Some(tags) = entity.tags(&*host)
                 && let Some(variant) = BoatVariant::from_tags(&tags)
             {
-                self.s.track_boat(event.entity, variant);
+                let pos = entity.position(&*host);
+                self.s.track_boat_at(event.entity, variant, pos);
             } else {
                 return;
             }
         }
-        self.s.tick_fireproof_boat(host, entity);
+        self.s.tick_fireproof_boat(host, event.entity, entity);
     }
 
     fn entity_invulnerability_check(
@@ -344,7 +416,7 @@ impl Hooks for Fireproofboats {
     }
 
     fn vehicle_destroy(&self, host: &mut dyn ServerHost, event: &mut VehicleDestroyEvent<'_>) {
-        if event.kind == "boat" || rules::is_boat_entity_kind(event.kind) {
+        if rules::is_boat_entity_kind(event.kind) {
             let _ = self.s.record_destroyed_at(&*host, event.pos);
         }
     }
@@ -487,14 +559,16 @@ fn run_command(
         }
         ModCommand::ConfigShow => {
             format!(
-                "[FireproofBoats] config change_lava_render_type={} (note: Horizon 0342a42 has no client fluid render-layer hook; tracked as config state only)",
-                s.change_lava_render_type()
+                "[FireproofBoats] config change_lava_render_type={} (file: config/{}; note: Horizon 0342a42 has no client fluid render-layer hook)",
+                s.change_lava_render_type(),
+                rules::CONFIG_FILE
             )
         }
         ModCommand::ConfigSetLavaRenderType(val) => {
             s.change_lava_render_type.store(val, Ordering::Relaxed);
             format!(
-                "[FireproofBoats] Set change_lava_render_type={val} (client fluid render-layer override pending Horizon API)"
+                "[FireproofBoats] Set change_lava_render_type={val} (runtime only; edit config/{} for persistence; fluid render-layer override pending Horizon API)",
+                rules::CONFIG_FILE
             )
         }
     };
@@ -694,5 +768,226 @@ mod tests {
         };
         mod_inst.entity_invulnerability_check(LevelSide::Server(&level), &mut ev_after);
         assert!(!ev_after.invulnerable);
+
+        // Bare "boat" and "chest_boat" entity kinds also honor fire immunity.
+        mod_inst.s.track_boat(8, BoatVariant::CRIMSON_CHEST);
+        for kind in ["boat", "chest_boat", "minecraft:oak_chest_boat"] {
+            let mut ev_bare = EntityInvulnerabilityCheckEvent {
+                entity: 8,
+                kind,
+                source: &source,
+                original_invulnerability: false,
+                invulnerable: false,
+            };
+            mod_inst.entity_invulnerability_check(LevelSide::Server(&level), &mut ev_bare);
+            assert!(ev_bare.invulnerable, "expected invulnerable for {kind}");
+        }
+    }
+
+    #[test]
+    fn client_config_registers_loads_and_reloads() {
+        let mod_inst = Fireproofboats::default();
+        let mut host = FakeHost::new();
+        let mut configs = Vec::new();
+        let mut reg = RegisterConfigsEvent {
+            configs: &mut configs,
+        };
+        mod_inst.register_configs(HostSide::Client(&mut host), &mut reg);
+        assert_eq!(configs.len(), 1);
+        assert_eq!(configs[0].mod_id, rules::MOD_ID);
+        assert_eq!(configs[0].kind, ConfigKind::Client);
+        assert_eq!(configs[0].file, rules::CONFIG_FILE);
+        assert!(rules::parse_client_config_toml(&configs[0].default).change_lava_render_type);
+
+        // Loading false updates runtime state.
+        mod_inst.s.apply_config_text(
+            rules::MOD_ID,
+            rules::CONFIG_FILE,
+            "[Client]\nchangeLavaRenderType = false\n",
+        );
+        assert!(!mod_inst.s.change_lava_render_type());
+
+        // Another mod's config file or wrong filename is ignored.
+        mod_inst.s.apply_config_text(
+            "othermod",
+            rules::CONFIG_FILE,
+            "[Client]\nchangeLavaRenderType = true\n",
+        );
+        assert!(!mod_inst.s.change_lava_render_type());
+        mod_inst.s.apply_config_text(
+            rules::MOD_ID,
+            "fireproofboats-common.toml",
+            "[Client]\nchangeLavaRenderType = true\n",
+        );
+        assert!(!mod_inst.s.change_lava_render_type());
+
+        // Reloading our own file flips it back to true.
+        mod_inst.s.apply_config_text(
+            rules::MOD_ID,
+            rules::CONFIG_FILE,
+            "[Client]\nchangeLavaRenderType = true\n",
+        );
+        assert!(mod_inst.s.change_lava_render_type());
+    }
+
+    #[test]
+    fn leave_and_destroy_use_last_pos_without_fabricating_origin() {
+        let mod_inst = Fireproofboats::default();
+        let mut host = FakeHost::new();
+
+        // Boat with NO known position leaves Killed -> must NOT queue a bogus drop at [0,0,0].
+        mod_inst.s.track_boat(11, BoatVariant::CRIMSON);
+        let mut ev_no_pos = EntityLeaveLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 11,
+            kind: "minecraft:oak_boat",
+            reason: LeaveReason::Killed,
+            stack: None,
+        };
+        mod_inst.entity_leave_level(&mut host, &mut ev_no_pos);
+        assert_eq!(mod_inst.s.tracked_boat_count(), 0);
+        assert!(game::lock(&mod_inst.s.pending_drops).is_empty());
+
+        // Boat with cached position unloaded to chunk -> untracked, NO drop queued.
+        mod_inst.s.track_boat_at(12, BoatVariant::WARPED, Some([100.0, 64.0, -50.0]));
+        let mut ev_unload = EntityLeaveLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 12,
+            kind: "minecraft:oak_boat",
+            reason: LeaveReason::UnloadedToChunk,
+            stack: None,
+        };
+        mod_inst.entity_leave_level(&mut host, &mut ev_unload);
+        assert_eq!(mod_inst.s.tracked_boat_count(), 0);
+        assert!(game::lock(&mod_inst.s.pending_drops).is_empty());
+
+        // Boat with cached position killed -> drop queued at its real position.
+        mod_inst.s.track_boat_at(13, BoatVariant::WARPED_CHEST, Some([24.0, 70.0, 12.0]));
+        let mut ev_killed = EntityLeaveLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 13,
+            kind: "minecraft:oak_chest_boat",
+            reason: LeaveReason::Killed,
+            stack: None,
+        };
+        mod_inst.entity_leave_level(&mut host, &mut ev_killed);
+        assert_eq!(
+            game::lock(&mod_inst.s.pending_drops).match_spawn(
+                rules::VANILLA_CHEST_BOAT_DROP,
+                [24.5, 70.0, 12.2],
+                1,
+            ),
+            Some(rules::WARPED_CHEST_BOAT_ID)
+        );
+
+        // vehicle_destroy matches via cached last_pos even if host.entity(id) is absent.
+        mod_inst.s.track_boat_at(14, BoatVariant::CRIMSON_CHEST, Some([-8.0, 32.0, 4.0]));
+        let mut ev_destroy = VehicleDestroyEvent {
+            kind: "boat",
+            pos: [-7.8, 32.0, 4.2],
+        };
+        mod_inst.vehicle_destroy(&mut host, &mut ev_destroy);
+        assert_eq!(mod_inst.s.tracked_boat_count(), 0);
+        assert_eq!(
+            game::lock(&mod_inst.s.pending_drops).match_spawn(
+                rules::VANILLA_CHEST_BOAT_DROP,
+                [-7.7, 32.0, 4.3],
+                1,
+            ),
+            Some(rules::CRIMSON_CHEST_BOAT_ID)
+        );
+    }
+
+    #[test]
+    fn command_dispatch_ignores_foreign_roots_and_handles_list_check_config() {
+        let mod_inst = Fireproofboats::default();
+        let mut host = FakeHost::new();
+        let source = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let dim = DimensionKey::OVERWORLD;
+
+        let foreign = CommandInvocation::new(
+            vec!["othermod".into(), "status".into()],
+            vec![],
+            dim,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(run_command(&mod_inst.s, &mut host, &source, &foreign).is_none());
+
+        let list_cmd = CommandInvocation::new(
+            vec!["fireproofboats".into(), "list".into()],
+            vec![],
+            dim,
+            [0.0, 64.0, 0.0],
+        );
+        let list_out = run_command(&mod_inst.s, &mut host, &source, &list_cmd).unwrap();
+        for id in rules::ALL_ITEMS {
+            assert!(list_out.contains(id), "missing {id} in list output: {list_out}");
+        }
+
+        let check_cmd = CommandInvocation::new(
+            vec!["fireproofboats".into(), "check".into()],
+            vec![CommandArgument::new(
+                "target".into(),
+                CommandArgumentValue::String("minecraft:warped_planks".into()),
+            )],
+            dim,
+            [0.0, 64.0, 0.0],
+        );
+        let check_out = run_command(&mod_inst.s, &mut host, &source, &check_cmd).unwrap();
+        assert!(check_out.contains("fireproof=true") && check_out.contains("burn_odds=0"));
+
+        let cfg_camel = CommandInvocation::new(
+            vec!["fireproofboats".into(), "config".into()],
+            vec![
+                CommandArgument::new(
+                    "key".into(),
+                    CommandArgumentValue::String("changeLavaRenderType".into()),
+                ),
+                CommandArgument::new(
+                    "value".into(),
+                    CommandArgumentValue::String("false".into()),
+                ),
+            ],
+            dim,
+            [0.0, 64.0, 0.0],
+        );
+        let cfg_out = run_command(&mod_inst.s, &mut host, &source, &cfg_camel).unwrap();
+        assert!(cfg_out.contains("change_lava_render_type=false"));
+        assert!(cfg_out.contains(rules::CONFIG_FILE));
+        assert!(!mod_inst.s.change_lava_render_type());
+
+        let invalid = CommandInvocation::new(
+            vec!["fireproofboats".into(), "spawn".into()],
+            vec![CommandArgument::new(
+                "wood".into(),
+                CommandArgumentValue::String("oak".into()),
+            )],
+            dim,
+            [0.0, 64.0, 0.0],
+        );
+        let inv_out = run_command(&mod_inst.s, &mut host, &source, &invalid).unwrap();
+        assert!(inv_out.contains("Unknown fireproof boat wood"));
+    }
+
+    #[test]
+    fn boat_nbt_and_lava_level_helpers() {
+        let nbt = game::boat_nbt(BoatVariant::WARPED_CHEST, 90.0);
+        assert_eq!(nbt.get(&"Fire".into()), Some(&Tag::Short(0)));
+        assert_eq!(
+            nbt.get(&"Tags".into()),
+            Some(&Tag::List(vec![
+                Tag::String(rules::TAG_FIREPROOF.into()),
+                Tag::String(rules::TAG_WARPED.into()),
+                Tag::String(rules::TAG_CHEST.into()),
+            ]))
+        );
+        assert!(matches!(nbt.get(&"Rotation".into()), Some(Tag::List(v)) if v.len() == 2));
+
+        assert_eq!(game::parse_lava_block_level("minecraft:lava"), Some(0));
+        assert_eq!(game::parse_lava_block_level("minecraft:lava[level=3]"), Some(3));
+        assert_eq!(game::parse_lava_block_level("minecraft:lava[level=8]"), Some(8));
+        assert_eq!(game::parse_lava_block_level("minecraft:water"), None);
     }
 }

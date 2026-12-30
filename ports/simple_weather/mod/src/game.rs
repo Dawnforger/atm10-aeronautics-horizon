@@ -1,9 +1,9 @@
 //! Horizon host glue bridging `rules` with `ClientHost` and `ServerHost`.
-use std::collections::HashMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::rules::{
-    self, ParticleQuality, PrecipitationKind, WeatherConfig, Xorshift64,
+    self, ParticleQuality, PrecipitationKind, RainSoundTimer, WeatherConfig, Xorshift64,
 };
 use mod_api::*;
 
@@ -88,20 +88,49 @@ pub fn compute_camera_velocity(prev: &mut Option<[f64; 3]>, current: [f64; 3]) -
     vel
 }
 
+/// Combine an optional local-player velocity reading with the camera-delta fallback.
+pub fn resolve_velocity_from_opt(
+    local_vel: Option<[f64; 3]>,
+    prev_camera: &mut Option<[f64; 3]>,
+    camera: [f64; 3],
+) -> [f32; 3] {
+    let cam_vel = compute_camera_velocity(prev_camera, camera);
+    if let Some(vel) = local_vel {
+        if vel.iter().all(|v| v.is_finite()) {
+            return [vel[0] as f32, vel[1] as f32, vel[2] as f32];
+        }
+    }
+    cam_vel
+}
+
+/// Resolve player movement velocity directly from `local_player().entity().velocity()`,
+/// falling back to per-tick camera delta when no local player entity is available (e.g. freecam).
+pub fn resolve_player_velocity(
+    host: &dyn ClientHost,
+    prev_camera: &mut Option<[f64; 3]>,
+    camera: [f64; 3],
+) -> [f32; 3] {
+    let local_vel = host.local_player().and_then(|p| p.entity().velocity(host));
+    resolve_velocity_from_opt(local_vel, prev_camera, camera)
+}
+
 /// Result summary of a single `spawn_weather_particles` pass.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct SpawnCounts {
     pub rain: u32,
     pub snow: u32,
     pub splashes: u32,
+    pub sound_played: bool,
 }
 
-/// Drive Simple Weather's per-tick rain, snow, and splash spawning on the active client level.
+/// Drive Simple Weather's per-tick rain, snow, splash, and ambient rain audio on the active client level.
+#[allow(clippy::too_many_arguments)]
 pub fn spawn_weather_particles(
     host: &mut dyn ClientHost,
     cfg: &WeatherConfig,
     keys: ParticleKeys,
     rng: &mut Xorshift64,
+    sound_timer: &mut RainSoundTimer,
     dimension: &str,
     camera: [f64; 3],
     rain_level: f32,
@@ -111,6 +140,9 @@ pub fn spawn_weather_particles(
     let mut counts = SpawnCounts::default();
     let runs_normally = host.tick_rate().is_none_or(|r| !r.frozen);
     if !rules::should_run_weather_tick(cfg, host.is_paused(), runs_normally, rain_level) {
+        if rain_level <= rules::MIN_RAIN_LEVEL || !cfg.override_weather {
+            sound_timer.reset();
+        }
         return counts;
     }
 
@@ -129,7 +161,7 @@ pub fn spawn_weather_particles(
     let cam_z = camera[2].floor() as i32;
     let center = rules::spawn_lead_center(cam_x, cam_z, vel[0], vel[2]);
 
-    // Roll all candidate positions purely first, then batch-query column surfaces in one host call.
+    // Roll all candidate positions purely first, then batch-query deduplicated column surfaces.
     let mut rain_cands: Vec<(i32, i32, i32)> = Vec::new();
     let mut snow_cands: Vec<(i32, i32, i32)> = Vec::new();
     for _ in 0..iterations {
@@ -144,31 +176,33 @@ pub fn spawn_weather_particles(
         }
     }
 
-    if rain_cands.is_empty() && snow_cands.is_empty() {
-        return counts;
-    }
-
-    let mut cols: Vec<(i32, i32)> = Vec::with_capacity(
-        (rain_cands.len() + snow_cands.len()).min(rules::MAX_COLUMNS_PER_TICK),
+    // Reserve one sample column near the camera for ambient rain sound restoration.
+    let sound_col = (
+        cam_x + rng.next_int_inclusive(-rules::RAIN_SOUND_RANGE, rules::RAIN_SOUND_RANGE),
+        cam_z + rng.next_int_inclusive(-rules::RAIN_SOUND_RANGE, rules::RAIN_SOUND_RANGE),
     );
+
+    let mut unique_cols: BTreeSet<(i32, i32)> = BTreeSet::new();
+    unique_cols.insert(sound_col);
     for &(x, _, z) in rain_cands.iter().chain(snow_cands.iter()) {
-        if cols.len() >= rules::MAX_COLUMNS_PER_TICK {
+        if unique_cols.len() >= rules::MAX_COLUMNS_PER_TICK {
             break;
         }
-        cols.push((x, z));
+        unique_cols.insert((x, z));
     }
+    let cols: Vec<(i32, i32)> = unique_cols.into_iter().collect();
 
     let surfaces = host
         .client_surface_columns(&cols, Heightmap::MotionBlocking)
         .unwrap_or_default();
-    let mut surface_map: HashMap<(i32, i32), SurfaceColumn> = HashMap::with_capacity(cols.len());
+    let mut surface_map: BTreeMap<(i32, i32), SurfaceColumn> = BTreeMap::new();
     for (coord, surf) in cols.into_iter().zip(surfaces.into_iter()) {
         if let Some(s) = surf {
             surface_map.insert(coord, s);
         }
     }
 
-    let mut water_color_cache: HashMap<String, u32> = HashMap::new();
+    let mut water_color_cache: BTreeMap<String, u32> = BTreeMap::new();
     let now_ms = if is_fools { current_millis() } else { 0 };
     let rain_opts = ParticleOptions::simple(keys.rain);
     let snow_opts = ParticleOptions::simple(keys.snow);
@@ -197,7 +231,7 @@ pub fn spawn_weather_particles(
 
         let biome_id = if cfg.full_biome_lookup {
             level
-                .client_biome(host, [x, surf.height.max(spawn_y), z])
+                .client_biome(host, [x, spawn_y, z])
                 .unwrap_or_else(|| surf.biome.clone())
         } else {
             surf.biome.clone()
@@ -211,7 +245,7 @@ pub fn spawn_weather_particles(
                     .unwrap_or(0x3F76E4)
             });
 
-        let salt = (rng.next_u64() % rules::FOOLS_CYCLE_MS) as u64;
+        let salt = rng.next_u64() % rules::FOOLS_CYCLE_MS;
         let tint_rgb24 = rules::rain_tint_rgb24(water_color, is_fools, now_ms, salt);
         let seed_f32 = (rng.next_u64() & 0x00FF_FFFF) as f32;
         let at = [
@@ -228,18 +262,24 @@ pub fn spawn_weather_particles(
         ];
         if host.add_particle_data(&rain_opts, data, at, vel0) {
             counts.rain += 1;
-        }
 
-        // Because `ParticleProvider::tick` has no `Host`, emit vanilla rain splash at the
-        // column surface using the configured `rain_collision_percent`.
-        if rules::should_spawn_collision_splash(rng, cfg.rain_collision_percent) {
-            let splash_at = [
-                at[0],
-                surf.height as f64 + rules::SPLASH_Y_OFFSET,
-                at[2],
-            ];
-            if host.add_particle(&splash_opts, splash_at, [0.0, 0.0, 0.0]) {
-                counts.splashes += 1;
+            // Because `ParticleProvider::tick` has no `Host`, emit vanilla rain splash at the
+            // column surface only when rain actually spawned above a rain-receiving surface.
+            let surface_rains = surf.height <= spawn_y
+                && level
+                    .precipitation_at(host, [x, surf.height, z])
+                    .map(map_precipitation)
+                    == Some(PrecipitationKind::Rain);
+            if surface_rains && rules::should_spawn_collision_splash(rng, cfg.rain_collision_percent)
+            {
+                let splash_at = [
+                    at[0],
+                    surf.height as f64 + rules::SPLASH_Y_OFFSET,
+                    at[2],
+                ];
+                if host.add_particle(&splash_opts, splash_at, [0.0, 0.0, 0.0]) {
+                    counts.splashes += 1;
+                }
             }
         }
     }
@@ -252,7 +292,7 @@ pub fn spawn_weather_particles(
         if !check_precip(host, level, [x, y, z], surf.height, PrecipitationKind::Snow) {
             continue;
         }
-        let salt = (rng.next_u64() % rules::FOOLS_CYCLE_MS) as u64;
+        let salt = rng.next_u64() % rules::FOOLS_CYCLE_MS;
         let tint_rgb24 = rules::snow_tint_rgb24(is_fools, now_ms, salt);
         let seed_f32 = (rng.next_u64() & 0x00FF_FFFF) as f32;
         let at = [
@@ -272,6 +312,32 @@ pub fn spawn_weather_particles(
         }
     }
 
+    // Restore vanilla ambient rain audio (suppressed when `tick_weather_effects` cancels).
+    if let Some(surf) = surface_map.get(&sound_col) {
+        let is_rain_surface = level
+            .precipitation_at(host, [sound_col.0, surf.height, sound_col.1])
+            .map(map_precipitation)
+            == Some(PrecipitationKind::Rain);
+        if is_rain_surface && sound_timer.should_play(rain_level, rng) {
+            let can_sky_cam = level.can_see_sky(host, [cam_x, cam_y, cam_z]).unwrap_or(true);
+            if let Some(spec) = rules::select_rain_sound(
+                cam_y,
+                sound_col.0,
+                surf.height,
+                sound_col.1,
+                rain_level,
+                can_sky_cam,
+            ) {
+                let play = SoundPlay::at(spec.event, SoundSource::Weather, spec.position)
+                    .with_volume(spec.volume)
+                    .with_pitch(spec.pitch);
+                if host.play_local_sound(&play, 0).is_some() {
+                    counts.sound_played = true;
+                }
+            }
+        }
+    }
+
     counts
 }
 
@@ -282,12 +348,32 @@ fn check_precip(
     surface_height: i32,
     expected: PrecipitationKind,
 ) -> bool {
+    if surface_height > pos[1] {
+        return false;
+    }
     let can_sky = level.can_see_sky(host, pos).unwrap_or(false);
+    if !can_sky {
+        return false;
+    }
     let precip = level
         .precipitation_at(host, pos)
         .map(map_precipitation)
         .unwrap_or(PrecipitationKind::None);
-    // Treat blocks below the motion-blocking surface as obstructed (approximating full-block check).
-    let is_obstructed = pos[1] < surface_height;
-    rules::can_precipitate_at(pos[1], surface_height, can_sky, is_obstructed, precip, expected)
+    if precip != expected {
+        return false;
+    }
+    // Check actual empty-context block collision shape (`isCollisionShapeFullBlock`) only for
+    // candidates that already passed heightmap, sky, and biome precipitation filters.
+    let aabb = [
+        pos[0] as f64,
+        pos[1] as f64,
+        pos[2] as f64,
+        pos[0] as f64 + 1.0,
+        pos[1] as f64 + 1.0,
+        pos[2] as f64 + 1.0,
+    ];
+    let is_full_block = level
+        .collision_boxes(host, aabb)
+        .is_some_and(|boxes| rules::is_full_unit_collision_box(pos, &boxes));
+    rules::can_precipitate_at(pos[1], surface_height, can_sky, is_full_block, precip, expected)
 }

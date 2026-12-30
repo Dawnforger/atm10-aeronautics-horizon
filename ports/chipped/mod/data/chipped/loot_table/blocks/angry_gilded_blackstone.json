@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chipped:angry_gilded_blackstone"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "chipped:blocks/angry_gilded_blackstone"
+}

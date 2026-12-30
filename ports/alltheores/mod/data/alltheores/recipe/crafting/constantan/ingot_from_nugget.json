@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/constantan"
-    }
+    "a": "#c:nuggets/constantan"
   },
   "result": {
     "id": "alltheores:constantan_ingot",

@@ -41,8 +41,10 @@
           "pattern": "minecraft:gradient"
         }
       ],
-      "minecraft:hide_additional_tooltip": {},
-      "minecraft:item_name": "{\"color\":\"gold\",\"translate\":\"aether.block.aether.swet_banner\"}"
+      "minecraft:item_name": {
+        "color": "gold",
+        "translate": "aether.block.aether.swet_banner"
+      }
     },
     "count": 1,
     "id": "minecraft:black_banner"

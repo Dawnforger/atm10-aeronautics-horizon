@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "CGC",
+    "CPC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "xycraft_machines:port_energy",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "xycraft_machines:pipe_energy",
+    "count": 6
+  }
+}

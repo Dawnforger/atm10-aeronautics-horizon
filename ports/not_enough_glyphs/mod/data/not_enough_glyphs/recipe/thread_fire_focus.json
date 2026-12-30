@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:blaze_powder",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_fire_focus",
+    "count": 1
+  }
+}

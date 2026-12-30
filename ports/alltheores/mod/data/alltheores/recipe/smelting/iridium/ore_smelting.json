@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/iridium"
-  },
+  "ingredient": "#c:ores/iridium",
   "result": {
     "id": "alltheores:iridium_ingot",
     "count": 1

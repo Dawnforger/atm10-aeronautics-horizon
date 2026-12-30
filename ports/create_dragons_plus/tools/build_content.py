@@ -44,6 +44,31 @@ VANILLA_DYES = [
     "black",
 ]
 
+VANILLA_DYES_HEX = {
+    "white": 0xF9FFFE,
+    "orange": 0xF9801D,
+    "magenta": 0xC74EBD,
+    "light_blue": 0x3AB3DA,
+    "yellow": 0xFED83D,
+    "lime": 0x80C71F,
+    "pink": 0xF38BAA,
+    "gray": 0x474F52,
+    "light_gray": 0x9D9D97,
+    "cyan": 0x169C9C,
+    "purple": 0x8932B8,
+    "blue": 0x3C44AA,
+    "brown": 0x835432,
+    "green": 0x5E7C16,
+    "red": 0xB02E26,
+    "black": 0x1D1D21,
+}
+
+# Lang entries omitted by upstream Registrate noop() (normally inherited from Create's PackageItem).
+EXTRA_LANG_KEYS = {
+    "item.create_dragons_plus.rare_blaze_package": "Rare Blaze Package",
+    "item.create_dragons_plus.rare_marble_gate_package": "Rare Marble Gate Package",
+}
+
 # External mod prefixes whose optional recipes/tags we filter out when standalone.
 OPTIONAL_MOD_PREFIXES = (
     "arts_and_crafts",
@@ -53,6 +78,19 @@ OPTIONAL_MOD_PREFIXES = (
     "aether",
     "dndesires",
 )
+
+# Standalone recipes/advancements requiring `create` or `aeronautics` go into inline
+# `mod/src/optional_data.rs` and are emitted via `Hooks::data_pack_files` only when loaded.
+AERONAUTICS_FILES = {
+    "recipe/crafting/levitite_fragile_fluid_tank.json",
+    "advancement/recipes/levitite_fragile_fluid_tank.json",
+}
+CREATE_CRAFTING_FILES = {
+    "recipe/crafting/fluid_hatch.json",
+    "recipe/crafting/fragile_fluid_tank.json",
+    "advancement/recipes/fluid_hatch.json",
+    "advancement/recipes/fragile_fluid_tank.json",
+}
 
 # Texture/parent fallbacks so standalone .hmod has zero missing references even without Create loaded.
 TEXTURE_FALLBACKS = {
@@ -105,16 +143,135 @@ def should_skip_compat_recipe(rel_name: str, obj: dict) -> bool:
     return False
 
 
+def convert_loot_table_26(obj: dict) -> dict:
+    """Convert a 1.21.1 block loot table JSON dict to exact MC 26.4.1 schema.
+
+    In 26.4.1:
+      - pool `conditions: [{"condition": "minecraft:survives_explosion"}]` ->
+        pool `condition: {"type": "minecraft:survives_explosion"}`
+      - `rolls: 1.0` -> integer `rolls: 1`
+      - omit default `bonus_rolls: 0.0`
+    """
+    out = dict(obj)
+    out.pop("neoforge:conditions", None)
+    if "pools" in out and isinstance(out["pools"], list):
+        new_pools = []
+        for pool in out["pools"]:
+            if not isinstance(pool, dict):
+                continue
+            p = dict(pool)
+            p.pop("neoforge:conditions", None)
+            if p.get("bonus_rolls") in (0, 0.0):
+                p.pop("bonus_rolls", None)
+            if isinstance(p.get("rolls"), float) and p["rolls"].is_integer():
+                p["rolls"] = int(p["rolls"])
+            conds = p.pop("conditions", None)
+            if isinstance(conds, list) and len(conds) == 1 and isinstance(conds[0], dict):
+                c0 = conds[0]
+                if isinstance(c0.get("condition"), str):
+                    p["condition"] = {"type": cc.LOOT_CONDITION_RENAMES.get(c0["condition"], c0["condition"])}
+                else:
+                    p["condition"] = cc.convert_loot_condition(c0)
+            elif isinstance(conds, list) and conds:
+                p["conditions"] = cc.convert_loot_condition(conds)
+            new_pools.append(p)
+        out["pools"] = new_pools
+    return out
+
+
+def flatten_ingredient_26(ing: object) -> object:
+    """Convert MC 1.21.1 object ingredient (`{"item": "x"}` / `{"tag": "t"}`) to 26.4.1 flat string."""
+    if isinstance(ing, str):
+        return ing
+    if isinstance(ing, dict):
+        if "item" in ing and isinstance(ing["item"], str):
+            return ing["item"]
+        if "tag" in ing and isinstance(ing["tag"], str):
+            return f"#{ing['tag']}"
+    if isinstance(ing, list):
+        return [flatten_ingredient_26(x) for x in ing]
+    return ing
+
+
+def convert_recipe_26(obj: dict) -> dict:
+    """Normalize a crafting recipe JSON dict to MC 26.4.1 flat ingredient schema."""
+    out = cc.strip_neoforge_conditions(obj)
+    rtype = out.get("type", "")
+    if rtype == "minecraft:crafting_shaped":
+        out.pop("category", None)
+        if isinstance(out.get("key"), dict):
+            out["key"] = {k: flatten_ingredient_26(v) for k, v in out["key"].items()}
+    elif rtype == "minecraft:crafting_shapeless":
+        out.pop("category", None)
+        if isinstance(out.get("ingredients"), list):
+            out["ingredients"] = [flatten_ingredient_26(v) for v in out["ingredients"]]
+    return out
+
+
+def convert_advancement_26(obj: dict) -> dict:
+    """Normalize a recipe advancement JSON dict to MC 26.4.1 schema (`recipes` plural)."""
+    out = cc.strip_neoforge_conditions(obj)
+    criteria = out.get("criteria")
+    if isinstance(criteria, dict):
+        new_criteria = {}
+        for cname, cobj in criteria.items():
+            if isinstance(cobj, dict) and cobj.get("trigger") == "minecraft:recipe_unlocked":
+                co = dict(cobj)
+                cond = dict(co.get("conditions") or {})
+                if "recipe" in cond and "recipes" not in cond:
+                    cond["recipes"] = cond.pop("recipe")
+                co["conditions"] = cond
+                new_criteria[cname] = co
+            else:
+                new_criteria[cname] = cobj
+        out["criteria"] = new_criteria
+    return out
+
+
+def write_optional_data_rs(
+    create_entries: list[tuple[str, str]],
+    aeronautics_entries: list[tuple[str, str]],
+) -> None:
+    """Emit inline `mod/src/optional_data.rs` (no `include_bytes!("../...")`)."""
+    def fmt_slice(name: str, entries: list[tuple[str, str]], doc: str) -> str:
+        lines = [f"/// {doc}", f"pub const {name}: &[(&str, &str)] = &["]
+        for key, json_text in entries:
+            lines.append(f'    ({json.dumps(key)}, r##"{json_text}"##),')
+        lines.append("];")
+        return "\n".join(lines)
+
+    body = "\n\n".join([
+        "//! Gated cross-mod recipes & advancements injected via `Hooks::data_pack_files`",
+        "//! only when `create` or `aeronautics` is loaded. Generated by `tools/build_content.py`.",
+        fmt_slice(
+            "CREATE_DATA_FILES",
+            create_entries,
+            "Recipes and advancements requiring the `create` mod (`create:mixing`/`filling`/`emptying` and Create crafting ingredients).",
+        ),
+        fmt_slice(
+            "AERONAUTICS_DATA_FILES",
+            aeronautics_entries,
+            "Recipes and advancements requiring the `aeronautics` mod (`aeronautics:levitite_blend_bucket`).",
+        ),
+        "",
+    ])
+    out_path = MOD_DIR / "src" / "optional_data.rs"
+    out_path.write_text(body, encoding="utf-8")
+
+
 def extract_data() -> dict[str, int]:
     counts = {
         "copied": 0,
+        "gated_create": 0,
+        "gated_aeronautics": 0,
         "skipped_compat": 0,
         "skipped_other_ns": 0,
-        "skipped_non_vanilla_adv": 0,
         "invalid_json": 0,
     }
     data_out = MOD_DIR / "data"
     clean_dir(data_out)
+    create_entries: list[tuple[str, str]] = []
+    aeronautics_entries: list[tuple[str, str]] = []
 
     with zipfile.ZipFile(JAR_PATH) as z:
         for name in sorted(z.namelist()):
@@ -143,18 +300,37 @@ def extract_data() -> dict[str, int]:
                     counts["invalid_json"] += 1
                     continue
                 if isinstance(obj, dict):
+                    rel_in_ns = "/".join(parts[2:])
                     if folder == "recipe":
                         if should_skip_compat_recipe(name, obj):
                             counts["skipped_compat"] += 1
                             continue
-                        obj = cc.strip_neoforge_conditions(obj)
+                        obj = convert_recipe_26(obj)
+                        rtype = obj.get("type", "")
+                        if ns == "create_dragons_plus":
+                            pack_key = f"recipe/{ns}:{'/'.join(parts[3:])[:-5]}"
+                            if rel_in_ns in AERONAUTICS_FILES:
+                                aeronautics_entries.append((pack_key, json.dumps(obj, separators=(",", ":"))))
+                                counts["gated_aeronautics"] += 1
+                                continue
+                            if rel_in_ns in CREATE_CRAFTING_FILES or rtype.startswith("create:"):
+                                create_entries.append((pack_key, json.dumps(obj, separators=(",", ":"))))
+                                counts["gated_create"] += 1
+                                continue
                     elif folder == "loot_table":
-                        obj = cc.convert_loot_table(obj)
+                        obj = convert_loot_table_26(obj)
                     elif folder == "advancement":
-                        # Strip neoforge:conditions from recipe advancements so Horizon loads them cleanly.
-                        obj = cc.strip_neoforge_conditions(obj)
-                    elif folder == "data_maps":
-                        obj = cc.strip_neoforge_conditions(obj)
+                        obj = convert_advancement_26(obj)
+                        if ns == "create_dragons_plus":
+                            pack_key = f"advancement/{ns}:{'/'.join(parts[3:])[:-5]}"
+                            if rel_in_ns in AERONAUTICS_FILES:
+                                aeronautics_entries.append((pack_key, json.dumps(obj, separators=(",", ":"))))
+                                counts["gated_aeronautics"] += 1
+                                continue
+                            if rel_in_ns in CREATE_CRAFTING_FILES:
+                                create_entries.append((pack_key, json.dumps(obj, separators=(",", ":"))))
+                                counts["gated_create"] += 1
+                                continue
                     else:
                         obj = cc.strip_neoforge_conditions(obj)
                 cc.write_json(dest, obj)
@@ -164,7 +340,7 @@ def extract_data() -> dict[str, int]:
                 dest.write_bytes(raw)
                 counts["copied"] += 1
 
-    # Ensure fluid tags for vanilla dyes & dragon breath exist cleanly
+    write_optional_data_rs(create_entries, aeronautics_entries)
     return counts
 
 
@@ -209,9 +385,9 @@ def extract_assets() -> dict[str, int]:
                 continue
             if ns not in ASSET_NAMESPACES:
                 continue
-            # Skip optional compat dye blockstates/models so assets stay focused on registered content
+            # Skip optional compat dye blockstates/models/items so assets stay focused on registered content
             fname = Path(name).name
-            if any(parts[2] in ("blockstates", "models") and fname.startswith(p) for p in OPTIONAL_MOD_PREFIXES):
+            if any(parts[2] in ("blockstates", "models", "items") and fname.startswith(p) for p in OPTIONAL_MOD_PREFIXES):
                 counts["skipped_compat"] += 1
                 continue
 
@@ -224,6 +400,12 @@ def extract_assets() -> dict[str, int]:
                     counts["patched_models"] += 1
                 cc.write_json(dest, patched)
                 counts["copied"] += 1
+            elif name == "assets/create_dragons_plus/lang/en_us.json":
+                obj = json.loads(raw.decode("utf-8"))
+                for k, v in EXTRA_LANG_KEYS.items():
+                    obj.setdefault(k, v)
+                cc.write_json(dest, obj)
+                counts["copied"] += 1
             elif name == "assets/create_dragons_plus/blockstates/dragon_breath_cauldron.json":
                 # Keep exact upstream blockstate (level=1..4)
                 dest.parent.mkdir(parents=True, exist_ok=True)
@@ -234,12 +416,27 @@ def extract_assets() -> dict[str, int]:
                 dest.write_bytes(raw)
                 counts["copied"] += 1
 
-    # Also ensure assets/create_dragons_plus/items/<id>.json exist for Horizon 26.4.1
+    # Ensure assets/create_dragons_plus/items/<id>.json exist for Horizon 26.4.1 (with constant tints for dye buckets)
     for item_id, model_id in ITEM_DEFINITIONS:
+        if item_id.endswith("_dye_bucket"):
+            color = item_id[: -len("_dye_bucket")]
+            if color in VANILLA_DYES_HEX:
+                argb = (0xFF000000 | VANILLA_DYES_HEX[color]) - 0x100000000
+                cc.write_json(
+                    MOD_DIR / "assets" / "create_dragons_plus" / "items" / f"{item_id}.json",
+                    {
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": model_id,
+                            "tints": [{"type": "minecraft:constant", "value": argb}],
+                        }
+                    },
+                )
+                counts["item_defs"] += 1
+                continue
         cc.write_item_definition(MOD_DIR, "create_dragons_plus", item_id, model_id)
         counts["item_defs"] += 1
 
-    # Ensure fluid bucket models reference valid textures
     return counts
 
 
@@ -247,6 +444,17 @@ def main() -> None:
     data_counts = extract_data()
     asset_counts = extract_assets()
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Also place upstream license text and NOTICE inside mod/ so cargo-horizon-mod packs them into the .hmod.
+    for src_name, dst_name in (
+        ("UPSTREAM-LICENSE.txt", "LICENSE"),
+        ("UPSTREAM-LICENSE.txt", "UPSTREAM-LICENSE.txt"),
+        ("UPSTREAM-LICENSE-CREATE.txt", "UPSTREAM-LICENSE-CREATE.txt"),
+        ("UPSTREAM-LICENSE-PONDER.txt", "UPSTREAM-LICENSE-PONDER.txt"),
+        ("NOTICE", "NOTICE"),
+    ):
+        src = PORT_DIR / src_name
+        if src.is_file():
+            shutil.copy2(src, MOD_DIR / dst_name)
     print(f"[PERMISSIVE_EXTRACT] data={data_counts} assets={asset_counts} licenses={licenses}")
 
 

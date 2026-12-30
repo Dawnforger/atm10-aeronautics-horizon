@@ -5,6 +5,7 @@
 
 pub mod rules;
 mod game;
+mod optional_data;
 
 use game::lock;
 use mod_api::*;
@@ -15,7 +16,7 @@ use rules::{
     COMP_GLOBAL_POS, COMP_TICK_CONFIG, ITEM_NETWORK_ANALYSER, ITEM_TICK_ANALYSER,
 };
 use std::collections::BTreeMap;
-use std::sync::atomic::{AtomicI64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex};
 
 const COMMANDS: [&str; 12] = [
@@ -45,6 +46,7 @@ pub struct State {
     pub last_profile: Mutex<Option<ProfileData>>,
     pub last_target: Mutex<Option<GlobalPos>>,
     pub tick_counter: AtomicI64,
+    pub has_ae2: AtomicBool,
 }
 
 impl State {
@@ -126,7 +128,24 @@ impl Ae2netanalyser {
 
 #[mod_api::horizon_mod]
 impl Hooks for Ae2netanalyser {
-    fn register(&self, _r: &mut dyn Registrar, _ctx: &RegistrationContext) {}
+    fn register(&self, _r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        let ae2_present = ctx.mods().get("ae2").is_some();
+        self.state.has_ae2.store(ae2_present, Ordering::Relaxed);
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        // Gate AE2-dependent recipe and advancement so standalone Horizon loads 0 invalid refs.
+        if self.state.has_ae2.load(Ordering::Relaxed) {
+            event.files.push((
+                optional_data::AE2_GATED_RECIPE_KEY.to_owned(),
+                optional_data::AE2_GATED_RECIPE.to_vec(),
+            ));
+            event.files.push((
+                optional_data::AE2_GATED_ADVANCEMENT_KEY.to_owned(),
+                optional_data::AE2_GATED_ADVANCEMENT.to_vec(),
+            ));
+        }
+    }
 
     fn component_types(&self, _context: &RegistrationContext, event: &mut ComponentTypesEvent<'_>) {
         for id in [COMP_ANALYZER_CONFIG, COMP_TICK_CONFIG, COMP_GLOBAL_POS] {
@@ -290,10 +309,11 @@ impl Hooks for Ae2netanalyser {
                 };
                 game::tell(server, player, msg);
             } else {
+                let has_perm = game::player_can_profile(server, player);
                 let code = lock(&self.state.request_box).request_profile(
                     player,
                     cfg.duration_secs,
-                    true,
+                    has_perm,
                     self.state.now_tick(),
                 );
                 game::tell(server, player, respond_code_message(code, cfg.duration_secs));
@@ -345,6 +365,18 @@ impl Hooks for Ae2netanalyser {
         lock(&self.state.request_box).remove_player(event.player);
     }
 
+    fn player_changed_dimension(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut PlayerChangedDimensionEvent<'_>,
+    ) {
+        lock(&self.state.tracker).remove(event.player);
+    }
+
+    fn player_respawned(&self, _host: &mut dyn ServerHost, event: &mut PlayerRespawnedEvent<'_>) {
+        lock(&self.state.tracker).remove(event.player);
+    }
+
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         for usage in COMMANDS {
             event.commands.push(Command::new(usage));
@@ -365,17 +397,30 @@ impl Hooks for Ae2netanalyser {
         if event.stage != RenderLevelStage::AfterLevel {
             return;
         }
+        let Some(held) = host.local_held_stack(Hand::Main) else {
+            return;
+        };
+        let held_id = game::stack_id(host, &held);
         let dim = host.dimension();
-        if let Some((net_dim, data)) = lock(&self.state.last_network).as_ref()
-            && net_dim == dim
+        if held_id == ITEM_NETWORK_ANALYSER {
+            let target_dim_matches = game::read_global_pos(&held, COMP_GLOBAL_POS)
+                .map(|g| g.dimension == dim)
+                .unwrap_or(true);
+            if target_dim_matches
+                && let Some((net_dim, data)) = lock(&self.state.last_network).as_ref()
+                && net_dim == dim
+            {
+                let cfg = game::read_analyser_config(&held, COMP_ANALYZER_CONFIG)
+                    .unwrap_or_else(|| self.state.active_analyser_config());
+                let ch = *lock(&self.state.channel_mode);
+                let plan = build_network_overlay(data, &cfg, ch);
+                game::submit_overlay_plan(&mut *event.draw, &plan);
+            }
+        } else if held_id == ITEM_TICK_ANALYSER
+            && let Some(profile) = lock(&self.state.last_profile).as_ref()
         {
-            let cfg = self.state.active_analyser_config();
-            let ch = *lock(&self.state.channel_mode);
-            let plan = build_network_overlay(data, &cfg, ch);
-            game::submit_overlay_plan(&mut *event.draw, &plan);
-        }
-        if let Some(profile) = lock(&self.state.last_profile).as_ref() {
-            let cfg = self.state.active_tick_config();
+            let cfg = game::read_tick_config(&held, COMP_TICK_CONFIG)
+                .unwrap_or_else(|| self.state.active_tick_config());
             let plan = build_profile_overlay(profile, cfg, dim);
             game::submit_overlay_plan(&mut *event.draw, &plan);
         }
@@ -443,7 +488,7 @@ pub fn run_command(
         }
         ["ae2net", "size"] => {
             let Some(CommandArgumentValue::Number(v)) = command.argument("value") else {
-                return Some(Text::literal("Usage: /ae2net size <0.1..1.0>"));
+                return Some(Text::literal("Usage: /ae2net size <0.1..0.9>"));
             };
             let applied = lock(&s.analyser_configs)
                 .entry(player)
@@ -477,7 +522,7 @@ pub fn run_command(
             )
             else {
                 return Some(Text::literal(
-                    "Usage: /ae2net color <node|link> <normal|dense|missing|compressed> <rrggbb>",
+                    "Usage: /ae2net color <node|link> <normal|dense|missing|compressed> <rrggbb|aarrggbb>",
                 ));
             };
             let Some(color) = ColorData::parse_hex(hex, 0.8) else {
@@ -494,9 +539,10 @@ pub fn run_command(
                     };
                     cfg.set_node_color(flag, color);
                     format!(
-                        "Node {} color set to {}",
+                        "Node {} color set to {} (alpha={:.2})",
                         flag.serialized_name(),
-                        color.to_rgb_hex_string()
+                        color.to_rgb_hex_string(),
+                        color.a
                     )
                 }
                 "link" => {
@@ -507,9 +553,10 @@ pub fn run_command(
                     };
                     cfg.set_link_color(flag, color);
                     format!(
-                        "Link {} color set to {}",
+                        "Link {} color set to {} (alpha={:.2})",
                         flag.serialized_name(),
-                        color.to_rgb_hex_string()
+                        color.to_rgb_hex_string(),
+                        color.a
                     )
                 }
                 _ => "Kind must be 'node' or 'link'.".to_owned(),
@@ -776,9 +823,194 @@ mod tests {
         let tdec = game::decode_tick_config(&game::encode_tick_config(&tcfg));
         assert_eq!(tdec, tcfg);
 
-        let gpos = game::encode_global_pos(&GlobalPos::new("minecraft:overworld", [1, 2, 3]));
-        assert_eq!(gpos.get(&"x".into()), Some(&Tag::Int(1)));
-        assert_eq!(gpos.get(&"y".into()), Some(&Tag::Int(2)));
-        assert_eq!(gpos.get(&"z".into()), Some(&Tag::Int(3)));
+        let gpos = GlobalPos::new("minecraft:overworld", [1, 2, 3]);
+        let gpos_nbt = game::encode_global_pos(&gpos);
+        assert_eq!(gpos_nbt.get(&"x".into()), Some(&Tag::Int(1)));
+        assert_eq!(gpos_nbt.get(&"y".into()), Some(&Tag::Int(2)));
+        assert_eq!(gpos_nbt.get(&"z".into()), Some(&Tag::Int(3)));
+        assert_eq!(game::decode_global_pos(&gpos_nbt), Some(gpos));
+    }
+
+    #[test]
+    fn data_pack_files_gated_on_ae2_presence() {
+        let m = make_mod();
+        let state = m.state().clone();
+        let mut host = FakeHost::new();
+
+        // Standalone (has_ae2 == false): emit 0 files so Horizon logs 0 invalid refs.
+        state.has_ae2.store(false, Ordering::Relaxed);
+        let mut files = Vec::new();
+        m.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert!(files.is_empty());
+
+        // With AE2 loaded (has_ae2 == true): emit authentic recipe + advancement.
+        state.has_ae2.store(true, Ordering::Relaxed);
+        m.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert_eq!(files.len(), 2);
+        assert_eq!(files[0].0, "recipe/ae2netanalyser:analyser");
+        assert_eq!(files[1].0, "advancement/ae2netanalyser:recipes/misc/analyser");
+        let recipe_text = std::str::from_utf8(&files[0].1).unwrap();
+        assert!(recipe_text.contains("ae2:logic_processor"));
+        assert!(recipe_text.contains("ae2:sky_dust"));
+        assert!(recipe_text.contains("ae2netanalyser:network_analyser"));
+        let adv_text = std::str::from_utf8(&files[1].1).unwrap();
+        assert!(adv_text.contains("ae2netanalyser:analyser"));
+    }
+
+    #[test]
+    fn lifecycle_hooks_clear_tracker_and_commands_validate_errors() {
+        let m = make_mod();
+        let state = m.state().clone();
+        let mut host = FakeHost::new();
+        let pos = GlobalPos::new("minecraft:overworld", [10, 64, 10]);
+
+        // Initial scan triggers update, second scan within 100 ticks is throttled.
+        assert!(lock(&state.tracker).need_update(7, pos.clone(), 0));
+        assert!(!lock(&state.tracker).need_update(7, pos.clone(), 10));
+
+        // Dimension change clears tracker entry.
+        m.player_changed_dimension(
+            &mut host,
+            &mut PlayerChangedDimensionEvent {
+                player: 7,
+                name: "Tester",
+                from: "minecraft:overworld",
+                to: "minecraft:the_nether",
+            },
+        );
+        assert!(lock(&state.tracker).need_update(7, pos.clone(), 11));
+        assert!(!lock(&state.tracker).need_update(7, pos.clone(), 12));
+
+        // Respawn clears tracker entry.
+        m.player_respawned(
+            &mut host,
+            &mut PlayerRespawnedEvent {
+                player: 7,
+                name: "Tester",
+            },
+        );
+        assert!(lock(&state.tracker).need_update(7, pos.clone(), 13));
+
+        // Logout clears both tracker and active profiler job.
+        assert_eq!(
+            lock(&state.request_box).request_profile(7, 10, true, 13),
+            rules::RespondCode::Ok
+        );
+        assert!(lock(&state.request_box).has_player_job(7));
+        m.player_logged_out(
+            &mut host,
+            &mut PlayerLoggedOutEvent {
+                player: 7,
+                name: "Tester",
+            },
+        );
+        assert!(!lock(&state.request_box).has_player_job(7));
+        assert!(lock(&state.tracker).need_update(7, pos, 14));
+
+        // Command validation: invalid mode/channel/color/filter, size clamp to 0.90, 8-digit hex, clear, scan.
+        let entries = vec![ModEntry::new("ae2netanalyser", Box::new(m))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let src = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let cmd = |lits: &[&str], args: Vec<CommandArgument>| {
+                CommandInvocation::new(
+                    lits.iter().map(|s| (*s).to_owned()).collect(),
+                    args,
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                )
+            };
+
+            let bad_mode = run_command(
+                &state,
+                &mut host,
+                &src,
+                &cmd(
+                    &["ae2net", "mode"],
+                    vec![CommandArgument::new(
+                        "mode".into(),
+                        CommandArgumentValue::String("bogus".into()),
+                    )],
+                ),
+            )
+            .unwrap();
+            assert!(format!("{bad_mode:?}").contains("Unknown mode"));
+
+            let clamp_size = run_command(
+                &state,
+                &mut host,
+                &src,
+                &cmd(
+                    &["ae2net", "size"],
+                    vec![CommandArgument::new(
+                        "value".into(),
+                        CommandArgumentValue::Number(1.0),
+                    )],
+                ),
+            )
+            .unwrap();
+            assert!(format!("{clamp_size:?}").contains("0.90"));
+
+            let argb = run_command(
+                &state,
+                &mut host,
+                &src,
+                &cmd(
+                    &["ae2net", "color"],
+                    vec![
+                        CommandArgument::new("kind".into(), CommandArgumentValue::String("node".into())),
+                        CommandArgument::new("flag".into(), CommandArgumentValue::String("normal".into())),
+                        CommandArgument::new("hex".into(), CommandArgumentValue::String("8000ff88".into())),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(format!("{argb:?}").contains("#00ff88"));
+            assert!(format!("{argb:?}").contains("0.50"));
+
+            let bad_filter = run_command(
+                &state,
+                &mut host,
+                &src,
+                &cmd(
+                    &["ae2net", "profile", "filter"],
+                    vec![
+                        CommandArgument::new("range".into(), CommandArgumentValue::Integer(9)),
+                        CommandArgument::new("enabled".into(), CommandArgumentValue::Boolean(false)),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(format!("{bad_filter:?}").contains("1, 2, 3, or 4"));
+
+            let ok_filter = run_command(
+                &state,
+                &mut host,
+                &src,
+                &cmd(
+                    &["ae2net", "profile", "filter"],
+                    vec![
+                        CommandArgument::new("range".into(), CommandArgumentValue::Integer(1)),
+                        CommandArgument::new("enabled".into(), CommandArgumentValue::Boolean(false)),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(format!("{ok_filter:?}").contains("<5us:OFF"));
+
+            let status = run_command(&state, &mut host, &src, &cmd(&["ae2net", "status"], vec![]))
+                .unwrap();
+            assert!(format!("{status:?}").contains("<5us:OFF"));
+
+            *lock(&state.last_profile) = Some(ProfileData::default());
+            let clear = run_command(&state, &mut host, &src, &cmd(&["ae2net", "clear"], vec![]))
+                .unwrap();
+            assert!(format!("{clear:?}").contains("Cleared"));
+            assert!(lock(&state.last_profile).is_none());
+            assert!(lock(&state.last_network).is_none());
+        });
     }
 }

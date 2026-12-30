@@ -1,6 +1,13 @@
 Create: Numismatics Horizon Port
 Original mod: Create: Numismatics (numismatics)
 Authors: IThundxr, Violet, Pink, Slimeist, Razziel
-License: LGPL
+License: LGPL (upstream jar declares license = "LGPL" in META-INF/neoforge.mods.toml; no standalone LICENSE file shipped in jar)
 URL: https://github.com/Layers-of-Railways/CreateNumismatics/issues
 Asset policy: PERMISSIVE_EXTRACT
+
+Additional standalone assets:
+- assets/numismatics/textures/block/compat/*.png and assets/numismatics/models/block/blaze_banker.json
+  are original procedural works created for this Horizon port so no All-Rights-Reserved Create assets
+  are copied or redistributed.
+- assets/numismatics/textures/block/shop/vendor/creative_casing.png is extracted from the upstream
+  Create: Numismatics jar under its LGPL license.

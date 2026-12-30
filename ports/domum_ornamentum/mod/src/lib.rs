@@ -653,4 +653,91 @@ mod tests {
             assert!(execute_command(&state, &mut host, &console_source(), &unrelated).is_none());
         });
     }
+
+    #[test]
+    fn command_error_paths_and_no_variant_blocks_behave_cleanly() {
+        let entries = vec![ModEntry::new("domum_ornamentum", Box::new(DomumOrnamentum::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = State::default();
+
+            let bad_group = cmd(
+                &["do", "list"],
+                vec![("group", CommandArgumentValue::Id(Identifier::parse("minecraft:nonexistent").unwrap()))],
+            );
+            let msg = execute_command(&state, &mut host, &console_source(), &bad_group)
+                .expect("reply")
+                .plain()
+                .to_string();
+            assert!(msg.contains("Unknown group"), "got: {msg}");
+
+            let bad_recipe = cmd(
+                &["do", "recipe"],
+                vec![("recipe", CommandArgumentValue::Id(Identifier::parse("domum_ornamentum:nope").unwrap()))],
+            );
+            let rmsg = execute_command(&state, &mut host, &console_source(), &bad_recipe)
+                .expect("reply")
+                .plain()
+                .to_string();
+            assert!(rmsg.contains("Unknown Architect's Cutter recipe"), "got: {rmsg}");
+
+            let no_var = cmd(
+                &["do", "variants"],
+                vec![("block", CommandArgumentValue::Id(Identifier::parse("domum_ornamentum:beige_bricks").unwrap()))],
+            );
+            let vmsg = execute_command(&state, &mut host, &console_source(), &no_var)
+                .expect("reply")
+                .plain()
+                .to_string();
+            assert!(vmsg.contains("no sub-variants"), "got: {vmsg}");
+
+            let bad_block = cmd(
+                &["do", "variants"],
+                vec![("block", CommandArgumentValue::Id(Identifier::parse("domum_ornamentum:missing_block").unwrap()))],
+            );
+            let bmsg = execute_command(&state, &mut host, &console_source(), &bad_block)
+                .expect("reply")
+                .plain()
+                .to_string();
+            assert!(bmsg.contains("Unknown Domum Ornamentum block"), "got: {bmsg}");
+        });
+    }
+
+    #[test]
+    fn tab_complete_covers_recipes_and_variants() {
+        let mut recipe_sug = Vec::new();
+        let mut ev = TabCompleteEvent {
+            player: 0,
+            name: "tester",
+            command: "/do cut panel_b",
+            range: [8, 15],
+            suggestions: &mut recipe_sug,
+        };
+        collect_tab_completions(&mut ev);
+        assert!(recipe_sug.iter().any(|s| s.text == "domum_ornamentum:panel_boss"));
+
+        let mut var_sug = Vec::new();
+        let mut ev2 = TabCompleteEvent {
+            player: 0,
+            name: "tester",
+            command: "/do variants fancy_",
+            range: [13, 19],
+            suggestions: &mut var_sug,
+        };
+        collect_tab_completions(&mut ev2);
+        assert!(var_sug.iter().any(|s| s.text == "domum_ornamentum:fancy_door"));
+        assert!(var_sug.iter().any(|s| s.text == "domum_ornamentum:fancy_trapdoors"));
+        assert!(var_sug.iter().any(|s| s.text == "domum_ornamentum:fancy_light"));
+
+        let mut other = Vec::new();
+        let mut ev3 = TabCompleteEvent {
+            player: 0,
+            name: "tester",
+            command: "/say hi",
+            range: [5, 7],
+            suggestions: &mut other,
+        };
+        collect_tab_completions(&mut ev3);
+        assert!(other.is_empty());
+    }
 }

@@ -3,15 +3,15 @@
 - **Mode:** `native`
 - **Asset policy:** `ARR_USE_JAR` (zero upstream textures/models/shaders/sounds/lang files copied; 100% clean-room Rust behavior + clean-room procedural placeholder PNG textures for `xycraft_core:errored` and `xycraft_core:errored_bucket`).
 - **Horizon target:** `nightly-2026-12-25-0342a42` (`0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, MC 26.4.1).
-- **Artifact:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_core.hmod` (24,222 bytes, SHA-256 `e17718db0595ebcee1a0766775b646013ae31ffac88b09e52ef2b1c9a2fd613b`, nightly compatibility: `portable`).
+- **Artifact:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_core.hmod` (27,206 bytes, SHA-256 `2ffc97a0b978ad90cb597565e72a8b563c946d5f381d1fbcb951ff85fcc3257d`, nightly compatibility: `portable`).
 
 ## Verification Run (`bash ports/xycraft_core/check.sh`)
 
 | Step | Result | Details |
 |------|--------|---------|
 | 1/4 Pure-Rust logic tests (`tests/logic`) | PASS | **11/11** passed (0 warnings) |
-| 2/4 `FakeHost` SDK tests (`mod`) | PASS | **5/5** passed (0 warnings) |
-| 3/4 Clean-room content generation (`tools/build_content.py`) | PASS | 4 procedural PNG textures, 2 items, 1 fluid (`errored`), 5 tags (`c` + `xycraft`) |
+| 2/4 `FakeHost` SDK tests (`mod`) | PASS | **11/11** passed (0 warnings) |
+| 3/4 Clean-room content generation (`tools/build_content.py`) | PASS | 4 procedural PNG textures, 2 items, 1 fluid (`errored`), 5 tags (`c` + `xycraft`), 109-key lang superset, clean-room `blocks.json` atlas |
 | 4/4 `cargo-horizon-mod build` + `check` | PASS | Native library built cleanly; `portable` compatibility; `.hmod` copied to `dist/xycraft_core.hmod` |
 
 ### Logic Test Coverage (`tests/logic/src/lib.rs`)
@@ -33,15 +33,25 @@
 - `info_and_systems_commands_dispatch_properly`
 - `server_tick_drains_cleanup_queue_on_interval`
 - `config_paradigm_command_updates_state`
+- `id_argument_accepts_id_and_string_variants` (`<id:id>` accepts `CommandArgumentValue::Id` and `String`; bare names re-homed to `xycraft_core`)
+- `systems_commands_accept_id_variant_and_report_unknown`
+- `config_rejects_unknown_paradigm_and_missing_args_are_reported`
+- `favored_color_defaults_blue_and_persists`
+- `disabled_cleanup_system_does_not_queue_block_changes`
+- `command_usages_are_unique_and_placeholders_typed`
+
+## 2026-12 Wave 3 audit changes
+- **Declared blocks: 0** (upstream core registers none; 2 items `errored`/`errored_bucket` + fluid `errored`).
+- `<stage:id>` / `<system:id>` handlers previously matched only `CommandArgumentValue::String`; now accept `Id` and `String` (`id_argument`).
+- `xycraft stage lock` validates ids like `unlock`; `<color:word>` → `<color:string>` (hex `#`/`0x` forms are not valid Brigadier words).
+- `mod/assets/xycraft_core/lang/en_us.json` is now a 109-key superset (all upstream tag/config/command/unit keys) so the mod-layer lang file cannot shadow `[[jar]]` keys.
+- Dropped `assets/minecraft/atlases` from `[[jar]] take` (upstream atlas = `xycraft_core:fxsprite` procedural CloudFX, unsupported); shipped clean-room `assets/minecraft/atlases/blocks.json` for the errored fluid sprites.
+- Added verified CurseForge CDN `url` (SHA-512 matches the local jar).
+- `.hmod` audit: 24 entries, 0 byte-identical upstream files.
 
 ## Live Headless Spec (`tests/headless_spec.json`)
 Status: **`pending_wave_native_build`** (wave-level `horizon-launcher native-build` is run by the orchestrator, not by individual port workers).
-Spec exercises:
-1. `xycraft info` -> asserts `[xycraft_core] paradigm=Xynergy`
-2. `xycraft systems xycraft_core:janitor enabled` -> asserts `System xycraft_core:janitor is enabled`
-3. `xycraft systems xycraft_core:janitor frequency 5` -> asserts `frequency set to 5t`
-4. `give @p xycraft_core:errored 1` -> asserts `Gave 1`
-5. `xycraft config paradigm Neo` -> asserts `Energy paradigm set to Neo`
+Spec exercises (34 steps, plus forbidden patterns `recipes: invalid ingredient`, `invalid data file`): `xycraft info`, `systems` get/set enabled+frequency (+unknown system), `give` of `errored` and `errored_bucket`, `config paradigm` set/get, `color set/get`, `stage unlock/list/lock` + `unlock all`/`lock all` — all via `assert_message`.
 
 ## Verified API & Scope Gaps
 1. **Bytecode Mixins:** `FlowingFluidMixin`, `FarmHydrationMixin`, `ItemEntityTickMixin`, `LevelRainShieldMixin`, `DirtFeature`, `BlockBehaviourEventMixin`, `RainLevelRendererMixin`, and `CreativeInventoryFocusMixin` cannot run as Mixins in Horizon 0342a42. `VolumeRegistry` and `block_changed_by` queueing provide the underlying data structures.

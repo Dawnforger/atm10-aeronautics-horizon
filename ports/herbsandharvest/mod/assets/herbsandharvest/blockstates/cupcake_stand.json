@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/cupcake_stand"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/display/cupcake_stand/cupcake_stand"
+      }
     }
-  }
+  ]
 }

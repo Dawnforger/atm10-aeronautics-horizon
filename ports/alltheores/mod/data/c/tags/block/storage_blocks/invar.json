@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:invar_block",
-      "required": false
-    }
+    "alltheores:invar_block"
   ]
 }

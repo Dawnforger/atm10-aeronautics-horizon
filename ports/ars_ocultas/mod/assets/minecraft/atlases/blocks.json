@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "ars_ocultas:block/altar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ars_ocultas:block/altar_top"
+    }
+  ]
+}

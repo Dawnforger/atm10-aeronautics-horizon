@@ -1,18 +1,9 @@
 {
   "values": [
     "alltheores:deepslate_iridium_ore",
-    {
-      "id": "alltheores:end_iridium_ore",
-      "required": false
-    },
+    "alltheores:end_iridium_ore",
     "alltheores:iridium_ore",
-    {
-      "id": "alltheores:nether_iridium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_iridium_ore",
-      "required": false
-    }
+    "alltheores:nether_iridium_ore",
+    "alltheores:other_iridium_ore"
   ]
 }

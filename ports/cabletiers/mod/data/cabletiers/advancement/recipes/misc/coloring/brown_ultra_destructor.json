@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/brown_ultra_destructor"
+        "recipes": "cabletiers:coloring/brown_ultra_destructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

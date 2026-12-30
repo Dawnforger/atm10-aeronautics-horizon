@@ -57,6 +57,22 @@
     },
     {
       "action": "command",
+      "cmd": "pipez rates fluid"
+    },
+    {
+      "action": "assert_message",
+      "contains": "10000 mB/t"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez rates gas"
+    },
+    {
+      "action": "assert_message",
+      "contains": "40000 mB gas/t"
+    },
+    {
+      "action": "command",
       "cmd": "forceload add 0 0"
     },
     {
@@ -69,6 +85,28 @@
       "y": 100,
       "z": 0,
       "contains": "pipez:item_pipe"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 pipez:universal_pipe"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 100,
+      "z": 0,
+      "contains": "pipez:universal_pipe"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 pipez:fluid_pipe"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "pipez:fluid_pipe"
     },
     {
       "action": "command",
@@ -96,16 +134,59 @@
     },
     {
       "action": "command",
+      "cmd": "pipez filter_add 0 100 0 west minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added filter 'minecraft:cobblestone'"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez filter_tag 0 100 0 west minecraft:logs"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added tag filter '#minecraft:logs'"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez filter_clear 0 100 0 west"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared filters on west side"
+    },
+    {
+      "action": "command",
       "cmd": "pipez inspect 0 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "upgrade=advanced | extracting=[west]"
+      "contains": "upgrade=advanced | extracting=[west] | disconnected=[none] | net=2"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pipez:item_pipe",
+      "min": 5
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pipez:fluid_pipe",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*pipez",
     "panicked at.*pipez",
-    "ERROR.*pipez"
+    "ERROR.*pipez",
+    "invalid data file.*pipez"
   ]
 }

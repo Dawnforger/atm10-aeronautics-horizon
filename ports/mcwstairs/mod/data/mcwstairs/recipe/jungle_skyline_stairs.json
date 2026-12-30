@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_skyline_stairs",
+  "pattern": [
+    "W  ",
+    "ZW "
+  ],
+  "key": {
+    "W": "minecraft:stripped_jungle_log",
+    "Z": "minecraft:jungle_log"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwstairs:jungle_skyline_stairs"
+  }
+}

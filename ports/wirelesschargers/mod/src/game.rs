@@ -116,7 +116,6 @@ pub fn write_state(state: &ChargerState, data: &mut Compound) {
 }
 
 /// Build the item-stack NBT compound to preserve when a charger is mined (matching `writeItemStackData`).
-#[cfg(test)]
 pub fn item_stack_data(state: &ChargerState) -> Option<Compound> {
     if !state.should_persist_item_data() {
         return None;
@@ -128,6 +127,78 @@ pub fn item_stack_data(state: &ChargerState) -> Option<Compound> {
         Tag::Int(state.redstone_mode.index()),
     );
     Some(out)
+}
+
+/// Extract persisted `(energy, redstone_mode)` from an item stack's `minecraft:custom_data` component.
+pub fn read_item_custom_data(kind: ChargerKind, stack: &ItemStack) -> Option<(i32, RedstoneMode)> {
+    let custom = match stack
+        .components()?
+        .as_nbt()
+        .get(&"minecraft:custom_data".into())
+    {
+        Some(Tag::Compound(c)) => c,
+        _ => return None,
+    };
+    let has_energy = custom.contains_key(&nbt::ENERGY.into());
+    let has_mode = custom.contains_key(&nbt::REDSTONE_MODE.into());
+    if !has_energy && !has_mode {
+        return None;
+    }
+    let energy = tag_int(custom, nbt::ENERGY)
+        .unwrap_or(0)
+        .clamp(0, kind.default_capacity());
+    let mode = RedstoneMode::from_index(
+        tag_int(custom, nbt::REDSTONE_MODE).unwrap_or(RedstoneMode::Disabled.index()),
+    );
+    Some((energy, mode))
+}
+
+/// Whether client-visible charger fields changed and warrant a block-entity sync packet.
+pub fn should_sync_to_client(before: &ChargerState, after: &ChargerState) -> bool {
+    before.energy != after.energy
+        || before.redstone_mode != after.redstone_mode
+        || before.is_redstone_powered != after.is_redstone_powered
+        || before.highlight_area != after.highlight_area
+}
+
+/// Build item hover tooltip lines matching upstream `ChargerBlock.appendItemInformation`.
+pub fn format_item_tooltip(kind: ChargerKind, stack: &ItemStack) -> Vec<(Text, u32)> {
+    let area = kind.default_area_size();
+    let rate = rules::format_energy(kind.default_transfer_rate());
+    let cap = rules::format_energy(kind.default_capacity());
+    let (area_line, rate_line) = if kind.can_charge_blocks() {
+        (
+            format!("Charges blocks in a {area}x{area}x{area} area."),
+            format!("Charging rate: {rate}/tick per block"),
+        )
+    } else {
+        (
+            format!("Charges players' items in a {area}x{area}x{area} area."),
+            format!("Charging rate: {rate}/tick per player"),
+        )
+    };
+    let mut lines = vec![
+        (Text::literal(area_line), 0xFFFF55),
+        (Text::literal(rate_line), 0xAAAAAA),
+    ];
+    if let Some((energy, mode)) = read_item_custom_data(kind, stack) {
+        if energy > 0 {
+            lines.push((
+                Text::literal(format!(
+                    "Energy stored: {} / {cap}",
+                    rules::format_energy(energy)
+                )),
+                0xAAAAAA,
+            ));
+        }
+        if mode != RedstoneMode::Disabled {
+            lines.push((
+                Text::literal(format!("Redstone mode: {}", mode.display_name())),
+                0xAAAAAA,
+            ));
+        }
+    }
+    lines
 }
 
 /// Deterministic pseudo-random float in `[0.0, 1.0)` derived from world pos + tick.

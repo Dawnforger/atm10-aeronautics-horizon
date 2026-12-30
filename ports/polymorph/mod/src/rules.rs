@@ -194,6 +194,11 @@ pub fn smithing_signature(
         }
         if let Some(st) = s {
             out.push_str(&st.item);
+            if !st.components.is_empty() {
+                out.push('{');
+                out.push_str(&st.components);
+                out.push('}');
+            }
         } else {
             out.push('_');
         }
@@ -419,10 +424,11 @@ impl SelectionStore {
 
     /// Resolve which recipe index should be chosen for a crafting lookup.
     ///
-    /// Priority:
-    /// 1. If `player` has a stored choice matching `grid_sig` (or `set_sig`) that is present in
-    ///    `recipes`, return its index.
-    /// 2. Else if `crafter` has a persistent choice present in `recipes`, return its index.
+    /// Priority (matching upstream `CrafterRecipeData` + `PlayerRecipeData`):
+    /// 1. If `crafter` has a persistent block choice present in `recipes`, return its index
+    ///    (persistent block entities own their selection across players and redstone pulses).
+    /// 2. Else if `player` has a stored choice matching `grid_sig` (or `set_sig`) that is present
+    ///    in `recipes`, return its index.
     /// 3. Else if `player` has a `last_choice` present in `recipes`, return its index.
     /// 4. Else return `0` (vanilla's first match).
     pub fn resolve_crafting_choice(
@@ -435,6 +441,13 @@ impl SelectionStore {
         if recipes.len() <= 1 {
             return 0;
         }
+        if let Some(ckey) = crafter {
+            if let Some(chosen) = self.block_choices.get(ckey) {
+                if let Some(idx) = recipes.iter().position(|r| r == chosen) {
+                    return idx;
+                }
+            }
+        }
         let set_sig = recipe_set_signature(recipes);
         if let Some(pid) = player {
             if let Some(map) = self.player_choices.get(&pid) {
@@ -442,13 +455,6 @@ impl SelectionStore {
                     if let Some(idx) = recipes.iter().position(|r| r == chosen) {
                         return idx;
                     }
-                }
-            }
-        }
-        if let Some(ckey) = crafter {
-            if let Some(chosen) = self.block_choices.get(ckey) {
-                if let Some(idx) = recipes.iter().position(|r| r == chosen) {
-                    return idx;
                 }
             }
         }
@@ -1018,6 +1024,9 @@ impl SelectPlayerPayload {
         }
         if !is_valid_id(&recipe_id) {
             return Err("invalid recipe id");
+        }
+        if signature.is_empty() {
+            return Err("empty signature");
         }
         Ok(Self {
             recipe_id,

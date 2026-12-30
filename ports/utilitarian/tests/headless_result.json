@@ -1,6 +1,6 @@
 {
   "mod_id": "utilitarian",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cca048d2aafa/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,100 +8,225 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "1:command",
       "ok": true,
-      "detail": "needle='utilitarian:' matched=True seen=['utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"utilitarian tps: 20.00 (redstone signal: 15)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "3:command",
       "ok": true,
-      "detail": "needle='redstone signal:' matched=True seen=['utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "5:command",
       "ok": true,
-      "detail": "needle='snad_height=+3' matched=True seen=['utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"utilitarian toggle no_trampling = false\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='no_trampling = false' matched=True seen=['utilitarian toggle no_trampling = false', 'utilitarian toggle no_trampling = false', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"utilitarian toggle no_trampling = true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:command",
       "ok": true,
-      "detail": "needle='no_trampling = true' matched=True seen=['utilitarian toggle no_trampling = true', 'utilitarian toggle no_trampling = false', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.utilitarian.trowel] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 8 [item.utilitarian.tiny_coal] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.utilitarian.angel_block] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "15:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "16:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 17, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 19, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 8 [item.utilitarian.tiny_coal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 8 [item.utilitarian.tiny_charcoal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.utilitarian.trowel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.utilitarian.unname_tag] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.utilitarian.slime_bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.utilitarian.restraining_order] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian: tps=20.0 clocks=1 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='utilitarian:' matched=True seen=['Changed the block at 11, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 9, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian tps: 20.00 (redstone signal: 15)\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='redstone signal:' matched=True seen=['Changed the block at 11, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 9, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 carpet_chunks=6 raider_range=200 wind_air=100 cursed_earth=true\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='raider_range=200' matched=True seen=['Changed the block at 13, 100, 0', 'Changed the block at 12, 100, 0', 'Changed the block at 11, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 9, 100, 0']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian mufflers: 0 active (range: 8 blocks)\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='range: 8 blocks' matched=True seen=['Changed the block at 14, 100, 0', 'Changed the block at 13, 100, 0', 'Changed the block at 12, 100, 0', 'Changed the block at 11, 100, 0', 'Changed the block at 10, 100, 0']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian slime chunk (0, 0) seed=0: false\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='slime chunk' matched=True seen=['Changed the block at 15, 100, 0', 'Changed the block at 14, 100, 0', 'Changed the block at 13, 100, 0', 'Changed the block at 12, 100, 0', 'Changed the block at 11, 100, 0']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian toggle no_trampling = false\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='no_trampling = false' matched=True seen=['Changed the block at 16, 100, 0', 'Changed the block at 15, 100, 0', 'Changed the block at 14, 100, 0', 'Changed the block at 13, 100, 0', 'Changed the block at 12, 100, 0']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian toggle no_trampling = true\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='no_trampling = true' matched=True seen=['Changed the block at 17, 100, 0', 'Changed the block at 16, 100, 0', 'Changed the block at 15, 100, 0', 'Changed the block at 14, 100, 0', 'Changed the block at 13, 100, 0']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
       "detail": "{\"chat\":[\"[Player93151] headless_probe_utilitarian\"],\"ok\":true}"
     },
     {
-      "step": "17:assert_message",
+      "step": "42:assert_message",
       "ok": true,
-      "detail": "needle='headless_probe_utilitarian' matched=True seen=['utilitarian toggle no_trampling = true', 'utilitarian toggle no_trampling = false', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+      "detail": "needle='headless_probe_utilitarian' matched=True seen=['Changed the block at 18, 100, 0', 'Changed the block at 17, 100, 0', 'Changed the block at 16, 100, 0', 'Changed the block at 15, 100, 0', 'Changed the block at 14, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 305.485928ms\nHorizon: live features ready in 366.329406ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=14a232 defaults=2bc04d recipes=ef5b5d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=458626 defaults=865ae4 recipes=cea5be\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.36
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/8f01bde7ae0ca31f\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4719 images in 4528 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.09s\nload pack tables: 2.18s\nload items: 2.33s\nHorizon: resources loaded in 2.4s; 37946 block states, 1747 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-utilitarian-142974-7949.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 117.499494ms\nHorizon: network recipes key: mods=ba787e features=172440 packs=e67edc resources=68ab92 defaults=a7a2b5 recipes=4fb946\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 155.47938ms\nHorizon: network recipes key: mods=1fc21d features=d91ee5 packs=6ecb4b resources=1a98b6 defaults=ede96e recipes=2ee815\nHorizon: the network recipes are built (143 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.11
 }

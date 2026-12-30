@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/thistle"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/thistle_bottom"
+      }
     }
-  }
+  ]
 }

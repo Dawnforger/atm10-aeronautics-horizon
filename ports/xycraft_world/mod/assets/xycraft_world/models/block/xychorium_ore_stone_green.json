@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cloud": "xycraft_world:block/cloud_xy_green",
+    "tex": "xycraft_world:block/xychorium_ore_stone",
+    "particle": "xycraft_world:block/xychorium_ore_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "to": [
+        15.98,
+        15.98,
+        15.98
+      ],
+      "shade": false,
+      "faces": {
+        "down": {
+          "texture": "#cloud",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#cloud",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#cloud",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#cloud",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#cloud",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#cloud",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tex",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#tex",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#tex",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#tex",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#tex",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

@@ -185,4 +185,60 @@ mod tests {
         let short = rules::format_recipe_short(r);
         assert!(short.contains("panel_boss") && short.contains("(boss) x4"));
     }
+
+    #[test]
+    fn variants_for_block_accepts_minecraft_defaulted_prefix() {
+        assert_eq!(rules::variants_for_block("minecraft:fancy_door"), vec!["creeper", "full"]);
+        assert_eq!(rules::variants_for_block("domum_ornamentum:post").len(), 6);
+        assert!(rules::variants_for_block("minecraft:architectscutter").is_empty());
+    }
+
+    #[test]
+    fn all_block_and_recipe_ids_are_unique_and_slot_specs_consistent() {
+        let mut block_ids = std::collections::BTreeSet::new();
+        for b in &rules::BLOCKS {
+            assert!(block_ids.insert(b.id), "duplicate block id: {}", b.id);
+            assert!(b.slot_count <= rules::MAX_MATERIAL_SLOTS as u8, "bad slot_count on {}", b.id);
+            if b.slot_count == 0 {
+                assert!(b.default_slot0.is_none() && b.default_slot1.is_none(), "unexpected default on {}", b.id);
+            }
+            if b.slot_count >= 1 {
+                assert!(b.default_slot0.is_some(), "missing default_slot0 on {}", b.id);
+            }
+            if b.slot_count == 2 {
+                assert!(b.default_slot1.is_some(), "missing default_slot1 on {}", b.id);
+            }
+            if b.category == BlockCategory::FramedLight {
+                assert_eq!(b.light_level, 15, "framed light missing light 15: {}", b.id);
+            } else {
+                assert_eq!(b.light_level, 0, "unexpected light level on {}", b.id);
+            }
+        }
+        let mut recipe_ids = std::collections::BTreeSet::new();
+        for r in &rules::CUTTER_RECIPES {
+            assert!(recipe_ids.insert(r.id), "duplicate recipe id: {}", r.id);
+        }
+    }
+
+    #[test]
+    fn cutter_plan_craft_single_slot_and_max_batch_bounds() {
+        let mut s = CutterSession::default();
+        s.set_slot(0, "minecraft:birch_planks").unwrap();
+        let plan = s.plan_craft("panel_boss", 64, true).unwrap();
+        assert_eq!(plan.output_block_id, "domum_ornamentum:panel");
+        assert_eq!(plan.output_variant, Some("boss"));
+        assert_eq!(plan.batches, 64);
+        assert_eq!(plan.output_count, 256);
+        assert_eq!(plan.materials, vec![("minecraft:birch_planks".to_string(), 64)]);
+        assert_eq!(plan.texture_data.encode(), "slot_0=minecraft:birch_planks");
+    }
+
+    #[test]
+    fn tooltip_for_unknown_block_and_default_texture_decode() {
+        assert!(rules::tooltip_lines_for_block("minecraft:stone", None, None).is_empty());
+        assert_eq!(TextureData::default().summary(), "default");
+        let parsed = TextureData::decode("slot_0=minecraft:oak_planks;badpair;=empty;slot_1=INVALID!");
+        assert_eq!(parsed.slots.len(), 1);
+        assert_eq!(parsed.slots.get("slot_0").map(String::as_str), Some("minecraft:oak_planks"));
+    }
 }

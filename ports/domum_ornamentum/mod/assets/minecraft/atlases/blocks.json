@@ -1,0 +1,224 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/allbrick/allbrick_brick_overlay_dark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/allbrick/allbrick_brick_overlay_light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/barrel_dec/barrel_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/barrel_dec/barrel_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/barrel_dec/barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/beige_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/beige_stone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/brown_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/brown_stone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/cream_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/cream_stone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/roan_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/roan_stone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/sand_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/brick/sand_stone_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/door/fancy/door_lower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/door/fancy/door_lower_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/door/fancy/door_lower_outer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/door/fancy/door_upper"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/door/fancy/door_upper_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/door/fancy/door_upper_outer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/black_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/blue_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/blue_cobblestone_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/brown_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/cactus_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/cobblestone_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/cyan_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/gray_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/green_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/green_cactus_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/green_cobblestone_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/light_blue_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/light_gray_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/lime_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/magenta_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/mossy_cobblestone_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/orange_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/paper_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/pink_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/purple_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/purple_cobblestone_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/red_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/wheat_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/white_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/white_paper_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/extra/yellow_brick_extra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/trapdoor/fancy/creeper_trapdoor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/trapdoor/fancy/trapdoor_creeper_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/trapdoor/fancy/trapdoor_creeper_outer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/trapdoor/fancy/trapdoor_full_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:block/trapdoor/fancy/trapdoor_full_outer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:item/barreldeco_onside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "domum_ornamentum:item/barreldeco_standing"
+    }
+  ]
+}

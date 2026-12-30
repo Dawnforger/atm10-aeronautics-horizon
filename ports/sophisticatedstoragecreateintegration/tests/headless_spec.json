@@ -22,6 +22,22 @@
     },
     {
       "action": "command",
+      "cmd": "ssci check sophisticatedstorage:limited_netherite_barrel_4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "kind=limited_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci check sophisticatedstorage:controller"
+    },
+    {
+      "action": "assert_message",
+      "contains": "movement=Pass"
+    },
+    {
+      "action": "command",
       "cmd": "ssci transform north left left_right clockwise_90"
     },
     {
@@ -30,11 +46,35 @@
     },
     {
       "action": "command",
+      "cmd": "ssci interact sophisticatedstorage:chest packing_tape false true false left north"
+    },
+    {
+      "action": "assert_message",
+      "contains": "play_bass_sound=true"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci interact sophisticatedstorage:chest packing_tape true false false single north"
+    },
+    {
+      "action": "assert_message",
+      "contains": "DeniedPacked"
+    },
+    {
+      "action": "command",
       "cmd": "ssci mount 10 1 2 3 sophisticatedstorage:limited_barrel_2"
     },
     {
       "action": "assert_message",
       "contains": "mounted_limited_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mounted=1"
     },
     {
       "action": "command",
@@ -54,7 +94,31 @@
     },
     {
       "action": "command",
-      "cmd": "ssci unmount 10 1 2 3"
+      "cmd": "ssci link 10 1 2 3 grp1 ep1 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "group=grp1"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci destroy 10 1 2 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "detached=grp1:ep1"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci mount 11 4 5 6 sophisticatedstorage:barrel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mounted_storage"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci unmount 11 4 5 6"
     },
     {
       "action": "assert_message",
@@ -64,6 +128,8 @@
   "forbidden_log_patterns": [
     "failed to load mod.*sophisticatedstoragecreateintegration",
     "panicked at.*sophisticatedstoragecreateintegration",
-    "Part is attached twice"
+    "Part is attached twice",
+    "recipes: invalid ingredient",
+    "invalid data file.*sophisticatedstoragecreateintegration"
   ]
 }

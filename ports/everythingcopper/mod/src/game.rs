@@ -122,9 +122,46 @@ pub fn set_block(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], name
         .unwrap_or(false)
 }
 
-/// Set a block state by ID at `pos` via `LevelWriteHost` (for `random_tick`).
-pub fn set_block_write(level: &mut dyn LevelWriteHost, pos: [i32; 3], name: &str) -> bool {
-    let Some(state) = level.block_state_id(name) else {
+/// Set a block at `pos` to `next_id` while preserving compatible blockstate properties from `cur_state`.
+pub fn set_block_preserving_state(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    cur_state: BlockState,
+    next_id: &str,
+) -> bool {
+    let next_state = host
+        .block_state_nbt(cur_state)
+        .and_then(|mut nbt| {
+            nbt.insert("Name".into(), Tag::String(next_id.into()));
+            host.block_state_from_nbt(&nbt)
+        })
+        .or_else(|| host.block_state_id(next_id));
+    let Some(state) = next_state else {
+        return false;
+    };
+    level
+        .set_block(
+            host,
+            pos,
+            state,
+            BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+        )
+        .unwrap_or(false)
+}
+
+/// Set a block at `pos` to `next_id` via `LevelWriteHost`, preserving properties when possible.
+pub fn set_block_write_preserving_state(
+    level: &mut dyn LevelWriteHost,
+    pos: [i32; 3],
+    cur_state: BlockState,
+    next_id: &str,
+) -> bool {
+    let next_state = level
+        .state_string(cur_state)
+        .and_then(|s| level.block_state_id(&rules::replace_block_state_name(&s, next_id)))
+        .or_else(|| level.block_state_id(next_id));
+    let Some(state) = next_state else {
         return false;
     };
     level.set_block(

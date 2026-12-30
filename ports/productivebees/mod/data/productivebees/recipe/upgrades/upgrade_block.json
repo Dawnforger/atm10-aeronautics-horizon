@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HHH",
+    "HBH",
+    "HHH"
+  ],
+  "key": {
+    "H": "minecraft:honeycomb_block",
+    "B": "productivebees:upgrade_base"
+  },
+  "result": {
+    "id": "productivebees:upgrade_block"
+  }
+}

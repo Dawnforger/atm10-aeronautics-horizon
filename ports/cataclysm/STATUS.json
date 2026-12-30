@@ -3,19 +3,20 @@
   "pkg_id": "cataclysm",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 38,
-  "tests_summary": "logic: 9/9 pass (0 warn), FakeHost SDK: 4/4 pass (0 warn), content: 138 blocks / 117 items / 12 mob_effects / 12 entity_types / 92 tab items, .hmod: 117269B (0 assets, 0 foreign ns), check: OK (jar cataclysm 3.33 verified)",
+  "status": "approved",
+  "parity_pct": 48,
+  "tests_summary": "logic: 9/9 pass (0 warn), FakeHost SDK: 4/4 pass (0 warn), content: 138 blocks / 117 standalone items / 251 item defs / 12 mob_effects / 12 entity_types / 251 tab items / 201 recipes / 120 block loot tables / 15 damage types / 26 procedural icons / 318 atlas sources, texture_audit: tex=100% ok=True blk=138/138 itm=251/251 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0, .hmod: 318644B (933 entries, arr=0), check: OK (jar cataclysm 3.33 verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cataclysm.hmod",
   "gaps": [
     "Curios accessory slots absent in Horizon 0342a42; relic bonuses operate as carried-inventory fallback",
     "Custom animated boss AI, projectiles, boss bars, and custom entity/blockentity renderers not ported (vanilla AI templates with exact javap attributes and damage/DPS/range caps)",
     "minecraft:iron_golem is not an allowed Horizon 0342a42 entity_type template; netherite_monstrosity, ender_guardian, and ender_golem map to minecraft:ravager",
-    "15 worldgen structures, loot tables, crafting/stonecutting/smithing recipes, advancements, trim materials, and jukebox songs excluded from [[jar]] pending 26.4.1 schema conversion",
+    "15 worldgen structures, 40 entity loot tables, 6 chest loot tables, 21 advancements, 79 tags, 4 trim materials, and 9 jukebox songs not yet converted/bundled",
     "Custom GUI screens (Mechanical Fusion Anvil UI, Ministrosity inventory) replaced by hand-based fusion / commands",
     "Weapon special abilities trigger authentic cooldowns and announcements without custom shockwave/projectile entities; Door of Seal does not animate multiblock opening",
+    "25 builtin/entity weapons/shields/ranged items + ravenous_fang use clean-room procedural 16x16 pixel-art icons (upstream PNGs are 64-128px 3D UV sheets or absent)",
     "Client-side Mixins (camera zoom, armor layer, hand pose, structure feature suppression) unavailable in Horizon 0342a42",
-    "Live headless test awaits orchestrator wave-level native-build"
+    "Live headless test and creative-tab visual verification pending @verifier run"
   ]
 }

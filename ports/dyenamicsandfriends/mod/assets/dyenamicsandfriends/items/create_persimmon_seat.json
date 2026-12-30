@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamicsandfriends:item/create_persimmon_seat"
+    "model": "dyenamicsandfriends:block/cr/create_persimmon_seat"
   }
 }

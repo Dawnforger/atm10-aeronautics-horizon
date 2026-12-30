@@ -13,6 +13,10 @@
       "contains": "7 machines registered"
     },
     {
+      "action": "assert_message",
+      "contains": "10 farmer recipes loaded (10 vanilla-ready)"
+    },
+    {
       "action": "command",
       "cmd": "mysticalautomation recipes"
     },
@@ -22,23 +26,164 @@
     },
     {
       "action": "command",
-      "cmd": "give @s mysticalautomation:farmer 1"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 64 0 mysticalautomation:farmer[facing=north,running=false]"
-    },
-    {
-      "action": "command",
       "cmd": "mysticalautomation machines"
     },
     {
       "action": "assert_message",
       "contains": "awakening_altarnator"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalautomation config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "farmer=on"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalautomation info farmer"
+    },
+    {
+      "action": "assert_message",
+      "contains": "op_time=800t"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -1 99 -1 14 102 2 air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 mysticalautomation:infuser[facing=north,running=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "mysticalautomation:infuser"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mysticalautomation:crafter[facing=north,running=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "contains": "mysticalautomation:crafter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mysticalautomation:farmer[facing=north,running=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "contains": "mysticalautomation:farmer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mysticalautomation:fertilizer[facing=north,running=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "contains": "mysticalautomation:fertilizer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mysticalautomation:enchanternator[facing=north,running=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "contains": "mysticalautomation:enchanternator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mysticalautomation:infusion_altarnator[facing=north,running=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "contains": "mysticalautomation:infusion_altarnator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 mysticalautomation:awakening_altarnator[facing=north,running=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [12, 100, 0],
+      "contains": "mysticalautomation:awakening_altarnator"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mysticalautomation:infuser",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mysticalautomation:crafter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 4 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mysticalautomation:farmer",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 6 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mysticalautomation:fertilizer",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 8 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mysticalautomation:enchanternator",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 10 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mysticalautomation:infusion_altarnator",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 12 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mysticalautomation:awakening_altarnator",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mysticalautomation",
-    "panicked at.*mysticalautomation"
+    "panicked at.*mysticalautomation",
+    "invalid data file.*mysticalautomation",
+    "skipped: recipe.*mysticalautomation",
+    "native mod's command was left out.*mysticalautomation"
   ]
 }

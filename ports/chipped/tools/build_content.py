@@ -8,10 +8,13 @@ Asset policy: ARR_USE_JAR
   with `take = ["assets/chipped", "data/chipped/tags", "data/minecraft/tags"]`.
 - Only clean-room Horizon 26.4.1 metadata is emitted:
   - `mod/src/catalog.rs`: block/item/palette/workbench registry tables & tag-graph rules
-  - `mod/data/chipped/loot_table/blocks/<wb>.json`: 7 workbench self-drop loot tables
+  - `mod/data/chipped/loot_table/blocks/<wb>.json`: 7 workbench self-drop loot tables (26.4.1 schema)
   - `mod/data/chipped/recipe/*.json`: 7 workbench shaped + 6 tool shapeless + 7 chipped:workbench recipes
   - `mod/assets/chipped/items/<id>.json`: minimal 1-line Horizon 26.4.1 item-definition pointers
     pointing to `chipped:item/<id>` in the player's local jar (zero upstream bytes copied).
+  - `mod/assets/chipped/blockstates/<id>.json` + `models/block/<id>_pane_*.json`: clean-room
+    multipart overrides for the 110 `athena:pane_ctm` / `athena:pane_pillar` glass panes so they
+    render as connecting thin panes instead of full cubes (referencing jar textures only).
 """
 from __future__ import annotations
 
@@ -84,6 +87,21 @@ SPECIAL_LANTERNS = {
     "donut_soul_lantern": 10,
     "tall_soul_lantern": 10,
     "wide_soul_lantern": 10,
+}
+
+# Property-less template overrides where Chipped registers plain cube variants
+# (upstream blockstate has `variants: {"": ...}`) for vanilla bases that carry
+# `axis` (RotatedPillarBlock) or multipart face flags (HugeMushroomBlock).
+# Maps base -> (template, sounds, hardness, resistance, light_override)
+TEMPLATE_FIXES = {
+    "basalt": ("minecraft:blackstone", "minecraft:basalt", 1.25, 4.2, -1),
+    "deepslate": ("minecraft:cobbled_deepslate", "minecraft:deepslate", 3.0, 6.0, -1),
+    "ochre_froglight": ("minecraft:glowstone", "minecraft:ochre_froglight", 0.3, 0.3, 15),
+    "pearlescent_froglight": ("minecraft:glowstone", "minecraft:pearlescent_froglight", 0.3, 0.3, 15),
+    "verdant_froglight": ("minecraft:glowstone", "minecraft:verdant_froglight", 0.3, 0.3, 15),
+    "brown_mushroom_block": ("minecraft:melon", "minecraft:brown_mushroom_block", 0.2, 0.2, -1),
+    "red_mushroom_block": ("minecraft:melon", "minecraft:red_mushroom_block", 0.2, 0.2, -1),
+    "mushroom_stem": ("minecraft:melon", "minecraft:mushroom_stem", 0.2, 0.2, -1),
 }
 
 # Horizon 26.4.1 clean-room recipe ingredient normalizer (1.21.1 {"item": x}/{"tag": x} -> "x"/"#x")
@@ -183,12 +201,21 @@ def generate_data_and_catalog() -> None:
             palettes.append((tag_name, f"minecraft:{base}", owner, members))
 
         # 3. Inspect blockstate property sets so we pick accurate templates/extra properties
-        #    (reading only property key names from blockstate metadata — zero assets copied!)
+        #    and identify Athena glass panes needing clean-room multipart pane overrides
+        #    (reading only metadata/texture ids — zero upstream files copied!).
         facing_blocks: set[str] = set()
+        athena_pane_textures: dict[str, str] = {}
         for n in sorted(namelist):
             if n.startswith("assets/chipped/blockstates/") and n.endswith(".json"):
                 bid = n.split("/")[-1][:-5]
                 bs = json.loads(z.read(n).decode("utf-8"))
+                if bs.get("athena:loader") in ("athena:pane_ctm", "athena:pane_pillar"):
+                    mp = f"assets/chipped/models/block/{bid}.json"
+                    if mp in namelist:
+                        mobj = json.loads(z.read(mp).decode("utf-8"))
+                        tex = mobj.get("textures", {}).get("all", "")
+                        if tex:
+                            athena_pane_textures[bid] = tex
                 if "variants" in bs:
                     props = {
                         kv.split("=")[0]
@@ -200,14 +227,14 @@ def generate_data_and_catalog() -> None:
                         facing_blocks.add(bid)
 
         # 4. Build full block catalog (7 workbenches + 6,960 variants + 14 wall torches = 6,981)
-        # Tuple: (id, template, props_kind, wall_block, has_item, light, occludes, sounds)
+        # Tuple: (id, template, props_kind, wall_block, has_item, light, occludes, sounds, hardness, resistance)
         # props_kind: 0=None, 1=Workbench, 2=Facing
-        blocks: list[tuple[str, str, int, str, bool, int, int, str]] = []
+        blocks: list[tuple[str, str, int, str, bool, int, int, str, float, float]] = []
         item_ids: list[str] = []
 
         # 7 Workbenches
         for wb, _tool, tmpl in WORKBENCHES:
-            blocks.append((wb, tmpl, 1, "", True, 0, 0, tmpl))
+            blocks.append((wb, tmpl, 1, "", True, 0, 0, tmpl, 2.5, 2.5))
             item_ids.append(wb)
 
         # Portable tools (items only)
@@ -232,6 +259,8 @@ def generate_data_and_catalog() -> None:
             light = -1  # -1 = inherit template
             occludes = -1  # -1 = inherit template
             sounds = ""  # "" = inherit template
+            hardness = -1.0  # -1.0 = inherit template
+            resistance = -1.0  # -1.0 = inherit template
 
             if bid in standing_set:
                 template = "minecraft:torch"
@@ -245,6 +274,10 @@ def generate_data_and_catalog() -> None:
                 light = SPECIAL_LANTERNS[bid]
                 occludes = 0  # false
                 sounds = "minecraft:soul_lantern" if "soul" in bid else "minecraft:lantern"
+                hardness = 3.5
+                resistance = 3.5
+            elif base in TEMPLATE_FIXES:
+                template, sounds, hardness, resistance, light = TEMPLATE_FIXES[base]
             elif bid in facing_blocks and not (
                 base.endswith("_glazed_terracotta")
                 or base in ("carved_pumpkin", "jack_o_lantern")
@@ -252,30 +285,52 @@ def generate_data_and_catalog() -> None:
                 # e.g. chipped DirectionBlock concrete variants
                 props_kind = 2
 
-            blocks.append((bid, template, props_kind, wall, True, light, occludes, sounds))
+            blocks.append(
+                (bid, template, props_kind, wall, True, light, occludes, sounds, hardness, resistance)
+            )
             item_ids.append(bid)
 
         # Wall torches (item = false)
         for wbid in sorted(wall_set.keys()):
             template = wall_set[wbid]
-            blocks.append((wbid, template, 0, "", False, -1, -1, ""))
+            blocks.append((wbid, template, 0, "", False, -1, -1, "", -1.0, -1.0))
 
         # 5. Emit clean-room Horizon 26.4.1 data files
-        # 5a. Workbench self-drop loot tables
-        for wb, _tool, _tmpl in WORKBENCHES:
+        # 5a. Self-drop loot tables for ALL 6,981 blocks (MC 26.4.1 schema: singular condition,
+        #     int rolls, no bonus_rolls). Mirrors BlockBehaviourMixin: doors check half=lower via
+        #     minecraft:match_block, and wall torches drop their corresponding standing torch item.
+        wall_to_standing = {wall_torch_for(t): t for t in STANDING_TORCHES + REDSTONE_TORCHES}
+        lt_dir = data_chipped / "loot_table" / "blocks"
+        for bid, tmpl, _pkind, _wall, has_item, _light, _occl, _sounds, _h, _r in blocks:
+            if not has_item:
+                drop_id = wall_to_standing.get(bid)
+                if not drop_id:
+                    continue
+                entry: dict = {"type": "minecraft:item", "name": f"chipped:{drop_id}"}
+            elif tmpl.endswith("_door"):
+                entry = {
+                    "type": "minecraft:item",
+                    "condition": {
+                        "type": "minecraft:match_block",
+                        "blocks": f"chipped:{bid}",
+                        "state": {"half": "lower"},
+                    },
+                    "name": f"chipped:{bid}",
+                }
+            else:
+                entry = {"type": "minecraft:item", "name": f"chipped:{bid}"}
             cc.write_json(
-                data_chipped / "loot_table" / "blocks" / f"{wb}.json",
+                lt_dir / f"{bid}.json",
                 {
                     "type": "minecraft:block",
                     "pools": [
                         {
-                            "rolls": 1.0,
-                            "bonus_rolls": 0.0,
-                            "conditions": [{"condition": "minecraft:survives_explosion"}],
-                            "entries": [{"type": "minecraft:item", "name": f"chipped:{wb}"}],
+                            "condition": {"type": "minecraft:survives_explosion"},
+                            "entries": [entry],
+                            "rolls": 1,
                         }
                     ],
-                    "random_sequence": f"chipped:blocks/{wb}",
+                    "random_sequence": f"chipped:blocks/{bid}",
                 },
             )
 
@@ -297,6 +352,41 @@ def generate_data_and_catalog() -> None:
         # 6. Emit minimal 26.4.1 item model definition pointers (zero upstream bytes!)
         for iid in sorted(item_ids):
             cc.write_item_definition(MOD_DIR, "chipped", iid, f"chipped:item/{iid}")
+
+        # 6b. Emit clean-room multipart blockstates + thin-pane models for the 110 Athena glass panes
+        #     so they render as connecting panes instead of falling back to cube_all full blocks.
+        assets_bs = MOD_DIR / "assets" / "chipped" / "blockstates"
+        assets_mb = MOD_DIR / "assets" / "chipped" / "models" / "block"
+        for bid, pane_tex in sorted(athena_pane_textures.items()):
+            model_base = f"chipped:block/{bid}_pane"
+            cc.write_json(
+                assets_bs / f"{bid}.json",
+                {
+                    "multipart": [
+                        {"apply": {"model": f"{model_base}_post"}},
+                        {"when": {"north": "true"}, "apply": {"model": f"{model_base}_side"}},
+                        {"when": {"east": "true"}, "apply": {"model": f"{model_base}_side", "y": 90}},
+                        {"when": {"south": "true"}, "apply": {"model": f"{model_base}_side_alt"}},
+                        {"when": {"west": "true"}, "apply": {"model": f"{model_base}_side_alt", "y": 90}},
+                        {"when": {"north": "false"}, "apply": {"model": f"{model_base}_noside"}},
+                        {"when": {"east": "false"}, "apply": {"model": f"{model_base}_noside_alt"}},
+                        {"when": {"south": "false"}, "apply": {"model": f"{model_base}_noside_alt", "y": 90}},
+                        {"when": {"west": "false"}, "apply": {"model": f"{model_base}_noside", "y": 270}},
+                    ]
+                },
+            )
+            edge_tex = "minecraft:block/glass_pane_top"
+            for suffix, parent, textures in [
+                ("post", "minecraft:block/template_glass_pane_post", {"edge": edge_tex, "pane": pane_tex}),
+                ("side", "minecraft:block/template_glass_pane_side", {"edge": edge_tex, "pane": pane_tex}),
+                ("side_alt", "minecraft:block/template_glass_pane_side_alt", {"edge": edge_tex, "pane": pane_tex}),
+                ("noside", "minecraft:block/template_glass_pane_noside", {"pane": pane_tex}),
+                ("noside_alt", "minecraft:block/template_glass_pane_noside_alt", {"pane": pane_tex}),
+            ]:
+                cc.write_json(
+                    assets_mb / f"{bid}_pane_{suffix}.json",
+                    {"parent": parent, "textures": textures},
+                )
 
         # 7. Write mod/src/catalog.rs
         lines: list[str] = [
@@ -328,6 +418,10 @@ def generate_data_and_catalog() -> None:
             "    pub occludes: i8,",
             "    /// Override sounds block id, or empty to inherit template.",
             "    pub sounds: &'static str,",
+            "    /// Override destroy time in seconds, or -1.0 to inherit template.",
+            "    pub hardness: f32,",
+            "    /// Override explosion resistance, or -1.0 to inherit template.",
+            "    pub resistance: f32,",
             "}",
             "",
             "/// One Chipped workbench definition.",
@@ -371,12 +465,13 @@ def generate_data_and_catalog() -> None:
         lines.append("")
         lines.append("/// All 6,981 Chipped block declarations.")
         lines.append("pub const BLOCKS: &[BlockDef] = &[")
-        for bid, tmpl, pkind, wall, has_item, light, occludes, sounds in blocks:
+        for bid, tmpl, pkind, wall, has_item, light, occludes, sounds, hardness, resistance in blocks:
             pk = {0: "PropsKind::None", 1: "PropsKind::Workbench", 2: "PropsKind::Facing"}[pkind]
             hi = "true" if has_item else "false"
             lines.append(
                 f"    BlockDef {{ id: {rs_str(bid)}, template: {rs_str(tmpl)}, props: {pk}, "
-                f"wall_block: {rs_str(wall)}, has_item: {hi}, light: {light}, occludes: {occludes}, sounds: {rs_str(sounds)} }},"
+                f"wall_block: {rs_str(wall)}, has_item: {hi}, light: {light}, occludes: {occludes}, "
+                f"sounds: {rs_str(sounds)}, hardness: {hardness:.2f}, resistance: {resistance:.2f} }},"
             )
         lines.append("];")
         lines.append("")
@@ -397,7 +492,8 @@ def generate_data_and_catalog() -> None:
             f"[ARR_USE_JAR] Generated catalog.rs ({len(blocks)} blocks, {len(palettes)} palettes, "
             f"{len(WORKBENCHES)} workbenches, {len(PORTABLE_TOOLS)} tools), "
             f"{len(item_ids)} 26.4.1 item-definition pointers, "
-            f"{len(WORKBENCHES)} loot tables, {len(WORKBENCHES)*2 + len(PORTABLE_TOOLS)} recipes."
+            f"{len(athena_pane_textures)} clean-room pane blockstates ({len(athena_pane_textures)*5} models), "
+            f"{len(blocks)} 26.4.1 loot tables, {len(WORKBENCHES)*2 + len(PORTABLE_TOOLS)} recipes."
         )
 
 

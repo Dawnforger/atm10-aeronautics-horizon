@@ -8,7 +8,7 @@
   ],
   "key": {
     "G": "minecraft:tinted_glass",
-    "e": "minecraft:emerald",
+    "e": "minecraft:emerald_block",
     "D": "minecraft:compass",
     "r": "minecraft:redstone",
     "T": "tempad:time_steel"

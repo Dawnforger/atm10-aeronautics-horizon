@@ -3,9 +3,9 @@
   "pkg_id": "apotheosis",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 58,
-  "tests_summary": "logic 12/12, FakeHost SDK 5/5, hmod check PASS (portable native-1, 57721B, 0 copied assets)",
+  "status": "approved",
+  "parity_pct": 64,
+  "tests_summary": "logic 14/14, FakeHost SDK 7/7, texture_audit 100% ok=True (blk 8/8, itm 50/50, ldr=0, mtex=0, arr=0), hmod check PASS (portable native-1, 80919B, 150 entries, NOTICE bundled, 0 binary assets)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/apotheosis.hmod",
   "gaps": [
@@ -13,6 +13,8 @@
     "Only 29 core affixes of 99 upstream affixes are currently mapped in rules.rs (all 23 gems, 5 rarities, 5 world tiers, 6 purities, and 17 spawner runes are modeled)",
     "Worldgen rogue spawners, boss structures (5), and wanderer affix trades (36) are not yet wired",
     "Upstream GLSL shaders (3), loot beam/shadow rendering mixins, and Potion Charm tick effect application require client render/mixin extensions",
-    "Cross-mod integrations (apothic_enchanting, apothic_spawners, curios, gateways, patchouli, jei) are intentionally excluded from namespaces and recipes to avoid collisions with sibling ports"
+    "Cross-mod integrations (apothic_enchanting, apothic_spawners, curios, gateways, patchouli, jei) are intentionally excluded from namespaces and active recipes to avoid collisions with sibling ports",
+    "Upstream chest/entity loot tables rely on placebo:stack_entry and apotheosis:random_gem and are omitted in favor of the Rust loot_drops hook; 1 lang key (item.apotheosis.gem) is dynamically named upstream and not shadowed so all 802 jar en_us keys stay intact",
+    "apotheosis:gem_data network encoder warning appears in Horizon 0342a42 logs (SDK Component trait has no network encoder hook yet)"
   ]
 }

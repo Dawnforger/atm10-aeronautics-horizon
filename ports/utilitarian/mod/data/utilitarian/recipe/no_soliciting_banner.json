@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "WWW",
-    "WPW",
+    "WLW",
     " S "
   ],
   "key": {
-    "W": "minecraft:white_wool",
-    "P": "minecraft:paper",
+    "W": "#minecraft:wool",
+    "L": "minecraft:lead",
     "S": "minecraft:stick"
   },
   "result": {

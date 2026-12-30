@@ -31,10 +31,20 @@ const COMMANDS: [&str; 12] = [
     "integratedterminals job cancel <network:integer> <job:integer>",
 ];
 
-const EXTRA_COMMANDS: [&str; 2] = [
+const EXTRA_COMMANDS: [&str; 4] = [
+    "integratedterminals network fluids <network:integer>",
+    "integratedterminals network fluid deposit <network:integer> <fluid:id> <amount:integer>",
     "integratedterminals link <network:integer>",
     "integratedterminals ender",
 ];
+
+fn arg_id_or_string(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name)? {
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    }
+}
 
 type BlockKeyPos = (String, [i32; 3]);
 
@@ -51,6 +61,7 @@ pub struct State {
     networks: Mutex<NetworkRegistry>,
     storage_terminals: Mutex<BTreeMap<BlockKeyPos, PlacedTerminal>>,
     crafting_terminals: Mutex<BTreeMap<BlockKeyPos, i32>>,
+    storage_block_key: Mutex<Option<BlockKey>>,
     tick_counter: Mutex<u64>,
 }
 
@@ -97,6 +108,68 @@ impl State {
         net.crafting_terminals = net.crafting_terminals.saturating_add(1);
         terminals.insert(key, net_id);
         net_id
+    }
+
+    fn remove_storage_terminal(&self, dim: &str, pos: [i32; 3]) -> bool {
+        let key = (dim.to_string(), pos);
+        let removed = lock(&self.storage_terminals).remove(&key);
+        let Some(placed) = removed else {
+            return false;
+        };
+        let mut nets = lock(&self.networks);
+        if let Some(net) = nets.get_mut(placed.network_id) {
+            net.storage_terminals = net.storage_terminals.saturating_sub(1);
+            if placed.ender_upgraded {
+                net.ender_upgraded_terminals = net.ender_upgraded_terminals.saturating_sub(1);
+            }
+        }
+        true
+    }
+
+    fn remove_crafting_terminal(&self, dim: &str, pos: [i32; 3]) -> bool {
+        let key = (dim.to_string(), pos);
+        let removed = lock(&self.crafting_terminals).remove(&key);
+        let Some(net_id) = removed else {
+            return false;
+        };
+        let mut nets = lock(&self.networks);
+        if let Some(net) = nets.get_mut(net_id) {
+            net.crafting_terminals = net.crafting_terminals.saturating_sub(1);
+        }
+        true
+    }
+
+    fn format_network_fluids(&self, net_id: i32) -> String {
+        let nets = lock(&self.networks);
+        let Some(net) = nets.get(net_id) else {
+            return format!("[IntegratedTerminals] Network #{net_id} not found.");
+        };
+        if net.fluids.is_empty() {
+            return format!("[IntegratedTerminals] Network #{net_id}: 0 fluids.");
+        }
+        let preview: Vec<String> = net
+            .fluids
+            .values()
+            .take(12)
+            .map(|e| format!("{} {} mB", e.id, e.quantity))
+            .collect();
+        let extra = net.fluids.len().saturating_sub(preview.len());
+        if extra > 0 {
+            format!(
+                "[IntegratedTerminals] Network #{} ({} fluids): {} (+{} more)",
+                net_id,
+                net.fluids.len(),
+                preview.join(", "),
+                extra
+            )
+        } else {
+            format!(
+                "[IntegratedTerminals] Network #{} ({} fluids): {}",
+                net_id,
+                net.fluids.len(),
+                preview.join(", ")
+            )
+        }
     }
 
     fn format_network_summary(&self, net_id: i32) -> String {
@@ -285,6 +358,16 @@ impl BlockPart for StorageTerminalPart {
         );
         Some(InteractionResult::SuccessServer)
     }
+
+    fn on_destroyed_by_player(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        let dim = host.dimension().to_string();
+        self.0.remove_storage_terminal(&dim, event.pos);
+        None
+    }
 }
 
 /// Block behavior for `integratedterminals:part_terminal_crafting_job`.
@@ -302,6 +385,18 @@ impl BlockPart for CraftingJobTerminalPart {
             .map(Some)
     }
 
+    fn use_item_on(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseItemOnEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let click = event.click;
+        let dim = game::dim_key(click.dimension).to_string();
+        let net_id = self.0.ensure_crafting_terminal(&dim, click.pos);
+        game::tell(host, click.player, self.0.format_jobs(net_id));
+        Some(InteractionResult::SuccessServer)
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
@@ -312,6 +407,16 @@ impl BlockPart for CraftingJobTerminalPart {
         let net_id = self.0.ensure_crafting_terminal(&dim, click.pos);
         game::tell(host, click.player, self.0.format_jobs(net_id));
         Some(InteractionResult::SuccessServer)
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        let dim = host.dimension().to_string();
+        self.0.remove_crafting_terminal(&dim, event.pos);
+        None
     }
 }
 
@@ -329,7 +434,16 @@ impl ItemPart for PortableTerminalPart {
         let net_id = {
             let terminals = lock(&self.0.storage_terminals);
             terminals.get(&key).map(|t| t.network_id)
-        };
+        }
+        .or_else(|| {
+            let expected = (*lock(&self.0.storage_block_key))?;
+            let level = host.level(&dim)?;
+            if level.block(&*host, event.pos) == Some(expected) {
+                Some(self.0.ensure_storage_terminal(&dim, event.pos).network_id)
+            } else {
+                None
+            }
+        });
         let Some(net_id) = net_id else {
             return None;
         };
@@ -507,7 +621,7 @@ impl Integratedterminals {
                 let Some(CommandArgumentValue::Integer(net_id)) = command.argument("network") else {
                     return Some(Text::literal("[IntegratedTerminals] Missing <network> integer."));
                 };
-                let Some(CommandArgumentValue::String(item)) = command.argument("item") else {
+                let Some(item) = arg_id_or_string(command, "item") else {
                     return Some(Text::literal("[IntegratedTerminals] Missing <item> id."));
                 };
                 let Some(CommandArgumentValue::Integer(count)) = command.argument("count") else {
@@ -518,7 +632,7 @@ impl Integratedterminals {
                 }
                 let total = lock(&self.state.networks)
                     .get_or_create(*net_id)
-                    .deposit_item(item, *count as u64);
+                    .deposit_item(&item, *count as u64);
                 format!(
                     "[IntegratedTerminals] Deposited {}x {} into network #{} (total: {}).",
                     count, item, net_id, total
@@ -528,7 +642,7 @@ impl Integratedterminals {
                 let Some(CommandArgumentValue::Integer(net_id)) = command.argument("network") else {
                     return Some(Text::literal("[IntegratedTerminals] Missing <network> integer."));
                 };
-                let Some(CommandArgumentValue::String(item)) = command.argument("item") else {
+                let Some(item) = arg_id_or_string(command, "item") else {
                     return Some(Text::literal("[IntegratedTerminals] Missing <item> id."));
                 };
                 let Some(CommandArgumentValue::Integer(count)) = command.argument("count") else {
@@ -540,19 +654,46 @@ impl Integratedterminals {
                 let taken = {
                     let mut nets = lock(&self.state.networks);
                     nets.get_mut(*net_id)
-                        .map_or(0, |n| n.extract_item(item, *count as u64))
+                        .map_or(0, |n| n.extract_item(&item, *count as u64))
                 };
                 if taken == 0 {
                     format!("[IntegratedTerminals] Network #{} does not have {}.", net_id, item)
                 } else {
                     if let Some(p) = player_uuid {
-                        let _ = game::give_item(host, p, item, taken.min(99) as u32);
+                        let _ = game::give_item(host, p, &item, taken.min(99) as u32);
                     }
                     format!(
                         "[IntegratedTerminals] Extracted {}x {} from network #{}.",
                         taken, item, net_id
                     )
                 }
+            }
+            ["integratedterminals", "network", "fluids"] => {
+                let Some(CommandArgumentValue::Integer(net_id)) = command.argument("network") else {
+                    return Some(Text::literal("[IntegratedTerminals] Missing <network> integer."));
+                };
+                self.state.format_network_fluids(*net_id)
+            }
+            ["integratedterminals", "network", "fluid", "deposit"] => {
+                let Some(CommandArgumentValue::Integer(net_id)) = command.argument("network") else {
+                    return Some(Text::literal("[IntegratedTerminals] Missing <network> integer."));
+                };
+                let Some(fluid) = arg_id_or_string(command, "fluid") else {
+                    return Some(Text::literal("[IntegratedTerminals] Missing <fluid> id."));
+                };
+                let Some(CommandArgumentValue::Integer(amount)) = command.argument("amount") else {
+                    return Some(Text::literal("[IntegratedTerminals] Missing <amount> integer."));
+                };
+                if *amount <= 0 {
+                    return Some(Text::literal("[IntegratedTerminals] Amount must be positive."));
+                }
+                let total = lock(&self.state.networks)
+                    .get_or_create(*net_id)
+                    .deposit_fluid(&fluid, *amount as u64);
+                format!(
+                    "[IntegratedTerminals] Deposited {} mB {} into network #{} (total: {} mB).",
+                    amount, fluid, net_id, total
+                )
             }
             ["integratedterminals", "jobs"] => {
                 let Some(CommandArgumentValue::Integer(net_id)) = command.argument("network") else {
@@ -564,7 +705,7 @@ impl Integratedterminals {
                 let Some(CommandArgumentValue::Integer(net_id)) = command.argument("network") else {
                     return Some(Text::literal("[IntegratedTerminals] Missing <network> integer."));
                 };
-                let Some(CommandArgumentValue::String(item)) = command.argument("item") else {
+                let Some(item) = arg_id_or_string(command, "item") else {
                     return Some(Text::literal("[IntegratedTerminals] Missing <item> id."));
                 };
                 let Some(CommandArgumentValue::Integer(count)) = command.argument("count") else {
@@ -575,7 +716,7 @@ impl Integratedterminals {
                 }
                 let job_id = lock(&self.state.networks)
                     .get_or_create(*net_id)
-                    .queue_job(item, *count as u64, DEFAULT_CRAFT_DURATION_TICKS);
+                    .queue_job(&item, *count as u64, DEFAULT_CRAFT_DURATION_TICKS);
                 format!(
                     "[IntegratedTerminals] Queued crafting job #{} on network #{}: {} x{}.",
                     job_id, net_id, item, count
@@ -659,6 +800,7 @@ impl Integratedterminals {
 impl Hooks for Integratedterminals {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
         let storage_key = r.block_key(rules::BLOCK_PART_TERMINAL_STORAGE);
+        *lock(&self.state.storage_block_key) = Some(storage_key);
         r.block_part(storage_key, StorageTerminalPart(self.state.clone()));
 
         let crafting_key = r.block_key(rules::BLOCK_PART_TERMINAL_CRAFTING_JOB);
@@ -818,5 +960,182 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn command_accepts_both_id_and_string_for_item_and_fluid_args() {
+        let mut host = FakeHost::new();
+        let m = Integratedterminals::default();
+        let src = CommandSource::Console {
+            permission: PermissionLevel::Gamemasters,
+        };
+
+        let cmd_id = CommandInvocation::new(
+            vec!["integratedterminals".into(), "network".into(), "deposit".into()],
+            vec![
+                CommandArgument::new("network".into(), CommandArgumentValue::Integer(1)),
+                CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::Id(Identifier::parse("minecraft:gold_ingot").unwrap()),
+                ),
+                CommandArgument::new("count".into(), CommandArgumentValue::Integer(12)),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        let out = m.execute_command(&mut host, &src, &cmd_id).unwrap();
+        assert_eq!(
+            out.plain(),
+            "[IntegratedTerminals] Deposited 12x minecraft:gold_ingot into network #1 (total: 12)."
+        );
+
+        let cmd_str = CommandInvocation::new(
+            vec!["integratedterminals".into(), "network".into(), "extract".into()],
+            vec![
+                CommandArgument::new("network".into(), CommandArgumentValue::Integer(1)),
+                CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::String("minecraft:gold_ingot".into()),
+                ),
+                CommandArgument::new("count".into(), CommandArgumentValue::Integer(5)),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        let out = m.execute_command(&mut host, &src, &cmd_str).unwrap();
+        assert_eq!(
+            out.plain(),
+            "[IntegratedTerminals] Extracted 5x minecraft:gold_ingot from network #1."
+        );
+
+        let cmd_fluid = CommandInvocation::new(
+            vec![
+                "integratedterminals".into(),
+                "network".into(),
+                "fluid".into(),
+                "deposit".into(),
+            ],
+            vec![
+                CommandArgument::new("network".into(), CommandArgumentValue::Integer(1)),
+                CommandArgument::new(
+                    "fluid".into(),
+                    CommandArgumentValue::Id(Identifier::parse("minecraft:water").unwrap()),
+                ),
+                CommandArgument::new("amount".into(), CommandArgumentValue::Integer(1000)),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        let out = m.execute_command(&mut host, &src, &cmd_fluid).unwrap();
+        assert_eq!(
+            out.plain(),
+            "[IntegratedTerminals] Deposited 1000 mB minecraft:water into network #1 (total: 1000 mB)."
+        );
+
+        let cmd_fluids = CommandInvocation::new(
+            vec!["integratedterminals".into(), "network".into(), "fluids".into()],
+            vec![CommandArgument::new("network".into(), CommandArgumentValue::Integer(1))],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        let out = m.execute_command(&mut host, &src, &cmd_fluids).unwrap();
+        assert!(out.plain().contains("minecraft:water 1000 mB"));
+
+        let cmd_job = CommandInvocation::new(
+            vec!["integratedterminals".into(), "job".into(), "start".into()],
+            vec![
+                CommandArgument::new("network".into(), CommandArgumentValue::Integer(1)),
+                CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::Id(Identifier::parse(rules::BLOCK_MENRIL_GLASS).unwrap()),
+                ),
+                CommandArgument::new("count".into(), CommandArgumentValue::Integer(3)),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        let out = m.execute_command(&mut host, &src, &cmd_job).unwrap();
+        assert!(out.plain().contains("Queued crafting job #1"));
+    }
+
+    #[test]
+    fn remove_terminal_decrements_network_counts_including_ender() {
+        let m = Integratedterminals::default();
+        let placed = m.state.ensure_storage_terminal("minecraft:overworld", [0, 100, 0]);
+        assert_eq!(placed.network_id, 1);
+        {
+            let mut terminals = lock(&m.state.storage_terminals);
+            terminals.get_mut(&("minecraft:overworld".into(), [0, 100, 0])).unwrap().ender_upgraded = true;
+        }
+        lock(&m.state.networks).get_mut(1).unwrap().ender_upgraded_terminals = 1;
+        m.state.ensure_crafting_terminal("minecraft:overworld", [1, 100, 0]);
+        assert_eq!(lock(&m.state.networks).total_energy_rate(), 3);
+
+        assert!(m.state.remove_storage_terminal("minecraft:overworld", [0, 100, 0]));
+        assert!(!m.state.remove_storage_terminal("minecraft:overworld", [0, 100, 0]));
+        assert!(m.state.remove_crafting_terminal("minecraft:overworld", [1, 100, 0]));
+
+        let nets = lock(&m.state.networks);
+        let net = nets.get(1).unwrap();
+        assert_eq!(net.storage_terminals, 0);
+        assert_eq!(net.crafting_terminals, 0);
+        assert_eq!(net.ender_upgraded_terminals, 0);
+        assert_eq!(nets.total_energy_rate(), 0);
+    }
+
+    #[test]
+    fn ender_upgrade_recipe_matches_and_preserves_group_id() {
+        let entries = vec![ModEntry::new(rules::MOD_ID, Box::new(Integratedterminals::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let portable_id = Identifier::parse(rules::ITEM_TERMINAL_STORAGE_PORTABLE).unwrap();
+            let eye_id = Identifier::parse("minecraft:ender_eye").unwrap();
+            let dirt_id = Identifier::parse("minecraft:dirt").unwrap();
+            host.registries
+                .resolve_items([portable_id.clone(), eye_id.clone(), dirt_id.clone()])
+                .unwrap();
+
+            let portable_key = host.item_key(&portable_id).unwrap();
+            let eye_key = host.item_key(&eye_id).unwrap();
+            let dirt_key = host.item_key(&dirt_id).unwrap();
+
+            let mut portable = ItemStack::new(portable_key, 1).unwrap();
+            game::set_group_id(&mut portable, 7);
+            let eye = ItemStack::new(eye_key, 1).unwrap();
+            let dirt = ItemStack::new(dirt_key, 1).unwrap();
+
+            let kind = recipes::EnderUpgradeKind::from_keys(portable_key, eye_key);
+            let recipe = kind.decode("{}").unwrap();
+
+            let valid_grid = CraftingGrid::new(
+                2,
+                2,
+                vec![Some(portable.clone()), Some(eye.clone()), None, None],
+            )
+            .unwrap();
+            assert!(kind.matches(&recipe, valid_grid.clone()));
+            let out = kind.assemble(&recipe, valid_grid).unwrap();
+            assert_eq!(out.count(), 1);
+            assert!(game::is_ender_upgraded(&out));
+            assert_eq!(game::get_group_id(&out), Some(7));
+
+            // Already ender-upgraded terminal must not match again.
+            let upgraded_grid = CraftingGrid::new(
+                2,
+                2,
+                vec![Some(out), Some(eye.clone()), None, None],
+            )
+            .unwrap();
+            assert!(!kind.matches(&recipe, upgraded_grid));
+
+            // Extra item must not match.
+            let extra_grid = CraftingGrid::new(
+                2,
+                2,
+                vec![Some(portable), Some(eye), Some(dirt), None],
+            )
+            .unwrap();
+            assert!(!kind.matches(&recipe, extra_grid));
+        });
     }
 }

@@ -1444,8 +1444,14 @@ impl MeterState {
     pub fn format_status_line(&self) -> String {
         let rate = format_energy(self.energy_rate).energy_with_unit();
         let total = format_energy(self.total_energy as f64);
+        let pending_suffix = if self.energy_handler.energy_per_interval > 0 {
+            let p = format_energy(self.energy_handler.energy_per_interval as f64);
+            format!(" | Pending: {} {}FE", p.value, p.unit.trim_end_matches("FE/t"))
+        } else {
+            String::new()
+        };
         format!(
-            "Rate: {rate} | Total: {} {}FE | Status: {} | Mode: {}/{} | Int: {}t Tol: {}t Lim: {}",
+            "Rate: {rate} | Total: {} {}FE{pending_suffix} | Status: {} | Mode: {}/{} | Int: {}t Tol: {}t Lim: {}",
             total.value,
             total.unit.trim_end_matches("FE/t"),
             self.connection_status.upper_str(),
@@ -1456,6 +1462,36 @@ impl MeterState {
             self.transfer_limit
         )
     }
+}
+
+/// Pure NBT snapshot struct matching `MonitorBlockEntity.saveAdditional`/`loadAdditional`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct MonitorNbt {
+    pub width: i32,
+    pub height: i32,
+}
+
+/// Returns all block positions belonging to a formed `width x height` monitor rectangle
+/// anchored at `controller` (bottom-left cell in screen space).
+pub fn monitor_cells_in_rect(
+    controller: [i32; 3],
+    width: i32,
+    height: i32,
+    facing: Direction,
+    bottom: Direction,
+) -> Vec<[i32; 3]> {
+    if width <= 0 || height <= 0 {
+        return Vec::new();
+    }
+    let (right, up) = monitor_screen_axes(facing, bottom);
+    let mut out = Vec::with_capacity((width * height) as usize);
+    for row in 0..height {
+        let row_start = up.step(controller, row);
+        for col in 0..width {
+            out.push(right.step(row_start, col));
+        }
+    }
+    out
 }
 
 /// All 18 multiblock frame variants matching `MultiblockType.java`.

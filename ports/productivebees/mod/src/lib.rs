@@ -12,7 +12,7 @@ mod world_state;
 use mod_api::*;
 use rules::{
     bees, genetics, is_advanced_hive, is_expansion_box, is_solitary_nest, machines,
-    CORE_BLOCKS, CORE_ITEMS, COMMANDS, MOD_ID, VANILLA_WOODS,
+    CORE_BLOCKS, CORE_ITEMS, COMMANDS, DYE_COLORS, MOD_ID, VANILLA_WOODS,
 };
 use std::sync::Arc;
 use world_state::WorldState;
@@ -60,33 +60,52 @@ pub struct Productivebees {
 impl Productivebees {
     fn build_blocks() -> Vec<Block> {
         let mut out = Vec::new();
-        // 1. Vanilla-wood Advanced Beehives & Expansion Boxes
+        // 1. Vanilla-wood Advanced Beehives, Expansion Boxes, and Canvas variants
         for wood in VANILLA_WOODS {
             let sound_block = match *wood {
                 "bamboo" => "minecraft:bamboo_planks".to_string(),
                 other => format!("minecraft:{other}_planks"),
             };
-            let mut hive = Block::new(
+            for hive_path in [
                 format!("{MOD_ID}:advanced_{wood}_beehive"),
-                "minecraft:beehive",
-            );
-            hive.properties.hardness = Some(0.6);
-            hive.properties.sounds = Some(sound_block.clone());
-            out.push(hive);
-
-            let mut exp = Block::new(
+                format!("{MOD_ID}:advanced_{wood}_canvas_beehive"),
+            ] {
+                let mut hive = Block::new(hive_path, "minecraft:beehive");
+                hive.properties.hardness = Some(0.6);
+                hive.properties.sounds = Some(sound_block.clone());
+                out.push(hive);
+            }
+            for exp_path in [
                 format!("{MOD_ID}:expansion_box_{wood}"),
-                "minecraft:oak_planks",
-            );
-            exp.properties.hardness = Some(0.6);
-            exp.properties.sounds = Some(sound_block);
-            out.push(exp);
+                format!("{MOD_ID}:expansion_box_{wood}_canvas"),
+            ] {
+                let mut exp = Block::new(exp_path, "minecraft:oak_planks");
+                exp.properties.hardness = Some(0.6);
+                exp.properties.sounds = Some(sound_block.clone());
+                out.push(exp);
+            }
         }
-        // 2. Core machines, decorative blocks, and solitary nests
+        // 2. Dyed Petrified Honey decorative blocks
+        for color in DYE_COLORS {
+            let mut ph = Block::new(
+                format!("{MOD_ID}:{color}_petrified_honey"),
+                "minecraft:stone",
+            );
+            ph.properties.hardness = Some(1.5);
+            ph.properties.sounds = Some("minecraft:stone".to_string());
+            out.push(ph);
+        }
+        // 3. Core machines, decorative blocks, and solitary nests
         for def in CORE_BLOCKS {
             let mut b = Block::new(format!("{MOD_ID}:{}", def.path), def.template);
             b.properties.hardness = Some(def.hardness);
             b.properties.sounds = Some(def.sounds.to_string());
+            if def.path == "glowstone_nest" {
+                b.properties.light = Some(15);
+            }
+            if matches!(def.path, "amber" | "jar_oak" | "feeder") {
+                b.properties.occludes = Some(false);
+            }
             out.push(b);
         }
         out
@@ -103,10 +122,11 @@ impl Productivebees {
     }
 
     fn all_hive_ids() -> Vec<String> {
-        let mut out: Vec<String> = VANILLA_WOODS
-            .iter()
-            .map(|w| format!("{MOD_ID}:advanced_{w}_beehive"))
-            .collect();
+        let mut out = Vec::new();
+        for w in VANILLA_WOODS {
+            out.push(format!("{MOD_ID}:advanced_{w}_beehive"));
+            out.push(format!("{MOD_ID}:advanced_{w}_canvas_beehive"));
+        }
         out.push(format!("{MOD_ID}:dragon_egg_hive"));
         out.push(format!("{MOD_ID}:bamboo_hive"));
         out
@@ -150,10 +170,17 @@ impl Productivebees {
             ["productivebees", "gene", "info"] => {
                 let attr = arg_str(cmd, "attribute")?;
                 let val = arg_str(cmd, "value")?;
-                let val_short = val.strip_prefix("productivebees:").unwrap_or(&val);
+                let attr_short = attr
+                    .strip_prefix("productivebees:")
+                    .or_else(|| attr.strip_prefix("minecraft:"))
+                    .unwrap_or(&attr);
+                let val_short = val
+                    .strip_prefix("productivebees:")
+                    .or_else(|| val.strip_prefix("minecraft:"))
+                    .unwrap_or(&val);
                 Some(
-                    genetics::describe_gene(&attr, val_short)
-                        .unwrap_or_else(|| format!("Unknown gene {attr} / {val_short}")),
+                    genetics::describe_gene(attr_short, val_short)
+                        .unwrap_or_else(|| format!("Unknown gene {attr_short} / {val_short}")),
                 )
             }
             ["productivebees", "nest", "locate"] => {
@@ -275,6 +302,16 @@ impl Hooks for Productivebees {
             .build();
         let _ = r.block_entity_part(&catcher_be, MachinePart);
 
+        for (be_name, blk_id) in [
+            ("bottler", "productivebees:bottler"),
+            ("feeder", "productivebees:feeder"),
+            ("gene_indexer", "productivebees:gene_indexer"),
+            ("cryo_stasis", "productivebees:cryo_stasis"),
+        ] {
+            let be = r.block_entity_type(be_name).blocks(&[blk_id]).build();
+            let _ = r.block_entity_part(&be, MachinePart);
+        }
+
         for item in ["productivebees:bee_cage", "productivebees:sturdy_bee_cage", "productivebees:nest_locator", "productivebees:honey_treat"] {
             let key = r.item_key(item);
             r.item_part(key, BeeItemPart);
@@ -364,7 +401,10 @@ impl Hooks for Productivebees {
             );
             return Flow::Cancel;
         }
-        if let Some(msg) = self.state.inspect_block(&dim, click.pos, &block) {
+        if let Some(msg) = self
+            .state
+            .interact_block(&dim, click.pos, &block, held.as_deref())
+        {
             game::tell(host, click.player, msg);
             return Flow::Cancel;
         }
@@ -581,13 +621,14 @@ mod tests {
                 assert!(
                     !matches!(
                         s.as_str(),
-                        "minecraft:iron_block" | "minecraft:oak_planks" | "minecraft:white_wool" | "minecraft:grass_block"
+                        "minecraft:metal" | "minecraft:wood" | "minecraft:wool" | "minecraft:grass"
                     ),
                     "sound group used on {}",
                     b.id
                 );
             }
         }
+        assert_eq!(blocks.len(), 108);
 
         let items = Productivebees::build_items();
         assert_eq!(items.len(), rules::total_declared_items());
@@ -597,5 +638,237 @@ mod tests {
             assert!(seen_items.insert(it.id.clone()), "dup item {}", it.id);
             assert!(it.template.starts_with("minecraft:"));
         }
+    }
+
+    #[test]
+    fn expansion_box_order_and_break_cleanup() {
+        let pb = Productivebees::default();
+        // Place expansion box FIRST, then hive underneath
+        pb.state
+            .on_place("minecraft:overworld", [10, 101, 10], "productivebees:expansion_box_oak_canvas");
+        pb.state
+            .on_place("minecraft:overworld", [10, 100, 10], "productivebees:advanced_oak_canvas_beehive");
+        let s1 = pb.state.interact_hive(
+            "minecraft:overworld",
+            [10, 100, 10],
+            "productivebees:advanced_oak_canvas_beehive",
+            None,
+        );
+        assert!(s1.contains("expanded=true"), "got {s1}");
+        assert!(s1.contains("bees=0/5"), "got {s1}");
+
+        // Breaking expansion box shrinks capacity back to 3
+        pb.state
+            .on_break("minecraft:overworld", [10, 101, 10], "productivebees:expansion_box_oak_canvas");
+        let s2 = pb.state.interact_hive(
+            "minecraft:overworld",
+            [10, 100, 10],
+            "productivebees:advanced_oak_canvas_beehive",
+            None,
+        );
+        assert!(s2.contains("expanded=false"), "got {s2}");
+        assert!(s2.contains("bees=0/3"), "got {s2}");
+
+        // Breaking hive removes it from state
+        pb.state
+            .on_break("minecraft:overworld", [10, 100, 10], "productivebees:advanced_oak_canvas_beehive");
+        assert!(pb.state.stats_summary().contains("hives=0"));
+    }
+
+    #[test]
+    fn machine_interactions_and_nest_tracking() {
+        let pb = Productivebees::default();
+        // Breeding chamber interaction
+        let p1 = pb.state.interact_block(
+            "minecraft:overworld",
+            [0, 100, 0],
+            "productivebees:breeding_chamber",
+            Some("productivebees:bee_cage"),
+        ).unwrap();
+        assert!(p1.contains("parent 1"));
+        let p2 = pb.state.interact_block(
+            "minecraft:overworld",
+            [0, 100, 0],
+            "productivebees:breeding_chamber",
+            Some("productivebees:sturdy_bee_cage"),
+        ).unwrap();
+        assert!(p2.contains("parent 2"));
+        let tr = pb.state.interact_block(
+            "minecraft:overworld",
+            [0, 100, 0],
+            "productivebees:breeding_chamber",
+            Some("productivebees:honey_treat"),
+        ).unwrap();
+        assert!(tr.contains("treats=1"));
+
+        // Incubator interaction
+        let ib = pb.state.interact_block(
+            "minecraft:overworld",
+            [1, 100, 0],
+            "productivebees:incubator",
+            Some("productivebees:bee_cage"),
+        ).unwrap();
+        assert!(ib.contains("baby bee"));
+        let it = pb.state.interact_block(
+            "minecraft:overworld",
+            [1, 100, 0],
+            "productivebees:incubator",
+            Some("productivebees:honey_treat"),
+        ).unwrap();
+        assert!(it.contains("1/20"));
+
+        // Honey generator interaction
+        let hg = pb.state.interact_block(
+            "minecraft:overworld",
+            [2, 100, 0],
+            "productivebees:honey_generator",
+            Some("productivebees:honey_bucket"),
+        ).unwrap();
+        assert!(hg.contains("1000mB/10000mB"));
+        let hg_upg = pb.state.interact_block(
+            "minecraft:overworld",
+            [2, 100, 0],
+            "productivebees:honey_generator",
+            Some("productivebees:upgrade_time"),
+        ).unwrap();
+        assert!(hg_upg.contains("Installed"));
+
+        // Utility machine descriptions
+        for blk in ["bottler", "feeder", "catcher", "gene_indexer", "cryo_stasis"] {
+            let msg = pb.state.interact_block(
+                "minecraft:overworld",
+                [3, 100, 0],
+                &format!("productivebees:{blk}"),
+                None,
+            );
+            assert!(msg.is_some(), "missing interact_block for {blk}");
+        }
+
+        // Nest placement & locator lookup
+        pb.state
+            .on_place("minecraft:overworld", [20, 100, 0], "productivebees:stone_nest");
+        let found = pb
+            .state
+            .find_tracked_nest("minecraft:overworld", [0, 100, 0], 50)
+            .expect("should find stone_nest");
+        assert_eq!(found, ([20, 100, 0], 20));
+    }
+
+    #[test]
+    fn all_commands_execute_cleanly() {
+        let pb = Productivebees::default();
+        let mut host = FakeHost::new();
+
+        let list = pb
+            .execute_command(
+                &mut host,
+                &CommandInvocation::new(
+                    vec!["productivebees".into(), "bee".into(), "list".into()],
+                    vec![],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+        assert!(list.contains("diamond") && list.contains("draconic"));
+
+        let cent = pb
+            .execute_command(
+                &mut host,
+                &CommandInvocation::new(
+                    vec!["productivebees".into(), "recipe".into(), "centrifuge".into()],
+                    vec![CommandArgument::new(
+                        "comb".into(),
+                        CommandArgumentValue::Id(Identifier::parse("productivebees:honeycomb_diamond").unwrap()),
+                    )],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+        assert!(cent.contains("minecraft:diamond (20.0%)"), "got {cent}");
+
+        let breed = pb
+            .execute_command(
+                &mut host,
+                &CommandInvocation::new(
+                    vec!["productivebees".into(), "recipe".into(), "breed".into()],
+                    vec![
+                        CommandArgument::new(
+                            "parent_a".into(),
+                            CommandArgumentValue::String("ender".into()),
+                        ),
+                        CommandArgument::new(
+                            "parent_b".into(),
+                            CommandArgumentValue::Id(Identifier::parse("productivebees:lapis").unwrap()),
+                        ),
+                    ],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+        assert!(breed.contains("diamond"));
+
+        let gene = pb
+            .execute_command(
+                &mut host,
+                &CommandInvocation::new(
+                    vec!["productivebees".into(), "gene".into(), "info".into()],
+                    vec![
+                        CommandArgument::new("attribute".into(), CommandArgumentValue::String("productivity".into())),
+                        CommandArgument::new("value".into(), CommandArgumentValue::String("very_high".into())),
+                    ],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+        assert!(gene.contains("+3 comb bonus"));
+
+        // Regression test: Brigadier `<...:id>` prepends `minecraft:` to bare inputs.
+        let gene_mc = pb
+            .execute_command(
+                &mut host,
+                &CommandInvocation::new(
+                    vec!["productivebees".into(), "gene".into(), "info".into()],
+                    vec![
+                        CommandArgument::new(
+                            "attribute".into(),
+                            CommandArgumentValue::Id(Identifier::parse("minecraft:productivity").unwrap()),
+                        ),
+                        CommandArgument::new(
+                            "value".into(),
+                            CommandArgumentValue::Id(Identifier::parse("minecraft:very_high").unwrap()),
+                        ),
+                    ],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+        assert!(gene_mc.contains("+3 comb bonus"), "got {gene_mc}");
+
+        let stats = pb
+            .execute_command(
+                &mut host,
+                &CommandInvocation::new(
+                    vec!["productivebees".into(), "stats".into()],
+                    vec![],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+        assert!(stats.contains("Tracked:"));
+
+        // Verify nest locate command parses cleanly and finds tracked nests when placed.
+        // (`DimensionKey::id` requires `ModPhase::World`, exercised in live headless verification.)
+        pb.state
+            .on_place("minecraft:overworld", [5, 100, 5], "productivebees:oak_wood_nest");
+        assert!(pb
+            .state
+            .find_tracked_nest("minecraft:overworld", [0, 100, 0], genetics::config::NEST_LOCATOR_DISTANCE)
+            .is_some());
     }
 }

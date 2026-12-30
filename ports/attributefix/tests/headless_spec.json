@@ -26,6 +26,22 @@
     },
     {
       "action": "command",
+      "cmd": "attributefix info minecraft:step_height"
+    },
+    {
+      "action": "assert_message",
+      "contains": "modify_range=false"
+    },
+    {
+      "action": "command",
+      "cmd": "attributefix errors"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0 errors recorded"
+    },
+    {
+      "action": "command",
       "cmd": "attribute @s minecraft:max_health base set 2000"
     },
     {
@@ -39,6 +55,70 @@
     {
       "action": "command",
       "cmd": "attribute @s minecraft:max_health base set 20"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:armor base set 100"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:armor base get"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:armor base set 0"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:armor_toughness base set 150"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:armor_toughness base get"
+    },
+    {
+      "action": "assert_message",
+      "contains": "150"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:armor_toughness base set 0"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:attack_damage base set 5000"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:attack_damage base get"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5000"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:attack_damage base set 2"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:attack_knockback base set 50"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:attack_knockback base get"
+    },
+    {
+      "action": "assert_message",
+      "contains": "50"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:attack_knockback base set 0"
     }
   ],
   "forbidden_log_patterns": [

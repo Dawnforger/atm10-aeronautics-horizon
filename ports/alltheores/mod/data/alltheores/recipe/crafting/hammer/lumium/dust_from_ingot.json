@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "tag": "c:ingots/lumium"
-    }
+    "#alltheores:ore_hammers",
+    "#c:ingots/lumium"
   ],
   "result": {
     "id": "alltheores:lumium_dust",

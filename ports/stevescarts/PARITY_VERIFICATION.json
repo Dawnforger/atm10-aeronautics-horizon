@@ -1,0 +1,18 @@
+{
+  "port_id": "stevescarts",
+  "verdict": "APPROVED",
+  "parity_pct": 42,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 rail_direction passes LevelSide (&dyn LevelHost) without entity velocity/position reads, so JunctionRailPart cannot dynamically switch straight-axis routing from cart velocity (pure-Rust rules::junction_axis is ready and unit-tested).",
+    "Horizon 0342a42 VehicleMovedEvent and VehicleDestroyEvent do not carry entity id/UUID, so tracked modular carts are matched by position proximity.",
+    "Custom 3D modular cart rendering (EntityMinecartModular composite module geometry) and custom block/cart GUIs (Cart Assembler, Cargo/Liquid Manager, Distributor, Module Toggler) are not yet implemented; carts currently deploy as minecraft:minecart with component metadata and command/chat interactions.",
+    "Autonomous in-world cart worker modules (drills, wood cutters, farmers, railers, bridge builder, shooters), Cargo/Liquid Manager transfer ticks, ModuleCommand, and Steves Arcade minigames are not yet ported.",
+    "cargo-horizon-mod check reports external Modrinth SHA-512 not found because stevescarts-1.21-1.2.18-neoforge.jar is CurseForge-only and has no pinned [[jar]] url (all local package/manifest/bundle/content checks pass).",
+    "Headless test log emits 3 benign pre-[[jar]] missing-texture lines for stevescarts:block/module_toggler_(top|bot|side) from clean-room activator.json before the [[jar]] asset layer mounts; visual_block_check renders blockactivator cleanly with 0 texture warnings."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #726 regex narrowing: 56/56 headless steps pass (log_errors=[], 229 pack files, 38048 block states, block sprites 1323->1326 exact +3 module_toggler layers), covering all 30 declared blocks placed in open air, assert_block on assembler/junction/advdetector/upgrade_solar_panel, 3 loot give @p mine + assert_inventory, and cart give standard_hull + assert_inventory. ARR_USE_JAR (arr=0, 0 upstream assets copied). texture_audit ok=True (blk=30/30 itm=197/197 mtex=0 arr=0). visual_block_check.py clean (12/12 real models incl. blockactivator, blockcartassembler, blockcargomanager, blockliquidmanager, blockdistributor, blockjunction, blockadvdetector, galgadorian_metal, reinforced_metal, solar/thermal/batteries upgrades; texture_warnings=[], 0 checkerboards/fallbacks). 12/12 logic + 5/5 FakeHost SDK tests."
+}

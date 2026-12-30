@@ -149,19 +149,19 @@ def generate_data() -> None:
         {"template": "minecraft:iron_ingot", "max_stack_size": 1},
     )
 
-    # Self-drop block loot table (26.4.1 format)
+    # Self-drop block loot table (MC 26.4.1 schema: singular condition object, integer rolls)
     write_json(
         data_dir / NS / "loot_table" / "blocks" / "requester.json",
         {
             "type": "minecraft:block",
             "pools": [
                 {
-                    "rolls": 1.0,
-                    "bonus_rolls": 0.0,
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                    "condition": {"type": "minecraft:survives_explosion"},
                     "entries": [{"type": "minecraft:item", "name": f"{NS}:requester"}],
+                    "rolls": 1,
                 }
             ],
+            "random_sequence": f"{NS}:blocks/requester",
         },
     )
 
@@ -179,25 +179,34 @@ def generate_assets() -> None:
 
     ns_assets = assets_dir / NS
 
-    # Clean-room procedural textures
-    write_png(ns_assets / "textures" / "block" / "requester.png", 16, 16, make_requester_texture(False))
-    write_png(ns_assets / "textures" / "block" / "requester_active.png", 16, 16, make_requester_texture(True))
+    # Clean-room procedural icon only for requester_terminal (upstream part/requester_terminal.png
+    # is a 44-pixel display overlay requiring ae2:item/display_base and not in vanilla atlases).
+    # Real textures for block/requester, animated block/requester_active (+ .mcmeta), and
+    # item/wireless_requester_terminal layer directly from the player's verified [[jar]].
     write_png(ns_assets / "textures" / "item" / "requester_terminal.png", 16, 16, make_terminal_texture(False))
-    write_png(ns_assets / "textures" / "item" / "wireless_requester_terminal.png", 16, 16, make_terminal_texture(True))
 
-    # Block models
+    # Clean-room block models using real [[jar]] face textures + vanilla iron_block housing
+    # (zero ae2:* texture dependencies, preserves animated requester_active.png + .mcmeta).
     write_json(
         ns_assets / "models" / "block" / "requester.json",
         {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"{NS}:block/requester"},
+            "parent": "minecraft:block/orientable",
+            "textures": {
+                "front": f"{NS}:block/requester",
+                "side": "minecraft:block/iron_block",
+                "top": "minecraft:block/iron_block",
+            },
         },
     )
     write_json(
         ns_assets / "models" / "block" / "requester_active.json",
         {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"{NS}:block/requester_active"},
+            "parent": "minecraft:block/orientable",
+            "textures": {
+                "front": f"{NS}:block/requester_active",
+                "side": "minecraft:block/iron_block",
+                "top": "minecraft:block/iron_block",
+            },
         },
     )
 
@@ -245,10 +254,23 @@ def generate_assets() -> None:
             {"model": {"type": "minecraft:model", "model": f"{NS}:item/{item_name}"}},
         )
 
+    # Explicitly register jar-layered block textures in the MC 26.4.1 blocks atlas so Horizon
+    # resolves them without falling back to the missing texture sprite.
+    write_json(
+        assets_dir / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": f"{NS}:block/requester"},
+                {"type": "minecraft:single", "resource": f"{NS}:block/requester_active"},
+            ]
+        },
+    )
+
     # Clean-room English lang file (no upstream strings copied)
     write_json(
         ns_assets / "lang" / "en_us.json",
         {
+            "itemGroup.merequester.tab": "ME Requester",
             "block.merequester.requester": "ME Requester",
             "item.merequester.requester_terminal": "ME Requester Terminal",
             "item.merequester.wireless_requester_terminal": "Wireless ME Requester Terminal",

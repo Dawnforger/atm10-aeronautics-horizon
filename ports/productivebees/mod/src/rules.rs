@@ -22,10 +22,16 @@ pub fn is_valid_id(id: &str) -> bool {
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-' | b'.' | b':'))
 }
 
-/// Vanilla wood types with Advanced Beehives and Expansion Boxes.
+/// Vanilla wood types with Advanced Beehives, Expansion Boxes, and Canvas variants.
 pub const VANILLA_WOODS: &[&str] = &[
     "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo",
     "crimson", "warped",
+];
+
+/// Vanilla dye colors for dyed Petrified Honey blocks.
+pub const DYE_COLORS: &[&str] = &[
+    "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray",
+    "cyan", "purple", "blue", "brown", "green", "red", "black",
 ];
 
 /// Block declaration metadata (name, vanilla template, sounds block id, hardness).
@@ -37,11 +43,11 @@ pub struct BlockDef {
     pub hardness: f32,
 }
 
-/// Core non-wood Productive Bees blocks.
+/// Core non-wood Productive Bees blocks (all backed by upstream jar blockstates & models).
 pub const CORE_BLOCKS: &[BlockDef] = &[
     // Hives
-    BlockDef { path: "dragon_egg_hive", template: "minecraft:beehive", sounds: "minecraft:stone", hardness: 3.0 },
-    BlockDef { path: "bamboo_hive", template: "minecraft:beehive", sounds: "minecraft:bamboo_planks", hardness: 1.0 },
+    BlockDef { path: "dragon_egg_hive", template: "minecraft:stone", sounds: "minecraft:stone", hardness: 3.0 },
+    BlockDef { path: "bamboo_hive", template: "minecraft:bamboo_block", sounds: "minecraft:bamboo_planks", hardness: 1.0 },
     // Machines
     BlockDef { path: "centrifuge", template: "minecraft:iron_block", sounds: "minecraft:iron_block", hardness: 2.0 },
     BlockDef { path: "powered_centrifuge", template: "minecraft:iron_block", sounds: "minecraft:iron_block", hardness: 2.5 },
@@ -52,10 +58,8 @@ pub const CORE_BLOCKS: &[BlockDef] = &[
     BlockDef { path: "bottler", template: "minecraft:iron_block", sounds: "minecraft:iron_block", hardness: 2.0 },
     BlockDef { path: "catcher", template: "minecraft:oak_planks", sounds: "minecraft:oak_planks", hardness: 1.5 },
     BlockDef { path: "feeder", template: "minecraft:oak_slab", sounds: "minecraft:oak_planks", hardness: 1.0 },
-    BlockDef { path: "feeder_double", template: "minecraft:oak_planks", sounds: "minecraft:oak_planks", hardness: 1.0 },
     BlockDef { path: "gene_indexer", template: "minecraft:iron_block", sounds: "minecraft:iron_block", hardness: 2.5 },
     BlockDef { path: "cryo_stasis", template: "minecraft:iron_block", sounds: "minecraft:iron_block", hardness: 2.5 },
-    BlockDef { path: "purple_hopper", template: "minecraft:hopper", sounds: "minecraft:iron_block", hardness: 3.0 },
     // Decorative / resource blocks
     BlockDef { path: "amber", template: "minecraft:honey_block", sounds: "minecraft:glass", hardness: 1.0 },
     BlockDef { path: "wax_block", template: "minecraft:honeycomb_block", sounds: "minecraft:honeycomb_block", hardness: 0.6 },
@@ -216,9 +220,9 @@ pub fn is_solitary_nest(block_id: &str) -> bool {
     short.ends_with("_nest")
 }
 
-/// Total number of blocks declared by this mod (vanilla woods × 2 + CORE_BLOCKS).
+/// Total number of blocks declared by this mod (vanilla woods × 4 + dye colors + CORE_BLOCKS).
 pub const fn total_declared_blocks() -> usize {
-    VANILLA_WOODS.len() * 2 + CORE_BLOCKS.len()
+    VANILLA_WOODS.len() * 4 + DYE_COLORS.len() + CORE_BLOCKS.len()
 }
 
 /// Total number of items declared by this mod.

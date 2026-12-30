@@ -1,0 +1,17 @@
+{
+  "port_id": "ftbteams",
+  "verdict": "APPROVED",
+  "parity_pct": 82,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Client GUI screens (MyTeamScreen, CreatePartyScreen, InviteScreen, AllyScreen, sidebar buttons; depends on ftblibrary) are not ported; all features are available via /ftbteams commands.",
+    "Client-server team sync packets (SyncTeamsMessage, SyncMessageHistoryMessage, etc.) are not needed/implemented without the client GUI.",
+    "Cross-mod FTBTeamsAPI / Architectury TeamEvent bus bridge is not implemented yet for other Horizon ports (e.g. ftbquests, ftbchunks); would require a Horizon cross-mod contract or shared service.",
+    "Operator debug commands `nbtedit` and `ftbteams_add_fake_player` are omitted (no NBT editor UI or fake GameProfile spawner in Horizon 0342a42).",
+    "FakeHost in Horizon 0342a42 does not override player_tell, profile_by_uuid, console_log, or player_by_name; #[cfg(test)] routes tell() to action_bar, skips console_log, and falls back to TeamManager::resolve_player while production builds use real ServerHost APIs."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 38/38 headless steps pass (log_errors=[]), covering list/players/server_teams/parties, server create/info/settings write+read/delete, persistent non-nil server_id UUID, party create/settings/allies list/msg/redirect_chat ON+OFF/leave, config limited_lives 3->0. 14/14 logic + 5/5 FakeHost SDK tests, 34 COMMANDS clean, promote/demote + OwnerCantLeave + allies non-party checks verified. texture_audit ok=True (0 declared blocks, 0 assets, 0 data, arr=0); visual check n/a (0 declared blocks). Honest parity 82% reflects unported client GUIs, sync packets, cross-mod FTBTeamsAPI/TeamEvent bus, and nbtedit/fake-player debug cmds."
+}

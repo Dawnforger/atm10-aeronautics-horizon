@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "direction=down,xl=false": {
+      "model": "xycraft_world:block/lamp_cube_brown"
+    },
+    "direction=down,xl=true": {
+      "model": "xycraft_world:block/lamp_cube_brown"
+    },
+    "direction=up,xl=false": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 180
+    },
+    "direction=up,xl=true": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 180
+    },
+    "direction=north,xl=false": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90,
+      "y": 180
+    },
+    "direction=north,xl=true": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90,
+      "y": 180
+    },
+    "direction=south,xl=false": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90
+    },
+    "direction=south,xl=true": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90
+    },
+    "direction=west,xl=false": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90,
+      "y": 90
+    },
+    "direction=west,xl=true": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90,
+      "y": 90
+    },
+    "direction=east,xl=false": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90,
+      "y": 270
+    },
+    "direction=east,xl=true": {
+      "model": "xycraft_world:block/lamp_cube_brown",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

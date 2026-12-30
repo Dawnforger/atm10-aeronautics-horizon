@@ -567,8 +567,8 @@ pub const DEFAULT_CONTRACT_PRICES: [(&str, i32); 38] = [
     ("minecraft:lapis_lazuli", 8),
     ("minecraft:quartz", 10),
     ("minecraft:amethyst_shard", 40),
-    ("minecraft:diamond_block", 100),
-    ("minecraft:emerald_block", 80),
+    ("minecraft:diamond", 100),
+    ("minecraft:emerald", 80),
     ("minecraft:netherite_scrap", 100),
     ("minecraft:netherite_ingot", 400),
     ("minecraft:clay_ball", 2),
@@ -609,8 +609,8 @@ pub const DEFAULT_MARKET_PRICES: [(&str, i32); 38] = [
     ("minecraft:lapis_lazuli", 8),
     ("minecraft:quartz", 10),
     ("minecraft:amethyst_shard", 40),
-    ("minecraft:diamond_block", 100),
-    ("minecraft:emerald_block", 80),
+    ("minecraft:diamond", 100),
+    ("minecraft:emerald", 80),
     ("minecraft:netherite_scrap", 100),
     ("minecraft:netherite_ingot", 400),
     ("minecraft:clay_ball", 2),
@@ -652,8 +652,8 @@ pub const VANILLA_PRICED_ITEMS: [&str; 33] = [
     "minecraft:lapis_lazuli",
     "minecraft:quartz",
     "minecraft:amethyst_shard",
-    "minecraft:diamond_block",
-    "minecraft:emerald_block",
+    "minecraft:diamond",
+    "minecraft:emerald",
     "minecraft:netherite_scrap",
     "minecraft:netherite_ingot",
     "minecraft:clay_ball",
@@ -973,6 +973,7 @@ pub struct DeliveryWorldState {
     pub market_offers: Vec<MarketOffer>,
     pub pickups: Vec<MarketPickup>,
     pub p2p_links: Vec<P2PLink>,
+    pub terminal_owners: BTreeMap<(String, [i32; 3]), u128>,
     pub p2p_listings: Vec<PlayerMarketListing>,
     pub p2p_requests: Vec<P2PRequest>,
     pub ranks: BTreeMap<u128, RankProgress>,
@@ -1000,6 +1001,7 @@ impl DeliveryWorldState {
             market_offers: Vec::new(),
             pickups: Vec::new(),
             p2p_links: Vec::new(),
+            terminal_owners: BTreeMap::new(),
             p2p_listings: Vec::new(),
             p2p_requests: Vec::new(),
             ranks: BTreeMap::new(),
@@ -1282,6 +1284,13 @@ impl DeliveryWorldState {
         Ok(pickup)
     }
 
+    /// Find a registered P2P Link at `(dimension, pos)`.
+    pub fn p2p_link_at(&self, dimension: &str, pos: [i32; 3]) -> Option<&P2PLink> {
+        self.p2p_links
+            .iter()
+            .find(|l| l.dimension == dimension && l.pos == pos)
+    }
+
     /// Register a P2P Link block owned by `owner`.
     pub fn register_p2p_link(
         &mut self,
@@ -1304,6 +1313,47 @@ impl DeliveryWorldState {
         };
         self.p2p_links.push(link.clone());
         link
+    }
+
+    /// Remove a P2P Link at `(dimension, pos)` and cancel requests/listings referencing it
+    /// (matching upstream `P2PLinkBlock.onRemove`). Returns `(removed_link, cancelled_requests, cancelled_listings)`.
+    pub fn remove_p2p_link_at(&mut self, dimension: &str, pos: [i32; 3]) -> (bool, usize, usize) {
+        let Some(idx) = self
+            .p2p_links
+            .iter()
+            .position(|l| l.dimension == dimension && l.pos == pos)
+        else {
+            return (false, 0, 0);
+        };
+        let link_id = self.p2p_links.remove(idx).id;
+        let req_before = self.p2p_requests.len();
+        self.p2p_requests.retain(|r| r.link_id != link_id);
+        let list_before = self.p2p_listings.len();
+        self.p2p_listings.retain(|l| l.link_id != link_id);
+        (
+            true,
+            req_before - self.p2p_requests.len(),
+            list_before - self.p2p_listings.len(),
+        )
+    }
+
+    /// Record the placing owner of a P2P Terminal block.
+    pub fn register_p2p_terminal(&mut self, owner: u128, dimension: impl Into<String>, pos: [i32; 3]) {
+        self.terminal_owners.insert((dimension.into(), pos), owner);
+    }
+
+    /// Look up the owner of a P2P Terminal block, if bound.
+    pub fn p2p_terminal_owner(&self, dimension: &str, pos: [i32; 3]) -> Option<u128> {
+        self.terminal_owners
+            .get(&(dimension.to_string(), pos))
+            .copied()
+    }
+
+    /// Remove ownership record for a broken P2P Terminal block.
+    pub fn remove_p2p_terminal_at(&mut self, dimension: &str, pos: [i32; 3]) -> bool {
+        self.terminal_owners
+            .remove(&(dimension.to_string(), pos))
+            .is_some()
     }
 
     /// Create a P2P supply request (requires player to own at least one P2P Link).

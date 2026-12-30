@@ -3,18 +3,19 @@
   "pkg_id": "refinedstorage_mekanism_integration",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "12 logic tests passed; 4 FakeHost SDK tests passed; cargo-horizon-mod build + check OK (portable native .so built, 105,059 bytes)",
+  "status": "approved",
+  "parity_pct": 70,
+  "texture_score_pct": 100,
+  "declared_blocks": 5,
+  "tests_summary": "14 logic + 8 FakeHost SDK + texture_audit 100% ok=True (blk=5/5 itm=14/14 mtex=0 arr=0) + wave_verify 32/32 (5.30s, 0 log_errors) + visual PASS 5/5; cargo-horizon-mod build + check OK (portable native .so, 106,724 bytes, SHA-256 8f73fe9de0469022ba3b20127085f6bcf01b81d8c272990efaf9818c5a87e9d0)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/refinedstorage_mekanism_integration.hmod",
   "gaps": [
     "Refined Storage runtime API (Chemical ResourceType registration, Disk Drive network nodes, Grid rendering/insertion/extraction, Autocrafting ChemicalPatternProviderExternalPatternSink, Importer/Exporter/ExternalStorage/StorageMonitor strategies) requires the `refinedstorage` parent mod port.",
     "Mekanism runtime capabilities (`IChemicalHandler`, QIO `IQIOFrequency` external storage provider) require the `mekanism` parent mod port.",
     "Empty container disassembly guards against missing `refinedstorage:storage_housing` / `refinedstorage:machine_casing` instead of deleting the container when parent mod `refinedstorage` is absent.",
-    "Crafting recipes referencing `refinedstorage:*`, `mekanism:*`, or unpopulated `c:*` tags are normalized to MC 26.4.1 format and await those mods/tags.",
+    "16 cross-mod recipes referencing `refinedstorage:*`, `mekanism:*`, or `#c:*` tags are gated dynamically via `Hooks::data_pack_files` on `ctx.mods()` (cached in `register()`) so standalone loads emit 0 errors/warnings; they activate automatically when `refinedstorage` and/or `mekanism` are installed.",
     "JEI/EMI chemical ingredient converters are omitted until a recipe-viewer mod API is present.",
-    "Storage blocks track contents in memory and preserve them across break/place via custom NBT component `refinedstorage_mekanism_integration:chemical_storage` rather than an RS StorageBlock MenuType GUI or chunk-saved block entity.",
-    "Live headless runtime verification awaits the orchestrator's wave-level `horizon-launcher native-build`."
+    "Chemical storage blocks persist contents in a native chunk-saved block entity (`refinedstorage_mekanism_integration:chemical_storage_block`) and expose `refinedstorage_mekanism_integration:chemical_storage` via `block_entity_collect_components`, but lack the RS StorageBlock `MenuType` GUI screen until `refinedstorage` is ported."
   ]
 }

@@ -48,6 +48,8 @@
   "gui.mysticalautomation.status.no_crystal": "Need Crystal",
   "gui.mysticalautomation.status.output_full": "Output Full",
   "gui.mysticalautomation.status.scanning": "Scanning",
+  "gui.mysticalautomation.status.redstone": "Redstone Off",
+  "gui.mysticalautomation.status.disabled": "Disabled",
   "gui.mysticalautomation.energy": "%s / %s FE",
   "gui.mysticalautomation.tier": "Target: %s",
   "gui.mysticalautomation.level": "Level: %s",

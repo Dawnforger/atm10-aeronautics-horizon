@@ -1,6 +1,6 @@
 {
   "mod_id": "reliquary",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-1468d592cb07/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -18,60 +18,200 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Reliquary Reincarnations' matched=True seen=['Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+      "detail": "needle='Reliquary Reincarnations' matched=True seen=['Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Charged Alkahestry Tome +100 (now 100/1000).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='100/1000' matched=True seen=['Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+      "detail": "needle='Tome: 0/1000' matched=True seen=['Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Infernal Tear value for minecraft:nether_star: 192 XP.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Charged Alkahestry Tome +100 (now 100/1000).\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='192 XP' matched=True seen=['Charged Alkahestry Tome +100 (now 100/1000).', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.', 'Infernal Tear value for minecraft:nether_star: 192 XP.', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+      "detail": "needle='100/1000' matched=True seen=['Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Loaded exorcism magazine (8 rounds).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='exorcism magazine' matched=True seen=['Loaded exorcism magazine (8 rounds).', 'Loaded exorcism magazine (8 rounds).', 'Infernal Tear value for minecraft:nether_star: 192 XP.', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+      "detail": "needle='minecraft:diamond x2' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.reliquary.handgun] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Infernal Tear value for minecraft:nether_star: 192 XP.\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_inventory",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "reliquary:handgun count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"reliqu"
+      "detail": "needle='192 XP' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Infernal Tear value for minecraft:diamond: 32 XP.\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_block",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"reliquary:alkahestry_altar\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"reliquary:alkahestry_altar\"}"
+      "detail": "needle='32 XP' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded exorcism magazine (8 rounds).\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='exorcism magazine' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mob Charms (14): zombie, skeleton, wither_skeleton, creeper, witch, zombified_piglin, cave_spider, spider, enderman, ghast, slime, magma_cube, blaze, guardian\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Mob Charms (14)' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fortune Coin magnet: ON\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Fortune Coin magnet: ON' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deposited 50 XP into Hero Medallion (total: 50).\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='total: 50' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No active Alkahestry Altars tracked.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Alkahestry Altars' matched=True seen=['Transmuted minecraft:diamond x2 (cost 64, remaining charge 36).', 'Player93151 has made the advancement [Diamonds!]', 'Charged Alkahestry Tome +100 (now 100/1000).', 'Tome: 0/1000 | Medallion XP: 0 (OFF) | Ender pearls: 0/250 (cast) | Coin: OFF | Gale: 0/300 (flight) | Handgun: empty (0 rounds)', 'Reliquary Reincarnations v0.1.0-alpha.1 (Horizon 26.4.1 clean-room port): 39 blocks, 84 items, 14 mob charms, 19 alkahestry recipes.']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.reliquary.handgun] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_inventory",
+      "ok": true,
+      "detail": "reliquary:handgun count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"minecr"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"reliquary:alkahestry_altar\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"reliquary:alkahestry_altar\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"reliquary:white_pedestal\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"reliquary:white_pedestal\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [White Pedestal] from loot table reliquary:blocks/white_pedestal\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "reliquary:white_pedestal count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"minecr"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"reliquary:red_passive_pedestal\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"reliquary:red_passive_pedestal\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"reliquary:apothecary_mortar\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"reliquary:apothecary_mortar\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"reliquary:apothecary_cauldron\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"reliquary:apothecary_cauldron\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"reliquary:wraith_node\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"reliquary:wraith_node\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"reliquary:interdiction_torch\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"reliquary:interdiction_torch\"}"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.22
+  "log_tail": "Horizon: missing block model reliquary:block/pedestals/passive/green_passive_pedestal: assets/reliquary/models/block/pedestals/passive/green_passive_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/passive/gray_passive_pedestal: assets/reliquary/models/block/pedestals/passive/gray_passive_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/passive/cyan_passive_pedestal: assets/reliquary/models/block/pedestals/passive/cyan_passive_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/passive/brown_passive_pedestal: assets/reliquary/models/block/pedestals/passive/brown_passive_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/passive/blue_passive_pedestal: assets/reliquary/models/block/pedestals/passive/blue_passive_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/passive/black_passive_pedestal: assets/reliquary/models/block/pedestals/passive/black_passive_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/orange_pedestal: assets/reliquary/models/block/pedestals/orange_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/magenta_pedestal: assets/reliquary/models/block/pedestals/magenta_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/lime_pedestal: assets/reliquary/models/block/pedestals/lime_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/light_gray_pedestal: assets/reliquary/models/block/pedestals/light_gray_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/light_blue_pedestal: assets/reliquary/models/block/pedestals/light_blue_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/green_pedestal: assets/reliquary/models/block/pedestals/green_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/gray_pedestal: assets/reliquary/models/block/pedestals/gray_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/cyan_pedestal: assets/reliquary/models/block/pedestals/cyan_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/brown_pedestal: assets/reliquary/models/block/pedestals/brown_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/blue_pedestal: assets/reliquary/models/block/pedestals/blue_pedestal.json\nHorizon: missing block model reliquary:block/pedestals/black_pedestal: assets/reliquary/models/block/pedestals/black_pedestal.json\nHorizon: missing block model reliquary:block/idle_alkahestry_altar: assets/reliquary/models/block/idle_alkahestry_altar.json\nHorizon: missing block model reliquary:block/apothecary_mortar: assets/reliquary/models/block/apothecary_mortar.json\nHorizon: missing block model reliquary:block/apothecary_cauldron_empty: assets/reliquary/models/block/apothecary_cauldron_empty.json\nHorizon: missing block model minecraft:block/chain: assets/minecraft/models/block/chain.json\nHorizon: using the missing texture for starbunclemania:block/source_still: assets/starbunclemania/textures/block/source_still.png\nHorizon: using the missing texture for starbunclemania:block/wixie_cutting_board: assets/starbunclemania/textures/block/wixie_cutting_board.png\nHorizon: block sprites: 1361 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.40s\nload pack tables: 2.50s\nload items: 2.66s\nHorizon: resources loaded in 2.7s; 39580 block states, 1907 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-reliquary-137647-50959.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=dde53a features=927b90 packs=5dd606 resources=6ce7fe defaults=4b4f86 recipes=fe2b67\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 722.026964ms\nHorizon: live features ready in 782.61291ms\nHorizon: network recipes key: mods=a22a35 features=0c7ba3 packs=c478f6 resources=6d1b02 defaults=bc7f4d recipes=58f96e\nHorizon: the network recipes are built (174 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[07:29:16] [Server thread/INFO]: System chat: Player93151 has made the advancement [Diamonds!]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 9.8
 }

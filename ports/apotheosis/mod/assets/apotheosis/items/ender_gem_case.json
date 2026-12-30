@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "apotheosis:item/ender_gem_case"
+    "model": "apotheosis:block/ender_gem_case"
   }
 }

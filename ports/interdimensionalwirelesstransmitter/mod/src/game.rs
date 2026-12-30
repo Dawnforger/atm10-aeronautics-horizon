@@ -82,6 +82,17 @@ pub fn set_active_on_server(host: &mut dyn ServerHost, pos: [i32; 3], active: bo
     host.set_block_property(pos, "active", val)
 }
 
+/// Build the help tooltip matching `InterdimensionalWirelessTransmitterBlock.HELP`.
+pub fn help_tooltip() -> (Text, u32) {
+    let mut text = Text::translate_with_fallback(
+        rules::HELP_TOOLTIP_KEY,
+        rules::HELP_TOOLTIP_FALLBACK,
+        vec![],
+    );
+    text.style.color = Some(rules::HELP_TOOLTIP_GRAY_COLOR.to_string());
+    (text, rules::HELP_TOOLTIP_GRAY_ARGB)
+}
+
 /// Format a crisp status summary matching the original screen telemetry.
 pub fn format_node_status(node: &rules::TransmitterNode, energy_usage: u64) -> String {
     let state = if node.is_active() { "Active" } else { "Inactive" };

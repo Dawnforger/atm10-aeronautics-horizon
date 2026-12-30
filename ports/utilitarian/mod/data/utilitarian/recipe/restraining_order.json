@@ -2,8 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:paper",
-    "minecraft:black_dye",
-    "minecraft:feather"
+    "minecraft:lead"
   ],
   "result": {
     "id": "utilitarian:restraining_order",

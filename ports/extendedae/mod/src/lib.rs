@@ -3,6 +3,8 @@
 //! Pure domain rules, math, and state machines live in `rules.rs` (zero Horizon types,
 //! unit-tested in `tests/logic/`). Horizon host integration lives here and in `game.rs`.
 
+pub mod notice;
+pub mod optional_data;
 pub mod rules;
 mod game;
 
@@ -118,9 +120,15 @@ impl BlockPart for EntroBuddingPart {
             return Flow::Continue;
         };
         let air = level.block_state_id("minecraft:air");
+        let cave_air = level.block_state_id("minecraft:cave_air");
+        let void_air = level.block_state_id("minecraft:void_air");
         let water = level.block_state_id("minecraft:water");
         let neighbor_id = if Some(neighbor_state) == air {
             "minecraft:air"
+        } else if Some(neighbor_state) == cave_air {
+            "minecraft:cave_air"
+        } else if Some(neighbor_state) == void_air {
+            "minecraft:void_air"
         } else if Some(neighbor_state) == water {
             "minecraft:water"
         } else if let Some(found) = [
@@ -272,10 +280,10 @@ impl BlockPart for MachineBlockPart {
     }
 
     fn analog_output(&self, host: &dyn LevelHost, event: &mut AnalogOutputEvent) {
-        let active = host.state_block(event.state).is_some_and(|id| {
-            ["working", "connected", "powered"].iter().any(|prop| {
-                host.block_state_id(&format!("{id}[{prop}=true]")) == Some(event.state)
-            })
+        let active = host.state_string(event.state).is_some_and(|s| {
+            ["working", "connected", "powered"]
+                .iter()
+                .any(|prop| state_prop(&s, prop) == Some("true"))
         });
         event.output = if active { 15 } else { 0 };
     }
@@ -836,6 +844,12 @@ impl Hooks for Extendedae {
         r.item_part(iw, InfinityCellPart { state: s.clone(), resource: "Water" });
     }
 
+    fn data_pack_files(&self, host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let loaded = host.mods();
+        let ids: Vec<&str> = loaded.ids().collect();
+        event.files.extend(optional_data::entries_for_mods(&ids));
+    }
+
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         for usage in COMMANDS {
             event.commands.push(Command::new(*usage));
@@ -1004,6 +1018,110 @@ mod tests {
             let list = handle_command(&mod_inst.state, host, &cmd(dim, &["extendedae", "wireless"], vec![])).unwrap();
             assert!(list.contains("1 wireless link(s)"));
             assert!(list.contains("50.0m"));
+        });
+    }
+
+    #[test]
+    fn optional_data_gates_cross_mod_entries_and_notice_is_bundled() {
+        assert!(notice::NOTICE.contains("ExtendedAE"));
+        assert!(notice::NOTICE.contains("GlodBlock"));
+        assert!(notice::NOTICE.contains("LGPL-3.0"));
+
+        assert!(!optional_data::ENTRIES.is_empty());
+        assert!(optional_data::entries_for_mods(&[]).is_empty());
+
+        let with_ae2 = optional_data::entries_for_mods(&["ae2"]);
+        assert!(!with_ae2.is_empty(), "expected ae2-gated recipes/advancements");
+        for (k, bytes) in &with_ae2 {
+            assert!(
+                k.starts_with("recipe/") || k.starts_with("advancement/") || k.starts_with("tags/"),
+                "bad key: {k}"
+            );
+            let txt = std::str::from_utf8(bytes).expect("utf-8 json");
+            assert!(txt.trim_start().starts_with('{'), "not json object: {k}");
+            assert!(!txt.contains("\"appliede:"), "appliede leaked under ae2 only: {k}");
+            if k.starts_with("advancement/") {
+                assert!(!txt.contains("\"recipe\":"), "1.21.1 recipe key in advancement {k}");
+                assert!(txt.contains("\"recipes\":"), "missing 26.4.1 recipes key in advancement {k}");
+            }
+        }
+
+        let with_both = optional_data::entries_for_mods(&["ae2", "appliede"]);
+        assert!(
+            with_both.len() > with_ae2.len(),
+            "expected additional appliede-gated entries ({} vs {})",
+            with_both.len(),
+            with_ae2.len()
+        );
+    }
+
+    #[test]
+    fn command_error_paths_and_usage_placeholders() {
+        for usage in COMMANDS {
+            for tok in usage.split_whitespace() {
+                if tok.starts_with('<') || tok.starts_with('[') {
+                    assert!(tok.contains(':'), "placeholder missing :kind in {usage}: {tok}");
+                }
+            }
+        }
+        with_world_host(|host, dim| {
+            let mod_inst = Extendedae::default();
+            let empty_wl = handle_command(&mod_inst.state, host, &cmd(dim, &["extendedae", "wireless"], vec![])).unwrap();
+            assert!(empty_wl.contains("No wireless links"));
+
+            let unk = handle_command(&mod_inst.state, host, &cmd(dim, &["extendedae", "nope"], vec![])).unwrap();
+            assert!(unk.contains("Unknown subcommand"));
+
+            let bad_fx = handle_command_with_blocks(
+                &mod_inst.state,
+                &cmd(
+                    dim,
+                    &["extendedae", "fixer_check"],
+                    vec![
+                        ("x", CommandArgumentValue::Integer(1)),
+                        ("y", CommandArgumentValue::Integer(100)),
+                        ("z", CommandArgumentValue::Integer(1)),
+                    ],
+                ),
+                |_| Some("minecraft:stone".into()),
+            )
+            .unwrap();
+            assert!(bad_fx.contains("Not fixable"));
+
+            let unl_fx = handle_command_with_blocks(
+                &mod_inst.state,
+                &cmd(
+                    dim,
+                    &["extendedae", "fixer_check"],
+                    vec![
+                        ("x", CommandArgumentValue::Integer(1)),
+                        ("y", CommandArgumentValue::Integer(100)),
+                        ("z", CommandArgumentValue::Integer(1)),
+                    ],
+                ),
+                |_| None,
+            )
+            .unwrap();
+            assert!(unl_fx.contains("not loaded"));
+
+            let bad_mat = handle_command_with_blocks(
+                &mod_inst.state,
+                &cmd(
+                    dim,
+                    &["extendedae", "matrix"],
+                    vec![
+                        ("min_x", CommandArgumentValue::Integer(0)),
+                        ("min_y", CommandArgumentValue::Integer(0)),
+                        ("min_z", CommandArgumentValue::Integer(0)),
+                        ("max_x", CommandArgumentValue::Integer(1)),
+                        ("max_y", CommandArgumentValue::Integer(1)),
+                        ("max_z", CommandArgumentValue::Integer(1)),
+                    ],
+                ),
+                |_| Some("extendedae:assembler_matrix_frame".into()),
+            )
+            .unwrap();
+            assert!(bad_mat.contains("Invalid Assembler Matrix"));
         });
     }
 }

@@ -1,0 +1,21 @@
+{
+  "port_id": "sophisticatedstorage",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No sophisticatedcore runtime library in Horizon: custom upgrade GUIs (crafting, stonecutter, smelting/auto-cooking, feeding, jukebox, alchemy, pump, xp_pump) and sophisticatedcore recipe serializers are not ported; items/recipes/classifications exist.",
+    "Custom BlockEntityRenderers/dynamic wood+trim baked models (Decoration Table, Paintbrush visual tinting, in-world item count/tier/lock/upgrade overlays, animated chest lids) are not exposed in Horizon 0342a42; metadata flags and trim accents persist in NBT and inspect cleanly. Barrels, limited barrels, chests, shulker boxes, connectors, controller, IO blocks, and storage link render via clean-room vanilla-parent models referencing real [[jar]] textures (no custom loaders, no furnace fallbacks).",
+    "Vanilla ItemStack/MenuSlot limits clamp physical slots to 64/16/1 and menus to 54 slots: Gold (81), Diamond (108), and Netherite (132) storages use paged 9x6 chest menus, and Limited Barrels I-IV use virtual i64 bulk storage in NBT with exact multipliers and stack upgrade math.",
+    "NeoForge IItemHandler multi-block Controller capability proxy is approximated via BFS network scan (controllerRange=15), manual Storage Tool linking, and inspection/deposit commands rather than external pipe-facing Controller item capabilities.",
+    "Packing Tape toggles packed state with exact 8/32 durability math rather than spawning MovingStorage/wrapped drop item NBT entities with custom rendered tape overlays.",
+    "15 stack_upgrade_*_conversion items are declared with models/lang/logic rules but lack upstream sophisticatedcore:upgrade_next_tier crafting serializers.",
+    "Block loot tables use self-drop MC 26.4.1 schema without NeoForge copy_storage_data/copy_name NBT preservation.",
+    "ARR_USE_JAR: horizon-mod.toml pins ATM10A's exact CurseForge jar SHA-512 (d14fc85b37ad, 1933125 bytes), staged locally in ~/.local/share/horizon/jars/; standalone cargo-horizon-mod check fails only on online Modrinth SHA-512 lookup because this exact build is CurseForge-only.",
+    "Headless pre-[[jar]] pass logs 57 benign 'using the missing texture for sophisticatedstorage:(block|entity/(chest|shulker_box))/*' warnings before the jar layers; verified post-layer block sprites jump 1323 -> 1380 (+57 exact) and GUI visual_block_check reports texture_warnings: []."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #683 regex narrowing: 67/67 headless steps pass (log_errors=[], 191 pack files, 38105 block states, block sprites 1323->1380 exact +57 layers), covering 24 diverse blocks, controller scan, limited deposit (accepted=500), upgrade to limited_diamond_barrel_1, stack_upgrade_tier_2, withdraw x64, inspect x436/32768, 6 loot give @p mine + assert_inventory, 4 tool/upgrade gives + assert_inventory. Eliminated ALL baseline furn=42 fb=12 ldr=124 -> furn=0 fb=0 ldr=0 (tex=67%->100% ok=True mtex=0 arr=0). visual_block_check.py clean (12/12 real 3D models incl. barrels, limited_gold_barrel_4, chests, shulker boxes, controller, storage_link, connector, decoration_table; texture_warnings=[], 0 furnaces/checkerboards). 16/16 logic + 10/10 FakeHost SDK tests."
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/gray_pedestal"
+    "model": "reliquary:item/pedestals/gray_pedestal"
   }
 }

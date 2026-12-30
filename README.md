@@ -2,7 +2,21 @@
 
 Clean-room **Horizon (`nightly-2026-12-25-0342a42`, MC `26.4.1`)** ports and repeatable headless AI porting pipeline for **All the Mods 10: Aeronautics** (MC 1.21.1 NeoForge).
 
-> **Status:** Early alpha (`v0.1.0-alpha.1`). All **173/173** targeted ports have built `.hmod` packages, pass unit/SDK checks, and pass live headless verification in Horizon `26.4.1` via `horizon-client --headless --control`. Combined live boot verified **300 mods** simultaneously (`173` ours + `occultism-horizon` `0.14.0-alpha.1` + `126` compatible Horizon registry mods) on Vulkan.
+> **Status:** Alpha (`v0.2.0-alpha.1` — **173/173 `APPROVED`**). Every single ported mod has passed feature/schema audit, texture verification (`100.0%` audit pass, `0` furnace/fallback templates, `0` ARR leaks), static pre-screen, live headless Horizon `26.4.1` verification, and visual block-screenshot inspection where blocks are declared.
+
+## v0.2.0-alpha.1 Parity & Texture Audit Summary
+
+| Metric | Baseline (`v0.1.0`) → Final (`v0.2.0`) |
+| --- | ---: |
+| Verifier `APPROVED` | `0 / 173` → **`173 / 173` (100.0%)** |
+| Combined Parity (Unweighted) | `69.71%` → **`75.01%`** |
+| Combined Parity (Class-Weighted) | `52.55%` → **`59.79%`** |
+| Combined Parity (Complexity-Weighted) | `52.71%` → **`59.94%`** |
+| Texture Audit (`texture_audit.py --all`) | `94.4%` → **`100.0%` (`ok=173/173`)** |
+| Furnace / Fallback Templates | **`0` / `0`** |
+| ARR Byte-Identical Leaks | **`0`** (`arr_leak_mods=0`) |
+
+Full per-mod tables: [`manifest/PARITY_REPORT.md`](manifest/PARITY_REPORT.md) · [`manifest/PORTING_BOARD.md`](manifest/PORTING_BOARD.md) · [`manifest/registry_mods_v0.2.0.json`](manifest/registry_mods_v0.2.0.json).
 
 ## Pinned Horizon Target
 - **Version:** `nightly-2026-12-25-0342a42` (`game = "26.4.1"`)
@@ -72,16 +86,22 @@ Open `ports/<port_id>/` and review:
 3. `tests/headless_result.json` — live Horizon `26.4.1` command/block/inventory results.
 4. `mod/src/` — clean-room Rust implementation.
 
-### Installing the Prebuilt Release Bundle
-1. Download the assets from the **`v0.1.0-alpha.1`** GitHub Pre-Release:
-   - `atm10a-horizon-ports-173-hmods-0342a42.tar.gz` (all 173 `.hmod` packages)
-   - `atm10a_26_4_1_registry_item_models.zip` (clean-room 26.4.1 item model pointers for 26 registry mods including Mekanism)
+### Installing the Prebuilt Release Bundle (`v0.2.0-alpha.1`)
+1. Download the assets from the **`v0.2.0-alpha.1`** GitHub Pre-Release:
+   - `atm10a-horizon-ports-173-hmods-v0.2.0-0342a42.zip` *(or `.tar.gz`)* — all **173** pre-sorted `.hmod` packages (`horizon-native-mods/` + `horizon-mods/` + `SHA256SUMS.txt`)
+   - `registry_mods_v0.2.0.json` — manifest of all **127** companion Horizon registry mods (incl. `mekanism_horizon` `0.6.1`, `create_rs` `0.1.10`, `botanypots_wasm` `0.2.8`, `powah_horizon` `0.1.0`)
+   - `install_registry_mods.py` — stdlib-only downloader & jar stager
    - `SHA256SUMS.txt`
-2. Verify checksums: `sha256sum -c SHA256SUMS.txt`
-3. Unpack native `.hmod`s into your Horizon `26.4.1` instance's `horizon-native-mods/` (and the 5 content mods — `moogs_end_structures`, `moogs_soaring_structures`, `moogs_voyager_structures`, `nullscape`, `structory_towers` — into `horizon-mods/`).
-4. Place `atm10a_26_4_1_registry_item_models.zip` in `resourcepacks/` and enable it in `options.txt` (`resourcePacks:["file/atm10a_26_4_1_registry_item_models.zip"]`).
-5. Ensure your local ATM10 Aeronautics `.jar` files are staged in `~/.local/share/horizon/jars/<sha512>.jar` for `ARR_USE_JAR` visual assets.
-6. Run `horizon-launcher native-build --instance <name> --version nightly-2026-12-25-0342a42 --trust-native-code`.
+2. Extract `atm10a-horizon-ports-173-hmods-v0.2.0-0342a42.zip` straight into your Horizon `26.4.1` instance directory (e.g. `~/.local/share/horizon/instances/atm10a-live/`).
+3. Install the 127 companion registry mods and stage your local ATM10A `.jar` files (`ARR_USE_JAR` visual assets, incl. `create-1.21.1-6.0.10.jar`):
+   ```bash
+   python3 install_registry_mods.py \
+     --instance-dir ~/.local/share/horizon/instances/atm10a-live \
+     --manifest registry_mods_v0.2.0.json \
+     --stage-jars-from /path/to/ATM10A/minecraft/mods
+   ```
+4. *(Optional)* Add [`occultism_horizon.hmod`](https://github.com/Dawnforger/occultism-horizon) (`0.14.0-alpha.1`) to `horizon-native-mods/`.
+5. Click **Play** on the instance in **Horizon Launcher** (pinned to `nightly-2026-12-25-0342a42`) so it compiles the native mod bundle.
 
 ### Re-running Verification Headlessly
 ```bash

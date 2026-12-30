@@ -10,7 +10,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "368 recipes across 47 namespaces (8 active"
+      "contains": "368 recipes across 47 namespaces (8 active, 10 custom soils, 2 render opts)"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "BotanyTrees namespaces (47):"
     },
     {
       "action": "command",
@@ -30,6 +38,22 @@
     },
     {
       "action": "command",
+      "cmd": "botanytrees info eternal_starlight/cradlewood"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rotation=X_180"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees info eternal_starlight/jinglestem"
+    },
+    {
+      "action": "assert_message",
+      "contains": "offset=[0, -0.3, 0]"
+    },
+    {
+      "action": "command",
       "cmd": "botanytrees soils allthemodium:ancient_sapling"
     },
     {
@@ -38,11 +62,73 @@
     },
     {
       "action": "command",
+      "cmd": "botanytrees soils biomeswevegone:palm_sapling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:suspicious_sand"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees soils deeperdarker:echo_sapling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "botanypots:soil/sculk"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees soils eternal_starlight:jinglestem_sapling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "botanypots:soil/water"
+    },
+    {
+      "action": "command",
       "cmd": "botanytrees roll minecraft:oak_sapling shears"
     },
     {
       "action": "assert_message",
       "contains": "minecraft:oak_leaves"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees roll aether/golden_oak silk_touch"
+    },
+    {
+      "action": "assert_message",
+      "contains": "aether:golden_oak_log"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees roll aether/golden_oak hand"
+    },
+    {
+      "action": "assert_message",
+      "contains": "aether:skyroot_log"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot botanytrees:tree_drops/minecraft/oak"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:oak_log",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot botanytrees:tree_drops/minecraft/spruce"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:spruce_log",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [

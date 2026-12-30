@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "extendedae:ex_pattern_access_part"
-    },
-    {
-      "tag": "c:ingots"
-    }
+    "extendedae:ex_pattern_access_part",
+    "#c:ingots"
   ],
   "result": {
     "count": 1,

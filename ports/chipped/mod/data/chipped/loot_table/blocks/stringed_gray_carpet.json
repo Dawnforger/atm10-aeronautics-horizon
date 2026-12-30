@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chipped:stringed_gray_carpet"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "chipped:blocks/stringed_gray_carpet"
+}

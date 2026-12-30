@@ -5,6 +5,7 @@
 
 pub mod rules;
 mod game;
+mod optional_data;
 
 use mod_api::*;
 use rules::{
@@ -44,6 +45,7 @@ pub struct State {
     io_ports: Mutex<HashMap<WorldPos, IoPortState>>,
     drives: Mutex<HashMap<WorldPos, ColorableDriveState>>,
     controller_config: Mutex<ControllerConfig>,
+    loaded_mods: Mutex<Vec<String>>,
 }
 
 fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
@@ -67,6 +69,27 @@ const COMMANDS: [&str; 9] = [
     "expandedae upgrades <machine:word>",
     "expandedae controller <max_size:integer> <ignore_rules:boolean>",
 ];
+
+/// Read a command argument that Horizon may deliver as either `Id` or `String`.
+fn arg_id_or_string(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name) {
+        Some(CommandArgumentValue::Id(id)) => Some(id.to_string()),
+        Some(CommandArgumentValue::String(v)) => Some(v.clone()),
+        _ => None,
+    }
+}
+
+/// Return the cross-mod data pack files enabled for the given loaded mod IDs.
+pub fn data_pack_files_for_mods(loaded_ids: &[&str]) -> Vec<(String, Vec<u8>)> {
+    optional_data::OPTIONAL_CROSS_MOD_RECIPES
+        .iter()
+        .filter(|(_, required, forbidden, _)| {
+            required.iter().all(|m| loaded_ids.contains(m))
+                && forbidden.iter().all(|m| !loaded_ids.contains(m))
+        })
+        .map(|(path, _, _, bytes)| ((*path).to_string(), (*bytes).to_vec()))
+        .collect()
+}
 
 /// Execute a parsed `/expandedae` command, returning `None` if it is not ours.
 pub fn run_command(s: &State, command: &CommandInvocation) -> Option<String> {
@@ -150,13 +173,11 @@ pub fn run_command(s: &State, command: &CommandInvocation) -> Option<String> {
                 Some(CommandArgumentValue::String(v)) => v.as_str(),
                 _ => return None,
             };
-            let target = match command.argument("target_item") {
-                Some(CommandArgumentValue::String(v)) => v.as_str(),
-                _ => return None,
+            let Some(target) = arg_id_or_string(command, "target_item") else {
+                return None;
             };
-            let input = match command.argument("pattern_input") {
-                Some(CommandArgumentValue::String(v)) => v.as_str(),
-                _ => return None,
+            let Some(input) = arg_id_or_string(command, "pattern_input") else {
+                return None;
             };
             let Some(mode) = BlockingMode::parse(mode_str) else {
                 return Some(format!("unknown blocking mode '{mode_str}' (use default|all|smart)"));
@@ -164,9 +185,9 @@ pub fn run_command(s: &State, command: &CommandInvocation) -> Option<String> {
             let target_list = if target == "empty" || target == "-" {
                 Vec::new()
             } else {
-                vec![target]
+                vec![target.as_str()]
             };
-            let blocked = should_block_push(mode, &target_list, &[input]);
+            let blocked = should_block_push(mode, &target_list, &[input.as_str()]);
             format!(
                 "blockmode={} target={target} input={input} -> blocked={blocked} ({})",
                 mode.as_str(),
@@ -563,8 +584,9 @@ impl ItemPart for TerminalItemPart {
 
 #[mod_api::horizon_mod]
 impl Hooks for Expandedae {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
         let s = &self.s;
+        *lock(&s.loaded_mods) = ctx.mods().ids().map(str::to_owned).collect();
 
         // Block entities matching ExpBlockEntities
         let pp_be = r
@@ -616,6 +638,12 @@ impl Hooks for Expandedae {
         r.item_part(term_key, TerminalItemPart { wireless: false });
         let wterm_key = r.item_key(ITEM_WIRELESS_EXP_ENCODING_TERMINAL);
         r.item_part(wterm_key, TerminalItemPart { wireless: true });
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let mods = lock(&self.s.loaded_mods);
+        let ids: Vec<&str> = mods.iter().map(String::as_str).collect();
+        event.files.extend(data_pack_files_for_mods(&ids));
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -783,5 +811,136 @@ mod tests {
         assert_eq!(lock(&state.providers)[&pos].blocking_mode, BlockingMode::Smart);
         assert_eq!(lock(&state.io_ports)[&pos].total_transferred, 10_000);
         assert_eq!(lock(&state.drives)[&pos].color, AeColor::Cyan);
+    }
+
+    #[test]
+    fn blockmode_handles_both_id_and_string_arguments() {
+        let state = State::default();
+        let dim = DimensionKey::OVERWORLD;
+        let origin = [0.0, 100.0, 0.0];
+        let arg = |name: &str, val: CommandArgumentValue| CommandArgument::new(name.into(), val);
+
+        let id_target = Identifier::from_parts("minecraft", "gold_ingot").expect("valid id");
+        let id_input = Identifier::from_parts("minecraft", "iron_ingot").expect("valid id");
+
+        // Upstream Default blocks only when target contains a pattern input
+        let default_unrelated = CommandInvocation::new(
+            vec!["expandedae".into(), "blockmode".into()],
+            vec![
+                arg("mode", CommandArgumentValue::String("default".into())),
+                arg("target_item", CommandArgumentValue::Id(id_target.clone())),
+                arg("pattern_input", CommandArgumentValue::Id(id_input.clone())),
+            ],
+            dim,
+            origin,
+        );
+        let out_u = run_command(&state, &default_unrelated).expect("handled");
+        assert!(out_u.contains("blocked=false"), "{out_u}");
+
+        let default_match = CommandInvocation::new(
+            vec!["expandedae".into(), "blockmode".into()],
+            vec![
+                arg("mode", CommandArgumentValue::String("default".into())),
+                arg("target_item", CommandArgumentValue::Id(id_input.clone())),
+                arg("pattern_input", CommandArgumentValue::Id(id_input.clone())),
+            ],
+            dim,
+            origin,
+        );
+        let out_m = run_command(&state, &default_match).expect("handled");
+        assert!(out_m.contains("blocked=true"), "{out_m}");
+
+        // Smart allows matching input, blocks unrelated item
+        let smart_unrelated = CommandInvocation::new(
+            vec!["expandedae".into(), "blockmode".into()],
+            vec![
+                arg("mode", CommandArgumentValue::String("smart".into())),
+                arg("target_item", CommandArgumentValue::Id(id_target)),
+                arg("pattern_input", CommandArgumentValue::Id(id_input)),
+            ],
+            dim,
+            origin,
+        );
+        let out_s = run_command(&state, &smart_unrelated).expect("handled");
+        assert!(out_s.contains("blocked=true"), "{out_s}");
+
+        // Negative format & unknown mode & unknown machine
+        let neg_fmt = CommandInvocation::new(
+            vec!["expandedae".into(), "format".into()],
+            vec![arg("value", CommandArgumentValue::Long(-5))],
+            dim,
+            origin,
+        );
+        assert!(run_command(&state, &neg_fmt).unwrap().contains("negative unsupported"));
+
+        let bad_mode = CommandInvocation::new(
+            vec!["expandedae".into(), "blockmode".into()],
+            vec![
+                arg("mode", CommandArgumentValue::String("bogus".into())),
+                arg("target_item", CommandArgumentValue::String("empty".into())),
+                arg("pattern_input", CommandArgumentValue::String("minecraft:stone".into())),
+            ],
+            dim,
+            origin,
+        );
+        assert!(run_command(&state, &bad_mode).unwrap().contains("unknown blocking mode"));
+
+        let bad_upg = CommandInvocation::new(
+            vec!["expandedae".into(), "upgrades".into()],
+            vec![arg("machine", CommandArgumentValue::String("nonexistent".into()))],
+            dim,
+            origin,
+        );
+        assert!(run_command(&state, &bad_upg).unwrap().contains("no Expanded AE upgrade rules"));
+    }
+
+    #[test]
+    fn optional_cross_mod_recipes_gated_on_loaded_mods() {
+        // Standalone: 0 cross-mod recipes emitted
+        assert!(data_pack_files_for_mods(&[]).is_empty());
+        assert!(data_pack_files_for_mods(&["expandedae"]).is_empty());
+
+        // With AE2 only: AE2 base & fallback recipes enabled (not *_ext, *_mega, or ae2wtlib)
+        let ae2_only: Vec<String> = data_pack_files_for_mods(&["ae2"])
+            .into_iter()
+            .map(|(p, _)| p)
+            .collect();
+        assert_eq!(ae2_only.len(), 9, "got: {ae2_only:?}");
+        assert!(ae2_only.iter().any(|p| p.ends_with("exp_io_port_ae.json")));
+        assert!(ae2_only.iter().any(|p| p.ends_with("exp_crafting_unit_ae.json")));
+        assert!(!ae2_only.iter().any(|p| p.ends_with("exp_io_port_ext.json")));
+        assert!(!ae2_only.iter().any(|p| p.ends_with("exp_crafting_unit_mega.json")));
+        assert!(!ae2_only.iter().any(|p| p.ends_with("wireless_exp_encoding_terminal.json")));
+
+        // With AE2 + ExtendedAE + MEGACells + AE2WTLib: overrides replace AE2 fallbacks
+        let all_mods: Vec<String> = data_pack_files_for_mods(&["ae2", "extendedae", "megacells", "ae2wtlib"])
+            .into_iter()
+            .map(|(p, _)| p)
+            .collect();
+        assert_eq!(all_mods.len(), 10, "got: {all_mods:?}");
+        assert!(all_mods.iter().any(|p| p.ends_with("exp_io_port_ext.json")));
+        assert!(!all_mods.iter().any(|p| p.ends_with("exp_io_port_ae.json")));
+        assert!(all_mods.iter().any(|p| p.ends_with("exp_crafting_unit_mega.json")));
+        assert!(!all_mods.iter().any(|p| p.ends_with("exp_crafting_unit_ae.json")));
+        assert!(all_mods.iter().any(|p| p.ends_with("wireless_exp_encoding_terminal.json")));
+    }
+
+    #[test]
+    fn data_pack_files_hook_emits_nothing_on_bare_fake_host() {
+        let entries = vec![ModEntry::new("expandedae", Box::new(Expandedae::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mod_inst = Expandedae::default();
+            let mut files = Vec::new();
+            let mut ev = DataPackFilesEvent { files: &mut files };
+            mod_inst.data_pack_files(&mut host, &mut ev);
+            assert!(files.is_empty(), "bare host should emit 0 cross-mod recipes, got {}", files.len());
+
+            *lock(&mod_inst.s.loaded_mods) = vec!["ae2".into()];
+            let mut files2 = Vec::new();
+            let mut ev2 = DataPackFilesEvent { files: &mut files2 };
+            mod_inst.data_pack_files(&mut host, &mut ev2);
+            assert_eq!(files2.len(), 9, "ae2 loaded should emit 9 recipes, got {}", files2.len());
+        });
     }
 }

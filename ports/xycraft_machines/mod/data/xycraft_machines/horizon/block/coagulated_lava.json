@@ -5,6 +5,7 @@
     "hardness": 2.0,
     "explosion_resistance": 4.0,
     "sounds": "minecraft:stone",
-    "light": 12
+    "light": 12,
+    "occludes": false
   }
 }

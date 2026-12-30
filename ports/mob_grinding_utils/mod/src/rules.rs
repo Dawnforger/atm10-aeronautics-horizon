@@ -98,6 +98,13 @@ pub const ENDER_INHIBITOR_RADIUS: f64 = 8.0;
 /// Effective radius of an active Wither / Dragon Muffler.
 pub const MUFFLER_RADIUS: f64 = 16.0;
 
+/// Approximate mB of Fluid XP absorbed per `minecraft:experience_orb` when Horizon
+/// does not expose the orb's raw XP value (5 XP * 20 mB/XP = 100 mB).
+pub const XP_ORB_DEFAULT_MB: u32 = 5 * XP_MB_PER_POINT;
+
+/// Server tick interval for Dreadful / Delightful Dirt active spawn scans (10 s).
+pub const DIRT_TICK_INTERVAL: u64 = 200;
+
 /// Maximum nearby mobs allowed before Dreadful / Delightful Dirt pauses spawning.
 pub const DIRT_DENSITY_CAP: usize = 5;
 
@@ -644,6 +651,115 @@ pub fn beheading_drop(entity_id: &str) -> Option<&'static str> {
     }
 }
 
+/// Roll a beheading drop using the saw's actual beheading upgrade probability.
+pub fn roll_beheading(saw: &SawState, entity_id: &str, rng: &mut Rng) -> Option<&'static str> {
+    let chance = saw.beheading_chance();
+    if chance <= 0.0 {
+        return None;
+    }
+    let head = beheading_drop(entity_id)?;
+    if chance >= 1.0 || rng.next_f64() < chance {
+        Some(head)
+    } else {
+        None
+    }
+}
+
+/// Compute conveyor push velocity vector along `facing`.
+pub const fn conveyor_push_vector(facing: Facing) -> [f64; 3] {
+    let d = facing.offset();
+    [
+        (d[0] as f64) * CONVEYOR_SPEED,
+        0.0,
+        (d[2] as f64) * CONVEYOR_SPEED,
+    ]
+}
+
+/// Map a vanilla mob id to its spawn egg item id (for `gm_chicken_feed` -> chicken).
+pub fn spawn_egg_for(entity_id: &str) -> Option<&'static str> {
+    match entity_id {
+        "minecraft:allay" => Some("minecraft:allay_spawn_egg"),
+        "minecraft:armadillo" => Some("minecraft:armadillo_spawn_egg"),
+        "minecraft:axolotl" => Some("minecraft:axolotl_spawn_egg"),
+        "minecraft:bat" => Some("minecraft:bat_spawn_egg"),
+        "minecraft:bee" => Some("minecraft:bee_spawn_egg"),
+        "minecraft:blaze" => Some("minecraft:blaze_spawn_egg"),
+        "minecraft:bogged" => Some("minecraft:bogged_spawn_egg"),
+        "minecraft:breeze" => Some("minecraft:breeze_spawn_egg"),
+        "minecraft:camel" => Some("minecraft:camel_spawn_egg"),
+        "minecraft:cat" => Some("minecraft:cat_spawn_egg"),
+        "minecraft:cave_spider" => Some("minecraft:cave_spider_spawn_egg"),
+        "minecraft:chicken" => Some("minecraft:chicken_spawn_egg"),
+        "minecraft:cod" => Some("minecraft:cod_spawn_egg"),
+        "minecraft:cow" => Some("minecraft:cow_spawn_egg"),
+        "minecraft:creeper" => Some("minecraft:creeper_spawn_egg"),
+        "minecraft:dolphin" => Some("minecraft:dolphin_spawn_egg"),
+        "minecraft:donkey" => Some("minecraft:donkey_spawn_egg"),
+        "minecraft:drowned" => Some("minecraft:drowned_spawn_egg"),
+        "minecraft:elder_guardian" => Some("minecraft:elder_guardian_spawn_egg"),
+        "minecraft:enderman" => Some("minecraft:enderman_spawn_egg"),
+        "minecraft:endermite" => Some("minecraft:endermite_spawn_egg"),
+        "minecraft:evoker" => Some("minecraft:evoker_spawn_egg"),
+        "minecraft:fox" => Some("minecraft:fox_spawn_egg"),
+        "minecraft:frog" => Some("minecraft:frog_spawn_egg"),
+        "minecraft:ghast" => Some("minecraft:ghast_spawn_egg"),
+        "minecraft:glow_squid" => Some("minecraft:glow_squid_spawn_egg"),
+        "minecraft:goat" => Some("minecraft:goat_spawn_egg"),
+        "minecraft:guardian" => Some("minecraft:guardian_spawn_egg"),
+        "minecraft:hoglin" => Some("minecraft:hoglin_spawn_egg"),
+        "minecraft:horse" => Some("minecraft:horse_spawn_egg"),
+        "minecraft:husk" => Some("minecraft:husk_spawn_egg"),
+        "minecraft:iron_golem" => Some("minecraft:iron_golem_spawn_egg"),
+        "minecraft:llama" => Some("minecraft:llama_spawn_egg"),
+        "minecraft:magma_cube" => Some("minecraft:magma_cube_spawn_egg"),
+        "minecraft:mooshroom" => Some("minecraft:mooshroom_spawn_egg"),
+        "minecraft:mule" => Some("minecraft:mule_spawn_egg"),
+        "minecraft:ocelot" => Some("minecraft:ocelot_spawn_egg"),
+        "minecraft:panda" => Some("minecraft:panda_spawn_egg"),
+        "minecraft:parrot" => Some("minecraft:parrot_spawn_egg"),
+        "minecraft:phantom" => Some("minecraft:phantom_spawn_egg"),
+        "minecraft:pig" => Some("minecraft:pig_spawn_egg"),
+        "minecraft:piglin" => Some("minecraft:piglin_spawn_egg"),
+        "minecraft:piglin_brute" => Some("minecraft:piglin_brute_spawn_egg"),
+        "minecraft:pillager" => Some("minecraft:pillager_spawn_egg"),
+        "minecraft:polar_bear" => Some("minecraft:polar_bear_spawn_egg"),
+        "minecraft:pufferfish" => Some("minecraft:pufferfish_spawn_egg"),
+        "minecraft:rabbit" => Some("minecraft:rabbit_spawn_egg"),
+        "minecraft:ravager" => Some("minecraft:ravager_spawn_egg"),
+        "minecraft:salmon" => Some("minecraft:salmon_spawn_egg"),
+        "minecraft:sheep" => Some("minecraft:sheep_spawn_egg"),
+        "minecraft:shulker" => Some("minecraft:shulker_spawn_egg"),
+        "minecraft:silverfish" => Some("minecraft:silverfish_spawn_egg"),
+        "minecraft:skeleton" => Some("minecraft:skeleton_spawn_egg"),
+        "minecraft:skeleton_horse" => Some("minecraft:skeleton_horse_spawn_egg"),
+        "minecraft:slime" => Some("minecraft:slime_spawn_egg"),
+        "minecraft:sniffer" => Some("minecraft:sniffer_spawn_egg"),
+        "minecraft:snow_golem" => Some("minecraft:snow_golem_spawn_egg"),
+        "minecraft:spider" => Some("minecraft:spider_spawn_egg"),
+        "minecraft:squid" => Some("minecraft:squid_spawn_egg"),
+        "minecraft:stray" => Some("minecraft:stray_spawn_egg"),
+        "minecraft:strider" => Some("minecraft:strider_spawn_egg"),
+        "minecraft:tadpole" => Some("minecraft:tadpole_spawn_egg"),
+        "minecraft:trader_llama" => Some("minecraft:trader_llama_spawn_egg"),
+        "minecraft:tropical_fish" => Some("minecraft:tropical_fish_spawn_egg"),
+        "minecraft:turtle" => Some("minecraft:turtle_spawn_egg"),
+        "minecraft:vex" => Some("minecraft:vex_spawn_egg"),
+        "minecraft:villager" => Some("minecraft:villager_spawn_egg"),
+        "minecraft:vindicator" => Some("minecraft:vindicator_spawn_egg"),
+        "minecraft:wandering_trader" => Some("minecraft:wandering_trader_spawn_egg"),
+        "minecraft:warden" => Some("minecraft:warden_spawn_egg"),
+        "minecraft:witch" => Some("minecraft:witch_spawn_egg"),
+        "minecraft:wither_skeleton" => Some("minecraft:wither_skeleton_spawn_egg"),
+        "minecraft:wolf" => Some("minecraft:wolf_spawn_egg"),
+        "minecraft:zoglin" => Some("minecraft:zoglin_spawn_egg"),
+        "minecraft:zombie" => Some("minecraft:zombie_spawn_egg"),
+        "minecraft:zombie_horse" => Some("minecraft:zombie_horse_spawn_egg"),
+        "minecraft:zombie_villager" => Some("minecraft:zombie_villager_spawn_egg"),
+        "minecraft:zombified_piglin" => Some("minecraft:zombified_piglin_spawn_egg"),
+        _ => None,
+    }
+}
+
 /// Per-side I/O mode for the Absorption Hopper.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SideMode {
@@ -889,8 +1005,12 @@ pub struct WorldState {
     pub ender_inhibitors: BTreeMap<BlockCoord, bool>,
     pub wither_mufflers: BTreeMap<BlockCoord, bool>,
     pub dragon_mufflers: BTreeMap<BlockCoord, bool>,
+    /// Tracked Dreadful (`true`) / Delightful (`false`) dirt coordinates for `server_tick` spawns.
+    pub dirt_blocks: BTreeMap<BlockCoord, bool>,
     /// Last swabbed entity id per player UUID.
     pub swabbed_by_player: BTreeMap<u128, String>,
+    /// Entity id -> last saw coordinate that damaged it (for death count & beheading roll).
+    pub recent_saw_hits: BTreeMap<u32, BlockCoord>,
     /// Total XP mobs killed by Saws (diagnostic counter).
     pub saw_kills: u64,
     /// Total teleports inhibited by Ender Inhibitors (diagnostic counter).
@@ -900,6 +1020,77 @@ pub struct WorldState {
 }
 
 impl WorldState {
+    /// Register a placed MGU block by un-namespaced path so it begins ticking/tracking immediately.
+    pub fn register_placed_block(&mut self, block_path: &str, coord: BlockCoord) {
+        match block_path {
+            "tank" => {
+                self.tanks.entry(coord).or_insert_with(|| FluidTank::new(TANK_CAPACITY_MB));
+            }
+            "jumbo_tank" => {
+                self.tanks
+                    .entry(coord)
+                    .or_insert_with(|| FluidTank::new(JUMBO_TANK_CAPACITY_MB));
+            }
+            "tank_sink" => {
+                self.tanks
+                    .entry(coord)
+                    .or_insert_with(|| FluidTank::new(SINK_TANK_CAPACITY_MB));
+            }
+            "fan" => {
+                self.fans.entry(coord).or_insert_with(|| FanState::new(Facing::North));
+            }
+            "saw" => {
+                self.saws.entry(coord).or_default();
+            }
+            "absorption_hopper" => {
+                self.hoppers.entry(coord).or_default();
+            }
+            "xp_tap" => {
+                self.taps.entry(coord).or_default();
+            }
+            "xpsolidifier" => {
+                self.solidifiers.entry(coord).or_default();
+            }
+            "entity_spawner" => {
+                self.spawners.entry(coord).or_default();
+            }
+            "ender_inhibitor_on" => {
+                self.ender_inhibitors.insert(coord, true);
+            }
+            "ender_inhibitor_off" => {
+                self.ender_inhibitors.insert(coord, false);
+            }
+            "wither_muffler" => {
+                self.wither_mufflers.entry(coord).or_insert(true);
+            }
+            "dragon_muffler" => {
+                self.dragon_mufflers.entry(coord).or_insert(true);
+            }
+            "dreadful_dirt" => {
+                self.dirt_blocks.insert(coord, true);
+            }
+            "delightful_dirt" => {
+                self.dirt_blocks.insert(coord, false);
+            }
+            _ => {}
+        }
+    }
+
+    /// Remove any tracked machine or utility state at `coord`.
+    pub fn remove_placed_block(&mut self, coord: &BlockCoord) {
+        self.tanks.remove(coord);
+        self.fans.remove(coord);
+        self.saws.remove(coord);
+        self.hoppers.remove(coord);
+        self.taps.remove(coord);
+        self.solidifiers.remove(coord);
+        self.spawners.remove(coord);
+        self.ender_inhibitors.remove(coord);
+        self.wither_mufflers.remove(coord);
+        self.dragon_mufflers.remove(coord);
+        self.dirt_blocks.remove(coord);
+    }
+
     /// Whether any active Ender Inhibitor is within `ENDER_INHIBITOR_RADIUS` of `target`.
     pub fn is_ender_inhibited(&self, dimension: &str, target: [f64; 3]) -> bool {
         self.ender_inhibitors.iter().any(|((dim, pos), &active)| {

@@ -479,6 +479,151 @@ def clean_dir(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
 
 
+def is_silk_touch_predicate(cond: dict) -> bool:
+    """Return True if a 1.21.1 loot condition matches silk touch enchantment."""
+    if cond.get("condition") != "minecraft:match_tool":
+        return False
+    ench = (
+        cond.get("predicate", {})
+        .get("predicates", {})
+        .get("minecraft:enchantments", [])
+    )
+    return (
+        isinstance(ench, list)
+        and len(ench) == 1
+        and isinstance(ench[0], dict)
+        and ench[0].get("enchantments") == "minecraft:silk_touch"
+    )
+
+
+def convert_loot_condition_26(cond: object) -> object:
+    """Convert a 1.21.1 loot condition dict to MC 26.4.1 schema."""
+    if not isinstance(cond, dict):
+        return cond
+    if is_silk_touch_predicate(cond):
+        return "minecraft:tool/can_silk_touch"
+    if isinstance(cond.get("condition"), dict):
+        sub = dict(cond["condition"])
+        if sub.get("type") == "minecraft:block_state_property":
+            sub["type"] = "minecraft:match_block"
+        return sub
+    cname = cond.get("condition")
+    if isinstance(cname, str):
+        cname = "minecraft:match_block" if cname == "minecraft:block_state_property" else cname
+        out: dict = {"type": cname}
+        for k, v in cond.items():
+            if k in ("condition", "neoforge:conditions"):
+                continue
+            if k in ("terms",) and isinstance(v, list):
+                out[k] = [convert_loot_condition_26(t) for t in v]
+            elif k == "term" and isinstance(v, dict):
+                out[k] = convert_loot_condition_26(v)
+            else:
+                out[k] = v
+        return out
+    return cond
+
+
+def convert_loot_function_26(fn: object) -> object:
+    """Convert a 1.21.1 loot entry function dict to MC 26.4.1 modifier dict."""
+    if not isinstance(fn, dict):
+        return fn
+    fname = fn.get("function")
+    if not isinstance(fname, str):
+        return fn
+    out: dict = {"type": fname}
+    for k, v in fn.items():
+        if k in ("function", "conditions", "neoforge:conditions"):
+            continue
+        out[k] = v
+    conds = fn.get("conditions")
+    if isinstance(conds, list) and conds:
+        out["condition"] = (
+            convert_loot_condition_26(conds[0])
+            if len(conds) == 1
+            else {"type": "minecraft:all_of", "terms": [convert_loot_condition_26(c) for c in conds]}
+        )
+    return out
+
+
+def convert_loot_entry_26(entry: object) -> object:
+    """Convert a 1.21.1 loot entry dict recursively to MC 26.4.1 schema."""
+    if not isinstance(entry, dict):
+        return entry
+    out: dict = {}
+    for k, v in entry.items():
+        if k in ("neoforge:conditions", "conditions", "functions"):
+            continue
+        if k == "children" and isinstance(v, list):
+            out["children"] = [convert_loot_entry_26(c) for c in v]
+        else:
+            out[k] = v
+    conds = entry.get("conditions")
+    if isinstance(conds, list) and conds:
+        out["condition"] = (
+            convert_loot_condition_26(conds[0])
+            if len(conds) == 1
+            else {"type": "minecraft:all_of", "terms": [convert_loot_condition_26(c) for c in conds]}
+        )
+    funcs = entry.get("functions")
+    if isinstance(funcs, list) and funcs:
+        out["modifier"] = [convert_loot_function_26(f) for f in funcs]
+    return out
+
+
+def convert_loot_table_26(table: dict) -> dict:
+    """Convert a 1.21.1 loot table JSON dict to exact MC 26.4.1 format."""
+    out: dict = {}
+    for k, v in table.items():
+        if k in ("neoforge:conditions", "pools"):
+            continue
+        out[k] = v
+    new_pools = []
+    for pool in table.get("pools", []):
+        if not isinstance(pool, dict):
+            continue
+        p: dict = {}
+        rolls = pool.get("rolls", 1)
+        if isinstance(rolls, float) and rolls.is_integer():
+            rolls = int(rolls)
+        p["rolls"] = rolls
+        conds = pool.get("conditions")
+        if isinstance(conds, list) and conds:
+            p["condition"] = (
+                convert_loot_condition_26(conds[0])
+                if len(conds) == 1
+                else {"type": "minecraft:all_of", "terms": [convert_loot_condition_26(c) for c in conds]}
+            )
+        p["entries"] = [convert_loot_entry_26(e) for e in pool.get("entries", [])]
+        new_pools.append(p)
+    out["pools"] = new_pools
+    return out
+
+
+def convert_ore_configured_feature_26(obj: dict) -> dict:
+    """Convert a 1.21.1 worldgen/configured_feature ore JSON to MC 26.4.1 worldgen/feature format."""
+    ftype = obj.get("type", "minecraft:ore")
+    cfg = obj.get("config", {})
+    if not isinstance(cfg, dict):
+        return obj
+    out: dict = {"type": ftype}
+    for k, v in cfg.items():
+        if k == "targets" and isinstance(v, list):
+            new_targets = []
+            for t in v:
+                if not isinstance(t, dict):
+                    continue
+                nt = dict(t)
+                st = nt.get("state")
+                if isinstance(st, dict) and "Name" in st and len(st) == 1:
+                    nt["state"] = st["Name"]
+                new_targets.append(nt)
+            out["targets"] = new_targets
+        else:
+            out[k] = v
+    return out
+
+
 def extract_mod_data() -> dict[str, int]:
     """Extract and normalize data/createpropulsion/ (plus c convention tags only)."""
     counts = {
@@ -525,6 +670,10 @@ def extract_mod_data() -> dict[str, int]:
                     continue
                 folder = "loot_table"
 
+            if folder == "worldgen" and rel_rest.startswith("configured_feature/"):
+                # MC 26.3/26.4.1 reads worldgen/feature/ with flattened config & state strings.
+                rel_rest = "feature/" + rel_rest.split("/", 1)[1]
+
             out_path = MOD_DIR / "data" / MOD_NS / folder / rel_rest
 
             if name.endswith(".json"):
@@ -542,9 +691,11 @@ def extract_mod_data() -> dict[str, int]:
                         obj = normalize_recipe_26(obj)
                         counts["recipes_kept"] += 1
                     elif folder == "loot_table":
-                        obj = cc.convert_loot_table(obj)
+                        obj = convert_loot_table_26(obj)
                         counts["loot_tables"] += 1
                     elif folder == "worldgen":
+                        if rel_rest.startswith("feature/"):
+                            obj = convert_ore_configured_feature_26(obj)
                         counts["worldgen"] += 1
                     elif folder in ("thruster_fuels", "solid_thruster_fuels", "coral_generator_fuels"):
                         counts["fuels"] += 1
@@ -624,6 +775,7 @@ CREATE_TEXTURE_FALLBACKS = {
     "create:block/cogwheel_axis": "minecraft:block/spruce_log",
     "create:block/brass_casing": "createpropulsion:block/transmission",
     "create:block/industrial_iron_block": "createpropulsion:block/platinum_casing",
+    '"block/cable"': '"createpropulsion:block/cable"',
 }
 
 
@@ -758,11 +910,9 @@ def ensure_block_loot_tables() -> int:
                     "pools": [
                         {
                             "rolls": 1,
+                            "condition": {"type": "minecraft:survives_explosion"},
                             "entries": [
                                 {"type": "minecraft:item", "name": f"{MOD_NS}:{bid}"}
-                            ],
-                            "conditions": [
-                                {"condition": "minecraft:survives_explosion"}
                             ],
                         }
                     ],
@@ -785,6 +935,11 @@ def main() -> None:
     write_horizon_declarations()
     write_lang_supplement()
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+
+    # Bundle NOTICE inside mod/ so it ships inside the packaged .hmod archive
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
 
     # Emit icon if present in jar root
     with zipfile.ZipFile(JAR_PATH) as z:

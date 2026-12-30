@@ -30,6 +30,22 @@
     },
     {
       "action": "command",
+      "cmd": "chipped lookup chipped:angry_basalt"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:blackstone"
+    },
+    {
+      "action": "command",
+      "cmd": "chipped lookup chipped:dark_dusted_brown_mushroom_block"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:melon"
+    },
+    {
+      "action": "command",
       "cmd": "chipped bench chipped:mason_table"
     },
     {
@@ -41,17 +57,201 @@
       "cmd": "give @p chipped:chisel 1"
     },
     {
+      "action": "assert_inventory",
+      "item": "chipped:chisel",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p chipped:saw 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "chipped:saw",
+      "min": 1
+    },
+    {
       "action": "command",
       "cmd": "give @p chipped:stone_mini_tiles 16"
     },
     {
+      "action": "assert_inventory",
+      "item": "chipped:stone_mini_tiles",
+      "min": 16
+    },
+    {
       "action": "command",
-      "cmd": "setblock 0 64 0 chipped:mason_table"
+      "cmd": "setblock 0 100 0 chipped:mason_table"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:mason_table"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chipped:blocks/mason_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 chipped:alchemy_bench"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:alchemy_bench"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chipped:blocks/alchemy_bench"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 chipped:glassblower"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:glassblower"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 chipped:stone_mini_tiles"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:stone_mini_tiles"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chipped:blocks/stone_mini_tiles"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 chipped:angry_basalt"
+    },
+    {
+      "action": "assert_block",
+      "x": 8,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:angry_basalt"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 chipped:angry_deepslate"
+    },
+    {
+      "action": "assert_block",
+      "x": 10,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:angry_deepslate"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 chipped:ad_astra_ochre_froglight"
+    },
+    {
+      "action": "assert_block",
+      "x": 12,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:ad_astra_ochre_froglight"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 chipped:dark_dusted_brown_mushroom_block"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:dark_dusted_brown_mushroom_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 chipped:clear_leaded_glass_pane"
+    },
+    {
+      "action": "assert_block",
+      "x": 16,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:clear_leaded_glass_pane"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 16 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chipped:blocks/clear_leaded_glass_pane"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 chipped:big_lantern"
+    },
+    {
+      "action": "assert_block",
+      "x": 18,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:big_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 0 chipped:acacia_torch"
+    },
+    {
+      "action": "assert_block",
+      "x": 20,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:acacia_torch"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 22 100 0 chipped:bolted_white_concrete"
+    },
+    {
+      "action": "assert_block",
+      "x": 22,
+      "y": 100,
+      "z": 0,
+      "contains": "chipped:bolted_white_concrete"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*chipped",
     "panicked at.*chipped",
-    "native blocks and items of chipped"
+    "native blocks and items of chipped",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for chipped:",
+    "missing model.*chipped:",
+    "chipped:.*unknown"
   ]
 }

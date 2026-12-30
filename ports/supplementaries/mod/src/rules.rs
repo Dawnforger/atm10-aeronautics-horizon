@@ -441,6 +441,42 @@ pub fn rotate_block_state_facing(state_str: &str, ccw: bool) -> Option<String> {
     None
 }
 
+/// Replace `key=<old>` inside a serialized Minecraft block state string (`ns:id[k=v,...]`).
+/// Returns `None` if `state_str` has no bracketed property list or does not contain `key`.
+pub fn with_state_property(state_str: &str, key: &str, new_value: &str) -> Option<String> {
+    let open = state_str.find('[')?;
+    let close = state_str.rfind(']')?;
+    if close <= open {
+        return None;
+    }
+    let prefix = &state_str[..=open];
+    let suffix = &state_str[close..];
+    let inner = &state_str[open + 1..close];
+    let mut found = false;
+    let parts: Vec<String> = inner
+        .split(',')
+        .map(|pair| {
+            if let Some((k, _)) = pair.split_once('=')
+                && k.trim() == key
+            {
+                found = true;
+                format!("{key}={new_value}")
+            } else {
+                pair.to_string()
+            }
+        })
+        .collect();
+    if !found {
+        return None;
+    }
+    Some(format!("{prefix}{}{suffix}", parts.join(",")))
+}
+
+/// Check whether a block ID represents replaceable air (`air`, `cave_air`, or `void_air`).
+pub fn is_air_block_id(id: &str) -> bool {
+    matches!(id, "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air")
+}
+
 // ── Soap Cleaning ────────────────────────────────────────────────────────────
 
 /// Clean oxidized/waxed copper blocks or dirty Supplementaries blocks with soap.

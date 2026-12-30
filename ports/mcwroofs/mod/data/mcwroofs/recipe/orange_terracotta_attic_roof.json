@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:orange_terracotta",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:orange_terracotta_attic_roof"
+  }
+}

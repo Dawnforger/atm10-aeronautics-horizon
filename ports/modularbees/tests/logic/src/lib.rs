@@ -258,8 +258,97 @@ mod tests {
         }
         assert!(cent.tick(true, 0.0, gb_mult, &cfg));
         assert_eq!(cent.completed_cycles, 1);
-        assert_eq!(cent.wax_produced, 1);
-        assert_eq!(cent.honey_mb, 75);
+        // Gearbox bonus is additive on top of 1.0 -> 1.0 + 1.5 = 2.5x output
+        assert_eq!(cent.wax_produced, 3);
+        assert_eq!(cent.honey_mb, 125);
+    }
+
+    #[test]
+    fn centrifuge_heater_stalls_unpowered_and_adds_overclocker_after_3x() {
+        let cfg = MbConfig::default();
+        let comps = CentrifugeComponents {
+            heaters: 1,
+            overclockers: 1,
+            ..Default::default()
+        };
+        let mut cent = CentrifugeState::new(Facing::North, comps, &cfg);
+        cent.combs_queued = 1;
+        // Unpowered heater stalls completely
+        assert!(!cent.tick(false, 4.0, 0.0, &cfg));
+        assert_eq!(cent.process, 0.0);
+        // Powered heater (3.0) + Netherite overclocker bonus (4.0) = 7.0x (NOT 3.0 * 5.0 = 15.0)
+        assert!(!cent.tick(true, 4.0, 0.0, &cfg));
+        assert!((cent.process - 7.0).abs() < 1e-5);
+    }
+
+    #[test]
+    fn world_machines_centrifuge_consumes_gearbox_wax_once_per_cycle() {
+        let mut wm = WorldMachines::default();
+        let dim = "minecraft:overworld".to_string();
+        let core = [0, 100, 0];
+        let heater_pos = [0, 100, 1];
+        let gearbox_pos = [0, 100, 2];
+        let oc_pos = [1, 100, 1];
+
+        let mut cent = CentrifugeState::new(
+            Facing::North,
+            CentrifugeComponents {
+                heaters: 1,
+                gearboxes: 1,
+                overclockers: 1,
+                ..Default::default()
+            },
+            &wm.config,
+        );
+        cent.combs_queued = 1;
+        wm.centrifuges.insert((dim.clone(), core), cent);
+
+        let mut heater = HeaterState::default();
+        heater.add_energy(10_000);
+        wm.heaters.insert((dim.clone(), heater_pos), heater);
+
+        let mut gb = GearboxState::default();
+        gb.add_wax(100);
+        wm.gearboxes.insert((dim.clone(), gearbox_pos), gb);
+
+        let mut oc = OverclockerState::default();
+        oc.insert_electrode(ElectrodeKind::Gold, None); // +1.8 bonus
+        oc.add_energy(100_000);
+        wm.overclockers.insert((dim.clone(), oc_pos), oc);
+
+        // Speed = 3.0 (heater) + 1.8 (gold) = 4.8x -> 300 / 4.8 = 62.5 -> finishes on tick 63
+        for _ in 0..62 {
+            let (_, cd, _) = wm.tick_all();
+            assert_eq!(cd, 0);
+            // Wax MUST NOT be drained until cycle finishes
+            assert_eq!(wm.gearboxes.get(&(dim.clone(), gearbox_pos)).unwrap().wax, 100);
+        }
+        let (_, cd, _) = wm.tick_all();
+        assert_eq!(cd, 1);
+        // Exactly 40 wax consumed for the whole cycle
+        assert_eq!(wm.gearboxes.get(&(dim.clone(), gearbox_pos)).unwrap().wax, 60);
+        // Additive gearbox boost: 1.0 + 1.5 = 2.5x -> wax=3, honey=125
+        let cent_after = wm.centrifuges.get(&(dim, core)).unwrap();
+        assert_eq!(cent_after.wax_produced, 3);
+        assert_eq!(cent_after.honey_mb, 125);
+    }
+
+    #[test]
+    fn treater_consumes_proportionally_for_multiple_bees_and_caps_slots() {
+        let mut tr = TreaterState::default();
+        assert!(tr.add_food("minecraft:honey_bottle", 2));
+        // 4 bees, only 2 bottles -> half of +0.03 = +0.015, 2 glass bottles returned
+        let boost = tr.consume_boost_for_bees(4);
+        assert!((boost - 0.015).abs() < 1e-6);
+        assert_eq!(tr.byproducts.get("minecraft:glass_bottle"), Some(&2));
+        assert!(tr.slots.is_empty());
+
+        // Slot cap at 6 distinct treater foods
+        for food in &TREATER_FOODS[..6] {
+            assert!(tr.add_food(food.item_id, 1));
+        }
+        assert!(!tr.add_food(TREATER_FOODS[6].item_id, 1));
+        assert!(tr.add_food(TREATER_FOODS[0].item_id, 3)); // stacking into existing slot works
     }
 
     #[test]

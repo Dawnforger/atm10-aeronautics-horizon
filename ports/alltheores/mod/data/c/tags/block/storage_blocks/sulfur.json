@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:sulfur_block",
-      "required": false
-    }
+    "alltheores:sulfur_block"
   ]
 }

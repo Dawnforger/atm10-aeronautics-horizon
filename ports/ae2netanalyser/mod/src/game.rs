@@ -185,6 +185,12 @@ pub fn set_hand_component(
     living.set_hand_item(host, hand, Some(stack)).is_ok()
 }
 
+/// Read `GlobalPos` from an item stack component, if present.
+pub fn read_global_pos(stack: &ItemStack, comp_id: &'static str) -> Option<GlobalPos> {
+    let nbt = stack.get(&NbtCompound(comp_id))?;
+    decode_global_pos(&nbt)
+}
+
 /// Encode `GlobalPos` to NBT.
 pub fn encode_global_pos(pos: &GlobalPos) -> Compound {
     let mut root = Compound::new();
@@ -193,6 +199,32 @@ pub fn encode_global_pos(pos: &GlobalPos) -> Compound {
     root.insert("y".into(), Tag::Int(pos.pos[1]));
     root.insert("z".into(), Tag::Int(pos.pos[2]));
     root
+}
+
+/// Decode `GlobalPos` from NBT.
+pub fn decode_global_pos(nbt: &Compound) -> Option<GlobalPos> {
+    let Tag::String(dim_js) = nbt.get(&"dimension".into())? else {
+        return None;
+    };
+    let (Some(Tag::Int(x)), Some(Tag::Int(y)), Some(Tag::Int(z))) = (
+        nbt.get(&"x".into()),
+        nbt.get(&"y".into()),
+        nbt.get(&"z".into()),
+    ) else {
+        return None;
+    };
+    Some(GlobalPos::new(
+        String::from_utf16_lossy(&dim_js.0),
+        [*x, *y, *z],
+    ))
+}
+
+/// Match upstream `RequestBox.checkPermission`: allow singleplayer owner or op (`level >= 1`).
+pub fn player_can_profile(host: &dyn ServerHost, player: u128) -> bool {
+    let Some(p) = host.player(player) else {
+        return false;
+    };
+    p.is_singleplayer_owner(host) || p.permission_level(host).unwrap_or(0) >= 1
 }
 
 /// Scan connected AE2-family blocks adjacent to `origin` in `level`.
@@ -271,7 +303,7 @@ pub fn submit_overlay_plan(draw: &mut dyn WorldDrawContext, plan: &OverlayPlan) 
     }
 
     for l in &plan.lines {
-        lines.push(WorldLine::new(l.from, l.to, l.argb, 2.5, depth));
+        lines.push(WorldLine::new(l.from, l.to, l.argb, l.width, depth));
     }
 
     if !quads.is_empty() {

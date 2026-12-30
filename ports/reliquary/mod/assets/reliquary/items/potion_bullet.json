@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/potion_bullet"
+    "model": "reliquary:item/bullets/potion_bullet"
   }
 }

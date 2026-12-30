@@ -1,6 +1,6 @@
 {
   "mod_id": "fuelgoeshere",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e50b29b33f0f/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-369561edec2c/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,45 +8,125 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":1,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":18,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Fuel Goes Here active' matched=True seen=['Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]']"
+      "detail": "needle='Fuel Goes Here active' matched=True seen=['Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]']"
     },
     {
       "step": "2:assert_message",
       "ok": true,
-      "detail": "needle='#fuelgoeshere:forced_fuels' matched=True seen=['Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]']"
+      "detail": "needle='menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker' matched=True seen=['Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]']"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:coal' matched=True seen=['Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]']"
+      "detail": "needle='#fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]' matched=True seen=['Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]']"
     },
     {
-      "step": "4:assert_message",
+      "step": "4:command",
       "ok": true,
-      "detail": "needle='minecraft:charcoal' matched=True seen=['Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]', 'Fuel Goes Here active | menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker | #fuelgoeshere:forced_fuels (tag)=[minecraft:coal, minecraft:charcoal]']"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 16 [Coal] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 3 block(s)\"],\"ok\":true}"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Could not set the block\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 99, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:furnace\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"minecraft:furnace[facing=south,lit=false]\"}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:blast_furnace\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"minecraft:blast_furnace[facing=south,lit=false]\"}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:smoker\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"minecraft:smoker[facing=south,lit=false]\"}"
+    },
+    {
+      "step": "13:raw",
+      "ok": true,
+      "detail": "{\"slots\":[null,null,null]}"
+    },
+    {
+      "step": "14:raw",
+      "ok": true,
+      "detail": "{\"slots\":[null,null,null]}"
+    },
+    {
+      "step": "15:raw",
+      "ok": true,
+      "detail": "{\"slots\":[null,null,null]}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 16 [Coal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_inventory",
+      "ok": true,
+      "detail": "minecraft:coal count=16 (need>=16) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"minecr"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 16 [Charcoal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_inventory",
+      "ok": true,
+      "detail": "minecraft:charcoal count=16 (need>=16) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"minecr"
+    },
+    {
+      "step": "21:raw",
+      "ok": true,
+      "detail": "{\"ok\":true}"
+    },
+    {
+      "step": "22:raw",
+      "ok": true,
+      "detail": "{\"face\":\"south\",\"ok\":true,\"pitch\":44.9359130859375,\"yaw\":-153.54908752441406}"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/pine.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:pine_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:pine_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:pine_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/rainbow_eucalyptus.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/redwood.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/silver_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/skyris.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:green_apple\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/spirit.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_mangrove.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/willow.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:willow_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:willow_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:willow_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/witch_hazel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yucca.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_fruit\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/zelkova.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/aspen.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:aspen_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:aspen_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:aspen_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/baobab.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:baobab_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:baobab_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:baobab_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/blooming_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/chestnut.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/ebony.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:ebony_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:ebony_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:ebony_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fan_palm_sprout.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_sprout; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fir.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fir_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fir_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fir_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/larch.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:larch_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:larch_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:larch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_oak.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_leaves\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: a native mod's command was left out: `cobblegen tickrate <ticks:int>`: unknown kind `int`\nHorizon: a native mod's command was left out: `cobblegen inspect <x:int> <y:int> <z:int>`: unknown kind `int`\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: network recipes key: mods=4c4bbb features=b8acb3 packs=d5dfec resources=b953dd defaults=4a1d3b recipes=300542\nHorizon: the network recipes are built (1281 pack files, inert packs: false)\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 7.94
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/785b6d22533fb1a2\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.20s\nload pack tables: 2.29s\nload items: 2.43s\nHorizon: resources loaded in 2.5s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-fuelgoeshere-37682-96548.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=68fd12 features=0104d1 packs=d0bab6 resources=c0afca defaults=ae6ec4 recipes=7fad0b\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 684.601311ms\nHorizon: live features ready in 744.282265ms\nHorizon: network recipes key: mods=988990 features=c33376 packs=61ec9f resources=55f461 defaults=d25553 recipes=214fba\nHorizon: the network recipes are built (1 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.63
 }

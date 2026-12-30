@@ -6,7 +6,11 @@
 mod game;
 pub mod rules;
 
-use game::{consume_one, count_armor_in_slots, held_item_id, is_sneaking, item_id, lock, tell};
+use game::{
+    append_item_tooltips, consume_one, count_armor_in_slots, held_item_id,
+    inject_simple_dungeon_loot, is_sneaking, item_id, load_block_entity_nbt, lock,
+    merge_block_entity_nbt, read_motor_nbt, read_relay_nbt, tell, write_motor_nbt, write_relay_nbt,
+};
 use mod_api::*;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -26,6 +30,7 @@ pub const COMMANDS: &[&str] = &[
     "ars_technica status",
     "ars_technica glyphs",
     "ars_technica armor",
+    "ars_technica info <item:id>",
     "ars_technica motor <rpm:integer> <ratio:integer>",
     "ars_technica obliterate <fortune:integer>",
     "ars_technica relay <ticks:integer>",
@@ -65,10 +70,15 @@ impl SourceMotorPart {
         let held = held_item_id(&*host, player, click.hand);
         let sneaking = is_sneaking(&*host, player);
 
-        let msg = {
+        let persisted = load_block_entity_nbt(&*host, pos);
+        let (updated_state, msg) = {
             let mut motors = lock(&self.0.motors);
-            let m = motors.entry((dim, pos)).or_default();
-            if held == RUNIC_SPANNER_ITEM {
+            let cached = *motors.entry((dim.clone(), pos)).or_default();
+            let mut m = persisted
+                .as_ref()
+                .map(|nbt| read_motor_nbt(nbt, cached))
+                .unwrap_or(cached);
+            let text = if held == RUNIC_SPANNER_ITEM {
                 let step = if sneaking { -16 } else { 16 };
                 m.set_speed(m.speed_rpm + step);
                 format!(
@@ -85,8 +95,15 @@ impl SourceMotorPart {
                     m.fueled,
                     m.source_cost(rules::SOURCE_MOTOR_DEFAULT_MULTIPLIER)
                 )
-            }
+            };
+            motors.insert((dim, pos), m);
+            (m, text)
         };
+        if held == RUNIC_SPANNER_ITEM {
+            let mut nbt = Compound::new();
+            write_motor_nbt(&updated_state, &mut nbt);
+            let _ = merge_block_entity_nbt(host, pos, nbt);
+        }
         tell(host, click.player, msg);
         Some(InteractionResult::SuccessServer)
     }
@@ -123,6 +140,12 @@ impl BlockPart for SourceMotorPart {
 
 #[mod_api::horizon_part]
 impl BlockEntityPart for SourceMotorPart {
+    fn block_entity(&self, _level: LevelSide, _event: &mut BlockEntityEvent<'_>) -> Option<Compound> {
+        let mut nbt = Compound::new();
+        write_motor_nbt(&rules::SourceMotorState::default(), &mut nbt);
+        Some(nbt)
+    }
+
     fn block_entity_ticks(&self, _host: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) {
         event.ticks = true;
     }
@@ -130,14 +153,25 @@ impl BlockEntityPart for SourceMotorPart {
     fn block_entity_tick(&self, host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
         let dim = host.dimension().to_string();
         let pos = event.pos;
-        let mut motors = lock(&self.0.motors);
-        let m = motors.entry((dim, pos)).or_default();
-        // Ars Nouveau Source Jar network is not yet ported in Horizon; step timer cleanly with 0 source.
-        let _ = m.step_tick(0, rules::SOURCE_MOTOR_DEFAULT_MULTIPLIER);
+        let m = {
+            let mut motors = lock(&self.0.motors);
+            let cached = *motors.entry((dim.clone(), pos)).or_default();
+            let mut m = read_motor_nbt(&event.entity.nbt, cached);
+            // Ars Nouveau Source Jar network is not yet ported in Horizon; step timer cleanly with 0 source.
+            let _ = m.step_tick(0, rules::SOURCE_MOTOR_DEFAULT_MULTIPLIER);
+            motors.insert((dim, pos), m);
+            m
+        };
+        // Persist on the 20-tick consumption boundary so we don't dirty chunks every server tick.
+        if m.tick_count % rules::SOURCE_MOTOR_TICK_INTERVAL == 0 {
+            write_motor_nbt(&m, &mut event.entity.nbt);
+        } else {
+            *event.reply = BlockEntityTickReply::Unchanged;
+        }
     }
 }
 
-/// Precise Relay block Part.
+/// Precise Relay block & block entity Part.
 struct PreciseRelayPart(Arc<State>);
 
 impl PreciseRelayPart {
@@ -148,10 +182,15 @@ impl PreciseRelayPart {
         let held = held_item_id(&*host, player, click.hand);
         let sneaking = is_sneaking(&*host, player);
 
-        let msg = {
+        let persisted = load_block_entity_nbt(&*host, pos);
+        let (updated_state, msg) = {
             let mut relays = lock(&self.0.relays);
-            let relay = relays.entry((dim, pos)).or_default();
-            if held == RUNIC_SPANNER_ITEM {
+            let cached = *relays.entry((dim.clone(), pos)).or_default();
+            let mut relay = persisted
+                .as_ref()
+                .map(|nbt| read_relay_nbt(nbt, cached))
+                .unwrap_or(cached);
+            let text = if held == RUNIC_SPANNER_ITEM {
                 let delta = if sneaking {
                     -rules::WRENCH_COOLDOWN_STEP_TICKS
                 } else {
@@ -175,8 +214,15 @@ impl PreciseRelayPart {
                     rules::cooldown_text(ticks),
                     ticks
                 )
-            }
+            };
+            relays.insert((dim, pos), relay);
+            (relay, text)
         };
+        if held == RUNIC_SPANNER_ITEM {
+            let mut nbt = Compound::new();
+            write_relay_nbt(&updated_state, &mut nbt);
+            let _ = merge_block_entity_nbt(host, pos, nbt);
+        }
         tell(host, click.player, msg);
         Some(InteractionResult::SuccessServer)
     }
@@ -208,6 +254,15 @@ impl BlockPart for PreciseRelayPart {
         let dim = host.dimension().to_string();
         lock(&self.0.relays).remove(&(dim, event.pos));
         None
+    }
+}
+
+#[mod_api::horizon_part]
+impl BlockEntityPart for PreciseRelayPart {
+    fn block_entity(&self, _level: LevelSide, _event: &mut BlockEntityEvent<'_>) -> Option<Compound> {
+        let mut nbt = Compound::new();
+        write_relay_nbt(&rules::PreciseRelayState::default(), &mut nbt);
+        Some(nbt)
     }
 }
 
@@ -268,9 +323,13 @@ impl ItemPart for ExperienceGemPart {
         }
         Some(InteractionResult::SuccessServer)
     }
+
+    fn tooltip(&self, host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
+        append_item_tooltips(&item_id(host, event.stack), event.lines);
+    }
 }
 
-/// Gadget / Glyph item Part providing clean-room usage feedback.
+/// Gadget / Glyph item Part providing clean-room usage feedback and tooltips.
 struct GadgetItemPart;
 
 #[mod_api::horizon_part]
@@ -307,6 +366,20 @@ impl ItemPart for GadgetItemPart {
         tell(host, player.uuid(), msg);
         Some(InteractionResult::SuccessServer)
     }
+
+    fn tooltip(&self, host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
+        append_item_tooltips(&item_id(host, event.stack), event.lines);
+    }
+}
+
+/// Tooltip-only item Part for block items, armor sets, crafting materials, and discs.
+struct SimpleTooltipPart;
+
+#[mod_api::horizon_part]
+impl ItemPart for SimpleTooltipPart {
+    fn tooltip(&self, host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
+        append_item_tooltips(&item_id(host, event.stack), event.lines);
+    }
 }
 
 /// Dispatch a parsed Horizon `CommandInvocation` for `/ars_technica ...`.
@@ -335,6 +408,14 @@ pub fn run_command(state: &State, command: &CommandInvocation) -> Option<String>
         }
         Some("glyphs") => Some(rules::format_glyphs_summary()),
         Some("armor") => Some(rules::format_armor_summary()),
+        Some("info") => {
+            let item = match command.argument("item") {
+                Some(CommandArgumentValue::Id(id)) => id.to_string(),
+                Some(CommandArgumentValue::String(s)) => s.clone(),
+                _ => return Some("Usage: /ars_technica info <item:id>".to_string()),
+            };
+            Some(rules::format_item_info(&item))
+        }
         Some("motor") => {
             let rpm = match command.argument("rpm") {
                 Some(CommandArgumentValue::Integer(v)) => *v,
@@ -376,7 +457,7 @@ pub fn run_command(state: &State, command: &CommandInvocation) -> Option<String>
             Some(rules::format_damage_calc(pieces, amount))
         }
         Some(other) => Some(format!(
-            "Unknown ars_technica subcommand '{other}'. Try: status, glyphs, armor, motor <rpm> <ratio>, obliterate <fortune>, relay <ticks>, damage <pieces> <amount>"
+            "Unknown ars_technica subcommand '{other}'. Try: status, glyphs, armor, info <item>, motor <rpm> <ratio>, obliterate <fortune>, relay <ticks>, damage <pieces> <amount>"
         )),
     }
 }
@@ -412,20 +493,23 @@ impl Hooks for ArsTechnica {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
         let s = &self.state;
 
-        // Block entities & block Parts
+        // Block entities & block Parts (BlockEntityPart: BlockPart; attach each struct once!)
         let motor_be = r
             .block_entity_type("source_motor")
             .blocks(&[SOURCE_MOTOR_BLOCK])
             .build();
         let _ = r.block_entity_part(&motor_be, SourceMotorPart(s.clone()));
 
-        let relay_key = r.block_key(PRECISE_RELAY_BLOCK);
-        r.block_part(relay_key, PreciseRelayPart(s.clone()));
+        let relay_be = r
+            .block_entity_type("precise_relay")
+            .blocks(&[PRECISE_RELAY_BLOCK])
+            .build();
+        let _ = r.block_entity_part(&relay_be, PreciseRelayPart(s.clone()));
 
         let turret_key = r.block_key(TRANSMUTATION_TURRET_BLOCK);
         r.block_part(turret_key, TransmutationTurretPart);
 
-        // Experience gem items
+        // Experience gem items (use + tooltip)
         let giant_key = r.item_key(GIANT_XP_GEM_ITEM);
         r.item_part(giant_key, ExperienceGemPart(rules::GIANT_EXPERIENCE_VALUE));
 
@@ -435,7 +519,7 @@ impl Hooks for ArsTechnica {
             ExperienceGemPart(rules::GARGANTUAN_EXPERIENCE_VALUE),
         );
 
-        // Gadgets & glyph items
+        // Gadgets & glyph items (use + tooltip)
         for id in [RUNIC_SPANNER_ITEM, SPY_MONOCLE_ITEM, TRANSMUTATION_FOCUS_ITEM] {
             let key = r.item_key(id);
             r.item_part(key, GadgetItemPart);
@@ -445,6 +529,32 @@ impl Hooks for ArsTechnica {
             let key = r.item_key(&full);
             r.item_part(key, GadgetItemPart);
         }
+
+        // Remaining block items, armor sets, crafting materials, and discs (clean-room tooltips)
+        for block_id in rules::BLOCK_IDS {
+            let full = format!("{}:{}", rules::MOD_ID, block_id);
+            let key = r.item_key(&full);
+            r.item_part(key, SimpleTooltipPart);
+        }
+        for item_id in rules::ITEM_IDS {
+            let full = format!("{}:{}", rules::MOD_ID, item_id);
+            if matches!(
+                full.as_str(),
+                GIANT_XP_GEM_ITEM
+                    | GARGANTUAN_XP_GEM_ITEM
+                    | RUNIC_SPANNER_ITEM
+                    | SPY_MONOCLE_ITEM
+                    | TRANSMUTATION_FOCUS_ITEM
+            ) {
+                continue;
+            }
+            let key = r.item_key(&full);
+            r.item_part(key, SimpleTooltipPart);
+        }
+    }
+
+    fn loot_table_load(&self, _context: &dyn DataLoadContext, event: &mut LootTableLoadEvent<'_>) {
+        let _ = inject_simple_dungeon_loot(event.id, event.table);
     }
 
     fn server_tick(&self, _host: &mut dyn ServerHost, _event: &mut ServerTickEvent<'_>) {
@@ -537,10 +647,11 @@ mod tests {
         testing::with_mods(entries.into(), || {
             let _host = FakeHost::new();
             assert!(rules::is_valid_id(rules::MOD_ID));
-            assert_eq!(COMMANDS.len(), 7);
+            assert_eq!(COMMANDS.len(), 8);
             for usage in COMMANDS {
                 assert!(!usage.contains(":i32"), "invalid Horizon arg type in {usage}");
                 assert!(!usage.contains(":int>"), "invalid Horizon arg type in {usage}");
+                assert!(!usage.contains(":greedy"), "invalid Horizon arg type in {usage}");
             }
         });
     }
@@ -618,6 +729,94 @@ mod tests {
         assert!(run_command(&state, &invoke(&["minecraft", "say"], vec![])).is_none());
         let unknown = run_command(&state, &invoke(&["ars_technica", "nope"], vec![])).unwrap();
         assert!(unknown.contains("Unknown ars_technica subcommand"));
+
+        let info_str = run_command(
+            &state,
+            &invoke(
+                &["ars_technica", "info"],
+                vec![(
+                    "item",
+                    CommandArgumentValue::String("ars_technica:source_motor".into()),
+                )],
+            ),
+        )
+        .unwrap();
+        assert!(info_str.contains("256 RPM"));
+
+        let info_id = run_command(
+            &state,
+            &invoke(
+                &["ars_technica", "info"],
+                vec![(
+                    "item",
+                    CommandArgumentValue::Id(
+                        Identifier::from_parts("ars_technica", "glyph_obliterate").unwrap(),
+                    ),
+                )],
+            ),
+        )
+        .unwrap();
+        assert!(info_id.contains("Tier 3"));
+        assert!(info_id.contains("100 mana"));
+    }
+
+    #[test]
+    fn nbt_round_trip_for_motor_and_relay() {
+        let mut motor = rules::SourceMotorState::new(-64, 75);
+        motor.fueled = true;
+        motor.has_redstone_signal = true;
+        motor.over_stressed = false;
+        motor.tick_count = 140;
+
+        let mut motor_nbt = Compound::new();
+        write_motor_nbt(&motor, &mut motor_nbt);
+        let decoded_motor = read_motor_nbt(&motor_nbt, rules::SourceMotorState::default());
+        assert_eq!(decoded_motor, motor);
+
+        let mut relay = rules::PreciseRelayState::default();
+        relay.set_cooldown(85, 5, 600);
+        let mut relay_nbt = Compound::new();
+        write_relay_nbt(&relay, &mut relay_nbt);
+        let decoded_relay = read_relay_nbt(&relay_nbt, rules::PreciseRelayState::default());
+        assert_eq!(decoded_relay, relay);
+    }
+
+    #[test]
+    fn simple_dungeon_loot_injection_is_idempotent_and_26_4_1_valid() {
+        let mut other = serde_json::json!({"type": "minecraft:chest", "pools": []});
+        assert!(!inject_simple_dungeon_loot("minecraft:chests/abandoned_mineshaft", &mut other));
+        assert_eq!(other["pools"].as_array().unwrap().len(), 0);
+
+        let mut dungeon = serde_json::json!({"type": "minecraft:chest", "pools": []});
+        assert!(inject_simple_dungeon_loot(rules::SIMPLE_DUNGEON_LOOT_TABLE, &mut dungeon));
+        // Second call (data reload) must not duplicate the pool.
+        assert!(!inject_simple_dungeon_loot(rules::SIMPLE_DUNGEON_LOOT_TABLE, &mut dungeon));
+
+        let pools = dungeon["pools"].as_array().unwrap();
+        assert_eq!(pools.len(), 1);
+        let pool = &pools[0];
+        assert_eq!(pool["rolls"], serde_json::json!(1));
+        assert!(pool.get("bonus_rolls").is_none());
+        assert_eq!(pool["condition"]["type"], "minecraft:random_chance");
+        assert_eq!(pool["condition"]["chance"], serde_json::json!(0.5));
+        assert_eq!(pool["entries"][0]["name"], "ars_technica:pocket_factory");
+    }
+
+    #[test]
+    fn tooltips_cover_all_36_items() {
+        let mut total = 0usize;
+        for id in rules::BLOCK_IDS
+            .iter()
+            .chain(rules::ITEM_IDS.iter())
+            .copied()
+            .chain(rules::GLYPHS.iter().map(|g| g.id))
+        {
+            let mut lines = Vec::new();
+            append_item_tooltips(&format!("ars_technica:{id}"), &mut lines);
+            assert!(!lines.is_empty(), "missing tooltip for {id}");
+            total += 1;
+        }
+        assert_eq!(total, 36);
     }
 
     #[test]

@@ -1,0 +1,17 @@
+{
+  "port_id": "simulatedcoasters",
+  "verdict": "APPROVED",
+  "parity_pct": 36,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Sable sub-level rigid-body physics absent in Horizon 0342a42 (physics_block_properties, floating_materials, balloon lift tether, cart track-guide/rail-stabilizer constraints, rivet free-offset sub-levels, universal drag compensation)",
+    "Create kinetic shaft network and create:sequenced_assembly / Create ingredients absent (replaced with vanilla fallback shaped recipes; data/create tags omitted to prevent foreign namespace collisions)",
+    "Flywheel instanced shaders (bent_rail.vert/.glsl) and neoforge:obj dynamic curved track/chain-lift/cart-bogie mesh rendering unsupported in Horizon 26.4.1 (neoforge:obj model JSONs skipped during extraction)",
+    "52 upstream Mixin bytecode patches, 3 Ponder NBT scenes, client Bezier handle/tilt/lift gizmo HUD, and 20+ client/server edit payloads not ported",
+    "Runtime CoasterNetwork graph (anchor links, dyes, train couplings, rivet angles) is in-memory only and not yet persisted to world SavedData"
+  ],
+  "notes": "Verified live on Horizon 0342a42: 52/52 headless steps pass (log_errors=[]), covering all 5 declared blocks placed in open air, 4 loot give @p mine + assert_inventory + coaster_track, and full idempotent command suite (clear/anchor/cart/chainlift/rivet). PERMISSIVE_EXTRACT with MIT NOTICE bundled at root. texture_audit ok=True (blk=5/5 itm=6/6 mtex=0 arr=0). visual_block_check.py clean (all 5 blocks rendered crisply incl. coaster_anchorpoint, green-topped coaster_cart, coaster_track_material, glossy red_balloon, rivet; texture_warnings=[], 0 checkerboards/fallbacks). 10/10 logic + 7/7 FakeHost SDK tests."
+}

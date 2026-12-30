@@ -3,14 +3,14 @@
   "pkg_id": "refinedstorage_curios_integration",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
+  "status": "ready_for_verification",
   "parity_pct": 75,
-  "tests_summary": "11/11 logic unit tests passed; 10/10 FakeHost SDK tests passed; cargo-horizon-mod build + check passed (25185 bytes, SHA-256 3ae89758f7dfd78ce3bb58443165d0f5474e388385715ed3fea16d8d23732d55)",
+  "tests_summary": "14/14 logic unit tests passed; 16/16 FakeHost SDK tests passed; 0 warnings; texture_audit 100% ok=True (namespaces=[\"refinedstorage_curios_integration\"]); cargo-horizon-mod build + check passed (27927 bytes, SHA-256 521e75874bf80173b4ee48817b7d902d90e0585be6f9b00c47bce17074df6aab, portable); wave_verify.py 17/17 passed (6.05s, 0 log errors, 0 tag errors)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/refinedstorage_curios_integration.hmod",
   "gaps": [
     "No upstream `curios` mod inventory GUI, `CuriosApi.getCuriosInventory(LivingEntity)`, or `curios:slots` / `curios:entities` datapack loader in Horizon 0342a42. Replaced with persistent player attachment `refinedstorage_curios_integration:slots` (`copy_on_death: true`), Horizon `PlaceProvider` `refinedstorage_curios_integration:curios`, `mod_slot_will_change`/`mod_slot_changed` hook emissions, and `/rscurios` commands.",
     "No upstream `refinedstorage` mod or `RefinedStorageApi` (`getSlotReferenceFactoryRegistry` / `addSlotReferenceProvider`) in Horizon 0342a42. `CuriosSlotReference`, `CuriosSlotReferenceFactory` stream codec, and `CuriosSlotReferenceProvider` are implemented locally in Rust and ready to wire when `refinedstorage` is ported.",
-    "Target items (`refinedstorage:*_grid`, `refinedstorage_quartz_arsenal:*_crafting_grid`) are not yet registered in Horizon 0342a42. All 4 bare upstream entries in `data/curios/tags/item/refinedstorage_curios_integration.json` were normalized to `{\"id\": ..., \"required\": false}` in `tools/build_content.py` so the tag loads cleanly standalone while resolving identically once those mods are present."
+    "Target items (`refinedstorage:*_grid`, `refinedstorage_quartz_arsenal:*_crafting_grid`) are not yet registered in Horizon 0342a42. All 6 entries in `curios:refinedstorage_curios_integration` are emitted with `\"required\": false` via `Hooks::data_pack_files` (`tags/curios:item/refinedstorage_curios_integration`) so `horizon-mod.toml` never claims the foreign `curios` namespace while still resolving identically once those mods are present."
   ]
 }

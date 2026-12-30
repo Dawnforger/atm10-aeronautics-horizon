@@ -74,6 +74,17 @@ pub const ADVANCED_COIL_FILTER: bool = true;
 pub const COIL_HARDNESS: f32 = 3.0;
 pub const COIL_EXPLOSION_RESISTANCE: f32 = 5.0;
 
+/// Normalize a dimension string so short names and canonical IDs match in `CoilRegistry`.
+pub fn normalize_dimension(dim: &str) -> String {
+    match dim {
+        "" | "overworld" | "minecraft:overworld" => "minecraft:overworld".into(),
+        "the_nether" | "nether" | "minecraft:the_nether" => "minecraft:the_nether".into(),
+        "the_end" | "end" | "minecraft:the_end" => "minecraft:the_end".into(),
+        other if other.contains(':') => other.into(),
+        other => format!("minecraft:{other}"),
+    }
+}
+
 /// Returns `true` if `id` contains only valid namespaced identifier characters.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -769,6 +780,7 @@ pub enum MagnetCommand {
     CoilMode(ToggleArg),
     CoilDurability(ToggleArg),
     CoilShowRange(ToggleArg),
+    CoilFilterList,
     CoilFilterSet { slot: usize, item_id: String },
     CoilFilterClear { slot: Option<usize> },
 }
@@ -848,6 +860,7 @@ pub fn parse_command(args: &[&str]) -> Result<MagnetCommand, String> {
         ["coil", "show_range", mode] => ToggleArg::parse(mode)
             .map(MagnetCommand::CoilShowRange)
             .ok_or_else(|| format!("Expected on|off|toggle, got {mode}")),
+        ["coil", "filter"] | ["coil", "filter", "list"] => Ok(MagnetCommand::CoilFilterList),
         ["coil", "filter", "set", slot, item] => {
             let idx = slot
                 .parse::<usize>()
@@ -927,4 +940,49 @@ pub fn format_coil_status(pos: [i32; 3], settings: &CoilSettings, cfg: &Config) 
         settings.range_z,
         if settings.show_range { "on" } else { "off" },
     )
+}
+
+/// Format a 9-slot filter list for chat feedback (shared by magnet and coil commands).
+pub fn format_filter_list(
+    label: &str,
+    slots: &[Option<FilterEntry>; FILTER_SLOTS],
+    is_whitelist: bool,
+) -> String {
+    let mode = if is_whitelist { "whitelist" } else { "blacklist" };
+    let entries: Vec<String> = slots
+        .iter()
+        .enumerate()
+        .filter_map(|(i, e)| e.as_ref().map(|x| format!("{i}:{}", x.encode())))
+        .collect();
+    if entries.is_empty() {
+        format!("{label} ({mode}): empty")
+    } else {
+        format!("{label} ({mode}): {}", entries.join(", "))
+    }
+}
+
+/// Info tooltip line matching `BasicMagnet` / `AdvancedMagnet` `appendItemInformation`.
+pub fn format_magnet_tooltip(kind: MagnetKind, cfg: &Config) -> String {
+    match kind {
+        MagnetKind::Basic => format!(
+            "Can pick up items and xp up to {} blocks away when activated",
+            cfg.basic_magnet_range
+        ),
+        MagnetKind::Advanced => format!(
+            "Can pick up items and xp up to {} blocks away when activated, items can be filtered",
+            cfg.advanced_magnet_max_range
+        ),
+    }
+}
+
+/// Info tooltip line matching `DemagnetizationCoilBlock.appendItemInformation`.
+pub fn format_coil_tooltip(tier: CoilTier, cfg: &Config) -> String {
+    let max_range = tier.max_range(cfg);
+    if tier.has_filter(cfg) {
+        format!(
+            "Prevents items up to {max_range} blocks away from being attracted by magnets, items can be filtered"
+        )
+    } else {
+        format!("Prevents items up to {max_range} blocks away from being attracted by magnets")
+    }
 }

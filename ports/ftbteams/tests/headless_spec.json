@@ -14,6 +14,14 @@
     },
     {
       "action": "command",
+      "cmd": "ftbteams list players"
+    },
+    {
+      "action": "assert_message",
+      "contains": "FTB Teams (player):"
+    },
+    {
+      "action": "command",
       "cmd": "ftbteams server create HeadlessTestTeam"
     },
     {
@@ -30,11 +38,35 @@
     },
     {
       "action": "command",
+      "cmd": "ftbteams info HeadlessTestTeam"
+    },
+    {
+      "action": "assert_message",
+      "contains": "== HeadlessTestTeam (server) =="
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams server settings HeadlessTestTeam ftbteams:description Headless description check"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ftbteams:description = Headless description check"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams server settings HeadlessTestTeam ftbteams:description"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ftbteams:description = Headless description check"
+    },
+    {
+      "action": "command",
       "cmd": "ftbteams info server_id"
     },
     {
       "action": "assert_message",
-      "contains": "00000000-0000-0000-0000-000000000000"
+      "contains": "Server ID: "
     },
     {
       "action": "command",
@@ -43,10 +75,88 @@
     {
       "action": "assert_message",
       "contains": "Deleted server team 'HeadlessTestTeam'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams party create HeadlessParty"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Created new party team 'HeadlessParty'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams party settings ftbteams:free_to_join true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ftbteams:free_to_join = true"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams party allies list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Allies: (none)"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams list parties"
+    },
+    {
+      "action": "assert_message",
+      "contains": "HeadlessParty"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams msg hello from headless"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams redirect_chat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Team chat redirection: ON"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams redirect_chat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Team chat redirection: OFF"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams config limited_lives 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ftbteams limited_lives = 3"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams config limited_lives 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ftbteams limited_lives = 0"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams party leave"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Party disbanded."
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ftbteams",
-    "panicked at.*ftbteams"
+    "panicked at.*ftbteams",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

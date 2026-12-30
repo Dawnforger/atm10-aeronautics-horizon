@@ -2,8 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "mob_grinding_utils:solid_xp_mould_blank",
-    "minecraft:slime_ball"
+    "mob_grinding_utils:solid_xp_mould_blank"
   ],
   "result": {
     "id": "mob_grinding_utils:solid_xp_mould_baby",

@@ -6,6 +6,14 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill 0 99 0 19 99 4 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 19 103 4 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "excessive-utilities info"
     },
     {
@@ -22,41 +30,157 @@
     },
     {
       "action": "command",
-      "cmd": "give @p excessive_utilities:power_manager 1"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p excessive_utilities:unstable_ingot 1"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 64 0 excessive_utilities:redstone_clock"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 1 64 0 excessive_utilities:solar_panel"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 2 64 0 excessive_utilities:diamond_spike"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 3 64 0 excessive_utilities:magnum_torch"
-    },
-    {
-      "action": "command",
       "cmd": "excessive-utilities set-cursed true"
     },
     {
       "action": "assert_message",
       "contains": "Cursed state set to true"
+    },
+    {
+      "action": "command",
+      "cmd": "excessive-utilities set-cursed false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cursed state set to false"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p excessive_utilities:compressed_cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p excessive_utilities:culinary_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p excessive_utilities:power_manager"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p excessive_utilities:power_manager 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "excessive_utilities:power_manager",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 excessive_utilities:culinary_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 excessive_utilities:furnace_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 excessive_utilities:nether_star_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 excessive_utilities:stone_drum"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 excessive_utilities:iron_drum"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 excessive_utilities:wooden_spike"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 excessive_utilities:diamond_spike"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 excessive_utilities:compressed_cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 excessive_utilities:octuple_compressed_cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 excessive_utilities:dark_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 excessive_utilities:reinforced_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 excessive_utilities:creative_chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 excessive_utilities:ender_porcupine"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 excessive_utilities:resonator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 excessive_utilities:trash_can_chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 0 excessive_utilities:redstone_clock"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 excessive_utilities:solar_panel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 17 100 0 excessive_utilities:magnum_torch"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 excessive_utilities:transfer_pipe"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 19 100 0 excessive_utilities:item_transfer_node"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 excessive_utilities:compressed_cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "excessive_utilities:compressed_cobblestone",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 2 excessive_utilities:culinary_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "excessive_utilities:culinary_generator",
+      "min_count": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*excessive_utilities",
     "panicked at.*excessive_utilities",
     "Part is attached twice",
-    "namespace excessive_utilities is listed twice"
+    "namespace excessive_utilities is listed twice",
+    "mod excessive_utilities: invalid data file",
+    "missing model.*excessive_utilities",
+    "missing texture.*excessive_utilities",
+    "unknown block.*excessive_utilities",
+    "unknown item.*excessive_utilities"
   ]
 }

@@ -33,12 +33,52 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 sgearmetalworks:uru_metal_block"
+      "cmd": "give @p sgearmetalworks:uru_metal_nugget 9"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sgearmetalworks:uru_metal_nugget",
+      "min": 9
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sgearmetalworks:ring_cast 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sgearmetalworks:ring_cast",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sgearmetalworks:molten_crimson_iron_bucket 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sgearmetalworks:molten_crimson_iron_bucket",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 2 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 sgearmetalworks:uru_metal_block"
     },
     {
       "action": "assert_block",
-      "pos": [0, 65, 0],
+      "pos": [0, 100, 0],
       "block": "sgearmetalworks:uru_metal_block"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0 minecraft:netherite_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sgearmetalworks:uru_metal_block",
+      "min": 1
     },
     {
       "action": "command",
@@ -63,6 +103,14 @@
     {
       "action": "assert_message",
       "contains": "silentgear:pickaxe_head"
+    },
+    {
+      "action": "command",
+      "cmd": "sgmw cast sgearmetalworks:ring_cast"
+    },
+    {
+      "action": "assert_message",
+      "contains": "uru_override=true"
     },
     {
       "action": "command",
@@ -92,6 +140,9 @@
   "forbidden_log_patterns": [
     "failed to load mod.*sgearmetalworks",
     "panicked at.*sgearmetalworks",
-    "duplicate namespace.*sgearmetalworks"
+    "duplicate namespace.*sgearmetalworks",
+    "invalid data file.*sgearmetalworks",
+    "Couldn't parse data file.*sgearmetalworks",
+    "command was left out.*sgearmetalworks"
   ]
 }

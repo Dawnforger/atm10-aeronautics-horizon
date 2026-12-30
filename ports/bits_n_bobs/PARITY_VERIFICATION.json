@@ -1,0 +1,21 @@
+{
+  "port_id": "bits_n_bobs",
+  "verdict": "APPROVED",
+  "parity_pct": 64,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Create kinetic network integration (rotation/stress propagation, flywheel bearing contraption assembly, cogwheel chain drive loops/rendering/riding, chain pulley movement, gigantic cogwheel multiblock) requires Create port",
+    "Flywheel custom instanced rendering shaders (assets/bits_n_bobs/flywheel) and Ponder scenes (assets/bits_n_bobs/ponder) are not executed by Horizon 0342a42",
+    "3 NeoForge OBJ models (flanged_gear/encased_large_cogwheel, flanged_gear/large_cogwheel, gigantic_cogwheel/cogwheel) replaced with vanilla cube_all fallbacks because Horizon uses the vanilla model loader",
+    "4 Create parent models and 25 create:block/* textures remapped to vanilla minecraft:block/* placeholders so the standalone .hmod has zero missing asset references",
+    "13 encased/truss block loot tables referencing unregistered create:* items (shaft, cogwheel, large_cogwheel, piston_extension_pole, fluid_pipe) fall back to dropping their own bits_n_bobs block (or weathered_metal_girder) standalone; exact Create component drops require the Create port",
+    "100 recipes referencing create:/c: items/tags (incl. all 72 stonecutting recipes on create:stone_types/*) and 4 recipes using create:splashing or create:item_application serializers are skipped in standalone build",
+    "159 NeoForge recipe advancements skipped; ponderous_planes world preset skipped (requires custom bits_n_bobs:ponderous_planes chunk generator); c:teleporting_not_supported entity tag skipped (unregistered contraption entities)",
+    "Chair entity seating/mounting onto contraptions not implemented (empty-hand interaction toggles forced_back_flat/back_flat while preserving facing/arms/corner properties)",
+    "ComputerCraft headlamp peripheral API not present on Horizon 0342a42 (CC range/mask rules are ported in rules.rs and headlamp quadrants toggle via right-click)"
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT, NOTICE bundled). Verified dist/bits_n_bobs.hmod (1,341,987 B, SHA-256 768e8ea2f9ed..., 148 declared blocks, 149 item defs, texture_audit 100% ok=True arr=0, STATIC_OK #280). First wave_verify CRASHED (7 block tags with required create:*/#c:* refs, #287); fixed by wrapping non-vanilla tag entries as required:false -> rerun passed 36/36 in 7.62s with 0 log_errors: /bitsnbobs status/config/flywheel/chain_cost/chain peek honest Create-unavailable msg, gives, 14 setblocks, 4/4 loot give mine (Andesite Tiles, White Chair, Industrial Iron Encased Cogwheel, Weathered Metal Girder drop lines verified in command output). Visual check PASS 24/24 sampled across bits_n_bobs_blocks.png (12 default) + bits_n_bobs_extra.png (12 diverse: lamp, bulb, chair, nixie board/tube, headlamp, grating, truss, girder, gigantic cogwheel, throttle lever, veridium tiles), 0 texture warnings."
+}

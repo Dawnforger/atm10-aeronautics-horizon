@@ -21,12 +21,124 @@
       "contains": "Loaded template \"nullscape:skeleton/1\""
     },
     {
+      "action": "assert_block",
+      "pos": [
+        18,
+        80,
+        32
+      ],
+      "contains": "bone_block"
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:skeleton/8 0 112 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:skeleton/8\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:gateway_platform -16 80 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:gateway_platform\""
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        -16,
+        80,
+        0
+      ],
+      "contains": "end_stone_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:gateway_platform2 -16 96 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:gateway_platform2\""
+    },
+    {
       "action": "command",
       "cmd": "place template nullscape:rift/start 24 80 0"
     },
     {
       "action": "assert_message",
       "contains": "Loaded template \"nullscape:rift/start\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:rift/bottom_start 24 90 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:rift/bottom_start\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:rift/gateway1 -32 80 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:rift/gateway1\""
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        -32,
+        80,
+        6
+      ],
+      "contains": "blackstone"
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:rift/gateway_neutral1 -32 96 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:rift/gateway_neutral1\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:rift/gateway_shadow1 -32 112 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:rift/gateway_shadow1\""
+    },
+    {
+      "action": "command",
+      "cmd": "function nullscape:nullscape"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nullscape:nullscape"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 80 2 minecraft:amethyst_block"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 80 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:amethyst_block",
+      "min": 1
     },
     {
       "action": "command",
@@ -42,11 +154,23 @@
     },
     {
       "action": "assert_message",
-      "contains": "minecraft:end_city"
+      "contains": "[896, ~, 2096]"
     },
     {
       "action": "command",
       "cmd": "locate structure nullscape:dragon_skeleton"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nullscape:dragon_skeleton"
+    },
+    {
+      "action": "command",
+      "cmd": "locate structure nullscape:rift"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nullscape:rift"
     }
   ],
   "forbidden_log_patterns": [

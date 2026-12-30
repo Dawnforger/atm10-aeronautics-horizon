@@ -11,6 +11,7 @@ mod tests {
     fn ids_and_registry_counts_match_jar() {
         assert!(is_valid_id(MOD_ID));
         assert!(is_valid_id(SOURCE_KEY_ID));
+        assert_eq!(COMP_CELL_AMOUNT, "arseng:source_amount");
         assert!(!is_valid_id(""));
         assert!(!is_valid_id("BadId!"));
         assert_eq!(ALL_BLOCKS.len(), 2);
@@ -53,6 +54,8 @@ mod tests {
         assert_eq!(PORTABLE_CELL_TINT, 11_562_973);
         assert_eq!(CellKind::Storage.upgrade_slots(), 1);
         assert_eq!(CellKind::Portable.upgrade_slots(), 3);
+        assert_eq!(PORTABLE_CELL_MAX_ENERGY_CARDS, 2);
+        assert!((SPELL_P2P_POWER_DRAIN_PER_TICK - 0.5).abs() < 1e-6);
     }
 
     #[test]
@@ -60,13 +63,13 @@ mod tests {
         assert!((portable_charge_rate(0) - 80.0).abs() < 1e-9);
         assert!((portable_charge_rate(1) - 160.0).abs() < 1e-9);
         assert!((portable_charge_rate(2) - 240.0).abs() < 1e-9);
-        assert!((portable_charge_rate(3) - 320.0).abs() < 1e-9);
-        // Clamped to 3 upgrade slots.
-        assert!((portable_charge_rate(10) - 320.0).abs() < 1e-9);
+        // Bytecode ArsEngItems.initCellUpgrades caps portable cells at 2 Energy Cards.
+        assert!((portable_charge_rate(3) - 240.0).abs() < 1e-9);
+        assert!((portable_charge_rate(10) - 240.0).abs() < 1e-9);
     }
 
     #[test]
-    fn cell_insert_extract_simulate_and_void_card() {
+    fn cell_insert_extract_simulate_statuses_and_void_card() {
         let mut cell = SourceCell::new(CellKind::Storage, StorageTier::K1);
         assert_eq!(cell.status(), CellStatus::Empty);
         assert_eq!(cell.used_bytes(), 0);
@@ -83,19 +86,27 @@ mod tests {
         assert_eq!(cell.status(), CellStatus::NotEmpty);
         assert!(!cell.can_disassemble());
 
+        // Exact half stays NotEmpty; strictly over half enters TypesFull (matches bytecode).
+        assert_eq!(cell.insert(47_500, false), 47_500);
+        assert_eq!(cell.amount, 50_000);
+        assert_eq!(cell.status(), CellStatus::NotEmpty);
+        assert_eq!(cell.insert(1, false), 1);
+        assert_eq!(cell.status(), CellStatus::TypesFull);
+        assert_eq!(cell.status().label(), "Over Half");
+
         // Overfill without void card stops at capacity.
-        assert_eq!(cell.insert(200_000, false), 97_500);
+        assert_eq!(cell.insert(200_000, false), 49_999);
         assert_eq!(cell.amount, 100_000);
         assert_eq!(cell.status(), CellStatus::Full);
         assert_eq!(cell.free_space(), 0);
         assert!((cell.fill_ratio() - 1.0).abs() < 1e-9);
         assert_eq!(cell.insert(500, false), 0);
 
-        // Void card accepts full requested (clamped to MAX_TRANSFER) while staying capped.
+        // Void card accepts full requested (unclamped per bytecode) while staying capped.
         cell.has_void_card = true;
         assert_eq!(cell.insert(500, false), 500);
         assert_eq!(cell.amount, 100_000);
-        assert_eq!(cell.insert(MAX_TRANSFER + 50, false), MAX_TRANSFER);
+        assert_eq!(cell.insert(MAX_TRANSFER + 50, false), MAX_TRANSFER + 50);
         assert_eq!(cell.amount, 100_000);
 
         // Negative/zero requests are no-ops.
@@ -104,14 +115,24 @@ mod tests {
         assert_eq!(cell.extract(0, false), 0);
         assert_eq!(cell.extract(-5, false), 0);
 
-        // Simulate extract does not mutate.
+        // Simulate extract does not mutate; extract clamps to MAX_TRANSFER.
         assert_eq!(cell.extract(40_000, true), 40_000);
         assert_eq!(cell.amount, 100_000);
         assert_eq!(cell.extract(40_000, false), 40_000);
         assert_eq!(cell.amount, 60_000);
+        assert_eq!(cell.status(), CellStatus::TypesFull);
         assert_eq!(cell.extract(999_999, false), 60_000);
         assert_eq!(cell.amount, 0);
         assert!(cell.can_disassemble());
+
+        // Portable cells clamp energy_cards to 2 in from_item_id.
+        let p = SourceCell::from_item_id(ITEM_PORTABLE_CELL_4K, 500_000, false, 99).unwrap();
+        assert_eq!(p.amount, 200_000);
+        assert_eq!(p.energy_cards, 2);
+        assert_eq!(p.charge_rate(), Some(240.0));
+        let s = SourceCell::from_item_id(ITEM_SOURCE_CELL_4K, 0, false, 2).unwrap();
+        assert_eq!(s.energy_cards, 0);
+        assert_eq!(s.charge_rate(), None);
     }
 
     #[test]
@@ -149,6 +170,7 @@ mod tests {
         let (accepted, ae) = converter::receive_source(500, 800, 1_000, 16.0);
         assert_eq!(accepted, 200);
         assert!((ae - 3_200.0).abs() < 1e-9);
+        assert_eq!(converter::receive_source(500, 1_000, 1_000, 16.0), (0, 0.0));
 
         assert_eq!(
             swap_converter_form(ITEM_SOURCE_ACCEPTOR),
@@ -162,7 +184,7 @@ mod tests {
     }
 
     #[test]
-    fn jar_sides_and_clamped_fill() {
+    fn jar_sides_clamped_fill_and_comparator_signal() {
         assert_eq!(
             jar_connectable_sides(Facing::North),
             [Direction::Up, Direction::Down, Direction::South]
@@ -174,6 +196,16 @@ mod tests {
         assert_eq!(jar_clamped_fill(-100), 0);
         assert_eq!(jar_clamped_fill(4_200), 4_200);
         assert_eq!(jar_clamped_fill(500_000), 10_000);
+
+        // Bytecode MESourceJarBlock.getAnalogOutputSignal: floor(clampedFill / 10000.0 * 15.0)
+        assert_eq!(jar_comparator_output(-50), 0);
+        assert_eq!(jar_comparator_output(0), 0);
+        assert_eq!(jar_comparator_output(666), 0);
+        assert_eq!(jar_comparator_output(667), 1);
+        assert_eq!(jar_comparator_output(5_000), 7);
+        assert_eq!(jar_comparator_output(9_999), 14);
+        assert_eq!(jar_comparator_output(10_000), 15);
+        assert_eq!(jar_comparator_output(50_000), 15);
     }
 
     #[test]

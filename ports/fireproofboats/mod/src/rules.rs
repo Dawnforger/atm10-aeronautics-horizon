@@ -43,6 +43,17 @@ pub const VANILLA_CHEST_BOAT_DROP: &str = "minecraft:oak_chest_boat";
 /// Upstream `Config.CLIENT.changeLavaRenderType` default value.
 pub const DEFAULT_CHANGE_LAVA_RENDER_TYPE: bool = true;
 
+/// Client configuration filename matching upstream NeoForge convention (`config/fireproofboats-client.toml`).
+pub const CONFIG_FILE: &str = "fireproofboats-client.toml";
+
+/// Default TOML text written when `config/fireproofboats-client.toml` does not exist yet.
+pub const DEFAULT_CLIENT_CONFIG_TOML: &str = "\
+[Client]
+# Use a translucent render layer for lava so lava does not visibly clip inside boats.
+# May reduce FPS on low-end GPUs. Note: Horizon 0342a42 lacks a client fluid render-layer hook.
+changeLavaRenderType = true
+";
+
 /// Standard Minecraft boat height in blocks (`EntityType.BOAT` height = `0.5625`).
 pub const BOAT_HEIGHT: f64 = 0.5625;
 
@@ -96,6 +107,50 @@ impl ClientConfig {
     pub fn should_override_lava_render_type(self) -> bool {
         self.change_lava_render_type
     }
+}
+
+/// Parse `config/fireproofboats-client.toml` into a [`ClientConfig`].
+///
+/// Accepts `changeLavaRenderType` (upstream NeoForge key) or `change_lava_render_type`
+/// under `[Client]` (or at root if no section header precedes it). Falls back to defaults
+/// for missing or malformed entries.
+pub fn parse_client_config_toml(text: &str) -> ClientConfig {
+    let mut cfg = ClientConfig::default();
+    let mut section = "";
+    for raw_line in text.lines() {
+        let line = raw_line.split('#').next().unwrap_or("").trim();
+        if line.is_empty() {
+            continue;
+        }
+        if let Some(rest) = line.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+            section = rest.trim();
+            continue;
+        }
+        if !section.is_empty() && !section.eq_ignore_ascii_case("client") {
+            continue;
+        }
+        let Some((k, v)) = line.split_once('=') else {
+            continue;
+        };
+        let key = k.trim().to_ascii_lowercase();
+        if key != "changelavarendertype" && key != "change_lava_render_type" {
+            continue;
+        }
+        match v.trim().to_ascii_lowercase().as_str() {
+            "true" => cfg.change_lava_render_type = true,
+            "false" => cfg.change_lava_render_type = false,
+            _ => {}
+        }
+    }
+    cfg
+}
+
+/// Serialize a [`ClientConfig`] back to clean-room TOML matching upstream `[Client]` layout.
+pub fn format_client_config_toml(cfg: ClientConfig) -> String {
+    format!(
+        "[Client]\n# Use a translucent render layer for lava so lava does not visibly clip inside boats.\n# May reduce FPS on low-end GPUs. Note: Horizon 0342a42 lacks a client fluid render-layer hook.\nchangeLavaRenderType = {}\n",
+        cfg.change_lava_render_type
+    )
 }
 
 /// Wood species used by boats (nether woods + vanilla overworld woods).
@@ -239,10 +294,7 @@ impl BoatVariant {
 
     /// Whether a spawned dropped item ID matches this variant's backing drop.
     pub fn matches_backing_drop(self, item_id: &str) -> bool {
-        let normalized = normalize_id(item_id);
-        normalized == self.backing_drop_item()
-            || normalized == VANILLA_BOAT_DROP && !self.chest
-            || normalized == VANILLA_CHEST_BOAT_DROP && self.chest
+        normalize_id(item_id) == self.backing_drop_item()
     }
 
     /// Scoreboard tags identifying this variant across entity loads and saves.
@@ -355,7 +407,11 @@ pub fn is_fireproof_planks(block_id: &str) -> bool {
 /// Check if an entity type ID is a vanilla boat, chest boat, or raft.
 pub fn is_boat_entity_kind(kind: &str) -> bool {
     let bare = strip_namespace(kind);
-    bare.ends_with("_boat") || bare.ends_with("_chest_boat") || bare.ends_with("_raft") || bare.ends_with("_chest_raft")
+    matches!(bare, "boat" | "chest_boat" | "raft" | "chest_raft")
+        || bare.ends_with("_boat")
+        || bare.ends_with("_chest_boat")
+        || bare.ends_with("_raft")
+        || bare.ends_with("_chest_raft")
 }
 
 /// Exact port of `#minecraft:is_fire` damage types blocked by `Entity.fireImmune()`.
@@ -587,8 +643,8 @@ pub fn parse_command_args(args: &[String]) -> Result<ModCommand, String> {
                 .ok_or_else(|| format!("Unknown fireproof boat wood '{wood_raw}'. Use 'crimson' or 'warped'."))?;
             let chest = match args.get(2).map(|s| s.to_ascii_lowercase()).as_deref() {
                 None => false,
-                Some("chest") | Some("true") => true,
-                Some("plain") | Some("false") => false,
+                Some("chest") | Some("chest_boat") | Some("true") => true,
+                Some("plain") | Some("boat") | Some("false") => false,
                 Some(other) => {
                     return Err(format!("Unknown boat option '{other}'. Use 'chest' or omit."));
                 }

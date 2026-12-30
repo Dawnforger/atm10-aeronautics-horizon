@@ -1,69 +1,169 @@
 {
   "mod_id": "allthemodium",
-  "namespaces": [
-    "allthemodium"
-  ],
+  "namespaces": ["allthemodium"],
   "steps": [
-    {
-      "action": "command",
-      "cmd": "allthemodium info"
-    },
-    {
-      "action": "assert_message",
-      "contains": "Allthemodium v3.2.1"
-    },
-    {
-      "action": "command",
-      "cmd": "allthemodium tier unobtainium"
-    },
-    {
-      "action": "assert_message",
-      "contains": "total 40"
-    },
-    {
-      "action": "command",
-      "cmd": "allthemodium dimensions"
-    },
-    {
-      "action": "assert_message",
-      "contains": "allthemodium:mining"
-    },
-    {
-      "action": "command",
-      "cmd": "give @s allthemodium:allthemodium_ingot 4"
-    },
-    {
-      "action": "assert_inventory",
-      "item": "allthemodium:allthemodium_ingot",
-      "min": 4
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 65 0 allthemodium:teleport_pad"
-    },
-    {
-      "action": "assert_block",
-      "x": 0,
-      "y": 65,
-      "z": 0,
-      "contains": "allthemodium:teleport_pad"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 2 65 0 allthemodium:allthemodium_ore"
-    },
-    {
-      "action": "assert_block",
-      "x": 2,
-      "y": 65,
-      "z": 0,
-      "contains": "allthemodium:allthemodium_ore"
-    }
+    {"action": "command", "cmd": "allthemodium info"},
+    {"action": "assert_message", "contains": "Allthemodium v3.2.1"},
+    {"action": "command", "cmd": "allthemodium ores"},
+    {"action": "assert_message", "contains": "Deep Dark"},
+    {"action": "command", "cmd": "allthemodium armor"},
+    {"action": "assert_message", "contains": "Piglins neutral"},
+    {"action": "command", "cmd": "allthemodium dimensions"},
+    {"action": "assert_message", "contains": "allthemodium:mining"},
+    {"action": "command", "cmd": "allthemodium tier allthemodium"},
+    {"action": "assert_message", "contains": "total 24"},
+    {"action": "command", "cmd": "allthemodium tier vibranium"},
+    {"action": "assert_message", "contains": "total 32"},
+    {"action": "command", "cmd": "allthemodium tier unobtainium"},
+    {"action": "assert_message", "contains": "total 40"},
+    {"action": "command", "cmd": "allthemodium tier alloy"},
+    {"action": "assert_message", "contains": "tools only"},
+    {"action": "command", "cmd": "allthemodium tier bogus"},
+    {"action": "assert_message", "contains": "Unknown tier"},
+
+    {"action": "command", "cmd": "give @s allthemodium:allthemodium_upgrade_smithing_template 1"},
+    {"action": "assert_inventory", "item": "allthemodium:allthemodium_upgrade_smithing_template", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:vibranium_upgrade_smithing_template 1"},
+    {"action": "assert_inventory", "item": "allthemodium:vibranium_upgrade_smithing_template", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:unobtainium_upgrade_smithing_template 1"},
+    {"action": "assert_inventory", "item": "allthemodium:unobtainium_upgrade_smithing_template", "min": 1},
+
+    {"action": "command", "cmd": "give @s allthemodium:crushed_allthemodium 1"},
+    {"action": "assert_inventory", "item": "allthemodium:crushed_allthemodium", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:crushed_vibranium 1"},
+    {"action": "assert_inventory", "item": "allthemodium:crushed_vibranium", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:crushed_unobtainium 1"},
+    {"action": "assert_inventory", "item": "allthemodium:crushed_unobtainium", "min": 1},
+
+    {"action": "command", "cmd": "give @s allthemodium:soul_lava_bucket 1"},
+    {"action": "assert_inventory", "item": "allthemodium:soul_lava_bucket", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:molten_allthemodium_bucket 1"},
+    {"action": "assert_inventory", "item": "allthemodium:molten_allthemodium_bucket", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:molten_vibranium_bucket 1"},
+    {"action": "assert_inventory", "item": "allthemodium:molten_vibranium_bucket", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:molten_unobtainium_bucket 1"},
+    {"action": "assert_inventory", "item": "allthemodium:molten_unobtainium_bucket", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:vapor_allthemodium_bucket 1"},
+    {"action": "assert_inventory", "item": "allthemodium:vapor_allthemodium_bucket", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:vapor_vibranium_bucket 1"},
+    {"action": "assert_inventory", "item": "allthemodium:vapor_vibranium_bucket", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:vapor_unobtainium_bucket 1"},
+    {"action": "assert_inventory", "item": "allthemodium:vapor_unobtainium_bucket", "min": 1},
+
+    {"action": "command", "cmd": "give @s allthemodium:allthemodium_ingot 4"},
+    {"action": "assert_inventory", "item": "allthemodium:allthemodium_ingot", "min": 4},
+    {"action": "command", "cmd": "give @s allthemodium:vibranium_ingot 2"},
+    {"action": "assert_inventory", "item": "allthemodium:vibranium_ingot", "min": 2},
+    {"action": "command", "cmd": "give @s allthemodium:unobtainium_ingot 2"},
+    {"action": "assert_inventory", "item": "allthemodium:unobtainium_ingot", "min": 2},
+    {"action": "command", "cmd": "give @s allthemodium:unobtainium_chestplate 1"},
+    {"action": "assert_inventory", "item": "allthemodium:unobtainium_chestplate", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:alloy_trident 1"},
+    {"action": "assert_inventory", "item": "allthemodium:alloy_trident", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:vibranium_shield 1"},
+    {"action": "assert_inventory", "item": "allthemodium:vibranium_shield", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:allthemodium_bow 1"},
+    {"action": "assert_inventory", "item": "allthemodium:allthemodium_bow", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:unobtainium_crossbow 1"},
+    {"action": "assert_inventory", "item": "allthemodium:unobtainium_crossbow", "min": 1},
+    {"action": "command", "cmd": "give @s allthemodium:allthemodium_apple 2"},
+    {"action": "assert_inventory", "item": "allthemodium:allthemodium_apple", "min": 2},
+    {"action": "command", "cmd": "give @s allthemodium:piglich_heart 1"},
+    {"action": "assert_inventory", "item": "allthemodium:piglich_heart", "min": 1},
+
+    {"action": "command", "cmd": "setblock 0 100 0 allthemodium:allthemodium_ore"},
+    {"action": "assert_block", "x": 0, "y": 100, "z": 0, "contains": "allthemodium:allthemodium_ore"},
+    {"action": "command", "cmd": "loot give @p mine 0 100 0"},
+    {"action": "assert_message", "contains": "raw_allthemodium"},
+
+    {"action": "command", "cmd": "setblock 2 100 0 allthemodium:allthemodium_slate_ore"},
+    {"action": "assert_block", "x": 2, "y": 100, "z": 0, "contains": "allthemodium:allthemodium_slate_ore"},
+
+    {"action": "command", "cmd": "setblock 4 100 0 allthemodium:vibranium_ore"},
+    {"action": "assert_block", "x": 4, "y": 100, "z": 0, "contains": "allthemodium:vibranium_ore"},
+    {"action": "command", "cmd": "loot give @p mine 4 100 0"},
+    {"action": "assert_message", "contains": "raw_vibranium"},
+
+    {"action": "command", "cmd": "setblock 6 100 0 allthemodium:other_vibranium_ore"},
+    {"action": "assert_block", "x": 6, "y": 100, "z": 0, "contains": "allthemodium:other_vibranium_ore"},
+
+    {"action": "command", "cmd": "setblock 8 100 0 allthemodium:unobtainium_ore"},
+    {"action": "assert_block", "x": 8, "y": 100, "z": 0, "contains": "allthemodium:unobtainium_ore"},
+    {"action": "command", "cmd": "loot give @p mine 8 100 0"},
+    {"action": "assert_message", "contains": "raw_unobtainium"},
+
+    {"action": "command", "cmd": "setblock 10 100 0 allthemodium:allthemodium_block"},
+    {"action": "assert_block", "x": 10, "y": 100, "z": 0, "contains": "allthemodium:allthemodium_block"},
+    {"action": "command", "cmd": "loot give @p mine 10 100 0"},
+    {"action": "assert_message", "contains": "allthemodium_block"},
+
+    {"action": "command", "cmd": "setblock 12 100 0 allthemodium:vibranium_block"},
+    {"action": "assert_block", "x": 12, "y": 100, "z": 0, "contains": "allthemodium:vibranium_block"},
+    {"action": "command", "cmd": "setblock 14 100 0 allthemodium:unobtainium_block"},
+    {"action": "assert_block", "x": 14, "y": 100, "z": 0, "contains": "allthemodium:unobtainium_block"},
+    {"action": "command", "cmd": "setblock 16 100 0 allthemodium:vibranium_allthemodium_alloy_block"},
+    {"action": "assert_block", "x": 16, "y": 100, "z": 0, "contains": "allthemodium:vibranium_allthemodium_alloy_block"},
+    {"action": "command", "cmd": "setblock 18 100 0 allthemodium:piglich_heart_block"},
+    {"action": "assert_block", "x": 18, "y": 100, "z": 0, "contains": "allthemodium:piglich_heart_block"},
+
+    {"action": "command", "cmd": "setblock 0 100 2 allthemodium:teleport_pad[spawned=false]"},
+    {"action": "assert_block", "x": 0, "y": 100, "z": 2, "contains": "allthemodium:teleport_pad"},
+    {"action": "command", "cmd": "loot give @p mine 0 100 2"},
+    {"action": "assert_message", "contains": "teleport_pad"},
+
+    {"action": "command", "cmd": "setblock 2 100 2 allthemodium:ancient_bookshelf[axis=y]"},
+    {"action": "assert_block", "x": 2, "y": 100, "z": 2, "contains": "allthemodium:ancient_bookshelf"},
+    {"action": "command", "cmd": "loot give @p mine 2 100 2"},
+    {"action": "assert_message", "contains": "ancient_bookshelf"},
+
+    {"action": "command", "cmd": "setblock 4 100 2 allthemodium:demonic_bookshelf[axis=x]"},
+    {"action": "assert_block", "x": 4, "y": 100, "z": 2, "contains": "allthemodium:demonic_bookshelf"},
+    {"action": "command", "cmd": "setblock 6 100 2 allthemodium:soul_bookshelf[axis=z]"},
+    {"action": "assert_block", "x": 6, "y": 100, "z": 2, "contains": "allthemodium:soul_bookshelf"},
+
+    {"action": "command", "cmd": "setblock 8 100 2 allthemodium:ancient_grass"},
+    {"action": "assert_block", "x": 8, "y": 100, "z": 2, "contains": "allthemodium:ancient_grass"},
+    {"action": "command", "cmd": "setblock 10 100 2 allthemodium:ancient_podzol"},
+    {"action": "assert_block", "x": 10, "y": 100, "z": 2, "contains": "allthemodium:ancient_podzol"},
+    {"action": "command", "cmd": "setblock 12 100 2 allthemodium:ancient_log_0"},
+    {"action": "assert_block", "x": 12, "y": 100, "z": 2, "contains": "allthemodium:ancient_log_0"},
+    {"action": "command", "cmd": "setblock 14 100 2 allthemodium:ancient_planks"},
+    {"action": "assert_block", "x": 14, "y": 100, "z": 2, "contains": "allthemodium:ancient_planks"},
+    {"action": "command", "cmd": "setblock 16 100 2 allthemodium:ancient_leaves"},
+    {"action": "assert_block", "x": 16, "y": 100, "z": 2, "contains": "allthemodium:ancient_leaves"},
+    {"action": "command", "cmd": "setblock 18 100 2 allthemodium:ancient_stone_bricks"},
+    {"action": "assert_block", "x": 18, "y": 100, "z": 2, "contains": "allthemodium:ancient_stone_bricks"},
+
+    {"action": "command", "cmd": "setblock 0 100 4 allthemodium:demonic_log"},
+    {"action": "assert_block", "x": 0, "y": 100, "z": 4, "contains": "allthemodium:demonic_log"},
+    {"action": "command", "cmd": "setblock 2 100 4 allthemodium:demonic_planks"},
+    {"action": "assert_block", "x": 2, "y": 100, "z": 4, "contains": "allthemodium:demonic_planks"},
+    {"action": "command", "cmd": "setblock 4 100 4 allthemodium:soul_log"},
+    {"action": "assert_block", "x": 4, "y": 100, "z": 4, "contains": "allthemodium:soul_log"},
+    {"action": "command", "cmd": "setblock 6 100 4 allthemodium:soul_planks"},
+    {"action": "assert_block", "x": 6, "y": 100, "z": 4, "contains": "allthemodium:soul_planks"},
+    {"action": "command", "cmd": "setblock 8 100 4 allthemodium:ancient_stone_brick_stairs"},
+    {"action": "assert_block", "x": 8, "y": 100, "z": 4, "contains": "allthemodium:ancient_stone_brick_stairs"},
+    {"action": "command", "cmd": "setblock 10 100 4 allthemodium:ancient_stone_brick_slabs"},
+    {"action": "assert_block", "x": 10, "y": 100, "z": 4, "contains": "allthemodium:ancient_stone_brick_slabs"},
+    {"action": "command", "cmd": "setblock 12 100 4 allthemodium:ancient_stone_brick_wall"},
+    {"action": "assert_block", "x": 12, "y": 100, "z": 4, "contains": "allthemodium:ancient_stone_brick_wall"},
+    {"action": "command", "cmd": "setblock 14 99 4 minecraft:stone"},
+    {"action": "command", "cmd": "setblock 14 100 4 allthemodium:suspicious_clay"},
+    {"action": "assert_block", "x": 14, "y": 100, "z": 4, "contains": "allthemodium:suspicious_clay"},
+    {"action": "command", "cmd": "setblock 16 99 4 minecraft:stone"},
+    {"action": "command", "cmd": "setblock 16 100 4 allthemodium:suspicious_soul_sand"},
+    {"action": "assert_block", "x": 16, "y": 100, "z": 4, "contains": "allthemodium:suspicious_soul_sand"}
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*allthemodium",
     "panicked at.*allthemodium",
     "unknown block.*allthemodium",
-    "unknown item.*allthemodium"
+    "unknown item.*allthemodium",
+    "recipes: invalid ingredient",
+    "invalid data file.*allthemodium",
+    "using the missing texture for allthemodium:",
+    "Couldn't load tag.*allthemodium",
+    "Unknown blockstate property.*allthemodium"
   ]
 }

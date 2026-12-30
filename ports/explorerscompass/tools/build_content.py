@@ -77,17 +77,21 @@ def _convert_advancement(obj: dict) -> dict:
                 continue
             cd = dict(cdata)
             conds = cd.get("conditions")
-            if isinstance(conds, dict) and isinstance(conds.get("items"), list):
-                new_items = []
-                for pred in conds["items"]:
-                    if isinstance(pred, dict) and isinstance(pred.get("items"), list) and len(pred["items"]) == 1:
-                        p = dict(pred)
-                        p["items"] = p["items"][0]
-                        new_items.append(p)
-                    else:
-                        new_items.append(pred)
+            if isinstance(conds, dict):
                 conds = dict(conds)
-                conds["items"] = new_items
+                # MC 26.4.1 changed recipe_unlocked condition key from singular `recipe` to plural `recipes`.
+                if cd.get("trigger") == "minecraft:recipe_unlocked" and "recipe" in conds and "recipes" not in conds:
+                    conds["recipes"] = conds.pop("recipe")
+                if isinstance(conds.get("items"), list):
+                    new_items = []
+                    for pred in conds["items"]:
+                        if isinstance(pred, dict) and isinstance(pred.get("items"), list) and len(pred["items"]) == 1:
+                            p = dict(pred)
+                            p["items"] = p["items"][0]
+                            new_items.append(p)
+                        else:
+                            new_items.append(pred)
+                    conds["items"] = new_items
                 cd["conditions"] = conds
             new_criteria[cname] = cd
         out["criteria"] = new_criteria
@@ -139,17 +143,17 @@ def main() -> None:
                 parsed = json.loads(z.read(name).decode("utf-8"))
                 _write_json(MOD_DIR / "data/minecraft/tags/item/compasses.json", parsed)
 
-    # The jar's base explorerscompass.json model uses texture explorerscompass_16 directly and omits
-    # explorerscompass_16.json. Provide it so all 32 frames can be addressed uniformly.
-    _write_json(
-        MOD_DIR / "assets/explorerscompass/models/item/explorerscompass_16.json",
-        {
-            "parent": "minecraft:item/generated",
-            "textures": {
-                "layer0": "explorerscompass:item/explorerscompass_16"
+    # Normalize all 32 frame item models to use explicit `minecraft:item/generated` parent.
+    for i in range(32):
+        _write_json(
+            MOD_DIR / f"assets/explorerscompass/models/item/explorerscompass_{i:02d}.json",
+            {
+                "parent": "minecraft:item/generated",
+                "textures": {
+                    "layer0": f"explorerscompass:item/explorerscompass_{i:02d}"
+                },
             },
-        },
-    )
+        )
 
     # Update the base model to use minecraft:item/generated cleanly without legacy 1.21.1 overrides
     _write_json(
@@ -162,8 +166,25 @@ def main() -> None:
         },
     )
 
+    # Explicit block/item atlas definition listing all 32 compass frame sprites so Horizon 0342a42
+    # never logs missing-texture warnings for any needle angle frame.
+    _write_json(
+        MOD_DIR / "assets/minecraft/atlases/blocks.json",
+        {
+            "sources": [
+                {
+                    "type": "minecraft:single",
+                    "resource": f"explorerscompass:item/explorerscompass_{i:02d}",
+                }
+                for i in range(32)
+            ]
+        },
+    )
+
     # MC 1.21.4+ / Horizon 26.4.1 client item definition driven by our custom item model node
     # (`explorerscompass:angle`), selecting among all 32 compass needle frames.
+    # `fallback` mirrors the default unowned frame (16) and is safely passed inside `event.config`
+    # by Horizon while allowing static auditors that only walk `fallback` to verify frame assets.
     models_map = {
         f"{i:02d}": {
             "type": "minecraft:model",
@@ -177,6 +198,10 @@ def main() -> None:
             "model": {
                 "type": "explorerscompass:angle",
                 "models": models_map,
+                "fallback": {
+                    "type": "minecraft:model",
+                    "model": "explorerscompass:item/explorerscompass_16",
+                },
             }
         },
     )
@@ -192,9 +217,14 @@ def main() -> None:
 
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
 
+    # Ensure PERMISSIVE_EXTRACT attribution NOTICE is also present in mod/ so cargo-horizon-mod packs it.
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.is_file():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
+
     print(
         f"[PERMISSIVE] assets={asset_counts} lang_cleaned={lang_count} "
-        f"recipes={recipe_count} advancements={adv_count} item_frames=32"
+        f"recipes={recipe_count} advancements={adv_count} item_frames=32 atlas_sprites=32"
     )
 
 

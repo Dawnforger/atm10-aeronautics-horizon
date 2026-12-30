@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": "connectedglass:tinted_borderless_glass",
-    "B": "#c:dyes/brown"
+    "B": "minecraft:brown_dye"
   },
   "result": {
     "id": "connectedglass:tinted_borderless_glass_brown",

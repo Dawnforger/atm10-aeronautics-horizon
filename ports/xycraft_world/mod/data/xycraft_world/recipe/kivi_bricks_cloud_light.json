@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "KG",
+    "GK"
+  ],
+  "key": {
+    "K": "xycraft_world:kivi",
+    "G": "xycraft_world:xychorium_gem_light"
+  },
+  "result": {
+    "id": "xycraft_world:kivi_bricks_cloud_light",
+    "count": 2
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:iron_handle"
+    },
+    "title": {
+      "translate": "advancement.simulated.get_a_grip"
+    },
+    "description": {
+      "translate": "advancement.simulated.get_a_grip.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:applied_kinematics",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

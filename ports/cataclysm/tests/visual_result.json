@@ -1,0 +1,144 @@
+{
+  "port_id": "cataclysm",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-05a75c5962e1/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "cataclysm:abyssal_egg",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:altar_of_abyss",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:altar_of_amethyst",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:altar_of_fire",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:altar_of_void",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:ancient_metal_block",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:aptrgangr_head",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:aptrgangr_wall_head",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:azure_seastone",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:azure_seastone_brick_slab",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:azure_seastone_brick_stairs",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "cataclysm:azure_seastone_brick_wall",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/cataclysm_blocks.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: block models incomplete (assets/minecraft/models/block/cube_top.json); using the missing model",
+    "Horizon: missing block model minecraft:block/cube_top: assets/minecraft/models/block/cube_top.json",
+    "Horizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_t_tall: assets/nitrogen_internals/models/block/template_translucent_wall_t_tall.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_t: assets/nitrogen_internals/models/block/template_translucent_wall_t.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_side_with_post: assets/nitrogen_internals/models/block/template_translucent_wall_side_with_post.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_side_tall_with_post: assets/nitrogen_internals/models/block/template_translucent_wall_side_tall_with_post.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_post_side: assets/nitrogen_internals/models/block/template_translucent_wall_post_side.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_post_nosides: assets/nitrogen_internals/models/block/template_translucent_wall_post_nosides.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_plus_tall: assets/nitrogen_internals/models/block/template_translucent_wall_plus_tall.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_plus: assets/nitrogen_internals/models/block/template_translucent_wall_plus.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_corner_tall: assets/nitrogen_internals/models/block/template_translucent_wall_corner_tall.json",
+    "Horizon: missing block model nitrogen_internals:block/template_translucent_wall_corner: assets/nitrogen_internals/models/block/template_translucent_wall_corner.json"
+  ],
+  "error": null
+}

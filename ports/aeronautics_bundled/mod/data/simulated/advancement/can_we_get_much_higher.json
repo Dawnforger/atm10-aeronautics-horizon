@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:altitude_sensor"
+    },
+    "title": {
+      "translate": "advancement.simulated.can_we_get_much_higher"
+    },
+    "description": {
+      "translate": "advancement.simulated.can_we_get_much_higher.desc"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:no_pressure",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

@@ -24,6 +24,94 @@
     },
     {
       "action": "command",
+      "cmd": "give @s waystones:return_scroll 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "waystones:return_scroll",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 waystones:waystone[facing=north,half=lower]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "waystones:waystone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 101 0 waystones:waystone[facing=north,half=upper]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 101, 0],
+      "block": "waystones:waystone"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "waystones.waystone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 waystones:blackstone_waystone[facing=south,half=lower]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "waystones:blackstone_waystone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 waystones:red_sharestone[facing=east,half=lower]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "waystones:red_sharestone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 waystones:white_portstone[facing=west,half=lower]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "waystones:white_portstone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 waystones:warp_plate[status=empty]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "block": "waystones:warp_plate"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "warp_plate"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 waystones:fleeting_memorial[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "block": "waystones:fleeting_memorial"
+    },
+    {
+      "action": "command",
       "cmd": "waystones help"
     },
     {
@@ -48,11 +136,27 @@
     },
     {
       "action": "command",
+      "cmd": "waystones visibility Home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "global"
+    },
+    {
+      "action": "command",
+      "cmd": "waystones rename Home Citadel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Citadel"
+    },
+    {
+      "action": "command",
       "cmd": "waystones list"
     },
     {
       "action": "assert_message",
-      "contains": "Home"
+      "contains": "Citadel"
     },
     {
       "action": "command",
@@ -64,27 +168,20 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 waystones:red_sharestone"
+      "cmd": "waystones forget Citadel"
     },
     {
-      "action": "assert_block",
-      "pos": [0, 70, 0],
-      "block": "waystones:red_sharestone"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 71 0 waystones:warp_plate"
-    },
-    {
-      "action": "assert_block",
-      "pos": [0, 71, 0],
-      "block": "waystones:warp_plate"
+      "action": "assert_message",
+      "contains": "Forgot waystone 'Citadel'"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*waystones",
     "panicked at.*waystones",
     "unknown block.*waystones:",
-    "unknown item.*waystones:"
+    "unknown item.*waystones:",
+    "recipes: invalid ingredient.*waystones",
+    "mod waystones: invalid data file",
+    "using the missing texture for waystones:"
   ]
 }

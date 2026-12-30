@@ -1,6 +1,6 @@
 {
   "mod_id": "createthrusters_bundled",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-05a75c5962e1/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,65 +8,525 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.createthrusters_bundled.thruster] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 143 block(s)\"],\"ok\":true}"
     },
     {
       "step": "1:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 69, 1\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Create Gadgets & Gizmos Bundled (createthrusters_bundled): 51 blocks, 37 items, 40 fuel profiles | base thrust=900 airflow=80 fuel=5.6mB/t max_battery=5000000000FE\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "4:assert_message",
+      "step": "4:command",
       "ok": true,
-      "detail": "needle='51 blocks' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Thruster (100% T4): thrust=14400.0 fuel=100.80mB/t airflow=80.0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "6:assert_message",
+      "step": "6:command",
       "ok": true,
-      "detail": "needle='thrust=14400.0' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Smart Battery (81 blocks): capacity=5000000000FE\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "8:assert_message",
+      "step": "8:command",
       "ok": true,
-      "detail": "needle='capacity=5000000000FE' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "9:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 8\"],\"ok\":true}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 8\"],\"ok\":true}"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 8\"],\"ok\":true}"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 8\"],\"ok\":true}"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 8\"],\"ok\":true}"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 8\"],\"ok\":true}"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 8\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:thruster\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"createthrusters_bundled:thruster\"}"
+    },
+    {
+      "step": "54:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:smart_tank\",\"loaded\":true,\"pos\":[7,100,2],\"state\":\"createthrusters_bundled:smart_tank\"}"
+    },
+    {
+      "step": "55:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:gyroscope_link\",\"loaded\":true,\"pos\":[10,100,2],\"state\":\"createthrusters_bundled:gyroscope_link[inverted=false,power=0]\"}"
+    },
+    {
+      "step": "56:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:andesite_cable\",\"loaded\":true,\"pos\":[9,100,2],\"state\":\"createthrusters_bundled:andesite_cable[axis=y,waterlogged=false]\"}"
+    },
+    {
+      "step": "57:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:scissor_piston_arm\",\"loaded\":true,\"pos\":[2,100,2],\"state\":\"createthrusters_bundled:scissor_piston_arm[east=true,north=false,south=false,waterlogged=false,west=true]\"}"
+    },
+    {
+      "step": "58:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:analogue_joystick\",\"loaded\":true,\"pos\":[0,100,4],\"state\":\"createthrusters_bundled:analogue_joystick[face=wall,facing=north,powered=false]\"}"
+    },
+    {
+      "step": "59:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:double_button\",\"loaded\":true,\"pos\":[6,100,6],\"state\":\"createthrusters_bundled:double_button[face=wall,facing=north,powered=false]\"}"
+    },
+    {
+      "step": "60:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createthrusters_bundled:blackstone_alloy_block\",\"loaded\":true,\"pos\":[2,100,8],\"state\":\"createthrusters_bundled:blackstone_alloy_block\"}"
+    },
+    {
+      "step": "61:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Thruster] from loot table createthrusters_bundled:blocks/thruster\"],\"ok\":true}"
+    },
+    {
+      "step": "62:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:thruster count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "63:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Fuel Oxidizer] from loot table createthrusters_bundled:blocks/fuel_oxidizer\"],\"ok\":true}"
+    },
+    {
+      "step": "64:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:fuel_oxidizer count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "65:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Smart Battery] from loot table createthrusters_bundled:blocks/smart_battery\"],\"ok\":true}"
+    },
+    {
+      "step": "66:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:smart_battery count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "67:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Smart Tank] from loot table createthrusters_bundled:blocks/smart_tank\"],\"ok\":true}"
+    },
+    {
+      "step": "68:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:smart_tank count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "69:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Gyroscope Link] from loot table createthrusters_bundled:blocks/gyroscope_link\"],\"ok\":true}"
+    },
+    {
+      "step": "70:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:gyroscope_link count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "71:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Andesite Cable] from loot table createthrusters_bundled:blocks/andesite_cable\"],\"ok\":true}"
+    },
+    {
+      "step": "72:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:andesite_cable count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "73:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Blackstone Alloy Block] from loot table createthrusters_bundled:blocks/blackstone_alloy_block\"],\"ok\":true}"
+    },
+    {
+      "step": "74:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:blackstone_alloy_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "75:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Diagnostic Tablet] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "76:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:diagnostic_tablet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "77:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Contraption Network Linker] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "78:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:contraption_network_linker count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "79:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Propulsion Upgrade T4] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "80:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:propulsion_upgrade_t4 count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "81:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Oxidized Solid Fuel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "82:assert_inventory",
+      "ok": true,
+      "detail": "createthrusters_bundled:oxidized_solid_fuel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "83:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Create Gadgets & Gizmos Bundled (createthrusters_bundled): 51 blocks, 37 items, 40 fuel profiles | base thrust=900 airflow=80 fuel=5.6mB/t max_battery=5000000000FE\"],\"ok\":true}"
+    },
+    {
+      "step": "84:assert_message",
+      "ok": true,
+      "detail": "needle='51 blocks' matched=True seen=['Changed the block at 3, 100, 8', 'Changed the block at 2, 100, 8', 'Changed the block at 1, 100, 8', 'Changed the block at 0, 100, 8', 'Changed the block at 10, 100, 6']"
+    },
+    {
+      "step": "85:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Thruster (100% T4): thrust=14400.0 fuel=100.80mB/t airflow=80.0\"],\"ok\":true}"
+    },
+    {
+      "step": "86:assert_message",
+      "ok": true,
+      "detail": "needle='thrust=14400.0' matched=True seen=['Changed the block at 4, 100, 8', 'Changed the block at 3, 100, 8', 'Changed the block at 2, 100, 8', 'Changed the block at 1, 100, 8', 'Changed the block at 0, 100, 8']"
+    },
+    {
+      "step": "87:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Focused Thruster (100% T0): thrust=1350.0 fe=30FE/t\"],\"ok\":true}"
+    },
+    {
+      "step": "88:assert_message",
+      "ok": true,
+      "detail": "needle='fe=30FE/t' matched=True seen=['Changed the block at 5, 100, 8', 'Changed the block at 4, 100, 8', 'Changed the block at 3, 100, 8', 'Changed the block at 2, 100, 8', 'Changed the block at 1, 100, 8']"
+    },
+    {
+      "step": "89:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Fuel createthrusters_bundled:oxidized_solid_fuel: burn=3200t weight=1.00 propulsion=1.500 oxidized=true infinite=false\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "90:assert_message",
       "ok": true,
-      "detail": "needle='burn=3200t' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='burn=3200t' matched=True seen=['Changed the block at 6, 100, 8', 'Changed the block at 5, 100, 8', 'Changed the block at 4, 100, 8', 'Changed the block at 3, 100, 8', 'Changed the block at 2, 100, 8']"
+    },
+    {
+      "step": "91:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Alternator (256 RPM): output=5000FE/t stress=96800.0SU\"],\"ok\":true}"
+    },
+    {
+      "step": "92:assert_message",
+      "ok": true,
+      "detail": "needle='output=5000FE/t' matched=True seen=['Dropped 1 [Thruster] from loot table createthrusters_bundled:blocks/thruster', 'Changed the block at 6, 100, 8', 'Changed the block at 5, 100, 8', 'Changed the block at 4, 100, 8', 'Changed the block at 3, 100, 8']"
+    },
+    {
+      "step": "93:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Industrial Motor (256 RPM): cost=5883FE/t capacity_per_rpm=378.12SU\"],\"ok\":true}"
+    },
+    {
+      "step": "94:assert_message",
+      "ok": true,
+      "detail": "needle='cost=5883FE/t' matched=True seen=['Dropped 1 [Fuel Oxidizer] from loot table createthrusters_bundled:blocks/fuel_oxidizer', 'Dropped 1 [Thruster] from loot table createthrusters_bundled:blocks/thruster', 'Changed the block at 6, 100, 8', 'Changed the block at 5, 100, 8', 'Changed the block at 4, 100, 8']"
+    },
+    {
+      "step": "95:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Smart Battery (81 blocks): capacity=5000000000FE\"],\"ok\":true}"
+    },
+    {
+      "step": "96:assert_message",
+      "ok": true,
+      "detail": "needle='capacity=5000000000FE' matched=True seen=['Dropped 1 [Smart Battery] from loot table createthrusters_bundled:blocks/smart_battery', 'Dropped 1 [Fuel Oxidizer] from loot table createthrusters_bundled:blocks/fuel_oxidizer', 'Dropped 1 [Thruster] from loot table createthrusters_bundled:blocks/thruster', 'Changed the block at 6, 100, 8', 'Changed the block at 5, 100, 8']"
+    },
+    {
+      "step": "97:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Smart Tank (4 blocks): capacity=64000mB\"],\"ok\":true}"
+    },
+    {
+      "step": "98:assert_message",
+      "ok": true,
+      "detail": "needle='capacity=64000mB' matched=True seen=['Dropped 1 [Smart Tank] from loot table createthrusters_bundled:blocks/smart_tank', 'Dropped 1 [Smart Battery] from loot table createthrusters_bundled:blocks/smart_battery', 'Dropped 1 [Fuel Oxidizer] from loot table createthrusters_bundled:blocks/fuel_oxidizer', 'Dropped 1 [Thruster] from loot table createthrusters_bundled:blocks/thruster', 'Changed the block at 6, 100, 8']"
+    },
+    {
+      "step": "99:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Block createthrusters_bundled:acc_display_half_panel: mass=0.025\"],\"ok\":true}"
+    },
+    {
+      "step": "100:assert_message",
+      "ok": true,
+      "detail": "needle='mass=0.025' matched=True seen=['Dropped 1 [Gyroscope Link] from loot table createthrusters_bundled:blocks/gyroscope_link', 'Dropped 1 [Smart Tank] from loot table createthrusters_bundled:blocks/smart_tank', 'Dropped 1 [Smart Battery] from loot table createthrusters_bundled:blocks/smart_battery', 'Dropped 1 [Fuel Oxidizer] from loot table createthrusters_bundled:blocks/fuel_oxidizer', 'Dropped 1 [Thruster] from loot table createthrusters_bundled:blocks/thruster']"
+    },
+    {
+      "step": "101:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Controller Graph (512/512 nodes): valid\"],\"ok\":true}"
+    },
+    {
+      "step": "102:assert_message",
+      "ok": true,
+      "detail": "needle='valid' matched=True seen=['Dropped 1 [Andesite Cable] from loot table createthrusters_bundled:blocks/andesite_cable', 'Dropped 1 [Gyroscope Link] from loot table createthrusters_bundled:blocks/gyroscope_link', 'Dropped 1 [Smart Tank] from loot table createthrusters_bundled:blocks/smart_tank', 'Dropped 1 [Smart Battery] from loot table createthrusters_bundled:blocks/smart_battery', 'Dropped 1 [Fuel Oxidizer] from loot table createthrusters_bundled:blocks/fuel_oxidizer']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.56s\nload pack tables: 0.67s\nload items: 0.85s\nHorizon: resources loaded in 0.9s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-createthrusters_bundled-1121909-14229.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 332.233808ms\nHorizon: live features ready in 395.178795ms\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.01
+  "log_tail": "Horizon: HUD atlas packing: 4871 images in 4677 places (194 repeats share one)\nHorizon: block models incomplete (assets/excessive_utilities/models/block/dark_ineffable_glass.json); using the missing model\nHorizon: missing block model excessive_utilities:block/dark_ineffable_glass: assets/excessive_utilities/models/block/dark_ineffable_glass.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_8: assets/excessive_utilities/models/block/compressed_cobblestone_8.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_7: assets/excessive_utilities/models/block/compressed_cobblestone_7.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_6: assets/excessive_utilities/models/block/compressed_cobblestone_6.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_5: assets/excessive_utilities/models/block/compressed_cobblestone_5.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_4: assets/excessive_utilities/models/block/compressed_cobblestone_4.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_3: assets/excessive_utilities/models/block/compressed_cobblestone_3.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_2: assets/excessive_utilities/models/block/compressed_cobblestone_2.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_1: assets/excessive_utilities/models/block/compressed_cobblestone_1.json\nHorizon: missing block model aether:block/unstable_obsidian_0: assets/aether/models/block/unstable_obsidian_0.json\nHorizon: missing block model aether:block/treasure_chest: assets/aether/models/block/treasure_chest.json\nHorizon: missing block model aether:block/sentry_stone: assets/aether/models/block/sentry_stone.json\nHorizon: missing block model aether:block/pillar_top_horizontal: assets/aether/models/block/pillar_top_horizontal.json\nHorizon: missing block model aether:block/pillar_top: assets/aether/models/block/pillar_top.json\nHorizon: missing block model aether:block/light_hellfire_stone: assets/aether/models/block/light_hellfire_stone.json\nHorizon: missing block model aether:block/light_angelic_stone: assets/aether/models/block/light_angelic_stone.json\nHorizon: missing block model aether:block/hellfire_stone: assets/aether/models/block/hellfire_stone.json\nHorizon: missing block model aether:block/chest_mimic: assets/aether/models/block/chest_mimic.json\nHorizon: missing block model aether:block/carved_stone: assets/aether/models/block/carved_stone.json\nHorizon: missing block model aether:block/berry_bush_stem: assets/aether/models/block/berry_bush_stem.json\nHorizon: missing block model aether:block/angelic_stone: assets/aether/models/block/angelic_stone.json\nHorizon: using the missing texture for aether:block/construction/aerogel: assets/aether/textures/block/construction/aerogel.png\nHorizon: block sprites: 1412 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.60s\nload pack tables: 0.72s\nload items: 0.89s\nHorizon: resources loaded in 0.9s; 51121 block states, 2491 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-createthrusters_bundled-595788-97982.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 372.900499ms\nHorizon: network recipes key: mods=2d9386 features=9697cd packs=1c6f37 resources=3ab045 defaults=1ce65c recipes=cfb19e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 441.751533ms\nHorizon: network recipes key: mods=58df70 features=013658 packs=852242 resources=49429d defaults=4c641c recipes=48e082\nHorizon: the network recipes are built (938 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 11.68
 }

@@ -14,6 +14,14 @@
     },
     {
       "action": "command",
+      "cmd": "jm pos"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Position:"
+    },
+    {
+      "action": "command",
       "cmd": "jm wp add home 100 64 -200 green"
     },
     {
@@ -30,6 +38,66 @@
     },
     {
       "action": "command",
+      "cmd": "jm wp edit rename home base"
+    },
+    {
+      "action": "assert_message",
+      "contains": "base"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp edit color base ffaa00"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#ffaa00"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp edit group base bases"
+    },
+    {
+      "action": "assert_message",
+      "contains": "bases"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp group bases"
+    },
+    {
+      "action": "assert_message",
+      "contains": "base"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp export"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[name:\"base\""
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp clear temp"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp temp here scout"
+    },
+    {
+      "action": "assert_message",
+      "contains": "temp waypoint 'scout'"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp clear temp"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared 1 Temp"
+    },
+    {
+      "action": "command",
       "cmd": "jm wp convert 800 -1600 minecraft:overworld"
     },
     {
@@ -38,15 +106,23 @@
     },
     {
       "action": "command",
-      "cmd": "jm wp share home"
+      "cmd": "jm wp share base"
     },
     {
       "action": "assert_message",
-      "contains": "[name:\"home\""
+      "contains": "[name:\"base\""
     },
     {
       "action": "command",
-      "cmd": "jm wp delete home"
+      "cmd": "jm admin show"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allow_waypoints="
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp delete base"
     },
     {
       "action": "assert_message",
@@ -56,6 +132,9 @@
   "forbidden_log_patterns": [
     "failed to load mod.*journeymap",
     "panicked at.*journeymap",
-    "Part is attached twice"
+    "Part is attached twice",
+    "journeymap.*recipes: invalid ingredient",
+    "journeymap.*invalid data file",
+    "using the missing texture for journeymap:"
   ]
 }

@@ -299,4 +299,61 @@ mod tests {
         let merged = merge_recipes(builtin_recipes(), vec![parsed]);
         assert_eq!(merged.len(), 24);
     }
+
+    #[test]
+    fn tier_ingredients_and_tooltip_match_upstream() {
+        let expected_ingredients = [
+            ("block_gen_stone", "minecraft:smooth_stone"),
+            ("block_gen_copper", "minecraft:copper_ingot"),
+            ("block_gen_iron", "minecraft:iron_ingot"),
+            ("block_gen_gold", "minecraft:gold_ingot"),
+            ("block_gen_emerald", "minecraft:emerald"),
+            ("block_gen_diamond", "minecraft:diamond"),
+            ("block_gen_netherite", "minecraft:netherite_ingot"),
+        ];
+        for (tier, (name, ing)) in TIERS.iter().zip(expected_ingredients) {
+            assert_eq!(tier.name, name);
+            assert_eq!(tier.ingredient, ing, "ingredient mismatch for {name}");
+            assert_eq!(format_rate_tooltip(tier.modifier), format!("Speed modifier: {}", tier.modifier));
+        }
+    }
+
+    #[test]
+    fn json_parser_ignores_nested_keys_and_rejects_invalid_inputs() {
+        let nested = r#"{
+            "type": "cobblegengalore:blockgen",
+            "left": { "Name": "minecraft:water", "Properties": { "speed": 999 } },
+            "right": { "Name": "minecraft:lava" },
+            "result": { "id": "minecraft:cobblestone" },
+            "speed": 3
+        }"#;
+        let parsed = parse_blockgen_recipe_json("pack:nested", nested).expect("valid nested");
+        assert_eq!(parsed.speed, 3.0);
+        assert_eq!(parsed.result_count, 1);
+
+        assert!(parse_blockgen_recipe_json("pack:bad_speed", r#"{"result":{"id":"minecraft:stone"},"speed":-2}"#).is_none());
+        assert!(parse_blockgen_recipe_json("pack:bad_id", r#"{"result":{"id":"BAD ID"}}"#).is_none());
+        assert!(parse_blockgen_recipe_json("pack:not_obj", r#"["array"]"#).is_none());
+    }
+
+    #[test]
+    fn tick_rate_arg_validation_and_buffer_edges() {
+        assert_eq!(parse_tick_rate_arg(0), Some(0));
+        assert_eq!(parse_tick_rate_arg(20), Some(20));
+        assert_eq!(parse_tick_rate_arg(MAX_TICK_RATE as i64), Some(MAX_TICK_RATE));
+        assert_eq!(parse_tick_rate_arg(-1), None);
+        assert_eq!(parse_tick_rate_arg((MAX_TICK_RATE + 1) as i64), None);
+
+        let mut buf = BufferState::default();
+        assert!(!buf.push("minecraft:snowball", 0, 16));
+        assert!(buf.push("minecraft:snowball", 20, 16));
+        assert_eq!(buf.count, 16);
+        assert!(!buf.has_room(16));
+        assert_eq!(buf.extract_for_hand(Some("minecraft:snowball"), 16, 16), ExtractOutcome::Nothing);
+        assert_eq!(
+            buf.extract_for_hand(Some("minecraft:snowball"), 10, 16),
+            ExtractOutcome::Moved { item: "minecraft:snowball".into(), moved: 6, new_hand_count: 16 }
+        );
+        assert_eq!(buf.count, 10);
+    }
 }

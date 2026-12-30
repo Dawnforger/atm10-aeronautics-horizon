@@ -3,9 +3,9 @@
   "pkg_id": "xycraft_core",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
+  "status": "approved",
   "parity_pct": 58,
-  "tests_summary": "11/11 logic tests + 5/5 FakeHost SDK tests + cargo-horizon-mod build/check passed (portable, 0 warnings)",
+  "tests_summary": "11/11 logic tests + 11/11 FakeHost SDK tests + cargo-horizon-mod build/check passed (portable, 0 warnings); texture_audit tex=100% ok=True; 0 declared blocks, 2 items (errored, errored_bucket) + 1 fluid",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_core.hmod",
   "gaps": [
@@ -14,6 +14,7 @@
     "ConnectedTextureModel/Handler runtime rendering hook (FaceSpritePicker) is not wired to blocks yet because xycraft_core ships no blocks of its own; exact Adjacency UV mapping math is ported in rules::Adjacency.",
     "NeoForge AttachmentType persistence, ModConfigSpec disk files, and custom NetworkHandler sync packets (CBPlayerColorSyncPacket, CBStageSyncPacket, CBRainShieldBlockPacket, SB* menu/ghost-slot packets) are represented via in-process mod state and commands rather than disk/network sync.",
     "Bundled jgrapht-core-1.4.0 / jgrapht-ext-1.4.0 Java libraries are replaced with a clean-room Rust PipeNetwork connected-component graph.",
-    "Optional third-party compat helpers (AE2, Chipped, Create, EnderIO, FramedBlocks, JEI, Mekanism, RS, RS2) are out of scope for standalone xycraft_core."
+    "Optional third-party compat helpers (AE2, Chipped, Create, EnderIO, FramedBlocks, JEI, Mekanism, RS, RS2) are out of scope for standalone xycraft_core.",
+    "Upstream `assets/minecraft/atlases/blocks.json` (xycraft_core:fxsprite CloudFX sources) is intentionally no longer layered from the jar; a clean-room blocks.json lists the errored fluid sprites. Dependent XyCraft mods use clean-room cloud_*.png + inset cubes instead of cloudfx."
   ]
 }

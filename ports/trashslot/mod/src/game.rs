@@ -33,18 +33,25 @@ pub fn snapshot_of(host: &dyn Host, stack: &ItemStack) -> Option<ItemSnapshot> {
 }
 
 /// Construct a Horizon `ItemStack` from a pure `ItemSnapshot`.
+#[allow(dead_code)]
 pub fn item_stack_from_snapshot(host: &dyn Host, snap: &ItemSnapshot) -> Option<ItemStack> {
     let ident = Identifier::parse_namespaced(&snap.id)?;
     let key = host.item_key(&ident)?;
     ItemStack::new(key, snap.count)
 }
 
-/// Load the player's persisted trash slot item from `player_persistent_data`.
-pub fn load_trash_item(host: &dyn ServerHost, player: PlayerRef) -> Option<ItemSnapshot> {
+/// Load the player's persisted trash slot `ItemStack` from `player_persistent_data`,
+/// preserving full component patches, damage, enchantments, nested contents, and
+/// Horizon provenance IDs (matching upstream `TrashHelper.getTrashItem`).
+pub fn load_trash_stack(host: &dyn ServerHost, player: PlayerRef) -> Option<ItemStack> {
     let data = player.persistent_data(host)?;
     let Tag::Compound(entry) = data.get(&rules::PERSISTENT_KEY.into())? else {
         return None;
     };
+    if let Some(stack) = ItemStack::from_saved_nbt(host, entry) {
+        return Some(stack);
+    }
+    // Backward-compatible fallback for legacy `{id, count}` entries.
     let id = match entry.get(&"id".into()) {
         Some(Tag::String(s)) => s.to_string_lossy(),
         _ => return None,
@@ -55,19 +62,33 @@ pub fn load_trash_item(host: &dyn ServerHost, player: PlayerRef) -> Option<ItemS
         Some(Tag::Byte(n)) if *n > 0 => *n as u32,
         _ => return None,
     };
-    ItemSnapshot::new(id, count)
+    let snap = ItemSnapshot::new(id, count)?;
+    item_stack_from_snapshot(host, &snap)
 }
 
-/// Save (or clear) the player's trash slot item in `player_persistent_data`.
-pub fn save_trash_item(host: &mut dyn ServerHost, player: PlayerRef, item: Option<&ItemSnapshot>) {
+/// Load the player's persisted trash slot item summary from `player_persistent_data`.
+pub fn load_trash_item(host: &dyn ServerHost, player: PlayerRef) -> Option<ItemSnapshot> {
+    let stack = load_trash_stack(host, player)?;
+    snapshot_of(host, &stack)
+}
+
+/// Save (or clear) the player's trash slot `ItemStack` in `player_persistent_data`,
+/// preserving full component patches and Horizon provenance IDs (matching upstream
+/// `TrashHelper.setTrashItem`).
+pub fn save_trash_stack(host: &mut dyn ServerHost, player: PlayerRef, stack: Option<&ItemStack>) {
     let mut data = player.persistent_data(host).unwrap_or_default();
     let k_root = rules::PERSISTENT_KEY.into();
-    match item {
-        Some(snap) if snap.count > 0 => {
-            let mut entry = Compound::new();
-            entry.insert("id".into(), Tag::String(snap.id.as_str().into()));
-            entry.insert("count".into(), Tag::Int(snap.count.min(i32::MAX as u32) as i32));
-            data.insert(k_root, Tag::Compound(entry));
+    match stack {
+        Some(st) if st.count() > 0 => {
+            if let Some(entry) = st.to_saved_nbt(host) {
+                data.insert(k_root, Tag::Compound(entry));
+            } else {
+                let mut entry = Compound::new();
+                let id = st.item().id(host);
+                entry.insert("id".into(), Tag::String(id.as_str().into()));
+                entry.insert("count".into(), Tag::Int(st.count().min(i32::MAX as u32) as i32));
+                data.insert(k_root, Tag::Compound(entry));
+            }
         }
         _ => {
             data.remove(&k_root);

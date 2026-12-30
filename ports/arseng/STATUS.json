@@ -3,9 +3,9 @@
   "pkg_id": "arseng",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 65,
-  "tests_summary": "logic: 10/10 passed; FakeHost SDK: 4/4 passed; cargo-horizon-mod build+check: OK (libarseng.so + 71,731 B arseng.hmod, portable)",
+  "status": "approved",
+  "parity_pct": 72,
+  "tests_summary": "10/10 logic, 6/6 FakeHost, 52/52 headless (7.7s, 0 log errors; 2/2 loot give mine dropped 1, 1 jars status live), visual_block_check PASS (2/2 crisp ME Source Jar + Source Converter, 0 warnings), texture_audit 100% (2/2 blks, 16/16 itms, 0 ARR leaks), LGPLv3.0 NOTICE bundled, dist/arseng.hmod 72,557 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/arseng.hmod",
   "gaps": [
@@ -13,9 +13,10 @@
     "Cross-mod Ars Nouveau integration (ISourceCap capability, live EntityProjectileSpell redirection for Spell P2P, 3 ars_nouveau:enchanting_apparatus handlers) awaits the Horizon ars_nouveau port.",
     "3 data/ars_nouveau/tags/ files (golem budding/cluster/shard) are intentionally omitted from arseng.hmod because Horizon forbids two mods from owning the ars_nouveau namespace.",
     "3 Java mixins (EffectNameMixin, ScribesTileMixin, WixieCauldronTileMixin) have no Horizon equivalent without target AE2/Ars Nouveau internals.",
-    "Extracted models for me_source_jar, source_drive_cell, cable_source_acceptor, P2P tunnels, and cell LED overlays reference ars_nouveau:* and ae2:* textures/parents; standalone visuals need those asset packs at runtime.",
-    "MESourceJarBlockEntityRenderer animated source-fill level rendering is not yet ported (visual_fill is tracked server-side 0..=10,000).",
-    "12 vanilla crafting_shapeless recipes reference ae2:* ingredients; survival crafting requires the ae2 port.",
-    "Live headless test awaits the orchestrator's wave-level horizon-launcher native-build."
+    "10 AE2-dependent crafting_shapeless recipes and 10 recipe advancements are gated in generated src/optional_data.rs via Hooks::data_pack_files (emitted only when `ae2` is registered in `Hooks::register`) so standalone Horizon logs zero `invalid data file` errors; survival crafting of cells awaits the ae2 port.",
+    "Cell disassembly safely refuses to consume the cell when external mod items (ae2:cell_component_*, ae2:chest, ae2:energy_cell) are absent from the registry.",
+    "MESourceJarBlockEntityRenderer animated source-fill level rendering is not yet ported (visual_fill is tracked server-side 0..=10,000; comparator signal 0..=15 is computed via jar_comparator_output).",
+    "Standalone models for me_source_jar glass chamber, portable source cells, cable_source_acceptor, and P2P tunnels use clean arseng:* fallback assets (extracted arseng:block/me_source_jar base, source_acceptor, source_storage_cell_*, and p2p_tunnel_* textures preserved); unreferenced AE2 drive/part models under models/block/drive/ and models/part/ remain for AE2 compatibility.",
+    "Expanded headless_spec.json (y=100 block placement, loot give mine + clear 0 assertions, config round-trips, strict forbidden patterns) awaits @verifier wave_verify.py + visual_block_check.py (2 declared blocks)."
   ]
 }

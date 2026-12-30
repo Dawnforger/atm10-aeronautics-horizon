@@ -1,6 +1,6 @@
 {
   "mod_id": "cookingforblockheads",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e72be859c623/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -43,40 +43,260 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Crafted 1x Bread.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Recipes (18): Cake, Rabbit Stew, Cooked Porkchop, Pumpkin Pie, Steak, Beetroot Soup, Cooked Chicken, Cooked Mutton, Cooked Salmon, Golden Carrot\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Crafted 1x Bread' matched=True seen=['Crafted 1x Bread.', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+      "detail": "needle='Cake' matched=True seen=['Recipes (18): Cake, Rabbit Stew, Cooked Porkchop, Pumpkin Pie, Steak, Beetroot Soup, Cooked Chicken, Cooked Mutton, Cooked Salmon, Golden Carrot', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Favorited Cake.\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 69, 2\"],\"ok\":true}"
+      "detail": "needle='Favorited Cake' matched=True seen=['Recipes (18): Cake, Rabbit Stew, Cooked Porkchop, Pumpkin Pie, Steak, Beetroot Soup, Cooked Chicken, Cooked Mutton, Cooked Salmon, Golden Carrot', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Favorites (1): minecraft:cake\"],\"ok\":true}"
     },
     {
-      "step": "11:command",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Kitchen: 3 blocks | providers=1 processors=1 slots=20 | sink=true milk=false oven=true toaster=false double_fridge=false\"],\"ok\":true}"
+      "detail": "needle='minecraft:cake' matched=True seen=['Recipes (18): Cake, Rabbit Stew, Cooked Porkchop, Pumpkin Pie, Steak, Beetroot Soup, Cooked Chicken, Cooked Mutton, Cooked Salmon, Golden Carrot', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
     },
     {
-      "step": "12:assert_message",
+      "step": "12:command",
       "ok": true,
-      "detail": "needle='Kitchen:' matched=True seen=['Crafted 1x Bread.', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+      "detail": "{\"chat\":[\"Crafted 1x Bread.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Crafted 1x Bread' matched=True seen=['Recipes (18): Cake, Rabbit Stew, Cooked Porkchop, Pumpkin Pie, Steak, Beetroot Soup, Cooked Chicken, Cooked Mutton, Cooked Salmon, Golden Carrot', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tracked milk jars: 0 (0 mB total)\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Tracked milk jars:' matched=True seen=['Recipes (18): Cake, Rabbit Stew, Cooked Porkchop, Pumpkin Pie, Steak, Beetroot Soup, Cooked Chicken, Cooked Mutton, Cooked Salmon, Golden Carrot', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tracked ovens: 0 (0 burning)\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Tracked ovens:' matched=True seen=['Recipes (18): Cake, Rabbit Stew, Cooked Porkchop, Pumpkin Pie, Steak, Beetroot Soup, Cooked Chicken, Cooked Mutton, Cooked Salmon, Golden Carrot', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Teleported Player93151 to 1.500000, 100.000000, 1.500000\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Kitchen: 15 blocks | providers=10 processors=2 slots=141 | sink=true milk=true oven=true toaster=true double_fridge=false\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='Kitchen: 15 blocks' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Tracked ovens: 0 (0 burning)', 'Tracked milk jars: 0 (0 mB total)']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.sink] from loot table cookingforblockheads:blocks/sink\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='sink' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Tracked ovens: 0 (0 burning)']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.cooking_table] from loot table cookingforblockheads:blocks/cooking_table\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='cooking_table' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.white_oven] from loot table cookingforblockheads:blocks/white_oven\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='white_oven' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.red_fridge] from loot table cookingforblockheads:blocks/red_fridge\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='red_fridge' matched=True seen=['Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0']"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.white_kitchen_floor] from loot table cookingforblockheads:blocks/white_kitchen_floor\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_message",
+      "ok": true,
+      "detail": "needle='white_kitchen_floor' matched=True seen=['Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0']"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.toaster] from loot table cookingforblockheads:blocks/toaster\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_message",
+      "ok": true,
+      "detail": "needle='toaster' matched=True seen=['Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0']"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.milk_jar] from loot table cookingforblockheads:blocks/milk_jar\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_message",
+      "ok": true,
+      "detail": "needle='milk_jar' matched=True seen=['Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0']"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.cow_jar] from loot table cookingforblockheads:blocks/cow_jar\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_message",
+      "ok": true,
+      "detail": "needle='cow_jar' matched=True seen=['Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0']"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.fruit_basket] from loot table cookingforblockheads:blocks/fruit_basket\"],\"ok\":true}"
+    },
+    {
+      "step": "54:assert_message",
+      "ok": true,
+      "detail": "needle='fruit_basket' matched=True seen=['Changed the block at 10, 100, 0', 'Changed the block at 9, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0']"
+    },
+    {
+      "step": "55:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.cookingforblockheads.cutting_board] from loot table cookingforblockheads:blocks/cutting_board\"],\"ok\":true}"
+    },
+    {
+      "step": "56:assert_message",
+      "ok": true,
+      "detail": "needle='cutting_board' matched=True seen=['Changed the block at 11, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 9, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/4f124830a5166d85\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 13.65s\nload pack tables: 13.93s\nload items: 14.38s\nHorizon: resources loaded in 14.5s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-cookingforblockheads-935597-54630.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=76d226 defaults=c7dad7 recipes=db7c31\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 833.028155ms\nHorizon: live features ready in 1.010941169s\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=b2c6cd defaults=ccc3c5 recipes=0a6450\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
-  "elapsed_s": 20.29
+  "log_tail": "Horizon: missing block model cookingforblockheads:block/pink_oven_active: assets/cookingforblockheads/models/block/pink_oven_active.json\nHorizon: missing block model cookingforblockheads:block/pink_oven: assets/cookingforblockheads/models/block/pink_oven.json\nHorizon: missing block model cookingforblockheads:block/orange_oven_active: assets/cookingforblockheads/models/block/orange_oven_active.json\nHorizon: missing block model cookingforblockheads:block/orange_oven: assets/cookingforblockheads/models/block/orange_oven.json\nHorizon: missing block model cookingforblockheads:block/magenta_oven_active: assets/cookingforblockheads/models/block/magenta_oven_active.json\nHorizon: missing block model cookingforblockheads:block/magenta_oven: assets/cookingforblockheads/models/block/magenta_oven.json\nHorizon: missing block model cookingforblockheads:block/lime_oven_active: assets/cookingforblockheads/models/block/lime_oven_active.json\nHorizon: missing block model cookingforblockheads:block/lime_oven: assets/cookingforblockheads/models/block/lime_oven.json\nHorizon: missing block model cookingforblockheads:block/light_gray_oven_active: assets/cookingforblockheads/models/block/light_gray_oven_active.json\nHorizon: missing block model cookingforblockheads:block/light_gray_oven: assets/cookingforblockheads/models/block/light_gray_oven.json\nHorizon: missing block model cookingforblockheads:block/light_blue_oven_active: assets/cookingforblockheads/models/block/light_blue_oven_active.json\nHorizon: missing block model cookingforblockheads:block/light_blue_oven: assets/cookingforblockheads/models/block/light_blue_oven.json\nHorizon: missing block model cookingforblockheads:block/green_oven_active: assets/cookingforblockheads/models/block/green_oven_active.json\nHorizon: missing block model cookingforblockheads:block/green_oven: assets/cookingforblockheads/models/block/green_oven.json\nHorizon: missing block model cookingforblockheads:block/gray_oven_active: assets/cookingforblockheads/models/block/gray_oven_active.json\nHorizon: missing block model cookingforblockheads:block/gray_oven: assets/cookingforblockheads/models/block/gray_oven.json\nHorizon: missing block model cookingforblockheads:block/cyan_oven_active: assets/cookingforblockheads/models/block/cyan_oven_active.json\nHorizon: missing block model cookingforblockheads:block/cyan_oven: assets/cookingforblockheads/models/block/cyan_oven.json\nHorizon: missing block model cookingforblockheads:block/brown_oven_active: assets/cookingforblockheads/models/block/brown_oven_active.json\nHorizon: missing block model cookingforblockheads:block/brown_oven: assets/cookingforblockheads/models/block/brown_oven.json\nHorizon: missing block model cookingforblockheads:block/blue_oven_active: assets/cookingforblockheads/models/block/blue_oven_active.json\nHorizon: missing block model cookingforblockheads:block/blue_oven: assets/cookingforblockheads/models/block/blue_oven.json\nHorizon: missing block model cookingforblockheads:block/black_oven_active: assets/cookingforblockheads/models/block/black_oven_active.json\nHorizon: missing block model cookingforblockheads:block/black_oven: assets/cookingforblockheads/models/block/black_oven.json\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.43s\nload pack tables: 2.52s\nload items: 2.67s\nHorizon: resources loaded in 2.7s; 39908 block states, 1832 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-cookingforblockheads-382208-32793.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=9ac777 features=7268f7 packs=e926a4 resources=c54fbf defaults=bccf6a recipes=8dc4fa\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 771.960551ms\nHorizon: live features ready in 823.169218ms\nHorizon: network recipes key: mods=cc6343 features=4e84f9 packs=613efb resources=140068 defaults=1338e3 recipes=fe707b\nHorizon: the network recipes are built (326 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.94
 }

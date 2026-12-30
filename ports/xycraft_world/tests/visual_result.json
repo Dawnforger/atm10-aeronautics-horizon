@@ -1,0 +1,133 @@
+{
+  "port_id": "xycraft_world",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-73206615c70a/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "xycraft_world:xychorium_ore_stone_blue",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:xychorium_ore_stone_green",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:xychorium_ore_stone_red",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:xychorium_storage_blue",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:xychorium_storage_green",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:aurey_block_matte_pink",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:rgb_glass_white",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'xycraft_world:rgb_glass_white'\",\"...ck 0 80 2 xycraft_world:rgb_glass_white<--[HERE]\"],\"ok"
+    },
+    {
+      "block": "xycraft_world:cube_lamp_white",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'xycraft_world:cube_lamp_white'\",\"...ck 2 80 2 xycraft_world:cube_lamp_white<--[HERE]\"],\"ok"
+    },
+    {
+      "block": "xycraft_world:aluminum_storage",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:xychorium_bricks_blue",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'xycraft_world:xychorium_bricks_blue'\",\"...ck 6 80 2 xycraft_world:xychorium_bricks_blue<--"
+    },
+    {
+      "block": "xycraft_world:kivi",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_world:aluminum_bricks",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/xycraft_world_blocks.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: using the missing texture for xycraft_core:block/cloudfx: assets/xycraft_core/textures/block/cloudfx.png",
+    "Horizon: using the missing texture for xycraft_core:block/cloudfx_translucent: assets/xycraft_core/textures/block/cloudfx_translucent.png"
+  ],
+  "error": null
+}

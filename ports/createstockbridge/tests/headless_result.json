@@ -1,6 +1,6 @@
 {
   "mod_id": "createstockbridge",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-2e00d9d4736c/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":15,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,50 +23,130 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Create Stock Bridge: 1 bridge(s) registered, 0 active frequency(s), tick=22\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "4:assert_message",
+      "step": "4:command",
       "ok": true,
-      "detail": "needle='Create Stock Bridge:' matched=True seen=['Create Stock Bridge: 1 bridge(s) registered, 0 active frequency(s), tick=22', 'Create Stock Bridge: 1 bridge(s) registered, 0 active frequency(s), tick=22', 'Changed the block at 0, 65, 0', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Set AE Stock Bridge address at 0,65,0 to 'frogport_test'.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
     },
     {
-      "step": "6:assert_message",
+      "step": "6:command",
       "ok": true,
-      "detail": "needle='frogport_test' matched=True seen=[\"Set AE Stock Bridge address at 0,65,0 to 'frogport_test'.\", 'Create Stock Bridge: 1 bridge(s) registered, 0 active frequency(s), tick=22', 'Changed the block at 0, 65, 0', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+      "detail": "{\"chat\":[\"Dropped 1 [AE Stock Bridge] from loot table createstockbridge:blocks/ae_bridge\"],\"ok\":true}"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Bound AE Stock Bridge at 0,65,0 to frequency b866831e-11b4-7f1d-239e-e214806845c9.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
     },
     {
       "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='Bound AE Stock Bridge' matched=True seen=[\"Set AE Stock Bridge address at 0,65,0 to 'frogport_test'.\", 'Create Stock Bridge: 1 bridge(s) registered, 0 active frequency(s), tick=22', 'Changed the block at 0, 65, 0', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+      "detail": "needle='Found 1' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Queued virtual pattern request for 16x minecraft:iron_ingot at 0,65,0.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Create Stock Bridge: 2 bridge(s) registered, 0 active frequency(s), tick=16\"],\"ok\":true}"
     },
     {
       "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='Queued virtual pattern request' matched=True seen=[\"Set AE Stock Bridge address at 0,65,0 to 'frogport_test'.\", 'Create Stock Bridge: 1 bridge(s) registered, 0 active frequency(s), tick=22', 'Changed the block at 0, 65, 0', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+      "detail": "needle='Create Stock Bridge:' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set AE Stock Bridge address at 0,100,0 to 'frogport_test'.\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='frogport_test' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set AE Stock Bridge priority at 0,100,0 to 250.\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='to 250' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Bound AE Stock Bridge at 0,100,0 to frequency 13ac40d0-d9b4-7e84-bf38-6c7e5a75a54c.\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Bound AE Stock Bridge' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added 64x minecraft:iron_ingot to bridge stock buffer at 2,100,0.\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Added 64x minecraft:iron_ingot' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Queued virtual pattern request for 16x minecraft:iron_ingot at 0,100,0.\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Queued virtual pattern request' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AE Stock Bridge @ 0,100,0] addr=frogport_test prio=250 freq=13ac40d0-d9b4-7e84-bf38-6c7e5a75a54c redstone=0 packager=on online=yes stock=0 req=16 patterns=0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='[AE Stock Bridge @ 0,100,0]' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AE Stock Bridge @ 0,100,0] no remote patterns available.\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='[AE Stock Bridge @ 0,100,0]' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Active frequencies (1): 13ac40d0-d9b4-7e84-bf38-6c7e5a75a54c\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Active frequencies' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Request Pattern] to Player93151', 'Gave 1 [AE Stock Bridge] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 6.93
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/375f53864372d781\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4719 images in 4528 places (191 repeats share one)\nHorizon: block sprites: 1326 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.46s\nload pack tables: 2.56s\nload items: 2.71s\nHorizon: resources loaded in 2.8s; 37841 block states, 1700 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-createstockbridge-233939-85520.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6d4370 features=4700ef packs=3309ed resources=ad52f5 defaults=a14bd1 recipes=0e6102\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 294.431834ms\nHorizon: live features ready in 333.306674ms\nHorizon: network recipes key: mods=628426 features=afed3e packs=67adcc resources=c7a756 defaults=bacf22 recipes=40f68e\nHorizon: the network recipes are built (4 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.08
 }

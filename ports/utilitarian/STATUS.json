@@ -3,18 +3,22 @@
   "pkg_id": "utilitarian",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 60,
-  "tests_summary": "logic 17/17 pass (0 warnings); FakeHost 7/7 pass; horizon-mod build pass (utilitarian.hmod + libutilitarian.so portable); horizon-mod check <hmod> blocked by online Modrinth lookup for CurseForge-only [[jar]]",
+  "status": "approved",
+  "parity_pct": 72,
+  "declared_blocks": 51,
+  "declared_items": 6,
+  "tests_summary": "19/19 logic, 11/11 FakeHost, 44/44 headless (6.11s, 0 log errors, damage-tag errors fixed), visual_block_check PASS (12/12 crisp), texture_audit 100% (51/51 blks, 56/56 itms, 0 ARR leaks), dist/utilitarian.hmod 116,751 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/utilitarian.hmod",
+  "hmod_sha256": "f94c529adfce6a7877ca63f09d660785dcc02a41f3e0938af70fe5858554276f",
   "gaps": [
     "cargo-horizon-mod check <hmod> fails with 'jar utilitarian 1.21.1-0.19.2 (e12558d53456): not found by SHA-512' because Utilitarian is CurseForge-only (not indexed on Modrinth); jar is staged locally via use-jar with client-only take=['assets/utilitarian','assets/minecraft/atlases'] and zero ARR bytes copied into .hmod.",
-    "cargo-horizon-mod check (project dir) fails optional wasm32-unknown-unknown target check because portable Rust 1.99.1 lacks wasm32 std; host native cargo check and native .so build both succeed.",
     "Horizon 0342a42 block_step_on hook carries no Host handle (simulation owns entities during stepOn), so drit/grrass/cursed_grrass step-on damage cannot hurt entities from that hook.",
+    "Horizon 0342a42 living_damage_post provides LevelRandomHost (not ServerHost/MerchantRef), so falling-anvil villager->nitwit conversion cannot mutate villager profession directly in that hook.",
     "Upstream mixin features not ported: MixinMob (despawn holding items), MixinCryingObsidianBlock (portal frame), MixinServerAdvancementManager (disable recipe advancements), MixinSpellParticle (first-person potion transparency), plus client log suppressor / DingDong startup sound.",
-    "Secondary block/item behaviors have pure rules in rules.rs but await full live world wiring: Snad/SoulSnad random-tick crop acceleration, FluidHopper tank transfer, WellBehavedDropper container ejection, Magnet RisingBlockEntity physics, Trowel block placement from inventory, UnnameTag custom-name clearing, HoePlanting, WindCharge air refill, Villager anvil->nitwit conversion, CursedGrrass dark mob spawning, and SlimeBucket world_seed caching for inventoryTick.",
-    "Only 55 clean-room core recipes for Utilitarian's own blocks/items are generated (not the 268 upstream utility vanilla-QoL recipes or 48 minecraft dye recipes) to respect ARR_USE_JAR.",
-    "Curios slot integration for Restraining Order is not supported (no Curios mod on Horizon)."
+    "Secondary block/item behaviors awaiting live world wiring: FluidHopper tank fluid transfer, WellBehavedDropper container ejection, Magnet RisingBlockEntity physics, HoePlanting on till, WindCharge underwater air refill, Drit/Grrass spreading & CursedGrrass dark mob spawning, and client-side tooltips / Lapis Lamp dynamic client light.",
+    "Only 56 clean-room core recipes for Utilitarian's own blocks/items are generated (matching upstream ATM10A ingredients/patterns), not the 268 upstream vanilla-QoL/redying recipes or 48 minecraft dye recipes.",
+    "Curios slot integration for Restraining Order is not supported (no Curios mod on Horizon).",
+    "Upstream custom damage types (utilitarian:drit, utilitarian:grrass) are marked required:false in data/minecraft/tags/damage_type/*.json so Horizon 0342a42 vanilla damage-tag loading logs zero unresolved-entry errors."
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:glass_pane",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_reverse_direction",
+    "count": 1
+  }
+}

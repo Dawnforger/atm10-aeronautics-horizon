@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:dim_cyan_luminax_pressure_plate"
+        "recipes": "luminax:dim_cyan_luminax_pressure_plate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

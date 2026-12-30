@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "apotheosis:item/gem_cutting_table"
+    "model": "apotheosis:block/gem_cutting_table"
   }
 }

@@ -244,6 +244,7 @@ mod tests {
             &std::collections::BTreeSet::new(),
             &std::collections::BTreeSet::new(),
             |_| Vec::new(),
+            |_| Vec::new(),
         );
         assert!(unify_msg.contains("emitted=0"), "got: {unify_msg}");
         assert!(unify_msg.contains("scanned=0"), "got: {unify_msg}");
@@ -338,8 +339,11 @@ mod tests {
         .map(str::to_owned)
         .collect();
 
-        let summary = game::run_unification_from_source(&mod_inst.state, &loaded, &types, |rtype| {
-            match rtype {
+        let summary = game::run_unification_from_source(
+            &mod_inst.state,
+            &loaded,
+            &types,
+            |rtype| match rtype {
                 "ars_nouveau:crush" => vec![(
                     "ars_nouveau:crush/cobble".to_owned(),
                     json!({"input": {"item": "minecraft:cobblestone"}}),
@@ -391,8 +395,9 @@ mod tests {
                     }),
                 )],
                 _ => Vec::new(),
-            }
-        });
+            },
+            |_| Vec::new(),
+        );
 
         assert!(summary.contains("emitted=3"), "got: {summary}");
         assert!(summary.contains("crush=1, cut=1, press=1"), "got: {summary}");
@@ -524,5 +529,184 @@ mod tests {
         }));
         assert_eq!(existing, vec!["minecraft:oak_log", "minecraft:spruce_log"]);
         assert_eq!(UnificationKind::Cut.unified_recipe_id("farmersdelight:cutting/oak_log"), "ars_unification:cut/farmersdelight/cutting/oak_log");
+    }
+
+    #[test]
+    fn tag_expansion_and_id_commands_and_new_bytecode_checks() {
+        use std::collections::BTreeSet;
+        let mod_inst = ArsUnification::default();
+
+        // New config/mechanical/exceptions clear commands.
+        let cfg_msg = run_cmd(&mod_inst, &["ars_unification", "config"], vec![]);
+        assert!(cfg_msg.contains("id_mechanical=true"), "got: {cfg_msg}");
+        assert!(cfg_msg.contains("ae2_presses=8"), "got: {cfg_msg}");
+
+        let mech_msg = run_cmd(
+            &mod_inst,
+            &["ars_unification", "mechanical"],
+            vec![CommandArgument::new(
+                "enabled".to_owned(),
+                CommandArgumentValue::Boolean(false),
+            )],
+        );
+        assert!(mech_msg.contains("recipe_type=integrateddynamics:squeezer"), "got: {mech_msg}");
+
+        let _ = run_cmd(
+            &mod_inst,
+            &["ars_unification", "exclude"],
+            vec![CommandArgument::new(
+                "pattern".to_owned(),
+                CommandArgumentValue::String("mekanism:crushing/test".to_owned()),
+            )],
+        );
+        let cleared = run_cmd(&mod_inst, &["ars_unification", "exceptions", "clear"], vec![]);
+        assert!(cleared.contains("cleared 1 exceptions"), "got: {cleared}");
+
+        // Live #tag expansion in run_unification_from_source + existing-input dedup via tags.
+        let loaded: BTreeSet<String> = ["mekanism", "farmersdelight", "immersiveengineering"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect();
+        let types: BTreeSet<String> = [
+            "ars_nouveau:crush",
+            "mekanism:crushing",
+            "farmersdelight:cutting",
+            "immersiveengineering:sawmill",
+        ]
+        .into_iter()
+        .map(str::to_owned)
+        .collect();
+
+        let summary = game::run_unification_from_source(
+            &mod_inst.state,
+            &loaded,
+            &types,
+            |rtype| match rtype {
+                "ars_nouveau:crush" => vec![(
+                    "ars_nouveau:crush/existing_tag".to_owned(),
+                    json!({"input": "#c:stones"}),
+                )],
+                "mekanism:crushing" => vec![(
+                    "mekanism:crushing/ingots".to_owned(),
+                    json!({
+                        "input": {"tag": "c:ingots/test"},
+                        "output": {"id": "mekanism:dust_test", "count": 1}
+                    }),
+                ), (
+                    "mekanism:crushing/stone_dup".to_owned(),
+                    json!({
+                        "input": {"item": "minecraft:stone"},
+                        "output": {"id": "minecraft:gravel", "count": 1}
+                    }),
+                )],
+                "farmersdelight:cutting" => vec![
+                    // Multi-ingredient FD cutting recipe must be rejected (bytecode line 822).
+                    (
+                        "farmersdelight:cutting/invalid_two".to_owned(),
+                        json!({
+                            "ingredients": [{"item": "minecraft:oak_log"}, {"item": "minecraft:stick"}],
+                            "result": [{"item": {"id": "minecraft:oak_planks", "count": 4}}]
+                        }),
+                    ),
+                ],
+                "immersiveengineering:sawmill" => vec![(
+                    "immersiveengineering:sawmill/oak_log".to_owned(),
+                    json!({
+                        "input": {"tag": "minecraft:oak_logs"},
+                        "result": {"id": "minecraft:oak_planks", "count": 6},
+                        "secondaries": [{"output": {"id": "immersiveengineering:dust_wood", "count": 1}, "chance": 0.5}],
+                        "strippingSecondaries": [{"id": "minecraft:oak_bark", "count": 1}]
+                    }),
+                )],
+                _ => Vec::new(),
+            },
+            |tag| match tag {
+                "c:stones" => vec!["minecraft:stone".to_owned()],
+                "c:ingots/test" => vec!["mekanism:ingot_test".to_owned()],
+                "minecraft:oak_logs" => vec!["minecraft:oak_log".to_owned()],
+                _ => Vec::new(),
+            },
+        );
+        assert!(summary.contains("emitted=2"), "got: {summary}");
+        assert!(summary.contains("crush=1, cut=1, press=0"), "got: {summary}");
+        assert!(summary.contains("skipped_dup=1"), "got: {summary}");
+
+        // Verify CommandArgumentValue::Id works for both lookup and simulate.
+        let id = Identifier::parse("mekanism:ingot_test").unwrap();
+        let lookup_id = run_cmd(
+            &mod_inst,
+            &["ars_unification", "lookup"],
+            vec![
+                CommandArgument::new("kind".to_owned(), CommandArgumentValue::String("crush".to_owned())),
+                CommandArgument::new("item".to_owned(), CommandArgumentValue::Id(id.clone())),
+            ],
+        );
+        assert!(lookup_id.contains("hit -> ars_unification:crush/mekanism/crushing/ingots"), "got: {lookup_id}");
+
+        let sim_msg = run_cmd(
+            &mod_inst,
+            &["ars_unification", "simulate"],
+            vec![
+                CommandArgument::new("kind".to_owned(), CommandArgumentValue::String("crush".to_owned())),
+                CommandArgument::new("item".to_owned(), CommandArgumentValue::Id(id)),
+                CommandArgument::new("count".to_owned(), CommandArgumentValue::Integer(3)),
+            ],
+        );
+        assert!(sim_msg.contains("consumed=3"), "got: {sim_msg}");
+        assert!(sim_msg.contains("mekanism:dust_testx3"), "got: {sim_msg}");
+
+        // IE sawmill parsed strippingSecondaries as a third output.
+        let guard = mod_inst.state.lock().unwrap();
+        let ie = guard
+            .unified_recipes
+            .iter()
+            .find(|r| r.processor == ProcessorKind::ImmersiveEngineeringSawmill)
+            .expect("expected IE sawmill recipe");
+        assert_eq!(ie.outputs.len(), 3);
+        assert_eq!(ie.outputs[2].item_id, "minecraft:oak_bark");
+    }
+
+    #[test]
+    fn parser_rejects_multi_ingredient_fd_and_ae2_bottom_press() {
+        let fd_two = parser::parse_source_recipe(
+            ProcessorKind::FarmersDelightCuttingBoard,
+            "farmersdelight:cutting/bad",
+            &json!({
+                "ingredients": [{"item": "minecraft:a"}, {"item": "minecraft:b"}],
+                "result": [{"item": {"id": "minecraft:c", "count": 1}}]
+            }),
+        );
+        assert!(fd_two.is_none());
+
+        let ae2_bottom = parser::parse_source_recipe(
+            ProcessorKind::Ae2InscriberCircuitPrinting,
+            "ae2:inscriber/bad_bottom",
+            &json!({
+                "mode": "inscribe",
+                "ingredients": {
+                    "top": {"item": "ae2:logic_processor_press"},
+                    "middle": {"item": "minecraft:gold_ingot"},
+                    "bottom": {"item": "minecraft:redstone"}
+                },
+                "result": {"id": "ae2:printed_logic_processor", "count": 1}
+            }),
+        )
+        .unwrap();
+        assert!(!rules::source_recipe_allowed(&rules::Config::default(), &ae2_bottom));
+
+        // AE2 crush allows non-inscribe mode when top & bottom are empty (matches bytecode).
+        let ae2_crush_press_mode = parser::parse_source_recipe(
+            ProcessorKind::Ae2InscriberCrush,
+            "ae2:inscriber/crush_mode",
+            &json!({
+                "mode": "press",
+                "ingredients": {
+                    "middle": {"item": "ae2:fluix_crystal"}
+                },
+                "result": {"id": "ae2:fluix_dust", "count": 1}
+            }),
+        )
+        .unwrap();
+        assert!(rules::source_recipe_allowed(&rules::Config::default(), &ae2_crush_press_mode));
     }
 }

@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "allthetweaks",
   "key": {
-    "s": "#c:nether_stars"
+    "s": "minecraft:nether_star"
   },
   "pattern": [
     "sss",

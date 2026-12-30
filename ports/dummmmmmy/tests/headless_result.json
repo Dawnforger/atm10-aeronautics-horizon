@@ -1,49 +1,49 @@
 {
   "mod_id": "dummmmmmy",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-41bac641073e/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
-  "ok": true,
+  "ok": false,
   "steps": [
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":9,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[],\"ok\":true}"
+      "detail": "{\"chat\":[\"Teleported Player93151 to 0.500000, 100.000000, 0.500000\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "1:command",
       "ok": true,
-      "detail": "needle='[dummmmmmy] Tracked dummies:' matched=True seen=['[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0']"
+      "detail": "{\"chat\":[\"Successfully filled 25 block(s)\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 99, 0\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
-      "ok": true,
-      "detail": "needle='[dummmmmmy] Updated dps_mode = static' matched=True seen=['[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', '[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0']"
-    },
-    {
-      "step": "4:command",
+      "step": "3:command",
       "ok": true,
       "detail": "{\"chat\":[],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='dps_mode=static' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', '[dummmmmmy] dps_mode=static damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', '[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0']"
+      "detail": "needle='[dummmmmmy] Tracked dummies:' matched=True seen=['Changed the block at 0, 99, 0', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
     },
     {
-      "step": "6:command",
+      "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Target Dummy] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "6:assert_message",
+      "ok": true,
+      "detail": "needle='[dummmmmmy] Updated dps_mode = static' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
     },
     {
       "step": "7:command",
@@ -53,7 +53,7 @@
     {
       "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='[dummmmmmy] Spawned target dummy #' matched=True seen=['[dummmmmmy] Spawned target dummy #3 at 0.5, 69.0, 0.5', 'Gave 1 [Target Dummy] to Player93151', '[dummmmmmy] dps_mode=static damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', '[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0']"
+      "detail": "needle='mobs_whitelist = minecraft:creeper,minecraft:skeleton' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
     },
     {
       "step": "9:command",
@@ -63,7 +63,7 @@
     {
       "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='hp=250/250' matched=True seen=['[dummmmmmy] Spawned target dummy #3 at 0.5, 69.0, 0.5', 'Gave 1 [Target Dummy] to Player93151', '[dummmmmmy] dps_mode=static damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', '[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0']"
+      "detail": "needle='dps_mode=static' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
     },
     {
       "step": "11:command",
@@ -73,20 +73,166 @@
     {
       "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='[dummmmmmy] Reset 1 target dummy(ies)' matched=True seen=['[dummmmmmy] Spawned target dummy #3 at 0.5, 69.0, 0.5', 'Gave 1 [Target Dummy] to Player93151', '[dummmmmmy] dps_mode=static damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', '[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0']"
+      "detail": "needle='disable_equipment_damage = true' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
     },
     {
       "step": "13:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Target Dummy] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
       "detail": "{\"chat\":[],\"ok\":true}"
     },
     {
-      "step": "14:assert_message",
+      "step": "15:assert_message",
       "ok": true,
-      "detail": "needle='[dummmmmmy] Cleared 1 target dummy(ies)' matched=True seen=['[dummmmmmy] Spawned target dummy #3 at 0.5, 69.0, 0.5', 'Gave 1 [Target Dummy] to Player93151', '[dummmmmmy] dps_mode=static damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', '[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0']"
+      "detail": "needle='[dummmmmmy] Spawned target dummy #' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='hp=250/250' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='[dummmmmmy] Reset 1 target dummy(ies)' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='[dummmmmmy] Cleared 1 target dummy(ies)' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='HP must be between 1 and 9999' matched=True seen=['[dummmmmmy] Updated dps_mode = static', '[dummmmmmy] Tracked dummies: 0 | dps_mode=dynamic damage_mode=none healing_mode=none crit_mode=color_and_multiplier crit_bold=false show_hearts=false scarecrow=true scare_radius=12 whitelist=none blacklist=none decoy=false boss_health=200 boss_color=yellow disable_equipment_damage=true xp_per_damage=0', 'Changed the block at 0, 99, 0', 'Successfully filled 25 block(s)', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000']"
     }
   ],
-  "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null",
-  "elapsed_s": 9.17
+  "log_errors": [
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/absorption_from_awkward.json skipped: recipe data/apothic_attributes/recipe/absorption_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/extra_long_flying_from_long_flying.json skipped: recipe data/apothic_attributes/recipe/extra_long_flying_from_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/fatigue_from_haste.json skipped: recipe data/apothic_attributes/recipe/fatigue_from_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/flying_from_levitation.json skipped: recipe data/apothic_attributes/recipe/flying_from_levitation.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/grievous_from_vitality.json skipped: recipe data/apothic_attributes/recipe/grievous_from_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/haste_from_awkward.json skipped: recipe data/apothic_attributes/recipe/haste_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/knowledge_from_awkward.json skipped: recipe data/apothic_attributes/recipe/knowledge_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/levitation_from_slow_falling.json skipped: recipe data/apothic_attributes/recipe/levitation_from_slow_falling.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_absorption.json skipped: recipe data/apothic_attributes/recipe/lingering_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_extra_long_flying.json skipped: recipe data/apothic_attributes/recipe/lingering_extra_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_fatigue.json skipped: recipe data/apothic_attributes/recipe/lingering_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_flying.json skipped: recipe data/apothic_attributes/recipe/lingering_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_grievous.json skipped: recipe data/apothic_attributes/recipe/lingering_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_haste.json skipped: recipe data/apothic_attributes/recipe/lingering_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_knowledge.json skipped: recipe data/apothic_attributes/recipe/lingering_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_levitation.json skipped: recipe data/apothic_attributes/recipe/lingering_levitation.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_absorption.json skipped: recipe data/apothic_attributes/recipe/lingering_long_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_fatigue.json skipped: recipe data/apothic_attributes/recipe/lingering_long_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_flying.json skipped: recipe data/apothic_attributes/recipe/lingering_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_grievous.json skipped: recipe data/apothic_attributes/recipe/lingering_long_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_haste.json skipped: recipe data/apothic_attributes/recipe/lingering_long_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_knowledge.json skipped: recipe data/apothic_attributes/recipe/lingering_long_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_resistance.json skipped: recipe data/apothic_attributes/recipe/lingering_long_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_sundering.json skipped: recipe data/apothic_attributes/recipe/lingering_long_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_vitality.json skipped: recipe data/apothic_attributes/recipe/lingering_long_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_wither.json skipped: recipe data/apothic_attributes/recipe/lingering_long_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_resistance.json skipped: recipe data/apothic_attributes/recipe/lingering_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_absorption.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_fatigue.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_grievous.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_haste.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_knowledge.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_sundering.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_vitality.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_wither.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_sundering.json skipped: recipe data/apothic_attributes/recipe/lingering_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_vitality.json skipped: recipe data/apothic_attributes/recipe/lingering_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_wither.json skipped: recipe data/apothic_attributes/recipe/lingering_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_absorption_from_absorption.json skipped: recipe data/apothic_attributes/recipe/long_absorption_from_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_fatigue_from_fatigue.json skipped: recipe data/apothic_attributes/recipe/long_fatigue_from_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_fatigue_from_long_haste.json skipped: recipe data/apothic_attributes/recipe/long_fatigue_from_long_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_flying_from_flying.json skipped: recipe data/apothic_attributes/recipe/long_flying_from_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_grievous_from_grievous.json skipped: recipe data/apothic_attributes/recipe/long_grievous_from_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_grievous_from_long_vitality.json skipped: recipe data/apothic_attributes/recipe/long_grievous_from_long_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_haste_from_haste.json skipped: recipe data/apothic_attributes/recipe/long_haste_from_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_knowledge_from_knowledge.json skipped: recipe data/apothic_attributes/recipe/long_knowledge_from_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_resistance_from_resistance.json skipped: recipe data/apothic_attributes/recipe/long_resistance_from_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_sundering_from_long_resistance.json skipped: recipe data/apothic_attributes/recipe/long_sundering_from_long_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_sundering_from_sundering.json skipped: recipe data/apothic_attributes/recipe/long_sundering_from_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_vitality_from_vitality.json skipped: recipe data/apothic_attributes/recipe/long_vitality_from_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_wither_from_wither.json skipped: recipe data/apothic_attributes/recipe/long_wither_from_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/resistance_from_awkward.json skipped: recipe data/apothic_attributes/recipe/resistance_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_absorption.json skipped: recipe data/apothic_attributes/recipe/splash_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_extra_long_flying.json skipped: recipe data/apothic_attributes/recipe/splash_extra_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_fatigue.json skipped: recipe data/apothic_attributes/recipe/splash_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_flying.json skipped: recipe data/apothic_attributes/recipe/splash_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_grievous.json skipped: recipe data/apothic_attributes/recipe/splash_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_haste.json skipped: recipe data/apothic_attributes/recipe/splash_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_knowledge.json skipped: recipe data/apothic_attributes/recipe/splash_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_levitation.json skipped: recipe data/apothic_attributes/recipe/splash_levitation.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_absorption.json skipped: recipe data/apothic_attributes/recipe/splash_long_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_fatigue.json skipped: recipe data/apothic_attributes/recipe/splash_long_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_flying.json skipped: recipe data/apothic_attributes/recipe/splash_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_grievous.json skipped: recipe data/apothic_attributes/recipe/splash_long_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_haste.json skipped: recipe data/apothic_attributes/recipe/splash_long_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_knowledge.json skipped: recipe data/apothic_attributes/recipe/splash_long_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_resistance.json skipped: recipe data/apothic_attributes/recipe/splash_long_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_sundering.json skipped: recipe data/apothic_attributes/recipe/splash_long_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_vitality.json skipped: recipe data/apothic_attributes/recipe/splash_long_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_wither.json skipped: recipe data/apothic_attributes/recipe/splash_long_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_resistance.json skipped: recipe data/apothic_attributes/recipe/splash_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_absorption.json skipped: recipe data/apothic_attributes/recipe/splash_strong_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_fatigue.json skipped: recipe data/apothic_attributes/recipe/splash_strong_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_grievous.json skipped: recipe data/apothic_attributes/recipe/splash_strong_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_haste.json skipped: recipe data/apothic_attributes/recipe/splash_strong_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_knowledge.json skipped: recipe data/apothic_attributes/recipe/splash_strong_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/splash_strong_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_sundering.json skipped: recipe data/apothic_attributes/recipe/splash_strong_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_vitality.json skipped: recipe data/apothic_attributes/recipe/splash_strong_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_wither.json skipped: recipe data/apothic_attributes/recipe/splash_strong_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_sundering.json skipped: recipe data/apothic_attributes/recipe/splash_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_vitality.json skipped: recipe data/apothic_attributes/recipe/splash_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_wither.json skipped: recipe data/apothic_attributes/recipe/splash_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_absorption_from_absorption.json skipped: recipe data/apothic_attributes/recipe/strong_absorption_from_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_fatigue_from_fatigue.json skipped: recipe data/apothic_attributes/recipe/strong_fatigue_from_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_fatigue_from_strong_haste.json skipped: recipe data/apothic_attributes/recipe/strong_fatigue_from_strong_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_grievous_from_grievous.json skipped: recipe data/apothic_attributes/recipe/strong_grievous_from_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_grievous_from_strong_vitality.json skipped: recipe data/apothic_attributes/recipe/strong_grievous_from_strong_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_haste_from_haste.json skipped: recipe data/apothic_attributes/recipe/strong_haste_from_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_knowledge_from_knowledge.json skipped: recipe data/apothic_attributes/recipe/strong_knowledge_from_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_resistance_from_resistance.json skipped: recipe data/apothic_attributes/recipe/strong_resistance_from_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_sundering.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_vitality_from_vitality.json skipped: recipe data/apothic_attributes/recipe/strong_vitality_from_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_wither_from_wither.json skipped: recipe data/apothic_attributes/recipe/strong_wither_from_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/sundering_from_resistance.json skipped: recipe data/apothic_attributes/recipe/sundering_from_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/vitality_from_awkward.json skipped: recipe data/apothic_attributes/recipe/vitality_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/wither_from_awkward.json skipped: recipe data/apothic_attributes/recipe/wither_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/absorption_from_awkward.json skipped: recipe data/apothic_attributes/recipe/absorption_from_awkward.json: reagent: invalid ingredient null"
+  ],
+  "log_tail": "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_sundering.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_sundering.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_vitality_from_vitality.json skipped: recipe data/apothic_attributes/recipe/strong_vitality_from_vitality.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_wither_from_wither.json skipped: recipe data/apothic_attributes/recipe/strong_wither_from_wither.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/sundering_from_resistance.json skipped: recipe data/apothic_attributes/recipe/sundering_from_resistance.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/vitality_from_awkward.json skipped: recipe data/apothic_attributes/recipe/vitality_from_awkward.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/wither_from_awkward.json skipped: recipe data/apothic_attributes/recipe/wither_from_awkward.json: reagent: invalid ingredient null\nHorizon: resources loaded in 2.5s; 37840 block states, 1793 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-dummmmmmy-74095-42701.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag apothic_attributes:cannot_critically_strike has unresolved required entries\nHorizon: damage tag apothic_attributes:is_non_physical has unresolved required entries\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag apothic_attributes:is_non_physical as it is missing following references: apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: apothic_attributes:bleeding, apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag apothic_attributes:cannot_critically_strike as it is missing following references: apothic_attributes:current_hp_damage\nCouldn't load tag apothic_attributes:cannot_critically_strike as it is missing following references: apothic_attributes:current_hp_damage\nCouldn't load tag apothic_attributes:is_non_physical as it is missing following references: apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: apothic_attributes:bleeding, apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag apothic_attributes:cannot_critically_strike has unresolved required entries\nHorizon: damage tag apothic_attributes:is_non_physical has unresolved required entries\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=085975 features=ae1984 packs=364569 resources=b92409 defaults=8886d0 recipes=c21c73\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag apothic_attributes:cannot_critically_strike has unresolved required entries\nHorizon: damage tag apothic_attributes:is_non_physical has unresolved required entries\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 668.320038ms\nHorizon: live features ready in 726.552276ms\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/absorption_from_awkward.json skipped: recipe data/apothic_attributes/recipe/absorption_from_awkward.json: reagent: invalid ingredient null\nHorizon: network recipes key: mods=4c7f9d features=d42eb2 packs=8aa098 resources=5de91a defaults=12beb5 recipes=7a0474\nHorizon: the network recipes are built (38 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.08
 }

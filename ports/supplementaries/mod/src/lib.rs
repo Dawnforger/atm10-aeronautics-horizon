@@ -159,18 +159,24 @@ impl BlockPart for HourglassPart {
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
         let key = self.0.key_dim(event.click.dimension, event.click.pos);
+        let sneaking = game::player_crouching(host, event.click.player);
         let msg = {
             let mut map = lock(&self.0.hourglasses);
             let h = map.entry(key).or_default();
             if let Some(dust) = h.dust_id {
-                h.flip();
-                format!(
-                    "[Hourglass] Flipped {} ({}/{} ticks, comparator {})",
-                    dust,
-                    h.remaining_ticks,
-                    h.total_ticks,
-                    h.comparator_output()
-                )
+                if sneaking {
+                    h.clear();
+                    format!("[Hourglass] Cleared {} (now empty).", dust)
+                } else {
+                    h.flip();
+                    format!(
+                        "[Hourglass] Flipped {} ({}/{} ticks, comparator {})",
+                        dust,
+                        h.remaining_ticks,
+                        h.total_ticks,
+                        h.comparator_output()
+                    )
+                }
             } else {
                 "[Hourglass] Empty — interact with sand, sugar, ash, redstone, glowstone, or blaze powder.".to_string()
             }
@@ -261,12 +267,26 @@ impl BlockEntityPart for HourglassPart {
         };
         if let Some((dust_id, total, rem, light, inv)) = snapshot {
             if let Some(d) = dust_id {
-                event.entity.nbt.insert("dust".into(), Tag::String(d.into()));
+                let prev_dust = game::nbt_str(&event.entity.nbt, "dust");
+                let prev_rem = game::nbt_int(&event.entity.nbt, "remaining_ticks");
+                let prev_inv = game::nbt_int(&event.entity.nbt, "inverted").unwrap_or(0) != 0;
+                if prev_dust.as_deref() != Some(d) || prev_rem != Some(rem as i32) || prev_inv != inv || changed {
+                    event.entity.nbt.insert("dust".into(), Tag::String(d.into()));
+                    event.entity.nbt.insert("total_ticks".into(), Tag::Int(total as i32));
+                    event.entity.nbt.insert("remaining_ticks".into(), Tag::Int(rem as i32));
+                    event.entity.nbt.insert("light_level".into(), Tag::Byte(light as i8));
+                    event.entity.nbt.insert("inverted".into(), Tag::Byte(i8::from(inv)));
+                    *event.reply = BlockEntityTickReply::Changed;
+                    return;
+                }
+            } else if event.entity.nbt.remove(&"dust".into()).is_some() {
+                event.entity.nbt.remove(&"total_ticks".into());
+                event.entity.nbt.remove(&"remaining_ticks".into());
+                event.entity.nbt.remove(&"light_level".into());
+                event.entity.nbt.remove(&"inverted".into());
+                *event.reply = BlockEntityTickReply::Changed;
+                return;
             }
-            event.entity.nbt.insert("total_ticks".into(), Tag::Int(total as i32));
-            event.entity.nbt.insert("remaining_ticks".into(), Tag::Int(rem as i32));
-            event.entity.nbt.insert("light_level".into(), Tag::Byte(light as i8));
-            event.entity.nbt.insert("inverted".into(), Tag::Byte(i8::from(inv)));
         }
         *event.reply = if changed {
             BlockEntityTickReply::Changed
@@ -762,6 +782,9 @@ impl BlockPart for CrankPart {
             map.insert(key, next);
             next
         };
+        if let Some(level) = game::level_for(host, event.click.dimension) {
+            let _ = game::set_block_property(host, level, event.click.pos, "power", &power.to_string());
+        }
         game::tell(host, event.click.player, format!("[Crank] Power -> {}/15", power));
         Some(InteractionResult::Success)
     }
@@ -770,7 +793,14 @@ impl BlockPart for CrankPart {
         event.source = true;
     }
 
-    fn block_signal(&self, _level: &dyn LevelHost, event: &mut BlockSignalEvent) {
+    fn block_signal(&self, level: &dyn LevelHost, event: &mut BlockSignalEvent) {
+        if let Some(p) = level
+            .state_property(event.state, "power")
+            .and_then(|s| s.parse::<u8>().ok())
+        {
+            event.signal = p.min(15) as i32;
+            return;
+        }
         event.signal = self.0.crank_signal(event.dimension, [event.pos.x, event.pos.y, event.pos.z]) as i32;
     }
 }
@@ -792,6 +822,15 @@ impl BlockPart for SconceLeverPart {
             map.insert(key, next);
             next
         };
+        if let Some(level) = game::level_for(host, event.click.dimension) {
+            let _ = game::set_block_property(
+                host,
+                level,
+                event.click.pos,
+                "powered",
+                if on { "true" } else { "false" },
+            );
+        }
         game::tell(
             host,
             event.click.player,
@@ -808,8 +847,47 @@ impl BlockPart for SconceLeverPart {
         event.source = true;
     }
 
-    fn block_signal(&self, _level: &dyn LevelHost, event: &mut BlockSignalEvent) {
+    fn block_signal(&self, level: &dyn LevelHost, event: &mut BlockSignalEvent) {
+        if let Some(val) = level.state_property(event.state, "powered") {
+            event.signal = rules::sconce_lever_power(val == "true") as i32;
+            return;
+        }
         event.signal = self.0.sconce_lever_signal(event.dimension, [event.pos.x, event.pos.y, event.pos.z]) as i32;
+    }
+}
+
+struct SconcePart;
+
+#[mod_api::horizon_part]
+impl BlockPart for SconcePart {
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let Some(level) = game::level_for(host, event.click.dimension) else {
+            return Some(InteractionResult::Pass);
+        };
+        let Some(state_name) = game::get_block_state_name(host, level, event.click.pos) else {
+            return Some(InteractionResult::Pass);
+        };
+        let currently_lit = !state_name.contains("lit=false");
+        let next_lit = !currently_lit;
+        if game::set_block_property(
+            host,
+            level,
+            event.click.pos,
+            "lit",
+            if next_lit { "true" } else { "false" },
+        ) {
+            game::tell(
+                host,
+                event.click.player,
+                if next_lit { "[Sconce] Lit." } else { "[Sconce] Extinguished." },
+            );
+            return Some(InteractionResult::Success);
+        }
+        Some(InteractionResult::Pass)
     }
 }
 
@@ -817,10 +895,14 @@ struct RedstoneIlluminatorPart;
 
 #[mod_api::horizon_part]
 impl BlockPart for RedstoneIlluminatorPart {
-    fn light_emission(&self, _host: &dyn Host, event: &mut LightEmissionEvent) -> Option<u8> {
-        // Default full light; dynamic dimming from neighbor signal happens via BlockState lookup when available.
-        let _ = event;
-        Some(rules::illuminator_light(0))
+    fn neighbor_changed_v2(&self, level: &mut dyn LevelWriteHost, event: &mut NeighborChangedV2Event) {
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        let power = level.try_best_neighbor_signal(pos).unwrap_or(0).clamp(0, 15) as u8;
+        let next = power.to_string();
+        if level.state_property(event.state, "power") != Some(next.as_str()) {
+            // Flag 2 = UPDATE_CLIENTS only (avoids bouncing neighbor updates; state_light updates light).
+            let _ = level.set_block_property(pos, "power", &next, 2);
+        }
     }
 }
 
@@ -981,20 +1063,20 @@ impl ItemPart for BubbleBlowerItem {
         let Some(level) = game::server_level(host) else {
             return Some(InteractionResult::Fail);
         };
-        let charges = {
+        let spent = {
             let mut map = lock(&self.0.bubble_charges);
             let c = map.entry(event.player).or_insert(rules::BUBBLE_BLOWER_MAX_CHARGES);
             if *c == 0 {
-                0
+                None
             } else {
                 *c -= 1;
-                *c
+                Some(*c)
             }
         };
-        if charges == 0 {
+        let Some(charges) = spent else {
             game::tell(host, event.player, "[Bubble Blower] Empty! Refill with soap.");
             return Some(InteractionResult::Fail);
-        }
+        };
         if game::set_block(host, level, target, "supplementaries:bubble_block") {
             let key = self.0.key(host, target);
             let expires = self.0.current_tick() + rules::BUBBLE_LIFETIME_TICKS;
@@ -1091,7 +1173,7 @@ impl ItemPart for RopeArrowItem {
         let mut placed = 0u32;
         for dy in 0..rules::ROPE_ARROW_CAPACITY as i32 {
             let p = [start[0], start[1] - dy, start[2]];
-            if game::get_block_id(host, level, p).as_deref() == Some("minecraft:air") {
+            if game::get_block_id(host, level, p).is_some_and(|id| rules::is_air_block_id(&id)) {
                 if game::set_block(host, level, p, "supplementaries:rope") {
                     placed += 1;
                 }
@@ -1305,6 +1387,16 @@ impl Hooks for Supplementaries {
         r.block_part(crank, CrankPart(s.clone()));
         let sconce_lever = r.block_key("supplementaries:sconce_lever");
         r.block_part(sconce_lever, SconceLeverPart(s.clone()));
+        for sid in [
+            "supplementaries:sconce",
+            "supplementaries:sconce_soul",
+            "supplementaries:sconce_glow",
+            "supplementaries:sconce_green",
+            "supplementaries:sconce_ender",
+        ] {
+            let sk = r.block_key(sid);
+            r.block_part(sk, SconcePart);
+        }
         let illuminator = r.block_key("supplementaries:redstone_illuminator");
         r.block_part(illuminator, RedstoneIlluminatorPart);
         let wind_vane = r.block_key("supplementaries:wind_vane");
@@ -1489,6 +1581,10 @@ mod tests {
 
         assert_eq!(rules::illuminator_light(0), 15);
         assert_eq!(rules::illuminator_light(15), 0);
+        assert_eq!(
+            rules::with_state_property("supplementaries:redstone_illuminator[power=0]", "power", "9"),
+            Some("supplementaries:redstone_illuminator[power=9]".to_string())
+        );
     }
 
     #[test]

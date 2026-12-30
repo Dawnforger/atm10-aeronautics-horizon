@@ -29,15 +29,21 @@ impl Default for State {
     }
 }
 
+/// Read a namespaced id argument whether Horizon delivers it as `Id` or `String`.
+fn arg_id(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name) {
+        Some(CommandArgumentValue::String(s)) => Some(s.clone()),
+        Some(CommandArgumentValue::Id(id)) => Some(id.to_string()),
+        _ => None,
+    }
+}
+
 /// Extract a typed `ChippedCommand` from a Horizon `CommandInvocation`.
 fn parse_invocation(command: &CommandInvocation) -> Option<rules::ChippedCommand> {
     let words: Vec<&str> = command.literals.iter().map(String::as_str).collect();
     match words.as_slice() {
         ["chipped", "info"] => Some(rules::ChippedCommand::Info),
-        ["chipped", "bench"] => match command.argument("bench") {
-            Some(CommandArgumentValue::String(b)) => Some(rules::ChippedCommand::Bench(b.clone())),
-            _ => None,
-        },
+        ["chipped", "bench"] => Some(rules::ChippedCommand::Bench(arg_id(command, "bench")?)),
         ["chipped", "list"] => {
             let page = match command.argument("page") {
                 Some(CommandArgumentValue::Integer(p)) => (*p).max(1) as usize,
@@ -57,10 +63,7 @@ fn parse_invocation(command: &CommandInvocation) -> Option<rules::ChippedCommand
             _ => None,
         },
         ["chipped", "convert"] => {
-            let target = match command.argument("target") {
-                Some(CommandArgumentValue::String(t)) => t.clone(),
-                _ => return None,
-            };
+            let target = arg_id(command, "target")?;
             let count = match command.argument("count") {
                 None => None,
                 Some(CommandArgumentValue::Integer(n)) if *n > 0 => Some(*n as u32),
@@ -68,25 +71,12 @@ fn parse_invocation(command: &CommandInvocation) -> Option<rules::ChippedCommand
             };
             Some(rules::ChippedCommand::Convert { target, count })
         }
-        ["chipped", "replace"] => match command.argument("target") {
-            Some(CommandArgumentValue::String(t)) => {
-                Some(rules::ChippedCommand::Replace { target: t.clone() })
-            }
-            _ => None,
-        },
+        ["chipped", "replace"] => Some(rules::ChippedCommand::Replace {
+            target: arg_id(command, "target")?,
+        }),
         ["chipped", "next"] => Some(rules::ChippedCommand::Next),
-        ["chipped", "palette"] => match command.argument("item") {
-            Some(CommandArgumentValue::String(i)) => {
-                Some(rules::ChippedCommand::Palette(i.clone()))
-            }
-            _ => None,
-        },
-        ["chipped", "lookup"] => match command.argument("block") {
-            Some(CommandArgumentValue::String(b)) => {
-                Some(rules::ChippedCommand::Lookup(b.clone()))
-            }
-            _ => None,
-        },
+        ["chipped", "palette"] => Some(rules::ChippedCommand::Palette(arg_id(command, "item")?)),
+        ["chipped", "lookup"] => Some(rules::ChippedCommand::Lookup(arg_id(command, "block")?)),
         _ => None,
     }
 }
@@ -461,6 +451,12 @@ fn build_block_decls() -> Vec<Block> {
         if !def.sounds.is_empty() {
             b.properties.sounds = Some(def.sounds.to_owned());
         }
+        if def.hardness >= 0.0 {
+            b.properties.hardness = Some(def.hardness);
+        }
+        if def.resistance >= 0.0 {
+            b.properties.explosion_resistance = Some(def.resistance);
+        }
         match def.props {
             catalog::PropsKind::None => {}
             catalog::PropsKind::Workbench => {
@@ -478,8 +474,6 @@ fn build_block_decls() -> Vec<Block> {
                 );
                 b.default_state.insert("facing".into(), "north".into());
                 b.default_state.insert("model".into(), "main".into());
-                b.properties.hardness = Some(2.5);
-                b.properties.explosion_resistance = Some(2.5);
             }
             catalog::PropsKind::Facing => {
                 b.state_properties.insert(
@@ -588,6 +582,22 @@ impl BlockPart for WorkbenchPart {
     }
 }
 
+/// BlockPart attached to all 104 `PropsKind::Facing` blocks (`DirectionBlock` & `SpecialLanternBlock`).
+struct FacingBlockPart;
+
+#[mod_api::horizon_part]
+impl BlockPart for FacingBlockPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let facing = rules::HorizontalFacing::placement_from_yaw(event.context.yaw);
+        let final_state = level.state_with_property(event.state, "facing", facing.as_str())?;
+        Some(Some(final_state))
+    }
+}
+
 /// BlockPart attached to all `chipped:soul_sand` variants (mirrors `NetherWartBlockMixin`).
 struct SoulSandPart;
 
@@ -682,6 +692,13 @@ impl Hooks for Chipped {
                         state: self.state.clone(),
                     },
                 );
+            }
+        }
+        // Mirror DirectionBlock & SpecialLanternBlock horizontal facing on placement.
+        for def in catalog::BLOCKS {
+            if def.props == catalog::PropsKind::Facing {
+                let block_key = r.block_key(&format!("{}:{}", rules::MOD_ID, def.id));
+                r.block_part(block_key, FacingBlockPart);
             }
         }
         // Mirror NetherWartBlockMixin: allow nether wart on every chipped:soul_sand variant block.
@@ -827,7 +844,103 @@ mod tests {
         assert_eq!(big_lantern.properties.light, Some(15));
         assert_eq!(big_lantern.properties.occludes, Some(false));
         assert_eq!(big_lantern.properties.sounds.as_deref(), Some("minecraft:lantern"));
+        assert_eq!(big_lantern.properties.hardness, Some(3.5));
+        assert_eq!(big_lantern.properties.explosion_resistance, Some(3.5));
         assert!(big_lantern.state_properties.contains_key("facing"));
+
+        let basalt = blocks
+            .iter()
+            .find(|b| b.id == "angry_basalt")
+            .expect("angry_basalt declared");
+        assert_eq!(basalt.template, "minecraft:blackstone");
+        assert_eq!(basalt.properties.sounds.as_deref(), Some("minecraft:basalt"));
+        assert_eq!(basalt.properties.hardness, Some(1.25));
+        assert_eq!(basalt.properties.explosion_resistance, Some(4.2));
+
+        let deepslate = blocks
+            .iter()
+            .find(|b| b.id == "angry_deepslate")
+            .expect("angry_deepslate declared");
+        assert_eq!(deepslate.template, "minecraft:cobbled_deepslate");
+        assert_eq!(deepslate.properties.sounds.as_deref(), Some("minecraft:deepslate"));
+        assert_eq!(deepslate.properties.hardness, Some(3.0));
+        assert_eq!(deepslate.properties.explosion_resistance, Some(6.0));
+
+        let froglight = blocks
+            .iter()
+            .find(|b| b.id == "ad_astra_ochre_froglight")
+            .expect("ad_astra_ochre_froglight declared");
+        assert_eq!(froglight.template, "minecraft:glowstone");
+        assert_eq!(froglight.properties.sounds.as_deref(), Some("minecraft:ochre_froglight"));
+        assert_eq!(froglight.properties.light, Some(15));
+        assert_eq!(froglight.properties.hardness, Some(0.3));
+        assert_eq!(froglight.properties.explosion_resistance, Some(0.3));
+
+        let mushroom = blocks
+            .iter()
+            .find(|b| b.id == "dark_dusted_brown_mushroom_block")
+            .expect("dark_dusted_brown_mushroom_block declared");
+        assert_eq!(mushroom.template, "minecraft:melon");
+        assert_eq!(mushroom.properties.sounds.as_deref(), Some("minecraft:brown_mushroom_block"));
+        assert_eq!(mushroom.properties.hardness, Some(0.2));
+        assert_eq!(mushroom.properties.explosion_resistance, Some(0.2));
+
+        let facing_count = catalog::BLOCKS
+            .iter()
+            .filter(|b| b.props == catalog::PropsKind::Facing)
+            .count();
+        assert_eq!(facing_count, 104);
+    }
+
+    #[test]
+    fn parse_invocation_accepts_both_id_and_string_arguments() {
+        let bench_id = Identifier::parse("chipped:mason_table").unwrap();
+        assert_eq!(
+            parse_invocation(&cmd_invocation(
+                &["chipped", "bench"],
+                vec![CommandArgument::new("bench".into(), CommandArgumentValue::Id(bench_id))],
+            )),
+            Some(rules::ChippedCommand::Bench("chipped:mason_table".into()))
+        );
+        let target_id = Identifier::parse("chipped:stone_mini_tiles").unwrap();
+        assert_eq!(
+            parse_invocation(&cmd_invocation(
+                &["chipped", "convert"],
+                vec![
+                    CommandArgument::new("target".into(), CommandArgumentValue::Id(target_id.clone())),
+                    CommandArgument::new("count".into(), CommandArgumentValue::Integer(8)),
+                ],
+            )),
+            Some(rules::ChippedCommand::Convert {
+                target: "chipped:stone_mini_tiles".into(),
+                count: Some(8),
+            })
+        );
+        assert_eq!(
+            parse_invocation(&cmd_invocation(
+                &["chipped", "replace"],
+                vec![CommandArgument::new("target".into(), CommandArgumentValue::Id(target_id))],
+            )),
+            Some(rules::ChippedCommand::Replace {
+                target: "chipped:stone_mini_tiles".into(),
+            })
+        );
+        let item_id = Identifier::parse("minecraft:stone").unwrap();
+        assert_eq!(
+            parse_invocation(&cmd_invocation(
+                &["chipped", "palette"],
+                vec![CommandArgument::new("item".into(), CommandArgumentValue::Id(item_id))],
+            )),
+            Some(rules::ChippedCommand::Palette("minecraft:stone".into()))
+        );
+        let block_id = Identifier::parse("chipped:big_lantern").unwrap();
+        assert_eq!(
+            parse_invocation(&cmd_invocation(
+                &["chipped", "lookup"],
+                vec![CommandArgument::new("block".into(), CommandArgumentValue::Id(block_id))],
+            )),
+            Some(rules::ChippedCommand::Lookup("chipped:big_lantern".into()))
+        );
     }
 
     #[test]
@@ -978,6 +1091,61 @@ mod tests {
             parse_invocation(&cmd_invocation(&["other", "info"], vec![])),
             None
         );
+    }
+
+    #[test]
+    fn executes_error_paths_on_fake_host() {
+        let mut host = FakeHost::new();
+        let chipped = Chipped::default();
+        let src = console_source();
+
+        let bad_bench = chipped
+            .state
+            .execute_command(
+                &mut host,
+                &src,
+                &cmd_invocation(
+                    &["chipped", "bench"],
+                    vec![CommandArgument::new(
+                        "bench".into(),
+                        CommandArgumentValue::String("chipped:no_such_bench".into()),
+                    )],
+                ),
+            )
+            .expect("bad bench handled");
+        assert!(bad_bench.contains("Unknown workbench"));
+
+        let bad_lookup = chipped
+            .state
+            .execute_command(
+                &mut host,
+                &src,
+                &cmd_invocation(
+                    &["chipped", "lookup"],
+                    vec![CommandArgument::new(
+                        "block".into(),
+                        CommandArgumentValue::String("chipped:nonexistent".into()),
+                    )],
+                ),
+            )
+            .expect("bad lookup handled");
+        assert!(bad_lookup.contains("not in Chipped catalog"));
+
+        let bad_pal = chipped
+            .state
+            .execute_command(
+                &mut host,
+                &src,
+                &cmd_invocation(
+                    &["chipped", "palette"],
+                    vec![CommandArgument::new(
+                        "item".into(),
+                        CommandArgumentValue::String("minecraft:bedrock".into()),
+                    )],
+                ),
+            )
+            .expect("bad palette handled");
+        assert!(bad_pal.contains("not in any Chipped palette"));
     }
 
     #[test]

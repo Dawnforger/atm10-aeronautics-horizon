@@ -65,7 +65,27 @@ pub fn fuel_time(kind: MachineKind, item_id: &str) -> u32 {
     }
 }
 
+/// Exact vanilla music discs in `data/aether/tags/item/accepted_music_discs.json`.
+pub const ACCEPTED_MUSIC_DISCS: &[&str] = &[
+    "minecraft:music_disc_11",
+    "minecraft:music_disc_13",
+    "minecraft:music_disc_blocks",
+    "minecraft:music_disc_chirp",
+    "minecraft:music_disc_far",
+    "minecraft:music_disc_mall",
+    "minecraft:music_disc_mellohi",
+    "minecraft:music_disc_stal",
+    "minecraft:music_disc_wait",
+    "minecraft:music_disc_ward",
+    "minecraft:music_disc_otherside",
+];
+
+pub fn is_accepted_music_disc(item_id: &str) -> bool {
+    ACCEPTED_MUSIC_DISCS.contains(&item_id)
+}
+
 /// Exact Altar enchanting recipes (`aether:enchanting`).
+/// Note: `aether_tune_enchanting` accepts the entire `#aether:accepted_music_discs` tag.
 pub const ENCHANTING_RECIPES: &[ProcessingRecipe] = &[
     ProcessingRecipe { input: "aether:blue_berry", output: "aether:enchanted_berry", output_count: 1, cooking_time: 250, experience: 0.35 },
     ProcessingRecipe { input: "aether:golden_dart", output: "aether:enchanted_dart", output_count: 1, cooking_time: 50, experience: 0.15 },
@@ -76,7 +96,7 @@ pub const ENCHANTING_RECIPES: &[ProcessingRecipe] = &[
     ProcessingRecipe { input: "aether:quicksoil", output: "aether:quicksoil_glass", output_count: 1, cooking_time: 250, experience: 0.1 },
     ProcessingRecipe { input: "aether:skyroot_poison_bucket", output: "aether:skyroot_remedy_bucket", output_count: 1, cooking_time: 500, experience: 0.35 },
     ProcessingRecipe { input: "minecraft:music_disc_strad", output: "aether:music_disc_chinchilla", output_count: 1, cooking_time: 500, experience: 1.0 },
-    ProcessingRecipe { input: "minecraft:music_disc_cat", output: "aether:music_disc_aether_tune", output_count: 1, cooking_time: 500, experience: 1.0 },
+    ProcessingRecipe { input: "#aether:accepted_music_discs", output: "aether:music_disc_aether_tune", output_count: 1, cooking_time: 500, experience: 1.0 },
 ];
 
 /// Exact Freezer recipes (`aether:freezing`).
@@ -167,6 +187,11 @@ fn is_armor_suffix(id: &str) -> bool {
 }
 
 pub fn find_enchanting(input: &str) -> Option<&'static ProcessingRecipe> {
+    if is_accepted_music_disc(input) {
+        return ENCHANTING_RECIPES
+            .iter()
+            .find(|r| r.input == "#aether:accepted_music_discs");
+    }
     ENCHANTING_RECIPES.iter().find(|r| r.input == input)
 }
 

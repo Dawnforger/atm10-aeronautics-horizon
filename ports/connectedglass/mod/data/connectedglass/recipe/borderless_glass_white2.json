@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": "connectedglass:borderless_glass",
-    "B": "#c:dyes/white"
+    "B": "minecraft:white_dye"
   },
   "result": {
     "id": "connectedglass:borderless_glass_white",

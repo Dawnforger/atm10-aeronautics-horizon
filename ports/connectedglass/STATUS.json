@@ -3,16 +3,16 @@
   "pkg_id": "connectedglass",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 95,
-  "tests_summary": "12/12 logic tests passed, 8/8 FakeHost/Registrar SDK tests passed, content build generated 119 blocks/items + 119 loot tables + 119 item defs + 301 recipes + 13 tags + 1 creative tab (0 diffs vs jar), cargo-horizon-mod build+check passed (242592 bytes, portable, [[jar]] SHA-512 verified, 0 ARR leaks)",
+  "status": "approved",
+  "parity_pct": 96,
+  "declared_blocks": 119,
+  "tests_summary": "13/13 logic tests passed, 10/10 FakeHost/Registrar SDK tests passed, content build generated 119 blocks/items + 119 loot tables + 119 item defs + 301 standalone recipes (0 #c: dye tags) + 301 recipe-unlock advancements (26.4.1 plural recipes) + 13 tags (0 diffs vs jar) + 1 creative tab, cargo-horizon-mod build+check passed (383265 bytes, portable, [[jar]] SHA-512 verified, 0 ARR leaks), texture_audit tex=100% ok=True, headless 40/40 passed, visual check PASS 12/12",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/connectedglass.hmod",
+  "hmod_sha256": "56b96407494e91100b191201c30313357c0dea21d21e79a6574cfde3ba7b885d",
   "gaps": [
-    "Fusion model modifier `pane_culling_fix` (`assets/connectedglass/fusion/model_modifiers/blocks/pane_culling_fix.json`) is not implemented by Horizon 0342a42's `horizon-optifine` Fusion loader (core `fusion:connecting`, `pieced` layout, and `fusion:is_same_block`/`fusion:or` ARE supported).",
+    "Fusion model modifier `pane_culling_fix` (`assets/connectedglass/fusion/model_modifiers/blocks/pane_culling_fix.json`) is not implemented by Horizon 0342a42's `horizon-optifine` Fusion loader (core `fusion:connecting`, `pieced` layout, and `fusion:is_same_block`/`fusion:or`/`fusion:match_state`/`fusion:is_direction` ARE supported).",
     "35 optional `rechiseled:chiseling` compat recipes (`data/connectedglass/chiseling_recipes/*.json`) are omitted because Rechiseled is not present and foreign namespaces must not be declared.",
-    "301 recipe-unlock advancements (`data/connectedglass/advancement/`) are not emitted.",
-    "Client-side textures, models, blockstates, and lang rely on the player's local `connectedglass-1.1.14-neoforge-mc1.21.jar` via client-only `[[jar]]` layer (`ARR_USE_JAR`); zero ARR assets are bundled in the `.hmod`.",
-    "Live headless test (`tests/headless_spec.json`) is queued for the orchestrator's wave-level `native-build`."
+    "Client-side textures, models, blockstates, and lang rely on the player's local `connectedglass-1.1.14-neoforge-mc1.21.jar` via client-only `[[jar]]` layer (`ARR_USE_JAR`); zero ARR assets are bundled in the `.hmod`."
   ]
 }

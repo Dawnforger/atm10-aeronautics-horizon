@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mahoutsukai:item/fog_projector"
+    "model": "minecraft:block/iron_block"
   }
 }

@@ -13,8 +13,8 @@ use game::{
 use mod_api::*;
 use rules::{
     ChemicalHandler, ChemicalStack, ITEM_MODULE_MK1, ITEM_MODULE_MK2, ITEM_REFILL_MODULE,
-    ITEM_UPGRADE, ModuleTarget, MrConfig, UPGRADE_INSTALLED_LIMIT, effective_mk2_range,
-    get_router_max_transfer, try_chemical_transfer,
+    ITEM_UPGRADE, ModuleTarget, MrConfig, RefillSection, RefillSlot, UPGRADE_INSTALLED_LIMIT,
+    effective_mk2_range, execute_refill_module, get_router_max_transfer, try_chemical_transfer,
 };
 use std::sync::Arc;
 
@@ -24,6 +24,7 @@ const COMMAND_USAGES: &[&str] = &[
     "mekrouters rate <upgrades:integer>",
     "mekrouters range <upgrades:integer>",
     "mekrouters simulate <amount:integer> <capacity:integer> <upgrades:integer>",
+    "mekrouters refill <buffer:integer> <slot_cap:integer> <slots:integer> <upgrades:integer>",
 ];
 
 #[derive(Default)]
@@ -74,6 +75,10 @@ pub fn format_chemical_module_tooltip(stack: &ItemStack, mk2: bool) -> Vec<(Text
                 0xFFAA_AAAA,
             ));
         }
+        lines.push((
+            Text::literal("Sneak+Use block: toggle direction | Use block: bind target"),
+            0xFF88_8888,
+        ));
     } else {
         lines.push((
             Text::literal("Sneak+Use block: toggle direction | Use block: cycle rate"),
@@ -395,6 +400,55 @@ pub fn run_command(command: &CommandInvocation) -> Option<String> {
                 max_rate
             )
         }
+        ["mekrouters", "refill"] => {
+            let usage = "Usage: /mekrouters refill <buffer:integer> <slot_cap:integer> <slots:integer> <upgrades:integer>";
+            let Some(CommandArgumentValue::Integer(buffer)) = command.argument("buffer") else {
+                return Some(usage.to_string());
+            };
+            let Some(CommandArgumentValue::Integer(slot_cap)) = command.argument("slot_cap") else {
+                return Some(usage.to_string());
+            };
+            let Some(CommandArgumentValue::Integer(slots)) = command.argument("slots") else {
+                return Some(usage.to_string());
+            };
+            let Some(CommandArgumentValue::Integer(upgrades)) = command.argument("upgrades") else {
+                return Some(usage.to_string());
+            };
+            let buf_amt = (*buffer).max(0) as u64;
+            let cap = (*slot_cap).max(0) as u64;
+            let count = (*slots).clamp(0, 4) as usize;
+            let upg = (*upgrades).max(0) as u32;
+            let max_rate = get_router_max_transfer(cfg, upg);
+            let mut router = ChemicalHandler::single(
+                buf_amt.max(1),
+                ChemicalStack::new("mekanism:hydrogen", buf_amt),
+            );
+            let mut armor: Vec<RefillSlot> = (0..count)
+                .map(|i| RefillSlot {
+                    item_id: format!("mekanism:tank_{i}"),
+                    handler: Some(ChemicalHandler::single_empty(cap)),
+                })
+                .collect();
+            let outcome = execute_refill_module(
+                cfg,
+                upg,
+                RefillSection::Armor,
+                "minecraft:overworld",
+                "minecraft:overworld",
+                &[],
+                &mut router,
+                &mut armor,
+                |_| true,
+            );
+            format!(
+                "Mekanistic Routers refill: transferred={} mB, slots_refilled={}/{}, buf_left={} mB (rate={} mB/t)",
+                outcome.total_transferred,
+                outcome.slots_refilled,
+                count,
+                router.total_amount(),
+                max_rate
+            )
+        }
         _ => return None,
     };
     Some(msg)
@@ -531,7 +585,140 @@ mod tests {
         assert!(sim.contains("src_left=500 mB"));
         assert!(sim.contains("rate=1400 mB/t"));
 
+        let sim_empty = run_command(&make_cmd(
+            &["mekrouters", "simulate"],
+            vec![
+                ("amount", CommandArgumentValue::Integer(0)),
+                ("capacity", CommandArgumentValue::Integer(1000)),
+                ("upgrades", CommandArgumentValue::Integer(0)),
+            ],
+        ))
+        .unwrap();
+        assert!(sim_empty.contains("transferred=0 mB"));
+
+        let refill = run_command(&make_cmd(
+            &["mekrouters", "refill"],
+            vec![
+                ("buffer", CommandArgumentValue::Integer(1500)),
+                ("slot_cap", CommandArgumentValue::Integer(600)),
+                ("slots", CommandArgumentValue::Integer(3)),
+                ("upgrades", CommandArgumentValue::Integer(0)),
+            ],
+        ))
+        .unwrap();
+        assert!(refill.contains("transferred=1000 mB"));
+        assert!(refill.contains("slots_refilled=2/3"));
+        assert!(refill.contains("buf_left=500 mB"));
+        assert!(refill.contains("rate=1000 mB/t"));
+
+        let help = run_command(&make_cmd(&["mekrouters", "help"], vec![])).unwrap();
+        assert!(help.contains("mekrouters refill"));
+        assert!(help.contains("mekrouters simulate"));
+
         assert!(run_command(&make_cmd(&["other", "info"], vec![])).is_none());
+    }
+
+    #[test]
+    fn run_mod_command_cancels_ours_and_continues_foreign() {
+        let entries = vec![ModEntry::new(
+            "mekanisticrouters",
+            Box::new(Mekanisticrouters::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let m = Mekanisticrouters::default();
+
+            let source = CommandSource::Console {
+                permission: PermissionLevel::All,
+            };
+            let ours = make_cmd(&["mekrouters", "info"], vec![]);
+            let mut ev_ours = RunModCommandEvent {
+                source: &source,
+                command: &ours,
+                cancelled: false,
+            };
+            assert_eq!(m.run_mod_command(&mut host, &mut ev_ours), Flow::Cancel);
+
+            let foreign = make_cmd(&["minecraft", "help"], vec![]);
+            let mut ev_foreign = RunModCommandEvent {
+                source: &source,
+                command: &foreign,
+                cancelled: false,
+            };
+            assert_eq!(
+                m.run_mod_command(&mut host, &mut ev_foreign),
+                Flow::Continue
+            );
+        });
+    }
+
+    #[test]
+    fn item_parts_register_and_handle_offhand_and_sneak_hooks() {
+        let entries = vec![ModEntry::new(
+            "mekanisticrouters",
+            Box::new(Mekanisticrouters::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            host.registries
+                .resolve_items(
+                    rules::ALL_ITEMS
+                        .into_iter()
+                        .map(|id| Identifier::parse(id).expect("valid id")),
+                )
+                .expect("resolve items");
+
+            let m = Mekanisticrouters::default();
+            assert!(!m.sneak.is_sneaking(42));
+            let mut ev_on = PlayerToggleSneakEvent {
+                player: 42,
+                name: "Tester",
+                sneaking: true,
+            };
+            m.player_toggle_sneak(&mut host, &mut ev_on);
+            assert!(m.sneak.is_sneaking(42));
+            let mut ev_off = PlayerToggleSneakEvent {
+                player: 42,
+                name: "Tester",
+                sneaking: false,
+            };
+            m.player_toggle_sneak(&mut host, &mut ev_off);
+            assert!(!m.sneak.is_sneaking(42));
+
+            let mk1_id = Identifier::parse(ITEM_MODULE_MK1).expect("valid id");
+            let mk1_key = ItemsHost::item_key(&host, &mk1_id).expect("mk1 key");
+            let stack = ItemStack::new(mk1_key, 1).expect("item stack");
+            let mk1_lines = format_chemical_module_tooltip(&stack, false);
+            assert!(mk1_lines.len() >= 5);
+
+            // Offhand interactions return None (ignored).
+            let part = ChemicalModulePart {
+                mk2: false,
+                sneak: m.sneak.clone(),
+            };
+            let mut use_item_ev = UseItemEvent {
+                stack: &stack,
+                hand: Hand::Off,
+                player: 42,
+                player_entity_id: 1,
+            };
+            assert_eq!(
+                ItemPart::use_item(&part, HostSide::Server(&mut host), &mut use_item_ev),
+                None
+            );
+
+            // Main-hand without sneaking passes through.
+            let mut use_item_main = UseItemEvent {
+                stack: &stack,
+                hand: Hand::Main,
+                player: 42,
+                player_entity_id: 1,
+            };
+            assert_eq!(
+                ItemPart::use_item(&part, HostSide::Server(&mut host), &mut use_item_main),
+                Some(InteractionResult::Pass)
+            );
+        });
     }
 
     #[test]

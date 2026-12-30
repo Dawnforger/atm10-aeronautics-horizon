@@ -1,0 +1,248 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/chronomark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/metronome"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/metronome_end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/metronome_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/timedoor_marker"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/timedoor_marker_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/timedoor_projector_off"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/timedoor_projector_off_with_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/timedoor_projector_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/timedoor_projector_on_with_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/workbench"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:block/workbench_with_tape"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/card_wallet"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/card_wallet_full"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronometer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronometer/charge_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronometer/charge_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronometer/charge_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronometer/charge_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronometer/charge_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_battery"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_battery/charge_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_battery/charge_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_battery/charge_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_battery/charge_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_battery/charge_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_cell"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_cell/charge_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_cell/charge_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_cell/charge_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_cell/charge_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_cell/charge_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_generator"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_generator/charge_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_generator/charge_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_generator/charge_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_generator/charge_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/chronon_generator/charge_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/creative_chronometer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/handbook"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/knowledge_projector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/knowledge_repository_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/location_broadcaster"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/location_broadcaster_enabled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/location_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/location_card_written"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/new_location_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/player_teleport_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/sacred_chronometer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/screening_device"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/screening_device_enabled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/base_with_twister"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/charge_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/charge_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/charge_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/charge_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/charge_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/tempad/screen_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/time_steel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "tempad:item/time_twister"
+    }
+  ]
+}

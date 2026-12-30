@@ -3,16 +3,17 @@
   "pkg_id": "pylons",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 88,
-  "tests_summary": "logic: 10/10 pass, FakeHost: 5/5 pass, hmod: 52476 bytes check ok",
+  "declared_blocks": 5,
+  "status": "approved",
+  "parity_pct": 93,
+  "tests_summary": "logic: 14/14 pass, FakeHost: 8/8 pass (0 warnings), texture_audit: 100% ok (blk=5/5 itm=10/10 arr=0), hmod: 60438 bytes portable check ok",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/pylons.hmod",
   "gaps": [
     "Custom block-entity GUI screens (pylon.png / pylon_energy.png) replaced by right-click/sneak-right-click interaction and /pylons commands",
     "External mod compat omitted: FTB Teams/Argonauts team auto-whitelisting, Create brittle tag (foreign namespace), and 16 optional harvesting recipes for ars_nouveau/cobblemon/vinery",
-    "Harvester RF energy capability pipe integration not wired (internal energy buffer supported)",
-    "Pylon non-cube voxel shape uses minecraft:glass template pending propertyless shapes table check in native build",
-    "Custom blockstate enabled=true/false visual toggle not needed (upstream blockstates use empty variant)"
+    "Harvester RF energy capability pipe integration not wired (internal energy buffer supported; tool requirement disabled in power mode)",
+    "Dynamic block tint color rendering (BlockTintSource for dyed quartz caps) not yet wired; pylons render untinted white like default upstream state",
+    "Pylon non-cube voxel shape and Harvester waterloggable blockstate use minecraft:glass propertyless template (waterlogged crop scan y+1 logic is ready once template supports it)"
   ]
 }

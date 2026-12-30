@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "tag": "c:ingots/zinc"
-    }
+    "#alltheores:ore_hammers",
+    "#c:ingots/zinc"
   ],
   "result": {
     "id": "alltheores:zinc_dust",

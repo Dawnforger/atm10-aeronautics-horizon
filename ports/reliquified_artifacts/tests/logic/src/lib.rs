@@ -79,6 +79,44 @@ mod tests {
         assert_eq!(catalog::unlocked_ranks(heart, 1), vec!["bastion"]);
         assert_eq!(catalog::unlocked_ranks(heart, 3), vec!["bastion", "recuperation"]);
         assert_eq!(catalog::unlocked_ranks(heart, 5), vec!["bastion", "recuperation", "survival"]);
+
+        // Normalized minecraft:* prefix lookup for Horizon <relic:id> args.
+        assert_eq!(catalog::find_relic("minecraft:crystal_heart").map(|r| r.id), Some("crystal_heart"));
+    }
+
+    #[test]
+    fn everlasting_beef_and_eternal_steak_match_upstream_bytecode() {
+        let beef = catalog::find_relic("everlasting_beef").unwrap();
+        let b_stats = beef.abilities[0].stats;
+        let b_regen = b_stats.iter().find(|s| s.id == "regeneration").unwrap();
+        let b_heal = b_stats.iter().find(|s| s.id == "healing").unwrap();
+        let b_dur = b_stats.iter().find(|s| s.id == "durability").unwrap();
+        assert!((b_regen.target_val - 10.0025).abs() < 1e-6);
+        assert!((b_heal.target_val - 5.0025).abs() < 1e-6);
+        assert!((b_dur.init_min - 1.0).abs() < 1e-6 && (b_dur.init_max - 3.0).abs() < 1e-6);
+        assert!((b_dur.target_val - 4.995).abs() < 1e-6);
+
+        let steak = catalog::find_relic("eternal_steak").unwrap();
+        let s_stats = steak.abilities[0].stats;
+        let s_regen = s_stats.iter().find(|s| s.id == "regeneration").unwrap();
+        let s_heal = s_stats.iter().find(|s| s.id == "healing").unwrap();
+        let s_speed = s_stats.iter().find(|s| s.id == "consume_speed").unwrap();
+        let s_dur = s_stats.iter().find(|s| s.id == "durability").unwrap();
+        assert!((s_regen.target_val - 4.9975).abs() < 1e-6);
+        assert!((s_heal.target_val - 9.99875).abs() < 1e-6);
+        assert!((s_speed.target_val - 0.7505).abs() < 1e-6);
+        assert!((s_dur.init_min - 1.0).abs() < 1e-6 && (s_dur.init_max - 3.0).abs() < 1e-6);
+        assert!((s_dur.target_val - 10.00035).abs() < 1e-6);
+    }
+
+    #[test]
+    fn chest_block_and_mimic_drop_count_match_upstream() {
+        assert!(rules::is_chest_block("minecraft:chest"));
+        assert!(!rules::is_chest_block("minecraft:trapped_chest"));
+        assert!(!rules::is_chest_block("minecraft:barrel"));
+        assert_eq!(rules::mimic_drop_count(0), 1);
+        assert_eq!(rules::mimic_drop_count(1), 1);
+        assert_eq!(rules::mimic_drop_count(7), 7);
     }
 
     #[test]

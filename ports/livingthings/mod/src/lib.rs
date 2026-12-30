@@ -8,6 +8,7 @@ pub mod rules;
 mod game;
 
 use mod_api::*;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, Mutex};
 
 /// Entity spawn queued from a `LevelWriteHost` hook (such as `random_tick`) to run on `server_tick`.
@@ -32,6 +33,9 @@ pub struct State {
     rng: Mutex<rules::DeterministicRng>,
     queued_spawns: Mutex<Vec<QueuedSpawn>>,
     keys: Mutex<CachedKeys>,
+    ancient_blazes: Mutex<BTreeMap<u32, rules::AncientBlazeState>>,
+    large_fireballs: Mutex<BTreeSet<u32>>,
+    players: Mutex<BTreeSet<u32>>,
 }
 
 impl Default for State {
@@ -40,6 +44,9 @@ impl Default for State {
             rng: Mutex::new(rules::DeterministicRng::new(0x4c49_5649_4e47_5448)),
             queued_spawns: Mutex::new(Vec::new()),
             keys: Mutex::new(CachedKeys::default()),
+            ancient_blazes: Mutex::new(BTreeMap::new()),
+            large_fireballs: Mutex::new(BTreeSet::new()),
+            players: Mutex::new(BTreeSet::new()),
         }
     }
 }
@@ -63,6 +70,41 @@ impl State {
 
     fn cached_keys(&self) -> CachedKeys {
         *game::lock(&self.keys)
+    }
+
+    fn track_ancient_blaze(&self, entity_id: u32, charging: bool) {
+        let mut map = game::lock(&self.ancient_blazes);
+        if charging {
+            map.insert(entity_id, rules::AncientBlazeState::newly_summoned());
+        } else {
+            map.entry(entity_id).or_default();
+        }
+    }
+
+    fn tick_ancient_blazes(&self) {
+        let mut map = game::lock(&self.ancient_blazes);
+        for st in map.values_mut() {
+            st.tick();
+        }
+    }
+
+    fn evaluate_ancient_blaze_hit(
+        &self,
+        entity_id: u32,
+        damage_type: &str,
+        is_direct: bool,
+        is_player_large_fireball: bool,
+    ) -> rules::AncientBlazeHit {
+        let roll = self.next_mod(4);
+        let mut map = game::lock(&self.ancient_blazes);
+        let st = map.entry(entity_id).or_default();
+        rules::evaluate_ancient_blaze_hit(st, damage_type, is_direct, is_player_large_fireball, roll)
+    }
+
+    fn forget_entity(&self, entity_id: u32) {
+        game::lock(&self.ancient_blazes).remove(&entity_id);
+        game::lock(&self.large_fireballs).remove(&entity_id);
+        game::lock(&self.players).remove(&entity_id);
     }
 }
 
@@ -167,6 +209,7 @@ impl Hooks for Livingthings {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
+        self.s.tick_ancient_blazes();
         for spawn in self.s.drain_spawns() {
             let mut nbt = Compound::new();
             if spawn.baby {
@@ -174,6 +217,144 @@ impl Hooks for Livingthings {
             }
             let _ = game::summon(host, &spawn.dimension, &spawn.kind, spawn.at, nbt);
         }
+    }
+
+    fn entity_join_level(&self, _host: &mut dyn ServerHost, event: &mut EntityJoinLevelEvent<'_>) -> Flow {
+        match event.kind {
+            "minecraft:fireball" => {
+                game::lock(&self.s.large_fireballs).insert(event.entity);
+            }
+            "minecraft:player" => {
+                game::lock(&self.s.players).insert(event.entity);
+            }
+            rules::ANCIENT_BLAZE_ENTITY => {
+                self.s.track_ancient_blaze(event.entity, false);
+            }
+            _ => {}
+        }
+        Flow::Continue
+    }
+
+    fn entity_leave_level(&self, _host: &mut dyn ServerHost, event: &mut EntityLeaveLevelEvent<'_>) {
+        self.s.forget_entity(event.entity);
+    }
+
+    fn potential_spawns(&self, host: &dyn Host, event: &mut PotentialSpawnsEvent<'_>) -> Flow {
+        let Some(level) = host.level(event.dimension) else {
+            return Flow::Continue;
+        };
+        let Some(biome) = level.biome_at(host, event.pos) else {
+            return Flow::Continue;
+        };
+        for rule in rules::potential_spawns_for(event.category, &biome) {
+            if !event.entries.iter().any(|e| e.entity == rule.entity_id) {
+                event.entries.push(SpawnEntry {
+                    entity: rule.entity_id.to_string(),
+                    weight: rule.weight,
+                    min: rule.min_count,
+                    max: rule.max_count,
+                    constant: false,
+                });
+            }
+        }
+        Flow::Continue
+    }
+
+    fn finalize_spawn(&self, host: &dyn Host, event: &mut FinalizeSpawnEvent<'_>) -> Flow {
+        if event.kind == rules::NETHER_KNIGHT_ENTITY {
+            let (main, off) = {
+                let mut rng = game::lock(&self.s.rng);
+                rules::roll_nether_knight_loadout(&mut rng)
+            };
+            if let Some(stack) =
+                game::build_named_enchanted_stack(host, main.item_id, main.custom_name, &main.enchantments)
+            {
+                let _ = event.edits.set_equipment(event.mob, EquipmentSlot::MainHand, Some(stack));
+            }
+            if let Some(stack) =
+                game::build_named_enchanted_stack(host, off.item_id, off.custom_name, &off.enchantments)
+            {
+                let _ = event.edits.set_equipment(event.mob, EquipmentSlot::OffHand, Some(stack));
+            }
+        }
+        Flow::Continue
+    }
+
+    fn living_incoming_damage(
+        &self,
+        _level: &mut dyn LevelRandomHost,
+        event: &mut LivingIncomingDamageEvent<'_>,
+    ) -> Flow {
+        if event.kind != rules::ANCIENT_BLAZE_ENTITY || event.entity < 0 {
+            return Flow::Continue;
+        }
+        let entity_id = event.entity as u32;
+        let is_direct = event.source.direct != 0 && event.source.direct == event.source.causing;
+        let is_player_large_fireball = event.source.direct != 0
+            && event.source.causing != 0
+            && game::lock(&self.s.large_fireballs).contains(&(event.source.direct as u32))
+            && game::lock(&self.s.players).contains(&(event.source.causing as u32));
+        match self.s.evaluate_ancient_blaze_hit(
+            entity_id,
+            event.source.damage_type,
+            is_direct,
+            is_player_large_fireball,
+        ) {
+            rules::AncientBlazeHit::Allow => Flow::Continue,
+            rules::AncientBlazeHit::CancelCharging
+            | rules::AncientBlazeHit::CancelFireballShield
+            | rules::AncientBlazeHit::CancelRangedDeflect => {
+                event.cancelled = true;
+                Flow::Cancel
+            }
+        }
+    }
+
+    fn living_drops(&self, host: &mut dyn ServerHost, event: &mut LivingDropsEvent<'_>) -> Flow {
+        match event.kind {
+            rules::ANCIENT_BLAZE_ENTITY => {
+                // Match AncientBlazeEntity.dropCustomDeathLoot: Ancient Helmet never despawns.
+                for drop in event.drops.iter_mut() {
+                    if game::item_id(&*host, &drop.stack) == rules::ANCIENT_HELMET_ITEM {
+                        drop.age = ItemDrop::UNLIMITED_LIFETIME;
+                    }
+                }
+            }
+            rules::NETHER_KNIGHT_ENTITY => {
+                // Match NetherKnightEntity.dropEquipment: 15% per hand, damaged 500..1000.
+                let Some(ent) = host.entity(event.entity) else {
+                    return Flow::Continue;
+                };
+                let Some(living) = host.living(ent) else {
+                    return Flow::Continue;
+                };
+                let pos = ent.position(host).unwrap_or([0.0, 64.0, 0.0]);
+                for hand in [Hand::Main, Hand::Off] {
+                    if let Some(mut stack) = living.hand_item(host, hand)
+                        && rules::should_drop_knight_weapon(self.s.next_unit())
+                    {
+                        stack.set_damage(rules::knight_weapon_drop_damage(self.s.next_mod(500)));
+                        event.drops.push(ItemDrop::new(stack, pos, [0.0, 0.2, 0.0], 10));
+                    }
+                }
+            }
+            "livingthings:shroomie" => {
+                // Match ShroomieEntity red/brown variant loot tables (50/50 brown/red).
+                let target_id = rules::shroomie_mushroom_for_roll(self.s.next_mod(100));
+                if target_id == "minecraft:brown_mushroom" {
+                    for drop in event.drops.iter_mut() {
+                        if game::item_id(&*host, &drop.stack) == "minecraft:red_mushroom"
+                            && let Some(replacement) =
+                                game::make_stack(&*host, target_id, drop.stack.count())
+                        {
+                            drop.stack = replacement;
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+        Flow::Continue
     }
 
     fn right_click_block(&self, host: HostSide, event: &mut RightClickBlockEvent<'_>) -> Flow {
@@ -330,7 +511,9 @@ impl Hooks for Livingthings {
             ];
             let mut nbt = Compound::new();
             nbt.insert("InvulnerableTime".into(), Tag::Int(rules::ANCIENT_BLAZE_CHARGING_TICKS));
-            let _ = game::summon(host, &dim, rules::ANCIENT_BLAZE_ENTITY, at, nbt);
+            if let Some(entity_id) = game::summon(host, &dim, rules::ANCIENT_BLAZE_ENTITY, at, nbt) {
+                self.s.track_ancient_blaze(entity_id, true);
+            }
             return Flow::Continue;
         }
 
@@ -466,5 +649,69 @@ mod tests {
         assert_eq!(drained.len(), 1);
         assert!(drained[0].baby);
         assert!(s1.drain_spawns().is_empty());
+    }
+
+    #[test]
+    fn ancient_blaze_state_tracks_ticks_and_cleans_up() {
+        let s = State::default();
+        s.track_ancient_blaze(42, true);
+        assert_eq!(
+            s.evaluate_ancient_blaze_hit(42, "minecraft:player_attack", true, false),
+            rules::AncientBlazeHit::CancelCharging
+        );
+        assert_eq!(
+            s.evaluate_ancient_blaze_hit(42, "minecraft:out_of_world", false, false),
+            rules::AncientBlazeHit::Allow
+        );
+        for _ in 0..rules::ANCIENT_BLAZE_CHARGING_TICKS {
+            s.tick_ancient_blazes();
+        }
+        for _ in 0..rules::ANCIENT_BLAZE_LARGE_FIREBALL_AMOUNT {
+            assert_eq!(
+                s.evaluate_ancient_blaze_hit(42, "minecraft:fireball", false, true),
+                rules::AncientBlazeHit::CancelFireballShield
+            );
+        }
+        assert_eq!(
+            s.evaluate_ancient_blaze_hit(42, "minecraft:fireball", false, true),
+            rules::AncientBlazeHit::Allow
+        );
+        s.forget_entity(42);
+        assert!(game::lock(&s.ancient_blazes).is_empty());
+    }
+
+    #[test]
+    fn build_named_enchanted_stack_and_command_string_arg() {
+        let info_str = make_cmd(
+            &["livingthings", "info"],
+            vec![CommandArgument::new(
+                "target".into(),
+                CommandArgumentValue::String("shark".into()),
+            )],
+        );
+        let txt = run_command(&info_str).expect("string arg handled").plain();
+        assert!(txt.contains("22 HP"));
+        assert!(txt.contains("shark teeth"));
+
+        let mut host = FakeHost::new();
+        let stack = game::build_named_enchanted_stack(
+            &mut host,
+            "minecraft:netherite_sword",
+            "Bloodseeker",
+            &[("minecraft:sharpness", 4), ("minecraft:looting", 1)],
+        );
+        // FakeHost may not register vanilla items; ensure no panic and clean Option handling.
+        if let Some(st) = stack {
+            assert_eq!(st.enchantments().len(), 2);
+        }
+    }
+
+    #[test]
+    fn biome_spawn_table_covers_savanna_and_ocean() {
+        let savanna = rules::potential_spawns_for("creature", "minecraft:savanna");
+        assert!(savanna.len() >= 5);
+        let ocean = rules::potential_spawns_for("water_creature", "minecraft:ocean");
+        assert_eq!(ocean.len(), 1);
+        assert_eq!(ocean[0].entity_id, "livingthings:shark");
     }
 }

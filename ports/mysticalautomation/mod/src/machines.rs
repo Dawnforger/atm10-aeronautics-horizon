@@ -2,13 +2,14 @@
 //! machines. Pure domain logic lives in `rules.rs`.
 
 use crate::game;
+use crate::optional_data::{OPTIONAL_MA_RECIPES, OPTIONAL_MADD_RECIPES};
 use crate::rules::{
     self, BASE_FUEL_CAPACITY, EnergyBuffer, EssenceTier, FERTILIZER_SCAN_FUEL_USAGE, Facing,
     FarmerProgress, FarmerRecipeData, FarmerResult, INFUSER_INPUT_COUNT, MAX_ENERGY_RECEIVE,
-    MachineKind, MachineStatus, UpgradeTier,
+    MachineConfig, MachineKind, MachineStatus, UpgradeTier,
 };
 use mod_api::*;
-use std::sync::atomic::AtomicU64;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 pub const FARMER_RECIPE_TYPE: &str = "mysticalautomation:farmer";
@@ -18,14 +19,59 @@ pub const MA_INFUSION_TYPE: &str = "mysticalagriculture:infusion";
 pub const MA_AWAKENING_TYPE: &str = "mysticalagriculture:awakening";
 pub const MA_ENCHANTER_TYPE: &str = "mysticalagriculture:enchanter";
 
+/// Collect overlay `(path, bytes)` entries for whichever optional dependencies are present.
+pub fn optional_data_pack_files(has_ma: bool, has_madd: bool) -> Vec<(String, Vec<u8>)> {
+    if !has_ma {
+        return Vec::new();
+    }
+    let mut out: Vec<(String, Vec<u8>)> = OPTIONAL_MA_RECIPES
+        .iter()
+        .map(|(k, s)| ((*k).to_string(), s.as_bytes().to_vec()))
+        .collect();
+    if has_madd {
+        out.extend(
+            OPTIONAL_MADD_RECIPES
+                .iter()
+                .map(|(k, s)| ((*k).to_string(), s.as_bytes().to_vec())),
+        );
+    }
+    out
+}
+
 /// Shared runtime state across all machine block entities.
 #[derive(Default)]
 pub struct Machines {
     farmer_cache: Mutex<(Vec<usize>, Arc<[FarmerRecipeData]>)>,
+    config: Mutex<MachineConfig>,
+    has_ma: AtomicBool,
+    has_madd: AtomicBool,
     rng: AtomicU64,
 }
 
 impl Machines {
+    pub fn set_optional_deps(&self, has_ma: bool, has_madd: bool) {
+        self.has_ma.store(has_ma, Ordering::Release);
+        self.has_madd.store(has_madd, Ordering::Release);
+    }
+
+    pub fn optional_deps(&self) -> (bool, bool) {
+        (
+            self.has_ma.load(Ordering::Acquire),
+            self.has_madd.load(Ordering::Acquire),
+        )
+    }
+
+    pub fn set_config(&self, cfg: MachineConfig) {
+        *game::lock(&self.config) = cfg;
+    }
+
+    pub fn config(&self) -> MachineConfig {
+        game::lock(&self.config).clone()
+    }
+
+    pub fn is_enabled(&self, kind: MachineKind) -> bool {
+        game::lock(&self.config).is_enabled(kind)
+    }
     /// Cached `mysticalautomation:farmer` recipes, invalidated automatically on `/reload`.
     pub fn farmer_recipes(&self, host: &dyn Host) -> Arc<[FarmerRecipeData]> {
         let table = host.recipes_of_type(FARMER_RECIPE_TYPE);
@@ -191,18 +237,84 @@ impl BlockEntityPart for MachinePart {
     fn screen_draw(&self, host: &dyn ClientHost, event: &mut ScreenDrawEvent<'_>) {
         draw_machine_screen(self.kind, host, event.data, &mut *event.draw, event.origin);
     }
+
+    fn screen_click(&self, _host: &dyn ClientHost, event: &mut ScreenClickEvent<'_>) -> Option<i32> {
+        let [x, y] = event.at;
+        match self.kind {
+            MachineKind::Infuser => rules::infuser_button_hit(x, y),
+            MachineKind::Enchanternator => rules::enchanternator_button_hit(x, y),
+            _ => None,
+        }
+    }
+
+    fn menu_button_valid(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut MenuButtonValidEvent<'_>,
+    ) -> Flow {
+        let id = event.context.id;
+        let valid = match self.kind {
+            MachineKind::Infuser => (0..=5).contains(&id),
+            MachineKind::Enchanternator => {
+                id == rules::ENCHANTERNATOR_BTN_DEC || id == rules::ENCHANTERNATOR_BTN_INC
+            }
+            _ => false,
+        };
+        if valid { Flow::Cancel } else { Flow::Continue }
+    }
+
+    fn menu_button(&self, _host: &mut dyn ServerHost, event: &mut MenuButtonEvent<'_>) {
+        let id = event.context.id;
+        match self.kind {
+            MachineKind::Infuser if (0..=5).contains(&id) => {
+                let selected = rules::clamp_infuser_index(id);
+                let prog_idx = game::nbt_int_or(&event.entity.nbt, "ProgressingIndex", -1);
+                game::set_nbt_int(&mut event.entity.nbt, "SelectedIndex", selected as i32);
+                if (selected as i32) <= prog_idx {
+                    game::set_nbt_int(&mut event.entity.nbt, "Progress", 0);
+                }
+                if event.entity.data.len() > 6 {
+                    event.entity.data[6] = selected as i32;
+                }
+            }
+            MachineKind::Enchanternator => {
+                let cur = if event.entity.nbt.get(&"SelectedLevel".into()).is_some() {
+                    rules::clamp_enchanternator_level_with_off(game::nbt_int(
+                        &event.entity.nbt,
+                        "SelectedLevel",
+                    ))
+                } else {
+                    1
+                };
+                let next = match id {
+                    rules::ENCHANTERNATOR_BTN_DEC => {
+                        rules::clamp_enchanternator_level_with_off(cur - 1)
+                    }
+                    rules::ENCHANTERNATOR_BTN_INC => {
+                        rules::clamp_enchanternator_level_with_off(cur + 1)
+                    }
+                    _ => return,
+                };
+                game::set_nbt_int(&mut event.entity.nbt, "SelectedLevel", next);
+                if event.entity.data.len() > 5 {
+                    event.entity.data[5] = next;
+                }
+            }
+            _ => {}
+        }
+    }
 }
 
-/// MenuPart validating slot placement (upgrade slot, crystal slot, fuel slot, outputs).
+/// MenuPart validating slot placement (upgrade slot, crystal slot, essence tiers, fuel, outputs).
 pub struct MachineMenuPart {
     pub kind: MachineKind,
 }
 
 #[mod_api::horizon_part]
 impl MenuPart for MachineMenuPart {
-    fn menu_slot_rules(&self, _host: &dyn Host, event: &mut MenuSlotRulesEvent<'_>) {
+    fn menu_slot_rules(&self, host: &dyn Host, event: &mut MenuSlotRulesEvent<'_>) {
         let slot = event.slot;
-        let item_id = game::known_item(event.stack.item());
+        let item_id = game::item_name(host, event.stack.item());
         if self.kind.is_output_slot(slot) {
             event.may_place = false;
             return;
@@ -221,8 +333,19 @@ impl MenuPart for MachineMenuPart {
             event.may_place = item_id.is_empty() || rules::solid_fuel_burn_time(item_id) > 0;
             return;
         }
+        if self.kind == MachineKind::Infuser && self.kind.input_slots().contains(&slot) {
+            let expected = EssenceTier::from_index(slot - 1);
+            event.may_place = item_id.is_empty()
+                || (expected.is_some() && EssenceTier::from_item_id(item_id) == expected);
+            return;
+        }
+        if self.kind == MachineKind::Farmer && self.kind.input_slots().contains(&slot) {
+            event.max_stack = 1;
+            event.may_place = true;
+            return;
+        }
         if self.kind == MachineKind::Fertilizer && self.kind.input_slots().contains(&slot) {
-            event.may_place = item_id.is_empty() || rules::is_known_fertilizer(item_id);
+            event.may_place = item_id.is_empty() || game::is_fertilizer(host, event.stack);
             return;
         }
         event.may_place = true;
@@ -273,12 +396,30 @@ fn tick_machine(
     let max_energy = kind.fuel_capacity(tier);
 
     let mut energy = EnergyBuffer {
-        energy: game::nbt_int(&entity.nbt, "energy"),
+        energy: game::read_energy_nbt(&entity.nbt),
         max_energy,
         fuel_left: game::nbt_int(&entity.nbt, "FuelLeft"),
         fuel_item_value: game::nbt_int(&entity.nbt, "FuelItemValue"),
     };
     energy.set_capacity(max_energy);
+
+    if !machines.is_enabled(kind) {
+        let was_running = game::nbt_bool(&entity.nbt, "Running");
+        game::set_nbt_bool(&mut entity.nbt, "Running", false);
+        let data = vec![
+            energy.energy_permille(),
+            energy.fuel_permille(),
+            MachineStatus::Disabled as i32,
+            0,
+        ];
+        if entity.data != data {
+            entity.data = data;
+        }
+        if was_running {
+            let _ = host.set_block_property(pos, "running", "false");
+        }
+        return;
+    }
 
     // Solid fuel burning step (shared across all 7 machines).
     let fuel_slot = kind.fuel_slot();
@@ -312,8 +453,8 @@ fn tick_machine(
         }
     };
 
-    // Persist shared energy/fuel/running fields.
-    game::set_nbt_int(&mut entity.nbt, "energy", energy.energy);
+    // Persist shared energy/fuel/running fields using upstream "Energy" NBT key.
+    game::write_energy_nbt(&mut entity.nbt, energy.energy);
     game::set_nbt_int(&mut entity.nbt, "FuelLeft", energy.fuel_left);
     game::set_nbt_int(&mut entity.nbt, "FuelItemValue", energy.fuel_item_value);
     game::set_nbt_bool(&mut entity.nbt, "Running", is_running);
@@ -397,8 +538,11 @@ fn tick_infuser(
     let Some(out_tier) = EssenceTier::from_index(idx).and_then(EssenceTier::next) else {
         return (false, MachineStatus::Idle, vec![0, op_time, selected as i32]);
     };
-    let out_slots = MachineKind::Infuser.output_slots();
-    if !game::can_fit_in_slots(host, &entity.items, out_slots, out_tier.item_id(), 1) {
+    // Exact upstream routing: chain intermediate tiers into the next essence input slot,
+    // and route only the selected target tier to output slot 8.
+    let target_slot = rules::infuser_output_slot(idx, selected);
+    let out_slots = [target_slot];
+    if !game::can_fit_in_slots(host, &entity.items, &out_slots, out_tier.item_id(), 1) {
         return (
             false,
             MachineStatus::OutputFull,
@@ -419,7 +563,7 @@ fn tick_infuser(
         progress = 0;
         let in_slot = MachineKind::Infuser.input_slots()[idx];
         game::shrink_slot(&mut entity.items, in_slot, INFUSER_INPUT_COUNT);
-        game::insert_into_slots(host, &mut entity.items, out_slots, out_tier.item_id(), 1);
+        game::insert_into_slots(host, &mut entity.items, &out_slots, out_tier.item_id(), 1);
         // Wear non-reusable infusion crystal if present.
         if !rules::is_reusable_crystal(crystal_id)
             && let Some(crystal) = entity.items[crystal_slot].as_mut()
@@ -494,7 +638,11 @@ fn tick_farmer(
         return (
             false,
             MachineStatus::OutputFull,
-            vec![prog.progress, recipe.total_operation_time(UpgradeTier::None), prog.current_stage(op_time)],
+            vec![
+                prog.progress,
+                op_time.saturating_mul(recipe.stages.max(1)),
+                prog.current_stage(op_time),
+            ],
         );
     }
 
@@ -535,7 +683,18 @@ fn tick_fertilizer(
 ) -> (bool, MachineStatus, Vec<i32>) {
     let range_side = rules::fertilizer_area_side(tier);
     let mut progress = game::nbt_int(&entity.nbt, "Progress");
-    let mut scan_idx = game::nbt_int(&entity.nbt, "LastScanIndex");
+    // Upstream FertilizerTileEntity initializes lastScanIndex = -1 so scan index 0 runs first.
+    let mut scan_idx = game::nbt_int_or(&entity.nbt, "LastScanIndex", -1);
+
+    // Upstream checks energy >= getFuelUsage() and !level.hasNeighborSignal(pos).
+    if energy.energy < fuel_usage {
+        return (false, MachineStatus::NoFuel, vec![progress, range_side]);
+    }
+    if let Some(level) = host.level(host.dimension())
+        && level.has_neighbor_signal(&*host, pos)
+    {
+        return (false, MachineStatus::RedstonePaused, vec![progress, range_side]);
+    }
 
     let fert_slot = MachineKind::Fertilizer
         .input_slots()
@@ -548,63 +707,65 @@ fn tick_fertilizer(
         });
 
     let Some(slot) = fert_slot else {
-        game::set_nbt_int(&mut entity.nbt, "Progress", 0);
+        if progress > 0 {
+            game::set_nbt_int(&mut entity.nbt, "Progress", 0);
+        }
         return (false, MachineStatus::Idle, vec![0, range_side]);
     };
 
-    if energy.energy < FERTILIZER_SCAN_FUEL_USAGE {
-        return (false, MachineStatus::NoFuel, vec![progress, range_side]);
+    // Upstream advances progress silently until progress >= op_time, then scans one tile.
+    progress += 1;
+    if progress < op_time {
+        game::set_nbt_int(&mut entity.nbt, "Progress", progress);
+        return (true, MachineStatus::Scanning, vec![progress, range_side]);
     }
 
-    // Active fertilization step every `op_time` ticks; otherwise scan next tile for 10 FE.
-    progress += 1;
     let (next_idx, target) = rules::fertilizer_next_position(pos, facing, tier, scan_idx);
     scan_idx = next_idx;
     game::set_nbt_int(&mut entity.nbt, "LastScanIndex", scan_idx);
+    game::set_nbt_int(&mut entity.nbt, "Progress", 0);
 
     let mut did_grow = false;
     if let Some(level) = host.level(host.dimension())
-        && let Some(block_key) = level.block(&*host, target)
         && let Some(state) = level.block_state(&*host, target)
     {
-        let block_id = game::block_name(&*host, block_key);
-        if let Some(max_age) = rules::vanilla_crop_max_age(block_id)
+        let is_bonemealable = host
+            .block_states()
+            .is_bonemealable(state)
+            .unwrap_or(false);
+        if is_bonemealable && level.bone_meal(host, target) {
+            energy.consume(fuel_usage);
+            game::shrink_slot(&mut entity.items, slot, 1);
+            did_grow = true;
+        } else if !is_bonemealable
+            && let Some(level) = host.level(host.dimension())
+            && let Some(block_key) = level.block(&*host, target)
+            && let Some(max_age) = rules::vanilla_crop_max_age(game::block_name(&*host, block_key))
             && let Ok(Some(age_str)) = state.property(&host.block_states(), "age")
             && let Ok(age) = age_str.parse::<i32>()
             && age < max_age
         {
-            if energy.consume(fuel_usage) {
-                if progress >= op_time {
-                    progress = 0;
-                    let next_age = (age + 1).min(max_age).to_string();
-                    if host.set_block_property(target, "age", &next_age) {
-                        game::shrink_slot(&mut entity.items, slot, 1);
-                        did_grow = true;
-                    }
-                }
+            let next_age = (age + 1).min(max_age).to_string();
+            if host.set_block_property(target, "age", &next_age) {
+                energy.consume(fuel_usage);
+                game::shrink_slot(&mut entity.items, slot, 1);
+                did_grow = true;
             } else {
-                return (false, MachineStatus::NoFuel, vec![progress, range_side]);
+                energy.consume(FERTILIZER_SCAN_FUEL_USAGE);
             }
         } else {
             energy.consume(FERTILIZER_SCAN_FUEL_USAGE);
-            if progress >= op_time {
-                progress = 0;
-            }
         }
     } else {
         energy.consume(FERTILIZER_SCAN_FUEL_USAGE);
-        if progress >= op_time {
-            progress = 0;
-        }
     }
 
-    game::set_nbt_int(&mut entity.nbt, "Progress", progress);
     let status = if did_grow {
         MachineStatus::Running
     } else {
         MachineStatus::Scanning
     };
-    (true, status, vec![progress, range_side])
+    (true, status, vec![0, range_side])
 }
 
 fn tick_crafter(
@@ -650,8 +811,10 @@ fn tick_crafter(
     progress += 1;
     if progress >= op_time {
         progress = 0;
+        let mut remainders = matched.remainders.into_iter();
         for i in 0..9 {
-            game::shrink_slot(&mut entity.items, i, 1);
+            let rem = remainders.next().flatten();
+            game::shrink_slot_with_remainder(&mut entity.items, i, rem);
         }
         game::insert_into_slots(host, &mut entity.items, out_slots, out_id, result.count());
     }
@@ -668,8 +831,18 @@ fn tick_enchanternator(
     fuel_usage: i32,
 ) -> (bool, MachineStatus, Vec<i32>) {
     let mut progress = game::nbt_int(&entity.nbt, "Progress");
-    let level = rules::clamp_enchanternator_level(game::nbt_int(&entity.nbt, "SelectedLevel").max(1));
+    let level = if entity.nbt.get(&"SelectedLevel".into()).is_some() {
+        rules::clamp_enchanternator_level_with_off(game::nbt_int(&entity.nbt, "SelectedLevel"))
+    } else {
+        1
+    };
     game::set_nbt_int(&mut entity.nbt, "SelectedLevel", level);
+
+    // Upstream Enchanternator pauses when selectedLevel == 0.
+    if level <= 0 {
+        game::set_nbt_int(&mut entity.nbt, "Progress", 0);
+        return (false, MachineStatus::Idle, vec![0, 0]);
+    }
 
     // Soft-dependency lookup: if Mystical Agriculture's enchanter recipes aren't installed, stay idle.
     let recipes = host.recipes_of_type(MA_ENCHANTER_TYPE);
@@ -812,13 +985,22 @@ pub fn draw_machine_screen(
     let label = host.translate(key).unwrap_or_else(|| key.to_string());
     draw.text(&label, [ox + 30.0, oy + 71.0], 0xFF404040, false);
 
-    // Machine-specific info line.
+    // Machine-specific info line and interactive button widgets.
     match kind {
         MachineKind::Infuser => {
-            let tier_name = EssenceTier::from_index(get(6).clamp(0, 5) as usize)
+            let selected = get(6).clamp(0, 5) as usize;
+            let tier_name = EssenceTier::from_index(selected)
                 .map(EssenceTier::name)
                 .unwrap_or("Insanium");
             draw.text(&format!("Target: {tier_name}"), [ox + 50.0, oy + 20.0], 0xFF404040, false);
+            let labels = ["I", "P", "T", "Im", "S", "In"];
+            for (i, lbl) in labels.iter().enumerate() {
+                let bx = ox + 28.0 + (i as f32) * 18.0;
+                let by = oy + 43.0;
+                let bg = if i == selected { 0xFF4CD964 } else { 0xFF555555 };
+                draw.fill([bx, by, 12.0, 8.0], bg);
+                draw.text(lbl, [bx + 2.0, by], 0xFFFFFFFF, false);
+            }
         }
         MachineKind::Farmer => {
             let (progress, total, stage) = (get(4), get(5).max(1), get(6));
@@ -832,8 +1014,17 @@ pub fn draw_machine_screen(
             draw.text(&format!("Area: {side}x{side}"), [ox + 44.0, oy + 14.0], 0xFF404040, false);
         }
         MachineKind::Enchanternator => {
-            let lvl = rules::clamp_enchanternator_level(get(5).max(1));
-            draw.text(&format!("Lv {lvl}"), [ox + 92.0, oy + 39.0], 0xFF404040, false);
+            let lvl = rules::clamp_enchanternator_level_with_off(get(5));
+            let text = if lvl == 0 {
+                "Off".to_string()
+            } else {
+                format!("Lv {lvl}")
+            };
+            draw.text(&text, [ox + 92.0, oy + 39.0], 0xFF404040, false);
+            draw.fill([ox + 88.0, oy + 51.0, 12.0, 11.0], 0xFF555555);
+            draw.text("-", [ox + 91.0, oy + 52.0], 0xFFFFFFFF, false);
+            draw.fill([ox + 104.0, oy + 51.0, 12.0, 11.0], 0xFF555555);
+            draw.text("+", [ox + 107.0, oy + 52.0], 0xFFFFFFFF, false);
         }
         _ => {}
     }

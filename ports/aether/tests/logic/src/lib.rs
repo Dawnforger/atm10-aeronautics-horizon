@@ -110,6 +110,57 @@ mod tests {
         );
         assert_eq!(rules::icestone_freeze_block("minecraft:water"), Some("minecraft:ice"));
         assert_eq!(rules::icestone_freeze_block("minecraft:lava"), Some("minecraft:obsidian"));
+        assert_eq!(rules::ultracold_placement_conversion("minecraft:lava"), Some("aether:aerogel"));
+        assert_eq!(rules::ultracold_placement_conversion("minecraft:water"), None);
+    }
+
+    #[test]
+    fn double_drops_and_music_disc_enchanting_match_upstream() {
+        // Exact 21 blocks with aether:double_drops in jar (ores zanite/gravitite excluded)
+        assert!(rules::is_double_drop_block("aether:holystone"));
+        assert!(rules::is_double_drop_block("aether:ambrosium_ore"));
+        assert!(rules::is_double_drop_block("aether:skyroot_leaves"));
+        assert!(rules::is_double_drop_block("aether:golden_oak_wood"));
+        assert!(rules::is_double_drop_block("aether:berry_bush"));
+        assert!(!rules::is_double_drop_block("aether:zanite_ore"));
+        assert!(!rules::is_double_drop_block("aether:gravitite_ore"));
+        assert!(!rules::is_double_drop_block("aether:icestone"));
+
+        // #aether:accepted_music_discs (11 discs -> music_disc_aether_tune; cat is NOT accepted)
+        assert_eq!(machines::ACCEPTED_MUSIC_DISCS.len(), 11);
+        for disc in machines::ACCEPTED_MUSIC_DISCS {
+            let r = machines::find_enchanting(disc).expect("accepted disc must enchant");
+            assert_eq!(r.output, "aether:music_disc_aether_tune");
+            assert_eq!(r.cooking_time, 500);
+        }
+        assert!(machines::find_enchanting("minecraft:music_disc_cat").is_none());
+        assert_eq!(
+            machines::find_enchanting("minecraft:music_disc_strad").map(|r| r.output),
+            Some("aether:music_disc_chinchilla")
+        );
+    }
+
+    #[test]
+    fn machines_and_non_cubes_avoid_furnace_template_and_xray_occlusion() {
+        for m in ["altar", "freezer", "incubator"] {
+            let b = catalog::find_block(m).unwrap();
+            assert_ne!(b.template, "minecraft:furnace", "{m} must not use furnace template");
+        }
+        for b in catalog::BLOCKS {
+            if b.name.ends_with("_slab")
+                || b.name.ends_with("_stairs")
+                || b.name.ends_with("_wall")
+                || b.name.ends_with("_bed")
+                || b.name.contains("path")
+                || b.name.contains("farmland")
+            {
+                assert_eq!(b.occludes, Some(false), "non-cube {} must set occludes=false", b.name);
+            }
+        }
+        for i in catalog::ITEMS {
+            assert_ne!(i.template, "minecraft:diamond_block", "bad item template on {}", i.name);
+            assert_ne!(i.template, "minecraft:emerald_block", "bad item template on {}", i.name);
+        }
     }
 
     #[test]

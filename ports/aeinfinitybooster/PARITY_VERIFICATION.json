@@ -1,0 +1,16 @@
+{
+  "port_id": "aeinfinitybooster",
+  "verdict": "APPROVED",
+  "parity_pct": 48,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Applied Energistics 2 (ae2) is not yet installed/linked in this Horizon 0342a42 wave, so the 5 runtime Java Mixins targeting appeng.* classes cannot attach yet (all rules/constants/math implemented in clean-room Rust).",
+    "infinity_card shaped recipe requires ae2:wireless_booster and is emitted dynamically via data_pack_files only when ae2 is loaded (dimension_card recipe is active now).",
+    "NeoForge IConfigScreenFactory integer config screen omitted (common TOML hot-reload + commands used instead).",
+    "Minor upstream Set.forEach overwrite quirk documented (deterministic Dimension Card priority enforced)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (3e09e02562d4...057ce) and dist/aeinfinitybooster.hmod (23,654 B, 12 entries, only 2 clean-room items/*.json pointers, strict ARR_USE_JAR, LGPL-2.1-or-later, portable native library). texture_audit.py passed (100%, 0 ARR leaks, lang from jar:assets/aeinfinitybooster/lang/en_us.json, 0 declared blocks). 10/10 logic + 7/7 FakeHost tests (max_stack_size=1 fix, tested-WAP dimension check). wave_verify.py passed 34/34 steps (6.59s, 0 log errors): status/reload/check x4, signal same/remote_card/other x2, recipe give dimension_card unlocked 1 recipe, and both cards given & inventoried. Honest parity graded 48%. visual: n/a (0 declared blocks)."
+}

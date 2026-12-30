@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:oak_stairs",
+  "template": "minecraft:quartz_block",
   "item": true,
   "properties": {
     "hardness": 2.0,
@@ -8,5 +8,30 @@
     "requires_tool": false,
     "occludes": false,
     "light": 0
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    "shape": {
+      "type": "enum",
+      "values": [
+        "default",
+        "inside_corner_left",
+        "inside_corner_right",
+        "outside_corner_left",
+        "outside_corner_right"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "shape": "default"
   }
 }

@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "G": "minecraft:glass",
-    "R": "minecraft:diamond_block"
+    "R": "minecraft:diamond"
   },
   "pattern": [
     "RRR",

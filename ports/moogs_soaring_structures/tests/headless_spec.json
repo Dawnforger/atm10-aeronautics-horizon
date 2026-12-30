@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "castle_tower"
+      "contains": "mss:1_21_9/castle_tower"
     },
     {
       "action": "command",
@@ -18,7 +18,47 @@
     },
     {
       "action": "assert_message",
-      "contains": "arena/arena_2"
+      "contains": "mss:1_21_9/arena/arena_2"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mss:1_21_0/arena/arena_13 ~0 ~20 ~20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mss:1_21_0/arena/arena_13"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mss:1_21_9/large_tower ~20 ~70 ~"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mss:1_21_9/large_tower"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mss:1_21_9/desert_pyramid ~-20 ~70 ~"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mss:1_21_9/desert_pyramid"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mss:1_21_9/taiga ~0 ~40 ~20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mss:1_21_9/taiga"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mss:1_21_0/muddy_water_hole ~0 ~40 ~-20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mss:1_21_0/muddy_water_hole"
     },
     {
       "action": "command",
@@ -26,19 +66,95 @@
     },
     {
       "action": "assert_message",
-      "contains": "item"
+      "contains": "Dropped"
     },
     {
       "action": "command",
       "cmd": "loot give @s loot mss:general"
     },
     {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
       "action": "command",
       "cmd": "loot give @s loot mss:arena_amethyst_cove"
     },
     {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
       "action": "command",
       "cmd": "loot give @s loot mss:arena_mossy_hallway_chest"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:abandoned"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:empty"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:houses_rare"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:houses_uncommon"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:arena/vault"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:arena/vault_ominous"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:arena/trial_spawner/key"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Trial Key]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:pots/desert"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
     },
     {
       "action": "command",
@@ -56,6 +172,7 @@
     "mss:.*refused",
     "mss:.*unknown processor",
     "mss:.*decode error",
-    "moogs_structures:"
+    "moogs_structures:",
+    "minecraft:chain[^a-z_]"
   ]
 }

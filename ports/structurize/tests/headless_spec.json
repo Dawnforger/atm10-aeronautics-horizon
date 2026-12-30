@@ -6,6 +6,14 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "structurize help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "tag {set,add,remove,list}"
+    },
+    {
+      "action": "command",
       "cmd": "structurize list"
     },
     {
@@ -14,7 +22,7 @@
     },
     {
       "action": "command",
-      "cmd": "structurize caliper 0 64 0 3 64 4"
+      "cmd": "structurize caliper 0 100 0 3 100 4"
     },
     {
       "action": "assert_message",
@@ -22,15 +30,128 @@
     },
     {
       "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
       "cmd": "give @p structurize:sceptergold 1"
     },
     {
-      "action": "command",
-      "cmd": "setblock 0 70 0 structurize:blocktagsubstitution"
+      "action": "assert_inventory",
+      "item": "structurize:sceptergold",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "structurize tag add 0 70 0 0 71 0 groundlevel"
+      "cmd": "give @p structurize:sceptersteel 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:sceptersteel",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p structurize:shapetool 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:shapetool",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p structurize:sceptertag 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:sceptertag",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p structurize:caliper 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:caliper",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 structurize:blocksubstitution"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "is": "structurize:blocksubstitution"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 structurize:blocksolidsubstitution"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 0],
+      "is": "structurize:blocksolidsubstitution"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 structurize:blockfluidsubstitution"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "is": "structurize:blockfluidsubstitution"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 structurize:blocktagsubstitution"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "is": "structurize:blocktagsubstitution"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:blocksubstitution",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:blocksolidsubstitution",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:blockfluidsubstitution",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "structurize:blocktagsubstitution",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "structurize tag add 3 100 0 3 101 0 groundlevel"
     },
     {
       "action": "assert_message",
@@ -38,15 +159,31 @@
     },
     {
       "action": "command",
-      "cmd": "structurize tag list 0 70 0"
+      "cmd": "structurize tag list 3 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "groundlevel"
+      "contains": "(0,1,0): [groundlevel]"
     },
     {
       "action": "command",
-      "cmd": "structurize shape cube 5 70 5 3 3 3 minecraft:stone"
+      "cmd": "structurize tag remove 3 100 0 3 101 0 groundlevel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed tag 'groundlevel'"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize tag list 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no tags"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize shape cube 10 100 10 3 3 3 minecraft:stone"
     },
     {
       "action": "assert_message",
@@ -58,8 +195,33 @@
     },
     {
       "action": "assert_block",
-      "pos": [5, 70, 5],
+      "pos": [10, 100, 10],
       "is": "minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize replace 10 100 10 10 100 10 minecraft:stone minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Queued replacement of 1"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 10],
+      "is": "minecraft:cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize history"
+    },
+    {
+      "action": "assert_message",
+      "contains": "done"
     },
     {
       "action": "command",
@@ -67,12 +229,67 @@
     },
     {
       "action": "assert_message",
-      "contains": "Adding undo"
+      "contains": "Adding undo of operation #2"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 10],
+      "is": "minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize redo"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Adding redo of operation #2"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 10],
+      "is": "minecraft:cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize paste big_well 25 100 25 R90"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rot R90"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.8
+    },
+    {
+      "action": "assert_block",
+      "pos": [25, 100, 25],
+      "is": "structurize:blocktagsubstitution"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize tag list 25 100 25"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(-2,-2,0): [groundlevel]"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*structurize",
     "panicked at.*structurize",
-    "Part is attached twice"
+    "Part is attached twice",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for structurize:",
+    "missing block model structurize:"
   ]
 }

@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "above=false,below=false,facing=east,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green"
+    },
+    "above=false,below=false,facing=east,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0"
+    },
+    "above=false,below=false,facing=north,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green",
+      "y": 270
+    },
+    "above=false,below=false,facing=north,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0",
+      "y": 270
+    },
+    "above=false,below=false,facing=south,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green",
+      "y": 90
+    },
+    "above=false,below=false,facing=south,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0",
+      "y": 90
+    },
+    "above=false,below=false,facing=west,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green",
+      "y": 180
+    },
+    "above=false,below=false,facing=west,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0",
+      "y": 180
+    },
+    "above=false,below=true,facing=east,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_top_green0"
+    },
+    "above=false,below=true,facing=east,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_top_green"
+    },
+    "above=false,below=true,facing=north,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_top_green0",
+      "y": 270
+    },
+    "above=false,below=true,facing=north,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_top_green",
+      "y": 270
+    },
+    "above=false,below=true,facing=south,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_top_green0",
+      "y": 90
+    },
+    "above=false,below=true,facing=south,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_top_green",
+      "y": 90
+    },
+    "above=false,below=true,facing=west,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_top_green0",
+      "y": 180
+    },
+    "above=false,below=true,facing=west,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_top_green",
+      "y": 180
+    },
+    "above=true,below=false,facing=east,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green"
+    },
+    "above=true,below=false,facing=east,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0"
+    },
+    "above=true,below=false,facing=north,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green",
+      "y": 270
+    },
+    "above=true,below=false,facing=north,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0",
+      "y": 270
+    },
+    "above=true,below=false,facing=south,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green",
+      "y": 90
+    },
+    "above=true,below=false,facing=south,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0",
+      "y": 90
+    },
+    "above=true,below=false,facing=west,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green",
+      "y": 180
+    },
+    "above=true,below=false,facing=west,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_bot_green0",
+      "y": 180
+    },
+    "above=true,below=true,facing=east,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green"
+    },
+    "above=true,below=true,facing=east,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green"
+    },
+    "above=true,below=true,facing=north,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green",
+      "y": 270
+    },
+    "above=true,below=true,facing=north,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green",
+      "y": 270
+    },
+    "above=true,below=true,facing=south,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green",
+      "y": 90
+    },
+    "above=true,below=true,facing=south,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green",
+      "y": 90
+    },
+    "above=true,below=true,facing=west,water=false": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green",
+      "y": 180
+    },
+    "above=true,below=true,facing=west,water=true": {
+      "model": "mcwroofs:block/gutter/gutter_middle_green",
+      "y": 180
+    }
+  }
+}

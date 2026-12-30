@@ -74,10 +74,10 @@ impl Oritechsablecompat {
         }
 
         let mut st = self.lock_state();
-        st.registry.counters.commands_run += 1;
 
         let msg = match words.as_slice() {
             ["oritechsablecompat", "status"] => {
+                st.registry.counters.commands_run += 1;
                 let c = st.registry.counters;
                 format!(
                     "oritechsablecompat active: plots={} cmds={} sounds={}/{} explosions={}/{}",
@@ -93,6 +93,9 @@ impl Oritechsablecompat {
                 let Some(id) = game::arg_str(cmd, "id") else {
                     return Some("missing <id:id> argument".to_owned());
                 };
+                if !rules::is_valid_id(&id) {
+                    return Some(format!("invalid plot id: {id}"));
+                }
                 let (Some(min_x), Some(min_y), Some(min_z)) = (
                     game::arg_i32(cmd, "min_x"),
                     game::arg_i32(cmd, "min_y"),
@@ -114,6 +117,7 @@ impl Oritechsablecompat {
                 ) else {
                     return Some("invalid plot offset".to_owned());
                 };
+                st.registry.counters.commands_run += 1;
                 let lo = Vec3::new(
                     min_x.min(max_x) as f64,
                     min_y.min(max_y) as f64,
@@ -125,7 +129,7 @@ impl Oritechsablecompat {
                     min_z.max(max_z) as f64,
                 );
                 let plot = SubLevelPlot {
-                    id: id.to_owned(),
+                    id: id.clone(),
                     bounds: Aabb::new(lo, hi),
                     pose: Pose3d::translation(dx as f64, dy as f64, dz as f64),
                 };
@@ -139,13 +143,15 @@ impl Oritechsablecompat {
                 let Some(id) = game::arg_str(cmd, "id") else {
                     return Some("missing <id:id> argument".to_owned());
                 };
-                if st.registry.remove(id).is_some() {
+                st.registry.counters.commands_run += 1;
+                if st.registry.remove(&id).is_some() {
                     format!("plot removed {id}")
                 } else {
                     format!("plot not found {id}")
                 }
             }
             ["oritechsablecompat", "plot", "list"] => {
+                st.registry.counters.commands_run += 1;
                 if st.registry.is_empty() {
                     "plots: none".to_owned()
                 } else {
@@ -154,6 +160,7 @@ impl Oritechsablecompat {
                 }
             }
             ["oritechsablecompat", "plot", "clear"] => {
+                st.registry.counters.commands_run += 1;
                 let n = st.registry.clear();
                 st.last_projected_sound = None;
                 st.last_projected_explosion = None;
@@ -167,6 +174,7 @@ impl Oritechsablecompat {
                 ) else {
                     return Some("invalid coordinates".to_owned());
                 };
+                st.registry.counters.commands_run += 1;
                 let local = Vec3::new(x, y, z);
                 match st.registry.project_out(local) {
                     Some((id, world)) => {
@@ -188,6 +196,7 @@ impl Oritechsablecompat {
                 ) else {
                     return Some("invalid laser_energy arguments".to_owned());
                 };
+                st.registry.counters.commands_run += 1;
                 let energy = target_energy_needed(
                     base,
                     hardness as f32,
@@ -207,6 +216,7 @@ impl Oritechsablecompat {
                 ) else {
                     return Some("invalid sound_params arguments".to_owned());
                 };
+                st.registry.counters.commands_run += 1;
                 match compute_keyframe_sound_params(
                     Vec3::ZERO,
                     Vec3::new(dist, 0.0, 0.0),
@@ -234,6 +244,7 @@ impl Oritechsablecompat {
                 ) else {
                     return Some("invalid nuke_plan arguments".to_owned());
                 };
+                st.registry.counters.commands_run += 1;
                 let local = BlockPos::new(x, y, z);
                 let pose = st
                     .registry
@@ -245,16 +256,18 @@ impl Oritechsablecompat {
                         explode_world_pos,
                         power,
                         fire,
+                        sound_id,
                         ..
                     } => format!(
-                        "nuke_plan boring pos=({:.1},{:.1},{:.1}) power={power:.1} fire={fire}",
+                        "nuke_plan boring pos=({:.1},{:.1},{:.1}) power={power:.1} fire={fire} sound={sound_id}",
                         explode_world_pos.x, explode_world_pos.y, explode_world_pos.z
                     ),
                     NukePrimePlan::ReactorExplosion {
                         local_place_pos,
                         block_id,
+                        sound_id,
                     } => format!(
-                        "nuke_plan reactor block={block_id} at=({},{},{})",
+                        "nuke_plan reactor block={block_id} at=({},{},{}) sound={sound_id}",
                         local_place_pos.x, local_place_pos.y, local_place_pos.z
                     ),
                 }
@@ -355,10 +368,15 @@ impl Hooks for Oritechsablecompat {
     fn explosion_prime(&self, _host: &mut dyn ServerHost, event: &mut ExplosionPrimeEvent) {
         let mut st = self.lock_state();
         let pos = Vec3::new(event.center[0], event.center[1], event.center[2]);
-        if let Some((plot_id, world)) = st.registry.project_out(pos) {
-            let plot_id = plot_id.to_owned();
-            st.last_projected_explosion = Some((plot_id, [world.x, world.y, world.z]));
+        let Some(plot) = st.registry.containing(pos) else {
+            return;
+        };
+        if plot.pose.is_identity_translation() {
+            return;
         }
+        let world = plot.pose.transform_position(pos);
+        let plot_id = plot.id.clone();
+        st.last_projected_explosion = Some((plot_id, [world.x, world.y, world.z]));
     }
 
     fn explosion_start(
@@ -744,6 +762,216 @@ mod tests {
                 Some(("osc:deck".to_owned(), [105.0, 30.0, 65.0]))
             );
             assert!(!st.reprojecting_explosion);
+        });
+    }
+
+    #[test]
+    fn id_argument_variant_and_edge_cases() {
+        let entries = vec![ModEntry::new(
+            "oritechsablecompat",
+            Box::new(Oritechsablecompat::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let m = Oritechsablecompat::default();
+
+            // Unknown subcommand returns Flow::Continue and does not bump commands_run.
+            let bad_cmd = CommandInvocation::new(
+                vec!["oritechsablecompat".into(), "bogus".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+            let mut bad_ev = RunModCommandEvent {
+                source: &source,
+                command: &bad_cmd,
+                cancelled: false,
+            };
+            assert!(matches!(m.run_mod_command(&mut host, &mut bad_ev), Flow::Continue));
+            assert_eq!(m.lock_state().registry.counters.commands_run, 0);
+
+            // plot list when empty.
+            let empty_list = invoke(&m, &mut host, &["oritechsablecompat", "plot", "list"], vec![]);
+            assert!(empty_list.contains("plots: none"));
+
+            // Invalid plot ID is rejected without registering.
+            let bad_id = invoke(
+                &m,
+                &mut host,
+                &["oritechsablecompat", "plot", "add"],
+                vec![
+                    CommandArgument::new("id".into(), CommandArgumentValue::String("Bad ID!".into())),
+                    CommandArgument::new("min_x".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("min_y".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("min_z".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("max_x".into(), CommandArgumentValue::Integer(10)),
+                    CommandArgument::new("max_y".into(), CommandArgumentValue::Integer(10)),
+                    CommandArgument::new("max_z".into(), CommandArgumentValue::Integer(10)),
+                    CommandArgument::new("dx".into(), CommandArgumentValue::Integer(5)),
+                    CommandArgument::new("dy".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("dz".into(), CommandArgumentValue::Integer(0)),
+                ],
+            );
+            assert!(bad_id.contains("invalid plot id"));
+            assert!(m.lock_state().registry.is_empty());
+
+            // CommandArgumentValue::Id works for both add and remove, and reversed bounds normalize.
+            let ident = Identifier::parse("osc:id_ship").unwrap();
+            let add_id = invoke(
+                &m,
+                &mut host,
+                &["oritechsablecompat", "plot", "add"],
+                vec![
+                    CommandArgument::new("id".into(), CommandArgumentValue::Id(ident.clone())),
+                    CommandArgument::new("min_x".into(), CommandArgumentValue::Integer(200)),
+                    CommandArgument::new("min_y".into(), CommandArgumentValue::Integer(10)),
+                    CommandArgument::new("min_z".into(), CommandArgumentValue::Integer(300)),
+                    CommandArgument::new("max_x".into(), CommandArgumentValue::Integer(100)),
+                    CommandArgument::new("max_y".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("max_z".into(), CommandArgumentValue::Integer(200)),
+                    CommandArgument::new("dx".into(), CommandArgumentValue::Integer(-50)),
+                    CommandArgument::new("dy".into(), CommandArgumentValue::Integer(5)),
+                    CommandArgument::new("dz".into(), CommandArgumentValue::Integer(-100)),
+                ],
+            );
+            assert!(add_id.contains("osc:id_ship"));
+            assert!(add_id.contains("(100,0,200)..(200,10,300)"));
+
+            // Integer literals passed to <x:number> work defensively.
+            let proj_int = invoke(
+                &m,
+                &mut host,
+                &["oritechsablecompat", "project"],
+                vec![
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(150)),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(5)),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(250)),
+                ],
+            );
+            assert!(proj_int.contains("100.00, 10.00, 150.00"));
+
+            // Reactor nuke_plan includes sound id and block id.
+            let reactor = invoke(
+                &m,
+                &mut host,
+                &["oritechsablecompat", "nuke_plan"],
+                vec![
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(150)),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(5)),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(250)),
+                    CommandArgument::new("boring".into(), CommandArgumentValue::Boolean(false)),
+                ],
+            );
+            assert!(reactor.contains("oritech:reactor_explosion_medium"));
+            assert!(reactor.contains("minecraft:entity.tnt.primed"));
+
+            let rm_id = invoke(
+                &m,
+                &mut host,
+                &["oritechsablecompat", "plot", "remove"],
+                vec![CommandArgument::new("id".into(), CommandArgumentValue::Id(ident))],
+            );
+            assert!(rm_id.contains("plot removed osc:id_ship"));
+
+            let rm_miss = invoke(
+                &m,
+                &mut host,
+                &["oritechsablecompat", "plot", "remove"],
+                vec![CommandArgument::new("id".into(), CommandArgumentValue::String("osc:nope".into()))],
+            );
+            assert!(rm_miss.contains("plot not found osc:nope"));
+        });
+    }
+
+    #[test]
+    fn identity_plot_and_client_sound_behave_safely() {
+        let entries = vec![ModEntry::new(
+            "oritechsablecompat",
+            Box::new(Oritechsablecompat::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let _world =
+                mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = FakeHost::new();
+            let m = Oritechsablecompat::default();
+
+            m.lock_state().registry.register(SubLevelPlot {
+                id: "osc:identity".into(),
+                bounds: Aabb::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(50.0, 50.0, 50.0)),
+                pose: Pose3d::IDENTITY,
+            });
+            m.lock_state().registry.register(SubLevelPlot {
+                id: "osc:moved".into(),
+                bounds: Aabb::new(Vec3::new(100.0, 0.0, 100.0), Vec3::new(150.0, 50.0, 150.0)),
+                pose: Pose3d::translation(10.0, 20.0, 30.0),
+            });
+
+            // Identity plot skips sound replay and explosion_prime recording.
+            let mut sound_id = Identifier::parse("minecraft:block.stone.hit").unwrap();
+            let mut source = SoundSource::Blocks;
+            let mut sev_id = PlayLevelSoundAtPositionEvent {
+                level: host.level.level(),
+                position: [5.0, 5.0, 5.0],
+                sound: &mut sound_id,
+                source: &mut source,
+                volume: 1.0,
+                pitch: 1.0,
+                original_volume: 1.0,
+                original_pitch: 1.0,
+                cancelled: false,
+            };
+            assert!(matches!(
+                m.play_level_sound_at_position(HostSide::Server(&mut host), &mut sev_id),
+                Flow::Continue
+            ));
+            assert_eq!(host.sounds.len(), 0);
+            assert_eq!(m.lock_state().registry.counters.sounds_projected, 0);
+
+            let mut ep_id = ExplosionPrimeEvent {
+                center: [5.0, 5.0, 5.0],
+                radius: 4.0,
+            };
+            m.explosion_prime(&mut host, &mut ep_id);
+            assert_eq!(m.lock_state().last_projected_explosion, None);
+
+            // Moved plot records explosion_prime projection.
+            let mut ep_mv = ExplosionPrimeEvent {
+                center: [105.0, 5.0, 110.0],
+                radius: 4.0,
+            };
+            m.explosion_prime(&mut host, &mut ep_mv);
+            assert_eq!(
+                m.lock_state().last_projected_explosion,
+                Some(("osc:moved".to_owned(), [115.0, 25.0, 140.0]))
+            );
+
+            // Client-side sound inside moved plot records projection and continues safely.
+            let mut sev_client = PlayLevelSoundAtPositionEvent {
+                level: host.level.level(),
+                position: [110.0, 10.0, 120.0],
+                sound: &mut sound_id,
+                source: &mut source,
+                volume: 1.0,
+                pitch: 1.0,
+                original_volume: 1.0,
+                original_pitch: 1.0,
+                cancelled: false,
+            };
+            assert!(matches!(
+                m.play_level_sound_at_position(HostSide::Client(&mut host), &mut sev_client),
+                Flow::Continue
+            ));
+            assert_eq!(host.sounds.len(), 0);
+            let st = m.lock_state();
+            assert_eq!(st.registry.counters.sounds_projected, 1);
+            assert_eq!(
+                st.last_projected_sound,
+                Some(("osc:moved".to_owned(), [120.0, 30.0, 150.0]))
+            );
+            assert!(!st.reprojecting_sound);
         });
     }
 }

@@ -3,9 +3,9 @@
   "pkg_id": "domum_ornamentum",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "13/13 logic tests pass; 6/6 FakeHost SDK tests pass; check.sh passes (0 warnings, portable .hmod, 676,524 bytes)",
+  "status": "approved",
+  "parity_pct": 76,
+  "tests_summary": "17/17 logic + 8/8 FakeHost SDK tests; 85/85 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[]); tex=100% ok=True arr=0; NOTICE bundled",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/domum_ornamentum.hmod",
   "gaps": [
@@ -13,7 +13,6 @@
     "No custom Architect's Cutter GUI screen with 3D preview; replaced by right-click slot assignment on architectscutter and /do commands with server tab completion.",
     "DynamicTimberFrameBlockEntity neighbor-based dynamic retexturing/offset sync not implemented without dynamic model hooks.",
     "Loot table copy_components strips domum_ornamentum:texture_data (Horizon's vanilla loot loader rejects unknown mod data component types).",
-    "JEI integration (com.ldtteam.domumornamentum.jei) and CreativeSetArchitectCutterSlotMessage packet omitted; creative-mode /do cut bypasses material consumption directly.",
-    "Live headless test deferred to orchestrator wave-level native-build."
+    "JEI integration (com.ldtteam.domumornamentum.jei) and CreativeSetArchitectCutterSlotMessage packet omitted; creative-mode /do cut bypasses material consumption directly."
   ]
 }

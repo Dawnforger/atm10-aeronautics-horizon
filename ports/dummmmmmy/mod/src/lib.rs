@@ -10,13 +10,13 @@ use mod_api::*;
 use rules::{
     apply_config_setting, armor_slot_for_item, can_be_scared_by_scarecrow, clicked_slot,
     damage_number_recipients, damage_type_color, format_config_summary, format_damage_number,
-    format_decimal, healing_number_recipients, is_axe_item, is_banner_item, is_shears_item,
-    is_shield_item, is_wither_boss_entity, is_within_radius, parse_custom_max_health,
-    snap_dummy_yaw, DummyConfig, DummyMobType, DummySlot, DummyState, NumberDisplayMode,
-    NumberRecipients, DPS_BROADCAST_RADIUS, DUMMY_ENTITY_ID, DUMMY_ITEM_ID,
-    SCARECROW_SPAWN_BLOCK_RADIUS,
+    format_decimal, freeze_damage_amount, healing_number_recipients, is_axe_item, is_banner_item,
+    is_shears_item, is_shield_item, is_wither_boss_entity, is_within_radius,
+    parse_custom_max_health, should_cancel_durability, snap_dummy_yaw, DummyConfig, DummyMobType,
+    DummySlot, DummyState, NumberDisplayMode, NumberRecipients, DPS_BROADCAST_RADIUS,
+    DUMMY_ENTITY_ID, DUMMY_ITEM_ID, SCARECROW_SPAWN_BLOCK_RADIUS,
 };
-use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::sync::{Arc, Mutex};
 
 /// Pending damage event captured in `living_damage_post` (`LevelRandomHost`) and
@@ -38,7 +38,17 @@ struct PendingHeal {
     amount: f32,
 }
 
-/// Shared runtime state held by `Dummmmmmy` and its attached `DummyEntityPart`.
+/// Pending sound effect captured inside a `LevelRandomHost` hook and flushed on `server_tick`.
+#[derive(Clone, Debug)]
+struct PendingSound {
+    dimension: String,
+    pos: [f64; 3],
+    sound: &'static str,
+    volume: f32,
+    pitch: f32,
+}
+
+/// Shared runtime state held by `Dummmmmmy` and its attached parts.
 #[derive(Default)]
 struct RuntimeState {
     tick: u64,
@@ -47,17 +57,25 @@ struct RuntimeState {
     pending_hits: VecDeque<PendingHit>,
     pending_heals: VecDeque<PendingHeal>,
     pending_dismantles: VecDeque<(u32, bool)>,
+    pending_sounds: VecDeque<PendingSound>,
     pending_crits: BTreeMap<String, f32>,
     /// Tracks recent `last_crit_mult` captured by `critical_hit` for the next dummy hit.
     next_dummy_crit_mult: Option<f32>,
     /// Maps entity id -> player uuid for quick lookup when `causing` entity id arrives.
     player_entity_uuids: BTreeMap<i32, u128>,
-    /// Last observed main-hand item id for attacking players (used to detect axe shield disables).
+    /// Last observed main-hand item id for attacking players (fallback for axe shield disables).
     player_main_hand: BTreeMap<i32, String>,
+    /// Entity ids (players OR mobs) currently attacking a dummy with an axe (from `living_incoming_damage`).
+    attacker_axes: BTreeSet<i32>,
+    /// Last dummy attack per player UUID: `(tick, held_item_id)` for `item_durability_cancel`.
+    pending_no_wear: BTreeMap<u128, (u64, String)>,
     /// Entity ids known to be `minecraft:wither` (dismantle dummies with drops on hit).
     wither_entities: BTreeSet<i32>,
     /// Last dimension observed from any entity/player hook.
     last_dimension: Option<String>,
+    /// Item keys whose id ends in `_axe` (resolved once on the first server tick).
+    axe_keys: HashSet<ItemKey>,
+    axe_keys_ready: bool,
 }
 
 impl RuntimeState {
@@ -84,7 +102,7 @@ impl EntityPart for DummyEntityPart {
         let entity_id = entity.id();
         let pos = entity.position(host).unwrap_or([0.0, 0.0, 0.0]);
         let dim = host.dimension().to_string();
-        let (max_hp, head_id, offhand_id) = {
+        let (max_hp, head_id, mainhand_id, offhand_id) = {
             let living = host.living(entity);
             let max_hp = living
                 .and_then(|l| l.max_health(host))
@@ -92,10 +110,13 @@ impl EntityPart for DummyEntityPart {
             let head_id = living
                 .and_then(|l| l.equipment(host, EquipmentSlot::Head))
                 .map(|s| game::stack_item_id(host, &s));
+            let mainhand_id = living
+                .and_then(|l| l.equipment(host, EquipmentSlot::MainHand))
+                .map(|s| game::stack_item_id(host, &s));
             let offhand_id = living
                 .and_then(|l| l.equipment(host, EquipmentSlot::OffHand))
                 .map(|s| game::stack_item_id(host, &s));
-            (max_hp, head_id, offhand_id)
+            (max_hp, head_id, mainhand_id, offhand_id)
         };
         let _ = entity.set_no_gravity(host, true);
 
@@ -105,9 +126,70 @@ impl EntityPart for DummyEntityPart {
             .as_deref()
             .map(DummyMobType::from_head_item)
             .unwrap_or(DummyMobType::Undefined);
+        d.has_shield = mainhand_id.as_deref().is_some_and(is_shield_item);
         if offhand_id.as_deref().is_some_and(is_banner_item) && !d.boss {
             d.boss = true;
         }
+    }
+}
+
+/// Item part attached to `dummmmmmy:target_dummy` (implements dispenser `SpawnDummyBehavior`).
+struct DummyItemPart {
+    state: Arc<Mutex<RuntimeState>>,
+}
+
+#[mod_api::horizon_part]
+impl ItemPart for DummyItemPart {
+    fn dispense_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut DispenseItemEvent<'_>,
+    ) -> Option<Dispensed> {
+        let [dx, dy, dz] = event.facing.normal();
+        let target = [event.pos[0] + dx, event.pos[1] + dy, event.pos[2] + dz];
+        let spawn_pos = [
+            f64::from(target[0]) + 0.5,
+            f64::from(target[1]),
+            f64::from(target[2]) + 0.5,
+        ];
+        let yaw = game::dispense_target_yaw(event.facing);
+        let custom_name = event.stack.display_name_plain(host);
+        let (max_hp, base_name) = {
+            let rt = self.state.lock().unwrap();
+            let parsed_hp = custom_name.as_deref().and_then(parse_custom_max_health);
+            let hp = parsed_hp.unwrap_or(rt.config.boss_health) as f32;
+            let name = if parsed_hp.is_some() {
+                None
+            } else {
+                custom_name
+            };
+            (hp, name)
+        };
+        let nbt = game::build_dummy_nbt(yaw, max_hp, base_name.as_deref());
+        let entity_id = host.summon(event.dimension, DUMMY_ENTITY_ID, spawn_pos, nbt)?;
+        if let Some(entity) = host.entity(entity_id) {
+            let _ = entity.set_rotation(host, yaw, 0.0);
+            let _ = entity.set_head_yaw(host, yaw);
+            let _ = entity.set_no_gravity(host, true);
+            if let Some(living) = host.living(entity) {
+                let _ = living.set_attribute_base(host, "minecraft:max_health", max_hp as f64);
+                let _ = living.set_health(host, max_hp);
+            }
+        }
+        {
+            let mut rt = self.state.lock().unwrap();
+            let mut st = DummyState::new(entity_id, event.dimension, spawn_pos, max_hp);
+            st.custom_base_name = base_name;
+            rt.dummies.insert(entity_id, st);
+        }
+        let remainder = if event.stack.count() > 1 {
+            let mut next = event.stack.clone();
+            let _ = next.set_count(event.stack.count() - 1);
+            Some(next)
+        } else {
+            None
+        };
+        Some((remainder, 1000))
     }
 }
 
@@ -119,13 +201,29 @@ pub struct Dummmmmmy {
 
 impl Dummmmmmy {
     fn flush_pending(&self, host: &mut dyn ServerHost) {
-        let (hits, heals, dismantles, cfg, tick) = {
+        let (hits, heals, dismantles, sounds, cfg, tick) = {
             let mut rt = self.state.lock().unwrap();
             let hits: Vec<_> = rt.pending_hits.drain(..).collect();
             let heals: Vec<_> = rt.pending_heals.drain(..).collect();
             let dismantles: Vec<_> = rt.pending_dismantles.drain(..).collect();
-            (hits, heals, dismantles, rt.config.clone(), rt.tick)
+            let sounds: Vec<_> = rt.pending_sounds.drain(..).collect();
+            let now = rt.tick;
+            rt.pending_no_wear.retain(|_, (t, _)| *t >= now);
+            (hits, heals, dismantles, sounds, rt.config.clone(), rt.tick)
         };
+
+        // Play queued sounds captured from `LevelRandomHost` hooks (shield block/break).
+        for s in sounds {
+            game::play_sound(
+                host,
+                &s.dimension,
+                s.pos,
+                s.sound,
+                SoundSource::Neutral,
+                s.volume,
+                s.pitch,
+            );
+        }
 
         // Process pending dismantles (void / wither).
         for (entity_id, drop_items) in dismantles {
@@ -156,7 +254,14 @@ impl Dummmmmmy {
                 if let Some((outcome, dim, pos, _max_hp)) = outcome {
                     if let Some(entity) = host.entity(hit.entity_id) {
                         if let Some(living) = host.living(entity) {
-                            let _ = living.set_health(host, outcome.new_health);
+                            // Keep entity alive at 1.0 HP while boss recharge starts cleanly;
+                            // DummyState::current_health tracks 0.0 for boss bar & % readout.
+                            let entity_hp = if outcome.started_recharge {
+                                1.0
+                            } else {
+                                outcome.new_health
+                            };
+                            let _ = living.set_health(host, entity_hp);
                         }
                     }
                     if outcome.xp_to_drop > 0
@@ -170,8 +275,10 @@ impl Dummmmmmy {
                             outcome.xp_to_drop,
                         );
                     }
-                    let below = [pos[0].floor() as i32, pos[1].floor() as i32 - 1, pos[2].floor() as i32];
-                    game::set_target_block_power(host, &dim, below, outcome.target_power);
+                    if outcome.update_target_block {
+                        let below = [pos[0].floor() as i32, pos[1].floor() as i32 - 1, pos[2].floor() as i32];
+                        game::set_target_block_power(host, &dim, below, outcome.target_power);
+                    }
                     if let Some(keys) = game::keys() {
                         game::spawn_burst_particles(
                             host,
@@ -369,6 +476,13 @@ impl Dummmmmmy {
 impl Hooks for Dummmmmmy {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
         game::request_keys(r);
+        let dummy_item = r.item_key(DUMMY_ITEM_ID);
+        r.item_part(
+            dummy_item,
+            DummyItemPart {
+                state: Arc::clone(&self.state),
+            },
+        );
         r.entity_part(
             DUMMY_ENTITY_ID,
             DummyEntityPart {
@@ -387,7 +501,7 @@ impl Hooks for Dummmmmmy {
         event.commands.push(Command::new("dummmmmmy config"));
         event
             .commands
-            .push(Command::new("dummmmmmy config <key:word> <value:word>"));
+            .push(Command::new("dummmmmmy config <key:word> <value:text>"));
     }
 
     fn run_mod_command(&self, host: &mut dyn ServerHost, event: &mut RunModCommandEvent<'_>) -> Flow {
@@ -686,9 +800,13 @@ impl Hooks for Dummmmmmy {
             return Flow::Continue;
         }
 
-        // Track attacker UUID on the dummy.
+        // Track attacker UUID and pending no-wear item on the dummy.
         let is_unbreakable = {
             let mut rt = self.state.lock().unwrap();
+            let tick = rt.tick;
+            if let Some(ref item_id) = held_main {
+                rt.pending_no_wear.insert(uuid, (tick, item_id.clone()));
+            }
             let d = rt.ensure_dummy(event.entity as u32, event.dimension, event.pos, 200.0);
             d.track_player(uuid);
             d.unbreakable
@@ -748,6 +866,86 @@ impl Hooks for Dummmmmmy {
         }
     }
 
+    fn item_durability_cancel(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut ItemDurabilityCancelEvent<'_>,
+    ) -> Flow {
+        let Some(player_uuid) = event.player else {
+            return Flow::Continue;
+        };
+        let stack_id = game::stack_item_id(host, event.stack);
+        let mut rt = self.state.lock().unwrap();
+        let last_attack = rt
+            .pending_no_wear
+            .get(&player_uuid)
+            .map(|(t, id)| (*t, id.as_str()));
+        if should_cancel_durability(&rt.config, last_attack, rt.tick, &stack_id) {
+            rt.pending_no_wear.remove(&player_uuid);
+            Flow::Cancel
+        } else {
+            Flow::Continue
+        }
+    }
+
+    fn client_pick(&self, host: &mut dyn ClientHost, event: &mut ClientPickEvent<'_>) -> Flow {
+        if event.stack.is_some() {
+            return Flow::Continue;
+        }
+        let Some(entity) = *event.entity else {
+            return Flow::Continue;
+        };
+        if entity
+            .kind(host)
+            .is_some_and(|k| k.id(host) == DUMMY_ENTITY_ID)
+            && let Some(stack) = game::make_dummy_stack(host, None)
+        {
+            *event.stack = Some(stack);
+        }
+        Flow::Continue
+    }
+
+    fn living_incoming_damage(
+        &self,
+        level: &mut dyn LevelRandomHost,
+        event: &mut LivingIncomingDamageEvent<'_>,
+    ) -> Flow {
+        if event.kind != DUMMY_ENTITY_ID {
+            return Flow::Continue;
+        }
+        let entity_id = event.entity as u32;
+        let _ = level;
+        let mut rt = self.state.lock().unwrap();
+        let weapon_is_axe = event
+            .weapon
+            .is_some_and(|w| rt.axe_keys.contains(&w.item()));
+        if weapon_is_axe {
+            if event.source.direct != 0 {
+                rt.attacker_axes.insert(event.source.direct);
+            }
+            if event.source.causing != 0 {
+                rt.attacker_axes.insert(event.source.causing);
+            }
+        } else {
+            rt.attacker_axes.remove(&event.source.direct);
+            rt.attacker_axes.remove(&event.source.causing);
+        }
+        if let Some(d) = rt.dummies.get(&entity_id) {
+            let scaled = freeze_damage_amount(
+                event.container.new_damage(),
+                d.mob_type,
+                event.source.damage_type,
+            );
+            if (scaled - event.container.new_damage()).abs() > f32::EPSILON {
+                event.container.set_new_damage(scaled);
+            }
+        }
+        if event.source.damage_type != "minecraft:out_of_world" {
+            event.container.set_post_attack_invulnerability_ticks(0);
+        }
+        Flow::Continue
+    }
+
     fn living_shield_block(
         &self,
         _level: &mut dyn LevelRandomHost,
@@ -757,18 +955,43 @@ impl Hooks for Dummmmmmy {
             return;
         }
         let mut rt = self.state.lock().unwrap();
-        let attacker_used_axe = rt
-            .player_main_hand
-            .get(&event.source.direct)
-            .or_else(|| rt.player_main_hand.get(&event.source.causing))
-            .is_some_and(|item| is_axe_item(item));
-        if let Some(d) = rt.dummies.get_mut(&(event.entity as u32)) {
-            if d.shield_cooldown > 0 {
+        let attacker_used_axe = rt.attacker_axes.contains(&event.source.direct)
+            || rt.attacker_axes.contains(&event.source.causing)
+            || rt
+                .player_main_hand
+                .get(&event.source.direct)
+                .or_else(|| rt.player_main_hand.get(&event.source.causing))
+                .is_some_and(|item| is_axe_item(item));
+        let sound_event = if let Some(d) = rt.dummies.get_mut(&(event.entity as u32)) {
+            if !d.has_shield {
+                None
+            } else if d.shield_cooldown > 0 {
                 event.block.blocked = false;
                 event.block.blocked_damage = 0.0;
-            } else if attacker_used_axe {
-                d.disable_shield();
+                None
+            } else {
+                // Force-block hits when holding a shield off cooldown (husk template never raises a shield).
+                event.block.blocked = true;
+                event.block.blocked_damage = event.damage;
+                event.block.shield_damage = 0;
+                if attacker_used_axe {
+                    d.disable_shield();
+                    Some((d.dimension.clone(), d.pos, "minecraft:item.shield.break", 0.8f32))
+                } else {
+                    Some((d.dimension.clone(), d.pos, "minecraft:item.shield.block", 1.0f32))
+                }
             }
+        } else {
+            None
+        };
+        if let Some((dimension, pos, sound, volume)) = sound_event {
+            rt.pending_sounds.push_back(PendingSound {
+                dimension,
+                pos,
+                sound,
+                volume,
+                pitch: 0.9,
+            });
         }
     }
 
@@ -920,6 +1143,11 @@ impl Hooks for Dummmmmmy {
                     if let Some(d) = rt.dummies.get_mut(&entity_id) {
                         d.mob_type = DummyMobType::Undefined;
                     }
+                } else if slot == DummySlot::MainHand {
+                    let mut rt = self.state.lock().unwrap();
+                    if let Some(d) = rt.dummies.get_mut(&entity_id) {
+                        d.has_shield = false;
+                    }
                 } else if slot == DummySlot::OffHand {
                     let mut rt = self.state.lock().unwrap();
                     if let Some(d) = rt.dummies.get_mut(&entity_id) {
@@ -996,6 +1224,11 @@ impl Hooks for Dummmmmmy {
             if let Some(pl) = player_living {
                 let _ = pl.set_hand_item(server, event.hand, prev);
             }
+            {
+                let mut rt = self.state.lock().unwrap();
+                let d = rt.ensure_dummy(entity_id, event.dimension, pos, 200.0);
+                d.has_shield = true;
+            }
             game::play_sound(
                 server,
                 event.dimension,
@@ -1069,6 +1302,18 @@ impl Hooks for Dummmmmmy {
 
 impl Dummmmmmy {
     fn tick_world(&self, host: &mut dyn ServerHost) {
+        let need_axes = !self.state.lock().unwrap().axe_keys_ready;
+        if need_axes {
+            let all = host.item_keys();
+            let keys: HashSet<ItemKey> = all
+                .into_iter()
+                .filter(|k| is_axe_item(&k.id(&*host)))
+                .collect();
+            let mut rt = self.state.lock().unwrap();
+            // An empty registry means the item table has not completed yet; retry next tick.
+            rt.axe_keys_ready = !keys.is_empty();
+            rt.axe_keys = keys;
+        }
         {
             let mut rt = self.state.lock().unwrap();
             rt.tick = rt.tick.wrapping_add(1);
@@ -1215,7 +1460,7 @@ mod tests {
             assert!(commands.iter().any(|c| c.usage == "dummmmmmy config"));
             assert!(commands
                 .iter()
-                .any(|c| c.usage == "dummmmmmy config <key:word> <value:word>"));
+                .any(|c| c.usage == "dummmmmmy config <key:word> <value:text>"));
         });
     }
 
@@ -1228,6 +1473,8 @@ mod tests {
             // `BackendMut::level_send_particles` stub so we test the full hit -> tick_world flow.
             {
                 let mut rt = mod_inst.state.lock().unwrap();
+                // FakeHost leaves `Host::item_keys` unimplemented: skip the axe-key scan.
+                rt.axe_keys_ready = true;
                 rt.player_entity_uuids.insert(7, 0xABCD);
                 let mut d = DummyState::new(42, "test:arena", [0.0, 64.0, 0.0], 200.0);
                 d.track_player(0xABCD);
@@ -1371,9 +1618,57 @@ mod tests {
                 direct: 7,
                 position: None,
             };
+
+            // Without a shield equipped, the dummy does not block.
+            let mut block_bare = ShieldBlock {
+                blocked: false,
+                blocked_damage: 0.0,
+                shield_damage: -1,
+            };
+            let mut event_bare = LivingShieldBlockEvent {
+                entity: 33,
+                kind: DUMMY_ENTITY_ID,
+                source: &src,
+                damage: 8.0,
+                original_blocked: false,
+                block: &mut block_bare,
+            };
+            mod_inst.living_shield_block(&mut lvl, &mut event_bare);
+            assert!(!block_bare.blocked);
+            assert_eq!(mod_inst.state.lock().unwrap().dummies[&33].shield_cooldown, 0);
+
+            // Equip a shield: dummy force-blocks non-axe hits and queues shield.block sound.
+            mod_inst.state.lock().unwrap().dummies.get_mut(&33).unwrap().has_shield = true;
+            let sword_src = HurtSource {
+                damage_type: "minecraft:player_attack",
+                causing: 8,
+                direct: 8,
+                position: None,
+            };
+            let mut block_sword = ShieldBlock {
+                blocked: false,
+                blocked_damage: 0.0,
+                shield_damage: -1,
+            };
+            let mut event_sword = LivingShieldBlockEvent {
+                entity: 33,
+                kind: DUMMY_ENTITY_ID,
+                source: &sword_src,
+                damage: 6.0,
+                original_blocked: false,
+                block: &mut block_sword,
+            };
+            mod_inst.living_shield_block(&mut lvl, &mut event_sword);
+            assert!(block_sword.blocked);
+            assert_eq!(block_sword.blocked_damage, 6.0);
+            assert_eq!(block_sword.shield_damage, 0);
+            assert_eq!(mod_inst.state.lock().unwrap().dummies[&33].shield_cooldown, 0);
+
+            // Axe hit (including mob-held axe tracked via attacker_axes) blocks and disables for 100 ticks.
+            mod_inst.state.lock().unwrap().attacker_axes.insert(7);
             let mut block = ShieldBlock {
-                blocked: true,
-                blocked_damage: 8.0,
+                blocked: false,
+                blocked_damage: 0.0,
                 shield_damage: -1,
             };
             let mut event = LivingShieldBlockEvent {
@@ -1381,16 +1676,17 @@ mod tests {
                 kind: DUMMY_ENTITY_ID,
                 source: &src,
                 damage: 8.0,
-                original_blocked: true,
+                original_blocked: false,
                 block: &mut block,
             };
             mod_inst.living_shield_block(&mut lvl, &mut event);
+            assert!(block.blocked);
             assert_eq!(
                 mod_inst.state.lock().unwrap().dummies[&33].shield_cooldown,
                 rules::SHIELD_COOLDOWN_TICKS
             );
 
-            // Second hit while on cooldown fails to block.
+            // Subsequent hit while on cooldown fails to block.
             let mut block2 = ShieldBlock {
                 blocked: true,
                 blocked_damage: 8.0,
@@ -1408,6 +1704,87 @@ mod tests {
             assert!(!block2.blocked);
             assert_eq!(block2.blocked_damage, 0.0);
         });
+    }
+
+    #[test]
+    fn living_incoming_damage_scales_nether_freeze_and_clears_invuln() {
+        with_dummy_mod(|_host, mod_inst| {
+            let mut lvl = TestLevelHost;
+            {
+                let mut rt = mod_inst.state.lock().unwrap();
+                let mut nether = DummyState::new(61, "minecraft:overworld", [0.0, 64.0, 0.0], 200.0);
+                nether.mob_type = DummyMobType::NetherMob;
+                rt.dummies.insert(61, nether);
+                let normal = DummyState::new(62, "minecraft:overworld", [2.0, 64.0, 0.0], 200.0);
+                rt.dummies.insert(62, normal);
+            }
+            let freeze_src = HurtSource {
+                damage_type: "minecraft:freeze",
+                causing: 0,
+                direct: 0,
+                position: None,
+            };
+            let victim = Victim {
+                position: [0.0, 64.0, 0.0],
+                view: [0.0, 0.0, 1.0],
+            };
+            let mut c_nether = DamageContainer::new(1.0);
+            c_nether.set_new_damage(1.0);
+            let mut ev_nether = LivingIncomingDamageEvent {
+                entity: 61,
+                kind: DUMMY_ENTITY_ID,
+                source: &freeze_src,
+                victim: &victim,
+                weapon: None,
+                container: &mut c_nether,
+                cancelled: false,
+            };
+            assert_eq!(mod_inst.living_incoming_damage(&mut lvl, &mut ev_nether), Flow::Continue);
+            assert_eq!(c_nether.new_damage(), 5.0);
+            assert_eq!(c_nether.post_attack_invulnerability_ticks(), 0);
+
+            let mut c_norm = DamageContainer::new(1.0);
+            c_norm.set_new_damage(1.0);
+            let mut ev_norm = LivingIncomingDamageEvent {
+                entity: 62,
+                kind: DUMMY_ENTITY_ID,
+                source: &freeze_src,
+                victim: &victim,
+                weapon: None,
+                container: &mut c_norm,
+                cancelled: false,
+            };
+            assert_eq!(mod_inst.living_incoming_damage(&mut lvl, &mut ev_norm), Flow::Continue);
+            assert_eq!(c_norm.new_damage(), 1.0);
+        });
+    }
+
+    #[test]
+    fn item_durability_cancel_logic_and_no_wear_tracking() {
+        with_dummy_mod(|_host, mod_inst| {
+            let mut rt = mod_inst.state.lock().unwrap();
+            rt.tick = 15;
+            rt.pending_no_wear
+                .insert(0xBEEF, (15, "minecraft:iron_sword".to_string()));
+            let (t, id) = rt.pending_no_wear.get(&0xBEEF).cloned().unwrap();
+            let last = Some((t, id.as_str()));
+            let mut cfg = rt.config.clone();
+            assert!(should_cancel_durability(&cfg, last, 15, "minecraft:iron_sword"));
+            assert!(!should_cancel_durability(&cfg, last, 15, "minecraft:iron_pickaxe"));
+            assert!(!should_cancel_durability(&cfg, last, 16, "minecraft:iron_sword"));
+            cfg.disable_equipment_damage = false;
+            assert!(!should_cancel_durability(&cfg, last, 15, "minecraft:iron_sword"));
+        });
+    }
+
+    #[test]
+    fn dispense_direction_yaw_helper_matches_vanilla() {
+        assert_eq!(game::dispense_target_yaw(Direction::South), 0.0);
+        assert_eq!(game::dispense_target_yaw(Direction::West), 90.0);
+        assert_eq!(game::dispense_target_yaw(Direction::North), 180.0);
+        assert_eq!(game::dispense_target_yaw(Direction::East), -90.0);
+        assert_eq!(game::dispense_target_yaw(Direction::Up), 0.0);
+        assert_eq!(game::dispense_target_yaw(Direction::Down), 0.0);
     }
 
     #[test]

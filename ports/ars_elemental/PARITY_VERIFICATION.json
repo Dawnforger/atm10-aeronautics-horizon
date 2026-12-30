@@ -1,0 +1,20 @@
+{
+  "port_id": "ars_elemental",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Cross-mod Ars Nouveau dependency: 39 spell glyphs, enchanting_apparatus/imbuement/caster_tome/sauce:armor_upgrade recipes, 12 Ars Nouveau-dependent crafting recipes, and Ars Nouveau ManaCap/SpellResolver integration are modeled with standalone clean-room State/ManaPool until ars_nouveau is ported.",
+    "CurseForge-only jar: [[jar]] is wired in horizon-mod.toml with version=0.7.10.4, exact SHA-512, and take=[\"assets/ars_elemental\"]. cargo-horizon-mod check passes bundle/manifest/data validation except the online Modrinth SHA-512 lookup (jar is staged locally at ~/.local/share/horizon/jars/2fe0ec56...jar).",
+    "No Curios slot API in Horizon 0342a42: focus/bangle/curio_bag slots are tracked in mod State rather than Curios inventory slots.",
+    "Custom entities & AI (Siren, Firenando, Flashjack, elemental mages, summons, spell projectiles), GeckoLib animated armor models, and 16 upstream Mixin classes are not yet ported.",
+    "Worldgen (56 worldgen files, 1 structure, flashing archwood biomes/trees) and block-entity runtime logic for turrets, relays, upstreams, prisms, spell_mirror, and everfull_urn remain unported.",
+    "mirror_shield reflection and soulbound death/respawn restoration have pure-Rust rules implemented in rules.rs but are not yet wired to projectile-impact / player-clone hooks.",
+    "block.ars_elemental.source_vines lang key is absent in the upstream jar en_us.json; mod/assets/ars_elemental/lang/en_us.json is intentionally omitted so Horizon does not whole-file shadow the other 668 upstream jar lang keys.",
+    "1 benign pre-pack early-pass warning for ars_elemental:block/spell_prism_base (visual check confirmed all 3 prisms render cleanly, 0 checkerboards) and 1 un-overridden jar fallback ref to ars_nouveau:block/empty."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 31 declared blocks, 127 expected items). Verified dist/ars_elemental.hmod (126,391 B, 379 entries, SHA-256 fdaa82be..., texture_audit 100% ok=True, STATIC_OK #463). Live wave_verify.py passed 59/59 steps in 8.01s (only 1 benign pre-pack spell_prism_base warning). Visual check PASS 12/12 sampled blocks in ars_elemental_blocks.png (3 prisms, 3D everfull_urn, spell_mirror, 3D mermaid_rock, yellow archwood log/leaves, 4 elemental turrets), 0 checkerboards."
+}

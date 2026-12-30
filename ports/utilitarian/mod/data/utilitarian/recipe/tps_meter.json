@@ -1,16 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "IGI",
-    "RCR",
-    "SSS"
+    " C ",
+    "COC",
+    " C "
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "G": "minecraft:gold_ingot",
-    "R": "minecraft:redstone",
-    "C": "minecraft:clock",
-    "S": "minecraft:stone"
+    "C": "minecraft:comparator",
+    "O": "minecraft:obsidian"
   },
   "result": {
     "id": "utilitarian:tps_meter",

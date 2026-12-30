@@ -6,11 +6,33 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill -2 99 -2 6 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "give @s wirelesschargers:basic_wireless_block_charger 1"
     },
     {
       "action": "assert_inventory",
       "item": "wirelesschargers:basic_wireless_block_charger",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s wirelesschargers:advanced_wireless_block_charger 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "wirelesschargers:advanced_wireless_block_charger",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s wirelesschargers:basic_wireless_player_charger 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "wirelesschargers:basic_wireless_player_charger",
       "min": 1
     },
     {
@@ -24,14 +46,56 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 wirelesschargers:basic_wireless_block_charger"
+      "cmd": "setblock 0 100 0 wirelesschargers:basic_wireless_block_charger"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 64,
+      "y": 100,
       "z": 0,
       "contains": "wirelesschargers:basic_wireless_block_charger"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 wirelesschargers:advanced_wireless_block_charger"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "wirelesschargers:advanced_wireless_block_charger"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 wirelesschargers:basic_wireless_player_charger"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "wirelesschargers:basic_wireless_player_charger"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 wirelesschargers:advanced_wireless_player_charger"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "wirelesschargers:advanced_wireless_player_charger"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "wirelesschargers:advanced_wireless_block_charger",
+      "min": 2
     },
     {
       "action": "command",
@@ -43,7 +107,7 @@
     },
     {
       "action": "command",
-      "cmd": "wirelesschargers charge 0 64 0 5000"
+      "cmd": "wirelesschargers charge 0 100 0 5000"
     },
     {
       "action": "assert_message",
@@ -51,7 +115,7 @@
     },
     {
       "action": "command",
-      "cmd": "wirelesschargers status 0 64 0"
+      "cmd": "wirelesschargers status 0 100 0"
     },
     {
       "action": "assert_message",
@@ -59,7 +123,7 @@
     },
     {
       "action": "command",
-      "cmd": "wirelesschargers mode 0 64 0"
+      "cmd": "wirelesschargers mode 0 100 0"
     },
     {
       "action": "assert_message",
@@ -67,15 +131,49 @@
     },
     {
       "action": "command",
-      "cmd": "wirelesschargers highlight 0 64 0"
+      "cmd": "wirelesschargers mode 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Low (On without Signal)"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers mode 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Disabled (Always On)"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers highlight 0 100 0"
     },
     {
       "action": "assert_message",
       "contains": "highlight area is now ON"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers highlight 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "highlight area is now OFF"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers status 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Advanced Wireless Player Charger"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*wirelesschargers",
-    "panicked at.*wirelesschargers"
+    "panicked at.*wirelesschargers",
+    "invalid data file.*wirelesschargers",
+    "Couldn't parse data file 'wirelesschargers"
   ]
 }

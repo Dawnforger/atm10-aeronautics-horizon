@@ -120,6 +120,100 @@ def normalize_lang(mod_dir: Path) -> None:
     cc.write_json(lang_path, lang)
 
 
+def normalize_advancements(mod_dir: Path) -> int:
+    """Convert 1.21.1 advancement schemas to Horizon 26.4.1 (`recipe_unlocked`: `recipe` -> `recipes`)."""
+    adv_dir = mod_dir / "data" / MOD_ID / "advancement"
+    if not adv_dir.exists():
+        return 0
+    updated = 0
+    for path in sorted(adv_dir.rglob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        changed = False
+        criteria = data.get("criteria")
+        if isinstance(criteria, dict):
+            for crit in criteria.values():
+                if not isinstance(crit, dict):
+                    continue
+                if crit.get("trigger") == "minecraft:recipe_unlocked":
+                    cond = crit.get("conditions")
+                    if isinstance(cond, dict) and "recipe" in cond and "recipes" not in cond:
+                        cond["recipes"] = cond.pop("recipe")
+                        changed = True
+        if changed:
+            cc.write_json(path, data)
+            updated += 1
+    return updated
+
+
+def stage_cross_mod_data(mod_dir: Path, port_dir: Path) -> tuple[int, int]:
+    """Move recipes referencing absent mods/tags out of active `mod/data/` into `optional_data/`.
+
+    For the 3 active recipes (`mk2`, `mk2_x4`, `refill`), rewrite their advancement trigger
+    to unlock on the active `mekanisticrouters:*` input instead of absent `modularrouters:blank_module`.
+    """
+    opt_root = port_dir / "optional_data" / "modularrouters"
+    if opt_root.exists():
+        shutil.rmtree(opt_root)
+
+    active_recipe_dir = mod_dir / "data" / MOD_ID / "recipe"
+    active_adv_dir = mod_dir / "data" / MOD_ID / "advancement" / "recipes" / "misc"
+    opt_recipe_dir = opt_root / "recipe"
+    opt_adv_dir = opt_root / "advancement" / "recipes" / "misc"
+
+    def refs_absent_ns(text: str) -> bool:
+        return '"modularrouters:' in text or '"c:' in text
+
+    staged_recipes = 0
+    active_recipes: set[str] = set()
+    if active_recipe_dir.exists():
+        for path in sorted(active_recipe_dir.glob("*.json")):
+            raw = path.read_text(encoding="utf-8")
+            if refs_absent_ns(raw):
+                opt_recipe_dir.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(path), str(opt_recipe_dir / path.name))
+                staged_recipes += 1
+            else:
+                active_recipes.add(path.stem)
+
+    active_adv_inputs = {
+        "chemical_module_mk2": ("has_mk1", "mekanisticrouters:chemical_module_mk1"),
+        "chemical_module_mk2_x4": ("has_mk1", "mekanisticrouters:chemical_module_mk1"),
+        "chemical_refill_module": ("has_mk2", "mekanisticrouters:chemical_module_mk2"),
+    }
+
+    staged_advs = 0
+    if active_adv_dir.exists():
+        for path in sorted(active_adv_dir.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            # Always keep a 26.4.1-migrated copy of upstream advancements referencing modularrouters:
+            if refs_absent_ns(json.dumps(data)):
+                opt_adv_dir.mkdir(parents=True, exist_ok=True)
+                cc.write_json(opt_adv_dir / path.name, data)
+            if path.stem not in active_recipes:
+                path.unlink()
+                staged_advs += 1
+                continue
+            if path.stem in active_adv_inputs:
+                crit_name, item_id = active_adv_inputs[path.stem]
+                clean_adv = {
+                    "parent": data.get("parent", "minecraft:recipes/root"),
+                    "criteria": {
+                        crit_name: {
+                            "conditions": {"items": [{"items": item_id}]},
+                            "trigger": "minecraft:inventory_changed",
+                        },
+                        "has_the_recipe": {
+                            "conditions": {"recipes": f"{MOD_ID}:{path.stem}"},
+                            "trigger": "minecraft:recipe_unlocked",
+                        },
+                    },
+                    "requirements": [["has_the_recipe", crit_name]],
+                    "rewards": {"recipes": [f"{MOD_ID}:{path.stem}"]},
+                }
+                cc.write_json(path, clean_adv)
+    return staged_recipes, staged_advs
+
+
 def main() -> None:
     # Clean generated directories for deterministic rebuilds.
     for sub in (MOD_DIR / "data" / MOD_ID, MOD_DIR / "assets" / MOD_ID):
@@ -160,8 +254,18 @@ def main() -> None:
             # 4. Horizon 26.4.1 item model definition
             cc.write_item_definition(MOD_DIR, MOD_ID, item_id)
 
+    adv_fixed = normalize_advancements(MOD_DIR)
+    staged_recipes, staged_advs = stage_cross_mod_data(MOD_DIR, PORT_DIR)
     normalize_lang(MOD_DIR)
-    print(f"[PERMISSIVE] data={counts} assets_extracted={assets} items_declared={len(ITEMS)}")
+    # Keep MIT NOTICE inside mod/ so cargo-horizon-mod packs it into the .hmod root.
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
+    print(
+        f"[PERMISSIVE] data={counts} adv_fixed={adv_fixed} "
+        f"staged_recipes={staged_recipes} staged_advs={staged_advs} "
+        f"assets_extracted={assets} items_declared={len(ITEMS)}"
+    )
 
 
 if __name__ == "__main__":

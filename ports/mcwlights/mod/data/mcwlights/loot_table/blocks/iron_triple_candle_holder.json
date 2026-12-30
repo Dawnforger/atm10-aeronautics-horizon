@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mcwlights:iron_triple_candle_holder"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mcwlights:blocks/iron_triple_candle_holder"
+}

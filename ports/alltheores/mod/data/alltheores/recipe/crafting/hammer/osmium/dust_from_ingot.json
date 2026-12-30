@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "tag": "c:ingots/osmium"
-    }
+    "#alltheores:ore_hammers",
+    "#c:ingots/osmium"
   ],
   "result": {
     "id": "alltheores:osmium_dust",

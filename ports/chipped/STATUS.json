@@ -3,15 +3,18 @@
   "pkg_id": "chipped",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 82,
-  "tests_summary": "14/14 logic unit tests passed, 5/5 FakeHost SDK tests passed, cargo-horizon-mod build + check passed (0 upstream leaks, 0 foreign namespaces)",
+  "status": "approved",
+  "parity_pct": 90,
+  "tests_summary": "16/16 logic unit tests passed, 7/7 FakeHost SDK tests passed, texture_audit.py ok=True (tex=100%, arr=0), visual_block_check PASS 12/12 (0 checkerboards), cargo-horizon-mod build + check passed (4726618 bytes, SHA-256 6fa8b385ddf7c7c5ba6f2d3cca48661be6dad5461d0ef7312d10f4292d7357c4, 14642 entries, 6981/6981 MC 26.4.1 loot tables, 0 upstream leaks, 0 foreign namespaces), headless 50/50 passed (incl. 6981/6981 loot tables), visual PASS 12/12",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/chipped.hmod",
+  "declared_blocks": 6981,
+  "declared_items": 6,
   "gaps": [
     "Custom WorkbenchScreen GUI and FakeLevel 3D block preview widget are not yet ported; workbenches and portable tools currently drive conversion via /chipped list, /chipped filter, /chipped convert, /chipped replace, and /chipped next.",
-    "Athena connected-texture rendering (CTM) metadata in assets/chipped is not interpreted by Horizon's vanilla renderer.",
+    "Athena connected-texture rendering (CTM) metadata in assets/chipped is not interpreted by Horizon's vanilla renderer (the 110 athena:pane_ctm/pane_pillar glass panes now have clean-room multipart thin-pane overrides).",
     "JEI/REI compatibility plugins are not ported.",
-    "Non-player removal of 2-wide workbench halves (explosions/pistons/setblock) is not handled; player breaks remove the partner half via player_destroyed_block."
+    "Non-player removal of 2-wide workbench halves (explosions/pistons/setblock) is not handled; player breaks remove the partner half via player_destroyed_block.",
+    "SpecialLanternBlock waterlogging and non-full VoxelShape collision bounds are not implemented (uses light 15/10, occludes=false, hardness/resistance 3.5, facing, and lantern sounds)."
   ]
 }

@@ -298,4 +298,81 @@ mod tests {
         assert_eq!(w.nodes[&b].channels[2].kind, ChannelType::Fluid);
         assert_eq!(w.nodes[&b].channels[2].priority, 42);
     }
+
+    #[test]
+    fn two_cell_partner_positions_match_upstream_blocks() {
+        // Computer extends counter-clockwise from facing.
+        assert_eq!(
+            two_cell_partner_pos([2, 100, 2], Side::North, true, false),
+            [1, 100, 2]
+        );
+        assert_eq!(
+            two_cell_partner_pos([1, 100, 2], Side::North, false, false),
+            [2, 100, 2]
+        );
+        assert_eq!(
+            two_cell_partner_pos([2, 100, 2], Side::South, true, false),
+            [3, 100, 2]
+        );
+        assert_eq!(
+            two_cell_partner_pos([2, 100, 2], Side::East, true, false),
+            [2, 100, 1]
+        );
+        assert_eq!(
+            two_cell_partner_pos([2, 100, 2], Side::West, true, false),
+            [2, 100, 3]
+        );
+
+        // Server rack extends vertically upward.
+        assert_eq!(
+            two_cell_partner_pos([4, 100, 2], Side::North, true, true),
+            [4, 101, 2]
+        );
+        assert_eq!(
+            two_cell_partner_pos([4, 101, 2], Side::North, false, true),
+            [4, 100, 2]
+        );
+    }
+
+    #[test]
+    fn match_all_special_upgrades_and_priority_clamping() {
+        let mut c = FilterCandidate::simple("minecraft:diamond_pickaxe");
+        c.tags = &["c:tools"];
+        c.durability_ratio = Some(0.5);
+        let rules = vec![
+            FilterRule::Tag {
+                blacklist: false,
+                tags: vec!["#c:tools".into()],
+            },
+            FilterRule::Durability {
+                blacklist: false,
+                min_ratio: 0.25,
+                max_ratio: 0.75,
+            },
+        ];
+        assert!(filters_match(FilterMode::MatchAll, &rules, &c));
+        c.durability_ratio = Some(0.95);
+        assert!(!filters_match(FilterMode::MatchAll, &rules, &c));
+
+        let mut loadout = UpgradeLoadout::default();
+        assert_eq!(loadout.install("logisticsnetworks:dimensional_upgrade"), Ok(0));
+        assert_eq!(loadout.install("logisticsnetworks:mekanism_chemical_upgrade"), Ok(1));
+        assert_eq!(loadout.install("logisticsnetworks:ars_source_upgrade"), Ok(2));
+        assert_eq!(loadout.install("logisticsnetworks:network_upgrade"), Ok(3));
+        assert!(loadout.has_dimensional());
+        assert!(loadout.has_chemical());
+        assert!(loadout.has_source());
+        assert!(loadout.has_network_bridge());
+        assert!(loadout.install("logisticsnetworks:iron_upgrade").is_err());
+
+        let mut ch = ChannelConfig::default();
+        ch.set_priority(999);
+        assert_eq!(ch.priority, PRIORITY_MAX);
+        ch.set_priority(-999);
+        assert_eq!(ch.priority, PRIORITY_MIN);
+
+        assert!(is_valid_network_name("alpha_1-beta.2:net"));
+        assert!(!is_valid_network_name("has space"));
+        assert!(!is_valid_network_name(""));
+    }
 }

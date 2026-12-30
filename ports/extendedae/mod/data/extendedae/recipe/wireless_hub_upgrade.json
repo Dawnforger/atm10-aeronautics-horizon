@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "extendedae:wireless_hub"
-    },
-    {
-      "tag": "c:ingots"
-    }
+    "extendedae:wireless_hub",
+    "#c:ingots"
   ],
   "result": {
     "count": 1,

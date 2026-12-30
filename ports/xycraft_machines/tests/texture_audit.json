@@ -1,0 +1,110 @@
+{
+  "port_id": "xycraft_machines",
+  "pkg_id": "xycraft_machines",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "xycraft_machines"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 193,
+  "blocks": {
+    "total": 37,
+    "blockstates_present": 37,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 2,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 103,
+    "item_defs_present": 103,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 96,
+    "samples": [
+      {
+        "path": "assets/xycraft_machines/models/block/buffer/buffer.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/buffer/buffer_parent.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/buffer/buffer_parent_emissive.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/charger/charger.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/charger/io.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/collector/collector_composite.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/collector/collector_composite_buffered.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/collector/collector_composite_redstone.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/collector/collector_parent.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/engineering_table/engineering_table.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/engineering_table/engineering_table_parent.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/xycraft_machines/models/block/engineering_table/engineering_table_parent_emissive.json",
+        "loader": "neoforge:obj"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/xycraft_machines/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

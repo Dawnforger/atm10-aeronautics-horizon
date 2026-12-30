@@ -1,24 +1,9 @@
 {
   "values": [
-    {
-      "id": "alltheores:deepslate_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:uranium_ore",
-      "required": false
-    }
+    "alltheores:deepslate_uranium_ore",
+    "alltheores:end_uranium_ore",
+    "alltheores:nether_uranium_ore",
+    "alltheores:other_uranium_ore",
+    "alltheores:uranium_ore"
   ]
 }

@@ -22,11 +22,27 @@
     },
     {
       "action": "command",
+      "cmd": "ftbranks create MVP+"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mvp_plus"
+    },
+    {
+      "action": "command",
       "cmd": "ftbranks node add helper ftbranks.name_format \"&e[Helper] {name}\""
     },
     {
       "action": "assert_message",
       "contains": "ftbranks.name_format"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks node list helper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 permission node(s) in rank 'helper'"
     },
     {
       "action": "command",
@@ -46,15 +62,81 @@
     },
     {
       "action": "command",
+      "cmd": "ftbranks add TestBot helper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Player TestBot added to rank 'helper'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks list_ranks_of TestBot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "- helper"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks list_players_with helper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "- TestBot"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks remove TestBot helper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Player TestBot removed from rank 'helper'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks node remove helper ftbranks.name_format"
+    },
+    {
+      "action": "assert_message",
+      "contains": "removed from rank 'helper'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks refresh_readme"
+    },
+    {
+      "action": "assert_message",
+      "contains": "README file refreshed!"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks reload"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ranks reloaded from disk!"
+    },
+    {
+      "action": "command",
       "cmd": "ftbranks delete helper"
     },
     {
       "action": "assert_message",
       "contains": "Deleted rank 'helper'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks delete mvp_plus"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deleted rank 'mvp_plus'"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ftbranks",
-    "panicked at.*ftbranks"
+    "panicked at.*ftbranks",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

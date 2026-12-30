@@ -152,6 +152,11 @@ def main():
     assets = cc.extract_assets(JAR_PATH, MOD_DIR, ASSETS_NAMESPACES)
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
 
+    # Keep NOTICE bundled inside mod/ so PERMISSIVE_EXTRACT attribution ships in .hmod.
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        (MOD_DIR / "NOTICE").write_bytes(notice_src.read_bytes())
+
     # Extract jar logo as icon.png if it meets Horizon icon rules (square PNG <= 512x512).
     with zipfile.ZipFile(JAR_PATH) as z:
         if "logo.png" in z.namelist():

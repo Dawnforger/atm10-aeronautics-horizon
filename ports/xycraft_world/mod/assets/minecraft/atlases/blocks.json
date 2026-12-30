@@ -1,0 +1,632 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_bricks_cloud"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_ore_deepslate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_ore_kivi"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_ore_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_pillar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_pillar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_tiles"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_tiles_cloud"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/aluminum_torch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_glass_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_dye_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_xy_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_xy_dark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_xy_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_xy_light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/cloud_xy_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/aluminum_storage"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/aluminum_storage_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/aluminum_trim"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/aluminum_trim_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/aurey_cloud"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/aurey_cloud_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_dark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_dark_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_dire"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_dire_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_glowing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_glowing_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_glowing_clear_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_glowing_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_immortal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_immortal_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_phantom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_phantom_dark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_phantom_dark_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_phantom_glowing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_phantom_glowing_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_phantom_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_reinforced"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_reinforced_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_rgb"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_rgb_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_rgb_frost"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_rgb_frost_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_rgb_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_silicon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_silicon_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/glass_viewer_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/immortal_aluminum"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/immortal_aluminum_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/immortal_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/immortal_stone_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/iron_plate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/iron_plate_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/kivi_rajan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/kivi_rajan_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/kivi_trim"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/kivi_trim_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/kivi_trimmed"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/kivi_trimmed_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/lamp_rgb_glowing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/lamp_rgb_glowing_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/light_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/smooth_kivi"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/smooth_kivi_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/xychorium_storage"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/connected/xychorium_storage_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/copper_torch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/geyser_chunks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/geyser_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/geyser_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/inverted_bricks_cloud"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/inverted_tiles_cloud"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/kivi"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/kivi_bricks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/kivi_bricks_cloud"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/kivi_pillar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/kivi_pillar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/kivi_tiles"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/kivi_tiles_cloud"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_cube"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_flush"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_flush_xl"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_lantern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_mount"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_mount_xl"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_pillar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_pole_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/lamp_pole_light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_dye_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_dark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_shiny_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_shiny_dark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_shiny_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_shiny_light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_bricks_shiny_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_layers_shiny_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_layers_shiny_dark"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_layers_shiny_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_layers_shiny_light"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/matte_xychorium_layers_shiny_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/raw_aluminum_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/xychorium_ore_deepslate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/xychorium_ore_kivi"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_world:block/xychorium_ore_stone"
+    }
+  ]
+}

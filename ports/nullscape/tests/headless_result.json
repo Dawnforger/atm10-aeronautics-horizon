@@ -10,17 +10,17 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Player03943] headless_probe_nullscape\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Player82642] headless_probe_nullscape\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='headless_probe_nullscape' matched=True seen=['[Player03943] headless_probe_nullscape', '[Player03943] headless_probe_nullscape']"
+      "detail": "needle='headless_probe_nullscape' matched=True seen=['[Player82642] headless_probe_nullscape', '[Player82642] headless_probe_nullscape']"
     },
     {
       "step": "2:command",
@@ -30,45 +30,180 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='Loaded template \"nullscape:skeleton/1\"' matched=True seen=['[Player03943] headless_probe_nullscape', '[Player03943] headless_probe_nullscape', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+      "detail": "needle='Loaded template \"nullscape:skeleton/1\"' matched=True seen=['[Player82642] headless_probe_nullscape', '[Player82642] headless_probe_nullscape', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:rift/start\\\" at 24, 80, 0\"],\"ok\":true}"
+      "detail": "{\"block\":\"minecraft:bone_block\",\"loaded\":true,\"pos\":[18,80,32],\"state\":\"minecraft:bone_block[axis=z]\"}"
     },
     {
-      "step": "5:assert_message",
+      "step": "5:command",
       "ok": true,
-      "detail": "needle='Loaded template \"nullscape:rift/start\"' matched=True seen=['Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape', 'Loaded template \"nullscape:rift/start\" at 24, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:skeleton/8\\\" at 0, 112, 0\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Teleported Player03943 to 1500.500000, 100.000000, 1500.500000\"],\"ok\":true}"
+      "detail": "needle='Loaded template \"nullscape:skeleton/8\"' matched=True seen=['[Player82642] headless_probe_nullscape', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='Teleported' matched=True seen=['Teleported Player03943 to 1500.500000, 100.000000, 1500.500000', 'Player03943 has made the advancement [The End?]', 'Loaded template \"nullscape:rift/start\" at 24, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:gateway_platform\\\" at -16, 80, 0\"],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"The nearest minecraft:end_city is at [896, ~, 2096] (848 blocks away)\"],\"ok\":true}"
+      "detail": "needle='Loaded template \"nullscape:gateway_platform\"' matched=True seen=['Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:assert_block",
       "ok": true,
-      "detail": "needle='minecraft:end_city' matched=True seen=['Teleported Player03943 to 1500.500000, 100.000000, 1500.500000', 'Player03943 has made the advancement [The End?]', 'Loaded template \"nullscape:rift/start\" at 24, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+      "detail": "{\"block\":\"minecraft:end_stone_bricks\",\"loaded\":true,\"pos\":[-16,80,0],\"state\":\"minecraft:end_stone_bricks\"}"
     },
     {
       "step": "10:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:gateway_platform2\\\" at -16, 96, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:gateway_platform2\"' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:rift/start\\\" at 24, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:rift/start\"' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:rift/bottom_start\\\" at 24, 90, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:rift/bottom_start\"' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:rift/gateway1\\\" at -32, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:rift/gateway1\"' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "18:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:blackstone\",\"loaded\":true,\"pos\":[-32,80,6],\"state\":\"minecraft:blackstone\"}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:rift/gateway_neutral1\\\" at -32, 96, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:rift/gateway_neutral1\"' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:rift/gateway_shadow1\\\" at -32, 112, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:rift/gateway_shadow1\"' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Running function nullscape:nullscape\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='nullscape:nullscape' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player82642\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Block of Amethyst] from loot table minecraft:blocks/amethyst_block\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "minecraft:amethyst_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"minecr"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Teleported Player82642 to 1500.500000, 100.000000, 1500.500000\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='Teleported' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The nearest minecraft:end_city is at [896, ~, 2096] (848 blocks away)\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='[896, ~, 2096]' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Could not find a structure of type \\\"nullscape:dragon_skeleton\\\" nearby\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='nullscape:dragon_skeleton' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Could not find a structure of type \\\"nullscape:rift\\\" nearby\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='nullscape:rift' matched=True seen=['Loaded template \"nullscape:gateway_platform2\" at -16, 96, 0', 'Loaded template \"nullscape:gateway_platform\" at -16, 80, 0', 'Loaded template \"nullscape:skeleton/8\" at 0, 112, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player82642] headless_probe_nullscape']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-nullscape-im3ak295/game/.horizon-cache/mod-content/ffb46fde6fe9f7e5\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.02s\nload pack tables: 4.10s\nload items: 4.30s\nHorizon: resources loaded in 4.4s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-nullscape-212822-47673.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6c4696 features=593a19 packs=b779f7 resources=f6f6d8 defaults=c6178c recipes=edf241\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.159506873s\nHorizon: live features ready in 1.202413934s\nHorizon: network recipes key: mods=1e461e features=850221 packs=d7beac resources=2d93b4 defaults=8b99d0 recipes=1d4946\nHorizon: the network recipes are built (29 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[12:59:16] [Server thread/INFO]: System chat: Player03943 has made the advancement [The End?]",
-  "elapsed_s": 9.11
+  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-nullscape-8m8hjow7/game/.horizon-cache/mod-content/ba1da9194d4f15ab\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.12s\nload pack tables: 2.21s\nload items: 2.36s\nHorizon: resources loaded in 2.4s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-nullscape-31926-36814.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6c4696 features=593a19 packs=b779f7 resources=ed25f6 defaults=7f26c3 recipes=c0adaa\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 656.833998ms\nHorizon: live features ready in 717.285861ms\nHorizon: network recipes key: mods=1e461e features=850221 packs=a0c24d resources=b7bf7f defaults=3b445a recipes=4560e8\nHorizon: the network recipes are built (28 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[18:37:22] [Server thread/INFO]: System chat: Player82642 has made the advancement [The End?]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.58
 }

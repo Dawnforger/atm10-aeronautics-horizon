@@ -2,18 +2,19 @@
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
 
-pub mod rules;
 mod game;
+pub mod optional_data;
+pub mod rules;
 
 use mod_api::*;
 use std::collections::HashMap;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock};
 
 /// Commands registered by this mod (`(usage, min_op_level)`).
 pub const COMMANDS: &[(&str, u8)] = &[
     ("apoth_attrs", 0),
-    ("apoth_attr_info <attribute:word>", 0),
+    ("apoth_attr_info <attribute:id>", 0),
     ("add_bonus_modifier <attribute:id> <op:word> <value:number> [slot:word]", 2),
 ];
 
@@ -39,11 +40,28 @@ struct PendingPostHit {
     pre_hp: f32,
 }
 
+/// Auxiliary hit queued from read-only `living_incoming_damage`: upstream's `AuxDmgTracker` deals
+/// `current_hp_damage`, `fire_damage` and `cold_damage` as separate hurts after a melee hit.
+#[derive(Clone, Copy, Debug)]
+struct PendingAux {
+    victim_id: i32,
+    attacker_id: i32,
+    current_hp: f32,
+    fire: f32,
+    cold: f32,
+}
+
 /// Shared mod state across hooks.
 #[derive(Default)]
 struct State {
     pre_damage_health: Mutex<HashMap<i32, f32>>,
     pending_post_hits: Mutex<Vec<PendingPostHit>>,
+    pending_aux: Mutex<Vec<PendingAux>>,
+    pending_detonations: Mutex<Vec<(EntityRef, i32)>>,
+    /// Set while aux damage is dealt so it cannot recurse into more aux damage (`noRecurse`).
+    aux_active: AtomicBool,
+    slowness_key: OnceLock<EffectKey>,
+    flame_particle: OnceLock<ParticleKey>,
     player_attrs: Mutex<HashMap<u128, CachedAttrs>>,
     sundering_key: OnceLock<EffectKey>,
     bleeding_key: OnceLock<EffectKey>,
@@ -90,6 +108,116 @@ impl ApothicAttributes {
             .and_then(|m| m.get(&uuid).map(|c| c.experience_gained))
             .unwrap_or(1.0)
     }
+
+    /// `DetonationEffect.applyEffectTick`: consume the holder's fire for burst damage.
+    fn drain_detonations(&self, host: &mut dyn ServerHost) {
+        let pending = match self.state.pending_detonations.lock() {
+            Ok(mut q) if !q.is_empty() => std::mem::take(&mut *q),
+            _ => return,
+        };
+        for (entity, amplifier) in pending {
+            let ticks = entity.fire_ticks(&*host).unwrap_or(0);
+            if ticks <= 0 {
+                continue;
+            }
+            let _ = entity.set_remaining_fire_ticks(host, 0);
+            let dmg = rules::detonation_damage(ticks, amplifier);
+            // Upstream hurts with `ALObjects.DamageTypes.BLEEDING` (not `detonation`).
+            let _ = entity.hurt(host, "apothic_attributes:bleeding", dmg, None, None);
+            let (Some(level), Some(at)) = (entity.level(&*host), entity.position(&*host)) else {
+                continue;
+            };
+            let dims = entity.dimensions(&*host).unwrap_or([0.6, 1.8]);
+            if let Some(&flame) = self.state.flame_particle.get() {
+                let _ = level.send_particles(
+                    host,
+                    &ParticleOptions::simple(flame),
+                    None,
+                    at,
+                    [dims[0], dims[1], dims[0]],
+                    0.25,
+                    100,
+                );
+            }
+            let _ = level.play_sound(
+                host,
+                "minecraft:entity.dragon_fireball.explode",
+                at,
+                SoundSource::Hostile,
+                1.0,
+                1.2,
+            );
+        }
+    }
+
+    /// `AuxDmgTracker`: `current_hp_damage`, `fire_damage`, `cold_damage` as separate hurts.
+    fn drain_aux_hits(&self, host: &mut dyn ServerHost) {
+        let pending = match self.state.pending_aux.lock() {
+            Ok(mut q) if !q.is_empty() => std::mem::take(&mut *q),
+            _ => return,
+        };
+        self.state.aux_active.store(true, Ordering::Relaxed);
+        for hit in pending {
+            let (Some(victim), Some(attacker)) = (
+                game::living_by_id(&*host, hit.victim_id),
+                game::living_by_id(&*host, hit.attacker_id),
+            ) else {
+                continue;
+            };
+            let (v, a) = (victim.entity(), attacker.entity());
+            let orig_invul = v.invulnerable_time(&*host).unwrap_or(0);
+            let aux = |host: &mut dyn ServerHost, ty: &str, amount: f32| -> bool {
+                if amount <= 0.0 || !amount.is_finite() {
+                    return false;
+                }
+                let _ = v.set_invulnerable_time(host, 0);
+                v.hurt(host, ty, amount, Some(a), Some(a)).unwrap_or(false)
+            };
+            aux(host, "apothic_attributes:current_hp_damage", hit.current_hp);
+            if aux(host, "apothic_attributes:fire_damage", hit.fire) {
+                let extra = rules::aux_fire_ticks(hit.fire);
+                let cur = v.fire_ticks(&*host).unwrap_or(0);
+                let _ = v.set_remaining_fire_ticks(host, cur + extra);
+            }
+            if aux(host, "apothic_attributes:cold_damage", hit.cold) {
+                let (duration, amp) = rules::aux_cold_slowness(hit.cold);
+                if let Some(&slow) = self.state.slowness_key.get() {
+                    let _ = victim.add_effect(host, &ActiveEffect::new(slow, duration, amp, false, true, true));
+                }
+            }
+            let _ = v.set_invulnerable_time(host, orig_invul);
+        }
+        self.state.aux_active.store(false, Ordering::Relaxed);
+    }
+
+    /// Life Steal / Overheal queued from read-only `living_damage_post`.
+    fn drain_post_hits(&self, host: &mut dyn ServerHost) {
+        let pending = match self.state.pending_post_hits.lock() {
+            Ok(mut q) if !q.is_empty() => std::mem::take(&mut *q),
+            _ => return,
+        };
+        for hit in pending {
+            let Some(attacker) = game::living_by_id(&*host, hit.attacker_id) else {
+                continue;
+            };
+            let life_steal = game::attr_or(&*host, attacker, "apothic_attributes:life_steal", 0.0) as f32;
+            let heal = rules::life_steal_amount(hit.dealt, hit.pre_hp, life_steal);
+            if heal > 0.0 {
+                let _ = attacker.heal(host, heal);
+            }
+            let overheal = game::attr_or(&*host, attacker, "apothic_attributes:overheal", 0.0) as f32;
+            if overheal > 0.0 {
+                if let (Some(cur_abs), Some(max_hp)) =
+                    (attacker.absorption(&*host), attacker.max_health(&*host))
+                {
+                    let gain = rules::overheal_gain(hit.dealt, hit.pre_hp, overheal, cur_abs, max_hp);
+                    if gain > 0.0 {
+                        let _ = attacker.set_absorption(host, cur_abs + gain);
+                    }
+                }
+            }
+        }
+    }
 }
 
 fn command_arg_strings(command: &CommandInvocation) -> Vec<String> {
@@ -127,10 +255,40 @@ impl Hooks for ApothicAttributes {
         let _ = self.state.sundering_key.set(r.effect_key("apothic_attributes:sundering"));
         let _ = self.state.bleeding_key.set(r.effect_key("apothic_attributes:bleeding"));
         let _ = self.state.detonation_key.set(r.effect_key("apothic_attributes:detonation"));
+        // `ApothicAttributes.applyAttribs`: every living entity type gets every attribute (default base).
+        for ty in rules::ATTRIBUTE_ENTITY_TYPES {
+            let attrs: Vec<(String, Option<f64>)> = rules::ATTRIBUTES
+                .iter()
+                .map(|def| (def.id.to_string(), None))
+                .collect();
+            let _ = r.modify_entity_attributes(ty, attrs);
+        }
+        let _ = self.state.slowness_key.set(r.effect_key("minecraft:slowness"));
+        let _ = self.state.flame_particle.set(r.particle_key("minecraft:flame"));
         // Resolve draw-speed item keys for fast per-tick checks.
         let _ = self.state.bow_key.set(r.item_key("minecraft:bow"));
         let _ = self.state.crossbow_key.set(r.item_key("minecraft:crossbow"));
         let _ = self.state.trident_key.set(r.item_key("minecraft:trident"));
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        // Horizon's `Brewing::load` only reads `recipe/minecraft:brewing/*` overlay entries; the generic
+        // mod recipe validator rejects `reagent` objects under `data/<mod>/recipe/`.
+        event.files.extend(optional_data::build_data_pack_files());
+    }
+
+    fn recipe_property_sets(
+        &self,
+        _context: &dyn DataLoadContext,
+        event: &mut RecipePropertySetsEvent<'_>,
+    ) {
+        event.additions.push(RecipePropertyAddition::new(
+            "minecraft:brewing_reagent",
+            optional_data::EXTRA_BREWING_REAGENTS
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
+        ));
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -270,31 +428,58 @@ impl Hooks for ApothicAttributes {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        // Drain queued Life Steal / Overheal updates recorded during read-only living_damage_post.
-        let pending = match self.state.pending_post_hits.lock() {
-            Ok(mut q) if !q.is_empty() => std::mem::take(&mut *q),
-            _ => return,
+        self.drain_detonations(host);
+        self.drain_aux_hits(host);
+        self.drain_post_hits(host);
+    }
+
+    fn entity_join_level(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut EntityJoinLevelEvent<'_>,
+    ) -> Flow {
+        // `AttributeEvents.arrow`: fresh arrows scale base damage / velocity by the owner's attributes.
+        if event.loaded_from_disk || !rules::is_arrow_entity_kind(event.kind) {
+            return Flow::Continue;
+        }
+        let Some(entity) = host.entity(event.entity) else {
+            return Flow::Continue;
         };
-        for hit in pending {
-            let Some(attacker) = game::living_by_id(&*host, hit.attacker_id) else {
-                continue;
-            };
-            let life_steal = game::attr_or(&*host, attacker, "apothic_attributes:life_steal", 0.0) as f32;
-            let heal = rules::life_steal_amount(hit.dealt, hit.pre_hp, life_steal);
-            if heal > 0.0 {
-                let _ = attacker.heal(host, heal);
+        let Some(projectile) = host.projectile(entity) else {
+            return Flow::Continue;
+        };
+        let Some(owner) = projectile.owner(&*host).and_then(|e| host.living(e)) else {
+            return Flow::Continue;
+        };
+        let arrow_damage = game::attr_or(&*host, owner, "apothic_attributes:arrow_damage", 1.0);
+        let arrow_velocity = game::attr_or(&*host, owner, "apothic_attributes:arrow_velocity", 1.0);
+        if (arrow_damage - 1.0).abs() > f64::EPSILON {
+            if let Some(base) = projectile.base_damage(&*host) {
+                let _ = projectile.set_base_damage(host, base * arrow_damage);
             }
-            let overheal = game::attr_or(&*host, attacker, "apothic_attributes:overheal", 0.0) as f32;
-            if overheal > 0.0 {
-                if let (Some(cur_abs), Some(max_hp)) =
-                    (attacker.absorption(&*host), attacker.max_health(&*host))
-                {
-                    let gain = rules::overheal_gain(hit.dealt, hit.pre_hp, overheal, cur_abs, max_hp);
-                    if gain > 0.0 {
-                        let _ = attacker.set_absorption(host, cur_abs + gain);
-                    }
-                }
+        }
+        if (arrow_velocity - 1.0).abs() > f64::EPSILON {
+            if let Some(v) = entity.velocity(&*host) {
+                let _ = entity.set_velocity(
+                    host,
+                    [v[0] * arrow_velocity, v[1] * arrow_velocity, v[2] * arrow_velocity],
+                );
             }
+        }
+        Flow::Continue
+    }
+
+    fn should_apply_effect_tick_this_tick(
+        &self,
+        _host: &dyn Host,
+        event: &mut ShouldApplyEffectTickThisTickEvent,
+    ) {
+        if self.state.bleeding_key.get() == Some(&event.effect) {
+            // `BleedingEffect.shouldApplyEffectTickThisTick`: every 40 ticks.
+            event.apply = rules::bleeding_should_tick(event.tick_count);
+        } else if self.state.detonation_key.get() == Some(&event.effect) {
+            // `DetonationEffect.shouldApplyEffectTickThisTick`: every tick.
+            event.apply = true;
         }
     }
 
@@ -358,14 +543,26 @@ impl Hooks for ApothicAttributes {
                         dmg = rules::scale_projectile_damage(dmg, proj_mult);
                     }
 
-                    // Current HP bonus physical damage.
-                    if rules::is_physical_damage_type(event.source.damage_type) {
-                        let cur_hp_pct = causing
-                            .attribute_value("apothic_attributes:current_hp_damage")
-                            .unwrap_or(0.0) as f32;
-                        if cur_hp_pct > 0.0 {
-                            if let Some(hp) = hit.victim().and_then(|v| v.health()) {
-                                dmg += rules::aux_current_hp_damage(hp, cur_hp_pct);
+                    // `AuxDmgTracker` (melee only, not while aux damage is itself being dealt):
+                    // current_hp_damage / fire_damage / cold_damage become separate hurts next tick.
+                    if event.source.direct > 0
+                        && event.source.direct == event.source.causing
+                        && !self.state.aux_active.load(Ordering::Relaxed)
+                        && rules::is_physical_damage_type(event.source.damage_type)
+                    {
+                        let attr = |id: &str| causing.attribute_value(id).unwrap_or(0.0) as f32;
+                        let cur_hp_pct = attr("apothic_attributes:current_hp_damage");
+                        let victim_hp = hit.victim().and_then(|v| v.health()).unwrap_or(0.0);
+                        let aux = PendingAux {
+                            victim_id: event.entity,
+                            attacker_id: event.source.direct,
+                            current_hp: rules::aux_current_hp_damage(victim_hp, cur_hp_pct),
+                            fire: attr("apothic_attributes:fire_damage"),
+                            cold: attr("apothic_attributes:cold_damage"),
+                        };
+                        if aux.current_hp > 0.0 || aux.fire > 0.0 || aux.cold > 0.0 {
+                            if let Ok(mut q) = self.state.pending_aux.lock() {
+                                q.push(aux);
                             }
                         }
                     }
@@ -550,10 +747,9 @@ impl Hooks for ApothicAttributes {
             let dmg = rules::bleeding_damage(event.amplifier);
             event.hurt("apothic_attributes:bleeding", dmg);
         } else if self.state.detonation_key.get() == Some(&event.effect) {
-            // Read-only effect tick hook does not expose remaining fire ticks; apply baseline burst.
-            let dmg = rules::detonation_damage(20, event.amplifier);
-            if dmg > 0.0 {
-                event.hurt("apothic_attributes:detonation", dmg);
+            // The hook is read-only (no fire ticks, no fire reset): queue for `server_tick`.
+            if let Ok(mut q) = self.state.pending_detonations.lock() {
+                q.push((event.holder.entity(), event.amplifier));
             }
         }
     }
@@ -622,5 +818,82 @@ mod tests {
             );
         }
         assert!((mod_impl.cached_player_xp_mult(42) - 4.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn command_placeholders_use_supported_kinds() {
+        const KINDS: &[&str] = &["word", "text", "integer", "number", "boolean", "id", "player"];
+        assert_eq!(COMMANDS.len(), 3);
+        for &(usage, _) in COMMANDS {
+            for tok in usage.split_whitespace().skip(1) {
+                // Required: `<name:kind>`; optional (last): `[name:kind]`.
+                let inner = if let Some(opt) = tok.strip_prefix('[').and_then(|t| t.strip_suffix(']')) {
+                    opt
+                } else {
+                    tok.strip_prefix('<')
+                        .and_then(|t| t.strip_suffix('>'))
+                        .unwrap_or_else(|| panic!("placeholder not <name:kind>: {tok} in {usage}"))
+                };
+                let (name, kind) = inner.split_once(':').expect("<name:kind>");
+                assert!(!name.is_empty());
+                assert!(KINDS.contains(&kind), "unsupported kind {kind} in {usage}");
+            }
+        }
+        // The attribute arguments take namespaced ids (a `word` stops at `:`).
+        assert!(COMMANDS.iter().any(|(u, _)| *u == "apoth_attr_info <attribute:id>"));
+        assert!(COMMANDS.iter().any(|(u, l)| u.starts_with("add_bonus_modifier <attribute:id>") && *l == 2));
+    }
+
+    #[test]
+    fn command_args_accept_id_and_string_values() {
+        // `<attribute:id>` is delivered as a String or an Id depending on the host build.
+        let id = Identifier::parse_namespaced("minecraft:crit_chance").unwrap();
+        let args = [
+            CommandArgument::new("attribute".to_string(), CommandArgumentValue::Id(id)),
+            CommandArgument::new("op".to_string(), CommandArgumentValue::String("add_value".into())),
+            CommandArgument::new("value".to_string(), CommandArgumentValue::Number(0.25)),
+        ];
+        let strings: Vec<String> = args
+            .iter()
+            .map(|a| match &a.value {
+                CommandArgumentValue::String(s) => s.clone(),
+                CommandArgumentValue::Number(n) => n.to_string(),
+                CommandArgumentValue::Id(i) => i.to_string(),
+                _ => String::new(),
+            })
+            .collect();
+        let refs: Vec<&str> = strings.iter().map(String::as_str).collect();
+        let parsed = rules::parse_bonus_modifier_args(&refs).unwrap();
+        assert_eq!(parsed.attribute, "apothic_attributes:crit_chance");
+        assert_eq!(parsed.op, rules::ModOp::AddValue);
+    }
+
+    #[test]
+    fn aux_and_detonation_queues_start_empty_and_drain_once() {
+        let m = ApothicAttributes::default();
+        assert!(m.state.pending_aux.lock().unwrap().is_empty());
+        m.state.pending_aux.lock().unwrap().push(PendingAux {
+            victim_id: 1,
+            attacker_id: 2,
+            current_hp: 1.0,
+            fire: 0.0,
+            cold: 0.0,
+        });
+        let drained = std::mem::take(&mut *m.state.pending_aux.lock().unwrap());
+        assert_eq!(drained.len(), 1);
+        assert!(m.state.pending_aux.lock().unwrap().is_empty());
+        assert!(!m.state.aux_active.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    fn all_attributes_have_unique_valid_ids_and_sane_bounds() {
+        let mut seen = std::collections::HashSet::new();
+        for def in rules::ATTRIBUTES {
+            assert!(seen.insert(def.id), "duplicate {}", def.id);
+            assert_eq!(def.id, format!("apothic_attributes:{}", def.path));
+            assert!(def.min <= def.default && def.default <= def.max, "{}", def.id);
+            assert_eq!(rules::sanitize_attribute_value(def, f64::NAN), def.min);
+            assert_eq!(rules::sanitize_attribute_value(def, def.max + 1.0), def.max);
+        }
     }
 }

@@ -138,12 +138,12 @@ def main() -> None:
     ensure_clean_dir(MOD_DIR / "data")
     ensure_clean_dir(MOD_DIR / "assets")
 
-    # 1. Horizon block declarations (real block IDs in "sounds").
+    # 1. Horizon block declarations (facing=north|south|east|west matches upstream blockstates 1:1).
     for block_id, sound_block, hardness, resistance in BLOCKS:
         cc.write_json(
             MOD_DIR / "data" / NS / "horizon" / "block" / f"{block_id}.json",
             {
-                "template": "minecraft:glass",
+                "template": "minecraft:white_glazed_terracotta",
                 "item": True,
                 "properties": {
                     "hardness": hardness,
@@ -164,11 +164,11 @@ def main() -> None:
         },
     )
 
-    # 3. Creative tab declaration.
+    # 3. Creative tab declaration (matches upstream en_us.json itemGroup.easy_villagers).
     cc.write_json(
         MOD_DIR / "data" / NS / "horizon" / "creative_tab" / "easy_villagers.json",
         {
-            "title": "itemGroup.easy_villagers.easy_villagers",
+            "title": "Easy Villagers",
             "icon": f"{NS}:villager",
             "items": ALL_ITEMS,
         },
@@ -178,7 +178,7 @@ def main() -> None:
     for recipe_id, recipe_data in RECIPES.items():
         cc.write_json(MOD_DIR / "data" / NS / "recipe" / f"{recipe_id}.json", recipe_data)
 
-    # 5. Clean-room MC 26.4.1 block loot tables (7 matching upstream; block_drops preserves villager/inventory NBT).
+    # 5. Clean-room MC 26.4.1 block loot tables (pool-level singular condition, int rolls, no bonus_rolls).
     for recipe_id in RECIPES:
         cc.write_json(
             MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{recipe_id}.json",
@@ -187,20 +187,18 @@ def main() -> None:
                 "pools": [
                     {
                         "rolls": 1,
-                        "bonus_rolls": 0,
+                        "condition": {
+                            "type": "minecraft:survives_explosion",
+                        },
                         "entries": [
                             {
                                 "type": "minecraft:item",
                                 "name": f"{NS}:{recipe_id}",
                             }
                         ],
-                        "conditions": [
-                            {
-                                "condition": "minecraft:survives_explosion",
-                            }
-                        ],
                     }
                 ],
+                "random_sequence": f"{NS}:blocks/{recipe_id}",
             },
         )
 
@@ -222,14 +220,45 @@ def main() -> None:
         },
     )
 
-    # 7. Clean-room MC 26.4.1 item model definition pointers (zero copied textures/models/lang/sounds).
-    for full_id in ALL_ITEMS:
-        short_id = full_id.split(":", 1)[1]
-        cc.write_item_definition(MOD_DIR, NS, short_id)
+    # 7. Clean-room block atlas entry so the [[jar]] frame texture (farm.png) is stitched.
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {
+                    "type": "minecraft:single",
+                    "resource": f"{NS}:block/farm",
+                }
+            ],
+        },
+    )
+
+    # 8. Clean-room MC 26.4.1 item model definitions.
+    # Upstream models/item/*.json all use "parent": "builtin/entity", which has no static geometry.
+    # Point block items directly at their 3D block models and the carried villager at vanilla's egg icon.
+    for block_id, _, _, _ in BLOCKS:
+        cc.write_json(
+            MOD_DIR / "assets" / NS / "items" / f"{block_id}.json",
+            {
+                "model": {
+                    "type": "minecraft:model",
+                    "model": f"{NS}:block/{block_id}",
+                }
+            },
+        )
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "items" / "villager.json",
+        {
+            "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/villager_spawn_egg",
+            }
+        },
+    )
 
     print(
         f"[ARR_USE_JAR] Generated clean-room data: blocks={len(BLOCKS)} items=1 "
-        f"recipes={len(RECIPES)} loot={len(RECIPES)} tags=2 item_defs={len(ALL_ITEMS)} "
+        f"recipes={len(RECIPES)} loot={len(RECIPES)} tags=2 atlases=1 item_defs={len(ALL_ITEMS)} "
         f"(zero upstream assets copied)"
     )
 

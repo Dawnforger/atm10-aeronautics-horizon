@@ -209,6 +209,8 @@ def write_entities() -> int:
             attrs["minecraft:attack_damage"] = atk
         if ent_id in ("ancient_blaze", "nether_knight"):
             attrs["minecraft:follow_range"] = 48.0
+        elif ent_id == "baby_ender_dragon":
+            attrs["minecraft:follow_range"] = 64.0
         data = {
             "template": tpl,
             "width": width,
@@ -370,7 +372,7 @@ def write_items() -> list[str]:
     cc.write_json(
         MOD_DIR / "data" / NS / "horizon" / "creative_tab" / f"{NS}.json",
         {
-            "title": "itemGroup.livingthings.livingthings",
+            "title": "Living Things",
             "icon": f"{NS}:ostrich_egg",
             "items": [f"{NS}:ostrich_nest"] + ids,
         },
@@ -450,11 +452,101 @@ def write_recipes() -> int:
     return count + 3
 
 
+def write_advancements() -> int:
+    """Emit all 18 recipe advancements in MC 26.4.1 schema (`"recipes"` plural)."""
+    adir = MOD_DIR / "data" / NS / "advancement" / "recipes"
+    count = 0
+
+    def emit(name: str, recipe_id: str, criteria: dict, requirements: list[list[str]]) -> None:
+        nonlocal count
+        cc.write_json(
+            adir / f"{name}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": criteria,
+                "requirements": requirements,
+                "rewards": {"recipes": [f"{NS}:{recipe_id}"]},
+            },
+        )
+        count += 1
+
+    def has_item(item_id: str) -> dict:
+        return {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {"items": [{"items": item_id}]},
+        }
+
+    def has_recipe(recipe_id: str) -> dict:
+        return {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {"recipes": f"{NS}:{recipe_id}"},
+        }
+
+    for raw, cooked in COOKABLE_PAIRS:
+        for suffix in ("", "_from_smoking", "_from_campfire_cooking"):
+            rid = f"{cooked}{suffix}"
+            emit(
+                rid,
+                rid,
+                {
+                    f"has_{raw}": has_item(f"{NS}:{raw}"),
+                    f"has_{cooked}": has_item(f"{NS}:{cooked}"),
+                    "has_the_recipe": has_recipe(rid),
+                },
+                [[f"has_{raw}", f"has_{cooked}", "has_the_recipe"]],
+            )
+
+    emit(
+        "arrow",
+        "arrow_from_shark_tooth",
+        {
+            "has_feather": has_item("minecraft:feather"),
+            "has_tooth": has_item(f"{NS}:shark_tooth"),
+            "has_the_recipe": has_recipe("arrow_from_shark_tooth"),
+        },
+        [["has_feather", "has_tooth", "has_the_recipe"]],
+    )
+    emit(
+        "bone_meal",
+        "bone_meal_from_shark_tooth",
+        {
+            "has_tooth": has_item(f"{NS}:shark_tooth"),
+            "has_the_recipe": has_recipe("bone_meal_from_shark_tooth"),
+        },
+        [["has_tooth", "has_the_recipe"]],
+    )
+    emit(
+        "lexicon",
+        "lexicon",
+        {
+            "has_book": has_item("minecraft:book"),
+            "has_the_recipe": has_recipe("lexicon"),
+        },
+        [["has_book", "has_the_recipe"]],
+    )
+    return count
+
+
 def write_tags() -> int:
     count = 0
-    # Own namespace tags
+    # Own block tags (matches upstream data/livingthings/tags/block/*)
     own_block = {
+        "baby_ender_dragon_spawnable_on": ["minecraft:end_stone"],
+        "crab_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt", "#minecraft:sand"],
         "drops_bananas": ["minecraft:jungle_leaves"],
+        "elephant_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
+        "flamingo_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
+        "giraffe_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
+        "koala_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:leaves", "#minecraft:logs", "#minecraft:dirt"],
+        "lion_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
+        "monkey_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:leaves", "#minecraft:logs", "#minecraft:dirt", "minecraft:air"],
+        "ostrich_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
+        "owl_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:leaves", "#minecraft:logs", "#minecraft:dirt", "minecraft:air"],
+        "peacock_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
+        "penguin_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt", "#minecraft:sand", "#minecraft:snow"],
+        "raccoon_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
+        "shroomie_spawnable_on": ["minecraft:mycelium"],
+        "snail_spawnable_on": ["#minecraft:animals_spawnable_on", "#minecraft:dirt"],
     }
     for name, vals in own_block.items():
         cc.write_json(
@@ -463,12 +555,81 @@ def write_tags() -> int:
         )
         count += 1
 
+    # Own fluid tags (matches upstream data/livingthings/tags/fluid/*)
+    for name in ("mantaray_spawnable_on", "seahorse_spawnable_on", "shark_spawnable_on"):
+        cc.write_json(
+            MOD_DIR / "data" / NS / "tags" / "fluid" / f"{name}.json",
+            {"replace": False, "values": ["#minecraft:water"]},
+        )
+        count += 1
+
+    # Own item tags (matches upstream data/livingthings/tags/item/*; foreign refs optional)
     own_item = {
-        "stick": ["minecraft:stick"],
+        "baby_ender_dragon_food": ["minecraft:chorus_fruit"],
+        "crab_food": ["minecraft:cod"],
+        "elephant_food": ["minecraft:wheat"],
+        "elephant_taming_food": ["minecraft:apple"],
+        "flamingo_food": ["minecraft:cod", "minecraft:salmon"],
+        "giraffe_food": ["minecraft:wheat"],
+        "koala_food": ["minecraft:wheat"],
+        "lion_food": ["minecraft:beef", "minecraft:chicken", "minecraft:rabbit"],
+        "monkey_food": [
+            "minecraft:apple",
+            f"{NS}:banana",
+            {"id": "c:bananas", "required": False},
+            {"id": "c:fruits/banana", "required": False},
+            {"id": "forge:fruits/banana", "required": False},
+        ],
+        "ostrich_food": ["minecraft:wheat"],
+        "owl_food": ["minecraft:wheat_seeds", "minecraft:melon_seeds", "minecraft:pumpkin_seeds", "minecraft:beetroot_seeds"],
+        "peacock_food": ["minecraft:wheat"],
+        "penguin_food": ["minecraft:cod", "minecraft:salmon", "minecraft:tropical_fish"],
+        "raccoon_food": ["minecraft:wheat", "minecraft:apple", "minecraft:carrot", "minecraft:potato", "minecraft:beetroot"],
+        "shroomie_food": ["minecraft:wheat"],
+        "snail_food": ["minecraft:carrot", "minecraft:apple"],
+        "stick": [
+            "minecraft:stick",
+            {"id": "c:rods/wooden", "required": False},
+            {"id": "forge:rods/wooden", "required": False},
+        ],
     }
     for name, vals in own_item.items():
         cc.write_json(
             MOD_DIR / "data" / NS / "tags" / "item" / f"{name}.json",
+            {"replace": False, "values": vals},
+        )
+        count += 1
+
+    # Common convention tags (matches upstream data/c/tags/item/*)
+    c_item = {
+        "animal_foods": [
+            f"#{NS}:baby_ender_dragon_food", f"#{NS}:crab_food", f"#{NS}:elephant_food",
+            f"#{NS}:flamingo_food", f"#{NS}:giraffe_food", f"#{NS}:koala_food",
+            f"#{NS}:lion_food", f"#{NS}:monkey_food", f"#{NS}:ostrich_food",
+            f"#{NS}:owl_food", f"#{NS}:peacock_food", f"#{NS}:penguin_food",
+            f"#{NS}:raccoon_food", f"#{NS}:shroomie_food", f"#{NS}:snail_food",
+        ],
+        "armors": [f"{NS}:ancient_helmet"],
+        "bananas": [f"{NS}:banana"],
+        "buckets/entity_water": [f"{NS}:seahorse_bucket"],
+        "eggs": [f"{NS}:ostrich_egg"],
+        "foods": [
+            f"{NS}:banana", f"{NS}:crab", f"{NS}:cooked_crab", f"{NS}:ostrich",
+            f"{NS}:cooked_ostrich", f"{NS}:elephant", f"{NS}:cooked_elephant",
+            f"{NS}:lion", f"{NS}:cooked_lion", f"{NS}:giraffe", f"{NS}:cooked_giraffe",
+        ],
+        "foods/cooked_meat": [
+            f"{NS}:cooked_crab", f"{NS}:cooked_ostrich", f"{NS}:cooked_elephant",
+            f"{NS}:cooked_lion", f"{NS}:cooked_giraffe",
+        ],
+        "foods/fruit": [f"{NS}:banana"],
+        "foods/raw_meat": [
+            f"{NS}:crab", f"{NS}:ostrich", f"{NS}:elephant", f"{NS}:lion", f"{NS}:giraffe",
+        ],
+    }
+    for name, vals in c_item.items():
+        cc.write_json(
+            MOD_DIR / "data" / "c" / "tags" / "item" / f"{name}.json",
             {"replace": False, "values": vals},
         )
         count += 1
@@ -511,45 +672,8 @@ def write_tags() -> int:
     return count
 
 
-def write_biome_modifiers() -> int:
-    bdir = MOD_DIR / "data" / NS / "neoforge" / "biome_modifier"
-    count = 0
-    for stem, ent_id, weight, min_c, max_c, biomes in BIOME_SPAWNS:
-        cc.write_json(
-            bdir / f"{stem}.json",
-            {
-                "type": "neoforge:add_spawns",
-                "biomes": biomes,
-                "spawners": {
-                    "type": f"{NS}:{ent_id}",
-                    "weight": weight,
-                    "minCount": min_c,
-                    "maxCount": max_c,
-                },
-            },
-        )
-        count += 1
-
-    # Nether Knight spawns in Nether Fortresses (weight=15, min=1, max=2 per NetherKnightConfig)
-    sdir = MOD_DIR / "data" / NS / "neoforge" / "structure_modifier"
-    cc.write_json(
-        sdir / "spawn_nether_knight.json",
-        {
-            "type": "neoforge:add_spawns",
-            "structures": "minecraft:fortress",
-            "spawners": {
-                "type": f"{NS}:nether_knight",
-                "weight": 15,
-                "minCount": 1,
-                "maxCount": 2,
-            },
-        },
-    )
-    count += 1
-    return count
-
-
 def write_loot_tables() -> int:
+    """Emit all loot tables in exact MC 26.4.1 schema (Horizon 0342a42)."""
     # Ostrich nest: silk touch drops nest, otherwise 1-3 sticks.
     cc.write_json(
         MOD_DIR / "data" / NS / "loot_table" / "blocks" / "ostrich_nest.json",
@@ -565,29 +689,15 @@ def write_loot_tables() -> int:
                                 {
                                     "type": "minecraft:item",
                                     "name": f"{NS}:ostrich_nest",
-                                    "conditions": [
-                                        {
-                                            "condition": "minecraft:match_tool",
-                                            "predicate": {
-                                                "predicates": {
-                                                    "minecraft:enchantments": [
-                                                        {
-                                                            "enchantments": "minecraft:silk_touch",
-                                                            "levels": {"min": 1},
-                                                        }
-                                                    ]
-                                                }
-                                            },
-                                        }
-                                    ],
+                                    "condition": "minecraft:tool/can_silk_touch",
                                 },
                                 {
                                     "type": "minecraft:item",
                                     "name": "minecraft:stick",
-                                    "functions": [
+                                    "modifier": [
                                         {
-                                            "function": "minecraft:set_count",
-                                            "count": {"min": 1, "max": 3},
+                                            "type": "minecraft:set_count",
+                                            "count": {"type": "minecraft:uniform", "min": 1, "max": 3},
                                         }
                                     ],
                                 },
@@ -596,8 +706,35 @@ def write_loot_tables() -> int:
                     ],
                 }
             ],
+            "random_sequence": f"{NS}:blocks/ostrich_nest",
         },
     )
+
+    smelt_condition = {
+        "type": "minecraft:any_of",
+        "terms": [
+            {
+                "type": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {"minecraft:flags": {"is_on_fire": True}},
+            },
+            {
+                "type": "minecraft:entity_properties",
+                "entity": "direct_attacker",
+                "predicate": {
+                    "minecraft:equipment": {
+                        "mainhand": {
+                            "predicates": {
+                                "minecraft:enchantments": [
+                                    {"enchantments": "#minecraft:smelts_loot"}
+                                ]
+                            }
+                        }
+                    }
+                },
+            },
+        ],
+    }
 
     def item_drop(
         item: str,
@@ -607,46 +744,45 @@ def write_loot_tables() -> int:
         smeltable: bool = False,
         looting: tuple[int, int] | None = None,
     ) -> dict:
-        funcs: list[dict] = [
+        mods: list[dict] = [
             {
-                "function": "minecraft:set_count",
+                "type": "minecraft:set_count",
                 "count": {"type": "minecraft:uniform", "min": lo, "max": hi},
             }
         ]
         if looting is not None:
-            funcs.append(
+            mods.append(
                 {
-                    "function": "minecraft:enchanted_count_increase",
+                    "type": "minecraft:enchanted_count_increase",
                     "enchantment": "minecraft:looting",
-                    "count": {"min": looting[0], "max": looting[1]},
+                    "count": {
+                        "type": "minecraft:uniform",
+                        "min": float(looting[0]),
+                        "max": float(looting[1]),
+                    },
                 }
             )
         if smeltable:
-            funcs.append(
+            mods.append(
                 {
-                    "function": "minecraft:furnace_smelt",
-                    "conditions": [
-                        {
-                            "condition": "minecraft:entity_properties",
-                            "entity": "this",
-                            "predicate": {"flags": {"is_on_fire": True}},
-                        }
-                    ],
+                    "type": "minecraft:furnace_smelt",
+                    "condition": smelt_condition,
                 }
             )
-        return {"type": "minecraft:item", "name": item, "functions": funcs}
+        return {"type": "minecraft:item", "name": item, "modifier": mods}
 
     def pool(entries: list[dict], *, rolls: object = 1, killed_by_player: bool = False) -> dict:
         p: dict = {"rolls": rolls, "entries": entries}
         if killed_by_player:
-            p["conditions"] = [{"condition": "minecraft:killed_by_player"}]
+            p["condition"] = {"type": "minecraft:killed_by_player"}
         return p
 
+    # Exact upstream loot tables (verified against jar data/livingthings/loot_table/entities/*).
     entity_loot: dict[str, list[dict]] = {
         "ancient_blaze": [
             pool([item_drop("minecraft:blaze_rod", 2, 4, looting=(1, 3))]),
             # Guaranteed boss drop (matches AncientBlazeEntity.dropCustomDeathLoot)
-            pool([item_drop(f"{NS}:ancient_helmet", 1, 1)]),
+            pool([{"type": "minecraft:item", "name": f"{NS}:ancient_helmet"}]),
         ],
         "baby_ender_dragon": [
             pool([
@@ -672,12 +808,12 @@ def write_loot_tables() -> int:
             pool([item_drop("minecraft:leather", 1, 2, looting=(0, 1))]),
             pool([item_drop(f"{NS}:giraffe", 2, 3, smeltable=True, looting=(0, 2))]),
         ],
-        "koala": [pool([item_drop("minecraft:leather", 0, 1)])],
+        "koala": [pool([item_drop("minecraft:leather", 1, 2, looting=(0, 1))])],
         "lion": [
             pool([item_drop("minecraft:leather", 1, 2, looting=(0, 1))]),
             pool([item_drop(f"{NS}:lion", 2, 3, smeltable=True, looting=(0, 2))]),
         ],
-        "mantaray": [pool([item_drop("minecraft:cod", 1, 2, smeltable=True)])],
+        "mantaray": [pool([item_drop("minecraft:cod", 1, 2, smeltable=True, looting=(0, 1))])],
         "monkey": [
             pool([item_drop("minecraft:leather", 1, 2, looting=(0, 1))]),
             pool([item_drop(f"{NS}:banana", 0, 1, looting=(0, 1))]),
@@ -687,23 +823,23 @@ def write_loot_tables() -> int:
             pool([item_drop("minecraft:feather", 1, 2, looting=(0, 2))]),
             pool([item_drop(f"{NS}:ostrich", 1, 2, smeltable=True, looting=(0, 3))]),
         ],
-        "owl": [pool([item_drop("minecraft:feather", 1, 2)])],
-        "peacock": [pool([item_drop("minecraft:feather", 1, 2)])],
+        "owl": [pool([item_drop("minecraft:feather", 0, 2, looting=(0, 2))])],
+        "peacock": [pool([item_drop("minecraft:feather", 1, 5)])],
         "penguin": [
             pool([
                 item_drop("minecraft:cod", 1, 2, smeltable=True, looting=(0, 2)),
                 item_drop("minecraft:salmon", 1, 2, smeltable=True, looting=(0, 2)),
             ]),
         ],
-        "raccoon": [pool([item_drop("minecraft:leather", 0, 1)])],
+        "raccoon": [pool([item_drop("minecraft:leather", 0, 2, looting=(0, 2))])],
         "seahorse": [
             pool([
                 {
                     "type": "minecraft:item",
                     "name": "minecraft:heart_of_the_sea",
-                    "functions": [
+                    "modifier": [
                         {
-                            "function": "minecraft:set_count",
+                            "type": "minecraft:set_count",
                             "count": {"type": "minecraft:binomial", "n": 1, "p": 0.25},
                         }
                     ],
@@ -718,20 +854,27 @@ def write_loot_tables() -> int:
                     {"type": "minecraft:item", "name": "minecraft:fire_coral"},
                     {"type": "minecraft:item", "name": "minecraft:horn_coral"},
                 ],
-                rolls={"min": 0, "max": 1},
+                rolls={"type": "minecraft:uniform", "min": 0, "max": 1},
             ),
         ],
         "shark": [
             pool([item_drop("minecraft:cod", 1, 2, smeltable=True, looting=(0, 1))]),
             pool([item_drop(f"{NS}:shark_tooth", 0, 3, looting=(0, 2))]),
         ],
-        "shroomie": [pool([item_drop("minecraft:red_mushroom", 1, 2)])],
-        "snail": [pool([item_drop("minecraft:slime_ball", 1, 2)])],
+        # Shroomie default drops red mushrooms; living_drops swaps to brown for brown variant.
+        "shroomie": [pool([item_drop("minecraft:red_mushroom", 1, 2, looting=(0, 2))])],
+        "shroomie_red": [pool([item_drop("minecraft:red_mushroom", 1, 2, looting=(0, 2))])],
+        "shroomie_brown": [pool([item_drop("minecraft:brown_mushroom", 1, 2, looting=(0, 2))])],
+        "snail": [pool([item_drop("minecraft:slime_ball", 1, 2, looting=(0, 2))])],
     }
 
     count = 1
     for ent_id, pools in entity_loot.items():
-        table = {"type": "minecraft:entity", "pools": pools}
+        table = {
+            "type": "minecraft:entity",
+            "pools": pools,
+            "random_sequence": f"{NS}:entities/{ent_id}",
+        }
         cc.write_json(MOD_DIR / "data" / NS / "loot_table" / "entities" / f"{ent_id}.json", table)
         count += 1
     return count
@@ -743,8 +886,8 @@ def main() -> None:
     n_blk = write_blocks()
     items = write_items()
     n_rec = write_recipes()
+    n_adv = write_advancements()
     n_tag = write_tags()
-    n_bio = write_biome_modifiers()
     n_loot = write_loot_tables()
 
     # Wire player's local jar for client-only ARR assets via [[jar]] layer (never copies asset bytes into mod/).
@@ -752,7 +895,7 @@ def main() -> None:
 
     print(
         f"[ARR_USE_JAR] Generated clean-room data: entities={n_ent} blocks={n_blk} "
-        f"items={len(items)} recipes={n_rec} tags={n_tag} biome_mods={n_bio} loot={n_loot}; "
+        f"items={len(items)} recipes={n_rec} advancements={n_adv} tags={n_tag} loot={n_loot}; "
         f"staged [[jar]] prefixes={USE_JAR_PREFIXES}"
     )
 

@@ -11,7 +11,7 @@
           "name": "create_aquatic_ambitions:prismarine_alloy_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "create_aquatic_ambitions:blocks/prismarine_alloy_block"

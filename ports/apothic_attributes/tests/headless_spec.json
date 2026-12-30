@@ -13,6 +13,14 @@
       "contains": "Apothic Attributes (22 registered)"
     },
     {
+      "action": "assert_message",
+      "contains": "crit_chance: 5.0%"
+    },
+    {
+      "action": "assert_message",
+      "contains": "crit_damage: 150.0%"
+    },
+    {
       "action": "command",
       "cmd": "apoth_attr_info crit_chance"
     },
@@ -22,15 +30,524 @@
     },
     {
       "action": "command",
-      "cmd": "effect give @p apothic_attributes:sundering 10 0"
+      "cmd": "apoth_attr_info apothic_attributes:life_steal"
+    },
+    {
+      "action": "assert_message",
+      "contains": "apothic_attributes:life_steal"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth_attr_info bogus_attribute"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown Apothic attribute"
+    },
+    {
+      "action": "command",
+      "cmd": "add_bonus_modifier apothic_attributes:crit_chance add_value 0.25"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added modifier add_value 0.25"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth_attr_info crit_chance"
+    },
+    {
+      "action": "assert_message",
+      "contains": "current=30.0%"
+    },
+    {
+      "action": "command",
+      "cmd": "add_bonus_modifier dodge_chance add_value 0.0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "on apothic_attributes:dodge_chance"
+    },
+    {
+      "action": "command",
+      "cmd": "add_bonus_modifier apothic_attributes:crit_chance bogus_op 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Invalid op"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:bleeding 30 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:detonation 30 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:grievous 30 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:knowledge 30 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:sundering 30 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:vitality 30 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:flying 30 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:knowledge 30 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:sundering 30 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied 1 effect"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth_attr_info healing_received"
+    },
+    {
+      "action": "assert_message",
+      "contains": "healing_received"
+    },
+    {
+      "action": "command",
+      "cmd": "effect clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:absorption\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Absorption]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:extra_long_flying\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Flying]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:fatigue\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Mining Fatigue]"
     },
     {
       "action": "command",
       "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:flying\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Flying]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:grievous\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Healing Reduction]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:haste\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Haste]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:knowledge\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Ancient Knowledge]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:levitation\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Levitation]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_absorption\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Absorption]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_fatigue\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Mining Fatigue]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_flying\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Flying]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_grievous\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Healing Reduction]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_haste\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Haste]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_knowledge\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Ancient Knowledge]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_resistance\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Resistance]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_sundering\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Sundering]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_vitality\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Healing Boost]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:long_wither\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Wither]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:resistance\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Resistance]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_absorption\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Absorption]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_fatigue\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Mining Fatigue]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_grievous\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Healing Reduction]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_haste\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Haste]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_knowledge\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Ancient Knowledge]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_resistance\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Resistance]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_sundering\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Sundering]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_vitality\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Healing Boost]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_wither\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Wither]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:sundering\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Sundering]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:vitality\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Healing Boost]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:wither\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Potion of Wither]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:splash_potion[minecraft:potion_contents={potion:\"apothic_attributes:sundering\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Splash Potion of Sundering]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:lingering_potion[minecraft:potion_contents={potion:\"apothic_attributes:sundering\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Lingering Potion of Sundering]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:splash_potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_knowledge\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Splash Potion of Ancient Knowledge]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:lingering_potion[minecraft:potion_contents={potion:\"apothic_attributes:strong_knowledge\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Lingering Potion of Ancient Knowledge]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:splash_potion[minecraft:potion_contents={potion:\"apothic_attributes:extra_long_flying\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Splash Potion of Flying]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:lingering_potion[minecraft:potion_contents={potion:\"apothic_attributes:extra_long_flying\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Lingering Potion of Flying]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:splash_potion[minecraft:potion_contents={potion:\"apothic_attributes:long_grievous\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Splash Potion of Healing Reduction]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:lingering_potion[minecraft:potion_contents={potion:\"apothic_attributes:long_grievous\"}] 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Lingering Potion of Healing Reduction]"
+    },
+    {
+      "action": "command",
+      "cmd": "gamemode survival @p"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.2
+    },
+    {
+      "action": "command",
+      "cmd": "damage @p 1 apothic_attributes:bleeding"
+    },
+    {
+      "action": "assert_message",
+      "contains": "damage to"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.2
+    },
+    {
+      "action": "command",
+      "cmd": "damage @p 1 apothic_attributes:cold_damage"
+    },
+    {
+      "action": "assert_message",
+      "contains": "damage to"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.2
+    },
+    {
+      "action": "command",
+      "cmd": "damage @p 1 apothic_attributes:current_hp_damage"
+    },
+    {
+      "action": "assert_message",
+      "contains": "damage to"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.2
+    },
+    {
+      "action": "command",
+      "cmd": "damage @p 1 apothic_attributes:detonation"
+    },
+    {
+      "action": "assert_message",
+      "contains": "damage to"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.2
+    },
+    {
+      "action": "command",
+      "cmd": "damage @p 1 apothic_attributes:fire_damage"
+    },
+    {
+      "action": "assert_message",
+      "contains": "damage to"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*apothic_attributes",
-    "panicked at.*apothic_attributes"
+    "panicked at.*apothic_attributes",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "recipes: apothic_attributes:.*skipped",
+    "using the missing texture for apothic_attributes:",
+    "unknown (mob effect|effect|potion|damage type).*apothic_attributes",
+    "damage tag .*unresolved required entries",
+    "Couldn't load tag .*apothic_attributes",
+    "Couldn't load tag minecraft:bypasses",
+    "mod apothic_attributes: invalid data file"
   ]
 }

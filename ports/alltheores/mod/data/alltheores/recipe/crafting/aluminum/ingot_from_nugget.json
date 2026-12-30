@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/aluminum"
-    }
+    "a": "#c:nuggets/aluminum"
   },
   "result": {
     "id": "alltheores:aluminum_ingot",

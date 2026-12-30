@@ -21,6 +21,7 @@ pub struct Names {
 }
 
 static NAMES: OnceLock<Names> = OnceLock::new();
+static CRAFTING_BLACKLIST_TAG_KEY: OnceLock<TagKey> = OnceLock::new();
 
 fn build_names(host: &dyn Host) -> Names {
     let leak = |s: String| -> &'static str { Box::leak(s.into_boxed_str()) };
@@ -36,6 +37,24 @@ fn build_names(host: &dyn Host) -> Names {
 
 pub fn names(host: &dyn Host) -> &'static Names {
     NAMES.get_or_init(|| build_names(host))
+}
+
+/// Warm both the frozen item registry cache and the `#camol:disallowed_camo_blocks` `TagKey`
+/// cache so `CraftingRecipeKindV2` (which only receives `LoopContext`) can enforce both item
+/// resolution and the crafting blacklist tag. Only caches the tag key once the host resolves it.
+pub fn warm_caches(host: &dyn Host) {
+    let _ = names(host);
+    if CRAFTING_BLACKLIST_TAG_KEY.get().is_none()
+        && let Ok(id) = Identifier::parse(CRAFTING_BLACKLIST_TAG)
+        && let Some(key) = host.tags().key(&id)
+    {
+        let _ = CRAFTING_BLACKLIST_TAG_KEY.set(key);
+    }
+}
+
+/// Return the cached `#camol:disallowed_camo_blocks` `TagKey`, if a host has resolved it yet.
+pub fn cached_crafting_blacklist_tag() -> Option<TagKey> {
+    CRAFTING_BLACKLIST_TAG_KEY.get().copied()
 }
 
 /// Item registry ID (`minecraft:stone`), or `""` if unknown.
@@ -133,14 +152,19 @@ pub fn block_is_disallowed(host: &dyn Host, block: BlockKey) -> bool {
 
 /// True if `item` is listed in `#camol:disallowed_camo_blocks`.
 pub fn item_is_disallowed(host: &dyn Host, item: ItemKey) -> bool {
-    let Ok(id) = Identifier::parse(CRAFTING_BLACKLIST_TAG) else {
-        return false;
+    let tag_key = if let Some(cached) = CRAFTING_BLACKLIST_TAG_KEY.get().copied() {
+        cached
+    } else {
+        let Ok(id) = Identifier::parse(CRAFTING_BLACKLIST_TAG) else {
+            return false;
+        };
+        let Some(key) = host.tags().key(&id) else {
+            return false;
+        };
+        let _ = CRAFTING_BLACKLIST_TAG_KEY.set(key);
+        key
     };
-    let tags = host.tags();
-    let Some(tag_key) = tags.key(&id) else {
-        return false;
-    };
-    tags.is_in_tag(item, tag_key).unwrap_or(false)
+    host.tags().is_in_tag(item, tag_key).unwrap_or(false)
 }
 
 /// Insert `stack` into `player`'s inventory; returns any leftover that didn't fit.
@@ -259,6 +283,16 @@ pub fn send_clear_to_player(host: &mut dyn ServerHost, player: u128, source: &st
         &PayloadId(rules::CLEAR_CHANNEL.into()),
         PayloadBytes(bytes),
     );
+}
+
+/// Broadcast `ClearCamoData` to all online players (e.g. after `/camol clear_all`).
+pub fn broadcast_clear(host: &mut dyn ServerHost, source: &str) {
+    let bytes = rules::encode_clear(source);
+    let channel = PayloadId(rules::CLEAR_CHANNEL.into());
+    let players = host.players().server_players();
+    for player in players {
+        let _ = player.send_payload(host, &channel, PayloadBytes(bytes.clone()));
+    }
 }
 
 /// Resolve the world persistence file path (`<world_dir>/data/camol_state.txt`).

@@ -14,6 +14,12 @@
 //! - `MixinScreenEffectRenderer` -> `extract_block_screen_effect` + `block_screen_effect_draw` using `block/soul_fire_1`
 //! - `MixinEntityRenderDispatcher` -> **Horizon 0342a42 API gap**: no hook replaces the orange entity fire sprite;
 //!   client emits rate-limited `minecraft:soul_fire_flame` particles as an honest visual cue instead.
+//! - `BlueFlame.BLUE_FLAME_HANDLER` -> serializable `AttachmentType<bool>` (`blueflame:blue_flame_handler`,
+//!   NBT key `isOnFire`) on `Holder::Player(uuid)` / `Holder::Entity(id)` with graceful fallback when a
+//!   holder family does not support attachments.
+//! - `PacketDistributor.sendToPlayersTrackingEntityAndSelf` -> `blueflame:fire_packet` sync on state
+//!   transitions plus `player_start_tracking`, `player_logged_in`, `player_changed_dimension`,
+//!   `player_respawned`, and `entity_leave_level`.
 
 pub mod rules;
 mod game;
@@ -29,6 +35,10 @@ const COMMANDS: &[&str] = &[
     "blueflame check",
     "blueflame set on",
     "blueflame set off",
+    "blueflame set true",
+    "blueflame set false",
+    "blueflame set blue",
+    "blueflame set normal",
 ];
 
 /// Shared mod state across hooks, parts, and payload handlers.
@@ -51,8 +61,20 @@ impl State {
         game::lock(&self.server).set_on_fire(entity_id)
     }
 
+    fn mark_server_on_fire_persisted(&self, host: &mut dyn ServerHost, entity_id: u32) -> bool {
+        let changed = self.mark_server_on_fire(entity_id);
+        game::persist_blue_flame(host, entity_id, true);
+        changed
+    }
+
     fn clear_server_on_fire(&self, entity_id: u32) -> bool {
         game::lock(&self.server).unset_on_fire(entity_id)
+    }
+
+    fn clear_server_on_fire_persisted(&self, host: &mut dyn ServerHost, entity_id: u32) -> bool {
+        let changed = self.clear_server_on_fire(entity_id);
+        game::persist_blue_flame(host, entity_id, false);
+        changed
     }
 
     fn is_server_on_fire(&self, entity_id: u32) -> bool {
@@ -61,6 +83,18 @@ impl State {
 
     fn is_client_on_fire(&self, entity_id: u32) -> bool {
         game::lock(&self.client).is_on_fire(entity_id)
+    }
+
+    fn mark_from_soul_fire_block(&self, entity: i32, block_id: &str) {
+        let Ok(entity_id) = u32::try_from(entity) else {
+            return;
+        };
+        if rules::is_soul_fire_block(block_id) {
+            let mut server = game::lock(&self.server);
+            if server.set_on_fire(entity_id) {
+                server.queue_persist(entity_id, true);
+            }
+        }
     }
 
     fn reset_server(&self) {
@@ -83,12 +117,8 @@ impl BlockPart for SoulFirePart {
         if level.is_client_side() {
             return;
         }
-        let Ok(entity_id) = u32::try_from(event.entity) else {
-            return;
-        };
-        if rules::is_soul_fire_block(level.state_block(event.state).unwrap_or_default()) {
-            self.0.mark_server_on_fire(entity_id);
-        }
+        self.0
+            .mark_from_soul_fire_block(event.entity, level.state_block(event.state).unwrap_or_default());
     }
 }
 
@@ -151,9 +181,32 @@ impl Blueflame {
                     return "blueflame: set requires an entity source".into();
                 };
                 let changed = if on {
-                    self.s.mark_server_on_fire(id)
+                    let changed = self.s.mark_server_on_fire_persisted(host, id);
+                    // Pin explicit admin toggles so Horizon resetting fire_ticks on creative
+                    // players doesn't immediately erase `/blueflame set on`. Real gameplay
+                    // ignition paths are never pinned and extinguish normally.
+                    game::lock(&self.s.server).pin(id);
+                    // Also ignite cold entities to soul-fire duration (160 ticks = 8s) so
+                    // survival targets visibly burn with blue flame.
+                    let mut fire_ticks = host
+                        .entity(id)
+                        .and_then(|e| e.fire_ticks(&*host))
+                        .unwrap_or(0);
+                    let mut ignited = false;
+                    if fire_ticks <= 0
+                        && let Some(entity) = host.entity(id)
+                    {
+                        ignited =
+                            entity.set_remaining_fire_ticks(host, rules::SOUL_FIRE_IGNITE_TICKS);
+                        fire_ticks = entity.fire_ticks(&*host).unwrap_or(0);
+                    }
+                    let packets = game::lock(&self.s.server).drain_pending();
+                    game::sync_pending(host, packets);
+                    return format!(
+                        "blueflame: entity={id} blue_fire=on changed={changed} ignited={ignited} fire_ticks={fire_ticks}"
+                    );
                 } else {
-                    self.s.clear_server_on_fire(id)
+                    self.s.clear_server_on_fire_persisted(host, id)
                 };
                 let packets = game::lock(&self.s.server).drain_pending();
                 game::sync_pending(host, packets);
@@ -198,6 +251,70 @@ impl Blueflame {
             return false;
         };
         self.s.is_client_on_fire(player.entity().id())
+    }
+
+    fn on_player_logged_in(
+        &self,
+        host: &mut dyn ServerHost,
+        player_uuid: u128,
+    ) -> Option<rules::FirePacket> {
+        let player = host.player(player_uuid)?;
+        let entity_id = player.entity().id();
+        if game::load_holder_blue_flame(host, Holder::Player(player_uuid)) {
+            self.s.mark_server_on_fire(entity_id);
+            Some(rules::FirePacket {
+                entity_id,
+                is_on_fire: true,
+            })
+        } else {
+            None
+        }
+    }
+
+    fn on_player_changed_dimension(
+        &self,
+        host: &mut dyn ServerHost,
+        player_uuid: u128,
+    ) -> Option<rules::FirePacket> {
+        let player = host.player(player_uuid)?;
+        let entity_id = player.entity().id();
+        let is_on_fire = self.s.is_server_on_fire(entity_id)
+            || game::load_holder_blue_flame(host, Holder::Player(player_uuid));
+        if is_on_fire {
+            self.s.mark_server_on_fire(entity_id);
+            Some(rules::FirePacket {
+                entity_id,
+                is_on_fire: true,
+            })
+        } else {
+            None
+        }
+    }
+
+    fn on_player_respawned(
+        &self,
+        host: &mut dyn ServerHost,
+        player_uuid: u128,
+    ) -> Option<rules::FirePacket> {
+        game::persist_holder_blue_flame(host, Holder::Player(player_uuid), false);
+        let player = host.player(player_uuid)?;
+        let entity_id = player.entity().id();
+        self.s.clear_server_on_fire(entity_id);
+        Some(rules::FirePacket {
+            entity_id,
+            is_on_fire: false,
+        })
+    }
+
+    fn on_player_start_tracking(&self, entity_id: u32) -> Option<rules::FirePacket> {
+        if self.s.is_server_on_fire(entity_id) {
+            Some(rules::FirePacket {
+                entity_id,
+                is_on_fire: true,
+            })
+        } else {
+            None
+        }
     }
 }
 
@@ -250,8 +367,9 @@ impl Hooks for Blueflame {
         let on_fire = entity.is_on_fire(&*host);
 
         if is_burning {
-            if rules::should_extinguish(fire_ticks, on_fire) {
-                self.s.clear_server_on_fire(entity_id);
+            let pinned = game::lock(&self.s.server).is_pinned(entity_id);
+            if !pinned && rules::should_extinguish(fire_ticks, on_fire) {
+                self.s.clear_server_on_fire_persisted(host, entity_id);
                 game::lock(&self.s.entity_kinds).remove(&entity_id);
             } else if rules::is_zombie_type(event.kind) {
                 game::lock(&self.s.entity_kinds)
@@ -268,7 +386,7 @@ impl Hooks for Blueflame {
                 if game::entity_in_soul_flame_fluid(&*host, level, entity)
                     || game::entity_in_soul_fire(&*host, level, entity)
                 {
-                    self.s.mark_server_on_fire(entity_id);
+                    self.s.mark_server_on_fire_persisted(host, entity_id);
                     if rules::is_zombie_type(event.kind) {
                         game::lock(&self.s.entity_kinds)
                             .insert(entity_id, event.kind.to_string());
@@ -296,6 +414,9 @@ impl Hooks for Blueflame {
         _level: &mut dyn LevelRandomHost,
         event: &mut LivingDamagePostEvent<'_>,
     ) {
+        if !rules::is_mob_attack_damage(event.source.damage_type) {
+            return;
+        }
         let Ok(victim_id) = u32::try_from(event.entity) else {
             return;
         };
@@ -330,36 +451,96 @@ impl Hooks for Blueflame {
 
     fn projectile_impact(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut ProjectileImpactEvent<'_>,
     ) -> Flow {
+        if event.cancelled {
+            return Flow::Continue;
+        }
         let Some(target_id) = event.entity else {
             return Flow::Continue;
         };
         let projectile_blue = self.s.is_server_on_fire(event.projectile);
         if rules::should_arrow_transfer(event.kind, projectile_blue, true) {
-            self.s.mark_server_on_fire(target_id);
+            self.s.mark_server_on_fire_persisted(host, target_id);
+        }
+        Flow::Continue
+    }
+
+    fn entity_join_level(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut EntityJoinLevelEvent<'_>,
+    ) -> Flow {
+        if rules::is_zombie_type(event.kind) {
+            game::lock(&self.s.entity_kinds).insert(event.entity, event.kind.to_string());
+        }
+        if event.loaded_from_disk && game::load_blue_flame(host, event.entity) {
+            self.s.mark_server_on_fire(event.entity);
         }
         Flow::Continue
     }
 
     fn entity_leave_level(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut EntityLeaveLevelEvent<'_>,
     ) {
         game::lock(&self.s.entity_kinds).remove(&event.entity);
+        if event.reason.should_destroy() {
+            game::persist_blue_flame(host, event.entity, false);
+        }
+        // Always remove from active in-memory set and notify clients so reused IDs never leak.
         game::lock(&self.s.server).remove(event.entity);
+    }
+
+    fn player_logged_in(&self, host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
+        if let Some(pkt) = self.on_player_logged_in(host, event.player) {
+            game::send_packet_to_player(host, event.player, pkt);
+        }
+    }
+
+    fn player_changed_dimension(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PlayerChangedDimensionEvent<'_>,
+    ) {
+        if let Some(pkt) = self.on_player_changed_dimension(host, event.player) {
+            game::send_packet_to_player(host, event.player, pkt);
+        }
+    }
+
+    fn player_respawned(&self, host: &mut dyn ServerHost, event: &mut PlayerRespawnedEvent<'_>) {
+        if let Some(pkt) = self.on_player_respawned(host, event.player) {
+            game::send_packet_to_player(host, event.player, pkt);
+        }
+    }
+
+    fn player_start_tracking(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PlayerStartTrackingEvent<'_>,
+    ) {
+        if let Some(pkt) = self.on_player_start_tracking(event.entity) {
+            game::send_packet_to_player(host, event.player, pkt);
+        }
     }
 
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        let (lava_checks, zombie_checks) = {
+        let (persist_updates, lava_checks, zombie_checks) = {
             let mut server = game::lock(&self.s.server);
-            (server.drain_lava_checks(), server.drain_zombie_checks())
+            (
+                server.drain_persist_updates(),
+                server.drain_lava_checks(),
+                server.drain_zombie_checks(),
+            )
         };
+        for (id, on) in persist_updates {
+            game::persist_blue_flame(host, id, on);
+        }
         if !lava_checks.is_empty() {
             let dim = host.dimension();
             if let Some(level) = host.level(dim) {
@@ -367,7 +548,7 @@ impl Hooks for Blueflame {
                     if let Some(entity) = host.entity(id)
                         && game::entity_in_soul_flame_fluid(&*host, level, entity)
                     {
-                        self.s.mark_server_on_fire(id);
+                        self.s.mark_server_on_fire_persisted(host, id);
                     }
                 }
             }
@@ -377,7 +558,7 @@ impl Hooks for Blueflame {
                 && (entity.is_on_fire(&*host) == Some(true)
                     || entity.fire_ticks(&*host).is_some_and(|t| t > 0))
             {
-                self.s.mark_server_on_fire(id);
+                self.s.mark_server_on_fire_persisted(host, id);
             }
         }
         let packets = game::lock(&self.s.server).drain_pending();
@@ -637,18 +818,62 @@ mod tests {
     fn entity_leave_level_clears_server_tracking() {
         let m = Blueflame::default();
         let mut host = FakeHost::new();
-        m.s.mark_server_on_fire(42);
+        host.join(100, 42);
+        let holder = Holder::Player(100);
+        m.s.mark_server_on_fire_persisted(&mut host, 42);
+        let _ = game::lock(&m.s.server).drain_pending();
         game::lock(&m.s.entity_kinds).insert(42, "minecraft:zombie".into());
-        let mut ev = EntityLeaveLevelEvent {
+        assert!(game::load_holder_blue_flame(&mut host, holder));
+
+        // Chunk unload drops in-memory state + queues client clear packet, but preserves attachment.
+        let mut unload_ev = EntityLeaveLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 42,
+            kind: "minecraft:zombie",
+            reason: LeaveReason::UnloadedToChunk,
+            stack: None,
+        };
+        m.entity_leave_level(&mut host, &mut unload_ev);
+        assert!(!m.s.is_server_on_fire(42));
+        assert!(!game::lock(&m.s.entity_kinds).contains_key(&42));
+        assert!(game::load_holder_blue_flame(&mut host, holder));
+        let pkts = game::lock(&m.s.server).drain_pending();
+        assert_eq!(
+            pkts,
+            vec![rules::FirePacket {
+                entity_id: 42,
+                is_on_fire: false,
+            }]
+        );
+
+        // Reload restores persisted flag and zombie kind.
+        let mut join_ev = EntityJoinLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 42,
+            kind: "minecraft:zombie",
+            pos: [0.0, 100.0, 0.0],
+            loaded_from_disk: true,
+            cancelled: false,
+        };
+        m.entity_join_level(&mut host, &mut join_ev);
+        assert!(m.s.is_server_on_fire(42));
+        assert_eq!(
+            game::lock(&m.s.entity_kinds).get(&42).map(String::as_str),
+            Some("minecraft:zombie")
+        );
+
+        // Killed removes both in-memory state and persisted attachment.
+        let mut kill_ev = EntityLeaveLevelEvent {
             dimension: "minecraft:overworld",
             entity: 42,
             kind: "minecraft:zombie",
             reason: LeaveReason::Killed,
             stack: None,
         };
-        m.entity_leave_level(&mut host, &mut ev);
+        m.entity_leave_level(&mut host, &mut kill_ev);
         assert!(!m.s.is_server_on_fire(42));
         assert!(!game::lock(&m.s.entity_kinds).contains_key(&42));
+        assert!(!game::load_holder_blue_flame(&mut host, holder));
     }
 
     #[test]
@@ -804,6 +1029,8 @@ mod tests {
         let on = m.handle_command_action(&mut host, rules::CommandAction::Set(true), Some(42));
         assert!(on.contains("blue_fire=on changed=true"));
         assert!(m.s.is_server_on_fire(42));
+        // On a cold FakeHost entity (fire_ticks unavailable/0), the admin toggle pins itself.
+        assert!(game::lock(&m.s.server).is_pinned(42));
 
         let check = m.handle_command_action(&mut host, rules::CommandAction::Check, Some(42));
         assert!(check.contains("entity=42 blue_fire=on"));
@@ -811,5 +1038,156 @@ mod tests {
         let off = m.handle_command_action(&mut host, rules::CommandAction::Set(false), Some(42));
         assert!(off.contains("blue_fire=off changed=true"));
         assert!(!m.s.is_server_on_fire(42));
+        assert!(!game::lock(&m.s.server).is_pinned(42));
+    }
+
+    #[test]
+    fn attachment_codec_roundtrip_and_player_lifecycle() {
+        let m = Blueflame::default();
+        let mut host = FakeHost::new();
+        let codec = game::BLUE_FLAME_ATTACHMENT.codec.as_ref().unwrap();
+        let encoded_on = (codec.encode)(&true).unwrap();
+        assert_eq!(
+            encoded_on.get(&rules::NBT_IS_ON_FIRE_KEY.into()),
+            Some(&Tag::Byte(1))
+        );
+        assert_eq!((codec.decode)(&encoded_on), Ok(true));
+        let encoded_off = (codec.encode)(&false).unwrap();
+        assert_eq!((codec.decode)(&encoded_off), Ok(false));
+        assert_eq!((codec.decode)(&Compound::new()), Ok(false));
+        let mut bad = Compound::new();
+        bad.insert(rules::NBT_IS_ON_FIRE_KEY.into(), Tag::String("yes".into()));
+        assert_eq!((codec.decode)(&bad), Err(AttachmentError::Decode));
+
+        // Player login restores persisted blue flame; dimension change keeps it; respawn clears it.
+        host.join(200, 50);
+        game::persist_holder_blue_flame(&mut host, Holder::Player(200), true);
+        assert_eq!(
+            m.on_player_logged_in(&mut host, 200),
+            Some(rules::FirePacket {
+                entity_id: 50,
+                is_on_fire: true,
+            })
+        );
+        assert!(m.s.is_server_on_fire(50));
+
+        assert_eq!(
+            m.on_player_changed_dimension(&mut host, 200),
+            Some(rules::FirePacket {
+                entity_id: 50,
+                is_on_fire: true,
+            })
+        );
+        assert!(m.s.is_server_on_fire(50));
+
+        assert_eq!(
+            m.on_player_start_tracking(50),
+            Some(rules::FirePacket {
+                entity_id: 50,
+                is_on_fire: true,
+            })
+        );
+        assert_eq!(m.on_player_start_tracking(999), None);
+
+        assert_eq!(
+            m.on_player_respawned(&mut host, 200),
+            Some(rules::FirePacket {
+                entity_id: 50,
+                is_on_fire: false,
+            })
+        );
+        assert!(!m.s.is_server_on_fire(50));
+        assert!(!game::load_holder_blue_flame(&mut host, Holder::Player(200)));
+    }
+
+    #[test]
+    fn projectile_impact_skips_cancelled_and_supports_trident() {
+        let m = Blueflame::default();
+        let mut host = FakeHost::new();
+        m.s.mark_server_on_fire(10);
+        let mut cancelled_ev = ProjectileImpactEvent {
+            dimension: "minecraft:overworld",
+            projectile: 10,
+            kind: "minecraft:arrow",
+            owner: 1,
+            entity: Some(26),
+            entity_kind: "minecraft:zombie",
+            block: [0, 100, 0],
+            face: [0, 1, 0],
+            at: [0.5, 100.5, 0.5],
+            cancelled: true,
+        };
+        m.projectile_impact(&mut host, &mut cancelled_ev);
+        assert!(!m.s.is_server_on_fire(26));
+
+        let mut trident_ev = ProjectileImpactEvent {
+            dimension: "minecraft:overworld",
+            projectile: 10,
+            kind: "minecraft:trident",
+            owner: 1,
+            entity: Some(27),
+            entity_kind: "minecraft:pig",
+            block: [0, 100, 0],
+            face: [0, 1, 0],
+            at: [0.5, 100.5, 0.5],
+            cancelled: false,
+        };
+        m.projectile_impact(&mut host, &mut trident_ev);
+        assert!(m.s.is_server_on_fire(27));
+    }
+
+    #[test]
+    fn soul_fire_part_queues_persist_and_thorns_ignored() {
+        let m = Blueflame::default();
+        let mut level = DummyLevelHost;
+        m.s.mark_from_soul_fire_block(88, rules::SOUL_FIRE_BLOCK);
+        assert!(m.s.is_server_on_fire(88));
+        assert_eq!(
+            game::lock(&m.s.server).drain_persist_updates(),
+            vec![(88, true)]
+        );
+        // Non-soul-fire block does not ignite.
+        m.s.mark_from_soul_fire_block(89, "minecraft:fire");
+        assert!(!m.s.is_server_on_fire(89));
+
+        // Indirect damage (thorns) from a blue-burning zombie must NOT trigger MixinZombie transfer.
+        game::lock(&m.s.entity_kinds).insert(88, "minecraft:zombie".into());
+        let thorns = HurtSource {
+            damage_type: "minecraft:thorns",
+            causing: 88,
+            direct: 88,
+            position: None,
+        };
+        let container = DamageContainer::new(2.0);
+        let mut post_ev = LivingDamagePostEvent {
+            entity: 91,
+            kind: "minecraft:player",
+            source: &thorns,
+            container: &container,
+        };
+        m.living_damage_post(&mut level, &mut post_ev);
+        assert!(game::lock(&m.s.server).drain_zombie_checks().is_empty());
+    }
+
+    #[test]
+    fn entity_join_level_registers_zombie_kind_before_first_tick() {
+        let m = Blueflame::default();
+        let mut host = FakeHost::new();
+        let mut join_ev = EntityJoinLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 123,
+            kind: "minecraft:husk",
+            pos: [0.0, 100.0, 0.0],
+            loaded_from_disk: false,
+            cancelled: false,
+        };
+        assert!(matches!(
+            m.entity_join_level(&mut host, &mut join_ev),
+            Flow::Continue
+        ));
+        assert_eq!(
+            game::lock(&m.s.entity_kinds).get(&123).map(String::as_str),
+            Some("minecraft:husk")
+        );
     }
 }

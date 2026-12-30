@@ -31,8 +31,8 @@ ORES: list[tuple[str, str, str, int, str | None]] = [
     ("gold", "Gold", "c:ores/gold", 0xD4AF37, "minecraft:raw_gold"),
     ("redstone", "Redstone", "c:ores/redstone", 0xFF0000, "minecraft:redstone"),
     ("lapis", "Lapis Lazuli", "c:ores/lapis", 0x0000FF, "minecraft:lapis_lazuli"),
-    ("emerald", "Emerald", "c:ores/emerald", 0x00FF00, "minecraft:emerald_block"),
-    ("diamond", "Diamond", "c:ores/diamond", 0x3DDBE3, "minecraft:diamond_block"),
+    ("emerald", "Emerald", "c:ores/emerald", 0x00FF00, "minecraft:emerald"),
+    ("diamond", "Diamond", "c:ores/diamond", 0x3DDBE3, "minecraft:diamond"),
     ("quartz", "Quartz", "c:ores/quartz", 0xFFFFFF, "minecraft:quartz"),
     ("netherite_scrap", "Netherite", "c:ores/netherite_scrap", 0xFFA500, "minecraft:netherite_scrap"),
     # 12 modded ATM10A ores (use #c:ores/<name> tag in recipes; no foreign mod namespaces required)
@@ -482,7 +482,7 @@ def build_all() -> dict[str, int]:
             "pattern": [" W ", " W ", " o "],
             "key": {
                 "W": "minecraft:quartz",
-                "o": "minecraft:diamond_block",
+                "o": "minecraft:diamond",
             },
             "result": {"id": f"{MOD_ID}:pestle", "count": 1},
         },
@@ -530,8 +530,12 @@ def build_all() -> dict[str, int]:
         f"item.{MOD_ID}.pestle": "Pestle",
         f"item.{MOD_ID}.ender_powder": "Ender Powder",
         f"item.{MOD_ID}.bezoar": "Bezoar",
-        f"item.{MOD_ID}.gallbladder": "Gallbladder",
+        f"item.{MOD_ID}.gallbladder": "Polar Bear Gall Bladder",
         f"item.{MOD_ID}.activated_charcoal": "Activated Charcoal",
+        "bezoar.effect": "Cures Poison",
+        "bladder.effect": "Cures Mining Fatigue",
+        "charcoal.effect": "Cures Wither",
+        "quick.snack": "Fast to eat!",
     }
 
     for idx, (entry, display, ore_tag, rgb, vanilla_item) in enumerate(ORES):
@@ -600,26 +604,28 @@ def build_all() -> dict[str, int]:
         )
         counts["potions"] += 1
 
-        # Shapeless ore powder crafting recipe
-        # Vanilla ores use exact minecraft:* item; modded ATM10A ores use #c:ores/<name> tag.
-        ore_ingredient = vanilla_item if vanilla_item is not None else f"#{ore_tag}"
-        write_json(
-            DATA_DIR / MOD_ID / "recipe" / f"{base_id}.json",
-            {
-                "type": "minecraft:crafting_shapeless",
-                "category": "misc",
-                "group": f"{MOD_ID}:ore_powder",
-                "ingredients": [
-                    f"{MOD_ID}:pestle",
-                    f"{MOD_ID}:tile_mortar",
-                    "minecraft:glowstone",
-                    f"{MOD_ID}:ender_powder",
-                    ore_ingredient,
-                ],
-                "result": {"id": f"{MOD_ID}:{base_id}", "count": 1},
-            },
-        )
-        counts["recipes"] += 1
+        # Shapeless ore powder crafting recipe (vanilla ores only in static data/).
+        # The 12 cross-mod ATM10A ores (allthemodium/alltheores) are emitted dynamically in
+        # mod/src/optional_data.rs via Hooks::data_pack_files only when their owning mod is loaded,
+        # avoiding unresolved #c:ores/* warnings in standalone worlds.
+        if vanilla_item is not None:
+            write_json(
+                DATA_DIR / MOD_ID / "recipe" / f"{base_id}.json",
+                {
+                    "type": "minecraft:crafting_shapeless",
+                    "category": "misc",
+                    "group": f"{MOD_ID}:ore_powder",
+                    "ingredients": [
+                        f"{MOD_ID}:pestle",
+                        f"{MOD_ID}:tile_mortar",
+                        "minecraft:glowstone",
+                        f"{MOD_ID}:ender_powder",
+                        vanilla_item,
+                    ],
+                    "result": {"id": f"{MOD_ID}:{base_id}", "count": 1},
+                },
+            )
+            counts["recipes"] += 1
 
         # Blasting recipe: base powder -> calcinated powder (xp=0.1, cookingtime=100)
         write_json(
@@ -635,25 +641,9 @@ def build_all() -> dict[str, int]:
         )
         counts["recipes"] += 1
 
-        # Brewing recipe: mundane potion + calcinated powder -> OreSight potion
-        write_json(
-            DATA_DIR / MOD_ID / "recipe" / f"{pot_id}_brewing.json",
-            {
-                "type": "minecraft:brewing",
-                "input": {
-                    "item": "minecraft:potion",
-                    "potion_contents": {"potions": "minecraft:mundane"},
-                },
-                "reagent": {"item": f"{MOD_ID}:{calc_id}"},
-                "output": {
-                    "id": "minecraft:potion",
-                    "components": {
-                        "minecraft:potion_contents": {"potion": f"{MOD_ID}:{pot_id}"}
-                    },
-                },
-            },
-        )
-        counts["recipes"] += 1
+        # Note: All 66 minecraft:brewing recipes (mundane -> base -> splash -> lingering)
+        # are emitted via Hooks::data_pack_files under recipe/minecraft:brewing/ so Horizon's
+        # Brewing::load registers them without generic mod-recipe validation errors.
 
         # English lang keys
         lang[f"item.{MOD_ID}.{base_id}"] = f"{display} OreSight Powder"
@@ -664,7 +654,23 @@ def build_all() -> dict[str, int]:
         lang[f"item.minecraft.lingering_potion.effect.{pot_id}"] = f"Lingering Potion of {display}Sight"
         lang[f"item.minecraft.tipped_arrow.effect.{pot_id}"] = f"Arrow of {display}Sight"
 
-    # --- 6. Creative tab & lang ---
+    # --- 6. Clean-room block/item texture atlas, creative tab & lang ---
+    atlas_sources = [
+        {"type": "minecraft:single", "resource": f"{MOD_ID}:block/mortar_side"},
+        {"type": "minecraft:single", "resource": f"{MOD_ID}:block/mortar_top"},
+        {"type": "minecraft:single", "resource": f"{MOD_ID}:block/mortar_bottom"},
+        {"type": "minecraft:single", "resource": f"{MOD_ID}:item/pestle"},
+        {"type": "minecraft:single", "resource": f"{MOD_ID}:item/ender_powder"},
+    ]
+    for item_id, *_ in CURES:
+        atlas_sources.append({"type": "minecraft:single", "resource": f"{MOD_ID}:item/{item_id}"})
+    for entry, *_ in ORES:
+        atlas_sources.append({"type": "minecraft:single", "resource": f"{MOD_ID}:item/{entry}_oresight_powder"})
+        atlas_sources.append({"type": "minecraft:single", "resource": f"{MOD_ID}:item/calcinated_{entry}_oresight_powder"})
+    write_json(
+        ASSETS_DIR / "minecraft" / "atlases" / "blocks.json",
+        {"sources": atlas_sources},
+    )
     write_json(
         DATA_DIR / MOD_ID / "horizon" / "creative_tab" / "creative_tab.json",
         {

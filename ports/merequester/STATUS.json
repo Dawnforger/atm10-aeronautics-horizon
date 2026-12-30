@@ -3,15 +3,16 @@
   "pkg_id": "merequester",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 60,
-  "tests_summary": "10/10 logic unit tests + 5/5 FakeHost SDK tests pass; cargo-horizon-mod build+check OK (34,614 bytes, portable, native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c)",
+  "status": "approved",
+  "parity_pct": 68,
+  "tests_summary": "12/12 logic + 6/6 FakeHost SDK + texture_audit 100% (blk=1/1, itm=3/3, arr=0) + wave_verify 25/25 (4.17s, 0 log_errors) + visual PASS (merequester_front.png facing=south); cargo-horizon-mod build+check OK (37,805 bytes, SHA-256 9c41b7f34884ace5a92bd489d54760f534d9e8d4c0ad1b9d1781f8ddeba65389, portable, jar verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/merequester.hmod",
   "gaps": [
     "No Horizon ae2 or ae2wtlib native API exists yet; ME Requester runs against a clean-room standalone virtual StandaloneNetwork backend (stock, patterns, simulated crafting completion) instead of live AE2 grids, channels, crafting CPUs, and storage buses.",
     "AE2-style interactive GUIs (RequesterScreen, RequesterTerminalScreen, ReqWirelessTerminalScreen) with drag-and-drop ghost slots and AE2 memory-card exported settings (ae2:exported_settings tag) are substituted with /merequester commands and right-click block/terminal chat summaries.",
-    "Upstream recipes referencing ae2:* items and ae2wtlib:combine / ae2wtlib:upgrade recipe serializers are omitted to avoid foreign-namespace collisions and broken recipe references.",
-    "ARR_USE_JAR: upstream textures, models, lang files, and ae2guide are NOT bundled; clean-room procedural 16x16 PNG textures, blockstates, models, client item definitions, and en_us.json are generated in tools/build_content.py."
+    "ae2wtlib:combine (3) and ae2wtlib:upgrade (1) custom recipe serializers are omitted; the 3 crafting recipes and 3 MC 26.4.1 recipe advancements are gated in Hooks::data_pack_files on host.mods().get(\"ae2\") (and \"ae2wtlib\" for wireless).",
+    "ARR_USE_JAR: real block/requester, animated block/requester_active (+ .mcmeta), and item/wireless_requester_terminal textures layer from the verified local [[jar]]; clean-room orientable block models use vanilla iron_block housing (zero ae2:* refs) and requester_terminal uses a crisp procedural icon (upstream part/requester_terminal.png is a 44px overlay requiring ae2:item/display_base and outside vanilla atlases).",
+    "break_block drops only buffered export items (buffer_amount) and intentionally excludes pending_amount (already inserted into ME storage) to avoid upstream duplication."
   ]
 }

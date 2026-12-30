@@ -172,14 +172,23 @@ impl State {
                     converted_items += res.output_count;
                 }
             } else {
+                let dst_worth = idx.lookup(res.output_item).map(|m| m.worth_milli).unwrap_or(1000);
                 if let Some(rem) = game::stack(host, src_id, res.remainder_count) {
                     let _ = p.set_inventory_slot(host, slot, Some(rem));
                 }
                 if let Some(out) = game::stack(host, res.output_item, res.output_count) {
                     if let Some(leftover) = game::give(host, player, out) {
-                        // Restore original stack if player inventory had no space for extra output.
-                        let _ = p.set_inventory_slot(host, slot, Some(stack));
-                        let _ = leftover;
+                        let inserted = res.output_count.saturating_sub(leftover.count());
+                        if inserted == 0 {
+                            // Restore original stack if player inventory had no space for any output.
+                            let _ = p.set_inventory_slot(host, slot, Some(stack));
+                            continue;
+                        }
+                        let consumed = rules::partial_consumed_source(src_match.worth_milli, dst_worth, inserted);
+                        let new_rem = stack.count().saturating_sub(consumed);
+                        let rem_stack = game::stack(host, src_id, new_rem);
+                        let _ = p.set_inventory_slot(host, slot, rem_stack);
+                        converted_items += inserted;
                         continue;
                     }
                     converted_items += res.output_count;
@@ -622,8 +631,12 @@ fn run_command(
             Some(format!("Rechiseled families ({}): {}", names.len(), names.join(", ")))
         }
         ["rechiseled", "open"] => {
-            let player = source_player_uuid(source)?;
-            let living = game::living(host, player)?;
+            let Some(player) = source_player_uuid(source) else {
+                return Some("Player required.".into());
+            };
+            let Some(living) = game::living(host, player) else {
+                return Some("Player required.".into());
+            };
             let main = living.hand_item(host, Hand::Main);
             let (hand, chisel_state, source_item) = match main.as_ref() {
                 Some(st) if game::stack_id(host, st) == rules::CHISEL_ITEM => {
@@ -643,9 +656,15 @@ fn run_command(
             }
         }
         ["rechiseled", "cycle"] => {
-            let player = source_player_uuid(source)?;
-            let living = game::living(host, player)?;
-            let held = living.hand_item(host, Hand::Main)?;
+            let Some(player) = source_player_uuid(source) else {
+                return Some("Player required.".into());
+            };
+            let Some(living) = game::living(host, player) else {
+                return Some("Player required.".into());
+            };
+            let Some(held) = living.hand_item(host, Hand::Main) else {
+                return Some("Hold a chiselable block to cycle.".into());
+            };
             let id = game::stack_id(host, &held);
             let Some(next_id) = idx.cycle_variant(id, 1) else {
                 return Some(format!("{} is not a chiselable block.", rules::human_name(id)));
@@ -655,7 +674,7 @@ fn run_command(
             Some(format!("Cycled to {}.", rules::human_name(next_id)))
         }
         ["rechiseled", "select"] => {
-            let target = cmd_target_id(cmd).unwrap_or_default();
+            let raw_target = cmd_target_id(cmd).unwrap_or_default();
             let Some(player) = source_player_uuid(source) else {
                 return Some("Player required.".into());
             };
@@ -668,16 +687,19 @@ fn run_command(
             if game::stack_id(host, &held) != rules::CHISEL_ITEM {
                 return Some("Hold a Rechiseled chisel to select a target.".into());
             }
+            let Some(target) = idx.resolve_id(&raw_target) else {
+                return Some(format!("Unknown chiselable block: {raw_target}"));
+            };
             let mut cs = game::load_chisel_state(&held);
-            if !cs.select_item(&target) {
-                return Some(format!("Unknown chiselable block: {target}"));
+            if !cs.select_item(target) {
+                return Some(format!("Unknown chiselable block: {raw_target}"));
             }
             game::save_chisel_state(&mut held, &cs);
             let _ = living.set_hand_item(host, Hand::Main, Some(held));
-            Some(format!("Selected {}.", rules::human_name(&target)))
+            Some(format!("Selected {}.", rules::human_name(target)))
         }
         ["rechiseled", "convert"] => {
-            let target = cmd_target_id(cmd).unwrap_or_default();
+            let raw_target = cmd_target_id(cmd).unwrap_or_default();
             let Some(player) = source_player_uuid(source) else {
                 return Some("Player required.".into());
             };
@@ -688,28 +710,57 @@ fn run_command(
                 return Some("Hold a chiselable block to convert.".into());
             };
             let src_id = game::stack_id(host, &held);
-            let Some(res) = idx.convert_to_id(src_id, held.count(), &target, rules::DEFAULT_MAX_STACK) else {
+            let Some(target) = idx.resolve_id(&raw_target) else {
+                return Some(format!("Cannot convert {}x {src_id} to {raw_target}.", held.count()));
+            };
+            let Some(res) = idx.convert_to_id(src_id, held.count(), target, rules::DEFAULT_MAX_STACK) else {
                 return Some(format!("Cannot convert {}x {src_id} to {target}.", held.count()));
             };
             if res.remainder_count == 0 {
                 if let Some(out) = game::stack(host, res.output_item, res.output_count) {
                     let _ = living.set_hand_item(host, Hand::Main, Some(out));
                 }
+                Some(format!(
+                    "Converted {}x {} -> {}x {}.",
+                    res.consumed_source,
+                    rules::human_name(src_id),
+                    res.output_count,
+                    rules::human_name(res.output_item)
+                ))
             } else {
+                let src_worth = idx.lookup(src_id).map(|m| m.worth_milli).unwrap_or(1000);
+                let dst_worth = idx.lookup(res.output_item).map(|m| m.worth_milli).unwrap_or(1000);
                 if let Some(rem) = game::stack(host, src_id, res.remainder_count) {
                     let _ = living.set_hand_item(host, Hand::Main, Some(rem));
                 }
-                if let Some(out) = game::stack(host, res.output_item, res.output_count) {
-                    let _ = game::give(host, player, out);
+                if let Some(out) = game::stack(host, res.output_item, res.output_count)
+                    && let Some(leftover) = game::give(host, player, out)
+                {
+                    let inserted = res.output_count.saturating_sub(leftover.count());
+                    if inserted == 0 {
+                        let _ = living.set_hand_item(host, Hand::Main, Some(held));
+                        return Some("Inventory full; no items converted.".into());
+                    }
+                    let consumed = rules::partial_consumed_source(src_worth, dst_worth, inserted);
+                    let new_rem = held.count().saturating_sub(consumed);
+                    let rem_stack = game::stack(host, src_id, new_rem);
+                    let _ = living.set_hand_item(host, Hand::Main, rem_stack);
+                    return Some(format!(
+                        "Converted {}x {} -> {}x {} (inventory full).",
+                        consumed,
+                        rules::human_name(src_id),
+                        inserted,
+                        rules::human_name(res.output_item)
+                    ));
                 }
+                Some(format!(
+                    "Converted {}x {} -> {}x {}.",
+                    res.consumed_source,
+                    rules::human_name(src_id),
+                    res.output_count,
+                    rules::human_name(res.output_item)
+                ))
             }
-            Some(format!(
-                "Converted {}x {} -> {}x {}.",
-                res.consumed_source,
-                rules::human_name(src_id),
-                res.output_count,
-                rules::human_name(res.output_item)
-            ))
         }
         _ => Some("Usage: /rechiseled <info|open|families|cycle|select <id>|convert <id>>".into()),
     }
@@ -788,6 +839,136 @@ mod tests {
             assert!(title.contains("Oak Planks"));
             assert!(title.contains("Block"));
             assert!(title.contains("CT"));
+        });
+    }
+
+    #[test]
+    fn builds_menu_layout_for_slabs_stairs_and_base_mode() {
+        let entries = vec![ModEntry::new("rechiseled", Box::new(Rechiseled::default()))];
+        testing::with_mods(entries.into(), || {
+            let _host = FakeHost::new();
+            let mut state = ChiselState::default();
+            state.family_idx = RecipeIndex::global().family_index_by_id("rechiseled:cobblestone");
+            state.shape = BlockShape::Slab;
+            state.connecting = false;
+            let (slab_vars, _, _, slab_title) = compute_menu_layout(&mut state);
+            assert!(!slab_vars.is_empty());
+            assert!(slab_title.contains("Slab"));
+            assert!(slab_title.contains("Base"));
+
+            state.shape = BlockShape::Stairs;
+            let (stair_vars, _, _, stair_title) = compute_menu_layout(&mut state);
+            assert!(!stair_vars.is_empty());
+            assert!(stair_title.contains("Stairs"));
+            assert!(stair_title.contains("Base"));
+        });
+    }
+
+    #[test]
+    fn console_commands_require_player_cleanly() {
+        let entries = vec![ModEntry::new("rechiseled", Box::new(Rechiseled::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = State::default();
+            let src = CommandSource::Console { permission: PermissionLevel::Owners };
+
+            for sub in ["open", "cycle"] {
+                let cmd = CommandInvocation::new(
+                    vec!["rechiseled".into(), sub.into()],
+                    vec![],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                );
+                let reply = run_command(&state, &mut host, &src, &cmd).expect("reply");
+                assert_eq!(reply, "Player required.");
+            }
+            for sub in ["select", "convert"] {
+                let cmd = CommandInvocation::new(
+                    vec!["rechiseled".into(), sub.into()],
+                    vec![CommandArgument::new(
+                        "target".to_string(),
+                        CommandArgumentValue::String("rechiseled:oak_planks_bricks".into()),
+                    )],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                );
+                let reply = run_command(&state, &mut host, &src, &cmd).expect("reply");
+                assert_eq!(reply, "Player required.");
+            }
+        });
+    }
+
+    #[test]
+    fn cmd_target_id_accepts_both_id_and_string() {
+        let str_cmd = CommandInvocation::new(
+            vec!["rechiseled".into(), "select".into()],
+            vec![CommandArgument::new(
+                "target".to_string(),
+                CommandArgumentValue::String("rechiseled:oak_planks_bricks".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(cmd_target_id(&str_cmd).as_deref(), Some("rechiseled:oak_planks_bricks"));
+
+        let id_cmd = CommandInvocation::new(
+            vec!["rechiseled".into(), "convert".into()],
+            vec![CommandArgument::new(
+                "target".to_string(),
+                CommandArgumentValue::Id(Identifier::from_parts("rechiseled", "stone_tiles").unwrap()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(cmd_target_id(&id_cmd).as_deref(), Some("rechiseled:stone_tiles"));
+
+        let empty_cmd = CommandInvocation::new(
+            vec!["rechiseled".into(), "info".into()],
+            vec![],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(cmd_target_id(&empty_cmd), None);
+    }
+
+    #[test]
+    fn unknown_subcommand_returns_usage_and_foreign_cmd_returns_none() {
+        let entries = vec![ModEntry::new("rechiseled", Box::new(Rechiseled::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = State::default();
+            let src = CommandSource::Console { permission: PermissionLevel::Owners };
+
+            let bad = CommandInvocation::new(
+                vec!["rechiseled".into(), "bogus".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let reply = run_command(&state, &mut host, &src, &bad).expect("usage reply");
+            assert!(reply.starts_with("Usage: /rechiseled"));
+
+            let foreign = CommandInvocation::new(
+                vec!["other".into(), "info".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &src, &foreign).is_none());
+        });
+    }
+
+    #[test]
+    fn chisel_commands_have_no_shadowing_literals() {
+        let entries = vec![ModEntry::new("rechiseled", Box::new(Rechiseled::default()))];
+        testing::with_mods(entries.into(), || {
+            let _host = FakeHost::new();
+            let mut seen = std::collections::HashSet::new();
+            for usage in COMMANDS {
+                let lits: Vec<&str> = usage.split_whitespace().take_while(|t| !t.starts_with('<')).collect();
+                assert!(seen.insert(lits.clone()), "duplicate literal prefix: {lits:?}");
+            }
+            assert_eq!(rules::STATE_COMPONENT, "rechiseled:state");
         });
     }
 }

@@ -3,15 +3,16 @@
   "pkg_id": "mekanisticrouters",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 70,
-  "tests_summary": "13/13 logic tests, 4/4 FakeHost SDK tests, cargo-horizon-mod build+check OK (portable, 36381 bytes)",
+  "status": "approved",
+  "parity_pct": 74,
+  "tests_summary": "17/17 logic, 6/6 FakeHost, 25/25 headless (6.36s, 0 log errors), MIT NOTICE bundled, 3/3 active recipes + 3/3 26.4.1 advancements (0 foreign refs), texture_audit 100% (0 blocks, 4/4 itms, 0 ARR leaks), dist/mekanisticrouters.hmod 37,178 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mekanisticrouters.hmod",
   "gaps": [
-    "modularrouters parent mod absent in Horizon 0342a42: no ModularRouterBlockEntity, ModuleMenu GUI screens, dimension blacklist config, or FilterAccess mixin; module/refill execution runs via pure-Rust rules API and /mekrouters simulate",
-    "mekanism parent mod absent in Horizon 0342a42: no mekanism:chemical_handler block/item capability or chemical registry/tags",
-    "Upstream recipes for chemical_module_mk1 and chemical_upgrade reference modularrouters:blank_module, modularrouters:blank_upgrade, c:glass_blocks/cheap, and c:ingots/osmium (kept verbatim under data/mekanisticrouters/recipe/ for forward compatibility)",
-    "jei plugin (MRJeiPlugin) and NeoForge ModConfigSpec UI have no Horizon 0342a42 counterpart"
+    "modularrouters parent mod absent in Horizon 0342a42: no ModularRouterBlockEntity, ModuleMenu GUI screens (6 client classes), dimension blacklist config, or FilterAccess mixin; module/refill execution runs via pure-Rust rules API, ItemPart handlers, and /mekrouters simulate|refill",
+    "mekanism parent mod absent in Horizon 0342a42: no mekanism:chemical_handler block/item capability (ready for Horizon 0342a42 #[mod_api::extension] once mekanism lands) or chemical registry/tags; Mk2 target binding accepts any block without capability validation",
+    "2/5 upstream recipes (chemical_module_mk1, chemical_upgrade) and all 5 original upstream advancements referencing modularrouters:/c: are staged under optional_data/modularrouters/ to eliminate active invalid data file errors; 3/5 clean recipes (mk2, mk2_x4, refill) and their rewritten 26.4.1 advancements are active",
+    "jei plugin (MRJeiPlugin) and NeoForge ModConfigSpec UI have no Horizon 0342a42 counterpart",
+    "Intentional divergence from upstream 1.2.0 bug: ChemicalRefillModule$Compiled subtracted (sim - transferred) from budget and always returned false; this port deducts moved.amount and reports exact RefillOutcome counts"
   ]
 }

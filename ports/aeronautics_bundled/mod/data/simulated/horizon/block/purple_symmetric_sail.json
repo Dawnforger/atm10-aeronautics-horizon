@@ -6,6 +6,6 @@
     "explosion_resistance": 0.5,
     "sounds": "minecraft:white_wool",
     "requires_tool": false,
-    "occludes": true
+    "occludes": false
   }
 }

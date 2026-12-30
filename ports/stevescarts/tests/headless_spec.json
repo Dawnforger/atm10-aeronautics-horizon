@@ -46,16 +46,111 @@
     },
     {
       "action": "command",
-      "cmd": "give @p stevescarts:blockcartassembler 1"
+      "cmd": "fill 9 99 9 16 99 15 minecraft:stone"
     },
     {
       "action": "command",
-      "cmd": "give @p stevescarts:modularcart 1"
+      "cmd": "fill 9 100 9 16 102 15 minecraft:air"
+    },
+    { "action": "command", "cmd": "setblock 10 100 10 stevescarts:blockcartassembler" },
+    { "action": "command", "cmd": "setblock 11 100 10 stevescarts:blockcargomanager" },
+    { "action": "command", "cmd": "setblock 12 100 10 stevescarts:blockliquidmanager" },
+    { "action": "command", "cmd": "setblock 13 100 10 stevescarts:blockdistributor" },
+    { "action": "command", "cmd": "setblock 14 100 10 stevescarts:blockactivator" },
+    { "action": "command", "cmd": "setblock 15 100 10 stevescarts:reinforced_metal" },
+    { "action": "command", "cmd": "setblock 10 100 11 stevescarts:blockjunction" },
+    { "action": "command", "cmd": "setblock 11 100 11 stevescarts:blockadvdetector" },
+    { "action": "command", "cmd": "setblock 12 100 11 stevescarts:galgadorian_metal" },
+    { "action": "command", "cmd": "setblock 13 100 11 stevescarts:enhanced_galgadorian_metal" },
+    { "action": "command", "cmd": "setblock 14 100 11 stevescarts:upgrade_batteries" },
+    { "action": "command", "cmd": "setblock 15 100 11 stevescarts:upgrade_power_crystal" },
+    { "action": "command", "cmd": "setblock 10 100 12 stevescarts:upgrade_module_knowledge" },
+    { "action": "command", "cmd": "setblock 11 100 12 stevescarts:upgrade_industrial_espionage" },
+    { "action": "command", "cmd": "setblock 12 100 12 stevescarts:upgrade_experienced_assembler" },
+    { "action": "command", "cmd": "setblock 13 100 12 stevescarts:upgrade_new_era" },
+    { "action": "command", "cmd": "setblock 14 100 12 stevescarts:upgrade_cotwo_friendly" },
+    { "action": "command", "cmd": "setblock 15 100 12 stevescarts:upgrade_generic_engine" },
+    { "action": "command", "cmd": "setblock 10 100 13 stevescarts:upgrade_module_input" },
+    { "action": "command", "cmd": "setblock 11 100 13 stevescarts:upgrade_production_line" },
+    { "action": "command", "cmd": "setblock 12 100 13 stevescarts:upgrade_cart_deployer" },
+    { "action": "command", "cmd": "setblock 13 100 13 stevescarts:upgrade_cart_modifier" },
+    { "action": "command", "cmd": "setblock 14 100 13 stevescarts:upgrade_cart_crane" },
+    { "action": "command", "cmd": "setblock 15 100 13 stevescarts:upgrade_redstone_control" },
+    { "action": "command", "cmd": "setblock 10 100 14 stevescarts:upgrade_creative_mode" },
+    { "action": "command", "cmd": "setblock 11 100 14 stevescarts:upgrade_quick_demolisher" },
+    { "action": "command", "cmd": "setblock 12 100 14 stevescarts:upgrade_entropy" },
+    { "action": "command", "cmd": "setblock 13 100 14 stevescarts:upgrade_manager_bridge" },
+    { "action": "command", "cmd": "setblock 14 100 14 stevescarts:upgrade_thermal_engine" },
+    { "action": "command", "cmd": "setblock 15 100 14 stevescarts:upgrade_solar_panel" },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 10],
+      "contains": "stevescarts:blockcartassembler"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 11],
+      "contains": "stevescarts:blockjunction"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 11],
+      "contains": "stevescarts:blockadvdetector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [15, 100, 14],
+      "contains": "stevescarts:upgrade_solar_panel"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 10 minecraft:diamond_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "stevescarts:blockcartassembler",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 11 100 11 minecraft:diamond_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "stevescarts:blockadvdetector",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 15 100 14 minecraft:diamond_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "stevescarts:upgrade_solar_panel",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "stevescarts cart give standard_hull"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "stevescarts:modularcart",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*stevescarts",
     "panicked at.*stevescarts",
-    "Part is attached twice"
+    "Part is attached twice",
+    "using the missing texture for stevescarts:(?!block/module_toggler_(?:top|bot|side):)",
+    "unknown block.*stevescarts",
+    "unknown item.*stevescarts",
+    "failed to parse.*stevescarts",
+    "missing loot table.*stevescarts"
   ]
 }

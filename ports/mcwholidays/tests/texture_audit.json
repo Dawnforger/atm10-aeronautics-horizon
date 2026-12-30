@@ -1,0 +1,61 @@
+{
+  "port_id": "mcwholidays",
+  "pkg_id": "mcwholidays",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "mcwholidays"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 336,
+  "blocks": {
+    "total": 334,
+    "blockstates_present": 334,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 335,
+    "item_defs_present": 335,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 0,
+    "samples": []
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/mcwholidays/lang/en_us.json"
+    ],
+    "creative_tabs_total": 2,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

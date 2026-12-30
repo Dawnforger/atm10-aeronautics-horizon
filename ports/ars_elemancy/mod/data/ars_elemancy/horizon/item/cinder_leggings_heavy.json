@@ -1,14 +1,16 @@
 {
-  "template": "minecraft:netherite_leggings",
+  "template": "minecraft:diamond_leggings",
   "max_stack_size": 1,
-  "rarity": "rare",
+  "rarity": "epic",
   "components": {
     "minecraft:max_damage": 750,
     "minecraft:enchantable": {
       "value": 30
     },
     "minecraft:equippable": {
-      "slot": "legs"
+      "slot": "legs",
+      "equip_sound": "minecraft:entity.generic.burn",
+      "asset_id": "minecraft:diamond"
     },
     "minecraft:attribute_modifiers": [
       {

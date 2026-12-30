@@ -59,11 +59,11 @@ pub struct CombineKind {
 }
 
 impl CombineKind {
-    pub fn new(r: &mut dyn Registrar) -> Self {
+    pub fn new(r: &mut dyn Registrar, ae2_loaded: bool) -> Self {
         let wut_key = r.item_key(ITEM_UNIVERSAL_TERMINAL);
         let terminal_keys = TerminalType::ALL
             .into_iter()
-            .filter(|t| t.item_id().starts_with("ae2wtlib:"))
+            .filter(|t| ae2_loaded || t.item_id().starts_with("ae2wtlib:"))
             .map(|t| (r.item_key(t.item_id()), t.item_id()))
             .collect();
         Self {
@@ -128,6 +128,9 @@ impl CraftingRecipeKind for CombineKind {
         let state_b = read_stack_state(stacks[b_idx], names[b_idx]);
         let mut merged = TerminalState::new_for_item(ITEM_UNIVERSAL_TERMINAL);
         merged.current = Some(rule.terminal_a);
+        // Zero before merging so two empty terminals do not conjure default energy.
+        merged.energy = 0.0;
+        merged.max_energy = 0.0;
         merged.merge_terminal(&state_a, rule.terminal_a);
         merged.merge_terminal(&state_b, rule.terminal_b);
 
@@ -160,11 +163,11 @@ pub struct UpgradeKind {
 }
 
 impl UpgradeKind {
-    pub fn new(r: &mut dyn Registrar) -> Self {
+    pub fn new(r: &mut dyn Registrar, ae2_loaded: bool) -> Self {
         let wut_key = r.item_key(ITEM_UNIVERSAL_TERMINAL);
         let terminal_keys = TerminalType::ALL
             .into_iter()
-            .filter(|t| t.item_id().starts_with("ae2wtlib:"))
+            .filter(|t| ae2_loaded || t.item_id().starts_with("ae2wtlib:"))
             .map(|t| (r.item_key(t.item_id()), t.item_id()))
             .collect();
         Self {
@@ -286,6 +289,6 @@ pub fn decode_upgrade_json(json: &str) -> Result<UpgradeRecipe, String> {
 
 /// Helper for tests or diagnostics reusing the shared item lookup table.
 #[allow(dead_code)]
-pub fn debug_item_id(host: &dyn Host, stack: &ItemStack) -> &'static str {
+pub fn debug_item_id(host: &dyn Host, stack: &ItemStack) -> String {
     item_id_of_key(host, stack.item())
 }

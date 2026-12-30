@@ -1,0 +1,18 @@
+{
+  "port_id": "arseng",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Cross-mod AE2 integration (live IGrid/MEStorage/SourceKey, drive slot UI, cable part mounting, disassembly) awaits Horizon ae2 port.",
+    "Cross-mod Ars Nouveau integration (ISourceCap, Spell P2P projectile redirection, enchanting apparatus) awaits Horizon ars_nouveau port.",
+    "3 data/ars_nouveau/tags/ files omitted due to namespace fence; 3 Java mixins omitted.",
+    "10 AE2-dependent recipes/advancements gated in src/optional_data.rs via Hooks::data_pack_files when ae2 is absent.",
+    "Cell disassembly safely refuses to consume cells when external ae2:* outputs are absent.",
+    "MESourceJarBlockEntityRenderer animated source-fill level rendering not ported (visual_fill + comparator 0..=15 computed server-side)."
+  ],
+  "notes": "Verified dist/arseng.hmod (72,557 B, 118 entries, LGPLv3.0 NOTICE bundled), texture_audit 100% ok=True blk=2/2 itm=16/16 arr=0, namespaces=[] with 0 foreign refs in standalone mod/data/, 2/2 MC 26.4.1 loot tables, 2/2 clean recipes + 2/2 clean advancements (10 AE2-gated via data_pack_files), wave_verify.py 52/52 (7.7s, 0 log errors; both loot give mine dropped 1 item, status saw 1 jars), and visual_block_check.py PASS (2/2 crisp ME Source Jar + Source Converter, 0 texture warnings)."
+}

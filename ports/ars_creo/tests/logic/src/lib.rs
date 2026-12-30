@@ -237,4 +237,53 @@ mod tests {
             vec!["Spell: Break\nBreak"]
         );
     }
+
+    #[test]
+    fn wheel_config_negative_guards_and_all_facings() {
+        let neg = WheelConfig {
+            base_speed: -5,
+            bonus_speed: -10,
+            stress_capacity: -2.0,
+        };
+        for f in Facing::ALL {
+            let st = compute_wheel_status(f, true, &neg);
+            assert_eq!(st.rpm_magnitude, 0.0);
+            assert_eq!(st.stress_capacity, 0.0);
+            assert_eq!(st.has_gold_block, gold_block_offset(f).is_some());
+        }
+        assert_eq!(gold_block_offset(Facing::South), Some([-1, 0, 0]));
+        assert_eq!(gold_block_offset(Facing::West), Some([0, 0, -1]));
+        assert!(is_gold_block_id("gold_block"));
+    }
+
+    #[test]
+    fn potion_tank_edge_cases() {
+        let mut empty = PotionTankState::new(0);
+        assert_eq!(empty.fill("minecraft:healing", 100, false), 0);
+        assert_eq!(empty.drain(100, false), (None, 0));
+
+        let mut tank = PotionTankState::new(100);
+        assert_eq!(tank.fill("minecraft:healing", 0, false), 0);
+        assert_eq!(tank.fill("minecraft:healing", -50, false), 0);
+        assert_eq!(tank.drain(0, false), (None, 0));
+        assert_eq!(tank.drain(-10, false), (None, 0));
+    }
+
+    #[test]
+    fn contraption_source_pool_zero_and_empty() {
+        let mut empty = ContraptionSourcePool::default();
+        assert_eq!(empty.total_source(), 0);
+        assert_eq!(empty.max_source(), 0);
+        assert_eq!(empty.transfer_rate(), 0);
+        assert!(!empty.can_accept_source());
+        assert!(empty.remove_source(0));
+        assert!(!empty.remove_source(1));
+        assert_eq!(empty.add_source(0), 0);
+        assert_eq!(empty.add_source(50), 50);
+
+        let mut creative_only = ContraptionSourcePool::new(vec![SourceJar::creative()]);
+        assert_eq!(creative_only.add_source(500), 500);
+        assert!(creative_only.remove_source(500_000));
+        assert_eq!(creative_only.transfer_rate(), CREATIVE_SOURCE_AMOUNT);
+    }
 }

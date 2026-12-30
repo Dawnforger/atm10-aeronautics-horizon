@@ -81,20 +81,110 @@ pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
     }
 }
 
-/// Give an item stack to a player via `ENTITY_ITEMS` (best-effort).
-pub fn give_player(host: &mut dyn ServerHost, player: u128, stack: ItemStack) -> bool {
+/// Return true if the held item is `pipez:wrench` or tagged `#c:tools/wrench` / `#c:wrenches`.
+pub fn is_wrench_item(host: &dyn Host, item_key: ItemKey, item_id: &str) -> bool {
+    if item_id == crate::rules::WRENCH {
+        return true;
+    }
+    let tags = host.tags();
+    ["c:tools/wrench", "c:wrenches"].iter().any(|tag| {
+        Identifier::parse(tag)
+            .ok()
+            .and_then(|id| tags.key(&id))
+            .and_then(|tk| tags.is_in_tag(item_key, tk))
+            .unwrap_or(false)
+    })
+}
+
+/// Consume 1 matching item from the clicking player's inventory when not in creative mode.
+/// Prefers the player's selected hotbar slot when clicking with the main hand.
+pub fn consume_item_if_survival(
+    host: &mut dyn ServerHost,
+    player_id: u128,
+    hand: Hand,
+    stack: &ItemStack,
+) {
+    let Some(player) = host.player(player_id) else {
+        return;
+    };
+    if player.has_infinite_materials(host).unwrap_or(false) {
+        return;
+    }
+    let selected = if hand == Hand::Main {
+        player.selected_slot(host)
+    } else {
+        None
+    };
+    let Some(items) = player.entity().capability(host, &ENTITY_ITEMS, ()) else {
+        return;
+    };
+    let resource = ItemResource::of(stack);
+    let size = items.size(host);
+    let mut target_slot = None;
+    if let Some(sel) = selected {
+        if sel < size
+            && items.amount(host, sel) > 0
+            && items.resource(host, sel).as_ref() == Some(&resource)
+        {
+            target_slot = Some(sel);
+        }
+    }
+    if target_slot.is_none() {
+        for slot in 0..size {
+            if items.amount(host, slot) > 0
+                && items.resource(host, slot).as_ref() == Some(&resource)
+            {
+                target_slot = Some(slot);
+                break;
+            }
+        }
+    }
+    if let Some(slot) = target_slot {
+        let _ = host.transaction(|host, tx| Ok::<u32, ()>(items.extract(host, tx, slot, &resource, 1)));
+    }
+}
+
+/// Give an item stack to a player via `ENTITY_ITEMS` (falling back to dropping at `drop_pos`).
+pub fn give_or_drop_player(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    drop_pos: [i32; 3],
+    player: u128,
+    stack: ItemStack,
+) -> bool {
     let Some(entity) = host.player(player).map(PlayerRef::entity) else {
         return false;
     };
     let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
-        return false;
+        return level
+            .spawn_item(
+                host,
+                drop_pos[0] as f64 + 0.5,
+                drop_pos[1] as f64 + 0.5,
+                drop_pos[2] as f64 + 0.5,
+                stack,
+                0,
+            )
+            .is_ok();
     };
     let resource = ItemResource::of(&stack);
     let count = stack.count();
     let went = host
         .transaction(|host, tx| Ok::<u32, ()>(items.insert_any(host, tx, &resource, count)))
         .unwrap_or(0);
-    went > 0
+    if went < count {
+        if let Some(leftover) = ItemStack::new(stack.item(), count - went) {
+            let _ = level.spawn_item(
+                host,
+                drop_pos[0] as f64 + 0.5,
+                drop_pos[1] as f64 + 0.5,
+                drop_pos[2] as f64 + 0.5,
+                leftover,
+                0,
+            );
+        }
+    }
+    true
 }
 
 /// Read the block ID at `pos` in the current level.
@@ -165,6 +255,11 @@ pub fn read_pipe_nbt(nbt: &Compound, block_id: &str) -> PipeData {
 }
 
 /// Execute one item transfer step from `(source_pos, source_access)` to ordered `dests`.
+///
+/// Matches upstream `ItemPipeType.insertEqually` (1 item per round-robin turn) when
+/// `distribution == Distribution::RoundRobin`, and `insertOrdered` otherwise.
+/// Returns `(moved_total, next_rr_index)`.
+#[allow(clippy::too_many_arguments)]
 pub fn transfer_items(
     host: &mut dyn ServerHost,
     level: LevelRef,
@@ -172,21 +267,111 @@ pub fn transfer_items(
     source_access: Dir,
     max_amount: u32,
     upgrade: Option<Upgrade>,
+    distribution: Distribution,
     filter_mode: FilterMode,
     filters: &[rules::FilterRule],
     dests: &[rules::Destination],
     order: &[usize],
-) -> u32 {
-    if max_amount == 0 || order.is_empty() {
-        return 0;
+    rr_index: usize,
+) -> (u32, usize) {
+    if max_amount == 0 || order.is_empty() || dests.is_empty() {
+        return (0, rr_index);
     }
     let Some(src) = level.capability(host, &ITEMS, source_pos, Some(to_api_dir(source_access)))
     else {
-        return 0;
+        return (0, rr_index);
     };
     let slots = src.size(host);
-    let mut moved_total = 0u32;
+    if slots == 0 {
+        return (0, rr_index);
+    }
 
+    let collect_tags = |host: &dyn Host, item_key: ItemKey| -> Vec<String> {
+        let tags = host.tags();
+        filters
+            .iter()
+            .filter_map(|f| f.target.strip_prefix('#'))
+            .filter(|tag| {
+                Identifier::parse(tag)
+                    .ok()
+                    .and_then(|id| tags.key(&id))
+                    .and_then(|tk| tags.is_in_tag(item_key, tk))
+                    .unwrap_or(false)
+            })
+            .map(str::to_owned)
+            .collect()
+    };
+
+    if distribution == Distribution::RoundRobin && dests.len() > 1 {
+        let n = dests.len();
+        let mut failed = vec![false; n];
+        let mut cur = rr_index % n;
+        let mut moved_total = 0u32;
+
+        while moved_total < max_amount && failed.iter().any(|&f| !f) {
+            let mut inserted = false;
+            if !failed[cur] {
+                let dest = dests[cur];
+                if let Some(dst) =
+                    level.capability(host, &ITEMS, dest.target_pos, Some(to_api_dir(dest.access_face)))
+                {
+                    for slot in 0..slots {
+                        let Some(res) = src.resource(host, slot) else {
+                            continue;
+                        };
+                        if src.amount(host, slot) == 0 {
+                            continue;
+                        }
+                        let item_id = stack_id(host, res.as_stack()).to_owned();
+                        let has_extra = res
+                            .as_stack()
+                            .components()
+                            .is_some_and(|c| !c.as_nbt().is_empty())
+                            || res.as_stack().damage() > 0;
+                        let tag_strings = collect_tags(host, res.as_stack().item());
+                        let tag_refs: Vec<&str> = tag_strings.iter().map(String::as_str).collect();
+                        if !rules::can_insert(
+                            upgrade,
+                            filter_mode,
+                            filters,
+                            &item_id,
+                            &tag_refs,
+                            has_extra,
+                            dest.target_pos,
+                            dest.access_face,
+                        ) {
+                            continue;
+                        }
+                        let moved = host
+                            .transaction(|host, tx| {
+                                let taken = src.extract(host, tx, slot, &res, 1);
+                                if taken == 0 {
+                                    return Ok(0u32);
+                                }
+                                let put = dst.insert_any(host, tx, &res, taken);
+                                if put < taken {
+                                    let _ = src.insert(host, tx, slot, &res, taken - put);
+                                }
+                                Ok::<u32, ()>(put)
+                            })
+                            .unwrap_or(0);
+                        if moved > 0 {
+                            moved_total = moved_total.saturating_add(moved);
+                            inserted = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if !inserted {
+                failed[cur] = true;
+            }
+            cur = (cur + 1) % n;
+        }
+        return (moved_total, cur);
+    }
+
+    let mut moved_total = 0u32;
     for slot in 0..slots {
         if moved_total >= max_amount {
             break;
@@ -204,24 +389,7 @@ pub fn transfer_items(
             .components()
             .is_some_and(|c| !c.as_nbt().is_empty())
             || res.as_stack().damage() > 0;
-        let item_key = res.as_stack().item();
-
-        // Collect matching tags lazily only when a tag filter exists.
-        let tag_strings: Vec<String> = {
-            let tags = host.tags();
-            filters
-                .iter()
-                .filter_map(|f| f.target.strip_prefix('#'))
-                .filter(|tag| {
-                    Identifier::parse(tag)
-                        .ok()
-                        .and_then(|id| tags.key(&id))
-                        .and_then(|tk| tags.is_in_tag(item_key, tk))
-                        .unwrap_or(false)
-                })
-                .map(str::to_owned)
-                .collect()
-        };
+        let tag_strings = collect_tags(host, res.as_stack().item());
         let tag_refs: Vec<&str> = tag_strings.iter().map(String::as_str).collect();
 
         for &idx in order {
@@ -267,10 +435,11 @@ pub fn transfer_items(
             }
         }
     }
-    moved_total
+    (moved_total, rr_index % dests.len())
 }
 
 /// Execute one fluid transfer step from `(source_pos, source_access)` to ordered `dests`.
+#[allow(clippy::too_many_arguments)]
 pub fn transfer_fluids(
     host: &mut dyn ServerHost,
     level: LevelRef,
@@ -278,6 +447,7 @@ pub fn transfer_fluids(
     source_access: Dir,
     max_amount: u32,
     upgrade: Option<Upgrade>,
+    distribution: Distribution,
     filter_mode: FilterMode,
     filters: &[rules::FilterRule],
     dests: &[rules::Destination],
@@ -312,8 +482,14 @@ pub fn transfer_fluids(
             .unwrap_or_default();
         let has_extra = false;
         let empty_tags: [&str; 0] = [];
+        let budget = (max_amount - moved_total).min(avail);
+        let quotas = if distribution == Distribution::RoundRobin && order.len() > 1 {
+            rules::split_evenly(budget, order.len())
+        } else {
+            vec![budget; order.len()]
+        };
 
-        for &idx in order {
+        for (qi, &idx) in order.iter().enumerate() {
             if moved_total >= max_amount {
                 break;
             }
@@ -335,7 +511,10 @@ pub fn transfer_fluids(
             else {
                 continue;
             };
-            let want = (max_amount - moved_total).min(avail);
+            let want = quotas[qi].min(max_amount - moved_total);
+            if want == 0 {
+                continue;
+            }
             let moved = host
                 .transaction(|host, tx| {
                     let taken = src.extract(host, tx, tank, &res, want);

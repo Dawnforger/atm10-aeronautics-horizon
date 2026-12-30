@@ -233,6 +233,7 @@ mod tests {
                 explode_world_pos: Vec3::new(0.5, 30.5, 0.5),
                 power: 3.0,
                 fire: true,
+                sound_id: BORING_NUKE_SOUND_ID,
             }
         );
 
@@ -241,7 +242,8 @@ mod tests {
             reactor,
             NukePrimePlan::ReactorExplosion {
                 local_place_pos: BlockPos::new(500, 20, 500),
-                block_id: "oritech:reactor_explosion_medium",
+                block_id: REACTOR_EXPLOSION_MEDIUM_BLOCK_ID,
+                sound_id: REACTOR_NUKE_SOUND_ID,
             }
         );
 
@@ -366,14 +368,35 @@ mod tests {
             Some(pose),
         );
         assert!(hunter_vt.approx_eq(Vec3::new(5.0, 64.0, 10.0), 1e-9));
-        let block_vt = visual_target_in_sublevel(
+        let block_vt_same = visual_target_in_sublevel(
             0,
             None,
             BlockPos::new(3, 4, 5),
-            None,
+            Some(pose),
             Some(pose),
         );
-        assert!(block_vt.approx_eq(Vec3::new(3.5, 4.5, 5.5), 1e-9));
+        assert!(block_vt_same.approx_eq(Vec3::new(3.5, 4.5, 5.5), 1e-9));
+
+        // Distinct logical vs render pose mirrors Sable projectOutOfSubLevel(logical) -> render.inv.
+        let render_pose = Pose3d::translation(102.0, 0.0, -1.0);
+        let block_vt_moved = visual_target_in_sublevel(
+            0,
+            None,
+            BlockPos::new(3, 4, 5),
+            Some(pose),
+            Some(render_pose),
+        );
+        assert!(block_vt_moved.approx_eq(Vec3::new(1.5, 4.5, 6.5), 1e-9));
+
+        // Without a render pose, returns unprojected block center.
+        let block_vt_none = visual_target_in_sublevel(
+            0,
+            None,
+            BlockPos::new(3, 4, 5),
+            Some(pose),
+            None,
+        );
+        assert!(block_vt_none.approx_eq(Vec3::new(3.5, 4.5, 5.5), 1e-9));
 
         // Beam endpoint includes BEAM_START_OFFSET (0, 1.65, 0).
         let ep = laser_beam_endpoint(Direction::North, Vec3::new(5.0, 0.0, 2.0), Vec3::new(1.0, 0.0, 2.0));
@@ -396,5 +419,77 @@ mod tests {
         assert!(reg.remove("osc:one").is_some());
         assert!(reg.remove("osc:one").is_none());
         assert_eq!(reg.len(), 1);
+    }
+
+    #[test]
+    fn bytecode_audit_helpers_and_constants() {
+        // Sound keyframe trims whitespace like Java Float.parseFloat.
+        let trimmed = parse_sound_keyframe("oritech:hum | 0.5 | 1.5 ").unwrap();
+        assert_eq!(trimmed.sound_id, "oritech:hum");
+        assert!((trimmed.base_volume - 0.5).abs() < 1e-6);
+        assert!((trimmed.base_pitch - 1.5).abs() < 1e-6);
+
+        // Outline preview anchor and unstable container source tags.
+        assert_eq!(
+            resolve_preview_anchor(BlockPos::new(1, 2, 3), Direction::Up, false),
+            BlockPos::new(1, 3, 3)
+        );
+        assert_eq!(
+            resolve_preview_anchor(BlockPos::new(1, 2, 3), Direction::Up, true),
+            BlockPos::new(1, 2, 3)
+        );
+        assert!(is_valid_unstable_container_source(false, true, false));
+        assert!(!is_valid_unstable_container_source(false, false, false));
+        assert_eq!(UNSTABLE_CONTAINER_SOURCE_TAGS.len(), 3);
+
+        // Enderic laser helpers.
+        assert!(!should_expand_area_mining(1));
+        assert!(should_expand_area_mining(2));
+        assert_eq!(
+            resolve_laser_target_pos(true, Some(BlockPos::new(9, 8, 7)), BlockPos::new(1, 2, 3)),
+            BlockPos::new(9, 8, 7)
+        );
+        assert_eq!(
+            resolve_laser_target_pos(true, None, BlockPos::new(1, 2, 3)),
+            BlockPos::new(1, 2, 3)
+        );
+        assert_eq!(
+            resolve_laser_target_pos(false, Some(BlockPos::new(9, 8, 7)), BlockPos::new(1, 2, 3)),
+            BlockPos::new(1, 2, 3)
+        );
+        assert_eq!(select_basic_raycast_hit("first", false, "second"), "first");
+        assert_eq!(select_basic_raycast_hit("first", true, "second"), "second");
+
+        // Outer beam ARGB constants match bytecode literals (-1718947105, -1726784688).
+        assert_eq!(BEAM_OUTER_COLOR_START as i32, -1_718_947_105);
+        assert_eq!(BEAM_OUTER_COLOR_END as i32, -1_726_784_688);
+
+        // Pose scaling round-trip and clip_aabb miss/parallel cases.
+        let scaled = Pose3d {
+            position: Vec3::new(10.0, 20.0, 30.0),
+            orientation: Quat::from_axis_angle(Vec3::new(0.0, 0.0, 1.0), std::f64::consts::FRAC_PI_2),
+            rotation_point: Vec3::new(1.0, 2.0, 3.0),
+            scale: Vec3::new(2.0, 0.5, 4.0),
+        };
+        let p = Vec3::new(3.0, 6.0, 5.0);
+        assert!(scaled.transform_position_inverse(scaled.transform_position(p)).approx_eq(p, 1e-9));
+
+        let unit = Aabb::unit_at(BlockPos::ZERO);
+        assert!(clip_aabb(unit, Vec3::new(5.0, 0.5, 0.5), Vec3::new(6.0, 0.5, 0.5)).is_none());
+        assert!(clip_aabb(unit, Vec3::new(-1.0, 2.0, 0.5), Vec3::new(2.0, 2.0, 0.5)).is_none());
+        assert!(clip_aabb(unit, Vec3::new(-1.0, 0.5, 0.5), Vec3::new(2.0, 0.5, 0.5)).is_some());
+
+        // Direction::opposite involution and nuclear wave non-zero size progression.
+        for d in Direction::ALL {
+            assert_eq!(d.opposite().opposite(), d);
+        }
+        let mut big = NuclearWaveState::new(3);
+        let t0 = tick_nuclear_explosion(&mut big, 10, BlockPos::ZERO, Pose3d::IDENTITY);
+        assert!(matches!(t0[0], NuclearTickAction::ExplosionSphere { radius: 10, .. }));
+        let t2 = tick_nuclear_explosion(&mut big, 12, BlockPos::ZERO, Pose3d::IDENTITY);
+        assert!(t2.contains(&NuclearTickAction::ProcessBorderBlocks { count: 9 }));
+        assert!(!t2.iter().any(|a| matches!(a, NuclearTickAction::ClearProjectedCenter { .. })));
+        let t7 = tick_nuclear_explosion(&mut big, 17, BlockPos::ZERO, Pose3d::IDENTITY);
+        assert!(t7.iter().any(|a| matches!(a, NuclearTickAction::ClearProjectedCenter { .. })));
     }
 }

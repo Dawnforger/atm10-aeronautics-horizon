@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:lime_terracotta",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:lime_terracotta_upper_lower_roof"
+  }
+}

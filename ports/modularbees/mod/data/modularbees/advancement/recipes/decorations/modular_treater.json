@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:modular_treater"
+        "recipes": "modularbees:modular_treater"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

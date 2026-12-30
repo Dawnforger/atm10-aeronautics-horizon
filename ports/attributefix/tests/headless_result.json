@@ -1,6 +1,6 @@
 {
   "mod_id": "attributefix",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-70c484d32c96/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -38,25 +38,125 @@
     {
       "step": "5:command",
       "ok": true,
+      "detail": "{\"chat\":[\"[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false\"],\"ok\":true}"
+    },
+    {
+      "step": "6:assert_message",
+      "ok": true,
+      "detail": "needle='modify_range=false' matched=True seen=['[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AttributeFix] 0 errors recorded.\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='0 errors recorded' matched=True seen=['[AttributeFix] 0 errors recorded.', '[AttributeFix] 0 errors recorded.', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
       "detail": "{\"chat\":[\"The base value for attribute Max Health for entity Player93151 set to 2000.0\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "10:command",
       "ok": true,
       "detail": "{\"chat\":[\"The base value of attribute Max Health for entity Player93151 is 2000.0\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='2000' matched=True seen=['The base value of attribute Max Health for entity Player93151 is 2000.0', 'The base value of attribute Max Health for entity Player93151 is 2000.0', 'The base value for attribute Max Health for entity Player93151 set to 2000.0', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+      "detail": "needle='2000' matched=True seen=['The base value for attribute Max Health for entity Player93151 set to 2000.0', '[AttributeFix] 0 errors recorded.', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
     },
     {
-      "step": "8:command",
+      "step": "12:command",
       "ok": true,
       "detail": "{\"chat\":[\"The base value for attribute Max Health for entity Player93151 set to 20.0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Armor for entity Player93151 set to 100.0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value of attribute Armor for entity Player93151 is 100.0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='100' matched=True seen=['The base value for attribute Max Health for entity Player93151 set to 2000.0', '[AttributeFix] 0 errors recorded.', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Armor for entity Player93151 set to 0.0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Armor Toughness for entity Player93151 set to 150.0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value of attribute Armor Toughness for entity Player93151 is 150.0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='150' matched=True seen=['The base value for attribute Max Health for entity Player93151 set to 2000.0', '[AttributeFix] 0 errors recorded.', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Armor Toughness for entity Player93151 set to 0.0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Attack Damage for entity Player93151 set to 5000.0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value of attribute Attack Damage for entity Player93151 is 5000.0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='5000' matched=True seen=['The base value for attribute Max Health for entity Player93151 set to 2000.0', '[AttributeFix] 0 errors recorded.', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Attack Damage for entity Player93151 set to 2.0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Attack Knockback for entity Player93151 set to 50.0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value of attribute Attack Knockback for entity Player93151 is 50.0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='50' matched=True seen=['The base value for attribute Max Health for entity Player93151 set to 2000.0', '[AttributeFix] 0 errors recorded.', '[AttributeFix] minecraft:step_height | vanilla [0..10] (default 0.6) | modify_range=false', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Attack Knockback for entity Player93151 set to 0.0\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag minecraft:bypasses_resistance as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 126.962831ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=4ff0fd defaults=169e1c recipes=8995cc\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 169.510333ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=6d2288 defaults=d6d9c9 recipes=5951d6\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}",
-  "elapsed_s": 5.72
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/70ee7dadcb82507f\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.49s\nload pack tables: 0.59s\nload items: 0.76s\nHorizon: resources loaded in 0.8s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-attributefix-104063-31049.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=06d0f4 features=e35247 packs=f209e7 resources=ffb8ad defaults=759690 recipes=02ea9f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 115.065456ms\nHorizon: live features ready in 152.600647ms\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.81
 }

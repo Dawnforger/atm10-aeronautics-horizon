@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:pearlescent_levitite"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.now_available_in_pink"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.now_available_in_pink.desc"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "aeronautics:unidentified_floating_object",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

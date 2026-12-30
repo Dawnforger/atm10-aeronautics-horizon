@@ -92,6 +92,7 @@ DEVICE_BLOCKS = {
             "light": 4,
             "sounds": "minecraft:amethyst_block",
             "requires_tool": False,
+            "occludes": False,
         },
     },
     "mana_circuit_magitech": {
@@ -114,6 +115,7 @@ DEVICE_BLOCKS = {
             "light": 3,
             "sounds": "minecraft:iron_block",
             "requires_tool": False,
+            "occludes": False,
         },
     },
     "mahoujin_projector": {
@@ -125,6 +127,7 @@ DEVICE_BLOCKS = {
             "light": 5,
             "sounds": "minecraft:amethyst_block",
             "requires_tool": False,
+            "occludes": False,
         },
     },
     "spell_cloth": {
@@ -135,17 +138,19 @@ DEVICE_BLOCKS = {
             "explosion_resistance": 0.2,
             "sounds": "minecraft:white_wool",
             "requires_tool": False,
+            "occludes": False,
         },
     },
     "black_fire": {
-        "template": "minecraft:soul_fire",
-        "item": True,
+        "template": "minecraft:poppy",
+        "item": False,
         "properties": {
             "hardness": 0.0,
             "explosion_resistance": 0.0,
             "light": 10,
             "sounds": "minecraft:white_wool",
             "requires_tool": False,
+            "occludes": False,
         },
     },
     "invisible_barrier_block": {
@@ -156,6 +161,7 @@ DEVICE_BLOCKS = {
             "explosion_resistance": 1200.0,
             "sounds": "minecraft:glass",
             "requires_tool": False,
+            "occludes": False,
         },
     },
 }
@@ -233,6 +239,7 @@ SPECIAL_ITEMS = {
     "attuned_diamond": "minecraft:diamond_block",
     "attuned_emerald": "minecraft:emerald_block",
     "attuner": "minecraft:iron_ingot",
+    "black_fire": "minecraft:blaze_powder",
     "fae_essence": "minecraft:glowstone_dust",
     "faecake": "minecraft:cake",
     "funbook": "minecraft:book",
@@ -372,9 +379,58 @@ def clean_generated_dirs() -> None:
         target.mkdir(parents=True, exist_ok=True)
 
 
+# Clean-room item model pointer overrides in assets/mahoutsukai/items/<id>.json.
+# Avoids broken/missing texture refs (rhongomyniad -> lance_wood), NeoForge custom loaders
+# (murky_bucket -> neoforge:fluid_container), and empty builtin/entity item wrappers.
+ITEM_MODEL_OVERRIDES = {
+    "rhongomyniad": "mahoutsukai:item/rhongomyniad_model",
+    "murky_bucket": "minecraft:item/water_bucket",
+    "caliburn": "mahoutsukai:item/caliburn_model",
+    "clarent": "mahoutsukai:item/clarent_model",
+    "morgan": "mahoutsukai:item/morgan_model",
+    "replica": "mahoutsukai:item/replica_model",
+    "rule_breaker": "mahoutsukai:item/rule_breaker_model",
+    "mystic_staff": "mahoutsukai:item/mystic_staff_model",
+    "spatial_disorientation_staff": "mahoutsukai:item/spatial_disorientation_staff_model",
+    "staff_emrys": "mahoutsukai:item/staff_emrys_model",
+    "proximity_projection_keys": "mahoutsukai:item/proximity_projection_key",
+    "weapon_projectile_bow": "mahoutsukai:item/weapon_projectile_bow_standby",
+    "nobu": "minecraft:item/crossbow",
+    "william": "minecraft:item/writable_book",
+    "fog_projector": "minecraft:block/iron_block",
+    "mahoujin": "mahoutsukai:block/mahoujin",
+    "mahoujin_projector": "minecraft:block/iron_block",
+    "mana_circuit": "minecraft:block/iron_block",
+    "mana_circuit_magitech": "mahoutsukai:block/mana_circuit_magitech",
+}
+
+
 def write_item_pointer(item_id: str, model_id: str | None = None) -> None:
     # Minimal Horizon 26.4.1 item model pointer (contains zero upstream asset bytes).
-    cc.write_item_definition(MOD_DIR, NS, item_id, model_id or f"{NS}:item/{item_id}")
+    target = model_id or ITEM_MODEL_OVERRIDES.get(item_id, f"{NS}:item/{item_id}")
+    cc.write_item_definition(MOD_DIR, NS, item_id, target)
+
+
+def write_blockstate_overrides() -> None:
+    # Clean-room blockstate override for black_fire: matches minecraft:poppy {} schema so it
+    # never turns into orange vanilla minecraft:fire, while rendering the animated black flames.
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "blockstates" / "black_fire.json",
+        {
+            "variants": {
+                "": [
+                    {"model": "mahoutsukai:block/black_fire_floor0"},
+                    {"model": "mahoutsukai:block/black_fire_floor1"},
+                ]
+            }
+        },
+    )
+
+    # Clean-room blockstate override for mana_circuit_magitech: matches minecraft:iron_block {} schema.
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "blockstates" / "mana_circuit_magitech.json",
+        {"variants": {"": {"model": "mahoutsukai:block/mana_circuit_magitech"}}},
+    )
 
 
 def main() -> None:
@@ -407,12 +463,15 @@ def main() -> None:
                     "light": 4,
                     "sounds": "minecraft:white_wool",
                     "requires_tool": False,
+                    "occludes": False,
                 },
             },
         )
         block_ids.append(name)
         if name == "mahoujin":
             write_item_pointer(name)
+
+    write_blockstate_overrides()
 
     # 3. Declare standalone items (82 items total).
     item_ids: list[str] = []
@@ -468,7 +527,6 @@ def main() -> None:
         for i in [
             "guidebook",
             "funbook",
-            "dagger",
             "hammer",
             "mortar",
             "pestle",
@@ -525,7 +583,8 @@ def main() -> None:
             {"type": "minecraft:crafting_shapeless", "ingredients": ingredients, "result": res},
         )
 
-    # 8. Clean-room block & entity loot tables.
+    # 8. Clean-room block & entity loot tables (MC 26.4.1 schema: singular "condition",
+    # integer "rolls", no "bonus_rolls", entry "modifier" instead of "functions").
     for name in SELF_DROP_BLOCKS:
         cc.write_json(
             MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{name}.json",
@@ -534,7 +593,7 @@ def main() -> None:
                 "pools": [
                     {
                         "rolls": 1,
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
+                        "condition": {"type": "minecraft:survives_explosion"},
                         "entries": [{"type": "minecraft:item", "name": f"{NS}:{name}"}],
                     }
                 ],
@@ -546,20 +605,18 @@ def main() -> None:
             "type": "minecraft:entity",
             "pools": [
                 {
-                    "rolls": 1.0,
-                    "bonus_rolls": 0.0,
+                    "rolls": 1,
                     "entries": [
                         {
                             "type": "minecraft:item",
                             "name": f"{NS}:fae_essence",
-                            "functions": [
+                            "modifier": [
                                 {
-                                    "function": "minecraft:set_count",
-                                    "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0},
-                                    "add": False,
+                                    "type": "minecraft:set_count",
+                                    "count": {"type": "minecraft:uniform", "min": 1, "max": 2},
                                 },
                                 {
-                                    "function": "minecraft:enchanted_count_increase",
+                                    "type": "minecraft:enchanted_count_increase",
                                     "enchantment": "minecraft:looting",
                                     "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0},
                                 },

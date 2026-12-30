@@ -1,6 +1,6 @@
 {
   "mod_id": "mcwroofs",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-549dd42fd274/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-010922ebaa54/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -33,50 +33,185 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Roofing Hammer] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "needle='kind=rain_gutter' matched=True seen=[\"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\", 'mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no', 'mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no', 'mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', \"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\"]"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"mcwroofs:oak_attic_roof | kind=attic_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+      "detail": "needle='kind=attic_roof' matched=True seen=['mcwroofs:oak_attic_roof | kind=attic_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', 'mcwroofs:oak_attic_roof | kind=attic_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', 'mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no', 'mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', \"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\"]"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 3, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Roofing Hammer] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 4, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Base Rain Gutter] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 5, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_block",
+      "step": "11:command",
       "ok": true,
-      "detail": "{\"block\":\"mcwroofs:oak_roof\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"mcwroofs:oak_roof[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "12:assert_block",
+      "step": "12:command",
       "ok": true,
-      "detail": "{\"block\":\"mcwroofs:gutter_base\",\"loaded\":true,\"pos\":[3,64,0],\"state\":\"mcwroofs:gutter_base[facing=north,shape=straight,water=false]\"}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:oak_roof\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"mcwroofs:oak_roof[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:oak_attic_roof\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"mcwroofs:oak_attic_roof[facing=north,open=false]\"}"
+    },
+    {
+      "step": "24:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:oak_top_roof\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"mcwroofs:oak_top_roof[part=switched_0]\"}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:gutter_base\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"mcwroofs:gutter_base[facing=north,shape=straight,water=false]\"}"
+    },
+    {
+      "step": "26:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:gutter_middle\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"mcwroofs:gutter_middle[above=false,below=false,facing=north,water=false]\"}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:red_striped_awning\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"mcwroofs:red_striped_awning[facing=north,shape=straight]\"}"
+    },
+    {
+      "step": "28:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:oak_upper_lower_roof\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"mcwroofs:oak_upper_lower_roof[facing=east,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:base_roof_block\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"mcwroofs:base_roof_block\"}"
+    },
+    {
+      "step": "30:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:base_roof_slab\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"mcwroofs:base_roof_slab[type=bottom,waterlogged=false]\"}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:gutter_middle_red\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"mcwroofs:gutter_middle_red[above=true,below=true,facing=south,water=true]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Roof] from loot table mcwroofs:blocks/oak_roof\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='mcwroofs:blocks/oak_roof' matched=True seen=['Gave 1 [Roofing Hammer] to Player93151', 'mcwroofs:oak_attic_roof | kind=attic_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', 'mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no', 'mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', \"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\"]"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Rain Gutter] from loot table mcwroofs:blocks/gutter_base\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='mcwroofs:blocks/gutter_base' matched=True seen=['Gave 1 [Roofing Hammer] to Player93151', 'mcwroofs:oak_attic_roof | kind=attic_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', 'mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no', 'mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', \"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\"]"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Red Striped Awning] from loot table mcwroofs:blocks/red_striped_awning\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='mcwroofs:blocks/red_striped_awning' matched=True seen=['Gave 1 [Base Rain Gutter] to Player93151', 'Gave 1 [Roofing Hammer] to Player93151', 'mcwroofs:oak_attic_roof | kind=attic_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', 'mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no', 'mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Attic Roof] from loot table mcwroofs:blocks/oak_attic_roof\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='mcwroofs:blocks/oak_attic_roof' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Base Rain Gutter] to Player93151', 'Gave 1 [Roofing Hammer] to Player93151', 'mcwroofs:oak_attic_roof | kind=attic_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', 'mcwroofs:gutter_base | kind=rain_gutter | sound=minecraft:iron_block | hardness=1.3 | resistance=2.3 | fuel=no']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_coffee_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_coffee_table.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_covered_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_covered_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_cupboard_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_cupboard_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_end_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_end_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_end_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_sink.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_sink.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_large_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_large_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_stool_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_stool_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_striped_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_striped_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_coffee_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nHorizon: resources loaded in 9.2s; 185554 block states, 6575 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwroofs-1153553-11500.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a976b features=cd21c8 packs=6afffa resources=eb4229 defaults=9fc1d4 recipes=78b9bc\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.074540332s\nHorizon: live features ready in 1.194204278s\nHorizon: network recipes key: mods=7207e0 features=2ae3b8 packs=e1325b resources=f69592 defaults=d5b42b recipes=27ca31\nHorizon: the network recipes are built (5242 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 14.72
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/f91af0b24bdd8fb4\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4745 images in 4552 places (193 repeats share one)\nHorizon: block sprites: 1351 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 7.11s\nload pack tables: 7.28s\nload items: 7.48s\nHorizon: resources loaded in 7.5s; 75075 block states, 2517 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwroofs-199308-45481.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=3742e3 features=612c2f packs=26dde1 resources=9ad67a defaults=27d4f9 recipes=7e3c43\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.043268867s\nHorizon: live features ready in 1.101904538s\nHorizon: network recipes key: mods=d314ac features=bf63d7 packs=79016e resources=aa574b defaults=3b0556 recipes=1c2971\nHorizon: the network recipes are built (1709 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 13.21
 }

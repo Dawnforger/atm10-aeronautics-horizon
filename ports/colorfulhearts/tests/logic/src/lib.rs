@@ -104,23 +104,24 @@ mod tests {
     fn calculate_hearts_normal_and_tier_wrap() {
         let cfg = ColorfulConfig::default();
 
-        // 20/20 HP -> 10 vanilla red full hearts
+        // 20/20 HP -> 10 container-backed vanilla red full hearts
         let s20 = calculate_hearts(&cfg, HeartEffect::Normal, 20, 20, 0);
         for i in 0..10 {
             let st = s20[i].as_ref().unwrap();
-            assert_eq!(st.layers.len(), 1);
+            assert_eq!(st.layers.len(), 2);
+            assert_eq!(st.layers[0].paint, HeartPaint::Container);
             assert_eq!(
-                st.layers[0].paint,
+                st.layers[1].paint,
                 HeartPaint::Vanilla {
                     effect: HeartEffect::Normal,
                     absorbing: false
                 }
             );
-            assert!(!st.layers[0].half);
+            assert!(!st.layers[1].half);
         }
         assert!(s20[10].is_none());
 
-        // 25/40 HP -> 2 full orange (tier 1), 1 half orange over red, 7 full red
+        // 25/40 HP -> 2 full orange (tier 1), 1 half orange over red, 7 full red (all container-backed)
         let s25 = calculate_hearts(&cfg, HeartEffect::Normal, 25, 40, 0);
         let orange = HeartPaint::BakedSprite {
             slug: "health",
@@ -130,19 +131,22 @@ mod tests {
             effect: HeartEffect::Normal,
             absorbing: false,
         };
-        assert_eq!(s25[0].as_ref().unwrap().layers[0].paint, orange);
-        assert_eq!(s25[1].as_ref().unwrap().layers[0].paint, orange);
-        assert_eq!(s25[2].as_ref().unwrap().layers.len(), 2);
-        assert_eq!(s25[2].as_ref().unwrap().layers[0].paint, red);
-        assert_eq!(s25[2].as_ref().unwrap().layers[1].paint, orange);
-        assert!(s25[2].as_ref().unwrap().layers[1].half);
-        assert_eq!(s25[3].as_ref().unwrap().layers[0].paint, red);
-        assert_eq!(s25[9].as_ref().unwrap().layers[0].paint, red);
+        assert_eq!(s25[0].as_ref().unwrap().layers[0].paint, HeartPaint::Container);
+        assert_eq!(s25[0].as_ref().unwrap().layers[1].paint, orange);
+        assert_eq!(s25[1].as_ref().unwrap().layers[1].paint, orange);
+        assert_eq!(s25[2].as_ref().unwrap().layers.len(), 3);
+        assert_eq!(s25[2].as_ref().unwrap().layers[0].paint, HeartPaint::Container);
+        assert_eq!(s25[2].as_ref().unwrap().layers[1].paint, red);
+        assert_eq!(s25[2].as_ref().unwrap().layers[2].paint, orange);
+        assert!(s25[2].as_ref().unwrap().layers[2].half);
+        assert_eq!(s25[3].as_ref().unwrap().layers[1].paint, red);
+        assert_eq!(s25[9].as_ref().unwrap().layers[1].paint, red);
 
-        // 40/40 HP -> all 10 baked orange
+        // 40/40 HP -> all 10 baked orange over containers
         let s40 = calculate_hearts(&cfg, HeartEffect::Normal, 40, 40, 0);
         for i in 0..10 {
-            assert_eq!(s40[i].as_ref().unwrap().layers[0].paint, orange);
+            assert_eq!(s40[i].as_ref().unwrap().layers[0].paint, HeartPaint::Container);
+            assert_eq!(s40[i].as_ref().unwrap().layers[1].paint, orange);
         }
 
         // Wrapping past all 11 entries (220 HP = last color, 222 HP = wraps back to vanilla red on top)
@@ -151,8 +155,9 @@ mod tests {
             slug: "health",
             index: 9,
         };
-        assert_eq!(s222[0].as_ref().unwrap().layers[0].paint, red);
-        assert_eq!(s222[1].as_ref().unwrap().layers[0].paint, last);
+        assert_eq!(s222[0].as_ref().unwrap().layers[0].paint, HeartPaint::Container);
+        assert_eq!(s222[0].as_ref().unwrap().layers[1].paint, red);
+        assert_eq!(s222[1].as_ref().unwrap().layers[1].paint, last);
     }
 
     #[test]
@@ -160,8 +165,9 @@ mod tests {
         let mut cfg = ColorfulConfig::default();
         cfg.health_vanilla_hearts = false;
         let s20 = calculate_hearts(&cfg, HeartEffect::Normal, 20, 20, 0);
+        assert_eq!(s20[0].as_ref().unwrap().layers[0].paint, HeartPaint::Container);
         assert_eq!(
-            s20[0].as_ref().unwrap().layers[0].paint,
+            s20[0].as_ref().unwrap().layers[1].paint,
             HeartPaint::BakedSprite {
                 slug: "health",
                 index: 0
@@ -179,12 +185,26 @@ mod tests {
         assert_eq!(slot7.layers[0].paint, HeartPaint::Container);
         assert!(slot7.layers[1].half);
         // Slot 8 is empty full container
+        assert_eq!(s[8].as_ref().unwrap().layers.len(), 1);
         assert_eq!(s[8].as_ref().unwrap().layers[0].paint, HeartPaint::Container);
         // Slot 9 is empty half container (19 max HP)
+        assert_eq!(s[9].as_ref().unwrap().layers.len(), 1);
         assert_eq!(
             s[9].as_ref().unwrap().layers[0].paint,
             HeartPaint::ContainerHalf
         );
+
+        // Full health on odd max HP (19/19) -> slot 9 has ContainerHalf behind half heart!
+        let s19 = calculate_hearts(&cfg, HeartEffect::Normal, 19, 19, 3);
+        let slot9 = s19[9].as_ref().unwrap();
+        assert_eq!(slot9.layers.len(), 2);
+        assert_eq!(slot9.layers[0].paint, HeartPaint::ContainerHalf);
+        assert!(slot9.layers[1].half);
+        // Odd absorption (3) -> slot 11 has ContainerHalf behind half gold heart!
+        let aslot1 = s19[11].as_ref().unwrap();
+        assert_eq!(aslot1.layers.len(), 2);
+        assert_eq!(aslot1.layers[0].paint, HeartPaint::ContainerHalf);
+        assert!(aslot1.layers[1].half);
     }
 
     #[test]
@@ -200,16 +220,17 @@ mod tests {
             slug: "absorbing",
             index: 0,
         };
-        assert_eq!(s[10].as_ref().unwrap().layers[0].paint, tier1);
-        assert_eq!(s[11].as_ref().unwrap().layers[0].paint, tier1);
-        assert_eq!(s[12].as_ref().unwrap().layers[0].paint, gold);
-        assert_eq!(s[19].as_ref().unwrap().layers[0].paint, gold);
+        assert_eq!(s[10].as_ref().unwrap().layers[0].paint, HeartPaint::Container);
+        assert_eq!(s[10].as_ref().unwrap().layers[1].paint, tier1);
+        assert_eq!(s[11].as_ref().unwrap().layers[1].paint, tier1);
+        assert_eq!(s[12].as_ref().unwrap().layers[1].paint, gold);
+        assert_eq!(s[19].as_ref().unwrap().layers[1].paint, gold);
 
         // 10 max HP -> absorption starts right after slot 4 (at slot 5 on row 0!)
         let s10 = calculate_hearts(&cfg, HeartEffect::Normal, 10, 10, 8);
         assert!(s10[4].is_some());
-        assert_eq!(s10[5].as_ref().unwrap().layers[0].paint, gold);
-        assert_eq!(s10[8].as_ref().unwrap().layers[0].paint, gold);
+        assert_eq!(s10[5].as_ref().unwrap().layers[1].paint, gold);
+        assert_eq!(s10[8].as_ref().unwrap().layers[1].paint, gold);
         assert!(s10[9].is_none());
     }
 
@@ -434,5 +455,84 @@ mod tests {
         );
         assert!(parse_command_line("colorfulhearts color health normal 0 #FFFFFF").unwrap().is_err());
         assert!(parse_command_line("colorfulhearts bogus").unwrap().is_err());
+    }
+
+    #[test]
+    fn air_row_y_positions_for_foot_and_mounted_states() {
+        let cfg = ColorfulConfig::default();
+        let mut hud = HealthHudState::new();
+        let mut snap = base_snap();
+        snap.under_water = true;
+        snap.air = 150;
+
+        // On foot: food at 201, air at 191
+        snap.vehicle_hearts = 0;
+        let elems = hud.layout(&cfg, &snap, 427, 240);
+        let air_y = elems
+            .iter()
+            .find_map(|e| match &e.draw {
+                ResolvedDraw::Sprite { sprite, .. } if sprite.starts_with("hud/air") => Some(e.y),
+                _ => None,
+            })
+            .unwrap();
+        assert_eq!(air_y, 191);
+
+        // Riding 10-heart mount: vehicle row at 201, air at 191
+        snap.vehicle_hearts = 10;
+        let elems = hud.layout(&cfg, &snap, 427, 240);
+        let air_y = elems
+            .iter()
+            .find_map(|e| match &e.draw {
+                ResolvedDraw::Sprite { sprite, .. } if sprite.starts_with("hud/air") => Some(e.y),
+                _ => None,
+            })
+            .unwrap();
+        assert_eq!(air_y, 191);
+
+        // Riding 20-heart mount: vehicle rows at 201 and 191, air at 181
+        snap.vehicle_hearts = 20;
+        let elems = hud.layout(&cfg, &snap, 427, 240);
+        let air_y = elems
+            .iter()
+            .find_map(|e| match &e.draw {
+                ResolvedDraw::Sprite { sprite, .. } if sprite.starts_with("hud/air") => Some(e.y),
+                _ => None,
+            })
+            .unwrap();
+        assert_eq!(air_y, 181);
+    }
+
+    #[test]
+    fn blinking_applies_to_all_containers_and_only_old_health_slots() {
+        let cfg = ColorfulConfig::default();
+        let mut hud = HealthHudState::new();
+        let mut snap = base_snap();
+        snap.health = 20.0;
+        snap.max_health = 20.0;
+        snap.absorption = 4.0;
+        hud.tick_health(&snap); // sets display_health = 20
+
+        // Take 10 damage -> blink runs until tick + 20
+        snap.tick = 101;
+        snap.health = 10.0;
+        snap.damage_cooldown = true;
+        hud.tick_health(&snap);
+
+        // Tick 104: (121 - 104) / 3 % 2 == 1 -> blink=true
+        snap.tick = 104;
+        snap.damage_cooldown = false;
+        let elems = hud.layout(&cfg, &snap, 427, 240);
+        let blinking_containers = elems
+            .iter()
+            .filter(|e| matches!(&e.draw, ResolvedDraw::Sprite { sprite, .. } if sprite == "hud/heart/container_blinking"))
+            .count();
+        // All 10 health slots + 2 absorption slots should have blinking containers!
+        assert_eq!(blinking_containers, 12);
+
+        // Absorption hearts (slots 10..11) must NOT use blinking heart sprite.
+        assert!(!elems.iter().any(|e| matches!(
+            &e.draw,
+            ResolvedDraw::Sprite { sprite, .. } if sprite.starts_with("hud/heart/absorbing_") && sprite.contains("blinking")
+        )));
     }
 }

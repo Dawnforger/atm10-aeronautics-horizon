@@ -1,6 +1,6 @@
 {
   "mod_id": "ftbessentials",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cae30a40b9ef/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-21a972f86dc7/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,100 +18,270 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='FTB Essentials' matched=True seen=['FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='FTB Essentials' matched=True seen=['FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Reloaded FTB Essentials config.toml.\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='probe_home' matched=True seen=[\"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='config.toml' matched=True seen=['FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', 'Reloaded FTB Essentials config.toml.', 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='probe_home' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='probe_home' matched=True seen=['FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Home 'probe_home' deleted.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='deleted' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='probe_home' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Warp 'probe_warp' set at minecraft:overworld (0, 69, 0).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Teleported to minecraft:overworld (0, 69, 0).\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='probe_warp' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='Teleported' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Warps:\\n\u2022 probe_warp: minecraft:overworld (0, 69, 0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Teleported to minecraft:overworld (0, 69, 0).\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='probe_warp' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='Teleported' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Warp 'probe_warp' deleted.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Home 'probe_home' deleted.\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='deleted' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='deleted' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Healed Player93151.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Warp 'probe_warp' set at minecraft:overworld (0, 69, 0).\"],\"ok\":true}"
     },
     {
       "step": "15:assert_message",
       "ok": true,
-      "detail": "needle='Healed' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='probe_warp' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"God mode enabled for Player93151.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Warps:\\n\u2022 probe_warp: minecraft:overworld (0, 69, 0)\"],\"ok\":true}"
     },
     {
       "step": "17:assert_message",
       "ok": true,
-      "detail": "needle='God mode enabled' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='probe_warp' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
     },
     {
       "step": "18:command",
       "ok": true,
-      "detail": "{\"chat\":[\"God mode disabled for Player93151.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Warp 'probe_warp' deleted.\"],\"ok\":true}"
     },
     {
       "step": "19:assert_message",
       "ok": true,
-      "detail": "needle='God mode disabled' matched=True seen=['Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='deleted' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Healed Player93151.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Healed' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fed Player93151.\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Fed' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Extinguished Player93151.\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Extinguished' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Flight enabled for Player93151.\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Flight enabled' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Flight disabled for Player93151.\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Flight disabled' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"God mode enabled for Player93151.\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='God mode enabled' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"God mode disabled for Player93151.\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='God mode disabled' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set Player93151's speed boost to 50%.\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='50%' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set Player93151's speed boost to 0%.\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='0%' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Nickname set to 'ProbeNick'.\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='ProbeNick' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.', 'FTB Essentials (Horizon clean-room port): 0 warps, 0 kits, 1 tracked players.']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Nickname reset.\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Nickname reset' matched=True seen=['Teleported to minecraft:overworld (0, 69, 0).', 'Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)', \"Home 'probe_home' set at minecraft:overworld (0, 69, 0).\", 'Reloaded FTB Essentials config.toml.']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Player93151 is now recording!\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='now recording' matched=True seen=[\"Warp 'probe_warp' set at minecraft:overworld (0, 69, 0).\", \"Home 'probe_home' deleted.\", 'Teleported to minecraft:overworld (0, 69, 0).', 'Teleported to minecraft:overworld (0, 69, 0).', 'Homes for Player93151:\\n\u2022 probe_home: minecraft:overworld (0, 69, 0)']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Player93151 is no longer recording.\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='no longer recording' matched=True seen=[\"Warp 'probe_warp' deleted.\", 'Warps:\\n\u2022 probe_warp: minecraft:overworld (0, 69, 0)', \"Warp 'probe_warp' set at minecraft:overworld (0, 69, 0).\", \"Home 'probe_home' deleted.\", 'Teleported to minecraft:overworld (0, 69, 0).']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"0 player(s) within 200m:\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_message",
+      "ok": true,
+      "detail": "needle='player(s) within' matched=True seen=['Healed Player93151.', \"Warp 'probe_warp' deleted.\", 'Warps:\\n\u2022 probe_warp: minecraft:overworld (0, 69, 0)', \"Warp 'probe_warp' set at minecraft:overworld (0, 69, 0).\", \"Home 'probe_home' deleted.\"]"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Leaderboards: deaths, time_played, deaths_per_hour, time_since_death, distance_walked, damage_dealt, mob_kills, player_kills, jumps\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_message",
+      "ok": true,
+      "detail": "needle='deaths_per_hour' matched=True seen=['Fed Player93151.', 'Healed Player93151.', \"Warp 'probe_warp' deleted.\", 'Warps:\\n\u2022 probe_warp: minecraft:overworld (0, 69, 0)', \"Warp 'probe_warp' set at minecraft:overworld (0, 69, 0).\"]"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"== Damage Dealt ==\\nNo data yet.\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_message",
+      "ok": true,
+      "detail": "needle='Damage Dealt' matched=True seen=['Extinguished Player93151.', 'Fed Player93151.', 'Healed Player93151.', \"Warp 'probe_warp' deleted.\", 'Warps:\\n\u2022 probe_warp: minecraft:overworld (0, 69, 0)']"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Kits: none.\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_message",
+      "ok": true,
+      "detail": "needle='Kits:' matched=True seen=['Flight enabled for Player93151.', 'Extinguished Player93151.', 'Fed Player93151.', 'Healed Player93151.', \"Warp 'probe_warp' deleted.\"]"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9ea7920cd586f5ac\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5218 images in 5027 places (191 repeats share one)\nHorizon: block models incomplete (assets/minecraft/models/block/template_farmland.json); using the missing model\nHorizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json\nHorizon: block sprites: 1471 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.55s\nload pack tables: 0.65s\nload items: 0.84s\nHorizon: resources loaded in 0.9s; 40024 block states, 2218 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbessentials-1091656-84757.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 371.028642ms\nHorizon: network recipes key: mods=a410dd features=ebdc84 packs=d1c541 resources=d49dd8 defaults=aa23b7 recipes=a8b9c5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 434.666648ms\nHorizon: network recipes key: mods=5ba875 features=ef4ede packs=7b7cf8 resources=ba8de1 defaults=548915 recipes=c60fd4\nHorizon: the network recipes are built (306 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.62
+  "log_tail": "Horizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_ultramarine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/top_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/side_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_wine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_wine: assets/dyenamicsandfriends/textures/block/create/seat/top_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_wine: assets/dyenamicsandfriends/textures/block/create/seat/side_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/amber_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/amber_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/aquamarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/aquamarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/bubblegum_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/bubblegum_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/cherenkov_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/cherenkov_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/conifer_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/conifer_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/fluorescent_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/fluorescent_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/honey_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/honey_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/icy_blue_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/icy_blue_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/lavender_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/lavender_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/maroon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/maroon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/mint_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/mint_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/navy_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/navy_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/peach_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/peach_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/persimmon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/persimmon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/rose_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/rose_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/spring_green_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/spring_green_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/ultramarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/ultramarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/wine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/wine_cushion.png\nHorizon: block sprites: 1917 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.60s\nload pack tables: 0.73s\nload items: 0.93s\nHorizon: resources loaded in 1.0s; 57514 block states, 2641 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbessentials-327320-6095.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=41cfa2 features=135262 packs=2a631f resources=a3557c defaults=25f1d5 recipes=9fb617\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 447.854256ms\nHorizon: live features ready in 525.659189ms\nHorizon: network recipes key: mods=992b39 features=aaa166 packs=91ab21 resources=0f83f0 defaults=d5a495 recipes=8745cc\nHorizon: the network recipes are built (1415 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.11
 }

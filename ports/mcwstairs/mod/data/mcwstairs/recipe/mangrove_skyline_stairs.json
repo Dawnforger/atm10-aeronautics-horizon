@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_skyline_stairs",
+  "pattern": [
+    "W  ",
+    "ZW "
+  ],
+  "key": {
+    "W": "minecraft:stripped_mangrove_log",
+    "Z": "minecraft:mangrove_log"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwstairs:mangrove_skyline_stairs"
+  }
+}

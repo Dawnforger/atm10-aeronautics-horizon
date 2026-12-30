@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/lead"
-  },
+  "ingredient": "#c:dusts/lead",
   "result": {
     "id": "alltheores:lead_ingot",
     "count": 1

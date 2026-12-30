@@ -222,6 +222,16 @@ impl Facing {
             Self::West => Self::East,
         }
     }
+
+    /// 90 degrees counter-clockwise (matches Java `Direction.getCounterClockWise`).
+    pub const fn counter_clockwise(self) -> Self {
+        match self {
+            Self::North => Self::West,
+            Self::West => Self::South,
+            Self::South => Self::East,
+            Self::East => Self::North,
+        }
+    }
 }
 
 /// Face attachment for `TorchObject` blocks (`face` property).
@@ -734,7 +744,8 @@ pub fn can_toggle_lit(kind: LightKind, part: Option<TallPart>, held_same_item: b
     if !kind.is_toggleable() {
         return false;
     }
-    if held_same_item && kind.supports_redstone() {
+    // Both LightBaseShort/Tall and LowCandleHolder pass through when holding the same block item.
+    if held_same_item {
         return false;
     }
     if !kind.is_tall() {
@@ -795,6 +806,11 @@ pub fn tiki_can_survive(below_is_air: bool, below_is_lava: bool) -> bool {
     !below_is_air || below_is_lava
 }
 
+/// Survival rule matching `TorchObject.canSurvive`: ceiling attachment is forbidden.
+pub fn torch_can_survive(face: AttachFace) -> bool {
+    !matches!(face, AttachFace::Ceiling)
+}
+
 /// Attachment placement rule for `TorchObject` blocks.
 pub fn torch_placement(clicked_face: &str, placer_facing: Facing) -> (AttachFace, Facing) {
     match clicked_face {
@@ -804,9 +820,10 @@ pub fn torch_placement(clicked_face: &str, placer_facing: Facing) -> (AttachFace
     }
 }
 
-/// Horizontal facing placement for wall-mounted blocks (uses clicked side or opposite placer facing).
-pub fn wall_facing(clicked_face: &str, placer_facing: Facing) -> Facing {
-    Facing::parse(clicked_face).unwrap_or_else(|| placer_facing.opposite())
+/// Horizontal facing placement for wall-mounted lights (`WallLamp`, `WallLantern`, `WallCandle`,
+/// `DoubleCandle`, `TripleCandle`): matches Java `getHorizontalDirection().getOpposite()`.
+pub fn wall_facing(placer_facing: Facing) -> Facing {
+    placer_facing.opposite()
 }
 
 /// Furnace burn time in ticks for an item id, if it is a fuel block item.

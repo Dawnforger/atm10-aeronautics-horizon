@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:hopper",
+  "template": "minecraft:iron_block",
   "item": true,
   "properties": {
     "hardness": 3.0,

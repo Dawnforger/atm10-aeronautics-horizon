@@ -616,6 +616,19 @@ impl SensorComparison {
     }
 }
 
+/// Checks whether `enchantments` contains `minecraft:silk_touch` at level >= 1.
+pub fn has_silk_touch(enchantments: &[(String, u32)]) -> bool {
+    enchantments
+        .iter()
+        .any(|(id, level)| id == "minecraft:silk_touch" && *level > 0)
+}
+
+/// Evaluates whether breaking `infested_amethyst_block` spawns an `amethyst_fish`
+/// (suppressed in creative mode or with Silk Touch / `PREVENTS_INFESTED_SPAWNS`).
+pub fn should_spawn_amethyst_fish(is_creative: bool, tool_enchantments: &[(String, u32)]) -> bool {
+    !is_creative && !has_silk_touch(tool_enchantments)
+}
+
 /// Runtime state of a placed Accelerator Speed Sensor block.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SpeedSensorState {
@@ -624,6 +637,7 @@ pub struct SpeedSensorState {
     pub check_greater: bool,
     pub automatic_mode: bool,
     pub target_controller: Option<[i32; 3]>,
+    pub last_speed: i32,
 }
 
 impl Default for SpeedSensorState {
@@ -634,6 +648,7 @@ impl Default for SpeedSensorState {
             check_greater: true,
             automatic_mode: false,
             target_controller: None,
+            last_speed: 0,
         }
     }
 }
@@ -669,6 +684,17 @@ impl SpeedSensorState {
         } else {
             0
         }
+    }
+
+    /// Records the latest observed particle speed and returns the resulting redstone signal.
+    pub fn set_observed_speed(&mut self, speed: i32) -> i32 {
+        self.last_speed = speed.max(0);
+        self.redstone_power(self.last_speed)
+    }
+
+    /// Redstone signal strength for the last observed particle speed.
+    pub fn current_redstone_power(&self) -> i32 {
+        self.redstone_power(self.last_speed)
     }
 }
 
@@ -799,9 +825,19 @@ impl WorldState {
         self.speed_sensors.entry(pos).or_default()
     }
 
+    /// Removes any saved sensor state at `pos` when the block is broken.
+    pub fn remove_sensor(&mut self, pos: [i32; 3]) -> Option<SpeedSensorState> {
+        self.speed_sensors.remove(&pos)
+    }
+
     /// Returns mutable reference to the magnetic field state at `pos`, inserting default if absent.
     pub fn mag_field_mut(&mut self, pos: [i32; 3]) -> &mut MagneticFieldState {
         self.magnetic_fields.entry(pos).or_default()
+    }
+
+    /// Removes any saved magnetic field state at `pos` when the block is broken.
+    pub fn remove_mag_field(&mut self, pos: [i32; 3]) -> Option<MagneticFieldState> {
+        self.magnetic_fields.remove(&pos)
     }
 
     /// Stores a player's `advanced_target_designator` target binding.

@@ -66,77 +66,63 @@ pub fn count_player_item(host: &dyn Host, player: u128, item_id: &str) -> usize 
         .sum()
 }
 
-/// Consume exactly `amount` of `item_id` from `player`'s inventory using a transaction.
-/// Returns `true` if the full amount was extracted, or `false` (leaving inventory unchanged).
-pub fn take_player_item(
+/// Atomically exchange `take_count` of `input_id` for `give_count` of `output_id` in one
+/// transaction so partial inventory overflow rolls back BOTH extraction and insertion (no dupes).
+pub fn swap_player_item(
     host: &mut dyn ServerHost,
     player: u128,
-    item_id: &str,
-    amount: u32,
-) -> bool {
-    if amount == 0 {
-        return true;
+    input_id: &str,
+    take_count: u32,
+    output_id: &str,
+    give_count: u32,
+) -> Result<(), String> {
+    if take_count == 0 || give_count == 0 {
+        return Err("Invalid craft counts".to_string());
     }
     let Some(entity) = host.player(player).map(PlayerRef::entity) else {
-        return false;
+        return Err("Player not found".to_string());
     };
     let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
-        return false;
+        return Err("Inventory unavailable".to_string());
     };
-    let Some(key) = item_key(host, item_id) else {
-        return false;
+    let Some(in_key) = item_key(host, input_id) else {
+        return Err(format!("Unknown item {input_id}"));
     };
-    let Some(sample) = ItemStack::new(key, 1) else {
-        return false;
+    let Some(out_key) = item_key(host, output_id) else {
+        return Err(format!("Unknown item {output_id}"));
     };
-    let resource = ItemResource::of(&sample);
+    let Some(in_sample) = ItemStack::new(in_key, 1) else {
+        return Err(format!("Invalid item {input_id}"));
+    };
+    let Some(out_sample) = ItemStack::new(out_key, 1) else {
+        return Err(format!("Invalid item {output_id}"));
+    };
+    let in_res = ItemResource::of(&in_sample);
+    let out_res = ItemResource::of(&out_sample);
+
     host.transaction(|host, tx| {
-        let mut remaining = amount;
+        let mut remaining = take_count;
         let len = items.size(host);
         for slot in 0..len {
             if remaining == 0 {
                 break;
             }
             if let Some(cur) = items.resource(host, slot) {
-                if cur.item() == key {
-                    let took = items.extract(host, tx, slot, &resource, remaining);
+                if cur.item() == in_key {
+                    let took = items.extract(host, tx, slot, &in_res, remaining);
                     remaining = remaining.saturating_sub(took);
                 }
             }
         }
-        if remaining == 0 {
-            Ok(())
-        } else {
-            Err(())
+        if remaining != 0 {
+            return Err(format!("Could not consume {take_count}x {input_id}"));
         }
+        let inserted = items.insert_any(host, tx, &out_res, give_count);
+        if inserted < give_count {
+            return Err("Not enough inventory space".to_string());
+        }
+        Ok(())
     })
-    .is_ok()
-}
-
-/// Give `item_id` x `count` to `player`'s inventory, returning the leftover count that did not fit.
-pub fn give_player_item(
-    host: &mut dyn ServerHost,
-    player: u128,
-    item_id: &str,
-    count: u32,
-) -> u32 {
-    if count == 0 {
-        return 0;
-    }
-    let Some(entity) = host.player(player).map(PlayerRef::entity) else {
-        return count;
-    };
-    let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
-        return count;
-    };
-    let Some(sample) = stack(host, item_id, 1) else {
-        return count;
-    };
-    let resource = ItemResource::of(&sample);
-    let inserted = host
-        .transaction(|host, tx| Ok::<u32, ()>(items.insert_any(host, tx, &resource, count)))
-        .unwrap_or(0);
-    count.saturating_sub(inserted)
 }
 
 /// Check if a player's inventory contains any item matching a sawmill input recipe.

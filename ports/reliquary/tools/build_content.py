@@ -92,7 +92,7 @@ ITEMS: dict[str, dict] = {
     "glacial_staff": {"template": "minecraft:stick", "max_stack_size": 1, "rarity": "epic"},
     "handgun": {"template": "minecraft:crossbow", "max_stack_size": 1, "rarity": "rare"},
     "harvest_rod": {"template": "minecraft:stick", "max_stack_size": 1, "rarity": "rare"},
-    "hero_medallion": {"template": "minecraft:emerald_block", "max_stack_size": 1, "rarity": "epic"},
+    "hero_medallion": {"template": "minecraft:emerald", "max_stack_size": 1, "rarity": "epic"},
     "ice_magus_rod": {"template": "minecraft:stick", "max_stack_size": 1, "rarity": "rare"},
     "infernal_chalice": {"template": "minecraft:bucket", "max_stack_size": 1, "rarity": "epic"},
     "infernal_claws": {"template": "minecraft:blaze_powder", "max_stack_size": 1, "rarity": "rare"},
@@ -159,30 +159,88 @@ for kind in BULLET_KINDS:
     ITEMS[f"{kind}_magazine"] = {"template": "minecraft:iron_nugget", "max_stack_size": 16}
 
 
+# Clean-room blockstate overrides for blocks whose upstream jar blockstate is
+# stored in a subdirectory (pedestals/) or uses properties absent from the
+# property-less vanilla Horizon template (`minecraft:stone`, `minecraft:obsidian`,
+# `minecraft:cauldron`). Models themselves resolve from the client-only [[jar]].
+BLOCKSTATE_MODEL_OVERRIDES: dict[str, str] = {
+    "alkahestry_altar": f"{NS}:block/idle_alkahestry_altar",
+    "apothecary_cauldron": f"{NS}:block/apothecary_cauldron_empty",
+    "apothecary_mortar": f"{NS}:block/apothecary_mortar",
+}
+ITEM_MODEL_OVERRIDES: dict[str, str] = {}
+for _color in DYE_COLORS:
+    BLOCKSTATE_MODEL_OVERRIDES[f"{_color}_pedestal"] = f"{NS}:block/pedestals/{_color}_pedestal"
+    BLOCKSTATE_MODEL_OVERRIDES[f"{_color}_passive_pedestal"] = f"{NS}:block/pedestals/passive/{_color}_passive_pedestal"
+    ITEM_MODEL_OVERRIDES[f"{_color}_pedestal"] = f"{NS}:item/pedestals/{_color}_pedestal"
+    ITEM_MODEL_OVERRIDES[f"{_color}_passive_pedestal"] = f"{NS}:item/pedestals/passive/{_color}_passive_pedestal"
+for _kind in BULLET_KINDS:
+    ITEM_MODEL_OVERRIDES[f"{_kind}_bullet"] = f"{NS}:item/bullets/{_kind}_bullet"
+    ITEM_MODEL_OVERRIDES[f"{_kind}_magazine"] = f"{NS}:item/magazines/{_kind}_magazine"
+
+# Clean-room English display names for the 54 IDs that upstream generates dynamically
+# (32 colored pedestals + 11 bullets + 11 magazines). Merged on top of the jar's lang.
+CLEAN_ROOM_LANG_KEYS: dict[str, str] = {}
+for _color in DYE_COLORS:
+    _cname = _color.replace("_", " ").title()
+    CLEAN_ROOM_LANG_KEYS[f"block.{NS}.{_color}_pedestal"] = f"{_cname} Pedestal"
+    CLEAN_ROOM_LANG_KEYS[f"block.{NS}.{_color}_passive_pedestal"] = f"{_cname} Passive Pedestal"
+for _kind in BULLET_KINDS:
+    _kname = _kind.replace("_", " ").title()
+    CLEAN_ROOM_LANG_KEYS[f"item.{NS}.{_kind}_bullet"] = f"{_kname} Bullet"
+    CLEAN_ROOM_LANG_KEYS[f"item.{NS}.{_kind}_magazine"] = f"{_kname} Magazine"
+
+
 def clean_generated() -> None:
     data_ns = MOD_DIR / "data" / NS
-    assets_items = MOD_DIR / "assets" / NS / "items"
+    assets_ns = MOD_DIR / "assets" / NS
     if data_ns.exists():
         shutil.rmtree(data_ns)
-    if assets_items.exists():
-        shutil.rmtree(assets_items)
-    # Guardrail: ensure no stray ARR folders exist under mod/assets/reliquary/
-    assets_ns = MOD_DIR / "assets" / NS
     if assets_ns.exists():
-        for sub in list(assets_ns.iterdir()):
-            if sub.name != "items":
-                shutil.rmtree(sub)
+        # Guardrail: wipe generated dirs and ensure no stray ARR folders exist under mod/assets/reliquary/
+        shutil.rmtree(assets_ns)
+
+
+def emit_block_loot_table(block_id: str) -> None:
+    drop_id = "interdiction_torch" if block_id == "wall_interdiction_torch" else block_id
+    table = {
+        "type": "minecraft:block",
+        "pools": [
+            {
+                "condition": {"type": "minecraft:survives_explosion"},
+                "entries": [
+                    {
+                        "type": "minecraft:item",
+                        "name": f"{NS}:{drop_id}",
+                    }
+                ],
+                "rolls": 1,
+            }
+        ],
+        "random_sequence": f"{NS}:blocks/{block_id}",
+    }
+    cc.write_json(MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
 
 
 def emit_declarations() -> None:
     for block_id, spec in sorted(BLOCKS.items()):
         cc.write_json(MOD_DIR / "data" / NS / "horizon" / "block" / f"{block_id}.json", spec)
+        emit_block_loot_table(block_id)
+        if block_id in BLOCKSTATE_MODEL_OVERRIDES:
+            cc.write_json(
+                MOD_DIR / "assets" / NS / "blockstates" / f"{block_id}.json",
+                {"variants": {"": {"model": BLOCKSTATE_MODEL_OVERRIDES[block_id]}}},
+            )
         if spec.get("item", True):
-            cc.write_item_definition(MOD_DIR, NS, block_id, f"{NS}:item/{block_id}")
+            model_ref = ITEM_MODEL_OVERRIDES.get(block_id, f"{NS}:item/{block_id}")
+            cc.write_item_definition(MOD_DIR, NS, block_id, model_ref)
 
     for item_id, spec in sorted(ITEMS.items()):
         cc.write_json(MOD_DIR / "data" / NS / "horizon" / "item" / f"{item_id}.json", spec)
-        cc.write_item_definition(MOD_DIR, NS, item_id, f"{NS}:item/{item_id}")
+        model_ref = ITEM_MODEL_OVERRIDES.get(item_id, f"{NS}:item/{item_id}")
+        cc.write_item_definition(MOD_DIR, NS, item_id, model_ref)
+
+    cc.write_json(MOD_DIR / "assets" / NS / "lang" / "en_us.json", dict(sorted(CLEAN_ROOM_LANG_KEYS.items())))
 
 
 def main() -> None:

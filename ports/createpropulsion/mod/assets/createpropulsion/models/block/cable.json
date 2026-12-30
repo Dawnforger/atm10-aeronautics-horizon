@@ -3,8 +3,8 @@
 	"credit": "KyivSec",
 	"parent": "minecraft:block/block",
 	"textures": {
-		"0": "block/cable",
-		"particle": "block/cable"
+		"0": "createpropulsion:block/cable",
+		"particle": "createpropulsion:block/cable"
 	},
 	"elements": [
 		{

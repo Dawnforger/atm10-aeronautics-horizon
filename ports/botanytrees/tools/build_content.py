@@ -70,7 +70,7 @@ def loot_26(node: object) -> object:
       - strips `bookshelf:load_conditions`, `neoforge:conditions`, `forge:conditions`
       - `conditions` -> `condition` (single entry or `minecraft:all_of`)
       - `condition` field -> `type`
-      - `functions` -> `modifier` (`function` -> `type`)
+      - `functions` -> `modifier` (`function` -> `type`, drops default `"add": false`)
       - `minecraft:match_tool` shears/silk_touch -> named vanilla predicates
       - drops zero `bonus_rolls`
     """
@@ -90,10 +90,13 @@ def loot_26(node: object) -> object:
                 else {"type": "minecraft:all_of", "terms": converted}
             )
         elif key == "functions" and isinstance(value, list):
-            out["modifier"] = [
-                loot_26({("type" if k == "function" else k): v for k, v in f.items()})
-                for f in value
-            ]
+            mods = []
+            for f in value:
+                mf = {("type" if k == "function" else k): v for k, v in f.items()}
+                if mf.get("type") == "minecraft:set_count" and mf.get("add") is False:
+                    mf.pop("add", None)
+                mods.append(loot_26(mf))
+            out["modifier"] = mods
         elif key == "bonus_rolls" and not value:
             continue
         else:
@@ -269,6 +272,12 @@ def main() -> None:
             if "porangeicate" in raw_text or "pyellowicate" in raw_text:
                 fixed_typos += 1
             raw_obj = json.loads(raw_text)
+            rel_loot = lname.removeprefix("data/botanytrees/loot_table/tree_drops/").removesuffix(".json")
+            expected_seq = f"botanytrees:{rel_loot}"
+            if raw_obj.get("random_sequence") != expected_seq:
+                # Upstream woolytrees/jeb.json carries copy-pasted random_sequence "botanytrees:woolytrees/wooly".
+                raw_obj["random_sequence"] = expected_seq
+                fixed_typos += 1
             raw_loots[lname] = raw_obj
             converted = loot_26(raw_obj)
             out_path = MOD_DIR / lname
@@ -316,6 +325,17 @@ def main() -> None:
     records.sort(key=lambda r: r["id"])
     TREE_DATA_RS.write_text(generate_tree_data_rs(records), encoding="utf-8")
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Preserve upstream LGPL-2.1 license and attribution inside the packaged .hmod data half.
+    lic_dir = DATA_OUT / "license"
+    lic_dir.mkdir(parents=True, exist_ok=True)
+    upstream_lic = PORT_DIR / "UPSTREAM-license_botanytrees.txt"
+    notice_file = PORT_DIR / "NOTICE"
+    if upstream_lic.exists():
+        shutil.copy2(upstream_lic, lic_dir / "license.txt")
+        shutil.copy2(upstream_lic, MOD_DIR / "LICENSE")
+    if notice_file.exists():
+        shutil.copy2(notice_file, lic_dir / "notice.txt")
+        shutil.copy2(notice_file, MOD_DIR / "NOTICE")
 
     namespaces = sorted({r["namespace"] for r in records})
     custom_soils = sum(1 for r in records if r["soil_tag"] is not None)

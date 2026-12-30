@@ -2,8 +2,9 @@
 
 use crate::rules::{
     BoatJumpState, BoatStatus, CONFIG_FILE_NAME, DEFAULT_JUMP_COOLDOWN_TICKS, JumpConfig,
-    JumpOutcome, MAX_TRACKED_BOATS, SPLASH_SOUND, infer_boat_status, is_boat_entity_id,
-    is_water_fluid_id, sample_above_points_for_boat, sample_points_for_boat,
+    JumpOutcome, MAX_TRACKED_BOATS, SPLASH_SOUND, fluid_covers_top, fluid_overlaps_body,
+    infer_boat_status_detailed, is_boat_entity_id, is_water_fluid_id,
+    sample_above_points_for_boat, sample_points_for_boat,
 };
 use crate::JumpboatState;
 use mod_api::*;
@@ -62,6 +63,7 @@ pub fn infer_entity_boat_status(host: &dyn ServerHost, boat: EntityRef) -> Optio
         if let Some(fs) = level.fluid_state(host, pos)
             && !fs.is_empty()
             && is_water_fluid_id(&fs.fluid.id(host))
+            && fluid_overlaps_body(pos[1], fs.amount, fs.falling, min[1])
         {
             water_body = true;
             break;
@@ -69,19 +71,27 @@ pub fn infer_entity_boat_status(host: &dyn ServerHost, boat: EntityRef) -> Optio
     }
 
     let mut water_above = false;
+    let mut above_is_flowing = false;
     if water_body {
         for pos in sample_above_points_for_boat(min, max) {
             if let Some(fs) = level.fluid_state(host, pos)
                 && !fs.is_empty()
                 && is_water_fluid_id(&fs.fluid.id(host))
+                && fluid_covers_top(pos[1], fs.amount, fs.falling, max[1])
             {
                 water_above = true;
+                above_is_flowing = fs.falling || !fs.source || fs.amount < 8;
                 break;
             }
         }
     }
 
-    Some(infer_boat_status(water_body, water_above, on_ground))
+    Some(infer_boat_status_detailed(
+        water_body,
+        water_above,
+        above_is_flowing,
+        on_ground,
+    ))
 }
 
 /// Outcome of attempting to execute a jump on a player's steered boat.

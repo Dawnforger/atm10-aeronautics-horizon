@@ -28,6 +28,11 @@ pub const COMMANDS: &[&str] = &[
     "merequester tick",
 ];
 
+fn parse_ident(id: &str) -> Option<Identifier> {
+    let (ns, path) = id.split_once(':')?;
+    Identifier::from_parts(ns, path).ok()
+}
+
 /// Horizon mod entrypoint for ME Requester.
 #[derive(Default)]
 pub struct Merequester {
@@ -56,6 +61,33 @@ impl Hooks for Merequester {
         event: &mut ComponentTypesEvent<'_>,
     ) {
         event.types.push(EXPORTED_REQUESTS_COMPONENT.to_string());
+    }
+
+    fn data_pack_files(&self, host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let mods = host.mods();
+        let has_ae2 = mods.get("ae2").is_some();
+        let has_ae2wtlib = mods.get("ae2wtlib").is_some();
+        collect_optional_data_files(has_ae2, has_ae2wtlib, event.files);
+    }
+
+    fn build_creative_mode_tab_contents(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut BuildCreativeModeTabContentsEvent<'_>,
+    ) {
+        if event.tab == "minecraft:functional_blocks" {
+            for id in [
+                rules::REQUESTER_ITEM,
+                REQUESTER_TERMINAL_ITEM,
+                WIRELESS_REQUESTER_TERMINAL_ITEM,
+            ] {
+                if let Some(ident) = parse_ident(id)
+                    && let Some(key) = host.item_key(&ident)
+                {
+                    event.items.push(ItemStack::of(key));
+                }
+            }
+        }
     }
 
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
@@ -95,10 +127,29 @@ impl Hooks for Merequester {
     fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
         let block = event.state.block().id(host);
         if block == REQUESTER_BLOCK {
-            let dim = host.dimension();
-            game::lock(&self.state.registry).remove(dim, event.pos);
+            let dim = host.dimension().to_string();
+            let drops = game::lock(&self.state.registry)
+                .remove(&dim, event.pos)
+                .map(|r| r.drain_drops())
+                .unwrap_or_default();
             game::lock(&self.state.pending_jobs)
                 .retain(|_, job| !(job.dimension == dim && job.pos == event.pos));
+            if let Some(level) = host.level(&dim) {
+                for (item_id, mut remaining) in drops {
+                    if let Some(ident) = parse_ident(&item_id)
+                        && let Some(key) = host.item_key(&ident)
+                    {
+                        let max_stack = i64::from(host.max_stack_size(key).unwrap_or(64).max(1));
+                        while remaining > 0 {
+                            let count = remaining.min(max_stack) as u32;
+                            if let Some(stack) = ItemStack::new(key, count) {
+                                let _ = level.pop_resource(host, event.pos, stack);
+                            }
+                            remaining -= i64::from(count);
+                        }
+                    }
+                }
+            }
         }
         Flow::Continue
     }
@@ -173,6 +224,54 @@ impl Hooks for Merequester {
                 let _ = host.commands().feedback(Text::literal(line));
                 Flow::Cancel
             }
+        }
+    }
+}
+
+/// Collects optional cross-mod recipes and recipe advancements (MC 26.4.1 schema) gated on
+/// whether `ae2` and `ae2wtlib` are actually loaded.
+pub fn collect_optional_data_files(
+    has_ae2: bool,
+    has_ae2wtlib: bool,
+    out: &mut Vec<(String, Vec<u8>)>,
+) {
+    if !has_ae2 {
+        return;
+    }
+    const AE2_FILES: &[(&str, &str)] = &[
+        (
+            "recipe/merequester:requester",
+            r##"{"type":"minecraft:crafting_shaped","pattern":["eie","apa","csc"],"key":{"e":"#c:ingots/iron","i":"#ae2:interface","a":"ae2:crafting_accelerator","p":"ae2:engineering_processor","c":"#c:ingots/copper","s":"minecraft:amethyst_shard"},"result":{"id":"merequester:requester"}}"##,
+        ),
+        (
+            "recipe/merequester:requester_terminal",
+            r##"{"type":"minecraft:crafting_shapeless","ingredients":["#ae2:illuminated_panel","ae2:logic_processor","merequester:requester"],"result":{"id":"merequester:requester_terminal"}}"##,
+        ),
+        (
+            "advancement/merequester:recipes/requester",
+            r#"{"parent":"minecraft:recipes/root","rewards":{"recipes":["merequester:requester"]},"criteria":{"has_item":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"ae2:engineering_processor"}]}},"has_the_recipe":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":"merequester:requester"}}},"requirements":[["has_item","has_the_recipe"]]}"#,
+        ),
+        (
+            "advancement/merequester:recipes/requester_terminal",
+            r#"{"parent":"minecraft:recipes/root","rewards":{"recipes":["merequester:requester_terminal"]},"criteria":{"has_item":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"merequester:requester"}]}},"has_the_recipe":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":"merequester:requester_terminal"}}},"requirements":[["has_item","has_the_recipe"]]}"#,
+        ),
+    ];
+    for (path, json) in AE2_FILES {
+        out.push(((*path).to_string(), json.as_bytes().to_vec()));
+    }
+    if has_ae2wtlib {
+        const WTLIB_FILES: &[(&str, &str)] = &[
+            (
+                "recipe/merequester:wireless/wireless_requester_terminal",
+                r#"{"type":"minecraft:crafting_shaped","pattern":["a","b","c"],"key":{"a":"ae2:wireless_receiver","b":"merequester:requester_terminal","c":"ae2:dense_energy_cell"},"result":{"id":"merequester:wireless_requester_terminal"}}"#,
+            ),
+            (
+                "advancement/merequester:recipes/wireless_requester_terminal",
+                r#"{"parent":"minecraft:recipes/root","rewards":{"recipes":["merequester:wireless/wireless_requester_terminal"]},"criteria":{"has_item":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"merequester:requester_terminal"}]}},"has_the_recipe":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":"merequester:wireless/wireless_requester_terminal"}}},"requirements":[["has_item","has_the_recipe"]]}"#,
+            ),
+        ];
+        for (path, json) in WTLIB_FILES {
+            out.push(((*path).to_string(), json.as_bytes().to_vec()));
         }
     }
 }
@@ -508,11 +607,75 @@ mod tests {
             .unwrap();
             assert!(out.contains("enabled"));
 
-            // Step through Request -> Plan -> Link -> Export -> stock inserted!
-            for _ in 0..5 {
-                let _ = invoke(&state, &mut host, &["merequester", "tick"], &[]).unwrap();
-            }
+            // Chained ticks (target=64, batch=16):
+            // tick 1: Idle -> Request -> Plan -> Link(16)
+            // tick 2: job1 finishes -> Export 16 -> Request -> Plan -> Link(16)
+            // tick 3: job2 finishes -> Export 16 (stock=32) -> Link(16)
+            // tick 4: job3 finishes -> Export 16 (stock=48) -> Link(16)
+            // tick 5: job4 finishes -> Export 16 (stock=64) -> Idle!
+            let _ = invoke(&state, &mut host, &["merequester", "tick"], &[]).unwrap();
+            let st1 = invoke(
+                &state,
+                &mut host,
+                &["merequester", "status"],
+                &[("pos", CommandArgumentValue::BlockPos(pos))],
+            )
+            .unwrap();
+            assert!(st1.contains("status=link"), "expected link, got: {st1}");
+
+            let _ = invoke(&state, &mut host, &["merequester", "tick"], &[]).unwrap();
             assert_eq!(game::lock(&state.network).stored_amount("minecraft:glass"), 16);
+
+            let _ = invoke(&state, &mut host, &["merequester", "tick"], &[]).unwrap();
+            assert_eq!(game::lock(&state.network).stored_amount("minecraft:glass"), 32);
+
+            let _ = invoke(&state, &mut host, &["merequester", "tick"], &[]).unwrap();
+            assert_eq!(game::lock(&state.network).stored_amount("minecraft:glass"), 48);
+
+            let _ = invoke(&state, &mut host, &["merequester", "tick"], &[]).unwrap();
+            assert_eq!(game::lock(&state.network).stored_amount("minecraft:glass"), 64);
+
+            let st5 = invoke(
+                &state,
+                &mut host,
+                &["merequester", "status"],
+                &[("pos", CommandArgumentValue::BlockPos(pos))],
+            )
+            .unwrap();
+            assert!(
+                st5.contains("[0] ON minecraft:glass (stock=64, target=64, batch=16, status=idle)"),
+                "expected slot 0 idle at 64/64, got: {st5}"
+            );
+
+            // toggle, stock, help, and rename-reset coverage
+            let tog = invoke(
+                &state,
+                &mut host,
+                &["merequester", "toggle"],
+                &[
+                    ("pos", CommandArgumentValue::BlockPos(pos)),
+                    ("slot", CommandArgumentValue::Integer(0)),
+                    ("enabled", CommandArgumentValue::Boolean(false)),
+                ],
+            )
+            .unwrap();
+            assert!(tog.contains("disabled"), "expected disabled, got: {tog}");
+
+            let stk = invoke(
+                &state,
+                &mut host,
+                &["merequester", "stock"],
+                &[
+                    ("item", CommandArgumentValue::String("minecraft:glass".into())),
+                    ("amount", CommandArgumentValue::Integer(48)),
+                ],
+            )
+            .unwrap();
+            assert!(stk.contains("= 48"));
+            assert_eq!(game::lock(&state.network).stored_amount("minecraft:glass"), 48);
+
+            let help = invoke(&state, &mut host, &["merequester", "help"], &[]).unwrap();
+            assert!(help.contains("/merequester set"));
 
             let out = invoke(
                 &state,
@@ -558,6 +721,48 @@ mod tests {
         )
         .unwrap();
         assert!(out.contains("InvalidSlot"));
+
+        let bad_item = invoke(
+            &state,
+            &mut host,
+            &["merequester", "stock"],
+            &[
+                ("item", CommandArgumentValue::String("BAD ID".into())),
+                ("amount", CommandArgumentValue::Integer(1)),
+            ],
+        )
+        .unwrap();
+        assert!(bad_item.contains("Invalid item id"));
+    }
+
+    #[test]
+    fn optional_data_pack_files_gated_on_ae2_and_use_26_4_1_schema() {
+        let mut files = Vec::new();
+        collect_optional_data_files(false, false, &mut files);
+        assert!(files.is_empty());
+
+        collect_optional_data_files(false, true, &mut files);
+        assert!(files.is_empty());
+
+        collect_optional_data_files(true, false, &mut files);
+        assert_eq!(files.len(), 4);
+        assert!(files.iter().all(|(p, _)| !p.contains("wireless")));
+
+        files.clear();
+        collect_optional_data_files(true, true, &mut files);
+        assert_eq!(files.len(), 6);
+        for (path, bytes) in &files {
+            assert!(
+                path.starts_with("recipe/merequester:")
+                    || path.starts_with("advancement/merequester:")
+            );
+            let txt = std::str::from_utf8(bytes).expect("utf-8 json");
+            assert!(txt.starts_with('{') && txt.ends_with('}'));
+            // Ensure MC 26.4.1 schema (no legacy 1.21.1 recipe object wrappers or singular recipe key)
+            assert!(!txt.contains(r#"{"item":"#), "legacy item wrapper in {path}");
+            assert!(!txt.contains(r#"{"tag":"#), "legacy tag wrapper in {path}");
+            assert!(!txt.contains(r#""recipe":"#), "legacy singular recipe in {path}");
+        }
     }
 
     #[test]

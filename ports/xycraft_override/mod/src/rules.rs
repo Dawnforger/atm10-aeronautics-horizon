@@ -643,13 +643,20 @@ pub fn is_colored_block(id: &str) -> bool {
 }
 
 /// Translation key for `ConnectedOverrideBlock.appendToolTip` (`getToolTipKey(0)`).
+/// Matches upstream `en_us.json` (`block.xycraft_override.<id>.tooltip.0`).
 pub fn tooltip_key(id: &str) -> Option<String> {
     let spec = lookup_block(id)?;
     if spec.family.kind == BlockKind::Connected {
-        Some(format!("block.{MOD_ID}.{}.tooltip0", spec.path))
+        Some(format!("block.{MOD_ID}.{}.tooltip.0", spec.path))
     } else {
         None
     }
+}
+
+/// Whether a magma block should emit fire-extinguish sound/smoke when checked against a fluid.
+/// Matches `FluidState.canExtinguish` (in Horizon 26.4.1 `minecraft:fluid` has only `empty`, `water`, `lava`).
+pub fn is_extinguishing_fluid_id(fluid_id: &str) -> bool {
+    matches!(fluid_id, "minecraft:water" | "water")
 }
 
 /// Whether `MagmaOverrideBlock.stepOn` should inflict `hot_floor` damage.

@@ -1,6 +1,11 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "minecraft:item/lava_bucket"
+    "type": "neoforge:fluid_container",
+    "fluid": "sgearmetalworks:molten_crimson_iron",
+    "textures": {
+      "base": "minecraft:item/bucket",
+      "fluid": "neoforge:item/mask/bucket_fluid",
+      "cover": "neoforge:item/mask/bucket_fluid_cover"
+    }
   }
 }

@@ -351,6 +351,45 @@ def human_name(ident: str) -> str:
     return " ".join(w.capitalize() for w in ident.split("_"))
 
 
+NON_FULL_CUBE_BLOCKS = {
+    ("aeronautics", "propeller_bearing"),
+    ("aeronautics", "gyroscopic_propeller_bearing"),
+    ("aeronautics", "wooden_propeller"),
+    ("aeronautics", "andesite_propeller"),
+    ("aeronautics", "smart_propeller"),
+    ("aeronautics", "mounted_potato_cannon"),
+    ("offroad", "wheel_mount"),
+    ("offroad", "borehead_bearing"),
+    ("offroad", "rockcutting_wheel"),
+    ("simulated", "swivel_bearing"),
+    ("simulated", "swivel_bearing_link_block"),
+    ("simulated", "spring"),
+    ("simulated", "auger_shaft"),
+    ("simulated", "auger_cog"),
+    ("simulated", "steering_wheel"),
+    ("simulated", "throttle_lever"),
+    ("simulated", "docking_connector"),
+    ("simulated", "paired_docking_connector"),
+    ("simulated", "rope_connector"),
+    ("simulated", "laser_pointer"),
+    ("simulated", "laser_sensor"),
+    ("simulated", "directional_linked_receiver"),
+    ("simulated", "modulating_linked_receiver"),
+}
+
+# Standard common tags verified to exist in Horizon 26.4.1 vanilla items/blocks.
+COMMON_TAG_INLINE: dict[str, str] = {
+    "c:dusts/redstone": "minecraft:redstone",
+    "c:gems/amethyst": "minecraft:amethyst_shard",
+    "c:leathers": "minecraft:leather",
+    "c:nuggets/copper": "minecraft:copper_nugget",
+    "c:nuggets/iron": "minecraft:iron_nugget",
+    "c:slime_balls": "minecraft:slime_ball",
+    "c:stones": "minecraft:stone",
+    "c:storage_blocks/coal": "minecraft:coal_block",
+    "c:strings": "minecraft:string",
+}
+
 def block_props(ns: str, name: str) -> dict[str, Any]:
     """Return Horizon 26.4.1 block definition with valid vanilla block sound IDs."""
     has_item = (ns, name) not in NON_ITEM_BLOCKS
@@ -359,7 +398,7 @@ def block_props(ns: str, name: str) -> dict[str, Any]:
     resistance = 6.0
     sounds = "minecraft:iron_block"
     requires_tool = True
-    occludes = True
+    occludes = (ns, name) not in NON_FULL_CUBE_BLOCKS
     light = 0
 
     if "envelope_encased_shaft" in name:
@@ -368,12 +407,19 @@ def block_props(ns: str, name: str) -> dict[str, Any]:
         resistance = 0.8
         sounds = "minecraft:white_wool"
         requires_tool = False
-    elif "envelope" in name or "symmetric_sail" in name:
+    elif "envelope" in name:
         template = "minecraft:white_wool"
         hardness = 0.4
         resistance = 0.5
         sounds = "minecraft:white_wool"
         requires_tool = False
+    elif "symmetric_sail" in name:
+        template = "minecraft:white_wool"
+        hardness = 0.4
+        resistance = 0.5
+        sounds = "minecraft:white_wool"
+        requires_tool = False
+        occludes = False
     elif "levitite_blend" in name:
         template = "minecraft:glass"
         hardness = 0.2
@@ -407,6 +453,7 @@ def block_props(ns: str, name: str) -> dict[str, Any]:
     elif "laser_pointer" in name:
         light = 7
         sounds = "minecraft:iron_block"
+        occludes = False
     elif "nameplate" in name or "handle" in name:
         hardness = 0.8
         resistance = 2.0
@@ -472,7 +519,9 @@ def convert_ingredient_26(ing: Any) -> str | None:
             return ing["item"]
         if "tag" in ing and isinstance(ing["tag"], str):
             tag = ing["tag"]
-            # Inline common c:dyes/* tags to vanilla dyes so no missing external tag refs occur
+            # Inline verified common tags (c:dyes/*, c:nuggets/*, c:strings, etc.)
+            if tag in COMMON_TAG_INLINE:
+                return COMMON_TAG_INLINE[tag]
             if tag.startswith("c:dyes/"):
                 dye = tag.split("/", 1)[1]
                 if dye in DYE_COLORS:
@@ -554,6 +603,126 @@ def discover_blocks_from_jar(jar_path: Path) -> dict[str, list[str]]:
     return {ns: sorted(vals) for ns, vals in blocks.items()}
 
 
+def discover_block_drops_from_jar(jar_path: Path, valid_mod_ids: set[str]) -> dict[tuple[str, str], str]:
+    """Read MIT-licensed block loot table primary drop IDs (skipping absent foreign items)."""
+    drops: dict[tuple[str, str], str] = {}
+    with zipfile.ZipFile(jar_path) as outer:
+        for jn in sorted(n for n in outer.namelist() if n.endswith(".jar")):
+            ns = "aeronautics" if "aeronautics" in jn else ("offroad" if "offroad" in jn else "simulated")
+            with zipfile.ZipFile(io.BytesIO(outer.read(jn))) as inner:
+                for n in sorted(inner.namelist()):
+                    if not (n.startswith(f"data/{ns}/loot_table/blocks/") and n.endswith(".json")):
+                        continue
+                    stem = Path(n).stem
+                    try:
+                        obj = json.loads(inner.read(n).decode("utf-8"))
+                    except Exception:
+                        continue
+                    for pool in obj.get("pools", []):
+                        for entry in pool.get("entries", []):
+                            if entry.get("type") == "minecraft:item":
+                                item_id = entry.get("name", "")
+                                if item_id == "minecraft:air" or item_id.startswith("minecraft:") or item_id in valid_mod_ids:
+                                    drops.setdefault((ns, stem), item_id)
+                                    break
+                        if (ns, stem) in drops:
+                            break
+    return drops
+
+
+def convert_advancement_26(ns: str, stem: str, obj: dict[str, Any], valid_mod_ids: set[str], lang_out: dict[str, str]) -> dict[str, Any] | None:
+    """Convert MIT-licensed advancement JSON to MC 26.4.1 schema with clean-room lang strings."""
+    criteria_out: dict[str, Any] = {}
+    for ck, cv in (obj.get("criteria") or {}).items():
+        if not isinstance(cv, dict):
+            continue
+        trig = str(cv.get("trigger", ""))
+        if trig == "minecraft:inventory_changed":
+            cond_in = cv.get("conditions")
+            if isinstance(cond_in, dict) and isinstance(cond_in.get("items"), list):
+                kept_items = []
+                valid = True
+                for item_pred in cond_in["items"]:
+                    it = item_pred.get("items") if isinstance(item_pred, dict) else None
+                    if isinstance(it, str) and (it.startswith("minecraft:") or it in valid_mod_ids):
+                        kept_items.append({"items": it})
+                    elif isinstance(it, str) and it.startswith("#") and it[1:] in COMMON_TAG_INLINE:
+                        kept_items.append({"items": COMMON_TAG_INLINE[it[1:]]})
+                    else:
+                        valid = False
+                if valid and kept_items:
+                    criteria_out[ck] = {"trigger": trig, "conditions": {"items": kept_items}}
+                else:
+                    criteria_out[ck] = {"trigger": "minecraft:impossible"}
+            else:
+                criteria_out[ck] = {"trigger": trig}
+        elif trig == "minecraft:placed_block":
+            cond_in = cv.get("conditions") or {}
+            block_id = None
+            loc = cond_in.get("location")
+            if isinstance(loc, list):
+                for entry in loc:
+                    if isinstance(entry, dict) and isinstance(entry.get("block"), str):
+                        block_id = entry["block"]
+                        break
+            elif isinstance(loc, dict) and isinstance(loc.get("blocks"), str):
+                block_id = loc["blocks"]
+            if block_id and (block_id.startswith("minecraft:") or block_id in valid_mod_ids):
+                criteria_out[ck] = {
+                    "trigger": "minecraft:placed_block",
+                    "conditions": {
+                        "location": {
+                            "type": "minecraft:match_block",
+                            "blocks": block_id,
+                        }
+                    },
+                }
+            else:
+                criteria_out[ck] = {"trigger": "minecraft:impossible"}
+        else:
+            # Custom NeoForge/mod triggers map cleanly to minecraft:impossible in Horizon 26.4.1
+            criteria_out[ck] = {"trigger": "minecraft:impossible"}
+
+    if not criteria_out:
+        criteria_out["0"] = {"trigger": "minecraft:impossible"}
+
+    display_in = obj.get("display") or {}
+    icon_id = (display_in.get("icon") or {}).get("id", "minecraft:iron_block")
+    if icon_id not in valid_mod_ids and not icon_id.startswith("minecraft:"):
+        icon_id = "minecraft:iron_block"
+
+    title_key = f"advancement.{ns}.{stem}"
+    desc_key = f"advancement.{ns}.{stem}.desc"
+    clean_title = human_name(stem)
+    lang_out[title_key] = clean_title
+    lang_out[desc_key] = f"Create Aeronautics milestone: {clean_title}."
+
+    display_out: dict[str, Any] = {
+        "icon": {"id": icon_id},
+        "title": {"translate": title_key},
+        "description": {"translate": desc_key},
+    }
+    if "frame" in display_in:
+        display_out["frame"] = display_in["frame"]
+    if "show_toast" in display_in:
+        display_out["show_toast"] = bool(display_in["show_toast"])
+    if "announce_to_chat" in display_in:
+        display_out["announce_to_chat"] = bool(display_in["announce_to_chat"])
+    if "hidden" in display_in:
+        display_out["hidden"] = bool(display_in["hidden"])
+    if "background" in display_in:
+        display_out["background"] = "minecraft:gui/advancements/backgrounds/stone"
+
+    out: dict[str, Any] = {"display": display_out, "criteria": criteria_out}
+    if "parent" in obj and isinstance(obj["parent"], str):
+        p = obj["parent"]
+        if p.split(":", 1)[0] in ("aeronautics", "offroad", "simulated", "minecraft"):
+            out["parent"] = p
+    if "requirements" in obj and isinstance(obj["requirements"], list):
+        out["requirements"] = obj["requirements"]
+    return out
+
+
 def main() -> None:
     if not JAR_PATH.exists():
         raise FileNotFoundError(f"Source jar not found: {JAR_PATH}")
@@ -578,11 +747,13 @@ def main() -> None:
     for ns, items in EXTRA_ITEMS.items():
         for it in items:
             valid_mod_ids.add(f"{ns}:{it}")
+    upstream_drops = discover_block_drops_from_jar(JAR_PATH, valid_mod_ids)
 
     total_blocks = 0
     total_items = 0
     total_loot = 0
     total_textures = 0
+    total_advancements = 0
 
     for ns in ("aeronautics", "offroad", "simulated"):
         lang: dict[str, str] = {}
@@ -618,8 +789,9 @@ def main() -> None:
                     {"model": {"type": "minecraft:model", "model": f"{ns}:item/{b}"}},
                 )
 
-            # 26.4.1 block loot table
+            # 26.4.1 block loot table (honoring exact upstream primary drop)
             if (ns, b) not in NO_SELF_DROP_BLOCKS:
+                drop_id = upstream_drops.get((ns, b), f"{ns}:{b}")
                 write_json(
                     MOD_DIR / "data" / ns / "loot_table" / "blocks" / f"{b}.json",
                     {
@@ -628,7 +800,7 @@ def main() -> None:
                             {
                                 "rolls": 1,
                                 "condition": {"type": "minecraft:survives_explosion"},
-                                "entries": [{"type": "minecraft:item", "name": f"{ns}:{b}"}],
+                                "entries": [{"type": "minecraft:item", "name": drop_id}],
                             }
                         ],
                         "random_sequence": f"{ns}:blocks/{b}",
@@ -657,6 +829,26 @@ def main() -> None:
             )
             lang[f"item.{ns}.{it}"] = human_name(it)
 
+        # 2b. Convert MIT-licensed non-recipe advancements (26.4.1 schema) with clean-room lang
+        with zipfile.ZipFile(JAR_PATH) as outer:
+            for jn in sorted(n for n in outer.namelist() if n.endswith(".jar")):
+                jns = "aeronautics" if "aeronautics" in jn else ("offroad" if "offroad" in jn else "simulated")
+                if jns != ns:
+                    continue
+                with zipfile.ZipFile(io.BytesIO(outer.read(jn))) as inner:
+                    for n in sorted(inner.namelist()):
+                        if not (n.startswith(f"data/{ns}/advancement/") and n.endswith(".json") and "/recipes/" not in n):
+                            continue
+                        try:
+                            obj = json.loads(inner.read(n).decode("utf-8"))
+                        except Exception:
+                            continue
+                        stem = Path(n).stem
+                        adv = convert_advancement_26(ns, stem, obj, valid_mod_ids, lang)
+                        if adv is not None:
+                            write_json(MOD_DIR / "data" / ns / "advancement" / f"{stem}.json", adv)
+                            total_advancements += 1
+
         write_json(MOD_DIR / "assets" / ns / "lang" / "en_us.json", lang)
 
     # 3. Convert MIT-licensed vanilla-clean crafting recipes (26.4.1 format)
@@ -682,14 +874,35 @@ def main() -> None:
                     write_json(MOD_DIR / "data" / ns / "recipe" / rel, conv)
                     recipes_kept += 1
 
-    # 4. Write clean MIT-licensed tag files (stripped of absent external mod ids)
+    # 4. Write clean MIT-licensed tag files (stripped of absent external mod ids; standard c:* inlined)
+    #    Also merge all data/minecraft/tags/* across the three nested jars (skipping world_preset).
     tags_kept = 0
+    mc_tags: dict[str, set[str]] = {}
     with zipfile.ZipFile(JAR_PATH) as outer:
         for jn in sorted(n for n in outer.namelist() if n.endswith(".jar")):
             ns = "aeronautics" if "aeronautics" in jn else ("offroad" if "offroad" in jn else "simulated")
             with zipfile.ZipFile(io.BytesIO(outer.read(jn))) as inner:
                 for n in sorted(inner.namelist()):
-                    if not (n.startswith(f"data/{ns}/tags/") and n.endswith(".json")):
+                    if not n.endswith(".json"):
+                        continue
+                    if n.startswith("data/minecraft/tags/"):
+                        if "/tags/worldgen/" in n:
+                            continue
+                        try:
+                            obj = json.loads(inner.read(n).decode("utf-8"))
+                        except Exception:
+                            continue
+                        rel = n.split("data/minecraft/tags/", 1)[1]
+                        bucket = mc_tags.setdefault(rel, set())
+                        for entry in obj.get("values", []):
+                            eid = entry if isinstance(entry, str) else (entry.get("id", "") if isinstance(entry, dict) else "")
+                            if not eid:
+                                continue
+                            clean = eid.lstrip("#")
+                            if clean.split(":", 1)[0] in ("minecraft", "aeronautics", "offroad", "simulated") or clean in valid_mod_ids:
+                                bucket.add(eid)
+                        continue
+                    if not n.startswith(f"data/{ns}/tags/"):
                         continue
                     if "/tags/entity_type/" in n or "/tags/map_decoration_type/" in n:
                         continue
@@ -697,22 +910,30 @@ def main() -> None:
                         obj = json.loads(inner.read(n).decode("utf-8"))
                     except Exception:
                         continue
-                    vals = []
+                    vals: list[str] = []
                     for entry in obj.get("values", []):
                         eid = entry if isinstance(entry, str) else (entry.get("id", "") if isinstance(entry, dict) else "")
                         if not eid:
                             continue
                         clean = eid.lstrip("#")
-                        if clean.split(":", 1)[0] in ("minecraft", ns) or clean in valid_mod_ids:
+                        if eid.startswith("#") and clean in COMMON_TAG_INLINE:
+                            vals.append(COMMON_TAG_INLINE[clean])
+                        elif clean.split(":", 1)[0] in ("minecraft", ns) or clean in valid_mod_ids:
                             vals.append(eid)
-                    if vals:
+                    deduped = list(dict.fromkeys(vals))
+                    if deduped:
                         rel = n.split(f"data/{ns}/tags/", 1)[1]
-                        write_json(MOD_DIR / "data" / ns / "tags" / rel, {"replace": False, "values": vals})
+                        write_json(MOD_DIR / "data" / ns / "tags" / rel, {"replace": False, "values": deduped})
                         tags_kept += 1
+
+    for rel, vals in sorted(mc_tags.items()):
+        if vals:
+            write_json(MOD_DIR / "data" / "minecraft" / "tags" / rel, {"replace": False, "values": sorted(vals)})
+            tags_kept += 1
 
     print(
         f"[ARR_USE_JAR clean-room] blocks={total_blocks} items={total_items} "
-        f"textures={total_textures} loot_tables={total_loot} "
+        f"textures={total_textures} loot_tables={total_loot} advancements={total_advancements} "
         f"recipes_kept={recipes_kept} recipes_skipped={recipes_skipped} tags={tags_kept}"
     )
 

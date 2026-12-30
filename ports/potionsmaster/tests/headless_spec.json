@@ -22,7 +22,47 @@
     },
     {
       "action": "command",
+      "cmd": "potionsmaster info netherite"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#FFA500"
+    },
+    {
+      "action": "command",
+      "cmd": "potionsmaster info nonexistent_ore"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown PotionsMaster ore"
+    },
+    {
+      "action": "command",
       "cmd": "give @s potionsmaster:diamond_oresight_powder 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s potionsmaster:calcinated_diamond_oresight_powder 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s potionsmaster:pestle 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s potionsmaster:ender_powder 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s potionsmaster:bezoar 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s potionsmaster:gallbladder 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s potionsmaster:activated_charcoal 1"
     },
     {
       "action": "command",
@@ -30,7 +70,19 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 potionsmaster:tile_mortar"
+      "cmd": "give @s minecraft:potion[minecraft:potion_contents={potion:\"potionsmaster:diamond_sight_potion\"}] 1"
+    },
+    {
+      "action": "command",
+      "cmd": "tp @s 0 101 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 potionsmaster:tile_mortar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 minecraft:diamond_ore"
     },
     {
       "action": "command",
@@ -42,12 +94,22 @@
     },
     {
       "action": "assert_message",
-      "contains": "Diamond ore block"
+      "contains": "Found 1 Diamond ore block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:air destroy"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 minecraft:air"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*potionsmaster",
     "panicked at.*potionsmaster",
-    "refused.*potionsmaster"
+    "refused.*potionsmaster",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

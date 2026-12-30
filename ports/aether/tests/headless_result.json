@@ -1,6 +1,6 @@
 {
   "mod_id": "aether",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8c141e13f40f/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -13,95 +13,310 @@
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Teleported Player93151 to 10.500000, 100.000000, 10.500000\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "1:command",
       "ok": true,
-      "detail": "needle='blocks=131' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+      "detail": "{\"chat\":[\"Successfully filled 625 block(s)\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Aether] eternal_day=false\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "3:command",
       "ok": true,
-      "detail": "needle='eternal_day=false' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] eternal_day=false', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Aether] Set time to 13000 (night)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='13000' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] Set time to 13000 (night)', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+      "detail": "needle='blocks=131 items=165' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Aether] Added 500, daytime=13502\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Aether] eternal_day=false\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='1350' matched=True seen=['[Aether] Added 500, daytime=13502', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+      "detail": "needle='eternal_day=false' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Aether] Sun Altar whitelist enabled.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Aether] Set time to 13000 (night)\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='whitelist enabled' matched=True seen=['[Aether] Sun Altar whitelist enabled.', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+      "detail": "needle='Set time to 13000' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Aether] Added aether:tester to Sun Altar whitelist.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Aether] Added 500, daytime=13502\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='aether:tester' matched=True seen=['[Aether] Sun Altar whitelist enabled.', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+      "detail": "needle='Added 500, daytime=1350' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Aether] enchanting=10 freezing=12 incubation=3 repair_rules=97+\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Aether] eternal_day=true\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='enchanting=10' matched=True seen=['[Aether] Sun Altar whitelist enabled.', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+      "detail": "needle='[Aether] eternal_day=true' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [block.aether.holystone] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Aether] Sun Altar whitelist disabled.\"],\"ok\":true}"
     },
     {
       "step": "15:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [item.aether.ambrosium_shard] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Aether] Sun Altar whitelist enabled.\"],\"ok\":true}"
     },
     {
-      "step": "16:command",
+      "step": "16:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [block.aether.blue_aercloud] to Player93151\"],\"ok\":true}"
+      "detail": "needle='whitelist enabled' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
     },
     {
       "step": "17:command",
       "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Added aether:tester to Sun Altar whitelist.\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Added aether:tester' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Sun Altar whitelist: aether:tester\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Sun Altar whitelist: aether:tester' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Removed aether:tester from Sun Altar whitelist.\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Removed aether:tester' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Sun Altar whitelist disabled.\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] enchanting=10 freezing=12 incubation=3 repair_rules=97+\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='enchanting=10 freezing=12 incubation=3' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', 'No items were found on player Player93151', 'No blocks were filled', 'Successfully filled 625 block(s)', 'Teleported Player93151 to 10.500000, 100.000000, 10.500000']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 20, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"aether:altar\",\"loaded\":true,\"pos\":[6,100,4],\"state\":\"aether:altar\"}"
+    },
+    {
+      "step": "44:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"aether:aerogel_stairs\",\"loaded\":true,\"pos\":[14,100,4],\"state\":\"aether:aerogel_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "45:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"aether:aerogel_wall\",\"loaded\":true,\"pos\":[16,100,4],\"state\":\"aether:aerogel_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]\"}"
+    },
+    {
+      "step": "46:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"aether:pillar_top\",\"loaded\":true,\"pos\":[18,100,4],\"state\":\"aether:pillar_top[axis=y]\"}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.aether.holystone] from loot table aether:blocks/holystone\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "aether:holystone count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aether"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [item.aether.ambrosium_shard] from loot table aether:blocks/ambrosium_ore\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_inventory",
+      "ok": true,
+      "detail": "aether:ambrosium_shard count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aether"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.aether.skyroot_slab] from loot table aether:blocks/skyroot_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_inventory",
+      "ok": true,
+      "detail": "aether:skyroot_slab count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aether"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.aether.diamond_gloves] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [item.aether.life_shard] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "55:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [item.aether.blue_berry] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Set life_shards=2/10 max_health=24\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_message",
+      "ok": true,
+      "detail": "needle='life_shards=2/10' matched=True seen=['Changed the block at 20, 100, 4', 'Changed the block at 18, 100, 4', 'Changed the block at 16, 100, 4', 'Changed the block at 14, 100, 4', 'Changed the block at 12, 100, 4']"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Set life_shards=0/10 max_health=20\"],\"ok\":true}"
+    },
+    {
+      "step": "59:assert_message",
+      "ok": true,
+      "detail": "needle='life_shards=0/10' matched=True seen=['Changed the block at 4, 100, 6', 'Changed the block at 20, 100, 4', 'Changed the block at 18, 100, 4', 'Changed the block at 16, 100, 4', 'Changed the block at 14, 100, 4']"
+    },
+    {
+      "step": "60:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 17 block(s)\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.54s\nload pack tables: 0.65s\nload items: 0.85s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.9s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-aether-1052808-48017.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 150.757414ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 206.579548ms\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.78
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/f0410a874d6b1155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block models incomplete (assets/aether/models/block/unstable_obsidian_0.json); using the missing model\nHorizon: missing block model aether:block/unstable_obsidian_0: assets/aether/models/block/unstable_obsidian_0.json\nHorizon: missing block model aether:block/treasure_chest: assets/aether/models/block/treasure_chest.json\nHorizon: missing block model aether:block/sentry_stone: assets/aether/models/block/sentry_stone.json\nHorizon: missing block model aether:block/pillar_top_horizontal: assets/aether/models/block/pillar_top_horizontal.json\nHorizon: missing block model aether:block/pillar_top: assets/aether/models/block/pillar_top.json\nHorizon: missing block model aether:block/light_hellfire_stone: assets/aether/models/block/light_hellfire_stone.json\nHorizon: missing block model aether:block/light_angelic_stone: assets/aether/models/block/light_angelic_stone.json\nHorizon: missing block model aether:block/hellfire_stone: assets/aether/models/block/hellfire_stone.json\nHorizon: missing block model aether:block/chest_mimic: assets/aether/models/block/chest_mimic.json\nHorizon: missing block model aether:block/carved_stone: assets/aether/models/block/carved_stone.json\nHorizon: missing block model aether:block/berry_bush_stem: assets/aether/models/block/berry_bush_stem.json\nHorizon: missing block model aether:block/angelic_stone: assets/aether/models/block/angelic_stone.json\nHorizon: using the missing texture for aether:block/construction/aerogel: assets/aether/textures/block/construction/aerogel.png\nHorizon: block sprites: 1324 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.39s\nload pack tables: 2.49s\nload items: 2.64s\nHorizon: resources loaded in 2.7s; 41982 block states, 1946 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-aether-605392-95383.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=eae085 features=af5b35 packs=b578bb resources=82c34b defaults=f7a08c recipes=9537c7\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 695.915644ms\nHorizon: live features ready in 756.21598ms\nHorizon: network recipes key: mods=a9a939 features=29aa8b packs=cc379a resources=b5affe defaults=4b6ef5 recipes=d4d269\nHorizon: the network recipes are built (337 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 9.01
 }

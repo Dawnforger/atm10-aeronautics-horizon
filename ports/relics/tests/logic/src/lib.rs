@@ -251,4 +251,55 @@ mod tests {
         assert_eq!(CommandAction::Add.apply_u32(8, 5, 10), 10);
         assert_eq!(CommandAction::Remove.apply_u32(3, 10, 10), 0);
     }
+
+    #[test]
+    fn maximize_and_minimize_roundtrip() {
+        let spec = find_relic("midnight_mantle").unwrap();
+        let mut st = RelicState::new_rolled(spec, 11);
+        st.maximize(spec);
+        assert_eq!(st.level, spec.max_level());
+        assert_eq!(st.points, 0);
+        assert_eq!(st.quality(), MAX_QUALITY);
+        for ab in spec.abilities {
+            assert_eq!(st.abilities[ab.name].level, ab.max_level);
+        }
+        st.minimize(spec);
+        assert_eq!(st.level, 0);
+        assert_eq!(st.experience, 0);
+        assert_eq!(st.points, 0);
+        for ab in spec.abilities {
+            assert_eq!(st.abilities[ab.name].level, 0);
+        }
+    }
+
+    #[test]
+    fn new_mechanics_math_bounds() {
+        assert!(!is_night_time(0));
+        assert!(!is_night_time(6000));
+        assert!(is_night_time(13000));
+        assert!(is_night_time(18000));
+        assert!(!is_night_time(23500));
+        assert!(is_night_time(24000 + 15000));
+
+        assert!((relic_fall_multiplier(0.0, 1.0) - 1.0).abs() < 1e-5);
+        assert!(relic_fall_multiplier(1.0, 1.0) < 0.5);
+        assert!(relic_fall_multiplier(1.0, 0.25) < relic_fall_multiplier(1.0, 1.0));
+        assert!(relic_fall_multiplier(100.0, 0.01) >= 0.0);
+
+        approx(outgoing_damage_multiplier(0.0, 0.0, 0.0) as f64, 1.0, 1e-5);
+        assert!(outgoing_damage_multiplier(0.1, 0.1, 1.0) > 1.4);
+        assert!(outgoing_damage_multiplier(10.0, 10.0, 10.0) <= 2.5001);
+
+        assert_eq!(experience_dispersion_share(0, 0.5), 0);
+        assert_eq!(experience_dispersion_share(100, 0.25), 25);
+        assert_eq!(experience_dispersion_share(100, 0.0), 0);
+
+        assert!(chorus_blink_height(0.0) >= 2.5);
+        assert!(chorus_blink_height(100.0) <= 5.5);
+
+        assert!(!glitchy_dodge_triggers(0.0, 0.0));
+        assert!(glitchy_dodge_triggers(0.25, 0.1));
+        assert!(!glitchy_dodge_triggers(0.25, 0.3));
+        assert!(!glitchy_dodge_triggers(1.0, 0.6)); // clamped to 0.5
+    }
 }

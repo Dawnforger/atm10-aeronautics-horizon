@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:soul_treat"
+        "recipes": "modularbees:soul_treat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

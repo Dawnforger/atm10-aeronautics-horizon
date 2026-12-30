@@ -281,4 +281,140 @@ mod tests {
         cache.clear();
         assert!(cache.is_empty());
     }
+
+    #[test]
+    fn command_usages_no_prefix_shadowing_and_permissions() {
+        let mut seen = Vec::new();
+        for &(usage, level) in COMMAND_USAGES {
+            assert!(usage.starts_with("ftbfiltersystem "), "bad root: {usage}");
+            let tokens: Vec<&str> = usage.split_whitespace().collect();
+            let literals: Vec<&str> = tokens
+                .iter()
+                .copied()
+                .take_while(|t| !t.starts_with('<'))
+                .collect();
+            // Ensure no previously registered literal sequence is a strict prefix of this one
+            for prev in &seen {
+                let prev_lits: &Vec<&str> = prev;
+                assert!(
+                    !(prev_lits.len() < literals.len() && literals.starts_with(prev_lits)),
+                    "prefix {prev_lits:?} shadows {literals:?}"
+                );
+            }
+            seen.push(literals.clone());
+            match literals.as_slice() {
+                ["ftbfiltersystem", "dump_components", ..]
+                | ["ftbfiltersystem", "cache", "clear"] => assert_eq!(level, 2, "{usage}"),
+                _ => assert_eq!(level, 0, "{usage}"),
+            }
+        }
+    }
+
+    #[test]
+    fn component_key_normalization_and_validation() {
+        let mut sword = SimpleItem::new("minecraft:diamond_sword", 1);
+        sword
+            .patch
+            .insert("minecraft:damage".into(), SnbtValue::Int(7));
+
+        // Shorthand key normalizes to minecraft:damage in both fuzzy and strict modes
+        let f_fuzzy = parse_filter("component(fuzzy:{damage:7})").unwrap();
+        assert!(f_fuzzy.matches(&sword));
+        assert_eq!(
+            format_filter(&f_fuzzy),
+            "component(fuzzy:{\"minecraft:damage\":7})"
+        );
+
+        let f_strict = parse_filter("component(strict:{damage:7})").unwrap();
+        assert!(f_strict.matches(&sword));
+        assert_eq!(
+            format_filter(&f_strict),
+            "component(strict:{\"minecraft:damage\":7})"
+        );
+
+        // Invalid resource location component key rejected (matches upstream DataComponentMap.CODEC)
+        assert!(parse_filter("component({'bad::key':1})").is_err());
+        assert!(parse_filter("component({'UPPER':1})").is_err());
+        // Bare unclosed/trailing SNBT rejected
+        assert!(parse_filter("component({damage:7}extra)").is_err());
+    }
+
+    #[test]
+    fn snbt_typed_arrays_negatives_and_float_edge_cases() {
+        let mut item = SimpleItem::new("minecraft:paper", 1);
+        item.patch.insert(
+            "minecraft:custom_data".into(),
+            SnbtValue::Compound(BTreeMap::from([
+                ("b".into(), SnbtValue::Byte(-5)),
+                ("s".into(), SnbtValue::Short(-120)),
+                ("l".into(), SnbtValue::Long(9_000_000_000)),
+                ("f".into(), SnbtValue::Float(0.0)),
+                ("d".into(), SnbtValue::Double(2.5)),
+                ("ba".into(), SnbtValue::ByteArray(vec![1, -2])),
+                ("ia".into(), SnbtValue::IntArray(vec![10, 20])),
+                ("la".into(), SnbtValue::LongArray(vec![100, -200])),
+                ("list".into(), SnbtValue::List(vec![SnbtValue::Int(1), SnbtValue::String("ok".into())])),
+            ])),
+        );
+
+        let expr = "component(fuzzy:{custom_data:{b:-5b,s:-120s,l:9000000000L,f:-0.0f,d:2.5d,ba:[B;1b,-2b],ia:[I;10,20],la:[L;100L,-200L],list:[1,\"ok\"]}})";
+        assert!(parse_filter(expr).unwrap().matches(&item));
+
+        // Mismatched typed array element rejected
+        assert!(parse_filter("component({custom_data:{ba:[B;1,2]}})").is_err());
+        assert!(parse_filter("component({custom_data:{ia:[I;1b]}})").is_err());
+        assert!(parse_filter("component({custom_data:{la:[L;1]}})").is_err());
+
+        // Empty compound and empty typed arrays parse cleanly
+        let empty = parse_snbt_compound("a:[B;],b:[I;],c:[L;],d:{},e:[]").unwrap();
+        assert_eq!(empty.len(), 5);
+        assert!(SnbtValue::Float(f32::NAN).nbt_eq(&SnbtValue::Float(f32::NAN)));
+    }
+
+    #[test]
+    fn compound_empty_and_edge_cases() {
+        let log = oak_log(4);
+        assert!(parse_filter("and()").unwrap().matches(&log));
+        assert!(!parse_filter("or()").unwrap().matches(&log));
+        assert!(!parse_filter("only_one()").unwrap().matches(&log));
+        assert!(parse_filter("").unwrap().matches(&log));
+
+        // Over-damaged item clamps remaining durability to 0 (no underflow)
+        let broken = diamond_sword(9999);
+        assert!(parse_filter("durability(=0)").unwrap().matches(&broken));
+        assert!(parse_filter("durability(=0%)").unwrap().matches(&broken));
+
+        // Expression custom name may contain '/' (upstream split("/", 2))
+        let expr = parse_filter("expression(item(oak_log)/Wood/Log)").unwrap();
+        let dump = format_dump_lines(&expr);
+        assert_eq!(dump[1], "┣ Expression Wood/Log");
+
+        // Block dump line has no trailing whitespace
+        let block_dump = format_dump_lines(&parse_filter("block()").unwrap());
+        assert_eq!(block_dump, vec!["Root", "┣ Block"]);
+
+        // Custom filter drops segments after second '/' (upstream split("/"))
+        let custom = parse_filter("custom(mymod:evt/extra/ignored)").unwrap();
+        assert_eq!(format_filter(&custom), "custom(mymod:evt/extra)");
+
+        // '#' prefix is rejected in item_tag (upstream ResourceLocation.tryParse)
+        assert!(parse_filter("item_tag(#minecraft:logs)").is_err());
+        // Empty mod string parses and never matches normalized item
+        assert!(!parse_filter("mod()").unwrap().matches(&log));
+    }
+
+    #[test]
+    fn cache_evicts_oldest_and_keeps_negative_entries() {
+        let mut cache = FilterCache::new(2);
+        assert!(cache.get_or_parse("bad(").is_err());
+        assert!(cache.get_or_parse("item(stone)").is_ok());
+        assert_eq!(cache.len(), 2);
+        // Touch bad( so item(stone) becomes LRU
+        assert!(cache.get_or_parse("bad(").is_err());
+        assert!(cache.get_or_parse("item(dirt)").is_ok());
+        assert_eq!(cache.len(), 2);
+        // bad( is still cached as negative
+        let err = cache.get_or_parse("bad(").unwrap_err();
+        assert!(err.to_string().contains("cached"));
+    }
 }

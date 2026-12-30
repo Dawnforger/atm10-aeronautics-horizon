@@ -1,0 +1,20 @@
+{
+  "port_id": "almostunified",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Horizon 0342a42 hook to rewrite or remove another data pack's recipe JSON in-place (RecipeManagerMixin, RecipeTransformer, and 11 mod-specific compat recipe unifiers); outputs are unified dynamically via crafting_recipe_choice, prepare_item_craft_result, and prepare_block_craft instead.",
+    "No Horizon 0342a42 TagLoader mutation hook to strip non-target tag members or apply computed tag inheritance after tags bind (custom_tags are injected via data_pack_files; TagInheritancePolicy direction matches upstream and is unit-tested in rules.rs).",
+    "No Horizon 0342a42 hook to mutate ConfiguredFeature/PlacedFeature ore targets at load time (WorldGenUnifier, OreConfigurationAccessor, ServerLifecycleHooksMixin, data/almostunified/neoforge/biome_modifier/worldgen.json).",
+    "No recipe-viewer API (JEI/EMI/REI) in Horizon 0342a42 for recipe_viewer_hiding / emi_strict_hiding (F3+H advanced item_tooltip lines are wired instead).",
+    "No isValidRepairItem hook in Horizon 0342a42 for arbitrary vanilla/mod armor and tools (ArmorItemMixin / TieredItemMixin).",
+    "No KubeJS runtime/bindings in Horizon 0342a42 (kubejs.bindings.txt).",
+    "WorldStripper cannot check Java instanceof DropExperienceBlock; protects ores via c:ores* block tags (matching upstream prefix check) plus ore-id heuristic.",
+    "Horizon 0342a42 cargo-horizon-mod check quirk: staging strips horizon-mod-api from [dependencies] but not [dev-dependencies], so SDK/FakeHost tests live in tests/sdk/ instead of mod/Cargo.toml."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 13/13 headless steps pass (log_errors=[]), covering help, status (tags=29 entries=36 priorities=10), lookup minecraft:iron_ingot, tag #c:ingots/iron, duplicates (scanned=2107 live vanilla recipes), and reload. 23/23 logic + 8/8 FakeHost SDK tests. JsonCompare.compareShaped, TagInheritancePolicy direction, nested emi_strict_hiding, duplicates.json ignored_fields/handle_implicit_counts, WorldStripper c:ores prefix + 0..128 validation, and 4 live hooks (prepare_item_craft_result, prepare_block_craft, container_loot_filled, F3+H item_tooltip) verified. texture_audit ok=True (0 declared blocks, 0 assets, 0 data, arr=0); visual check n/a (0 declared blocks). Honest parity 72% reflects Horizon 0342a42 limits (no RecipeManager/TagLoader/worldgen mutation, JEI/EMI/REI, KubeJS, repair mixin)."
+}

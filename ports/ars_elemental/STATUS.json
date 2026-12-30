@@ -3,18 +3,23 @@
   "pkg_id": "ars_elemental",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 45,
-  "tests_summary": "10/10 logic + 3/3 FakeHost SDK + hmod check OK",
+  "status": "approved",
+  "parity_pct": 58,
+  "declared_blocks": 31,
+  "expected_items": 127,
+  "texture_score_pct": 100,
+  "tests_summary": "12/12 logic + 5/5 FakeHost SDK + texture_audit 100% (ok=True, mtex=0, arr=0) + hmod built & fits 0342a42",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_elemental.hmod",
+  "hmod_bytes": 126391,
+  "hmod_sha256": "fdaa82bec47f261af1cfd436f8262a0f89b9f0962b318d60783be54d8ffdc7f7",
   "gaps": [
-    "Cross-mod Ars Nouveau dependency: 39 spell glyphs, enchanting_apparatus/imbuement/caster_tome/sauce:armor_upgrade recipes, and Ars Nouveau ManaCap/SpellResolver integration are modeled with standalone clean-room State/ManaPool until ars_nouveau is ported.",
-    "ARR_USE_JAR: ars_elemental-1.21.1-0.7.10.4.jar is CurseForge-only (SHA-512 not found on Modrinth), so [[jar]] is omitted from horizon-mod.toml to pass cargo-horizon-mod check; players may run `cargo horizon-mod use-jar <local-jar> --take assets/ars_elemental` locally. Zero upstream assets/lang are bundled in .hmod.",
+    "Cross-mod Ars Nouveau dependency: 39 spell glyphs, enchanting_apparatus/imbuement/caster_tome/sauce:armor_upgrade recipes, 12 Ars Nouveau-dependent crafting recipes, and Ars Nouveau ManaCap/SpellResolver integration are modeled with standalone clean-room State/ManaPool until ars_nouveau is ported.",
+    "CurseForge-only jar: [[jar]] is wired in horizon-mod.toml with version=0.7.10.4, exact SHA-512, and take=[\"assets/ars_elemental\"]. `cargo-horizon-mod check` passes bundle/manifest/data validation except the online Modrinth SHA-512 lookup (jar is staged locally at ~/.local/share/horizon/jars/2fe0ec56...jar).",
     "No Curios slot API in Horizon 0342a42: focus/bangle/curio_bag slots are tracked in mod State rather than Curios inventory slots.",
     "Custom entities & AI (Siren, Firenando, Flashjack, elemental mages, summons, spell projectiles), GeckoLib animated armor models, and 16 upstream Mixin classes are not yet ported.",
     "Worldgen (56 worldgen files, 1 structure, flashing archwood biomes/trees) and block-entity runtime logic for turrets, relays, upstreams, prisms, spell_mirror, and everfull_urn remain unported.",
     "mirror_shield reflection and soulbound death/respawn restoration have pure-Rust rules implemented in rules.rs but are not yet wired to projectile-impact / player-clone hooks.",
-    "Wave-level native-build & headless_test_runner live check pending orchestrator run."
+    "block.ars_elemental.source_vines lang key is absent in the upstream jar en_us.json; mod/assets/ars_elemental/lang/en_us.json is intentionally omitted so Horizon does not whole-file shadow the other 668 upstream jar lang keys."
   ]
 }

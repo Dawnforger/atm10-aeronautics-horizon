@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "polyeng ready"
+      "contains": "polyeng ready (ae2=false, ae2wtlib=false, polymorph=false, selected=none, conflicts=0, mode=crafting)"
     },
     {
       "action": "command",
@@ -22,11 +22,51 @@
     },
     {
       "action": "command",
-      "cmd": "polyeng mode processing"
+      "cmd": "polyeng select minecraft:oak_planks"
     },
     {
       "action": "assert_message",
-      "contains": "polyeng: pattern mode set to processing"
+      "contains": "polyeng: already selected minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "selected=minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng mode bogus"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: unknown mode"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng mode stonecutting"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: pattern mode set to stonecutting"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mode=stonecutting"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng mode crafting"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: pattern mode set to crafting"
     },
     {
       "action": "command",
@@ -38,11 +78,43 @@
     },
     {
       "action": "command",
+      "cmd": "polyeng pick 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: no conflicting recipe at that index"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng pick -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: index must be >= 0"
+    },
+    {
+      "action": "command",
       "cmd": "polyeng clear"
     },
     {
       "action": "assert_message",
       "contains": "polyeng: cleared selection"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: no active selection to clear"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "selected=none"
     }
   ],
   "forbidden_log_patterns": [

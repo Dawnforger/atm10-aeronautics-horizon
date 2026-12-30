@@ -1,0 +1,16 @@
+{
+  "port_id": "moogs_end_structures",
+  "verdict": "APPROVED",
+  "parity_pct": 98,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "data/mes/moogs_structures/replace_vanilla.json (moogs_structures Java config UI metadata) not used by Horizon",
+    "moogs_structures runtime config toggles (e.g. per-structure disable UI) are not ported in this content-only pack",
+    "Upstream jar declares LGPL-3.0-only in fabric.mod.json / neoforge.mods.toml, while port strictly enforces assigned ARR_USE_JAR policy via [[jar]] external layer (zero assets or .nbt copied into .hmod)",
+    "headless_test_runner.py uses --test-terrain (no End dimension locator), so live headless verification checks 7 /place template across 1_21_0/1_21_5/1_21_9 plus all 9/9 /loot give tables; prior non---test-terrain seed-42 check covered End /locate (25/25) and /place structure (4/4)"
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (5732c98bf3d1...fee96) and entry counts; dist/moogs_end_structures.hmod (47,256 B, 111 entries, 0 .nbt, 0 assets) strictly obeys ARR_USE_JAR with clean namespaces=[mes]. texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks, lang from jar:assets/mes/lang/en_us.json). wave_verify.py passed 33/33 steps (6.94s, 0 log errors): all 7 templates loaded cleanly and all 9/9 loot tables dropped items (1-8 items each, no skipped shorthand-rolls tables). visual: n/a (0 declared blocks)."
+}

@@ -9,35 +9,32 @@
           "name": "productivetrees:red_delicious_apple_leaves"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     },
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "productivetrees:red_delicious_apple_fruit",
+        "state": {
+          "age": "7"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:apple",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 2
-            }
-          ]
+          "name": "minecraft:apple"
         }
       ],
-      "conditions": [
+      "modifier": [
         {
-          "condition": "minecraft:match_block",
-          "block": "productivetrees:red_delicious_apple_fruit",
-          "properties": {
-            "age": "7"
-          }
+          "type": "minecraft:set_count",
+          "count": 2
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/red_delicious_apple_fruit"
 }

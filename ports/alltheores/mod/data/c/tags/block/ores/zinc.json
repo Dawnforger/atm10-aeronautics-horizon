@@ -1,24 +1,9 @@
 {
   "values": [
-    {
-      "id": "alltheores:deepslate_zinc_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_zinc_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_zinc_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_zinc_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:zinc_ore",
-      "required": false
-    }
+    "alltheores:deepslate_zinc_ore",
+    "alltheores:end_zinc_ore",
+    "alltheores:nether_zinc_ore",
+    "alltheores:other_zinc_ore",
+    "alltheores:zinc_ore"
   ]
 }

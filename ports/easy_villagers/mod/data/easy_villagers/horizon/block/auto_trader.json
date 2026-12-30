@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:glass",
+  "template": "minecraft:white_glazed_terracotta",
   "item": true,
   "properties": {
     "hardness": 2.5,

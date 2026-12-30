@@ -6,7 +6,10 @@
 mod game;
 pub mod rules;
 
-use game::{ActiveBreak, block_id_at, find_matching_blocks, find_mature_crops, harvest_single_crop, main_hand_stack, resolve_hit_face, tell};
+use game::{
+    ActiveBreak, block_id_at, find_mature_crops, find_matching_blocks, harvest_single_crop,
+    main_hand_stack, off_hand_stack, resolve_hit_face, swing_hand, tell,
+};
 use mod_api::*;
 use rules::{ClientConfig, Face, PlayerUltimineState, Pos3, ServerConfig, ShapeKind};
 use std::collections::BTreeMap;
@@ -212,21 +215,34 @@ impl Ftbultimine {
                     shape.slug()
                 ))
             }
-            "config" => {
+            "config" | "serverconfig" => {
                 let cfg = self.current_config();
                 Some(format!(
-                    "FTB Ultimine config: max_blocks={}, exhaustion={:.1}, xp={:.1}, cooldown={}t, require_tool={}, prevent_break={}, axe={}, shovel={}, hoe={}, harvest={}, single_crop={}",
+                    "FTB Ultimine config: max_blocks={}, exhaustion={:.1}, xp={:.1}, cooldown={}t, require_tool={}, require_valid_tool={}, prevent_break={}, cancel_on_fail={}, axe={}, shovel={}, hoe={}, harvest={}, single_crop={}",
                     cfg.max_blocks,
                     cfg.exhaustion_per_block,
                     cfg.experience_per_block,
                     cfg.ultimine_cooldown,
                     cfg.require_tool,
+                    cfg.require_valid_tool_for_block,
                     cfg.prevent_tool_break,
+                    cfg.cancel_on_block_break_fail,
                     cfg.right_click_axe,
                     cfg.right_click_shovel,
                     cfg.right_click_hoe,
                     cfg.right_click_harvesting,
                     cfg.single_crop_harvesting
+                ))
+            }
+            "clientconfig" => {
+                let cc = self.client_config.lock().unwrap().clone();
+                Some(format!(
+                    "FTB Ultimine client config: render_outline={}, overlay_enabled={}, overlay=({},{}), max_outline_blocks={}",
+                    cc.render_outline,
+                    cc.overlay_enabled,
+                    cc.overlay_x,
+                    cc.overlay_y,
+                    cc.max_outline_blocks
                 ))
             }
             "set_max_blocks" => {
@@ -250,7 +266,7 @@ impl Ftbultimine {
                 }
             }
             _ => Some(
-                "Usage: /ftbultimine <status|toggle|shape <id>|next|prev|config|set_max_blocks <count>>"
+                "Usage: /ftbultimine <status|toggle|shape <id>|next|prev|config|serverconfig|clientconfig|set_max_blocks <count>>"
                     .to_owned(),
             ),
         }
@@ -395,6 +411,8 @@ impl Hooks for Ftbultimine {
         event.commands.push(Command::new("ftbultimine next"));
         event.commands.push(Command::new("ftbultimine prev"));
         event.commands.push(Command::new("ftbultimine config"));
+        event.commands.push(Command::new("ftbultimine serverconfig"));
+        event.commands.push(Command::new("ftbultimine clientconfig"));
         event.commands.push(Command::new("ftbultimine set_max_blocks <count:integer>"));
     }
 
@@ -534,13 +552,15 @@ impl Hooks for Ftbultimine {
         }
         if !is_creative
             && let Some(food) = player.food(host)
-            && rules::is_too_exhausted(false, food.level, food.saturation, food.exhaustion)
+            && !rules::can_start_with_food(false, food.level, food.saturation, food.exhaustion)
         {
             return Flow::Continue;
         }
 
         let tool = main_hand_stack(host, player);
-        if !is_creative && !game::is_allowed_tool(host, tool.as_ref(), &cfg) {
+        let off_hand = off_hand_stack(host, player);
+        let had_tool = tool.is_some();
+        if !is_creative && !game::is_allowed_tool(host, tool.as_ref(), off_hand.as_ref(), &cfg) {
             return Flow::Continue;
         }
         if !is_creative
@@ -579,9 +599,27 @@ impl Hooks for Ftbultimine {
         // Enter guarded batch break, collecting drops & XP into `active_break`.
         self.active_break.lock().unwrap().begin(uuid, &positions);
 
+        let origin_hardness = game::block_hardness(host, level, origin);
         let exhaustion = rules::exhaustion_cost_per_block(cfg.exhaustion_per_block);
         let mut broken = 0usize;
         for &pos in &positions {
+            if !is_creative && pos != origin {
+                if let (Some(oh), Some(nh)) =
+                    (origin_hardness, game::block_hardness(host, level, pos))
+                    && !rules::can_break_neighbor(false, oh, nh)
+                {
+                    continue;
+                }
+                if cfg.require_valid_tool_for_block
+                    && let Some(state) = level.block_state(host, pos)
+                    && !player
+                        .has_correct_tool_for_drops(host, state)
+                        .unwrap_or(false)
+                {
+                    continue;
+                }
+            }
+
             let ok = player.destroy_block(host, pos, false);
             if !ok {
                 if cfg.cancel_on_block_break_fail {
@@ -598,14 +636,25 @@ impl Hooks for Ftbultimine {
                 {
                     break;
                 }
-                if cfg.prevent_tool_break > 0
-                    && let Some(cur_tool) = main_hand_stack(host, player)
-                {
-                    let max_dmg = host.max_damage(cur_tool.item()).unwrap_or(0) as i32;
-                    let dmg = cur_tool.damage() as i32;
-                    if rules::should_prevent_tool_break(cfg.prevent_tool_break, dmg, max_dmg) {
-                        break;
-                    }
+                let cur_tool = main_hand_stack(host, player);
+                let (has_tool_now, damageable, dmg, max_dmg) = match cur_tool.as_ref() {
+                    Some(t) => (
+                        true,
+                        ItemResource::of(t).damageable(host),
+                        t.damage() as i32,
+                        host.max_damage(t.item()).unwrap_or(0) as i32,
+                    ),
+                    None => (false, false, 0, 0),
+                };
+                if rules::should_stop_on_tool_change(
+                    had_tool,
+                    has_tool_now,
+                    damageable,
+                    cfg.prevent_tool_break,
+                    dmg,
+                    max_dmg,
+                ) {
+                    break;
                 }
             }
         }
@@ -683,115 +732,154 @@ impl Hooks for Ftbultimine {
             return Flow::Continue;
         };
         let uuid = player.uuid();
-        let (pressed, shape) = self.update_player_state(uuid, |s| (s.pressed, s.shape));
+        let (pressed, shape, last_used_tick) =
+            self.update_player_state(uuid, |s| (s.pressed, s.shape, s.last_used_tick));
         let cfg = self.current_config();
+        let is_creative = player.is_creative(server).unwrap_or(false);
+        let now_tick = level.game_time(server).unwrap_or(0).max(0) as u64;
+        let face = Face::from_step(event.click.hit.face);
+        let hand = event.click.hand;
 
-        // 1. Crop harvesting (single without key, multi with key).
-        if rules::crop_max_age(&origin_id).is_some() {
-            if !pressed && cfg.single_crop_harvesting {
-                if !game::block_in_tag(
+        // 1. Single-crop harvesting works without the Ultimine key held (and without hunger gate).
+        if rules::crop_max_age(&origin_id).is_some() && !pressed {
+            if cfg.single_crop_harvesting
+                && !game::block_in_tag(
                     server,
                     &origin_id,
                     "ftbultimine:single_crop_harvesting_blacklist",
-                ) && harvest_single_crop(server, level, origin, &origin_id, origin)
-                {
-                    *event.cancellation_result = InteractionResult::SuccessServer;
-                    return Flow::Cancel;
-                }
-            } else if pressed && cfg.right_click_harvesting {
-                let face = Face::from_step(event.click.hit.face);
-                let crops = find_mature_crops(
-                    server, level, player, origin, &origin_id, face, shape, &cfg,
-                );
-                let mut count = 0usize;
-                for pos in crops {
-                    if harvest_single_crop(server, level, pos, &origin_id, origin) {
-                        count += 1;
-                    }
-                }
-                if count > 0 {
-                    *event.cancellation_result = InteractionResult::SuccessServer;
-                    return Flow::Cancel;
-                }
+                )
+                && harvest_single_crop(server, level, origin, &origin_id, origin)
+            {
+                swing_hand(server, player, hand);
+                *event.cancellation_result = InteractionResult::SuccessServer;
+                return Flow::Cancel;
             }
             return Flow::Continue;
         }
 
-        // Only multi-tool actions below require the Ultimine key held.
+        // Only multi-block right-click actions below require the Ultimine key held.
         if !pressed {
             return Flow::Continue;
         }
-
-        let Some(stack) = event.click.stack.as_ref() else {
+        if !is_creative && rules::is_on_cooldown(now_tick, last_used_tick, cfg.ultimine_cooldown) {
             return Flow::Continue;
-        };
-        let item_id = stack.item().id(server);
-        let face = Face::from_step(event.click.hit.face);
-
-        // 2. Axe stripping / copper scraping & unwaxing.
-        if cfg.right_click_axe
-            && rules::is_axe_item(&item_id)
-            && rules::axe_transform_target(&origin_id).is_some()
+        }
+        if !is_creative
+            && let Some(food) = player.food(server)
+            && !rules::can_start_with_food(false, food.level, food.saturation, food.exhaustion)
         {
-            let positions =
-                find_matching_blocks(server, level, player, origin, &origin_id, face, shape, &cfg);
-            let changed = game::apply_right_click_transform(
-                server,
-                level,
-                player,
-                &positions,
-                false,
-                &cfg,
-                rules::axe_transform_target,
-            );
-            if changed > 0 {
-                *event.cancellation_result = InteractionResult::SuccessServer;
-                return Flow::Cancel;
+            return Flow::Continue;
+        }
+
+        let main_hand = main_hand_stack(server, player);
+        let off_hand = off_hand_stack(server, player);
+        if !is_creative && !game::is_allowed_tool(server, main_hand.as_ref(), off_hand.as_ref(), &cfg)
+        {
+            return Flow::Continue;
+        }
+
+        let mut changed = 0usize;
+
+        // 2. Multi-crop harvesting (drop at origin adjacent to hit face, matching CropHarvesting).
+        if rules::crop_max_age(&origin_id).is_some() {
+            if cfg.right_click_harvesting {
+                let drop_at = rules::offset(origin, face.step());
+                let crops = find_mature_crops(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                for pos in crops {
+                    if harvest_single_crop(server, level, pos, &origin_id, drop_at) {
+                        changed += 1;
+                    }
+                }
+            }
+        } else if let Some(stack) = event.click.stack.as_ref() {
+            let item_id = stack.item().id(server);
+
+            // 3. Axe stripping / copper scraping & unwaxing.
+            if cfg.right_click_axe
+                && rules::is_axe_item(&item_id)
+                && rules::axe_transform_target(&origin_id).is_some()
+            {
+                let positions = find_matching_blocks(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                changed = game::apply_right_click_transform(
+                    server,
+                    level,
+                    player,
+                    &positions,
+                    false,
+                    &cfg,
+                    rules::axe_transform_target,
+                );
+            }
+            // 4. Shovel flattening to dirt path.
+            else if cfg.right_click_shovel
+                && rules::is_shovel_item(&item_id)
+                && (rules::shovel_flatten_target(&origin_id).is_some()
+                    || game::block_in_tag(server, &origin_id, "ftbultimine:shovel_flattenable"))
+            {
+                let positions = find_matching_blocks(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                changed = game::apply_right_click_transform(
+                    server,
+                    level,
+                    player,
+                    &positions,
+                    true,
+                    &cfg,
+                    rules::shovel_flatten_target,
+                );
+            }
+            // 5. Hoe tilling to farmland.
+            else if cfg.right_click_hoe
+                && rules::is_hoe_item(&item_id)
+                && (rules::hoe_till_target(&origin_id).is_some()
+                    || game::block_in_tag(server, &origin_id, "ftbultimine:farmland_tillable"))
+            {
+                let positions = find_matching_blocks(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                changed = game::apply_right_click_transform(
+                    server,
+                    level,
+                    player,
+                    &positions,
+                    true,
+                    &cfg,
+                    rules::hoe_till_target,
+                );
             }
         }
 
-        // 3. Shovel flattening to dirt path.
-        if cfg.right_click_shovel
-            && rules::is_shovel_item(&item_id)
-            && rules::shovel_flatten_target(&origin_id).is_some()
-        {
-            let positions =
-                find_matching_blocks(server, level, player, origin, &origin_id, face, shape, &cfg);
-            let changed = game::apply_right_click_transform(
-                server,
-                level,
-                player,
-                &positions,
-                true,
-                &cfg,
-                rules::shovel_flatten_target,
-            );
-            if changed > 0 {
-                *event.cancellation_result = InteractionResult::SuccessServer;
-                return Flow::Cancel;
+        if changed > 0 {
+            swing_hand(server, player, hand);
+            if !is_creative {
+                let extra = changed.saturating_sub(1);
+                let xp_cost = self.update_player_state(uuid, |s| {
+                    s.last_used_tick = Some(now_tick);
+                    s.cached_positions.clear();
+                    rules::consume_pending_xp_cost(
+                        extra,
+                        cfg.experience_per_block,
+                        &mut s.xp_remainder,
+                    )
+                });
+                if xp_cost > 0
+                    && let Some(cur_xp) = player.experience(server)
+                {
+                    player.set_experience_points(server, (cur_xp.total - xp_cost).max(0));
+                }
+                if cfg.ultimine_cooldown > 0 {
+                    self.send_cooldown_sync(server, player, cfg.ultimine_cooldown, now_tick);
+                }
+            } else {
+                self.update_player_state(uuid, |s| s.cached_positions.clear());
             }
-        }
-
-        // 4. Hoe tilling to farmland.
-        if cfg.right_click_hoe
-            && rules::is_hoe_item(&item_id)
-            && rules::hoe_till_target(&origin_id).is_some()
-        {
-            let positions =
-                find_matching_blocks(server, level, player, origin, &origin_id, face, shape, &cfg);
-            let changed = game::apply_right_click_transform(
-                server,
-                level,
-                player,
-                &positions,
-                true,
-                &cfg,
-                rules::hoe_till_target,
-            );
-            if changed > 0 {
-                *event.cancellation_result = InteractionResult::SuccessServer;
-                return Flow::Cancel;
-            }
+            *event.cancellation_result = InteractionResult::SuccessServer;
+            return Flow::Cancel;
         }
 
         Flow::Continue
@@ -997,5 +1085,129 @@ mod tests {
         assert_eq!(mod_impl.current_config().ultimine_cooldown, 40);
         assert_eq!(mod_impl.current_config().prevent_tool_break, 5);
         assert!(!mod_impl.current_config().right_click_axe);
+    }
+
+    #[test]
+    fn command_accepts_brigadier_minecraft_prefix_and_config_aliases() {
+        let mod_impl = Ftbultimine::default();
+        let mut host = FakeHost::new();
+        let player = 0x5678_u128;
+
+        let set_mc = mod_impl
+            .handle_command_line(
+                &mut host,
+                Some(player),
+                "/ftbultimine shape minecraft:mining_tunnel",
+                false,
+            )
+            .unwrap();
+        assert!(set_mc.contains("Mining Tunnel"));
+        assert!(set_mc.contains("ftbultimine:mining_tunnel"));
+
+        let bad_shape = mod_impl
+            .handle_command_line(&mut host, Some(player), "/ftbultimine shape invalid", false)
+            .unwrap();
+        assert!(bad_shape.contains("Unknown shape"));
+
+        let sc = mod_impl
+            .handle_command_line(&mut host, Some(player), "/ftbultimine serverconfig", false)
+            .unwrap();
+        assert!(sc.contains("max_blocks=64"));
+        assert!(sc.contains("cancel_on_fail=false"));
+
+        let cc = mod_impl
+            .handle_command_line(&mut host, Some(player), "/ftbultimine clientconfig", false)
+            .unwrap();
+        assert!(cc.contains("render_outline=true"));
+        assert!(cc.contains("overlay_enabled=true"));
+
+        let bad_num = mod_impl
+            .handle_command_line(
+                &mut host,
+                Some(player),
+                "/ftbultimine set_max_blocks abc",
+                true,
+            )
+            .unwrap();
+        assert!(bad_num.contains("Usage:"));
+
+        let warned = mod_impl
+            .handle_command_line(
+                &mut host,
+                Some(player),
+                "/ftbultimine set_max_blocks 10000",
+                true,
+            )
+            .unwrap();
+        assert!(warned.contains("warning:"));
+        assert_eq!(mod_impl.current_config().max_blocks, 10_000);
+    }
+
+    #[test]
+    fn active_break_and_merge_stacks_and_tool_checks() {
+        let mut active = ActiveBreak::default();
+        active.begin(0xAA_u128, &[[0, 0, 0], [1, 0, 0]]);
+        assert!(active.busy);
+        assert_eq!(active.breaker, Some(0xAA_u128));
+        assert!(active.positions.contains(&[1, 0, 0]));
+        let (drops, xp) = active.finish();
+        assert!(!active.busy);
+        assert!(drops.is_empty());
+        assert_eq!(xp, 0);
+
+        let host = FakeHost::new();
+        let cfg = ServerConfig::default();
+        assert!(game::is_allowed_tool(&host, None, None, &cfg));
+        let req_cfg = ServerConfig {
+            require_tool: true,
+            ..ServerConfig::default()
+        };
+        assert!(!game::is_allowed_tool(&host, None, None, &req_cfg));
+        assert!(rules::blocks_match_for_shape(
+            "minecraft:iron_ore",
+            "minecraft:deepslate_iron_ore",
+            ShapeKind::Shapeless,
+            false,
+            &cfg
+        ));
+    }
+
+    #[test]
+    fn outline_builder_handles_empty_single_and_cap() {
+        let lines = game::build_outline_lines(&[], 0xCCFFFFFF, 64);
+        assert!(lines.is_empty());
+        let single = game::build_outline_lines(&[[1, 2, 3]], 0xCCFFFFFF, 64);
+        assert_eq!(single.len(), 12);
+        let capped = game::build_outline_lines(&[[0, 0, 0], [1, 0, 0], [2, 0, 0]], 0xCCFFFFFF, 1);
+        assert_eq!(capped.len(), 12);
+    }
+
+    #[test]
+    fn hooks_register_commands_and_config_loading_work() {
+        let mod_impl = Ftbultimine::default();
+        let mut host = FakeHost::new();
+        let mut commands = Vec::new();
+        let mut cmd_ev = RegisterCommandsEvent {
+            commands: &mut commands,
+        };
+        mod_impl.register_commands(&mut host, &mut cmd_ev);
+        assert_eq!(commands.len(), 10);
+
+        let mut configs = Vec::new();
+        let mut cfg_ev = RegisterConfigsEvent {
+            configs: &mut configs,
+        };
+        mod_impl.register_configs(HostSide::Server(&mut host), &mut cfg_ev);
+        assert_eq!(configs.len(), 1);
+        assert_eq!(configs[0].mod_id, rules::MOD_ID);
+        assert!(configs[0].default.contains("max_blocks = 64"));
+        assert!(configs[0].default.contains("cancel_on_block_break_fail = false"));
+
+        let parsed = ServerConfig::from_toml(
+            "max_blocks = 48\ncancel_on_block_break_fail = true\n",
+        );
+        mod_impl.set_config(parsed);
+        assert_eq!(mod_impl.current_config().max_blocks, 48);
+        assert!(mod_impl.current_config().cancel_on_block_break_fail);
     }
 }

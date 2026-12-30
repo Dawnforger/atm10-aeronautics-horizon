@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:modular_centrifuge_overclocker"
+        "recipes": "modularbees:modular_centrifuge_overclocker"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

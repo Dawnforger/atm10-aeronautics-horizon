@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/white_ultra_autocrafter"
+        "recipes": "cabletiers:coloring/white_ultra_autocrafter"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

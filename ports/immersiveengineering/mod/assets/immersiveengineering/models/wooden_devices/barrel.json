@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "immersiveengineering:block/wooden_device/barrel_up_none",
+    "side": "immersiveengineering:block/wooden_device/barrel_side"
+  }
+}

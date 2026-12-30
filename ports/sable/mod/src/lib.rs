@@ -68,6 +68,7 @@ impl Hooks for Sable {
         };
         let mut ops = game::HorizonOps::new(host);
         for sl in &snapshot {
+            game::sync_forceload_ticket(&self.state, &mut ops, sl);
             let has_displays = self.state.displays.lock().unwrap().contains_key(&sl.id);
             if !has_displays && !sl.blocks.is_empty() {
                 game::ensure_displays(&self.state, &mut ops, sl.id);
@@ -299,7 +300,7 @@ mod tests {
         let vy = state.world.lock().unwrap().sub_levels[&1].linear_velocity.y;
         assert!((vy - 10.0).abs() < 1e-6, "expected vy=10.0, got {vy}");
 
-        // Pause prevents physics advance & display sync skips unchanged pose
+        // Pause sets explicitly (does not toggle when called twice!)
         let pause_cmd = CommandInvocation::new(
             vec!["sable".into(), "paused".into()],
             vec![CommandArgument::new("paused".into(), CommandArgumentValue::Boolean(true))],
@@ -307,7 +308,10 @@ mod tests {
             [0.0, 64.0, 0.0],
         );
         let out = game::run_command_with_ops(&state, &mut ops, &src, &pause_cmd).unwrap();
-        assert!(out.contains("true"), "got: {out}");
+        assert!(out.contains("Set physics paused to be true"), "got: {out}");
+        let out2 = game::run_command_with_ops(&state, &mut ops, &src, &pause_cmd).unwrap();
+        assert!(out2.contains("Set physics paused to be true"), "got: {out2}");
+        assert!(state.world.lock().unwrap().paused);
         let y_before = state.world.lock().unwrap().sub_levels[&1].position.y;
         state.world.lock().unwrap().step(rules::TICK_DT_SECONDS);
         let sl = state.world.lock().unwrap().sub_levels[&1].clone();
@@ -315,21 +319,23 @@ mod tests {
         game::sync_displays_if_changed(&state, &mut ops, &sl);
         assert_eq!(ops.sync_calls, 0);
 
-        // Unpause advances physics and triggers display sync
-        let unpause_cmd = CommandInvocation::new(
+        // No-arg paused toggles back to false
+        let toggle_cmd = CommandInvocation::new(
             vec!["sable".into(), "paused".into()],
-            vec![CommandArgument::new("paused".into(), CommandArgumentValue::Boolean(false))],
+            vec![],
             DimensionKey::OVERWORLD,
             [0.0, 64.0, 0.0],
         );
-        let _ = game::run_command_with_ops(&state, &mut ops, &src, &unpause_cmd).unwrap();
+        let out = game::run_command_with_ops(&state, &mut ops, &src, &toggle_cmd).unwrap();
+        assert!(out.contains("Toggled physics paused to be false"), "got: {out}");
+        assert!(!state.world.lock().unwrap().paused);
         state.world.lock().unwrap().step(rules::TICK_DT_SECONDS);
         let sl_moved = state.world.lock().unwrap().sub_levels[&1].clone();
         assert!(sl_moved.position.y > y_before);
         game::sync_displays_if_changed(&state, &mut ops, &sl_moved);
         assert_eq!(ops.sync_calls, 9);
 
-        // Forceload add, verify ticket, and query
+        // Forceload add, verify ticket, move across chunk boundary, and query
         let fl_add = CommandInvocation::new(
             vec!["sable".into(), "forceload".into(), "add".into()],
             vec![CommandArgument::new("sub_level".into(), CommandArgumentValue::String("skiff".into()))],
@@ -339,6 +345,20 @@ mod tests {
         let out = game::run_command_with_ops(&state, &mut ops, &src, &fl_add).unwrap();
         assert!(out.contains("Added force-loading tickets for 1"), "got: {out}");
         assert_eq!(ops.forced.len(), 1);
+        assert!(ops.forced.contains(&("minecraft:overworld".into(), [0, 0], 1)));
+
+        let tp_cmd = CommandInvocation::new(
+            vec!["sable".into(), "teleport".into()],
+            vec![
+                CommandArgument::new("targets".into(), CommandArgumentValue::String("skiff".into())),
+                CommandArgument::new("destination".into(), CommandArgumentValue::Vec3([32.0, 64.0, 0.0])),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        let _ = game::run_command_with_ops(&state, &mut ops, &src, &tp_cmd).unwrap();
+        assert_eq!(ops.forced.len(), 1);
+        assert!(ops.forced.contains(&("minecraft:overworld".into(), [2, 0], 1)));
 
         let fl_q = CommandInvocation::new(
             vec!["sable".into(), "forceload".into(), "query".into()],
@@ -359,7 +379,7 @@ mod tests {
         let out = game::run_command_with_ops(&state, &mut ops, &src, &cfg_cmd).unwrap();
         assert!(out.contains("= 10"), "got: {out}");
 
-        // Remove despawns all display proxies
+        // Remove despawns all display proxies and releases force-load tickets
         let rm_cmd = CommandInvocation::new(
             vec!["sable".into(), "remove".into()],
             vec![CommandArgument::new("targets".into(), CommandArgumentValue::String("all".into()))],
@@ -370,6 +390,7 @@ mod tests {
         assert!(out.contains("Removed 1 sub-level"), "got: {out}");
         assert!(state.world.lock().unwrap().sub_levels.is_empty());
         assert!(ops.displays.is_empty());
+        assert!(ops.forced.is_empty());
     }
 
     #[test]
@@ -394,6 +415,13 @@ mod tests {
         assert!(out.contains("Assembled 3 connected blocks"), "got: {out}");
         assert_eq!(ops.blocks.len(), 1); // Only disconnected block at x=10 remains
         assert_eq!(ops.displays.len(), 3);
+        {
+            let w = state.world.lock().unwrap();
+            let sl1 = &w.sub_levels[&1];
+            // Blocks at x=0,1,2 have COM at (1.5, 0.5, 0.5); local (0,0,0) maps back to world (0,64,0)
+            assert!((sl1.local_to_world(physics::Vec3::ZERO).x - 0.0).abs() < 1e-9);
+            assert!((sl1.local_to_world(physics::Vec3::new(2.0, 0.0, 0.0)).x - 2.0).abs() < 1e-9);
+        }
 
         // Place a 2x1x1 oak plank pair and shatter connected into 2 bodies
         ops.blocks
@@ -468,14 +496,35 @@ mod tests {
         assert!(ops.displays.is_empty());
         assert!(ops.snapshot.is_some());
 
-        // Reload restores all 3 sub-levels and 1 joint; ensure_displays re-spawns proxies once
+        // Reload restores all 3 sub-levels, static anchor flag, and 1 joint; ensure_displays re-spawns proxies once
         game::load_world_state(&state, &mut ops);
         assert_eq!(state.world.lock().unwrap().sub_levels.len(), 3);
+        assert!(state.world.lock().unwrap().sub_levels[&2].static_body);
+        assert!(!state.world.lock().unwrap().sub_levels[&3].static_body);
         assert_eq!(state.world.lock().unwrap().joints.len(), 1);
         game::ensure_displays(&state, &mut ops, 1);
         assert_eq!(ops.displays.len(), 1);
         game::ensure_displays(&state, &mut ops, 1);
         assert_eq!(ops.displays.len(), 1);
+    }
+
+    #[test]
+    fn spawn_rejects_air_blocks() {
+        let state = game::State::default();
+        let mut ops = MockWorldOps::default();
+        let src = console_src();
+        let cmd = CommandInvocation::new(
+            vec!["sable".into(), "spawn".into(), "block".into()],
+            vec![CommandArgument::new(
+                "block".into(),
+                CommandArgumentValue::Id(Identifier::from_parts("minecraft", "air").unwrap()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        let out = game::run_command_with_ops(&state, &mut ops, &src, &cmd).unwrap();
+        assert!(out.contains("Cannot spawn air"), "got: {out}");
+        assert!(state.world.lock().unwrap().sub_levels.is_empty());
     }
 
     #[test]
@@ -485,6 +534,8 @@ mod tests {
             assert!(!usage.contains(":int>"), "use :integer, not :int: {usage}");
             assert!(!usage.contains(":int]"), "use :integer, not :int: {usage}");
             assert!(!usage.contains(":string>"), "use :word/:text, not :string: {usage}");
+            assert!(!usage.contains(":vec3>"), "use :vec3_uncentered, not :vec3: {usage}");
+            assert!(!usage.contains(":vec3]"), "use :vec3_uncentered, not :vec3: {usage}");
         }
     }
 }

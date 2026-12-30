@@ -6,6 +6,10 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill -1 99 -1 4 104 2 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "give @s itemcollectors:basic_collector 1"
     },
     {
@@ -14,15 +18,15 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 minecraft:chest"
+      "cmd": "setblock 0 100 0 minecraft:chest"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 itemcollectors:basic_collector[facing=down]"
+      "cmd": "setblock 0 101 0 itemcollectors:basic_collector[facing=down]"
     },
     {
       "action": "command",
-      "cmd": "itemcollectors info 0 65 0"
+      "cmd": "itemcollectors info 0 101 0"
     },
     {
       "action": "assert_message",
@@ -30,15 +34,15 @@
     },
     {
       "action": "command",
-      "cmd": "itemcollectors range 0 65 0 5 4 3"
+      "cmd": "itemcollectors range 0 101 0 9 4 0"
     },
     {
       "action": "assert_message",
-      "contains": "(5, 4, 3)"
+      "contains": "(5, 4, 1)"
     },
     {
       "action": "command",
-      "cmd": "itemcollectors showarea 0 65 0 true"
+      "cmd": "itemcollectors showarea 0 101 0 true"
     },
     {
       "action": "assert_message",
@@ -46,11 +50,27 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 2 65 0 itemcollectors:advanced_collector[facing=down]"
+      "cmd": "itemcollectors whitelist 0 101 0 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Basic collector does not have a filter enabled"
     },
     {
       "action": "command",
-      "cmd": "itemcollectors whitelist 2 65 0 true"
+      "cmd": "setblock 2 101 0 itemcollectors:advanced_collector[facing=down]"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors range 2 101 0 7 6 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(7, 6, 5)"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors whitelist 2 101 0 true"
     },
     {
       "action": "assert_message",
@@ -58,7 +78,15 @@
     },
     {
       "action": "command",
-      "cmd": "itemcollectors filter 2 65 0 0 minecraft:diamond"
+      "cmd": "itemcollectors durability 2 101 0 false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "durability matching set to false"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors filter 2 101 0 0 minecraft:diamond"
     },
     {
       "action": "assert_message",
@@ -66,16 +94,74 @@
     },
     {
       "action": "command",
-      "cmd": "itemcollectors info 2 65 0"
+      "cmd": "itemcollectors info 2 101 0"
     },
     {
       "action": "assert_message",
       "contains": "filters=1/9"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors clearfilter 2 101 0 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared filter slot 0"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors info 2 101 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "filters=0/9"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors info 4 101 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No item collector at (4, 101, 0)"
+    },
+    {
+      "action": "command",
+      "cmd": "recipe give @s itemcollectors:basic_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "recipe give @s itemcollectors:advanced_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s itemcollectors:basic_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 101 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Basic Item Collector]"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s itemcollectors:advanced_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 101 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Advanced Item Collector]"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*itemcollectors",
     "panicked at.*itemcollectors",
-    "unknown block.*itemcollectors"
+    "unknown block.*itemcollectors",
+    "invalid data file.*itemcollectors",
+    "Couldn't parse data file 'itemcollectors"
   ]
 }

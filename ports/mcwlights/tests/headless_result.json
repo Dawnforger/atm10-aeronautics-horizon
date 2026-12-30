@@ -1,6 +1,6 @@
 {
   "mod_id": "mcwlights",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8aae5d1e798b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-05bd00e84d60/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":7,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -33,35 +33,225 @@
     {
       "step": "4:command",
       "ok": true,
+      "detail": "{\"chat\":[\"mcwlights:double_street_lamp | kind=DoubleStreet | max_light=15 | tall=true | redstone=true | dyeable=false | fuel=None\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='tall=true' matched=True seen=[\"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\", 'mcwlights:double_street_lamp | kind=DoubleStreet | max_light=15 | tall=true | redstone=true | dyeable=false | fuel=None', 'mcwlights:double_street_lamp | kind=DoubleStreet | max_light=15 | tall=true | redstone=true | dyeable=false | fuel=None', 'mcwlights:soul_oak_tiki_torch | kind=SoulTikiTorch | max_light=10 | tall=true | redstone=true | dyeable=false | fuel=Some(300)', \"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\"]"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"mcwlights:wall_lamp | kind=WallLamp | max_light=15 | tall=false | redstone=true | dyeable=true | fuel=None\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='dyeable=true' matched=True seen=['mcwlights:wall_lamp | kind=WallLamp | max_light=15 | tall=false | redstone=true | dyeable=true | fuel=None', 'mcwlights:wall_lamp | kind=WallLamp | max_light=15 | tall=false | redstone=true | dyeable=true | fuel=None', 'mcwlights:double_street_lamp | kind=DoubleStreet | max_light=15 | tall=true | redstone=true | dyeable=false | fuel=None', 'mcwlights:soul_oak_tiki_torch | kind=SoulTikiTorch | max_light=10 | tall=true | redstone=true | dyeable=false | fuel=Some(300)', \"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\"]"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"mcwlights:copper_chain | kind=Chain | max_light=0 | tall=false | redstone=false | dyeable=false | fuel=None\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='max_light=0' matched=True seen=['mcwlights:copper_chain | kind=Chain | max_light=0 | tall=false | redstone=false | dyeable=false | fuel=None', 'mcwlights:wall_lamp | kind=WallLamp | max_light=15 | tall=false | redstone=true | dyeable=true | fuel=None', 'mcwlights:double_street_lamp | kind=DoubleStreet | max_light=15 | tall=true | redstone=true | dyeable=false | fuel=None', 'mcwlights:soul_oak_tiki_torch | kind=SoulTikiTorch | max_light=10 | tall=true | redstone=true | dyeable=false | fuel=Some(300)', \"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\"]"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unknown mcwlights block: mcwlights:nonexistent\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Unknown mcwlights block' matched=True seen=['mcwlights:copper_chain | kind=Chain | max_light=0 | tall=false | redstone=false | dyeable=false | fuel=None', 'mcwlights:wall_lamp | kind=WallLamp | max_light=15 | tall=false | redstone=true | dyeable=true | fuel=None', 'mcwlights:double_street_lamp | kind=DoubleStreet | max_light=15 | tall=true | redstone=true | dyeable=false | fuel=None', 'mcwlights:soul_oak_tiki_torch | kind=SoulTikiTorch | max_light=10 | tall=true | redstone=true | dyeable=false | fuel=Some(300)', \"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\"]"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 2 [White Lamp] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "13:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "mcwlights:white_lamp count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mcwlig"
     },
     {
-      "step": "6:assert_block",
+      "step": "14:command",
       "ok": true,
-      "detail": "{\"block\":\"mcwlights:white_lamp\",\"loaded\":true,\"pos\":[0,65,0],\"state\":\"mcwlights:white_lamp[lit=true,part=base,powered=false]\"}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "15:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 65, 0\"],\"ok\":true}"
+      "detail": "{\"block\":\"mcwlights:white_lamp\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"mcwlights:white_lamp[lit=true,part=base,powered=false]\"}"
     },
     {
-      "step": "8:assert_block",
+      "step": "16:command",
       "ok": true,
-      "detail": "{\"block\":\"mcwlights:wall_lamp\",\"loaded\":true,\"pos\":[1,65,0],\"state\":\"mcwlights:wall_lamp[dye_color=cyan,facing=north,lit=true,powered=false]\"}"
+      "detail": "{\"chat\":[\"Dropped 1 [White Lamp] from loot table mcwlights:blocks/white_lamp\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "17:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [Glowstone Slab] to Player93151\"],\"ok\":true}"
+      "detail": "mcwlights:white_lamp count=3 (need>=3) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mcwlig"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:wall_lamp\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"mcwlights:wall_lamp[dye_color=cyan,facing=north,lit=true,powered=false]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:bell_lantern\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"mcwlights:bell_lantern[hanging=false,waterlogged=false]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:bell_wall_lantern\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"mcwlights:bell_wall_lantern[facing=south]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:copper_chain\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"mcwlights:copper_chain[axis=y,waterlogged=false]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:golden_chain\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"mcwlights:golden_chain[axis=x,waterlogged=false]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:oak_tiki_torch\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"mcwlights:oak_tiki_torch[lit=true,part=base,powered=false]\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:framed_torch\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"mcwlights:framed_torch[face=floor,facing=north]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:copper_candle_holder\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"mcwlights:copper_candle_holder[lit=true]\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:white_paper_lamp\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"mcwlights:white_paper_lamp[lit=true,powered=false]\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:double_street_lamp\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"mcwlights:double_street_lamp[facing=north,lit=true,part=base,powered=false]\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:white_ceiling_light\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"mcwlights:white_ceiling_light[lit=true,part=base,powered=false]\"}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:glowstone_slab\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"mcwlights:glowstone_slab[type=double,waterlogged=false]\"}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 [Glowstone Slab] from loot table mcwlights:blocks/glowstone_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_inventory",
+      "ok": true,
+      "detail": "mcwlights:glowstone_slab count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mcwlig"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:lava_lamp\",\"loaded\":true,\"pos\":[13,100,0],\"state\":\"mcwlights:lava_lamp[lit=true,powered=false]\"}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Lava Lamp] from loot table mcwlights:blocks/lava_lamp\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_inventory",
+      "ok": true,
+      "detail": "mcwlights:lava_lamp count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mcwlig"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_pier.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:deepslate_tile_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge.json skipped: recipe data/mcwbridges/recipe/diorite_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_pier.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_pier.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge.json skipped: recipe data/mcwbridges/recipe/glass_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_pier.json skipped: recipe data/mcwbridges/recipe/glass_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_stair.json skipped: recipe data/mcwbridges/recipe/glass_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:glass_bridge\"}\nHorizon: resources loaded in 5.2s; 103164 block states, 3101 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwlights-1162395-97980.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=9f12ae features=1f7d0d packs=a47598 resources=d3cfad defaults=eec4e0 recipes=052856\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 610.492259ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: live features ready in 720.529824ms\nHorizon: network recipes key: mods=9e52e6 features=d80165 packs=842f88 resources=0e8746 defaults=176e33 recipes=0479df\nHorizon: the network recipes are built (2265 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 9.44
+  "log_tail": "Horizon 0.1.0\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/bell_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/chain_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/copper_chain.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/covered_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/cross_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/festive_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/golden_chain.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/striped_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/tavern_wall_lantern.json; the mod's own file wins\nHorizon: mod mcwlights: jar mcwlights also provides assets/mcwlights/models/block/wall_lantern.json; the mod's own file wins\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/fe91a403977d12bf\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4779 images in 4588 places (191 repeats share one)\nHorizon: block sprites: 1380 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.15s\nload pack tables: 4.25s\nload items: 4.42s\nHorizon: resources loaded in 4.5s; 39760 block states, 1826 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwlights-269001-56938.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=b15f67 features=ceb0f6 packs=a9552d resources=8a9210 defaults=e6d157 recipes=abfad6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 744.286116ms\nHorizon: live features ready in 806.200383ms\nHorizon: network recipes key: mods=cb9b37 features=52a5d7 packs=95afcb resources=1e4646 defaults=e20925 recipes=c8a423\nHorizon: the network recipes are built (314 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 15.53
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": "xycraft_world:kivi_bricks_cloud_red"
+  },
+  "result": {
+    "id": "xycraft_world:kivi_tiles_cloud_red",
+    "count": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IHI",
+    "GCG",
+    "IHI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "H": "minecraft:honeycomb",
+    "G": "minecraft:glass",
+    "C": "productivebees:bee_cage"
+  },
+  "result": {
+    "id": "productivebees:sturdy_bee_cage"
+  }
+}

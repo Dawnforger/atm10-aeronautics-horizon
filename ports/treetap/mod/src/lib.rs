@@ -9,7 +9,8 @@ mod game;
 use game::{lock, nbt_i32, nbt_str};
 use mod_api::*;
 use rules::{
-    CollectorKind, Facing, TapRecipe, DEFAULT_TAP_MODIFIER, DRIP_SPAWN_CHANCE, LOGS_TAG,
+    CollectorKind, Facing, TapRecipe, COLLECTOR_CAPACITY_MB, COLORED_DRIP_PARTICLE_ID,
+    DEFAULT_DRIP_RGB, DEFAULT_TAP_MODIFIER, DRIP_MAX_DROP, DRIP_SPAWN_CHANCE, LOGS_TAG,
     MAX_LOG_SEARCH, MAX_TRUNK_DESCENT, RECIPE_TYPE, SAP_COLLECTOR_ID, SUPPORT_CHECK_DELAY_TICKS,
     TAPPABLE_TAG, TAP_ID, WATER_TINT_RGB,
 };
@@ -26,7 +27,7 @@ const KEY_PROGRESS: &str = "progress";
 const KEY_PROCESSING_TIME: &str = "processing_time";
 const KEY_BREAK_TIMER: &str = "break_timer";
 
-/// Cached client-side drip particle key (`minecraft:falling_dripstone_water` or `minecraft:drip_fall`).
+/// Cached client-side drip particle key (`treetap:colored_drip_particle`).
 static DRIP_PARTICLE: OnceLock<ParticleKey> = OnceLock::new();
 
 /// Shared mod state across hooks and Parts.
@@ -87,10 +88,141 @@ struct TapPart(Arc<State>);
 /// Part attached ONLY via `r.block_entity_part` for all sap collector variants.
 struct CollectorPart(Arc<State>);
 
+/// Client-side provider for `treetap:colored_drip_particle`.
+struct ColoredDripProvider;
+
+impl ParticleProvider for ColoredDripProvider {
+    fn tick(&self, particle: &mut ModParticle) {
+        if rules::step_drip_particle(
+            &mut particle.position,
+            &mut particle.velocity,
+            &mut particle.rgba,
+            particle.state,
+            particle.age,
+        ) {
+            particle.removed = true;
+        }
+    }
+}
+
+/// Drain-only `IFluidHandler` capability mirroring upstream `ProgressFluidTank`.
+struct CollectorFluidTank {
+    state: Arc<State>,
+    level: LevelRef,
+    pos: [i32; 3],
+}
+
+impl CollectorFluidTank {
+    fn active_state(&self, host: &dyn ServerHost) -> Option<(BlockEntityRef, TapRecipe, i32)> {
+        let be = host.block_entity(self.level, self.pos)?;
+        let data = be.data(host).unwrap_or_default();
+        let recipe_id = nbt_str(&data, KEY_RECIPE);
+        let progress = nbt_i32(&data, KEY_PROGRESS);
+        let recipe = self.state.find_recipe_by_id(host, &recipe_id)?;
+        Some((be, recipe, progress))
+    }
+}
+
+impl ResourceHandler<FluidResource> for CollectorFluidTank {
+    fn size(&self, _host: &mut dyn ServerHost) -> usize {
+        1
+    }
+
+    fn resource(&self, host: &mut dyn ServerHost, index: usize) -> Option<FluidResource> {
+        if index != 0 {
+            return None;
+        }
+        let (_, recipe, progress) = self.active_state(&*host)?;
+        if recipe.fluid_level_mb(progress) <= 0 {
+            return None;
+        }
+        let fluid_key = host.fluid_key(&recipe.display_fluid)?;
+        Some(FluidResource::of(&FluidStack::new(fluid_key, 1)))
+    }
+
+    fn amount(&self, host: &mut dyn ServerHost, index: usize) -> u32 {
+        if index != 0 {
+            return 0;
+        }
+        self.active_state(&*host)
+            .map_or(0, |(_, recipe, progress)| recipe.fluid_level_mb(progress).max(0) as u32)
+    }
+
+    fn capacity(&self, host: &mut dyn ServerHost, index: usize, resource: &FluidResource) -> u32 {
+        if index != 0 {
+            return 0;
+        }
+        let Some((_, recipe, _)) = self.active_state(&*host) else {
+            return 0;
+        };
+        let Some(fluid_key) = host.fluid_key(&recipe.display_fluid) else {
+            return 0;
+        };
+        if resource.matches(&FluidStack::new(fluid_key, 1)) {
+            COLLECTOR_CAPACITY_MB as u32
+        } else {
+            0
+        }
+    }
+
+    fn is_valid(&self, _host: &mut dyn ServerHost, _index: usize, _resource: &FluidResource) -> bool {
+        // Collectors are filled solely by the tap mounted above them.
+        false
+    }
+
+    fn insert(
+        &self,
+        _host: &mut dyn ServerHost,
+        _tx: &Transaction,
+        _index: usize,
+        _resource: &FluidResource,
+        _amount: u32,
+    ) -> u32 {
+        0
+    }
+
+    fn extract(
+        &self,
+        host: &mut dyn ServerHost,
+        _tx: &Transaction,
+        index: usize,
+        resource: &FluidResource,
+        amount: u32,
+    ) -> u32 {
+        if index != 0 || amount == 0 {
+            return 0;
+        }
+        let Some((col_be, recipe, progress)) = self.active_state(&*host) else {
+            return 0;
+        };
+        let Some(fluid_key) = host.fluid_key(&recipe.display_fluid) else {
+            return 0;
+        };
+        if !resource.matches(&FluidStack::new(fluid_key, 1)) {
+            return 0;
+        }
+        let req = amount.min(i32::MAX as u32) as i32;
+        let (drained, new_progress) = rules::try_drain_fluid(progress, recipe.processing_time, req);
+        if drained <= 0 {
+            return 0;
+        }
+        let mut patch = Compound::new();
+        patch.insert(KEY_PROGRESS.into(), Tag::Int(new_progress));
+        if col_be.merge_data(host, patch).is_ok_and(|changed| changed) {
+            drained as u32
+        } else {
+            0
+        }
+    }
+}
+
 #[mod_api::horizon_mod]
 impl Hooks for Treetap {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
-        let _ = DRIP_PARTICLE.set(r.particle_key("minecraft:falling_water"));
+        r.register_recipe_type(RECIPE_TYPE);
+        r.register_raw_recipe_serializer(RECIPE_TYPE, RECIPE_TYPE);
+
+        let _ = DRIP_PARTICLE.set(r.particle_key(COLORED_DRIP_PARTICLE_ID));
 
         let tap_be = r.block_entity_type("tap").blocks(&[TAP_ID]).build();
         let _ = r.block_entity_part(&tap_be, TapPart(self.s.clone()));
@@ -104,6 +236,36 @@ impl Hooks for Treetap {
             ])
             .build();
         let _ = r.block_entity_part(&collector_be, CollectorPart(self.s.clone()));
+
+        let cap_state = self.s.clone();
+        r.block_entity_capability_offer(&FLUIDS, &collector_be, move |_, _, _, offer| {
+            let state = cap_state.clone();
+            offer.offer(move |_, at| {
+                Box::new(CollectorFluidTank { state: state.clone(), level: at.level, pos: at.pos })
+            });
+        });
+    }
+
+    fn register_particle_providers(
+        &self,
+        _ctx: &RegistrationContext,
+        event: &mut RegisterParticleProvidersEvent<'_>,
+    ) {
+        event
+            .providers
+            .register(COLORED_DRIP_PARTICLE_ID.into(), Arc::new(ColoredDripProvider));
+    }
+
+    fn build_creative_mode_tab_contents(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut BuildCreativeModeTabContentsEvent<'_>,
+    ) {
+        if event.tab == "minecraft:tools_and_utilities"
+            && let Some(stack) = game::make_stack(&*host, TAP_ID, 1)
+        {
+            event.items.push(stack);
+        }
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -184,8 +346,13 @@ impl Hooks for Treetap {
         let Some(&particle_key) = DRIP_PARTICLE.get() else {
             return;
         };
+        let rgb = lock(&self.s.client_colors)
+            .get(&event.pos)
+            .copied()
+            .map(rules::rgb_from_u32)
+            .unwrap_or(DEFAULT_DRIP_RGB);
         let opts = ParticleOptions::simple(particle_key);
-        let _ = host.add_particle(&opts, at, [0.0, 0.0, 0.0]);
+        let _ = host.add_particle_data(&opts, [rgb[0], rgb[1], rgb[2], DRIP_MAX_DROP as f32], at, [0.0, 0.0, 0.0]);
     }
 
     fn tags_updated(&self, _host: HostSide<'_>, _event: &mut TagsUpdatedEvent) {
@@ -318,7 +485,10 @@ impl BlockPart for TapPart {
     ) {
         let pos = [event.pos.x, event.pos.y, event.pos.z];
         let below = [pos[0], pos[1] - 1, pos[2]];
-        let has_collector = level.block_entity_data_at(below).is_some();
+        let has_collector = level
+            .block_state(below)
+            .and_then(|bs| level.state_block(bs))
+            .is_some_and(|name| CollectorKind::from_block_id(name).is_some());
         if !has_collector {
             let _ = level.set_block_property(pos, "attached", "false", 3);
         }
@@ -524,8 +694,14 @@ impl BlockEntityPart for TapPart {
         event: &mut BlockEntityDataReceivedEvent<'_>,
     ) {
         if let Some(pos) = event.entity.position(host) {
-            let color = nbt_i32(event.tag, KEY_COLOR) as u32;
-            lock(&self.0.client_colors).insert(pos, color);
+            let recipe = nbt_str(event.tag, KEY_RECIPE);
+            let color = nbt_i32(event.tag, KEY_COLOR) as u32 & 0x00FF_FFFF;
+            let mut map = lock(&self.0.client_colors);
+            if recipe.is_empty() && color == 0 {
+                map.remove(&pos);
+            } else if color != 0 {
+                map.insert(pos, color);
+            }
         }
     }
 }
@@ -788,6 +964,60 @@ mod tests {
             assert_eq!(recipes[0].processing_time, 1200);
             assert_eq!(recipes[0].result, "minecraft:water_bucket");
             assert!(recipes[0].collect_bucket);
+
+            // `treetap bogus` exercises unknown-subcommand feedback + Flow::Cancel path.
+            let bad_cmd = invoke(&["treetap", "bogus"], Vec::new());
+            let mut bad_ev = RunModCommandEvent { source: &src, command: &bad_cmd, cancelled: false };
+            assert!(matches!(treetap.run_mod_command(&mut host, &mut bad_ev), Flow::Cancel));
+
+            // Confirm recipe type + raw serializer id are valid for Horizon registration.
+            testing::with_recipe_types(&[RECIPE_TYPE], || {
+                assert!(rules::is_valid_id(RECIPE_TYPE));
+            });
+        });
+    }
+
+    #[test]
+    fn particle_provider_creative_tab_and_fluid_tank_contracts() {
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Treetap::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let treetap = Treetap::default();
+
+            // Particle provider tints on age 1 and expires after falling past max_drop.
+            let provider = ColoredDripProvider;
+            let mut p = ModParticle {
+                position: [0.5, 100.1875, 0.59],
+                previous: [0.5, 100.1875, 0.59],
+                velocity: [0.0, 0.0, 0.0],
+                age: 1,
+                lifetime: 20,
+                size: 0.06,
+                rgba: [1.0, 1.0, 1.0, 1.0],
+                frame: 0,
+                removed: false,
+                state: [0.25, 0.5, 0.9, 0.75],
+            };
+            provider.tick(&mut p);
+            assert_eq!(p.rgba, [0.25, 0.5, 0.9, 1.0]);
+            assert!(!p.removed);
+
+            // Creative tab hook ignores non-matching tabs without panicking.
+            let mut items = Vec::new();
+            let mut tab_ev = BuildCreativeModeTabContentsEvent {
+                tab: "minecraft:building_blocks",
+                has_permissions: false,
+                items: &mut items,
+            };
+            treetap.build_creative_mode_tab_contents(&mut host, &mut tab_ev);
+            assert!(items.is_empty());
+
+            // Drain-only CollectorFluidTank contract.
+            let level = host.level.level();
+            let tank = CollectorFluidTank { state: treetap.s.clone(), level, pos: [0, 99, -1] };
+            assert_eq!(tank.size(&mut host), 1);
+            assert_eq!(tank.amount(&mut host, 0), 0);
+            assert!(tank.resource(&mut host, 0).is_none());
         });
     }
 

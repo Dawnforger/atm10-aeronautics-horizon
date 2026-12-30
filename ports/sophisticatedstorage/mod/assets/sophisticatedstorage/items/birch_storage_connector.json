@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sophisticatedstorage:item/birch_storage_connector"
+    "model": "sophisticatedstorage:block/birch_storage_connector"
   }
 }

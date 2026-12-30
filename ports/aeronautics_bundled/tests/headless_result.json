@@ -1,6 +1,6 @@
 {
   "mod_id": "aeronautics_bundled",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-20b54c7c4c5d/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,100 +8,260 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 105 block(s)\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "1:command",
       "ok": true,
-      "detail": "needle='blocks=141' matched=True seen=['[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)']"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='aeronautics (43 blocks, 4 items)' matched=True seen=['[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)']"
+      "detail": "needle='blocks=141' matched=True seen=['No blocks were filled', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='ASCENDING' matched=True seen=['[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)', 'Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)']"
+      "detail": "needle='39 vanilla-clean recipes' matched=True seen=['Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='radius=2.00000m' matched=True seen=['Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s', 'Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s', 'Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)']"
+      "detail": "needle='burner_max=500' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Linked frequency channel 3 set to redstone power 15\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No virtual contraptions assembled. Right-click a simulated:physics_assembler block.\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='power 15' matched=True seen=['Linked frequency channel 3 set to redstone power 15', 'Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s', 'Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)']"
+      "detail": "needle='virtual contraptions' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Y=-50: air_density=1.25, levitite_lift=10.0/blk, levitite_drag_y=-0.14, end_sea_buoyancy=10.0, end_sea_drag=1.0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='end_sea_buoyancy=10.0' matched=True seen=['Linked frequency channel 3 set to redstone power 15', 'Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s', 'Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)']"
+      "detail": "needle='ASCENDING' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Nav to (0,64,100): dist=100.0m, horiz=100.0m, bearing=-0.0deg, pitch=0.0deg\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='dist=100.0m' matched=True seen=['Linked frequency channel 3 set to redstone power 15', 'Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s', 'Sim (mass=10, burners=2, props=2, Y=64): density=1.00, lift=120.0N, thrust=240.0N, net_y=21.9N, TWR=3.67 (ASCENDING)', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=6 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)']"
+      "detail": "needle='radius=2.00000m' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Adjustable Burner] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Tire offroad:monstrous_tire: radius=2.00000m, max_load=900, stiffness=3600, damping=200, traction=1.28, speed@64RPM=13.40m/s\"],\"ok\":true}"
     },
     {
-      "step": "15:command",
+      "step": "15:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Monstrous Tire] to Player93151\"],\"ok\":true}"
+      "detail": "needle='offroad:monstrous_tire' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Physics Assembler] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Linked frequency channel 3 set to redstone power 15\"],\"ok\":true}"
     },
     {
-      "step": "17:command",
+      "step": "17:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "needle='power 15' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Y=-50: air_density=1.25, levitite_lift=10.0/blk, levitite_drag_y=-0.14, end_sea_buoyancy=10.0, end_sea_drag=1.0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='end_sea_buoyancy=10.0' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Nav to (0,64,100): dist=100.0m, horiz=100.0m, bearing=-0.0deg, pitch=0.0deg\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='dist=100.0m' matched=True seen=['Defaults: prop_thrust=0.2/1, hot_air=1.5, steam=1.5, burner_max=500, vent_max=5000, bore_r=1.5, bore_div=4, magnet=1000/500, dock_tol=0.5m/20deg, rope=40m, swivel=96RPM', 'Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 39 vanilla-clean recipes', '[Create Aeronautics] v0.1.0-alpha.1 | blocks=141 items=17 | tracked=0 contraptions=0 ticks=15 | note: pure-Rust simulation (no Sable sub-level API in Horizon 0342a42)', 'No blocks were filled', 'Successfully filled 105 block(s)']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Propeller Bearing] from loot table aeronautics:blocks/propeller_bearing\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_inventory",
+      "ok": true,
+      "detail": "aeronautics:propeller_bearing count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aerona"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [White Envelope] from loot table aeronautics:blocks/white_envelope_encased_shaft\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_inventory",
+      "ok": true,
+      "detail": "aeronautics:white_envelope count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aerona"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [White Symmetric Sail] from loot table simulated:blocks/red_symmetric_sail\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_inventory",
+      "ok": true,
+      "detail": "simulated:white_symmetric_sail count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aerona"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Swivel Bearing] from loot table simulated:blocks/swivel_bearing_link_block\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_inventory",
+      "ok": true,
+      "detail": "simulated:swivel_bearing count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aerona"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Monstrous Tire] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_inventory",
+      "ok": true,
+      "detail": "offroad:monstrous_tire count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"aerona"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.01s\nload pack tables: 3.12s\nload items: 3.35s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 3.4s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-aeronautics_bundled-1052808-40847.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 784.766962ms\nHorizon: live features ready in 848.565181ms\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 7.17
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9737b47c017f7e8d\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.43s\nload pack tables: 2.52s\nload items: 2.70s\nHorizon: resources loaded in 2.8s; 38601 block states, 2126 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-aeronautics_bundled-588378-32152.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=834982 features=f82d73 packs=08908b resources=212bb7 defaults=bba895 recipes=fa2e1d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 684.91701ms\nHorizon: live features ready in 743.191297ms\nHorizon: network recipes key: mods=179ae2 features=9a943e packs=65f77c resources=60bd18 defaults=fdf034 recipes=d733b5\nHorizon: the network recipes are built (395 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 9.49
 }

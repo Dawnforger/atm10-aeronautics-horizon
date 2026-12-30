@@ -7,12 +7,8 @@
     "ha "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/bronze"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/bronze",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:bronze_rod",

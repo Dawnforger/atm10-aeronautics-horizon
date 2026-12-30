@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:hay_block",
+  "template": "minecraft:oak_planks",
   "item": true,
   "properties": {
     "hardness": 0.5,
@@ -7,5 +7,21 @@
     "sounds": "minecraft:hay_block",
     "requires_tool": false,
     "occludes": true
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "east",
+        "south",
+        "west",
+        "up",
+        "down"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "up"
   }
 }

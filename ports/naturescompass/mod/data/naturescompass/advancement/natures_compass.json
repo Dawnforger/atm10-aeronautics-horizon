@@ -11,9 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:compass"
-            ]
+            "items": "minecraft:compass"
           }
         ]
       }
@@ -21,7 +19,9 @@
     "has_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "naturescompass:natures_compass"
+        "recipes": [
+          "naturescompass:natures_compass"
+        ]
       }
     }
   },

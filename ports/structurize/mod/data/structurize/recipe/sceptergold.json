@@ -7,7 +7,7 @@
   ],
   "key": {
     "C": "#minecraft:stone_crafting_materials",
-    "S": "#c:rods/wooden"
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "structurize:sceptergold",

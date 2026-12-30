@@ -1,0 +1,21 @@
+{
+  "port_id": "sophisticatedbackpacks",
+  "verdict": "APPROVED",
+  "parity_pct": 76,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ARR_USE_JAR: no upstream textures/models/sounds/lang copied; clean-room 16x16 procedural pixel-art assets, models, 26.4.1 items/*.json, assets/minecraft/atlases/blocks.json, and en_us.json are generated instead (upstream 1.21.1 jar uses custom loader sophisticatedbackpacks:backpack and lacks 26.4.1 items/*.json).",
+    "No Curios/Accessories equipment slot API or 3D worn-backpack player renderer in Horizon 0342a42; backpacks operate from hotbar/inventory and placed in world.",
+    "No custom multi-panel backpack GUI screen with side upgrade tabs, search bar, or >64 slot count rendering; Horizon open_menu provides chest menus (generic_9x1..generic_9x6, max 54 slots/page), so Gold (81), Diamond (108), and Netherite (120) use pagination (/sbp page <n>) and upgrades are managed via tooltips and /sbp commands.",
+    "Horizon MenuSlotPlace has HeldItem/EntityItems/ModItem/Result (no BlockEntity slot place yet), so placed backpack right-click menus are read-only snapshots (hoppers/pipes and placed block_entity_tick Void/Compacting operate authoritatively on block entity items).",
+    "Horizon minecraft:container enforces vanilla per-slot stack limits (<=99 / item max stack); Stack Upgrade multipliers (1.5x..2147483647x) and Tank/Battery capacities are modeled accurately in rules.rs and metadata/tooltips, not physically exceeded inside container slots.",
+    "Special NBT-copying crafting serializers (backpack_dye, backpack_upgrade, smithing_backpack_upgrade, basic_backpack, upgrade_next_tier) are replaced with standard 26.4.1 shaped/smithing recipes (vanilla ingredients, zero #c: tags).",
+    "Secondary upgrades (Tank/Battery fluid & FE item capabilities, Auto-Smelting/Blasting/Smoking UI & fuel ticks, Jukebox streaming, Alchemy UI, Tool Swapper keybind, Mob Catcher entity capture, Restock/Deposit/Refill automatic transfers, entity-worn backpack spawns) are not yet wired.",
+    "Everlasting Upgrade extends ItemExpireEvent.extra_life (32766 ticks) against despawn, but lava/cactus/void item-entity damage immunity is not yet hooked.",
+    "Optional foreign-mod compat namespaces (curios, accessories, carryon, sophisticatedcore) intentionally excluded from horizon-mod.toml and data/ to avoid namespace collisions."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 39/39 headless steps pass (log_errors=[], 84 pack files, 37846 block states), covering /sbp list/give/install/filter/mode (BLOCK-LIST)/toggle OFF/info/remove+assert_inventory/give omega tier, and all 6 backpack tiers placed + loot give @p mine + assert_inventory. Real Magnet/Pickup/Everlasting hooks, Void/Compacting placed tick automation, COMPACT_RULES diamond/emerald fix, 76 MC 26.4.1 recipes, 6 MC 26.4.1 loot tables. texture_audit ok=True (blk=6/6 itm=71/71 mtex=0 arr=0, clean-room procedural art). visual_block_check.py clean (all 6 backpack tiers rendered crisply; texture_warnings=[], 0 checkerboards/fallbacks). 13/13 logic + 7/7 FakeHost SDK tests."
+}

@@ -267,13 +267,36 @@ struct ControllerPart(Arc<State>);
 struct TankPart(Arc<State>);
 struct CapacitorPart(Arc<State>);
 struct TapPart(Arc<State>);
+struct FacingPart;
 struct CastingPart {
     state: Arc<State>,
     is_basin: bool,
 }
 
 #[mod_api::horizon_part]
+impl BlockPart for FacingPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        game::state_with_horizontal_facing(level, event)
+    }
+}
+
+#[mod_api::horizon_part]
 impl BlockPart for ControllerPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let facing = game::placement_facing(event.context);
+        let s = level.state_with_property(event.state, "facing", facing)?;
+        let s = level.state_with_property(s, "attached", "false").unwrap_or(s);
+        Some(Some(s))
+    }
+
     fn use_item_on(&self, host: &mut dyn ServerHost, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
         let dim = host.dimension().to_string();
         let pos = event.click.pos;
@@ -398,6 +421,13 @@ impl BlockEntityPart for ControllerPart {
                     let prev_formed = f.0.formed;
                     f.0.apply_multiblock(&mb);
                     if !prev_formed {
+                        let _ = game::set_block_prop(host, pos, "attached", "true");
+                        let fy = mb.min_interior[1] - 1;
+                        for fx in mb.min_interior[0]..=mb.max_interior[0] {
+                            for fz in mb.min_interior[2]..=mb.max_interior[2] {
+                                let _ = game::set_block_prop(host, [fx, fy, fz], "attached", "true");
+                            }
+                        }
                         changed = true;
                     }
                     // Pull fuel from attached tanks (for liquid coils) or energy from capacitors
@@ -433,6 +463,7 @@ impl BlockEntityPart for ControllerPart {
                 Err(_) => {
                     if f.0.formed {
                         f.0.clear_multiblock();
+                        let _ = game::set_block_prop(host, pos, "attached", "false");
                         changed = true;
                     }
                 }
@@ -492,6 +523,14 @@ impl BlockEntityPart for ControllerPart {
 
 #[mod_api::horizon_part]
 impl BlockPart for TankPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        game::state_with_horizontal_facing(level, event)
+    }
+
     fn use_item_on(&self, host: &mut dyn ServerHost, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
         let dim = host.dimension().to_string();
         let pos = event.click.pos;
@@ -604,6 +643,14 @@ impl BlockEntityPart for TankPart {
 
 #[mod_api::horizon_part]
 impl BlockPart for CapacitorPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        game::state_with_horizontal_facing(level, event)
+    }
+
     fn use_without_item(&self, host: &mut dyn ServerHost, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
         let key = (host.dimension().to_string(), event.click.pos);
         let map = lock(&self.0.capacitors);
@@ -643,6 +690,14 @@ impl BlockEntityPart for CapacitorPart {
 
 #[mod_api::horizon_part]
 impl BlockPart for TapPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        game::state_with_horizontal_facing(level, event)
+    }
+
     fn use_without_item(&self, host: &mut dyn ServerHost, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
         let key = (host.dimension().to_string(), event.click.pos);
         let mut map = lock(&self.0.taps);
@@ -780,6 +835,14 @@ impl BlockEntityPart for TapPart {
 
 #[mod_api::horizon_part]
 impl BlockPart for CastingPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        game::state_with_horizontal_facing(level, event)
+    }
+
     fn use_item_on(&self, host: &mut dyn ServerHost, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
         let dim = host.dimension().to_string();
         let pos = event.click.pos;
@@ -1057,6 +1120,14 @@ impl Hooks for Productivemetalworks {
                 is_basin: true,
             },
         );
+
+        // Horizontal facing placement for non-block-entity foundry blocks.
+        for suffix in ["fire_bricks", "foundry_drain", "foundry_window"] {
+            for id in rules::colored_block_ids(suffix) {
+                let key = r.block_key(&id);
+                r.block_part(key, FacingPart);
+            }
+        }
     }
 
     fn register_fluid_models(&self, _ctx: &RegistrationContext, event: &mut RegisterFluidModelsEvent<'_>) {
@@ -1228,5 +1299,21 @@ mod tests {
             State::save_tap(&mut tap_nbt, &tap);
             assert_eq!(State::load_tap(&tap_nbt), tap);
         });
+    }
+
+    #[test]
+    fn placement_facing_maps_yaw_toward_player() {
+        let mut ctx = PlacementContext::new(BlockPos::new(0, 100, 0), Direction::Up, None);
+        for (yaw, expected) in [
+            (0.0, "north"),
+            (90.0, "east"),
+            (180.0, "south"),
+            (270.0, "west"),
+            (-90.0, "west"),
+            (359.0, "north"),
+        ] {
+            ctx.yaw = yaw;
+            assert_eq!(game::placement_facing(&ctx), expected, "yaw={yaw}");
+        }
     }
 }

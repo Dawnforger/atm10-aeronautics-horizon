@@ -15,15 +15,83 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 tempad:metronome"
+      "cmd": "give @p tempad:chronon_battery 1"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 65 0 tempad:workstation"
+      "cmd": "give @p tempad:time_twister 1"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 65 0 tempad:timedoor_marker"
+      "cmd": "give @p tempad:card_wallet 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p tempad:screening_device 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 tempad:chronomark"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 tempad:timedoor_marker"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 tempad:timedoor_projector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 tempad:workstation"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 tempad:workstation_child"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 tempad:metronome"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chronomark"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "timedoor_marker"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "timedoor_projector"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "workstation"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "metronome"
     },
     {
       "action": "command",
@@ -43,11 +111,51 @@
     },
     {
       "action": "command",
+      "cmd": "tempad favorite home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "favorited"
+    },
+    {
+      "action": "command",
       "cmd": "tempad list"
     },
     {
       "action": "assert_message",
       "contains": "home"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad offset 1 0 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1, 0, 2"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad screening whitelist"
+    },
+    {
+      "action": "assert_message",
+      "contains": "screening mode set to Whitelist"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad broadcast"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ON"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad charge 500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "500"
     },
     {
       "action": "command",
@@ -64,10 +172,21 @@
     {
       "action": "assert_message",
       "contains": "closed"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad delete home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "deleted"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*tempad",
-    "panicked at.*tempad"
+    "panicked at.*tempad",
+    "mod tempad: invalid data file",
+    "recipes: invalid ingredient.*tempad",
+    "using the missing texture for tempad:"
   ]
 }

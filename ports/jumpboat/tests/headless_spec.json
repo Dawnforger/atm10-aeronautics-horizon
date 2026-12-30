@@ -18,11 +18,19 @@
     },
     {
       "action": "command",
+      "cmd": "jumpboat config get"
+    },
+    {
+      "action": "assert_message",
+      "contains": "jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3"
+    },
+    {
+      "action": "command",
       "cmd": "jumpboat config water 0.6"
     },
     {
       "action": "assert_message",
-      "contains": "jumpHeightInWater=0.6"
+      "contains": "jumpHeightInWater=0.6 (saved=true)"
     },
     {
       "action": "command",
@@ -30,7 +38,23 @@
     },
     {
       "action": "assert_message",
-      "contains": "jumpHeightOnLand=0.5"
+      "contains": "jumpHeightOnLand=0.5 (saved=true)"
+    },
+    {
+      "action": "command",
+      "cmd": "jumpboat config reload"
+    },
+    {
+      "action": "assert_message",
+      "contains": "jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5"
+    },
+    {
+      "action": "command",
+      "cmd": "jumpboat config water 9999999999"
+    },
+    {
+      "action": "assert_message",
+      "contains": "within"
     },
     {
       "action": "command",
@@ -38,7 +62,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "jumpHeightInWater=0.4"
+      "contains": "jumpHeightInWater=0.4 jumpHeightOnLand=0.3 (saved=true)"
     },
     {
       "action": "command",
@@ -47,6 +71,14 @@
     {
       "action": "assert_message",
       "contains": "steering a boat"
+    },
+    {
+      "action": "command",
+      "cmd": "jumpboat jump 150"
+    },
+    {
+      "action": "assert_message",
+      "contains": "out of range"
     }
   ],
   "forbidden_log_patterns": [

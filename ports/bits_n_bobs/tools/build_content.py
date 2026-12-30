@@ -23,8 +23,8 @@ PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 
 MOD_ID = "bits_n_bobs"
-ASSET_NAMESPACES = {"bits_n_bobs", "create", "create_connected", "create_hypertube"}
-TAG_NAMESPACES = {"bits_n_bobs", "c", "create", "minecraft", "railways", "sable"}
+ASSET_NAMESPACES = {"bits_n_bobs"}
+TAG_NAMESPACES = {"bits_n_bobs", "c", "minecraft"}
 
 ITEM_ONLY = ["test_rope"]
 
@@ -74,21 +74,41 @@ CREATE_TEXTURE_FALLBACKS = {
 }
 
 
+VANILLA_TEXTURE_RENAMES_26 = {
+    "minecraft:block/chain": "minecraft:block/iron_chain",
+}
+
+
+def qualify_vanilla_ref(ref: str) -> str:
+    """Qualify unqualified `block/...` or `item/...` refs with `minecraft:` and apply 26.4.1 renames."""
+    out = ref
+    if ":" not in out and (out.startswith("block/") or out.startswith("item/")):
+        out = f"minecraft:{out}"
+    return VANILLA_TEXTURE_RENAMES_26.get(out, out)
+
+
 def remap_create_model_refs(obj: dict) -> tuple[dict, bool]:
-    """Replace missing `create:` parent/texture references with self-contained fallbacks."""
+    """Replace missing `create:` parent/texture references and qualify vanilla refs."""
     changed = False
     out = dict(obj)
     par = out.get("parent")
-    if isinstance(par, str) and par in CREATE_PARENT_FALLBACKS:
-        out["parent"] = CREATE_PARENT_FALLBACKS[par]
-        changed = True
+    if isinstance(par, str):
+        new_par = CREATE_PARENT_FALLBACKS.get(par, par)
+        if ":" not in new_par and (new_par.startswith("block/") or new_par.startswith("item/")):
+            new_par = f"minecraft:{new_par}"
+        if new_par != par:
+            out["parent"] = new_par
+            changed = True
     tex = out.get("textures")
     if isinstance(tex, dict):
         new_tex = {}
         for k, v in tex.items():
-            if isinstance(v, str) and v in CREATE_TEXTURE_FALLBACKS:
-                new_tex[k] = CREATE_TEXTURE_FALLBACKS[v]
-                changed = True
+            if isinstance(v, str) and not v.startswith("#"):
+                nv = CREATE_TEXTURE_FALLBACKS.get(v, v)
+                nv = qualify_vanilla_ref(nv)
+                if nv != v:
+                    changed = True
+                new_tex[k] = nv
             else:
                 new_tex[k] = v
         out["textures"] = new_tex
@@ -132,10 +152,13 @@ def props_to_horizon_state_defs(name: str, props: dict[str, list[str]]) -> tuple
         # Ensure wall blocks / chairs with partial multipart keys still have valid complete sets
         if set(values) <= {"false", "true"}:
             state_props[prop] = {"type": "boolean"}
-            if prop in ("up", "bottom", "top", "left_arm", "right_arm"):
-                defaults[prop] = "true" if prop == "up" else "false"
+            if prop in ("up", "left_arm", "right_arm"):
+                defaults[prop] = "true"
             else:
                 defaults[prop] = "false"
+        elif prop == "face":
+            state_props[prop] = {"type": "enum", "values": values}
+            defaults[prop] = "wall" if "wall" in values else values[0]
         elif prop == "power":
             all_powers = [str(i) for i in range(16)]
             state_props[prop] = {"type": "enum", "values": all_powers}
@@ -282,10 +305,19 @@ def convert_loot_condition_26(c: dict) -> dict:
     return out
 
 
+def normalize_int_number(val: object) -> object:
+    """Convert integer-valued floats (e.g. `1.0`) to JSON ints for Horizon 26.4.1 schema."""
+    if isinstance(val, float) and val.is_integer():
+        return int(val)
+    return val
+
+
 def convert_loot_function_26(f: dict) -> dict:
     """Convert a 1.21.1 loot function to Horizon 26.4.1 `modifier` shape."""
     ftype = f.get("function", f.get("type", ""))
     out = {k: v for k, v in f.items() if k not in ("function", "conditions", "neoforge:conditions")}
+    if "count" in out:
+        out["count"] = normalize_int_number(out["count"])
     out["type"] = ftype
     if "conditions" in f and isinstance(f["conditions"], list):
         conds = [convert_loot_condition_26(c) for c in f["conditions"] if isinstance(c, dict)]
@@ -296,7 +328,7 @@ def convert_loot_function_26(f: dict) -> dict:
     return out
 
 
-def convert_loot_table_26(table: dict) -> dict:
+def convert_loot_table_26(table: dict, block_name: str | None = None) -> dict:
     """Convert a 1.21.1 block loot table into Horizon 26.4.1 format (matching occultism-port)."""
     out: dict = {}
     for k in ("type", "random_sequence"):
@@ -308,9 +340,9 @@ def convert_loot_table_26(table: dict) -> dict:
             continue
         p: dict = {}
         if "rolls" in pool:
-            p["rolls"] = pool["rolls"]
+            p["rolls"] = normalize_int_number(pool["rolls"])
         if "bonus_rolls" in pool and pool["bonus_rolls"] != 0.0:
-            p["bonus_rolls"] = pool["bonus_rolls"]
+            p["bonus_rolls"] = normalize_int_number(pool["bonus_rolls"])
         if "conditions" in pool and isinstance(pool["conditions"], list):
             conds = [convert_loot_condition_26(c) for c in pool["conditions"] if isinstance(c, dict)]
             if len(conds) == 1:
@@ -318,13 +350,24 @@ def convert_loot_table_26(table: dict) -> dict:
             elif conds:
                 p["condition"] = conds
         entries = []
-        for entry in pool.get("entries", []):
+        raw_entries = pool.get("entries", [])
+        for entry in raw_entries:
             if not isinstance(entry, dict):
                 continue
             e: dict = {}
             for ek in ("type", "name", "weight", "quality"):
                 if ek in entry:
                     e[ek] = entry[ek]
+            # Standalone fallback for drops referencing unregistered `create:*` items.
+            if e.get("type") == "minecraft:item" and isinstance(e.get("name"), str) and e["name"].startswith("create:"):
+                # Multi-pool table (e.g. weathered_metal_girder_encased_shaft) already drops a
+                # valid bits_n_bobs block in another pool, so skip the extra create:* pool.
+                if len(table.get("pools", [])) > 1:
+                    continue
+                if block_name:
+                    e["name"] = f"{MOD_ID}:{block_name}"
+                else:
+                    continue
             if "conditions" in entry and isinstance(entry["conditions"], list):
                 conds = [convert_loot_condition_26(c) for c in entry["conditions"] if isinstance(c, dict)]
                 if len(conds) == 1:
@@ -338,9 +381,38 @@ def convert_loot_table_26(table: dict) -> dict:
                 elif mods:
                     e["modifier"] = mods
             entries.append(e)
+        if not entries:
+            continue
         p["entries"] = entries
         pools.append(p)
     out["pools"] = pools
+    return out
+
+
+def soften_foreign_tag_refs(tag: dict) -> dict:
+    """Mark every non-vanilla, non-bits_n_bobs tag entry as `required: false`.
+
+    Unresolved required entries (`create:*`, `#c:*`, ...) make Horizon abort the whole
+    resource-pack load, so foreign references must be optional in standalone builds.
+    """
+    def soften(entry: object) -> object:
+        if isinstance(entry, str):
+            ref = entry.lstrip("#")
+            ns = ref.split(":", 1)[0] if ":" in ref else "minecraft"
+            if ns in ("minecraft", MOD_ID):
+                return entry
+            return {"id": entry, "required": False}
+        if isinstance(entry, dict):
+            ref = str(entry.get("id", "")).lstrip("#")
+            ns = ref.split(":", 1)[0] if ":" in ref else "minecraft"
+            if ns not in ("minecraft", MOD_ID):
+                return {**entry, "required": False}
+        return entry
+
+    out = dict(tag)
+    for key in ("values", "remove"):
+        if isinstance(out.get(key), list):
+            out[key] = [soften(e) for e in out[key]]
     return out
 
 
@@ -501,7 +573,8 @@ def main() -> None:
 
             if folder == "loot_table" and ns == MOD_ID and name.endswith(".json"):
                 obj = json.loads(z.read(name).decode("utf-8"))
-                converted = convert_loot_table_26(obj)
+                bname = Path(name).stem if "/blocks/" in name else None
+                converted = convert_loot_table_26(obj, block_name=bname)
                 cc.write_json(MOD_DIR / name, converted)
                 counts["loot_tables"] += 1
             elif folder == "recipe" and name.endswith(".json"):
@@ -513,28 +586,44 @@ def main() -> None:
                 if converted is None:
                     counts["recipes_skipped_external"] += 1
                     continue
-                cc.write_json(MOD_DIR / name, converted)
+                # Move self-contained slab recycling recipes out of foreign `create/` namespace.
+                if ns == "create":
+                    dest_rel = f"data/{MOD_ID}/recipe/recycling/{Path(name).name}"
+                else:
+                    dest_rel = name
+                cc.write_json(MOD_DIR / dest_rel, converted)
                 counts["recipes_kept"] += 1
             elif folder == "tags" and ns in TAG_NAMESPACES and name.endswith(".json"):
-                obj = json.loads(z.read(name).decode("utf-8"))
-                # Filter out external create: refs inside tags? Keep tags as-is for datapack parity
-                # except skip create:stone_types if they reference missing create: items
+                # Skip tags referencing unregistered contraption entities or external stone sets.
+                if name == "data/c/tags/entity_type/teleporting_not_supported.json":
+                    continue
                 if ns == "create" and "stone_types" in name:
                     continue
+                obj = json.loads(z.read(name).decode("utf-8"))
+                obj = soften_foreign_tag_refs(obj)
                 cc.write_json(MOD_DIR / name, obj)
                 counts["tags_copied"] += 1
 
-        # 6. Copy any license files from jar (or write attribution notice)
+        # 5b. Ensure creative tab title key exists in en_us.json
+        en_us_path = MOD_DIR / "assets" / MOD_ID / "lang" / "en_us.json"
+        if en_us_path.is_file():
+            en_us = json.loads(en_us_path.read_text(encoding="utf-8"))
+            if "itemGroup.bits_n_bobs.base" not in en_us:
+                en_us["itemGroup.bits_n_bobs.base"] = "Create Bits 'n' Bobs"
+                cc.write_json(en_us_path, en_us)
+
+        # 6. Copy any license files from jar (or write attribution notice inside port & mod root)
+        notice_text = (
+            "Create Bits 'n' Bobs (bits_n_bobs-2.3.5.jar)\n"
+            "License: MIT (declared in META-INF/neoforge.mods.toml)\n"
+            "Authors: Cake, Kipti, NormalGuy, Astral, Spydnel\n"
+            "Assets and compatible data extracted for unofficial Horizon 26.4.1 port.\n"
+        )
         lics = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
         if not lics:
-            notice = PORT_DIR / "UPSTREAM-NOTICE"
-            notice.write_text(
-                "Create Bits 'n' Bobs (bits_n_bobs-2.3.5.jar)\n"
-                "License: MIT (declared in META-INF/neoforge.mods.toml)\n"
-                "Authors: Cake, Kipti, NormalGuy, Astral, Spydnel\n"
-                "Assets and compatible data extracted for unofficial Horizon 26.4.1 port.\n",
-                encoding="utf-8",
-            )
+            (PORT_DIR / "UPSTREAM-NOTICE").write_text(notice_text, encoding="utf-8")
+        # Place attribution notice at mod root so cargo-horizon-mod packages it into .hmod.
+        (MOD_DIR / "NOTICE").write_text(notice_text, encoding="utf-8")
 
     print(f"[PERMISSIVE_EXTRACT] {json.dumps(counts, indent=2)}")
 

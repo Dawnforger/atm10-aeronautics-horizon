@@ -42,11 +42,7 @@ pub struct Betteradvancements {
     state: Mutex<ModState>,
 }
 
-impl Betteradvancements {
-    fn is_shift_key(key: &str) -> bool {
-        matches!(key, "key.keyboard.left.shift" | "key.keyboard.right.shift" | "left_shift" | "right_shift" | "shift")
-    }
-}
+impl Betteradvancements {}
 
 #[mod_api::horizon_mod]
 impl Hooks for Betteradvancements {
@@ -106,7 +102,7 @@ impl Hooks for Betteradvancements {
                 unobtained.push(c.name.clone());
             }
         }
-        let done = !event.progress.criteria.is_empty() && unobtained.is_empty();
+        let done = event.progress.done;
         if let Ok(mut st) = self.state.lock() {
             st.progress
                 .record_criterion(event.advancement, obtained, unobtained, done);
@@ -124,6 +120,9 @@ impl Hooks for Betteradvancements {
                 let _ = host.mod_screen_open(rules::MOD_ID);
             }
             Some(PendingClientAction::CloseModScreen) => {
+                if let Ok(mut st) = self.state.lock() {
+                    st.ui.store_scroll();
+                }
                 host.mod_screen_close(rules::MOD_ID);
             }
             Some(PendingClientAction::OpenModSettings) => {
@@ -136,7 +135,7 @@ impl Hooks for Betteradvancements {
     fn screen_widgets(&self, host: &dyn ClientHost, event: &mut ScreenWidgetsEvent<'_>) {
         let is_own = event.screen.id == "mod" && host.mod_screen() == Some(rules::MOD_ID);
         if let Ok(st) = self.state.lock() {
-            game::populate_screen_widgets(event.screen, is_own, &st.config, event.widgets);
+            game::populate_screen_widgets(event.screen, is_own, &st.config, &st.ui, event.widgets);
         }
     }
 
@@ -202,23 +201,13 @@ impl Hooks for Betteradvancements {
         let Ok(mut st) = self.state.lock() else {
             return runtime::Flow::Continue;
         };
-        let ctrl_held = (event.modifiers & 0x2) != 0;
-        let dy = event.scroll[1];
-        if event.screen.id == "mod" && is_own {
-            if ctrl_held {
-                let step = if dy > 0.0 { 1 } else if dy < 0.0 { -1 } else { 0 };
-                st.ui.zoom = rules::step_zoom(st.ui.zoom, step);
-            } else {
-                st.ui.scroll_x += event.scroll[0] * rules::SCROLL_WHEEL_STEP;
-                st.ui.scroll_y += dy * rules::SCROLL_WHEEL_STEP;
-            }
-            return runtime::Flow::Cancel;
-        }
-        if event.screen.id == "advancements" && ctrl_held {
-            let step = if dy > 0.0 { 1 } else if dy < 0.0 { -1 } else { 0 };
-            st.ui.zoom = rules::step_zoom(st.ui.zoom, step);
-        }
-        runtime::Flow::Continue
+        game::handle_screen_scroll(
+            event.screen.id,
+            is_own,
+            event.scroll,
+            event.modifiers,
+            &mut st.ui,
+        )
     }
 
     fn screen_mouse_dragged_pre(
@@ -226,14 +215,17 @@ impl Hooks for Betteradvancements {
         host: &dyn ClientHost,
         event: &mut ScreenMouseDraggedPreEvent<'_>,
     ) -> runtime::Flow {
-        if event.screen.id == "mod" && host.mod_screen() == Some(rules::MOD_ID) && event.button == 0 {
-            if let Ok(mut st) = self.state.lock() {
-                st.ui.scroll_x += event.delta[0] as f64;
-                st.ui.scroll_y += event.delta[1] as f64;
-                return runtime::Flow::Cancel;
-            }
-        }
-        runtime::Flow::Continue
+        let is_own = event.screen.id == "mod" && host.mod_screen() == Some(rules::MOD_ID);
+        let Ok(mut st) = self.state.lock() else {
+            return runtime::Flow::Continue;
+        };
+        game::handle_screen_drag(
+            event.screen.id,
+            is_own,
+            event.button,
+            event.delta,
+            &mut st.ui,
+        )
     }
 
     fn screen_mouse_button_pressed_pre(
@@ -242,35 +234,9 @@ impl Hooks for Betteradvancements {
         event: &mut ScreenMouseButtonPressedPreEvent<'_>,
     ) -> runtime::Flow {
         if event.screen.id == "mod" && host.mod_screen() == Some(rules::MOD_ID) && event.button == 0 {
-            let [mx, my] = event.screen.mouse;
-            let [sw, sh] = [
-                event.screen.rect[2].max(320.0) as i32,
-                event.screen.rect[3].max(240.0) as i32,
-            ];
             if let Ok(mut st) = self.state.lock() {
-                let layout = rules::ScreenLayout::compute(sw, sh, st.config.ui_scaling, st.ui.zoom);
-                for (idx, _ns) in st.ui.cached_tabs.iter().enumerate() {
-                    let (tab_type, slot) = rules::TabType::tab_type_for_index(
-                        layout.window_w,
-                        layout.window_h,
-                        idx as i32,
-                        st.config.only_use_above_tabs,
-                    );
-                    if tab_type.is_mouse_over(
-                        layout.window_x,
-                        layout.window_y,
-                        slot,
-                        layout.window_w,
-                        layout.window_h,
-                        mx as f64,
-                        my as f64,
-                    ) {
-                        st.ui.selected_tab = idx;
-                        st.ui.scroll_x = 0.0;
-                        st.ui.scroll_y = 0.0;
-                        return runtime::Flow::Cancel;
-                    }
-                }
+                let ModState { config, ui, .. } = &mut *st;
+                return game::handle_mod_tab_click(event.screen.rect, event.screen.mouse, config, ui);
             }
         }
         runtime::Flow::Continue
@@ -281,27 +247,19 @@ impl Hooks for Betteradvancements {
         host: &dyn ClientHost,
         event: &mut ScreenKeyPressedPreEvent<'_>,
     ) -> runtime::Flow {
+        let is_own = event.screen.id == "mod" && host.mod_screen() == Some(rules::MOD_ID);
         if let Ok(mut st) = self.state.lock() {
-            if Self::is_shift_key(event.key) || (event.modifiers & 0x1) != 0 {
-                st.ui.shift_down = true;
+            let (flow, action) = game::handle_screen_key_pressed(
+                event.screen.id,
+                is_own,
+                event.key,
+                event.modifiers,
+                &mut st.ui,
+            );
+            if let Some(a) = action {
+                st.pending_action = Some(a);
             }
-            if event.screen.id == "mod" && host.mod_screen() == Some(rules::MOD_ID) {
-                match event.key {
-                    "key.keyboard.escape" | "escape" => {
-                        st.pending_action = Some(PendingClientAction::CloseModScreen);
-                        return runtime::Flow::Cancel;
-                    }
-                    "key.keyboard.equal" | "equal" => {
-                        st.ui.zoom = rules::step_zoom(st.ui.zoom, 1);
-                        return runtime::Flow::Cancel;
-                    }
-                    "key.keyboard.minus" | "minus" => {
-                        st.ui.zoom = rules::step_zoom(st.ui.zoom, -1);
-                        return runtime::Flow::Cancel;
-                    }
-                    _ => {}
-                }
-            }
+            return flow;
         }
         runtime::Flow::Continue
     }
@@ -311,7 +269,7 @@ impl Hooks for Betteradvancements {
         _host: &dyn ClientHost,
         event: &mut ScreenKeyReleasedPreEvent<'_>,
     ) -> runtime::Flow {
-        if Self::is_shift_key(event.key) {
+        if game::is_shift_key(event.key) {
             if let Ok(mut st) = self.state.lock() {
                 st.ui.shift_down = false;
             }
@@ -514,16 +472,222 @@ mod tests {
     #[test]
     fn screen_widgets_inventory_button_respects_config() {
         let mut cfg = BetterAdvancementsConfig::default();
+        let ui = UiState::default();
         let view = make_screen_view("inventory", [100.0, 50.0, 176.0, 166.0], [0.0, 0.0]);
 
         let mut widgets = Vec::new();
-        game::populate_screen_widgets(&view, false, &cfg, &mut widgets);
+        game::populate_screen_widgets(&view, false, &cfg, &ui, &mut widgets);
         assert!(widgets.is_empty(), "inventory button should be hidden by default");
 
         cfg.add_to_inventory = true;
-        game::populate_screen_widgets(&view, false, &cfg, &mut widgets);
+        game::populate_screen_widgets(&view, false, &cfg, &ui, &mut widgets);
         assert_eq!(widgets.len(), 1);
         assert_eq!(widgets[0].id, game::widgets::INV_OPEN_BA);
+        assert_eq!(widgets[0].rect, [276.0, 50.0, 28.0, 32.0]);
+    }
+
+    #[test]
+    fn or_requirement_advancement_uses_progress_done_flag() {
+        let mut host = FakeHost::new();
+        let mod_impl = Betteradvancements::default();
+
+        // OR-requirement advancement (e.g. mine_stone): 1 obtained, 2 unobtained, yet done == true.
+        let progress = AdvancementProgress::new(
+            vec![
+                CriterionProgress::new("cobblestone".into(), Some("2026-12-28 10:00:00 +0000".into())),
+                CriterionProgress::new("cobbled_deepslate".into(), None),
+                CriterionProgress::new("blackstone".into(), None),
+            ],
+            vec![vec!["cobblestone".into(), "cobbled_deepslate".into(), "blackstone".into()]],
+            1,
+            true,
+        );
+        let mut p_ev = PlayerAdvancementProgressEvent {
+            player: 1,
+            player_entity_id: 1,
+            name: "Tester",
+            advancement: "minecraft:story/mine_stone",
+            criterion: "cobblestone",
+            progress_type: ProgressType::Grant,
+            progress: &progress,
+        };
+        mod_impl.player_advancement_progress(&mut host, &mut p_ev);
+
+        let st = mod_impl.state.lock().unwrap();
+        assert_eq!(st.progress.completed_count(), 1);
+        assert_eq!(st.progress.in_progress_count(), 0);
+        let entry = st.progress.entries.get("minecraft:story/mine_stone").unwrap();
+        assert!(entry.done);
+        assert_eq!(entry.obtained_criteria, vec!["cobblestone".to_string()]);
+        assert_eq!(entry.unobtained_criteria.len(), 2);
+    }
+
+    #[test]
+    fn mod_screen_tab_scroll_history_and_pagination_widgets() {
+        let mut ui = UiState::default();
+        ui.cached_tabs = vec!["minecraft".into(), "allthemods".into(), "create".into()];
+        ui.scroll_x = -42.0;
+        ui.scroll_y = -18.0;
+        ui.switch_tab(1);
+        assert_eq!(ui.selected_tab, 1);
+        assert_eq!((ui.scroll_x, ui.scroll_y), (0.0, 0.0));
+
+        ui.scroll_x = -12.0;
+        ui.scroll_y = -6.0;
+        ui.switch_tab(0);
+        assert_eq!((ui.scroll_x, ui.scroll_y), (-42.0, -18.0));
+
+        ui.switch_tab(1);
+        assert_eq!((ui.scroll_x, ui.scroll_y), (-12.0, -6.0));
+
+        // Reset clears active tab scroll and zoom only.
+        ui.zoom = 1.6;
+        ui.reset_active_view();
+        assert_eq!((ui.zoom, ui.scroll_x, ui.scroll_y), (1.0, 0.0, 0.0));
+        ui.switch_tab(0);
+        assert_eq!((ui.scroll_x, ui.scroll_y), (-42.0, -18.0));
+
+        // Pagination widgets appear only when max_pages > 0.
+        let cfg = BetterAdvancementsConfig::default();
+        let view = make_screen_view("mod", [30.0, 40.0, 400.0, 200.0], [0.0, 0.0]);
+        let mut w_single = Vec::new();
+        game::populate_screen_widgets(&view, true, &cfg, &ui, &mut w_single);
+        assert!(!w_single.iter().any(|w| w.id == game::widgets::MOD_PAGE_NEXT));
+
+        ui.max_pages = 2;
+        ui.tab_page = 0;
+        let mut w_multi = Vec::new();
+        game::populate_screen_widgets(&view, true, &cfg, &ui, &mut w_multi);
+        assert!(w_multi.iter().any(|w| w.id == game::widgets::MOD_PAGE_PREV));
+        assert!(w_multi.iter().any(|w| w.id == game::widgets::MOD_PAGE_NEXT));
+
+        let mut cfg_mut = cfg;
+        assert_eq!(game::handle_widget_click(game::widgets::MOD_PAGE_NEXT, &mut cfg_mut, &mut ui), (Some(true), None));
+        assert_eq!(ui.tab_page, 1);
+        game::handle_widget_click(game::widgets::MOD_PAGE_NEXT, &mut cfg_mut, &mut ui);
+        assert_eq!(ui.tab_page, 2);
+        game::handle_widget_click(game::widgets::MOD_PAGE_NEXT, &mut cfg_mut, &mut ui);
+        assert_eq!(ui.tab_page, 2);
+        game::handle_widget_click(game::widgets::MOD_PAGE_PREV, &mut cfg_mut, &mut ui);
+        assert_eq!(ui.tab_page, 1);
+    }
+
+    #[test]
+    fn command_reset_and_recipe_progress_reporting() {
+        let mut host = FakeHost::new();
+        let mod_impl = Betteradvancements::default();
+        mod_impl.state.lock().unwrap().progress.record_done("minecraft:recipes/misc/stick");
+        let source = command::CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+
+        // progress hides recipes but reports hidden count clearly
+        let inv = make_invocation(vec!["betteradvancements", "progress"], vec![]);
+        let mut ev = RunModCommandEvent { source: &source, command: &inv, cancelled: false };
+        assert_eq!(mod_impl.run_mod_command(&mut host, &mut ev), runtime::Flow::Cancel);
+        assert!(host.commands.feedback.iter().any(|t| t.plain().contains("recipes_hidden=1")));
+
+        // progress recipes reveals recipe unlocks
+        let inv = make_invocation(
+            vec!["betteradvancements", "progress"],
+            vec![command::CommandArgument::new("filter".into(), command::CommandArgumentValue::String("recipes".into()))],
+        );
+        let mut ev = RunModCommandEvent { source: &source, command: &inv, cancelled: false };
+        assert_eq!(mod_impl.run_mod_command(&mut host, &mut ev), runtime::Flow::Cancel);
+        assert!(host.commands.feedback.iter().any(|t| t.plain().contains("minecraft:recipes/misc/stick")));
+
+        // set + reset restores defaults
+        let inv = make_invocation(
+            vec!["ba", "set"],
+            vec![
+                command::CommandArgument::new("key".into(), command::CommandArgumentValue::String("ui_scaling".into())),
+                command::CommandArgument::new("value".into(), command::CommandArgumentValue::String("60".into())),
+            ],
+        );
+        let mut ev = RunModCommandEvent { source: &source, command: &inv, cancelled: false };
+        mod_impl.run_mod_command(&mut host, &mut ev);
+        assert_eq!(mod_impl.state.lock().unwrap().config.ui_scaling, 60);
+
+        let inv = make_invocation(vec!["ba", "reset"], vec![]);
+        let mut ev = RunModCommandEvent { source: &source, command: &inv, cancelled: false };
+        assert_eq!(mod_impl.run_mod_command(&mut host, &mut ev), runtime::Flow::Cancel);
+        assert_eq!(mod_impl.state.lock().unwrap().config.ui_scaling, 100);
+        assert!(host.commands.feedback.iter().any(|t| t.plain().contains("Reset all 16 options")));
+    }
+
+    #[test]
+    fn screen_input_scroll_drag_keys_tab_click_and_shift() {
+        let mod_impl = Betteradvancements::default();
+        let host = FakeHost::new();
+        let adv_view = make_screen_view("advancements", [50.0, 40.0, 252.0, 140.0], [60.0, 60.0]);
+
+        // Shift key tracking through full Hooks::screen_key_*_pre on FakeHost
+        let mut kp = ScreenKeyPressedPreEvent {
+            screen: &adv_view,
+            key: "key.keyboard.left.shift",
+            modifiers: 0x1,
+            repeat: false,
+            cancelled: false,
+        };
+        mod_impl.screen_key_pressed_pre(&host, &mut kp);
+        assert!(mod_impl.state.lock().unwrap().ui.shift_down);
+
+        let mut kr = ScreenKeyReleasedPreEvent {
+            screen: &adv_view,
+            key: "key.keyboard.left.shift",
+            modifiers: 0,
+            cancelled: false,
+        };
+        mod_impl.screen_key_released_pre(&host, &mut kr);
+        assert!(!mod_impl.state.lock().unwrap().ui.shift_down);
+
+        // Vanilla advancements screen Ctrl-scroll zoom through Hooks on FakeHost
+        let mut adv_zoom = ScreenMouseScrolledPreEvent {
+            screen: &adv_view,
+            scroll: [0.0, 1.0],
+            modifiers: 0x2,
+            cancelled: false,
+        };
+        assert_eq!(mod_impl.screen_mouse_scrolled_pre(&host, &mut adv_zoom), runtime::Flow::Continue);
+        assert_eq!(mod_impl.state.lock().unwrap().ui.zoom, 1.2);
+
+        // Own mod screen input handlers (FakeHost has no client mod_screen backend)
+        let mut ui = UiState::default();
+        assert_eq!(game::handle_screen_scroll("mod", true, [0.0, 1.0], 0x2, &mut ui), runtime::Flow::Cancel);
+        assert_eq!(ui.zoom, 1.2);
+        assert_eq!(game::handle_screen_scroll("mod", true, [2.0, -1.0], 0, &mut ui), runtime::Flow::Cancel);
+        assert_eq!((ui.scroll_x, ui.scroll_y), (32.0, -16.0));
+        assert_eq!(game::handle_screen_drag("mod", true, 0, [-10.0, 5.0], &mut ui), runtime::Flow::Cancel);
+        assert_eq!((ui.scroll_x, ui.scroll_y), (22.0, -11.0));
+        assert_eq!(game::handle_screen_key_pressed("mod", true, "key.keyboard.equal", 0, &mut ui), (runtime::Flow::Cancel, None));
+        assert_eq!(ui.zoom, 1.4);
+        assert_eq!(game::handle_screen_key_pressed("mod", true, "key.keyboard.minus", 0, &mut ui), (runtime::Flow::Cancel, None));
+        assert_eq!(ui.zoom, 1.2);
+
+        ui.max_pages = 1;
+        assert_eq!(game::handle_screen_key_pressed("mod", true, "key.keyboard.page.down", 0, &mut ui), (runtime::Flow::Cancel, None));
+        assert_eq!(ui.tab_page, 1);
+        assert_eq!(game::handle_screen_key_pressed("mod", true, "key.keyboard.page.up", 0, &mut ui), (runtime::Flow::Cancel, None));
+        assert_eq!(ui.tab_page, 0);
+
+        ui.cached_tabs = vec!["minecraft".into(), "allthemods".into()];
+        let cfg = BetterAdvancementsConfig::default();
+        let layout = rules::ScreenLayout::compute(580, 290, cfg.ui_scaling, ui.zoom);
+        // Click tab 1 (Above slot 1)
+        let tab1_x = (layout.window_x + rules::TabType::Above.get_x(1, layout.window_w, layout.window_h) + 10) as f32;
+        let tab1_y = (layout.window_y + rules::TabType::Above.get_y(1, layout.window_w, layout.window_h) + 10) as f32;
+        assert_eq!(game::handle_mod_tab_click([0.0, 0.0, 580.0, 290.0], [tab1_x, tab1_y], &cfg, &mut ui), runtime::Flow::Cancel);
+        assert_eq!(ui.selected_tab, 1);
+        assert_eq!(ui.scroll_history.get("minecraft"), Some(&(22.0, -11.0)));
+
+        // Escape stores active tab scroll and requests CloseModScreen
+        ui.scroll_x = -8.0;
+        ui.scroll_y = -4.0;
+        assert_eq!(
+            game::handle_screen_key_pressed("mod", true, "key.keyboard.escape", 0, &mut ui),
+            (runtime::Flow::Cancel, Some(PendingClientAction::CloseModScreen))
+        );
+        assert_eq!(ui.scroll_history.get("allthemods"), Some(&(-8.0, -4.0)));
     }
 
     #[test]

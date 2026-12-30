@@ -1,0 +1,18 @@
+{
+  "port_id": "explorerscompass",
+  "verdict": "APPROVED",
+  "parity_pct": 91,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom durability bar rendering (isBarVisible/getBarWidth/getBarColor) has pure-Rust rules helpers but Horizon ItemPart does not expose custom durability bar hooks; remaining uses are shown in tooltip and /explorerscompass info.",
+    "TOML config file persistence and Options UI page are not yet wired; upstream defaults and bounds are enforced via /explorerscompass config commands.",
+    "Structure search uses Horizon's synchronous LevelRef::find_nearest_structure rather than upstream's async ConcentricRings/RandomSpread workers; Search for Next probes offset origins around the player instead of skipping exact positions inside the generator.",
+    "Cross-dimension structure generation map and StructureType grouping are not exposed by Horizon's datapack entry listing; dimension and group are inferred by ID heuristic (non-vanilla defaults to current dimension).",
+    "Item-frame compass needle orientation is unavailable because ItemModelOwner does not expose framed item-frame entity direction; unowned stacks render frame 16.",
+    "Fallback Y when no safe teleport column is found uses sea_level.clamp(min_y, max_y) instead of upstream's hardcoded 256."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (CC BY-NC-SA 4.0; NOTICE bundled inside dist/explorerscompass.hmod; 0 declared blocks, 1 item, 2 flat recipes, 4 plural-recipes advancements, 1 tag, 32 atlas sprites). Verified dist/explorerscompass.hmod (125,386 B, 94 entries, SHA-256 19400338..., texture_audit 100% ok=True [up from 89% ok=False], STATIC_OK #522). Live wave_verify.py passed 35/35 steps in 6.81s (0 log_errors), verifying give, list (34 structures), info, next guard, config toggles (radius/xp/teleport/coords/durability), search village_plains, repair, reset, and teleport guard. Visual check n/a (0 declared blocks)."
+}

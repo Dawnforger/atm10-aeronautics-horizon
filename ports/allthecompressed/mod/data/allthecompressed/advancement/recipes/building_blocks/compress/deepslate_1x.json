@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/deepslate_1x"
+        "recipes": [
+          "allthecompressed:compress/deepslate_1x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

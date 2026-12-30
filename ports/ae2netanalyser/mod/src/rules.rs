@@ -20,10 +20,17 @@ pub const COMP_GLOBAL_POS: &str = "ae2netanalyser:global_pos";
 
 /// Default node cube scale from `ItemNetworkAnalyzer.<clinit>`.
 pub const DEFAULT_NODE_SIZE: f32 = 0.4;
-/// Minimum configurable node cube scale.
+/// Minimum configurable node cube scale (`GuiAnalyser.changeSize`).
 pub const MIN_NODE_SIZE: f32 = 0.1;
-/// Maximum configurable node cube scale.
-pub const MAX_NODE_SIZE: f32 = 1.0;
+/// Maximum configurable node cube scale (`GuiAnalyser.changeSize` clamps to `[0.1, 0.9]`).
+pub const MAX_NODE_SIZE: f32 = 0.9;
+
+/// Default line width for normal/compressed network links (4:1 ratio with dense links, matching `NetworkRender.drawLink` `0.025` vs `0.1`).
+pub const NORMAL_LINK_WIDTH: f32 = 1.5;
+/// Default line width for dense network links (4x normal link width).
+pub const DENSE_LINK_WIDTH: f32 = 6.0;
+/// Profile overlay cube half-extent (`ProfileRender.createVBO`: `CUBE_SIZE = 0.8f`, `drawCube` divides by 2).
+pub const PROFILE_BOX_HALF_EXTENT: f64 = 0.4;
 
 /// Default tick profiler duration in seconds (`ItemTickAnalyzer.defaultConfig`).
 pub const DEFAULT_PROFILE_DURATION_SECS: u32 = 60;
@@ -81,14 +88,25 @@ impl ColorData {
         Self::new(a, r, g, b)
     }
 
-    /// Parse a 6-digit hex color string (optional leading `#`).
-    pub fn parse_hex(s: &str, alpha: f32) -> Option<Self> {
+    /// Parse a 6-digit (`rrggbb`, using `default_alpha`) or 8-digit (`aarrggbb`) hex color string (optional leading `#`).
+    pub fn parse_hex(s: &str, default_alpha: f32) -> Option<Self> {
         let clean = s.strip_prefix('#').unwrap_or(s);
-        if clean.len() != 6 || !clean.bytes().all(|b| b.is_ascii_hexdigit()) {
+        if !clean.bytes().all(|b| b.is_ascii_hexdigit()) {
             return None;
         }
-        let rgb = u32::from_str_radix(clean, 16).ok()?;
-        Some(Self::from_rgb_hex(rgb, alpha))
+        match clean.len() {
+            6 => {
+                let rgb = u32::from_str_radix(clean, 16).ok()?;
+                Some(Self::from_rgb_hex(rgb, default_alpha))
+            }
+            8 => {
+                let argb = u32::from_str_radix(clean, 16).ok()?;
+                let a = ((argb >> 24) & 0xFF) as f32 / 255.0;
+                let rgb = argb & 0x00FF_FFFF;
+                Some(Self::from_rgb_hex(rgb, a))
+            }
+            _ => None,
+        }
     }
 
     /// Pack into `0xAARRGGBB`.
@@ -185,8 +203,9 @@ impl AnalyserMode {
         matches!(self, Self::Full | Self::Channels | Self::NoNum | Self::P2p)
     }
 
+    /// Channel numbers are drawn only in `AnalyserMode::Full` (matches `NetworkRender.tick`).
     pub fn show_channel_numbers(self) -> bool {
-        matches!(self, Self::Full | Self::Channels)
+        matches!(self, Self::Full)
     }
 
     pub fn only_p2p(self) -> bool {
@@ -1012,6 +1031,7 @@ pub struct OverlayLine {
     pub from: [f64; 3],
     pub to: [f64; 3],
     pub argb: u32,
+    pub width: f32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -1070,10 +1090,16 @@ pub fn build_network_overlay(
                 f64::from(link.b[1]) + 0.5,
                 f64::from(link.b[2]) + 0.5,
             ];
+            let width = if link.flag == LinkFlag::Dense {
+                DENSE_LINK_WIDTH
+            } else {
+                NORMAL_LINK_WIDTH
+            };
             plan.lines.push(OverlayLine {
                 from,
                 to,
                 argb: cfg.color_for_link(link.flag).to_argb_u32(),
+                width,
             });
             if show_nums && link.channels > 0 {
                 plan.labels.push(OverlayLabel {
@@ -1116,7 +1142,7 @@ pub fn build_profile_overlay(
         ];
         plan.boxes.push(OverlayBox {
             center,
-            half_extent: 0.51,
+            half_extent: PROFILE_BOX_HALF_EXTENT,
             argb: color,
         });
         plan.labels.push(OverlayLabel {

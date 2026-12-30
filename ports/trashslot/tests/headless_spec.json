@@ -18,7 +18,23 @@
     },
     {
       "action": "assert_message",
-      "contains": "[TrashSlot]"
+      "contains": "[TrashSlot] slot=empty"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot deny list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deny list is empty"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot trash 99"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Slot must be between 0 and 40"
     },
     {
       "action": "command",
@@ -27,6 +43,14 @@
     {
       "action": "assert_message",
       "contains": "Destroyed 16x cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "already empty"
     },
     {
       "action": "command",
@@ -43,6 +67,22 @@
     {
       "action": "assert_message",
       "contains": "Added minecraft:cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot deny add minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "already in deny list"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot deny list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:cobblestone"
     },
     {
       "action": "command",
@@ -83,6 +123,8 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*trashslot",
-    "panicked at.*trashslot"
+    "panicked at.*trashslot",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

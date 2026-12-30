@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sophisticatedstorage:item/storage_input"
+    "model": "sophisticatedstorage:block/storage_input"
   }
 }

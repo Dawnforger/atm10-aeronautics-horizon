@@ -14,6 +14,14 @@
     },
     {
       "action": "command",
+      "cmd": "neg glyphs"
+    },
+    {
+      "action": "assert_message",
+      "contains": "effects=8"
+    },
+    {
+      "action": "command",
       "cmd": "neg glyph not_enough_glyphs:glyph_chaining"
     },
     {
@@ -30,11 +38,11 @@
     },
     {
       "action": "command",
-      "cmd": "neg binder dye purple"
+      "cmd": "neg binder dye cyan"
     },
     {
       "action": "assert_message",
-      "contains": "dyed purple"
+      "contains": "dyed cyan"
     },
     {
       "action": "command",
@@ -58,7 +66,55 @@
     },
     {
       "action": "assert_message",
-      "contains": "contingency=fall"
+      "contains": "threshold=5.0blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "neg filter not_enough_glyphs:glyph_filter_light 2 9"
+    },
+    {
+      "action": "assert_message",
+      "contains": "pass=false"
+    },
+    {
+      "action": "command",
+      "cmd": "neg filter not_enough_glyphs:glyph_filter_dark 2 9"
+    },
+    {
+      "action": "assert_message",
+      "contains": "pass=true"
+    },
+    {
+      "action": "command",
+      "cmd": "neg flatten 50 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "damage=8.41"
+    },
+    {
+      "action": "command",
+      "cmd": "neg resize 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "not_enough_glyphs:grow"
+    },
+    {
+      "action": "command",
+      "cmd": "neg resize -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "not_enough_glyphs:shrink"
+    },
+    {
+      "action": "command",
+      "cmd": "neg stuffed 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "crush_mult=1.50x"
     },
     {
       "action": "command",
@@ -66,11 +122,36 @@
     },
     {
       "action": "command",
+      "cmd": "give @s not_enough_glyphs:glyph_chaining"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s not_enough_glyphs:glyph_propagate_plane"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s not_enough_glyphs:thread_wild_magic"
+    },
+    {
+      "action": "command",
       "cmd": "effect give @s not_enough_glyphs:grow 10 0"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @s not_enough_glyphs:shrink 10 0"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @s not_enough_glyphs:stuffed 10 0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*not_enough_glyphs",
-    "panicked at.*not_enough_glyphs"
+    "panicked at.*not_enough_glyphs",
+    "recipes: invalid ingredient",
+    "recipes: not_enough_glyphs:.*skipped",
+    "mod not_enough_glyphs: invalid data file",
+    "invalid data file.*not_enough_glyphs",
+    "using the missing texture for not_enough_glyphs:"
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "chipped:paper_oak_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "chipped:paper_oak_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "chipped:blocks/paper_oak_door"
+}

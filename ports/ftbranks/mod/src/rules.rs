@@ -35,6 +35,23 @@ pub fn is_valid_id(id: &str) -> bool {
         })
 }
 
+/// Strip legacy trailing `.*` wildcard suffixes matching upstream FTB Ranks
+/// (`RankImpl.fromSNBT` / `PlayerRankData.fromSNBT`). Returns `(canonical, stripped)`.
+pub fn strip_wildcard_suffix(node: &str) -> (&str, bool) {
+    let mut cur = node;
+    let mut changed = false;
+    while let Some(prefix) = cur.strip_suffix(".*") {
+        cur = prefix;
+        changed = true;
+    }
+    (cur, changed)
+}
+
+/// Reserved top-level rank fields matching upstream `RankImpl.SPECIAL_FIELDS`.
+pub fn is_reserved_rank_field(node: &str) -> bool {
+    matches!(node, "name" | "power" | "condition")
+}
+
 /// Normalize a display name into a rank ID matching FTB Ranks:
 /// lowercase, `+` -> `_plus`, `[^a-z0-9_]` -> `_`, collapse repeated `_`.
 pub fn normalize_rank_name(name: &str) -> String {
@@ -818,6 +835,10 @@ impl RankStore {
         self.ranks.len()
     }
 
+    pub fn player_count(&self) -> usize {
+        self.players.len()
+    }
+
     /// Create a rank. Returns error if normalized ID is empty or already exists.
     pub fn create_rank(&mut self, name: &str, power: i32) -> Result<Rank, String> {
         let id = normalize_rank_name(name);
@@ -918,19 +939,32 @@ impl RankStore {
         node: &str,
         value: PermValue,
     ) -> Result<(), String> {
+        let (canonical, _) = strip_wildcard_suffix(node);
+        if canonical.is_empty() {
+            return Err("Permission node cannot be empty".to_owned());
+        }
+        if canonical == "condition" {
+            return Err("use '/ftbranks condition' to set conditions".to_owned());
+        }
+        if is_reserved_rank_field(canonical) {
+            return Err(format!(
+                "'{canonical}' is a reserved rank field and cannot be set as a permission node"
+            ));
+        }
         let rank = self
             .get_rank_mut(rank_id)
             .ok_or_else(|| format!("Unknown rank '{rank_id}'!"))?;
-        rank.set_permission(node.to_owned(), value);
+        rank.set_permission(canonical.to_owned(), value);
         self.ranks_dirty = true;
         Ok(())
     }
 
     pub fn remove_rank_permission(&mut self, rank_id: &str, node: &str) -> Result<bool, String> {
+        let (canonical, _) = strip_wildcard_suffix(node);
         let rank = self
             .get_rank_mut(rank_id)
             .ok_or_else(|| format!("Unknown rank '{rank_id}'!"))?;
-        let removed = rank.remove_permission(node);
+        let removed = rank.remove_permission(canonical);
         if removed {
             self.ranks_dirty = true;
         }
@@ -957,20 +991,25 @@ impl RankStore {
         node: &str,
         value: PermValue,
     ) {
+        let (canonical, _) = strip_wildcard_suffix(node);
+        if canonical.is_empty() {
+            return;
+        }
         let p = self.ensure_player(uuid, player_name);
         if value.is_empty() {
-            p.permissions.remove(node);
+            p.permissions.remove(canonical);
         } else {
-            p.permissions.insert(node.to_owned(), value);
+            p.permissions.insert(canonical.to_owned(), value);
         }
         self.players_dirty = true;
     }
 
     pub fn remove_player_permission(&mut self, uuid: u128, node: &str) -> bool {
+        let (canonical, _) = strip_wildcard_suffix(node);
         let Some(p) = self.players.get_mut(&uuid) else {
             return false;
         };
-        let removed = p.permissions.remove(node).is_some();
+        let removed = p.permissions.remove(canonical).is_some();
         if removed {
             self.players_dirty = true;
         }
@@ -1005,8 +1044,9 @@ impl RankStore {
 
     /// Evaluate whether `rank_id` is currently active for `player` (with cycle protection).
     pub fn is_rank_active(&self, rank_id: &str, player: &PlayerSnapshot) -> bool {
+        let norm = normalize_rank_name(rank_id);
         let mut visited = BTreeSet::new();
-        self.is_rank_active_inner(rank_id, player, &mut visited)
+        self.is_rank_active_inner(&norm, player, &mut visited)
     }
 
     fn is_rank_active_inner(
@@ -1144,14 +1184,19 @@ impl RankStore {
                 break;
             }
             node.push('.');
-            node.push_str(part);
+            if part.contains('*') {
+                node.push_str(&part.replace('*', "all"));
+            } else {
+                node.push_str(part);
+            }
         }
         self.get_permission_value(player, &node).as_bool()
     }
 
     /// Check whether a root command name should be visible to `player` in their command tree.
     pub fn is_root_command_allowed(&self, player: &PlayerSnapshot, root: &str) -> bool {
-        let node = format!("{NODE_COMMAND_PREFIX}{root}");
+        let sanitized = root.replace('*', "all");
+        let node = format!("{NODE_COMMAND_PREFIX}{sanitized}");
         self.get_permission_value(player, &node)
             .as_bool()
             .unwrap_or(true)
@@ -1198,17 +1243,22 @@ impl RankStore {
     }
 
     /// Load ranks from JSON, replacing current ranks.
+    /// Legacy trailing `.*` wildcard suffixes are stripped and mark `ranks_dirty` for migration.
     pub fn load_ranks_json(&mut self, text: &str) -> Result<usize, String> {
         let root = parse_json(text)?;
         let obj = root
             .as_object()
             .ok_or_else(|| "ranks.json root must be an object".to_owned())?;
         let mut loaded = BTreeMap::new();
+        let mut migrated = false;
         for (id, val) in obj {
             let rmap = val
                 .as_object()
                 .ok_or_else(|| format!("rank '{id}' must be an object"))?;
             let norm = normalize_rank_name(id);
+            if norm != *id {
+                migrated = true;
+            }
             let name = rmap
                 .get("name")
                 .and_then(JsonValue::as_str)
@@ -1224,19 +1274,26 @@ impl RankStore {
             };
             let mut rank = Rank::new(norm.clone(), name, power).with_condition(condition);
             for (k, v) in rmap {
-                if matches!(k.as_str(), "name" | "power" | "condition") {
+                if is_reserved_rank_field(k) {
+                    continue;
+                }
+                let (canonical, stripped) = strip_wildcard_suffix(k);
+                if stripped {
+                    migrated = true;
+                }
+                if canonical.is_empty() || is_reserved_rank_field(canonical) {
                     continue;
                 }
                 let pv = PermValue::from_json(v);
                 if !pv.is_empty() {
-                    rank.permissions.insert(k.clone(), pv);
+                    rank.permissions.insert(canonical.to_owned(), pv);
                 }
             }
             loaded.insert(norm, rank);
         }
         let count = loaded.len();
         self.ranks = loaded;
-        self.ranks_dirty = false;
+        self.ranks_dirty = migrated;
         Ok(count)
     }
 
@@ -1264,12 +1321,14 @@ impl RankStore {
     }
 
     /// Load player data from JSON, replacing current player data.
+    /// Legacy trailing `.*` wildcard suffixes are stripped and mark `players_dirty` for migration.
     pub fn load_players_json(&mut self, text: &str) -> Result<usize, String> {
         let root = parse_json(text)?;
         let obj = root
             .as_object()
             .ok_or_else(|| "players.json root must be an object".to_owned())?;
         let mut loaded = BTreeMap::new();
+        let mut migrated = false;
         for (uuid_str, val) in obj {
             let Some(uuid) = parse_uuid(uuid_str) else {
                 continue;
@@ -1286,14 +1345,25 @@ impl RankStore {
             if let Some(ranks_map) = pmap.get("ranks").and_then(JsonValue::as_object) {
                 for (rid, ts_val) in ranks_map {
                     let ts = ts_val.as_i64().unwrap_or(0);
-                    data.added_ranks.insert(normalize_rank_name(rid), ts);
+                    let norm = normalize_rank_name(rid);
+                    if norm != *rid {
+                        migrated = true;
+                    }
+                    data.added_ranks.insert(norm, ts);
                 }
             }
             if let Some(perms_map) = pmap.get("permissions").and_then(JsonValue::as_object) {
                 for (k, v) in perms_map {
+                    let (canonical, stripped) = strip_wildcard_suffix(k);
+                    if stripped {
+                        migrated = true;
+                    }
+                    if canonical.is_empty() {
+                        continue;
+                    }
                     let pv = PermValue::from_json(v);
                     if !pv.is_empty() {
-                        data.permissions.insert(k.clone(), pv);
+                        data.permissions.insert(canonical.to_owned(), pv);
                     }
                 }
             }
@@ -1301,7 +1371,7 @@ impl RankStore {
         }
         let count = loaded.len();
         self.players = loaded;
-        self.players_dirty = false;
+        self.players_dirty = migrated;
         Ok(count)
     }
 }
@@ -1316,7 +1386,10 @@ pub fn generate_readme(command_names: &[String]) -> String {
         String::new(),
         "= All available command nodes =".to_owned(),
     ];
-    let mut sorted: Vec<&str> = command_names.iter().map(String::as_str).collect();
+    let mut sorted: Vec<String> = command_names
+        .iter()
+        .map(|s| s.replace('*', "all"))
+        .collect();
     sorted.sort_unstable();
     sorted.dedup();
     for cmd in sorted {
@@ -1424,6 +1497,14 @@ pub fn parse_formatted_name(template: &str, player_name: &str) -> Result<Vec<Sty
 
     while i < chars.len() {
         let ch = chars[i];
+        if ch == '\\' && i + 1 < chars.len() {
+            let next = chars[i + 1];
+            if matches!(next, '&' | '§' | '{' | '}' | '\\') {
+                buf.push(next);
+                i += 2;
+                continue;
+            }
+        }
         if ch == '&' || ch == '§' {
             if i + 1 >= chars.len() {
                 return Err("Invalid formatting! Can't end string with & or §!".to_owned());
@@ -1433,10 +1514,8 @@ pub fn parse_formatted_name(template: &str, player_name: &str) -> Result<Vec<Sty
                 let hex: String = chars[i + 2..i + 8].iter().collect();
                 if hex.bytes().all(|b| b.is_ascii_hexdigit()) {
                     flush(&mut buf, &style, &mut spans);
-                    style = ChatStyle {
-                        color: Some(format!("#{}", hex.to_ascii_lowercase())),
-                        ..ChatStyle::default()
-                    };
+                    // TextColor.withColor preserves existing decorations (bold, italic, etc.).
+                    style.color = Some(format!("#{}", hex.to_ascii_lowercase()));
                     i += 8;
                     continue;
                 }

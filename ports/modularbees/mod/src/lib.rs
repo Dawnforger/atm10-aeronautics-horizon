@@ -4,6 +4,8 @@
 //! Horizon `Hooks`, `BlockPart`, recipe type registration, commands, tooltips, and
 //! `server_tick` simulation live here.
 
+pub mod notice;
+pub mod optional_data;
 pub mod rules;
 mod game;
 
@@ -12,12 +14,15 @@ use rules::{
     BeeExtractorState, CentrifugeState, ElectrodeKind, GearboxState, HeaterState, HiveState,
     OverclockerState, StructureError, TreaterState, WorldMachines,
 };
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Shared runtime state held across hooks and block parts.
 #[derive(Default)]
 pub struct State {
     pub machines: Mutex<WorldMachines>,
+    pub productivebees_loaded: AtomicBool,
+    pub productivelib_loaded: AtomicBool,
 }
 
 impl State {
@@ -275,8 +280,13 @@ impl GearboxPart {
                 .entry((dim, pos))
                 .or_insert_with(GearboxState::default);
             if let Some(ref item) = held {
-                if item == "minecraft:honeycomb" || item == "productivebees:wax" {
-                    let added = gb.add_wax(100);
+                let wax_amount = match item.as_str() {
+                    "minecraft:honeycomb" | "productivebees:wax" => Some(1),
+                    "minecraft:honeycomb_block" | "productivebees:wax_block" => Some(9),
+                    _ => None,
+                };
+                if let Some(amount) = wax_amount {
+                    let added = gb.add_wax(amount);
                     return format!(
                         "Added {} wax to Gearbox ({}/{})",
                         added, gb.wax, rules::GEARBOX_MAX_WAX
@@ -492,7 +502,14 @@ fn run_command(
 
 #[mod_api::horizon_mod]
 impl Hooks for Modularbees {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.state
+            .productivebees_loaded
+            .store(ctx.mods().get("productivebees").is_some(), Ordering::Relaxed);
+        self.state
+            .productivelib_loaded
+            .store(ctx.mods().get("productivelib").is_some(), Ordering::Relaxed);
+
         // Register custom recipe types so extracted modularbees recipe JSONs load cleanly.
         for kind in [rules::RECIPE_TYPE_ELECTRODE, rules::RECIPE_TYPE_TREATER] {
             r.register_recipe_type(kind);
@@ -526,6 +543,14 @@ impl Hooks for Modularbees {
 
         let extractor = r.block_key(rules::BLOCK_BEE_EXTRACTOR);
         r.block_part(extractor, BeeExtractorPart(s.clone()));
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let has_pb = self.state.productivebees_loaded.load(Ordering::Relaxed);
+        let has_plib = self.state.productivelib_loaded.load(Ordering::Relaxed);
+        event
+            .files
+            .extend(optional_data::active_files(has_pb, has_plib));
     }
 
     fn server_tick(&self, _host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
@@ -719,5 +744,68 @@ mod tests {
             .unwrap()
             .plain();
         assert!(resp.contains("Usage: /modularbees check"), "got: {resp}");
+    }
+
+    #[test]
+    fn optional_data_gates_productivebees_and_productivelib_entries() {
+        assert!(optional_data::OPTIONAL_DATA.len() >= 16);
+        assert!(optional_data::active_files(false, false).is_empty());
+
+        let pb_only = optional_data::active_files(true, false);
+        assert!(pb_only.iter().any(|(p, _)| p == "recipe/modularbees:bottle/dragon_breath"));
+        assert!(pb_only.iter().any(|(p, _)| p == "recipe/modularbees:centrifuge/honey_jelly"));
+        assert!(pb_only.iter().any(|(p, _)| p == "recipe/modularbees:scented_plank"));
+        assert!(!pb_only.iter().any(|(p, _)| p == "recipe/modularbees:modular_beehive_stacker"));
+        assert!(!pb_only.iter().any(|(p, _)| p == "recipe/modularbees:modular_beehive_core"));
+
+        let both = optional_data::active_files(true, true);
+        assert_eq!(both.len(), optional_data::OPTIONAL_DATA.len());
+        assert!(both.iter().any(|(p, _)| p == "recipe/modularbees:modular_beehive_core"));
+        assert!(both.iter().any(|(p, _)| p == "recipe/modularbees:modular_beehive_stacker"));
+        for (path, bytes) in both {
+            assert!(!path.ends_with(".json"), "overlay key must omit .json: {path}");
+            let body = std::str::from_utf8(&bytes).unwrap();
+            assert!(body.trim_start().starts_with('{') && body.trim_end().ends_with('}'));
+        }
+    }
+
+    #[test]
+    fn commands_use_typed_placeholders() {
+        for cmd in COMMANDS {
+            let mut rest = cmd;
+            while let Some(open) = rest.find('<') {
+                let close = rest[open..].find('>').expect("unclosed placeholder");
+                let inner = &rest[open + 1..open + close];
+                let (name, kind) = inner.split_once(':').expect("placeholder must be <name:kind>");
+                assert!(!name.is_empty() && !kind.is_empty(), "empty placeholder in {cmd}");
+                rest = &rest[open + close + 1..];
+            }
+        }
+    }
+
+    #[test]
+    fn check_structure_accepts_formed_centrifuge() {
+        let mod_inst = Modularbees::default();
+        let core = [0, 100, 0];
+        let cube = rules::cube_positions(core, rules::Facing::North);
+        let formed = check_structure_with(&mod_inst.state, core, |p| {
+            if p == core {
+                rules::BLOCK_CENTRIFUGE_CORE.into()
+            } else if p == [0, 100, 1] {
+                rules::BLOCK_CENTRIFUGE_HEATER.into()
+            } else if p == [0, 100, 2] {
+                rules::BLOCK_CENTRIFUGE_GEARBOX.into()
+            } else if p == [1, 100, 1] {
+                rules::BLOCK_CENTRIFUGE_OVERCLOCKER.into()
+            } else if cube.contains(&p) {
+                rules::BLOCK_CENTRIFUGE_PART.into()
+            } else {
+                "minecraft:air".into()
+            }
+        });
+        assert!(formed.contains("Centrifuge [north] formed"), "got: {formed}");
+        assert!(formed.contains("Heaters:1"), "got: {formed}");
+        assert!(formed.contains("Gearboxes:1"), "got: {formed}");
+        assert!(formed.contains("Overclockers:1"), "got: {formed}");
     }
 }

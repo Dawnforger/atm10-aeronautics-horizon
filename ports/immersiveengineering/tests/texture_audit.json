@@ -1,0 +1,110 @@
+{
+  "port_id": "immersiveengineering",
+  "pkg_id": "immersiveengineering",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "immersiveengineering"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 808,
+  "blocks": {
+    "total": 118,
+    "blockstates_present": 118,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 1,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 284,
+    "item_defs_present": 284,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 280,
+    "samples": [
+      {
+        "path": "assets/immersiveengineering/models/block/alloy_smelter_off_split.json",
+        "loader": "immersiveengineering:basic_split"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alloy_smelter_on_split.json",
+        "loader": "immersiveengineering:basic_split"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_catwalk_item.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_post_split.json",
+        "loader": "immersiveengineering:basic_split"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_slope.json",
+        "loader": "immersiveengineering:ie_obj"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_slope_item.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_wallmount.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_wallmount_inverted.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_wallmount_sideways.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/alu_wallmount_sideways_inverted.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/balloon.json",
+        "loader": "immersiveengineering:ie_obj"
+      },
+      {
+        "path": "assets/immersiveengineering/models/block/blastfurnace_advanced_split.json",
+        "loader": "immersiveengineering:basic_split"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/immersiveengineering/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 4
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

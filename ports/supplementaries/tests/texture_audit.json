@@ -1,0 +1,110 @@
+{
+  "port_id": "supplementaries",
+  "pkg_id": "supplementaries",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "supplementaries"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 98,
+  "blocks": {
+    "total": 60,
+    "blockstates_present": 60,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 1,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 78,
+    "item_defs_present": 78,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 32,
+    "samples": [
+      {
+        "path": "assets/supplementaries/models/block/barnacles.json",
+        "loader": "supplementaries:random_rotation"
+      },
+      {
+        "path": "assets/supplementaries/models/block/blackboard.json",
+        "loader": "supplementaries:blackboard"
+      },
+      {
+        "path": "assets/supplementaries/models/block/book_pile.json",
+        "loader": "supplementaries:book_pile"
+      },
+      {
+        "path": "assets/supplementaries/models/block/faucet.json",
+        "loader": "supplementaries:faucet"
+      },
+      {
+        "path": "assets/supplementaries/models/block/faucet_on.json",
+        "loader": "supplementaries:faucet"
+      },
+      {
+        "path": "assets/supplementaries/models/block/flower_box.json",
+        "loader": "supplementaries:flower_box"
+      },
+      {
+        "path": "assets/supplementaries/models/block/flower_box_ceiling.json",
+        "loader": "supplementaries:flower_box"
+      },
+      {
+        "path": "assets/supplementaries/models/block/flower_box_floor.json",
+        "loader": "supplementaries:flower_box"
+      },
+      {
+        "path": "assets/supplementaries/models/block/goblet.json",
+        "loader": "supplementaries:goblet"
+      },
+      {
+        "path": "assets/supplementaries/models/block/jar.json",
+        "loader": "supplementaries:jar"
+      },
+      {
+        "path": "assets/supplementaries/models/block/rope_knot_beam.json",
+        "loader": "supplementaries:rope_knot"
+      },
+      {
+        "path": "assets/supplementaries/models/block/rope_knot_beam_y.json",
+        "loader": "supplementaries:rope_knot"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/supplementaries/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 1
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

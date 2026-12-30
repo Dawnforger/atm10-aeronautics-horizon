@@ -16,4 +16,4 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 id = "mcwbridges"
 version = "3.1.2"
 sha512 = "e98e476324229564132288f0a59bfcc897cff4cda7d12fe218563ca48d382d880662375687c69d1b4619144262ae09cbef130f4330474d8eacd37a21e8e9afb4"
-take = ["assets/mcwbridges", "data/mcwbridges", "data/minecraft/tags"]
+take = ["assets/mcwbridges", "data/mcwbridges/loot_table", "data/mcwbridges/tags", "data/minecraft/tags"]

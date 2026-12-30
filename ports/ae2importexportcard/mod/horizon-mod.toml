@@ -3,6 +3,7 @@ name = "AE2 Import Export Card"
 version = "0.1.0-alpha.1"
 description = "Unofficial Horizon port of AE2 Import Export Card (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
 authors = ["Ultramega", "Dawnforger (Horizon port)"]
+license = "MIT"
 api = "0.2"
 side = "both"
 capabilities = ["registries"]

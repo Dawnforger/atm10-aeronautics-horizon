@@ -3,18 +3,18 @@
   "pkg_id": "advanced_ae",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 48,
-  "tests_summary": "12/12 pure-Rust logic + 4/4 FakeHost/hook tests + content build (191 data, 401 assets, 17 blocks, 51 standalone items, 67 creative tab items) + cargo-horizon-mod build/check OK (3.85 MB, SHA-256 ea0d454b...)",
+  "status": "approved",
+  "parity_pct": 54,
+  "tests_summary": "13/13 pure-Rust logic + 6/6 FakeHost/hook tests + content build (16 MC 26.4.1 loot tables, 11 vanilla tags, 34 active + 45 gated recipes, 26 active + 41 gated advancements, 371 assets, 75 atlas textures, 17 blocks, 51 standalone items, 67 creative tab items) + texture_audit 100% ok=True + cargo-horizon-mod build/check OK (3.81 MB, SHA-256 d1a84e7c...)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/advanced_ae.hmod",
   "gaps": [
     "No AE2 ME grid networking dependency yet: live ME channels, cable bus multipart parts, crafting CPU execution, and AE2 wireless terminal linking are not active.",
-    "Custom client GUIs (36 upstream screens for Reaction Chamber, Quantum Crafter, Quantum Armor Config/Tint/Filter, Adv Pattern Encoder/Provider) are not ported; interaction uses /aae commands and block right-click status messages.",
+    "Custom client GUIs (36 upstream screens for Reaction Chamber, Quantum Crafter, Quantum Armor Config/Tint/Filter, Adv Pattern Encoder/Provider) are not ported; interaction uses /aae commands and block right-click actions/status messages.",
     "GeckoLib animated 3D Quantum Armor rendering and custom armor tint shaders are not ported; armor items use vanilla Netherite-tier equippable models and components.",
-    "AE2-parented cable part models fall back to standalone block/vanilla item models; quantum_infusion_block is declared as a replaceable non-occluding block pending custom fluid rendering.",
+    "AE2-parented cable part models fall back to standalone block/vanilla item models; quantum_infusion_block is a replaceable non-occluding block using minecraft:block/water_still particles pending custom fluid rendering.",
     "No Curios slot API in Horizon 0342a42 for the adv_pattern_encoder curio slot.",
-    "State for placed Reaction Chambers, Quantum Crafters, and Quantum Armor loadouts is currently in-memory per session (not yet persisted to world save files).",
-    "10 upstream recipes requiring unported mod recipe serializers (ae2:inscriber, extendedae:*, mekanism:crushing, ae2wtlib:*) are stripped during content build."
+    "State for placed Reaction Chambers, Quantum Crafters, Pattern Provider directions, and Quantum Armor loadouts is currently in-memory per session (not yet persisted to world save files).",
+    "45 cross-mod recipes and 41 advancements requiring ae2/extendedae/appflux/megacells are gated inline via Hooks::data_pack_files (mod/src/optional_data.rs) and inactive when those mods are absent; 10 upstream recipes requiring unported recipe serializers (ae2:inscriber, extendedae:*, mekanism:crushing, ae2wtlib:*) are stripped."
   ]
 }

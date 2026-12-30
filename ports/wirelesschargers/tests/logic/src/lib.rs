@@ -271,4 +271,72 @@ mod tests {
         assert_eq!(format_energy(100_000), "100,000 FE");
         assert_eq!(format_energy(10_000_000), "10,000,000 FE");
     }
+
+    #[test]
+    fn search_cursor_visits_advanced_cube_once_without_origin() {
+        let range = 3; // 7x7x7 = 343 positions (342 non-origin)
+        let mut cursor = SearchCursor {
+            x: -range,
+            y: -range,
+            z: -range,
+        };
+        let mut seen = HashSet::new();
+        let mut steps = 0;
+        while steps < 343 {
+            let batch = SEARCH_BLOCKS_PER_TICK.min(343 - steps);
+            let offsets = cursor.next_non_origin_offsets(range, batch);
+            for off in offsets {
+                assert_ne!(off, [0, 0, 0]);
+                assert!(off.iter().all(|&c| (-range..=range).contains(&c)));
+                assert!(seen.insert(off), "duplicate offset {off:?}");
+            }
+            steps += batch;
+        }
+        assert_eq!(seen.len(), 342);
+        assert_eq!(cursor, SearchCursor { x: -3, y: -3, z: -3 });
+    }
+
+    #[test]
+    fn search_cursor_clamps_out_of_bounds_state() {
+        let mut cursor = SearchCursor {
+            x: 99,
+            y: -99,
+            z: 50,
+        };
+        let first = cursor.step(2);
+        assert_eq!(first, [2, -2, 2]);
+        assert_eq!(cursor, SearchCursor { x: -2, y: -1, z: -2 });
+    }
+
+    #[test]
+    fn comparator_and_fill_pct_handle_zero_capacity_and_clamping() {
+        let mut cs = ChargerState::new(ChargerKind::BasicBlock);
+        cs.config.capacity = 0;
+        assert_eq!(cs.energy_fill_percentage(), 0.0);
+        assert_eq!(cs.comparator_signal(), 0);
+
+        let mut full = ChargerState::new(ChargerKind::AdvancedPlayer);
+        full.energy = 150_000; // over capacity
+        assert_eq!(full.energy_fill_percentage(), 1.0);
+        assert_eq!(full.comparator_signal(), 15);
+        assert_eq!(full.consume_energy(-10), 0);
+        assert_eq!(full.consume_energy(0), 0);
+    }
+
+    #[test]
+    fn client_tick_respects_empty_charger_and_caps_at_fill_pct() {
+        let mut cs = ChargerState::new(ChargerKind::BasicPlayer);
+        for _ in 0..20 {
+            cs.client_tick();
+        }
+        assert_eq!(cs.rendering_rotation_speed, 0.0);
+        assert_eq!(cs.rendering_rotation, 0.0);
+        assert_eq!(cs.rendering_tick_count, 20);
+
+        cs.receive_energy(2_500, false); // 10% of 25,000
+        for _ in 0..20 {
+            cs.client_tick();
+        }
+        assert!((cs.rendering_rotation_speed - 0.1).abs() < 1e-6);
+    }
 }

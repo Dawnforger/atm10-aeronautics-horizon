@@ -1,0 +1,17 @@
+{
+  "port_id": "ae2ct",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "mixin/AE2CraftingPlanSummary requires Applied Energistics 2 CraftingPlanSummary (no AE2 port or Java Mixin bytecode in Horizon 0342a42); uses pure-Rust CraftingPlan/RecipeHelper wire model and sample plan.",
+    "mixin/Ae2CraftConfirmScreen requires AE2 CraftConfirmScreen; exposes /ae2ct server commands and non-colliding /ae2ctgui open|settings client commands.",
+    "api/xei (EMI/JEI): clicking a node selects it and reports recipe/usage intent without opening EMI/JEI.",
+    "PNG diagram export uses clean-room 2-char badges headlessly instead of GPU sprites.",
+    "Standalone cargo-horizon-mod check <file> reports SHA-512 lookup miss despite exact jar match in ~/.local/share/horizon/jars/ (texture_audit jar_errors=[])."
+  ],
+  "notes": "Verified SHA-512 of ae2ct-1.21.1-1.1.1.jar, dist/ae2ct.hmod (37,881 B, 9 entries, 0 ARR leaks), texture_audit 100% ok=True blk=0/0 itm=0/0 arr=0, features=['testing'] dev-only, disjoint ae2ct/ae2ctgui roots, and wave_verify.py 23/23 (7.07s, 0 log errors; live loose 4x5 tree, compact missing 1x3 tree, unique tooltips, PNG export 644,573 B). Adjusted parity 82%->78% to reflect unported AE2/EMI/JEI parent integrations."
+}

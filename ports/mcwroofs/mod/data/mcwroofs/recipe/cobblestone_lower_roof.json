@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:cobblestone",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:cobblestone_lower_roof"
+  }
+}

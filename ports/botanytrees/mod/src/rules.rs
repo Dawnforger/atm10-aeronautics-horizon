@@ -179,6 +179,11 @@ pub fn soil_tag(recipe: &TreeRecipe) -> &'static str {
 ///
 /// Derived directly from `data/botanypots/tags/item/soil/*.json` (vanilla entries only;
 /// optional cross-mod entries are omitted when those mods are absent).
+///
+/// Note: `botanypots:soil/dirt` retains the full 1.21.1 `#minecraft:dirt` set plus
+/// `minecraft:farmland` (in MC 26.4.1, `tags/item/dirt.json` shrunk to `dirt`,
+/// `coarse_dirt`, and `rooted_dirt`). `botanypots:soil/sand` matches 26.4.1
+/// `#minecraft:sand` (`sand`, `red_sand`, `suspicious_sand`).
 pub fn vanilla_soils_for_tag(tag: &str) -> &'static [&'static str] {
     match tag {
         "botanypots:soil/dirt" => &[
@@ -200,7 +205,11 @@ pub fn vanilla_soils_for_tag(tag: &str) -> &'static [&'static str] {
             "minecraft:farmland",
             "minecraft:netherrack",
         ],
-        "botanypots:soil/sand" => &["minecraft:sand", "minecraft:red_sand"],
+        "botanypots:soil/sand" => &[
+            "minecraft:sand",
+            "minecraft:red_sand",
+            "minecraft:suspicious_sand",
+        ],
         "botanypots:soil/sculk" => &["minecraft:sculk", "minecraft:sculk_catalyst"],
         "botanypots:soil/water" => &[
             "minecraft:water_bucket",
@@ -213,6 +222,11 @@ pub fn vanilla_soils_for_tag(tag: &str) -> &'static [&'static str] {
         ],
         _ => &[],
     }
+}
+
+/// Whether `soil_item` is a vanilla soil compatible with `recipe`'s soil tag.
+pub fn is_soil_compatible(recipe: &TreeRecipe, soil_item: &str) -> bool {
+    vanilla_soils_for_tag(soil_tag(recipe)).contains(&soil_item)
 }
 
 /// Sorted list of all distinct source-mod namespaces across the 368 tree recipes.

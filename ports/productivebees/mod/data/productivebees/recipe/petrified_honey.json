@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HH",
+    "HH"
+  ],
+  "key": {
+    "H": "minecraft:honey_block"
+  },
+  "result": {
+    "id": "productivebees:petrified_honey",
+    "count": 4
+  }
+}

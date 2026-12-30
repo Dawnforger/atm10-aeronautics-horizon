@@ -1,6 +1,6 @@
 {
   "mod_id": "waystones",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-544abedf796e/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -33,75 +33,185 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.waystones.return_scroll] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "5:assert_inventory",
       "ok": true,
-      "detail": "needle='Waystones commands:' matched=True seen=['Gave 1 [item.waystones.warp_stone] to Player93151', 'Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>', 'Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+      "detail": "waystones:return_scroll count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"waysto"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Placed waystone #1 'Home' (waystones:waystone) at 0, 69, 0.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:assert_block",
       "ok": true,
-      "detail": "needle='Placed waystone' matched=True seen=[\"Placed waystone #1 'Home' (waystones:waystone) at 0, 69, 0.\", \"Placed waystone #1 'Home' (waystones:waystone) at 0, 69, 0.\", 'Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+      "detail": "{\"block\":\"waystones:waystone\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"waystones:waystone[facing=north,half=lower]\"}"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Waystones: 1 known / 1 total.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 101, 0\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:assert_block",
       "ok": true,
-      "detail": "needle='1 known' matched=True seen=['Waystones: 1 known / 1 total.', \"Placed waystone #1 'Home' (waystones:waystone) at 0, 69, 0.\", 'Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+      "detail": "{\"block\":\"waystones:waystone\",\"loaded\":true,\"pos\":[0,101,0],\"state\":\"waystones:waystone[facing=north,half=upper]\"}"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[],\"ok\":true}"
+      "detail": "{\"chat\":[\"Dropped 1 [block.waystones.waystone] from loot table waystones:blocks/waystone\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='Home' matched=True seen=['Waystones: 1 known / 1 total.', \"Placed waystone #1 'Home' (waystones:waystone) at 0, 69, 0.\", 'Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+      "detail": "needle='waystones.waystone' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Waystones status: 1 known, last=Home, inv_cooldown=0s, twinbound=false, portals=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "13:assert_block",
       "ok": true,
-      "detail": "needle='Waystones status:' matched=True seen=['Waystones: 1 known / 1 total.', \"Placed waystone #1 'Home' (waystones:waystone) at 0, 69, 0.\", 'Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+      "detail": "{\"block\":\"waystones:blackstone_waystone\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"waystones:blackstone_waystone[facing=south,half=lower]\"}"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "15:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"waystones:red_sharestone\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"waystones:red_sharestone[facing=north,half=lower]\"}"
+      "detail": "{\"block\":\"waystones:red_sharestone\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"waystones:red_sharestone[facing=east,half=lower]\"}"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 71, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "17:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"waystones:warp_plate\",\"loaded\":true,\"pos\":[0,71,0],\"state\":\"waystones:warp_plate[status=empty]\"}"
+      "detail": "{\"block\":\"waystones:white_portstone\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"waystones:white_portstone[facing=west,half=lower]\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"waystones:warp_plate\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"waystones:warp_plate[status=empty]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.waystones.warp_plate] from loot table waystones:blocks/warp_plate\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='warp_plate' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"waystones:fleeting_memorial\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"waystones:fleeting_memorial[facing=north]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, visibility <name|id>, rename <name|id> <new_name>, forget <all|name|id>, twinbound <p1> <p2>, cooldown reset, cooldown set <id> <secs>\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Waystones commands:' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Placed waystone #1 'Home' (waystones:waystone) at 0, 69, 0.\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Placed waystone' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Waystones: 1 known / 1 total.\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='1 known' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Home visibility set to global.\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='global' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Renamed 'Home' to 'Citadel'.\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Citadel' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Waystones (1):\\n  #1 Citadel [Global] \u2014 0m [0, 69, 0] (free) -> /waystones teleport 1\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Citadel' matched=True seen=['Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151', 'Gave 2 [block.waystones.waystone] to Player93151']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Waystones status: 1 known, last=Citadel, inv_cooldown=0s, twinbound=false, portals=0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Waystones status:' matched=True seen=['Dropped 1 [block.waystones.waystone] from loot table waystones:blocks/waystone', 'Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151', 'Gave 1 [item.waystones.warp_stone] to Player93151']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Forgot waystone 'Citadel'.\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle=\"Forgot waystone 'Citadel'\" matched=True seen=['Changed the block at 2, 100, 0', 'Dropped 1 [block.waystones.waystone] from loot table waystones:blocks/waystone', 'Changed the block at 0, 101, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.waystones.return_scroll] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null",
-  "elapsed_s": 5.23
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/295bd6a7cc1ea09c\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4749 images in 4557 places (192 repeats share one)\nHorizon: block sprites: 1326 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.49s\nload pack tables: 0.60s\nload items: 0.78s\nHorizon: resources loaded in 0.8s; 42272 block states, 1972 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-waystones-149117-97791.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 352.75948ms\nHorizon: network recipes key: mods=c4f700 features=dd918f packs=43f746 resources=d5c205 defaults=cf4114 recipes=c29692\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 414.711778ms\nHorizon: network recipes key: mods=47463f features=d0e9e9 packs=072399 resources=30502a defaults=88dd6f recipes=08cb2e\nHorizon: the network recipes are built (681 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.66
 }

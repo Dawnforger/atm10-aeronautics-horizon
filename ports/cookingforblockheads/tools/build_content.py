@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 import shutil
+import struct
+import zlib
 from pathlib import Path
 
 PORT_DIR = Path(__file__).resolve().parent.parent
@@ -55,6 +57,107 @@ FACING_PROP = {
 def write_json(path: Path, data: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def write_png_rgba(path: Path, width: int, height: int, pixel_fn) -> None:
+    """Write a clean-room RGBA PNG using Python stdlib only."""
+    raw = bytearray()
+    for y in range(height):
+        raw.append(0)  # filter type 0 (None)
+        for x in range(width):
+            r, g, b, a = pixel_fn(x, y)
+            raw.extend((r & 0xFF, g & 0xFF, b & 0xFF, a & 0xFF))
+
+    def chunk(tag: bytes, payload: bytes) -> bytes:
+        crc = zlib.crc32(tag + payload) & 0xFFFFFFFF
+        return struct.pack(">I", len(payload)) + tag + payload + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    data = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def build_parent_placeholder_textures() -> int:
+    """Generate clean-room 16x16 placeholder PNGs for abstract upstream parent models.
+
+    Upstream jar models `block/fridge`, `block/fridge_large_lower`,
+    `block/fridge_large_upper`, `block/kitchen_floor`, `item/fridge`, and
+    `item/oven` declare unprefixed placeholder texture paths that do not exist
+    as PNGs in the jar (every concrete dyed child model overrides them with its
+    own `<color>_*` texture from `[[jar]]`). Supplying clean-room neutral PNGs
+    for these 10 unprefixed names keeps model baking and static texture audits
+    100% clean with zero ARR files copied from the jar.
+    """
+    tex_dir = MOD_DIR / "assets" / NS / "textures" / "block"
+
+    def framed(bg: tuple[int, int, int], edge: tuple[int, int, int]):
+        def fn(x: int, y: int) -> tuple[int, int, int, int]:
+            if x in (0, 15) or y in (0, 15):
+                return (*edge, 255)
+            return (*bg, 255)
+        return fn
+
+    def oven_front(active: bool):
+        def fn(x: int, y: int) -> tuple[int, int, int, int]:
+            if x in (0, 15) or y in (0, 15):
+                return (180, 182, 186, 255)
+            if 3 <= x <= 12 and 6 <= y <= 13:
+                if active:
+                    return (235, 130, 45, 255) if y >= 10 else (210, 95, 35, 255)
+                return (70, 74, 80, 255)
+            if y in (2, 3) and x in (3, 6, 9, 12):
+                return (100, 104, 110, 255)
+            return (225, 227, 230, 255)
+        return fn
+
+    def oven_top(x: int, y: int) -> tuple[int, int, int, int]:
+        if x in (0, 15) or y in (0, 15):
+            return (175, 178, 182, 255)
+        for cx, cy in ((4, 4), (11, 4), (4, 11), (11, 11)):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= 4:
+                return (55, 58, 62, 255)
+        return (215, 218, 222, 255)
+
+    def checker(x: int, y: int) -> tuple[int, int, int, int]:
+        return (232, 232, 232, 255) if ((x // 8) + (y // 8)) % 2 == 0 else (188, 190, 194, 255)
+
+    specs = {
+        "fridge_side": framed((228, 230, 234), (190, 194, 200)),
+        "fridge_top": framed((236, 238, 240), (192, 196, 202)),
+        "fridge_back": framed((206, 209, 214), (168, 172, 178)),
+        "fridge_inside": framed((196, 210, 222), (160, 172, 184)),
+        "kitchen_floor": checker,
+        "oven_side": framed((222, 224, 228), (182, 184, 188)),
+        "oven_front": oven_front(False),
+        "oven_front_active": oven_front(True),
+        "oven_top": oven_top,
+        "oven_bottom": framed((196, 198, 202), (160, 162, 166)),
+    }
+    for name, fn in specs.items():
+        write_png_rgba(tex_dir / f"{name}.png", 16, 16, fn)
+    return len(specs)
+
+
+def build_oven_blockstate_overrides() -> int:
+    """Fix upstream CFB 21.1.24 inverted active=false/true oven blockstates.
+
+    All 16 upstream `<color>_oven.json` blockstates map `active=false` to
+    `<color>_oven_active` (glowing) and `active=true` to `<color>_oven` (unlit).
+    These clean-room overrides restore the expected cold/lit visual states.
+    """
+    rotations = {"north": None, "east": 90, "south": 180, "west": 270}
+    for c in DYE_COLORS:
+        variants: dict[str, dict[str, object]] = {}
+        for active_val, suffix in (("false", ""), ("true", "_active")):
+            model = f"{NS}:block/{c}_oven{suffix}"
+            for facing, y_rot in rotations.items():
+                entry: dict[str, object] = {"model": model}
+                if y_rot is not None:
+                    entry["y"] = y_rot
+                variants[f"active={active_val},facing={facing}"] = entry
+        write_json(MOD_DIR / "assets" / NS / "blockstates" / f"{c}_oven.json", {"variants": variants})
+    return len(DYE_COLORS)
 
 
 def write_item_def(item_id: str) -> None:
@@ -531,6 +634,8 @@ def main() -> None:
     all_items = build_items()
     build_tags(axe_blocks, pickaxe_blocks)
     recipe_count = build_recipes()
+    placeholder_count = build_parent_placeholder_textures()
+    oven_override_count = build_oven_blockstate_overrides()
 
     # Creative tab containing all 146 mod items
     write_json(
@@ -544,7 +649,8 @@ def main() -> None:
 
     print(
         f"[ARR_CLEAN_ROOM] blocks={len(all_blocks)} items={len(all_items)} "
-        f"recipes={recipe_count} item_defs={len(all_blocks) + len(all_items)}"
+        f"recipes={recipe_count} item_defs={len(all_blocks) + len(all_items)} "
+        f"placeholders={placeholder_count} oven_bs_fixes={oven_override_count}"
     )
 
 

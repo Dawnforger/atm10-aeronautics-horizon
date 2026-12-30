@@ -2,33 +2,30 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "rolls": 1.0,
-      "bonus_rolls": 0.0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "mcwlights:redstone_lamp_slab",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": 2.0,
-              "add": false,
-              "conditions": [
-                {
-                  "condition": "minecraft:match_block",
-                  "block": "mcwlights:redstone_lamp_slab",
-                  "properties": {
-                    "type": "double"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "mcwlights:redstone_lamp_slab",
+                "state": {
+                  "type": "double"
                 }
-              ]
+              },
+              "count": 2
             },
             {
-              "function": "minecraft:explosion_decay"
+              "type": "minecraft:explosion_decay"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "mcwlights:blocks/redstone_lamp_slab"
 }

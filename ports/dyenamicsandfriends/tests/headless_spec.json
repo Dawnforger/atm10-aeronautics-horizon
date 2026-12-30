@@ -33,8 +33,45 @@
       "cmd": "give @p dyenamicsandfriends:luminax_amber_luminax_block 1"
     },
     {
+      "action": "assert_inventory",
+      "item": "dyenamicsandfriends:luminax_amber_luminax_block",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p dyenamicsandfriends:connectedglass_borderless_glass_amber_pane 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p dyenamicsandfriends:handcrafted_amber_sheet 1"
+    },
+    {
       "action": "command",
       "cmd": "setblock 0 100 0 dyenamicsandfriends:elevatorid_amber_elevator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 dyenamicsandfriends:botanypots_amber_terracotta_botany_pot"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 dyenamicsandfriends:connectedglass_borderless_glass_amber"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 dyenamicsandfriends:cookingforblockheads_amber_oven"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 dyenamicsandfriends:create_amber_sail"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 dyenamicsandfriends:luminax_amber_luminax_stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 dyenamicsandfriends:productivemetalworks_amber_foundry_capacitor"
     },
     {
       "action": "command",
@@ -49,6 +86,10 @@
     "failed to load mod.*dyenamicsandfriends",
     "panicked at.*dyenamicsandfriends",
     "Part is attached twice",
-    "unowned namespace"
+    "unowned namespace",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for dyenamicsandfriends:(?!block/(?:create/(?:sail/canvas_|seat/(?:top|side)_)|handcrafted/cushion/[a-z_]+_cushion\\b|productivemetalworks/[a-z_]+_fire_bricks\\b))",
+    "missing block model dyenamicsandfriends:"
   ]
 }

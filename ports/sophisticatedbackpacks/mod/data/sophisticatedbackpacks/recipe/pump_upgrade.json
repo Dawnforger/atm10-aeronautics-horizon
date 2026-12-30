@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " U ",
-    "GBG",
-    "RPR"
+    "GUG",
+    "PBS",
+    "GUG"
   ],
   "key": {
     "U": "minecraft:bucket",
     "G": "minecraft:glass",
     "B": "sophisticatedbackpacks:upgrade_base",
-    "R": "minecraft:redstone",
+    "S": "minecraft:sticky_piston",
     "P": "minecraft:piston"
   },
   "result": {

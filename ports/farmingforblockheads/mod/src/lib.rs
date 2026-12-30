@@ -5,6 +5,7 @@
 //!   vanilla + FFB market catalog live in `rules.rs` (zero Horizon types).
 //! - Horizon `Hooks`, `BlockPart`, `BlockEntityPart`, `ItemPart`, and commands live here.
 
+pub mod optional_data;
 pub mod rules;
 mod game;
 
@@ -14,13 +15,15 @@ use game::{
     set_block_with_int_prop, stack_id, take_player_item, tell, write_slot_buffer,
 };
 use mod_api::*;
+use optional_data::{CrossModListing, CROSS_MOD_LISTINGS};
 use rules::{
     apply_fertilizer, block_aabb, can_breed_pair, choose_merchant_spawn_kind, clamp_moisture,
-    facing_back_offset, filter_listings, find_listing, is_egg_item, is_food_for_animal,
-    is_healthy_farmland, is_rich_farmland, is_stable_farmland, next_crop_age, pick_merchant_name,
-    plan_purchase, select_rich_bonus_drop, should_trigger_chance, vanilla_crop_max_age,
-    FertilizerType, MarketCategory, MerchantSpawnKind, PurchaseError, SingleSlotBuffer,
-    BLOCK_CHICKEN_NEST, BLOCK_FARMLAND_HEALTHY, BLOCK_FARMLAND_HEALTHY_STABLE, BLOCK_FARMLAND_RICH,
+    facing_back_offset, filter_listings, find_listing, is_any_breeding_food, is_egg_item,
+    is_food_for_animal, is_healthy_farmland, is_rich_farmland, is_stable_farmland,
+    is_water_block_id, next_crop_age, pick_merchant_name, plan_purchase, select_rich_bonus_drop,
+    should_trigger_chance, vanilla_crop_max_age, yaw_to_facing, FertilizerType, MarketCategory,
+    MerchantSpawnKind, PurchaseError, SingleSlotBuffer, BLOCK_CHICKEN_NEST,
+    BLOCK_FARMLAND_HEALTHY, BLOCK_FARMLAND_HEALTHY_STABLE, BLOCK_FARMLAND_RICH,
     BLOCK_FARMLAND_RICH_STABLE, BLOCK_FARMLAND_STABLE, BLOCK_FEEDING_TROUGH, BLOCK_MARKET,
     CHICKEN_NEST_TICK_INTERVAL, DEFAULT_CHICKEN_NEST_RANGE, DEFAULT_FEEDING_TROUGH_MAX_ANIMALS,
     DEFAULT_FEEDING_TROUGH_RANGE, DEFAULT_FERTILIZER_BONUS_CROP_CHANCE,
@@ -28,7 +31,7 @@ use rules::{
     FEEDING_TROUGH_TICK_INTERVAL, ITEM_GREEN_FERTILIZER, ITEM_RED_FERTILIZER,
     ITEM_YELLOW_FERTILIZER, MARKET_LISTINGS, MOD_ID,
 };
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashSet};
 use std::sync::{
     atomic::{AtomicBool, AtomicU64, Ordering},
     Arc, Mutex,
@@ -38,7 +41,7 @@ const COMMANDS: &[&str] = &[
     "ffb info",
     "ffb market",
     "ffb market <category:word>",
-    "ffb search <query:word>",
+    "ffb search <query:text>",
     "ffb buy <item:id>",
     "ffb buy <item:id> <qty:integer>",
     "ffb config",
@@ -48,6 +51,7 @@ const COMMANDS: &[&str] = &[
 /// Queued bonus growth step from `crop_grow_post` (read-only level) applied in `server_tick`.
 struct PendingGrowth {
     pos: [i32; 3],
+    crop_id: String,
     next_age: i32,
     revert_soil_pos: Option<[i32; 3]>,
     revert_moisture: i32,
@@ -230,6 +234,47 @@ impl BlockPart for FarmlandPart {
             event.damage = 0.0;
         }
     }
+
+    fn random_tick(&self, level: &mut dyn LevelWriteHost, event: &mut RandomTickEvent) -> Flow {
+        let Some(bid) = level.state_block(event.state) else {
+            return Flow::Continue;
+        };
+        if !is_stable_farmland(bid) {
+            return Flow::Continue;
+        }
+        let moisture = level
+            .state_property(event.state, "moisture")
+            .and_then(|v| v.parse::<i32>().ok())
+            .unwrap_or(0);
+        if moisture > 0 {
+            return Flow::Continue;
+        }
+        // Stable farmland never dries back into dirt; still hydrate if water is in vanilla ±4x0..=1x±4 range.
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        let mut near_water = false;
+        'scan: for dy in 0..=1 {
+            for dx in -4..=4 {
+                for dz in -4..=4 {
+                    if let Some(st) = level.block_state([pos[0] + dx, pos[1] + dy, pos[2] + dz])
+                        && let Some(id) = level.state_block(st)
+                        && is_water_block_id(id)
+                    {
+                        near_water = true;
+                        break 'scan;
+                    }
+                }
+            }
+        }
+        if near_water {
+            let _ = level.set_block_property(
+                pos,
+                "moisture",
+                "7",
+                (BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS).bits(),
+            );
+        }
+        Flow::Cancel
+    }
 }
 
 // =============================================================================
@@ -406,7 +451,7 @@ impl BlockEntityPart for FeedingTroughPart {
         let (min, max) = block_aabb(event.pos, DEFAULT_FEEDING_TROUGH_RANGE);
         let entities = level.entities_in(host, min, max).unwrap_or_default();
 
-        let mut by_species: HashMap<String, Vec<EntityRef>> = HashMap::new();
+        let mut by_species: BTreeMap<String, Vec<EntityRef>> = BTreeMap::new();
         for ent in entities {
             let Some(kind_key) = ent.kind(host) else {
                 continue;
@@ -554,6 +599,15 @@ impl BlockPart for FeedingTroughPart {
             return self.use_without_item(host, &mut synthetic);
         }
 
+        if !is_any_breeding_food(&held_id) {
+            tell(
+                host,
+                event.click.player,
+                "[Feeding Trough] That item is not animal breeding food.",
+            );
+            return Some(InteractionResult::Success);
+        }
+
         let accepted = buf.insert(&held_id, held_count);
         if accepted == 0 {
             tell(
@@ -607,7 +661,19 @@ impl BlockEntityPart for MarketPart {
 #[mod_api::horizon_part]
 impl BlockPart for MarketPart {
     fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>) {
-        let off = facing_back_offset("north");
+        // Avoid double-spawning a merchant if the block entity already summoned one.
+        if let Some(be) = host.block_entity(event.level, event.pos)
+            && let Some(data) = be.data(host)
+            && nbt_int(&data, "MerchantSpawned").unwrap_or(0) != 0
+        {
+            return;
+        }
+
+        let facing = event
+            .placer
+            .and_then(|p| p.rotation(host))
+            .map_or("north", |[yaw, _pitch]| yaw_to_facing(yaw));
+        let off = facing_back_offset(facing);
         let spawn_block = [
             event.pos[0] + off[0],
             event.pos[1] + off[1],
@@ -623,10 +689,7 @@ impl BlockPart for MarketPart {
 
         let name = pick_merchant_name(self.0.merchant_counter.fetch_add(1, Ordering::Relaxed));
         let mut nbt = Compound::new();
-        nbt.insert(
-            "CustomName".into(),
-            Tag::String(format!("\"{name}\"").as_str().into()),
-        );
+        nbt.insert("CustomName".into(), Tag::String(name.into()));
         nbt.insert("CustomNameVisible".into(), Tag::Byte(1));
         nbt.insert("NoAI".into(), Tag::Byte(1));
         nbt.insert("Invulnerable".into(), Tag::Byte(1));
@@ -637,7 +700,13 @@ impl BlockPart for MarketPart {
             f64::from(spawn_block[2]) + 0.5,
         ];
         let dim = host.dimension().to_string();
-        let _ = host.summon(&dim, "minecraft:wandering_trader", at, nbt);
+        if host.summon(&dim, "minecraft:wandering_trader", at, nbt).is_some()
+            && let Some(be) = host.block_entity(event.level, event.pos)
+            && let Some(mut data) = be.data(host)
+        {
+            data.insert("MerchantSpawned".into(), Tag::Byte(1));
+            let _ = be.replace_data(host, data);
+        }
     }
 
     fn use_without_item(
@@ -759,7 +828,12 @@ impl Hooks for Farmingforblockheads {
             return;
         };
         for item in queued {
-            let _ = host.set_block_property(item.pos, "age", &item.next_age.to_string());
+            let still_same_crop = level
+                .block_state(host, item.pos)
+                .is_some_and(|st| block_name_of_state(host, st) == item.crop_id);
+            if still_same_crop {
+                let _ = host.set_block_property(item.pos, "age", &item.next_age.to_string());
+            }
             if let Some(soil_pos) = item.revert_soil_pos {
                 let _ = set_block_with_int_prop(
                     host,
@@ -832,6 +906,7 @@ impl Hooks for Farmingforblockheads {
             .unwrap_or_else(|e| e.into_inner())
             .push(PendingGrowth {
                 pos,
+                crop_id: crop_id.to_string(),
                 next_age,
                 revert_soil_pos: revert.0,
                 revert_moisture: revert.1,
@@ -912,6 +987,7 @@ impl Hooks for Farmingforblockheads {
             ["ffb", "buy"] => {
                 let item = match event.command.argument("item") {
                     Some(CommandArgumentValue::Id(id)) => id.to_string(),
+                    Some(CommandArgumentValue::String(s)) => s.clone(),
                     _ => return Flow::Cancel,
                 };
                 match event.command.argument("qty") {
@@ -931,6 +1007,47 @@ impl Hooks for Farmingforblockheads {
     }
 }
 
+fn loaded_cross_mod_listings(
+    _host: &dyn Host,
+    category: Option<MarketCategory>,
+    query: &str,
+    include_optional: bool,
+) -> Vec<&'static CrossModListing> {
+    let q = query.trim().to_ascii_lowercase();
+    let mut out: Vec<&'static CrossModListing> = CROSS_MOD_LISTINGS
+        .iter()
+        .filter(|l| include_optional || l.enabled_by_default)
+        .filter(|l| category.is_none_or(|c| l.category == c))
+        .filter(|l| q.is_empty() || l.item.to_ascii_lowercase().contains(&q))
+        .filter(|l| known_item_key(l.item).is_some())
+        .collect();
+    out.sort_by_key(|l| (l.category.sort_index(), l.item));
+    out
+}
+
+fn find_cross_mod_listing(host: &dyn Host, item_id: &str) -> Option<&'static CrossModListing> {
+    let needle = item_id.trim().to_ascii_lowercase();
+    CROSS_MOD_LISTINGS
+        .iter()
+        .find(|l| (l.item == needle || l.short_name() == needle) && item_key(host, l.item).is_some())
+}
+
+fn format_market_entry(
+    item: &str,
+    payment_count: u32,
+    payment_item: &str,
+    enabled_by_default: bool,
+    optional_enabled: bool,
+) -> String {
+    let short = item.split(':').nth(1).unwrap_or(item);
+    let pay = payment_item.replace("minecraft:", "");
+    if !enabled_by_default && !optional_enabled {
+        format!("{short} ({payment_count}x {pay} [opt])")
+    } else {
+        format!("{short} ({payment_count}x {pay})")
+    }
+}
+
 fn handle_command(
     state: &State,
     host: &mut dyn ServerHost,
@@ -938,11 +1055,14 @@ fn handle_command(
     args: &[&str],
 ) -> String {
     match args {
-        [] | ["info"] => format!(
-            "[Farming for Blockheads] mod={MOD_ID} v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings={} optional_presets={}",
-            MARKET_LISTINGS.len(),
-            state.optional_enabled()
-        ),
+        [] | ["info"] => {
+            let cross_mod_loaded = loaded_cross_mod_listings(host, None, "", true).len();
+            format!(
+                "[Farming for Blockheads] mod={MOD_ID} v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings={} cross_mod_loaded={cross_mod_loaded} optional_presets={}",
+                MARKET_LISTINGS.len(),
+                state.optional_enabled()
+            )
+        }
         ["config"] => format!(
             "[FFB Config] feedingTroughRange={DEFAULT_FEEDING_TROUGH_RANGE} feedingTroughMaxAnimals={DEFAULT_FEEDING_TROUGH_MAX_ANIMALS} chickenNestRange={DEFAULT_CHICKEN_NEST_RANGE} bonusCrop={DEFAULT_FERTILIZER_BONUS_CROP_CHANCE} bonusGrowth={DEFAULT_FERTILIZER_BONUS_GROWTH_CHANCE} regression={DEFAULT_FERTILIZER_REGRESSION_CHANCE} optionalPresets={}",
             state.optional_enabled()
@@ -952,22 +1072,20 @@ fn handle_command(
             format!("[FFB] Optional market presets now: {now}")
         }
         ["market"] => {
-            let items = filter_listings(None, "", state.optional_enabled());
-            let sample: Vec<String> = items
+            let opt = state.optional_enabled();
+            let base = filter_listings(None, "", opt);
+            let xmod = loaded_cross_mod_listings(host, None, "", opt);
+            let total = base.len() + xmod.len();
+            let sample: Vec<String> = base
                 .iter()
+                .map(|l| format_market_entry(l.item, l.payment_count(), l.payment_item(), l.enabled_by_default(), opt))
+                .chain(xmod.iter().map(|l| {
+                    format_market_entry(l.item, l.payment_count, l.payment_item, l.enabled_by_default, opt)
+                }))
                 .take(12)
-                .map(|l| {
-                    format!(
-                        "{} ({}x {})",
-                        l.short_name(),
-                        l.payment_count(),
-                        l.payment_item().replace("minecraft:", "")
-                    )
-                })
                 .collect();
             format!(
-                "[FFB Market] {} listings (showing first {}): {}",
-                items.len(),
+                "[FFB Market] {total} listings (showing first {}): {}",
                 sample.len(),
                 sample.join(", ")
             )
@@ -976,43 +1094,37 @@ fn handle_command(
             let Some(cat) = MarketCategory::parse(cat_str) else {
                 return "[FFB] Unknown category. Use: seeds, saplings, flowers, other".into();
             };
-            let items = filter_listings(Some(cat), "", true);
-            let list: Vec<String> = items
+            let opt = state.optional_enabled();
+            let base = filter_listings(Some(cat), "", true);
+            let xmod = loaded_cross_mod_listings(host, Some(cat), "", true);
+            let total = base.len() + xmod.len();
+            let list: Vec<String> = base
                 .iter()
-                .map(|l| {
-                    format!(
-                        "{} ({}x {})",
-                        l.short_name(),
-                        l.payment_count(),
-                        l.payment_item().replace("minecraft:", "")
-                    )
-                })
+                .map(|l| format_market_entry(l.item, l.payment_count(), l.payment_item(), l.enabled_by_default(), opt))
+                .chain(xmod.iter().map(|l| {
+                    format_market_entry(l.item, l.payment_count, l.payment_item, l.enabled_by_default, opt)
+                }))
+                .take(24)
                 .collect();
-            format!(
-                "[FFB Market: {}] ({}) {}",
-                cat.slug(),
-                items.len(),
-                list.join(", ")
-            )
+            format!("[FFB Market: {}] ({total}) {}", cat.slug(), list.join(", "))
         }
         ["search", query] => {
-            let items = filter_listings(None, query, true);
-            if items.is_empty() {
+            let opt = state.optional_enabled();
+            let base = filter_listings(None, query, true);
+            let xmod = loaded_cross_mod_listings(host, None, query, true);
+            let total = base.len() + xmod.len();
+            if total == 0 {
                 return format!("[FFB Search] No listings matching '{query}'.");
             }
-            let list: Vec<String> = items
+            let list: Vec<String> = base
                 .iter()
+                .map(|l| format_market_entry(l.item, l.payment_count(), l.payment_item(), l.enabled_by_default(), opt))
+                .chain(xmod.iter().map(|l| {
+                    format_market_entry(l.item, l.payment_count, l.payment_item, l.enabled_by_default, opt)
+                }))
                 .take(12)
-                .map(|l| {
-                    format!(
-                        "{} ({}x {})",
-                        l.short_name(),
-                        l.payment_count(),
-                        l.payment_item().replace("minecraft:", "")
-                    )
-                })
                 .collect();
-            format!("[FFB Search: {query}] ({}) {}", items.len(), list.join(", "))
+            format!("[FFB Search: {query}] ({total}) {}", list.join(", "))
         }
         ["buy", item_id] => execute_buy(state, host, player_uuid, item_id, 1),
         ["buy", item_id, qty_str] => {
@@ -1025,6 +1137,55 @@ fn handle_command(
     }
 }
 
+fn execute_buy_raw(
+    state: &State,
+    host: &mut dyn ServerHost,
+    player: u128,
+    output_item: &'static str,
+    output_count: u32,
+    payment_item: &'static str,
+    payment_count: u32,
+    preset_id: &'static str,
+    enabled_by_default: bool,
+    qty: u32,
+) -> String {
+    if item_key(host, output_item).is_none() {
+        return format!("[FFB] Item '{output_item}' is not registered in this world.");
+    }
+    if qty == 0 {
+        return "[FFB] Quantity must be at least 1.".into();
+    }
+    if !state.optional_enabled() && !enabled_by_default {
+        return format!("[FFB] Preset '{preset_id}' is disabled. Run /ffb optional to enable it.");
+    }
+    let Some(total_cost) = payment_count.checked_mul(qty) else {
+        return "[FFB] Quantity too large (max 256 items).".into();
+    };
+    let Some(total_output) = output_count.checked_mul(qty) else {
+        return "[FFB] Quantity too large (max 256 items).".into();
+    };
+    if total_output > 256 {
+        return "[FFB] Quantity too large (max 256 items).".into();
+    }
+    let available = count_player_item(host, player, payment_item);
+    if available < total_cost {
+        return format!("[FFB] Need {total_cost}x {payment_item}, you have {available}.");
+    }
+    if !take_player_item(host, player, payment_item, total_cost) {
+        return "[FFB] Could not deduct payment from inventory.".into();
+    }
+    let leftover = give_player_item(host, player, output_item, total_output);
+    if leftover > 0 {
+        let refund = (leftover * payment_count) / output_count.max(1);
+        let _ = give_player_item(host, player, payment_item, refund);
+        return format!(
+            "[FFB] Inventory full: delivered {}x {output_item} ({leftover} unfulfilled).",
+            total_output - leftover
+        );
+    }
+    format!("[FFB] Bought {total_output}x {output_item} for {total_cost}x {payment_item}.")
+}
+
 fn execute_buy(
     state: &State,
     host: &mut dyn ServerHost,
@@ -1035,41 +1196,55 @@ fn execute_buy(
     let Some(player) = player_uuid else {
         return "[FFB] /ffb buy must be run by a player.".into();
     };
-    let Some(listing) = find_listing(item_id) else {
-        return format!("[FFB] Unknown market listing: '{item_id}'.");
-    };
-    if item_key(host, listing.item).is_none() {
-        return format!("[FFB] Item '{}' is not registered in this world.", listing.item);
-    }
-    let available = count_player_item(host, player, listing.payment_item());
-    let plan = match plan_purchase(listing, qty, available, state.optional_enabled()) {
-        Ok(p) => p,
-        Err(PurchaseError::ZeroQuantity) => return "[FFB] Quantity must be at least 1.".into(),
-        Err(PurchaseError::DisabledPreset(p)) => {
-            return format!("[FFB] Preset '{p}' is disabled. Run /ffb optional to enable it.");
+    if let Some(listing) = find_listing(item_id) {
+        if item_key(host, listing.item).is_none() {
+            return format!("[FFB] Item '{}' is not registered in this world.", listing.item);
         }
-        Err(PurchaseError::QuantityTooLarge) => return "[FFB] Quantity too large (max 256 items).".into(),
-        Err(PurchaseError::InsufficientFunds { needed, have, item }) => {
-            return format!("[FFB] Need {needed}x {item}, you have {have}.");
+        let available = count_player_item(host, player, listing.payment_item());
+        let plan = match plan_purchase(listing, qty, available, state.optional_enabled()) {
+            Ok(p) => p,
+            Err(PurchaseError::ZeroQuantity) => return "[FFB] Quantity must be at least 1.".into(),
+            Err(PurchaseError::DisabledPreset(p)) => {
+                return format!("[FFB] Preset '{p}' is disabled. Run /ffb optional to enable it.");
+            }
+            Err(PurchaseError::QuantityTooLarge) => return "[FFB] Quantity too large (max 256 items).".into(),
+            Err(PurchaseError::InsufficientFunds { needed, have, item }) => {
+                return format!("[FFB] Need {needed}x {item}, you have {have}.");
+            }
+        };
+        if !take_player_item(host, player, plan.payment_item, plan.total_cost) {
+            return "[FFB] Could not deduct payment from inventory.".into();
         }
-    };
-    if !take_player_item(host, player, plan.payment_item, plan.total_cost) {
-        return "[FFB] Could not deduct payment from inventory.".into();
-    }
-    let leftover = give_player_item(host, player, plan.output_item, plan.total_output);
-    if leftover > 0 {
-        let refund = (leftover * listing.payment_count()) / listing.count.max(1);
-        let _ = give_player_item(host, player, plan.payment_item, refund);
+        let leftover = give_player_item(host, player, plan.output_item, plan.total_output);
+        if leftover > 0 {
+            let refund = (leftover * listing.payment_count()) / listing.count.max(1);
+            let _ = give_player_item(host, player, plan.payment_item, refund);
+            return format!(
+                "[FFB] Inventory full: delivered {}x {} ({leftover} unfulfilled).",
+                plan.total_output - leftover,
+                plan.output_item
+            );
+        }
         return format!(
-            "[FFB] Inventory full: delivered {}x {} ({leftover} unfulfilled).",
-            plan.total_output - leftover,
-            plan.output_item
+            "[FFB] Bought {}x {} for {}x {}.",
+            plan.total_output, plan.output_item, plan.total_cost, plan.payment_item
         );
     }
-    format!(
-        "[FFB] Bought {}x {} for {}x {}.",
-        plan.total_output, plan.output_item, plan.total_cost, plan.payment_item
-    )
+    if let Some(xmod) = find_cross_mod_listing(host, item_id) {
+        return execute_buy_raw(
+            state,
+            host,
+            player,
+            xmod.item,
+            xmod.count,
+            xmod.payment_item,
+            xmod.payment_count,
+            xmod.preset_id,
+            xmod.enabled_by_default,
+            qty,
+        );
+    }
+    format!("[FFB] Unknown market listing: '{item_id}'.")
 }
 
 #[cfg(test)]
@@ -1140,9 +1315,12 @@ mod tests {
 
             let mkt = handle_command(&state, &mut host, None, &["market"]);
             assert!(mkt.contains("12 listings"));
+            assert!(mkt.contains("1x emerald"));
+            assert!(!mkt.contains("emerald_block"));
 
             let flw = handle_command(&state, &mut host, None, &["market", "flowers"]);
             assert!(flw.contains("(12)"));
+            assert!(flw.contains("[opt]"));
 
             let srch = handle_command(&state, &mut host, None, &["search", "sapling"]);
             assert!(srch.contains("oak_sapling"));
@@ -1154,5 +1332,65 @@ mod tests {
             let toggle = handle_command(&state, &mut host, None, &["optional"]);
             assert!(toggle.contains("true"));
         });
+    }
+
+    #[test]
+    fn optional_cross_mod_catalog_valid() {
+        assert_eq!(CROSS_MOD_LISTINGS.len(), 742);
+        for l in CROSS_MOD_LISTINGS {
+            assert!(rules::is_valid_id(l.item), "invalid cross-mod id: {}", l.item);
+            assert!(
+                matches!(l.payment_item, "minecraft:emerald" | "minecraft:diamond"),
+                "unexpected cross-mod currency {} for {}",
+                l.payment_item,
+                l.item
+            );
+            assert!(l.count >= 1 && l.payment_count >= 1);
+        }
+    }
+
+    #[test]
+    fn run_mod_command_accepts_id_and_string_buy_args() {
+        let mod_inst = Farmingforblockheads::default();
+        let mut host = FakeHost::new();
+        let source = CommandSource::Console {
+            permission: PermissionLevel::All,
+        };
+        let dim = DimensionKey::OVERWORLD;
+
+        let id_cmd = CommandInvocation::new(
+            vec!["ffb".into(), "buy".into()],
+            vec![CommandArgument::new(
+                "item".into(),
+                CommandArgumentValue::Id(Identifier::from_parts("minecraft", "oak_sapling").unwrap()),
+            )],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let mut ev = RunModCommandEvent {
+            source: &source,
+            command: &id_cmd,
+            cancelled: false,
+        };
+        assert_eq!(mod_inst.run_mod_command(&mut host, &mut ev), Flow::Cancel);
+
+        let str_cmd = CommandInvocation::new(
+            vec!["ffb".into(), "buy".into()],
+            vec![
+                CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::String("oak_sapling".into()),
+                ),
+                CommandArgument::new("qty".into(), CommandArgumentValue::Integer(2)),
+            ],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let mut ev2 = RunModCommandEvent {
+            source: &source,
+            command: &str_cmd,
+            cancelled: false,
+        };
+        assert_eq!(mod_inst.run_mod_command(&mut host, &mut ev2), Flow::Cancel);
     }
 }

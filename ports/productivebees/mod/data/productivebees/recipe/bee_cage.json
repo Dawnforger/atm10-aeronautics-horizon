@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "HWH",
+    " H "
+  ],
+  "key": {
+    "H": "minecraft:honeycomb",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "id": "productivebees:bee_cage",
+    "count": 4
+  }
+}

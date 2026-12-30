@@ -6,11 +6,47 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "aeinfinitybooster"
+    },
+    {
+      "action": "assert_message",
+      "contains": "stack=1"
+    },
+    {
+      "action": "command",
       "cmd": "aeinfinitybooster status"
     },
     {
       "action": "assert_message",
       "contains": "infinityCardDrain=50 (50 AE/t)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dimensionCardDrain=100 (100 AE/t)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "warnings=0"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster reload"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config/aeinfinitybooster-common.toml"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster check aeinfinitybooster:infinity_card"
+    },
+    {
+      "action": "assert_message",
+      "contains": "foil=false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "raw=5000"
     },
     {
       "action": "command",
@@ -19,6 +55,50 @@
     {
       "action": "assert_message",
       "contains": "foil=true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "raw=10000"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster check ae2:wireless_booster"
+    },
+    {
+      "action": "assert_message",
+      "contains": "item=ae2:wireless_booster kind=WirelessBooster wap_allowed=true"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster check minecraft:stick"
+    },
+    {
+      "action": "assert_message",
+      "contains": "wap_allowed=false"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster signal same aeinfinitybooster:infinity_card"
+    },
+    {
+      "action": "assert_message",
+      "contains": "distance=256"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster signal remote_card aeinfinitybooster:infinity_card"
+    },
+    {
+      "action": "assert_message",
+      "contains": "card_wap=minecraft:the_nether) card=aeinfinitybooster:infinity_card result=connected distance=256"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster signal other aeinfinitybooster:infinity_card"
+    },
+    {
+      "action": "assert_message",
+      "contains": "result=none"
     },
     {
       "action": "command",
@@ -30,11 +110,20 @@
     },
     {
       "action": "command",
+      "cmd": "recipe give @p aeinfinitybooster:dimension_card"
+    },
+    {
+      "action": "command",
       "cmd": "give @p aeinfinitybooster:infinity_card 1"
     },
     {
       "action": "assert_message",
-      "contains": "Infinity Range Booster"
+      "contains": "item.aeinfinitybooster.infinity_card"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeinfinitybooster:infinity_card",
+      "min": 1
     },
     {
       "action": "command",
@@ -42,12 +131,19 @@
     },
     {
       "action": "assert_message",
-      "contains": "Dimension Card"
+      "contains": "item.aeinfinitybooster.dimension_card"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeinfinitybooster:dimension_card",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*aeinfinitybooster",
     "panicked at.*aeinfinitybooster",
-    "refused.*aeinfinitybooster"
+    "refused.*aeinfinitybooster",
+    "mod aeinfinitybooster: invalid data file",
+    "Unknown minecraft:item ae2:wireless_booster"
   ]
 }

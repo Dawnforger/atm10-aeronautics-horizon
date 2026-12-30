@@ -23,6 +23,10 @@ const COMMANDS: &[&str] = &[
     "cfb kitchen",
     "cfb recipes",
     "cfb recipes all",
+    "cfb recipes all name",
+    "cfb recipes all hunger",
+    "cfb recipes all saturation",
+    "cfb recipes all favorites",
     "cfb recipes hunger",
     "cfb recipes saturation",
     "cfb recipes name",
@@ -170,7 +174,7 @@ fn handle_kitchen_click(
                 // Fill glass bottle -> water bottle
                 if item == "minecraft:glass_bottle" {
                     let ok = game::lock(&state_store.sinks).entry(pos).or_default().drain(&cfg, BOTTLE_MB);
-                    if ok && let Some(bottle) = game::stack(&*host, "minecraft:potion", 1) {
+                    if ok && let Some(bottle) = game::water_bottle(&*host) {
                         let _ = game::use_one(host, click.player, click.hand);
                         let _ = game::give(host, click.player, bottle);
                         return Some(InteractionResult::Success);
@@ -707,16 +711,22 @@ fn decode_command(cmd: &CommandInvocation) -> Option<CfbCommand> {
             all: true,
             sort: SortMode::Name,
         }),
+        ["cfb", "recipes", "all", sort] => Some(CfbCommand::Recipes {
+            all: true,
+            sort: SortMode::from_arg(sort)?,
+        }),
         ["cfb", "recipes", sort] => Some(CfbCommand::Recipes {
             all: false,
             sort: SortMode::from_arg(sort)?,
         }),
         ["cfb", "craft"] => match cmd.argument("recipe") {
             Some(CommandArgumentValue::String(id)) => Some(CfbCommand::Craft(id.clone())),
+            Some(CommandArgumentValue::Id(id)) => Some(CfbCommand::Craft(id.to_string())),
             _ => None,
         },
         ["cfb", "favorite"] => match cmd.argument("recipe") {
             Some(CommandArgumentValue::String(id)) => Some(CfbCommand::Favorite(id.clone())),
+            Some(CommandArgumentValue::Id(id)) => Some(CfbCommand::Favorite(id.to_string())),
             _ => None,
         },
         ["cfb", "favorites"] => Some(CfbCommand::Favorites),
@@ -1122,5 +1132,68 @@ mod tests {
             [0.0, 64.0, 0.0],
         );
         assert!(run_cfb_command(&state, &mut host, &source, &oven_cmd).unwrap().contains("0 burning"));
+    }
+
+    #[test]
+    fn decode_command_accepts_both_id_and_string_recipe_args() {
+        let craft_str = CommandInvocation::new(
+            vec!["cfb".into(), "craft".into()],
+            vec![CommandArgument::new(
+                "recipe".into(),
+                CommandArgumentValue::String("minecraft:bread".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(decode_command(&craft_str), Some(CfbCommand::Craft("minecraft:bread".into())));
+
+        let craft_id = CommandInvocation::new(
+            vec!["cfb".into(), "craft".into()],
+            vec![CommandArgument::new(
+                "recipe".into(),
+                CommandArgumentValue::Id(Identifier::from_parts("minecraft", "cake").unwrap()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(decode_command(&craft_id), Some(CfbCommand::Craft("minecraft:cake".into())));
+
+        let fav_id = CommandInvocation::new(
+            vec!["cfb".into(), "favorite".into()],
+            vec![CommandArgument::new(
+                "recipe".into(),
+                CommandArgumentValue::Id(Identifier::from_parts("minecraft", "cookie").unwrap()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(decode_command(&fav_id), Some(CfbCommand::Favorite("minecraft:cookie".into())));
+
+        let recipes_all_hunger = CommandInvocation::new(
+            vec!["cfb".into(), "recipes".into(), "all".into(), "hunger".into()],
+            vec![],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(
+            decode_command(&recipes_all_hunger),
+            Some(CfbCommand::Recipes {
+                all: true,
+                sort: SortMode::Hunger,
+            })
+        );
+    }
+
+    #[test]
+    fn water_bottle_components_sets_minecraft_water_potion() {
+        let patch = game::water_bottle_components();
+        let contents = match patch.get(&"minecraft:potion_contents".into()) {
+            Some(Tag::Compound(c)) => c,
+            other => panic!("expected potion_contents compound, got {other:?}"),
+        };
+        assert_eq!(
+            contents.get(&"potion".into()),
+            Some(&Tag::String("minecraft:water".into()))
+        );
     }
 }

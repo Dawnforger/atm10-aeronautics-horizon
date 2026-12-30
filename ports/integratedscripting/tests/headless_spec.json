@@ -6,31 +6,94 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
       "cmd": "give @p integratedscripting:mendesite 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Mendesite]"
     },
     {
       "action": "command",
       "cmd": "give @p integratedscripting:scripting_disk 1"
     },
     {
+      "action": "assert_message",
+      "contains": "Gave 1 [Scripting Disk]"
+    },
+    {
       "action": "command",
       "cmd": "give @p integratedscripting:scripting_drive 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1 [Scripting Drive]"
     },
     {
       "action": "command",
       "cmd": "give @p integratedscripting:part_terminal_scripting 1"
     },
     {
+      "action": "assert_message",
+      "contains": "Gave 1 [Scripting Terminal]"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
       "action": "command",
       "cmd": "setblock 0 100 0 integratedscripting:mendesite"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 0, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "integratedscripting:mendesite",
+      "min": 1
     },
     {
       "action": "command",
       "cmd": "setblock 1 100 0 integratedscripting:scripting_drive[facing=north]"
     },
     {
+      "action": "assert_message",
+      "contains": "Changed the block at 1, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "integratedscripting:scripting_drive",
+      "min": 1
+    },
+    {
       "action": "command",
       "cmd": "setblock 2 100 0 integratedscripting:part_terminal_scripting[facing=south]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 2, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "integratedscripting:part_terminal_scripting",
+      "min": 1
     },
     {
       "action": "command",
@@ -39,6 +102,14 @@
     {
       "action": "assert_message",
       "contains": "testscript => 10"
+    },
+    {
+      "action": "command",
+      "cmd": "iscript typings"
+    },
+    {
+      "action": "assert_message",
+      "contains": "integratedscripting.d.ts"
     },
     {
       "action": "command",
@@ -66,15 +137,64 @@
     },
     {
       "action": "command",
+      "cmd": "iscript new 0 arr.js"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Created \"arr.js\" on disk #0"
+    },
+    {
+      "action": "command",
+      "cmd": "iscript set 0 arr.js function sum(xs) { console.log('len=' + xs.length); return xs.reduce((a, b) => a + b, 0); }"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Saved \"arr.js\""
+    },
+    {
+      "action": "command",
+      "cmd": "iscript eval 0 arr.js sum [1, 2, 3, 4]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "arr.js::sum => 10"
+    },
+    {
+      "action": "command",
+      "cmd": "iscript log 0 arr.js"
+    },
+    {
+      "action": "assert_message",
+      "contains": "stdout(1): [len=4]"
+    },
+    {
+      "action": "command",
       "cmd": "iscript status"
     },
     {
       "action": "assert_message",
-      "contains": "scripts=1"
+      "contains": "scripts=2"
+    },
+    {
+      "action": "command",
+      "cmd": "iscript del 0 arr.js"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deleted \"arr.js\""
+    },
+    {
+      "action": "command",
+      "cmd": "iscript exec JSON.parse('{\"a\":7}').a + idContext.ops.arithmeticModulus(10, 3)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "exec => 8"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*integratedscripting",
-    "panicked at.*integratedscripting"
+    "panicked at.*integratedscripting",
+    "invalid data file.*integratedscripting"
   ]
 }

@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/jungle_planks_9x"
+        "recipes": [
+          "allthecompressed:decompress/jungle_planks_9x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

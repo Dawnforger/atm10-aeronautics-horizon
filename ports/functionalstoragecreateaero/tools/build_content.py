@@ -3,6 +3,7 @@
 
 Asset policy: PERMISSIVE_EXTRACT
 """
+import shutil
 import sys
 from pathlib import Path
 
@@ -21,6 +22,9 @@ def main():
         counts = cc.extract_filtered_data(JAR_PATH, MOD_DIR, NAMESPACES, convert_loot=True)
         assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
         cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+        notice_src = PORT_DIR / "NOTICE"
+        if notice_src.is_file():
+            shutil.copy2(notice_src, MOD_DIR / "NOTICE")
         print(f"[PERMISSIVE] data={counts} assets={assets}")
     else:
         # ARR: never copy assets/data into mod/. Wire jar via [[jar]] external layer if needed.

@@ -21,12 +21,32 @@
       "contains": "fireproofboats:crimson_boat"
     },
     {
+      "action": "assert_message",
+      "contains": "fireproofboats:crimson_chest_boat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fireproofboats:warped_boat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fireproofboats:warped_chest_boat"
+    },
+    {
       "action": "command",
       "cmd": "fireproofboats check minecraft:crimson_planks"
     },
     {
       "action": "assert_message",
-      "contains": "fireproof=true"
+      "contains": "crimson (minecraft:crimson_planks) -> fireproof=true, burn_odds=0"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats check minecraft:warped_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "warped (minecraft:warped_planks) -> fireproof=true, burn_odds=0"
     },
     {
       "action": "command",
@@ -34,15 +54,91 @@
     },
     {
       "action": "assert_message",
-      "contains": "fireproof=false"
+      "contains": "oak (minecraft:oak_planks) -> fireproof=false, burn_odds=20"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats check minecraft:bamboo_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "bamboo (minecraft:bamboo_planks) -> fireproof=false, burn_odds=20"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats check fireproofboats:warped_chest_boat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Warped Chest Boat (fireproofboats:warped_chest_boat) -> fireproof=true"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fireproofboats-client.toml"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats config change_lava_render_type false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set change_lava_render_type=false"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "change_lava_render_type=false"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats config changeLavaRenderType true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set change_lava_render_type=true"
     },
     {
       "action": "command",
       "cmd": "give @p fireproofboats:crimson_boat 1"
     },
     {
+      "action": "assert_inventory",
+      "item": "fireproofboats:crimson_boat",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p fireproofboats:crimson_chest_boat 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "fireproofboats:crimson_chest_boat",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p fireproofboats:warped_boat 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "fireproofboats:warped_boat",
+      "min": 1
+    },
+    {
       "action": "command",
       "cmd": "give @p fireproofboats:warped_chest_boat 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "fireproofboats:warped_chest_boat",
+      "min": 1
     },
     {
       "action": "command",
@@ -54,11 +150,35 @@
     },
     {
       "action": "command",
-      "cmd": "fireproofboats status"
+      "cmd": "fireproofboats spawn crimson chest"
     },
     {
       "action": "assert_message",
-      "contains": "tracked_boats=1"
+      "contains": "Spawned Crimson Chest Boat"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats spawn warped"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Spawned Warped Boat"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats spawn warped chest"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Spawned Warped Chest Boat"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats spawn oak"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown fireproof boat wood"
     }
   ],
   "forbidden_log_patterns": [

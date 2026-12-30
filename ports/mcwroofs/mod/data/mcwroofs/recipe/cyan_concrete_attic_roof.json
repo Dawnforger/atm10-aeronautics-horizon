@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:cyan_concrete",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:cyan_concrete_attic_roof"
+  }
+}

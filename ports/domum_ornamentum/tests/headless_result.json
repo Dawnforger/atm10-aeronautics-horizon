@@ -1,6 +1,6 @@
 {
   "mod_id": "domum_ornamentum",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-d43e520a2346/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -33,90 +33,405 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> d"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='creeper' matched=True seen=['[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+      "detail": "needle='Posts (6)' matched=True seen=['[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_li"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='variant=boss' matched=True seen=['[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)', '[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+      "detail": "needle='Lights (7)' matched=True seen=['[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Architect's Cutter] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_inventory",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "domum_ornamentum:architectscutter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+      "detail": "needle='Unknown group' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.domum_ornamentum.framed_light] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_inventory",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "domum_ornamentum:framed_light count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+      "detail": "needle='creeper' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_block",
+      "step": "13:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"domum_ornamentum:architectscutter\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"domum_ornamentum:architectscutter[facing=north]\"}"
+      "detail": "needle='variant=boss' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Recipe domum_ornamentum:shingle -> domum_ornamentum:shingle x4 (variant=default, slots=2, defaults: slot0=minecraft:clay slot1=minecraft:oak_planks)\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_block",
+      "step": "15:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"domum_ornamentum:white_floating_carpet\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"domum_ornamentum:white_floating_carpet\"}"
+      "detail": "needle='domum_ornamentum:shingle' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [Spruce Planks] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Architect's Cutter] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "17:command",
+      "step": "17:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"[Domum Ornamentum] Cutter slot 0 set to minecraft:spruce_planks.\"],\"ok\":true}"
+      "detail": "domum_ornamentum:architectscutter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
     },
     {
-      "step": "18:assert_message",
+      "step": "18:command",
       "ok": true,
-      "detail": "needle='spruce_planks' matched=True seen=[\"Gave 1 [Architect's Cutter] to Player93151\", '[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+      "detail": "{\"chat\":[\"Gave 1 [Framed Light] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "19:command",
+      "step": "19:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"[Domum Ornamentum] Cut 4x domum_ornamentum:panel (boss) [slot_0: spruce_planks]\"],\"ok\":true}"
+      "detail": "needle='Framed Light' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
     },
     {
       "step": "20:assert_inventory",
       "ok": true,
-      "detail": "domum_ornamentum:panel count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+      "detail": "domum_ornamentum:framed_light count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Fancy Door] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Fancy Door' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Dark Brick Stairs] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Dark Brick Stairs' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Black Brick Extra] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Black Brick Extra' matched=True seen=[\"[Domum Ornamentum] Unknown group 'minecraft:nonexistent_group'. Run /do groups.\", '[Domum Ornamentum] Lights (7): center_light -> domum_ornamentum:center_light x2; crossed_light -> domum_ornamentum:crossed_light x2; fancy_light -> domum_ornamentum:fancy_light x2; four_light -> domum_ornamentum:four_light x2; framed_light -> domum_ornamentum:framed_light x2; horizontal_light -> domum_ornamentum:horizontal_light x2; vertical_light -> domum_ornamentum:vertical_light x2', '[Domum Ornamentum] Posts (6): post_double -> domum_ornamentum:post (double) x1; post_heavy -> domum_ornamentum:post (heavy) x1; post_pinched -> domum_ornamentum:post (pinched) x1; post_plain -> domum_ornamentum:post (plain) x1; post_quad -> domum_ornamentum:post (quad) x1; post_turned -> domum_ornamentum:post (turned) x1', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:architectscutter\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"domum_ornamentum:architectscutter[facing=north]\"}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:white_floating_carpet\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"domum_ornamentum:white_floating_carpet\"}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:framed_light\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"domum_ornamentum:framed_light\"}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:shingle\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"domum_ornamentum:shingle[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:double_crossed\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"domum_ornamentum:double_crossed[facing=north]\"}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:blockpillar\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"domum_ornamentum:blockpillar[column=full_pillar]\"}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:dark_brick\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"domum_ornamentum:dark_brick\"}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:dark_brick_stair\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"domum_ornamentum:dark_brick_stair[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:beige_bricks\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"domum_ornamentum:beige_bricks\"}"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:black_brick_extra\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"domum_ornamentum:black_brick_extra\"}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:blockpaperwall\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"domum_ornamentum:blockpaperwall[east=false,north=false,south=false,waterlogged=false,west=true]\"}"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:panel\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"domum_ornamentum:panel[facing=north,half=bottom,open=false,powered=false,type=full,waterlogged=false]\"}"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:post\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"domum_ornamentum:post[conditional=false,facing=up,type=plain]\"}"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "54:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:shingle_slab\",\"loaded\":true,\"pos\":[13,100,0],\"state\":\"domum_ornamentum:shingle_slab[facing=north,shape=top]\"}"
+    },
+    {
+      "step": "55:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "56:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:vanilla_wall_compat\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"domum_ornamentum:vanilla_wall_compat[east=none,north=none,south=none,up=true,waterlogged=false,west=low]\"}"
+    },
+    {
+      "step": "57:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "58:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:vanilla_fence_compat\",\"loaded\":true,\"pos\":[15,100,0],\"state\":\"domum_ornamentum:vanilla_fence_compat[east=false,north=false,south=false,waterlogged=false,west=false]\"}"
+    },
+    {
+      "step": "59:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Architect's Cutter] from loot table domum_ornamentum:blocks/architectscutter\"],\"ok\":true}"
+    },
+    {
+      "step": "60:assert_message",
+      "ok": true,
+      "detail": "needle=\"Architect's Cutter\" matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Black Brick Extra] to Player93151', 'Gave 1 [Dark Brick Stairs] to Player93151', 'Gave 1 [Fancy Door] to Player93151']"
+    },
+    {
+      "step": "61:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Framed Light] from loot table domum_ornamentum:blocks/framed_light\"],\"ok\":true}"
+    },
+    {
+      "step": "62:assert_message",
+      "ok": true,
+      "detail": "needle='Framed Light' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Black Brick Extra] to Player93151', 'Gave 1 [Dark Brick Stairs] to Player93151']"
+    },
+    {
+      "step": "63:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Dark Brick] from loot table domum_ornamentum:blocks/dark_brick\"],\"ok\":true}"
+    },
+    {
+      "step": "64:assert_message",
+      "ok": true,
+      "detail": "needle='Dark Brick' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Black Brick Extra] to Player93151']"
+    },
+    {
+      "step": "65:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Beige Bricks] from loot table domum_ornamentum:blocks/beige_bricks\"],\"ok\":true}"
+    },
+    {
+      "step": "66:assert_message",
+      "ok": true,
+      "detail": "needle='Beige Bricks' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "67:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Panel] from loot table domum_ornamentum:blocks/panel\"],\"ok\":true}"
+    },
+    {
+      "step": "68:assert_message",
+      "ok": true,
+      "detail": "needle='Panel' matched=True seen=['Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0']"
+    },
+    {
+      "step": "69:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [Spruce Planks] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "70:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cutter slot 0 set to minecraft:spruce_planks.\"],\"ok\":true}"
+    },
+    {
+      "step": "71:assert_message",
+      "ok": true,
+      "detail": "needle='spruce_planks' matched=True seen=['Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0']"
+    },
+    {
+      "step": "72:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Architect's Cutter | group=light | slot0=minecraft:spruce_planks | slot1=(default) | selected=center_light -> domum_ornamentum:center_light x2\"],\"ok\":true}"
+    },
+    {
+      "step": "73:assert_message",
+      "ok": true,
+      "detail": "needle='slot0=minecraft:spruce_planks' matched=True seen=['Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0']"
+    },
+    {
+      "step": "74:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Invalid material slot 5 (expected 0 or 1).\"],\"ok\":true}"
+    },
+    {
+      "step": "75:assert_message",
+      "ok": true,
+      "detail": "needle='Invalid material slot' matched=True seen=['Changed the block at 9, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0']"
+    },
+    {
+      "step": "76:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cut 4x domum_ornamentum:panel (boss) [slot_0: spruce_planks]\"],\"ok\":true}"
+    },
+    {
+      "step": "77:assert_inventory",
+      "ok": true,
+      "detail": "domum_ornamentum:panel count=5 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+    },
+    {
+      "step": "78:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cleared cutter slot 0.\"],\"ok\":true}"
+    },
+    {
+      "step": "79:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared cutter slot 0' matched=True seen=['Changed the block at 11, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 9, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 7, 100, 0']"
+    },
+    {
+      "step": "80:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cutter slot 0 set to minecraft:oak_planks.\"],\"ok\":true}"
+    },
+    {
+      "step": "81:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cutter slot 1 set to minecraft:stone_bricks.\"],\"ok\":true}"
+    },
+    {
+      "step": "82:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cut 4x domum_ornamentum:framed [slot_0: oak_planks, slot_1: stone_bricks]\"],\"ok\":true}"
+    },
+    {
+      "step": "83:assert_inventory",
+      "ok": true,
+      "detail": "domum_ornamentum:framed count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/a18f5b10871633ed\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.04s\nload pack tables: 5.32s\nload items: 5.81s\nHorizon: resources loaded in 5.9s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-domum_ornamentum-935597-11493.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=69b85f defaults=652ed1 recipes=703aae\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 747.723446ms\nHorizon: live features ready in 914.351855ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=815b15 defaults=e64a0d recipes=947942\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 12.15
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/49fb8e7c01ca5682\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4770 images in 4577 places (193 repeats share one)\nHorizon: block sprites: 1364 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.57s\nload pack tables: 0.67s\nload items: 0.84s\nHorizon: resources loaded in 0.9s; 41613 block states, 1786 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-domum_ornamentum-407488-32574.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=11c9f3 features=a94b50 packs=5a36bd resources=f527f1 defaults=59fa82 recipes=46d846\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 379.855532ms\nHorizon: live features ready in 446.381713ms\nHorizon: network recipes key: mods=39e3e5 features=a0797c packs=ada510 resources=817257 defaults=4fc294 recipes=b797a2\nHorizon: the network recipes are built (256 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 12.94
 }

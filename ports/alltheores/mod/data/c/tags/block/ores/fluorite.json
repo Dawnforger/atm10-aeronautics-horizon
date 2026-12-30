@@ -1,24 +1,9 @@
 {
   "values": [
-    {
-      "id": "alltheores:deepslate_fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_fluorite_ore",
-      "required": false
-    }
+    "alltheores:deepslate_fluorite_ore",
+    "alltheores:end_fluorite_ore",
+    "alltheores:fluorite_ore",
+    "alltheores:nether_fluorite_ore",
+    "alltheores:other_fluorite_ore"
   ]
 }

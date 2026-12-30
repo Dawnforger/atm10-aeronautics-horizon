@@ -1,12 +1,19 @@
-//! Thin helpers bridging rules and Horizon host traits.
+//! Thin helpers bridging rules, runtime compatibility, and Horizon host traits.
 
-use crate::rules;
+use crate::{nbt_compat, rules};
 use mod_api::*;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, VecDeque};
 use std::sync::Mutex;
 
+/// Maximum queued chunks or block positions retained for deferred NBT upgrades.
+const MAX_PENDING_QUEUE: usize = 256;
+/// Maximum chunks scanned per server tick when draining queued Nether chunks.
+const CHUNKS_PER_TICK: usize = 8;
+/// Maximum individual block entity positions upgraded per server tick.
+const POSITIONS_PER_TICK: usize = 16;
+
 /// Commands exposed by the Hellish Trials native mod.
-pub const COMMANDS: [&str; 8] = [
+pub const COMMANDS: [&str; 9] = [
     "hellish_trials info",
     "hellish_trials status",
     "hellish_trials pools",
@@ -15,9 +22,10 @@ pub const COMMANDS: [&str; 8] = [
     "hellish_trials loot",
     "hellish_trials region <chunk_x:integer> <chunk_z:integer>",
     "hellish_trials compat",
+    "hellish_trials scan",
 ];
 
-/// Runtime telemetry tracked across server hooks.
+/// Runtime telemetry and bounded upgrade queues tracked across server hooks.
 #[derive(Default)]
 pub struct RuntimeState {
     inner: Mutex<RuntimeInner>,
@@ -29,6 +37,13 @@ struct RuntimeInner {
     loot_tables_seen: usize,
     loot_tables_upgraded: usize,
     container_fills_seen: u64,
+    spawners_upgraded: u64,
+    vaults_upgraded: u64,
+    vault_states_seen: u64,
+    vault_loots_seen: u64,
+    spawner_mobs_patched: u64,
+    pending_chunks: VecDeque<(String, [i32; 2])>,
+    pending_positions: VecDeque<(String, [i32; 3])>,
 }
 
 impl RuntimeState {
@@ -43,6 +58,8 @@ impl RuntimeState {
     pub fn on_level_unload(&self, dimension: &str) {
         if let Ok(mut g) = self.inner.lock() {
             g.loaded_dimensions.remove(dimension);
+            g.pending_chunks.retain(|(d, _)| d != dimension);
+            g.pending_positions.retain(|(d, _)| d != dimension);
         }
     }
 
@@ -63,6 +80,91 @@ impl RuntimeState {
         }
     }
 
+    /// Record an in-memory upgrade of a `hellish_trials` trial spawner block entity.
+    pub fn on_spawner_upgraded(&self) {
+        if let Ok(mut g) = self.inner.lock() {
+            g.spawners_upgraded = g.spawners_upgraded.saturating_add(1);
+        }
+    }
+
+    /// Record an in-memory upgrade of a `hellish_trials` vault block entity.
+    pub fn on_vault_upgraded(&self) {
+        if let Ok(mut g) = self.inner.lock() {
+            g.vaults_upgraded = g.vaults_upgraded.saturating_add(1);
+        }
+    }
+
+    /// Record a vault state change event.
+    pub fn on_vault_state_change(&self) {
+        if let Ok(mut g) = self.inner.lock() {
+            g.vault_states_seen = g.vault_states_seen.saturating_add(1);
+        }
+    }
+
+    /// Record a vault loot ejection event.
+    pub fn on_vault_loot(&self) {
+        if let Ok(mut g) = self.inner.lock() {
+            g.vault_loots_seen = g.vault_loots_seen.saturating_add(1);
+        }
+    }
+
+    /// Record a mob patched during `finalize_spawn` from a `hellish_trials` trial spawner.
+    pub fn on_spawner_mob_patched(&self) {
+        if let Ok(mut g) = self.inner.lock() {
+            g.spawner_mobs_patched = g.spawner_mobs_patched.saturating_add(1);
+        }
+    }
+
+    /// Queue a newly loaded Nether chunk for deferred block entity NBT upgrade on `server_tick`.
+    pub fn queue_chunk(&self, dimension: &str, chunk: [i32; 2]) {
+        if let Ok(mut g) = self.inner.lock() {
+            if g.pending_chunks.iter().any(|(d, c)| d == dimension && *c == chunk) {
+                return;
+            }
+            if g.pending_chunks.len() >= MAX_PENDING_QUEUE {
+                g.pending_chunks.pop_front();
+            }
+            g.pending_chunks.push_back((dimension.to_owned(), chunk));
+        }
+    }
+
+    /// Queue a specific block entity position for deferred NBT upgrade on `server_tick`.
+    pub fn queue_position(&self, dimension: &str, pos: [i32; 3]) {
+        if let Ok(mut g) = self.inner.lock() {
+            if g.pending_positions.iter().any(|(d, p)| d == dimension && *p == pos) {
+                return;
+            }
+            if g.pending_positions.len() >= MAX_PENDING_QUEUE {
+                g.pending_positions.pop_front();
+            }
+            g.pending_positions.push_back((dimension.to_owned(), pos));
+        }
+    }
+
+    /// Pop up to `max_chunks` queued chunks and `max_positions` queued positions.
+    pub fn take_pending(&self, max_chunks: usize, max_positions: usize) -> (Vec<(String, [i32; 2])>, Vec<(String, [i32; 3])>) {
+        let Ok(mut g) = self.inner.lock() else {
+            return (Vec::new(), Vec::new());
+        };
+        let mut chunks = Vec::new();
+        for _ in 0..max_chunks {
+            if let Some(item) = g.pending_chunks.pop_front() {
+                chunks.push(item);
+            } else {
+                break;
+            }
+        }
+        let mut positions = Vec::new();
+        for _ in 0..max_positions {
+            if let Some(item) = g.pending_positions.pop_front() {
+                positions.push(item);
+            } else {
+                break;
+            }
+        }
+        (chunks, positions)
+    }
+
     /// Snapshot current counts and whether the Nether is loaded.
     pub fn snapshot(&self) -> StatusSnapshot {
         match self.inner.lock() {
@@ -72,6 +174,13 @@ impl RuntimeState {
                 loot_tables_seen: g.loot_tables_seen,
                 loot_tables_upgraded: g.loot_tables_upgraded,
                 container_fills_seen: g.container_fills_seen,
+                spawners_upgraded: g.spawners_upgraded,
+                vaults_upgraded: g.vaults_upgraded,
+                vault_states_seen: g.vault_states_seen,
+                vault_loots_seen: g.vault_loots_seen,
+                spawner_mobs_patched: g.spawner_mobs_patched,
+                pending_chunks: g.pending_chunks.len(),
+                pending_positions: g.pending_positions.len(),
             },
             Err(_) => StatusSnapshot::default(),
         }
@@ -86,6 +195,13 @@ pub struct StatusSnapshot {
     pub loot_tables_seen: usize,
     pub loot_tables_upgraded: usize,
     pub container_fills_seen: u64,
+    pub spawners_upgraded: u64,
+    pub vaults_upgraded: u64,
+    pub vault_states_seen: u64,
+    pub vault_loots_seen: u64,
+    pub spawner_mobs_patched: u64,
+    pub pending_chunks: usize,
+    pub pending_positions: usize,
 }
 
 /// Send a plain chat message to a player.
@@ -96,16 +212,129 @@ pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
     }
 }
 
-/// Set a block state by id at `pos`.
-#[allow(dead_code)]
-pub fn set_block(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], name: &str) -> bool {
-    let Some(state) = host.block_state_id(name) else { return false };
-    level
-        .set_block(host, pos, state, BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS)
-        .unwrap_or(false)
+/// Upgrade a single `minecraft:trial_spawner` or `minecraft:vault` block entity in place if it
+/// belongs to `hellish_trials`. Returns `(spawner_upgraded, vault_upgraded)`.
+pub fn upgrade_block_entity_at(
+    host: &mut dyn ServerHost,
+    state: &RuntimeState,
+    level: LevelRef,
+    pos: [i32; 3],
+    kind_hint: Option<&str>,
+) -> (bool, bool) {
+    if let Some(kind) = kind_hint
+        && kind != "minecraft:trial_spawner"
+        && kind != "minecraft:vault"
+    {
+        return (false, false);
+    }
+    let Some(be) = host.block_entity(level, pos) else {
+        return (false, false);
+    };
+    let Some(mut data) = be.data(host) else {
+        return (false, false);
+    };
+    let try_spawner = kind_hint.is_none_or(|k| k == "minecraft:trial_spawner");
+    let try_vault = kind_hint.is_none_or(|k| k == "minecraft:vault");
+
+    if try_spawner && nbt_compat::is_hellish_trials_spawner(&data) {
+        let stats = nbt_compat::upgrade_trial_spawner_nbt(&mut data);
+        if stats.changed() && be.replace_data(host, data).unwrap_or(false) {
+            state.on_spawner_upgraded();
+            return (true, false);
+        }
+        return (false, false);
+    }
+    if try_vault && nbt_compat::is_hellish_trials_vault(&data) {
+        let stats = nbt_compat::upgrade_vault_nbt(&mut data);
+        if stats.changed() && be.replace_data(host, data).unwrap_or(false) {
+            state.on_vault_upgraded();
+            return (false, true);
+        }
+    }
+    (false, false)
 }
 
-/// Format a response for one of [`COMMANDS`], or `None` if `command` is not ours.
+/// Scan a loaded chunk box and upgrade any `hellish_trials` trial spawners or vaults in place.
+/// Returns `(entities_scanned, spawners_upgraded, vaults_upgraded)`.
+pub fn scan_box(
+    host: &mut dyn ServerHost,
+    state: &RuntimeState,
+    level: LevelRef,
+    min: [i32; 3],
+    max: [i32; 3],
+) -> (usize, u64, u64) {
+    let Some(entries) = level.block_entities(host, min, max) else {
+        return (0, 0, 0);
+    };
+    let scanned = entries.len();
+    let mut sp_upg = 0u64;
+    let mut v_upg = 0u64;
+    for entry in entries {
+        if entry.id == "minecraft:trial_spawner" || entry.id == "minecraft:vault" {
+            let (s, v) = upgrade_block_entity_at(host, state, level, entry.pos, Some(&entry.id));
+            if s {
+                sp_upg += 1;
+            }
+            if v {
+                v_upg += 1;
+            }
+        }
+    }
+    (scanned, sp_upg, v_upg)
+}
+
+/// Drain a bounded batch of queued chunks and block positions on `server_tick`.
+pub fn drain_pending(host: &mut dyn ServerHost, state: &RuntimeState) {
+    let (chunks, positions) = state.take_pending(CHUNKS_PER_TICK, POSITIONS_PER_TICK);
+    for (dim, [cx, cz]) in chunks {
+        let Some(level) = host.level(&dim) else {
+            continue;
+        };
+        let min_x = cx * 16;
+        let min_z = cz * 16;
+        let _ = scan_box(host, state, level, [min_x, -64, min_z], [min_x + 16, 320, min_z + 16]);
+    }
+    for (dim, pos) in positions {
+        let Some(level) = host.level(&dim) else {
+            continue;
+        };
+        let _ = upgrade_block_entity_at(host, state, level, pos, None);
+    }
+}
+
+/// Execute `/hellish_trials scan`, inspecting loaded chunks in a 3×3 radius around the caller.
+pub fn scan_command(
+    host: &mut dyn ServerHost,
+    state: &RuntimeState,
+    command: &CommandInvocation,
+) -> String {
+    let dim_id = command
+        .dimension
+        .id(host)
+        .unwrap_or_else(|| "minecraft:overworld".to_owned());
+    let Some(level) = host.level(&dim_id) else {
+        return format!("hellish_trials scan dim={dim_id} error=level_unavailable");
+    };
+    let cx = (command.position[0].floor() as i32).div_euclid(16);
+    let cz = (command.position[2].floor() as i32).div_euclid(16);
+    let min = [(cx - 1) * 16, -64, (cz - 1) * 16];
+    let max = [(cx + 2) * 16, 320, (cz + 2) * 16];
+    let (scanned, sp_upg, v_upg) = scan_box(host, state, level, min, max);
+    let snap = state.snapshot();
+    format!(
+        "hellish_trials scan dim={} center_chunk=({},{}) scanned={} spawners_upgraded={} vaults_upgraded={} total_spawner_upg={} total_vault_upg={}",
+        dim_id,
+        cx,
+        cz,
+        scanned,
+        sp_upg,
+        v_upg,
+        snap.spawners_upgraded,
+        snap.vaults_upgraded,
+    )
+}
+
+/// Format a response for pure (non-world-scanning) commands in [`COMMANDS`], or `None`.
 pub fn handle_command(state: &RuntimeState, command: &CommandInvocation) -> Option<String> {
     let words: Vec<&str> = command.literals.iter().map(String::as_str).collect();
     if words.first() != Some(&rules::MOD_ID) {
@@ -116,11 +345,12 @@ pub fn handle_command(state: &RuntimeState, command: &CommandInvocation) -> Opti
             let s = rules::NETHER_TRIAL_STRUCTURE;
             let p = rules::NETHER_TRIAL_PLACEMENT;
             format!(
-                "hellish_trials v{} | structure={} dim={} templates={} spacing={} separation={} salt={} size={} start_y={} max_dist={} exclusion={}({})",
+                "hellish_trials v{} | structure={} dim={} templates={} (44 pooled + {} unref) spacing={} separation={} salt={} size={} start_y={} max_dist={} exclusion={}({})",
                 rules::SOURCE_VERSION,
                 s.id,
                 rules::TARGET_DIMENSION,
                 rules::TOTAL_STRUCTURE_TEMPLATES,
+                rules::UNREFERENCED_TEMPLATES.len(),
                 p.spacing,
                 p.separation,
                 p.salt,
@@ -134,12 +364,19 @@ pub fn handle_command(state: &RuntimeState, command: &CommandInvocation) -> Opti
         ["hellish_trials", "status"] => {
             let snap = state.snapshot();
             format!(
-                "hellish_trials status | nether_loaded={} dims={} loot_seen={} loot_upgraded={} fills={}",
+                "hellish_trials status | nether_loaded={} dims={} loot_seen={} loot_upgraded={} fills={} spawner_upg={} vault_upg={} vault_states={} vault_loots={} mobs_patched={} pending=({},{})",
                 snap.nether_loaded,
                 snap.loaded_dimension_count,
                 snap.loot_tables_seen,
                 snap.loot_tables_upgraded,
                 snap.container_fills_seen,
+                snap.spawners_upgraded,
+                snap.vaults_upgraded,
+                snap.vault_states_seen,
+                snap.vault_loots_seen,
+                snap.spawner_mobs_patched,
+                snap.pending_chunks,
+                snap.pending_positions,
             )
         }
         ["hellish_trials", "pools"] => {
@@ -157,14 +394,24 @@ pub fn handle_command(state: &RuntimeState, command: &CommandInvocation) -> Opti
                 .iter()
                 .map(|sp| {
                     let mob = sp.normal.mob_id.strip_prefix("minecraft:").unwrap_or(sp.normal.mob_id);
+                    let extra = if let Some(sz) = sp.normal.entity_size {
+                        format!(",size={sz}")
+                    } else if sp.normal.death_loot_empty {
+                        ",no_drop".to_owned()
+                    } else if sp.normal.has_visual_fire {
+                        ",fire".to_owned()
+                    } else {
+                        String::new()
+                    };
                     format!(
-                        "#{} {} (n:{:.0}/{:.0} o:{:.0}/{:.0})",
+                        "#{} {} (n:{:.0}/{:.0} o:{:.0}/{:.0}{})",
                         sp.index,
                         mob,
                         sp.normal.effective_total_mobs(),
                         sp.normal.effective_simultaneous_mobs(),
                         sp.ominous.effective_total_mobs(),
                         sp.ominous.effective_simultaneous_mobs(),
+                        extra,
                     )
                 })
                 .collect();

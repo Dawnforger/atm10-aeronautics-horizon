@@ -38,6 +38,14 @@
     },
     {
       "action": "command",
+      "cmd": "almostunified duplicates"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AlmostUnified duplicates:"
+    },
+    {
+      "action": "command",
       "cmd": "almostunified reload"
     },
     {
@@ -47,6 +55,8 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*almostunified",
-    "panicked at.*almostunified"
+    "panicked at.*almostunified",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

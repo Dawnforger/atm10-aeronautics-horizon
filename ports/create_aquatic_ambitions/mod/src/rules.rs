@@ -45,6 +45,7 @@ pub const DEFAULT_FLUID_CONVERSION_SEC: i32 = 60;
 pub const DEFAULT_AWAKENED_LIMIT_SEC: i32 = 7200;
 pub const TICKS_PER_SECOND: i32 = 20;
 pub const BUCKET_MB: i32 = 1000;
+pub const POTION_BOTTLE_MB: i32 = 250;
 pub const DEFAULT_FLUID_CAPACITY_MB: i32 = 1000;
 
 /// Applied mob effect duration and refresh threshold in ticks.
@@ -814,6 +815,42 @@ pub fn bucket_to_fluid(item_id: &str) -> Option<(&'static str, &'static str)> {
     }
 }
 
+/// Map a vanilla MC 1.21.1 / 26.4.1 potion id (e.g. `minecraft:strong_strength`)
+/// to its `(mob_effect_id, amplifier)` list for direct potion bottle feeding.
+pub fn potion_id_to_effects(potion_id: &str) -> &'static [(&'static str, i32)] {
+    let short = potion_id.strip_prefix("minecraft:").unwrap_or(potion_id);
+    match short {
+        "night_vision" | "long_night_vision" => &[("minecraft:night_vision", 0)],
+        "invisibility" | "long_invisibility" => &[("minecraft:invisibility", 0)],
+        "leaping" | "long_leaping" => &[("minecraft:jump_boost", 0)],
+        "strong_leaping" => &[("minecraft:jump_boost", 1)],
+        "fire_resistance" | "long_fire_resistance" => &[("minecraft:fire_resistance", 0)],
+        "swiftness" | "long_swiftness" => &[("minecraft:speed", 0)],
+        "strong_swiftness" => &[("minecraft:speed", 1)],
+        "slowness" | "long_slowness" => &[("minecraft:slowness", 0)],
+        "strong_slowness" => &[("minecraft:slowness", 3)],
+        "turtle_master" | "long_turtle_master" => {
+            &[("minecraft:slowness", 3), ("minecraft:resistance", 2)]
+        }
+        "strong_turtle_master" => &[("minecraft:slowness", 5), ("minecraft:resistance", 3)],
+        "water_breathing" | "long_water_breathing" => &[("minecraft:water_breathing", 0)],
+        "poison" | "long_poison" => &[("minecraft:poison", 0)],
+        "strong_poison" => &[("minecraft:poison", 1)],
+        "regeneration" | "long_regeneration" => &[("minecraft:regeneration", 0)],
+        "strong_regeneration" => &[("minecraft:regeneration", 1)],
+        "strength" | "long_strength" => &[("minecraft:strength", 0)],
+        "strong_strength" => &[("minecraft:strength", 1)],
+        "weakness" | "long_weakness" => &[("minecraft:weakness", 0)],
+        "luck" => &[("minecraft:luck", 0)],
+        "slow_falling" | "long_slow_falling" => &[("minecraft:slow_falling", 0)],
+        "wind_charged" => &[("minecraft:wind_charged", 0)],
+        "weaving" => &[("minecraft:weaving", 0)],
+        "oozing" => &[("minecraft:oozing", 0)],
+        "infested" => &[("minecraft:infested", 0)],
+        _ => &[],
+    }
+}
+
 /// A single output entry of a `create_aquatic_ambitions:channeling` recipe.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ChannelingOutput {
@@ -939,11 +976,7 @@ pub const SILKLESS_CORAL_DROPS: &[&str] = &[
 ];
 
 /// Return the silkless drop item id if `block_id` is one of the 20 vanilla corals/fans.
-/// Also handles wall fan variants (`*_wall_fan`) by mapping to the corresponding fan item.
+/// Matches upstream `loot_modifiers/*_silkless.json` (standing corals and fans only).
 pub fn silkless_coral_drop(block_id: &str) -> Option<&'static str> {
-    if let Some(found) = SILKLESS_CORAL_DROPS.iter().copied().find(|c| *c == block_id) {
-        return Some(found);
-    }
-    // Check wall fan mapping (not in original JSON but exact vanilla coral fan item)
-    None
+    SILKLESS_CORAL_DROPS.iter().copied().find(|c| *c == block_id)
 }

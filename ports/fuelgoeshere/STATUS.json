@@ -5,12 +5,12 @@
   "asset_policy": "ARR_USE_JAR",
   "status": "verified",
   "parity_pct": 95,
-  "tests_summary": "16/16 logic unit tests + 5/5 FakeHost SDK tests passed; .hmod built & checked (portable, 18004 bytes, SHA-256 4072df98cdcb858d40d2ab4600f113b984ac4569f478c906a01631aa8c2c6eae)",
+  "tests_summary": "22/22 logic unit tests + 5/5 FakeHost SDK tests passed; .hmod built & checked (portable, 18526 bytes, SHA-256 1c8bc3ca05f65f46b04211d1acd7c3ed7ed53669a5a869f5e9990ca92685d796); texture_audit 100% ok=True arr=0; wave_verify.py 24/24 passed (7.63s, 0 log errors)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/fuelgoeshere.hmod",
   "gaps": [
     "Optional @Pseudo Iron Furnaces compatibility (MixinBlockIronFurnaceContainerBase) has its !is_factory && !is_generator guard implemented and unit-tested in rules.rs, but Iron Furnaces is not ported to Horizon 0342a42 yet so there is no live Iron Furnaces container menu to hook.",
-    "Non-upstream addition: read-only /fuelgoeshere diagnostic command reports active status, supported menu kinds, and live #fuelgoeshere:forced_fuels tag resolution for headless verification.",
-    "FakeHost cannot simulate live client container_mouse_input_pre or server MenuSlotBacking/ITEMS furnace shift-click end-to-end; live verification awaits wave-level native-build + headless run."
+    "Non-upstream addition: read-only /fuelgoeshere diagnostic command reports active status, supported menu kinds, and live sorted #fuelgoeshere:forced_fuels tag resolution for headless verification.",
+    "Interactive shift-click UI test cannot run under --headless: Horizon 0342a42 horizon-ctl click-slot returned {\"error\":\"no renderer yet\"} during wave_verify.py; FakeHost runs in ModPhase::Packages without item_burn_time or live container menus/ITEMS capabilities."
   ]
 }

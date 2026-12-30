@@ -1,0 +1,22 @@
+{
+  "port_id": "merrymaking",
+  "verdict": "APPROVED",
+  "parity_pct": 85,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "GeckoLib armor/entity renderers (AntlersArmorRenderer, SantaArmorRenderer, ChristmasCreeperRenderer) and custom animated models (geo/animations) are not yet ported to Horizon client rendering; items and entity use vanilla templates with client-only [[jar]] assets.",
+    "Unfinished upstream test entity FlyingReindeerEntity (not registered in MMEntities) is intentionally omitted.",
+    "Christmas Creeper custom jingle_bells sound on explode and snowflake death particle burst are not wired yet (uses vanilla creeper explosion behavior plus guaranteed merrymaking:candy_cane drop on death and spawn config gating).",
+    "Christmas Creeper mushroom_fields biome exclusion in entity_join_level awaits a direct biome-at-pos lookup on ServerHost without extra chunk calls.",
+    "NeoForge biome modifiers (add_holly_trees_cold, add_tiny_spruce_trees_cold, spawn_christmas_creeper) are documented; worldgen feature JSONs are converted and emitted under data/merrymaking/worldgen/.",
+    "11 recipes, 11 advancements, and 1 loot table (grant_book_on_first_join.json) referencing absent optional mods (happyhallows, herbsandharvest, patchouli) are skipped; HarvestTrayBlock substitutes vanilla potato/wheat for herbsandharvest sweet_potato/corn.",
+    "Mob holiday armor drop chance (5%) is tracked in rules::plan_mob_armor; UnspawnedMobEdits exposes set_equipment in Horizon 0342a42 without a dedicated per-slot drop-chance setter.",
+    "PresentBlock slot 20 (bee_nest) is unreachable in upstream nextInt(20); preserved as 20 reachable slots (0..=19).",
+    "Dynamic block light emission for toggled Menorah/Kinara/Tree/LampPost states and Mkeka chalice/corn placement interactions remain partial.",
+    "7 block and 2 item en_us lang keys are absent in upstream jar (no partial mod lang overlay added to avoid replacing jar en_us.json)."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 50/50 headless steps pass, log_errors=[], 1181 pack files built cleanly, 88468 block states, zero happyhallows:/missing-texture warnings. texture_audit ok=True (blk=369/369 itm=456/456 mtex=0 arr=0; 75 missing happyhallows refs fixed via 9 clean-room compat textures + 40 mantel model overrides + blocks.json atlas). visual_block_check.py clean (12 blocks incl. all 4 pine mantels, christmas_tree_spruce/snowy, present, menorah, kinara, roof_spruce_stairs, fruitcake, dreidel; texture_warnings=[], 0 checkerboards/fallbacks). PresentBlock bytecode slot 8/10 & 1..=4 count fix verified. Adjusted parity 90->85% honestly for unported GeckoLib renderers, NeoForge biome modifiers, Christmas Creeper sound/particles/biome exclusion, dynamic light states, and partial Mkeka interactions. 13/13 logic + 8/8 FakeHost SDK tests."
+}

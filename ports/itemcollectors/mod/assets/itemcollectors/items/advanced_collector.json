@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "itemcollectors:item/advanced_collector"
+    "model": "itemcollectors:block/advanced_collector"
   }
 }

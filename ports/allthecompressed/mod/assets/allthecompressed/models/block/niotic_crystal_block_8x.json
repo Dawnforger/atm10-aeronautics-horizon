@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "powah:block/niotic_crystal_block",
+    "all": "allthecompressed:block/compat/niotic_crystal_block",
     "overlay": "allthecompressed:block/layer_8",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/niotic_crystal_block"
   }
 }

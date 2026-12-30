@@ -14,6 +14,14 @@
     },
     {
       "action": "command",
+      "cmd": "ftbessentials reload"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.toml"
+    },
+    {
+      "action": "command",
       "cmd": "sethome probe_home"
     },
     {
@@ -27,6 +35,22 @@
     {
       "action": "assert_message",
       "contains": "probe_home"
+    },
+    {
+      "action": "command",
+      "cmd": "home probe_home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Teleported"
+    },
+    {
+      "action": "command",
+      "cmd": "back"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Teleported"
     },
     {
       "action": "command",
@@ -70,6 +94,38 @@
     },
     {
       "action": "command",
+      "cmd": "feed"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fed"
+    },
+    {
+      "action": "command",
+      "cmd": "extinguish"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Extinguished"
+    },
+    {
+      "action": "command",
+      "cmd": "fly"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Flight enabled"
+    },
+    {
+      "action": "command",
+      "cmd": "fly"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Flight disabled"
+    },
+    {
+      "action": "command",
       "cmd": "god"
     },
     {
@@ -83,10 +139,94 @@
     {
       "action": "assert_message",
       "contains": "God mode disabled"
+    },
+    {
+      "action": "command",
+      "cmd": "speed 50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "50%"
+    },
+    {
+      "action": "command",
+      "cmd": "speed 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0%"
+    },
+    {
+      "action": "command",
+      "cmd": "nick ProbeNick"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ProbeNick"
+    },
+    {
+      "action": "command",
+      "cmd": "nick"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Nickname reset"
+    },
+    {
+      "action": "command",
+      "cmd": "recording"
+    },
+    {
+      "action": "assert_message",
+      "contains": "now recording"
+    },
+    {
+      "action": "command",
+      "cmd": "recording"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no longer recording"
+    },
+    {
+      "action": "command",
+      "cmd": "near"
+    },
+    {
+      "action": "assert_message",
+      "contains": "player(s) within"
+    },
+    {
+      "action": "command",
+      "cmd": "leaderboard"
+    },
+    {
+      "action": "assert_message",
+      "contains": "deaths_per_hour"
+    },
+    {
+      "action": "command",
+      "cmd": "leaderboard damage_dealt"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Damage Dealt"
+    },
+    {
+      "action": "command",
+      "cmd": "kit list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Kits:"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ftbessentials",
-    "panicked at.*ftbessentials"
+    "panicked at.*ftbessentials",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "command was left out",
+    "a client command was left out"
   ]
 }

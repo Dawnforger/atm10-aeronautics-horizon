@@ -1,0 +1,16 @@
+{
+  "port_id": "moogs_soaring_structures",
+  "verdict": "APPROVED",
+  "parity_pct": 98,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 enforces vanilla minecraft:jigsaw Codec.intRange(0, 20) on size; mss:arena is clamped from size=30 to size=20 (max arena jigsaw pool graph depth is 4, so zero pieces are truncated).",
+    "Upstream jar declares LGPL-3.0 while port policy remains ARR_USE_JAR; upstream assets/mss (icon.png and 7 ModMenu-only lang keys) and data/mss/moogs_structures/replace_vanilla.json are excluded.",
+    "wave_verify.py runs under --test-terrain (where even vanilla place jigsaw returns an unexpected error), so place jigsaw mss:arena/13_side_pool, place structure, and locate structure (incl. muddy_water_hole, jungle, mushroom, arena) were verified in a separate real-overworld seed-42 probe.",
+    "Requires the player's local MoogsSoaringStructures-universal-1.21-2.2.0.jar (SHA-512 1460cbb932e8...) staged in <game home>/jars/."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (1460cbb932e8...9dca) and dist/moogs_soaring_structures.hmod (75,631 B, 189 entries, 0 .nbt, 0 assets, 8 normalized loot tables + swampy_biomes.json override; upstream declares LGPL-3.0, texture_audit arr=0). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 8/8 logic tests reviewed; wave_verify.py passed 41/41 steps (8.53s, 0 log errors): 7 templates loaded cleanly across 1_21_9/1_21_0 and all 12 loot tables asserted 'Dropped' (incl. Trial Key and pots/desert). visual: n/a (0 declared blocks)."
+}

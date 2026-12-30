@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "ae2wtlib:wireless_universal_terminal/ip"
+      "ae2wtlib:wireless_universal_terminal/ae"
     ]
   },
   "criteria": {
@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "item": "ae2wtlib:wireless_pattern_encoding_terminal"
+            "items": "ae2wtlib:wireless_pattern_encoding_terminal"
           }
         ]
       }
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "item": "ae2wtlib:wireless_pattern_access_terminal"
+            "items": "ae2wtlib:wireless_pattern_access_terminal"
           }
         ]
       }
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "ae2wtlib:wireless_universal_terminal/ip"
+        "recipes": "ae2wtlib:wireless_universal_terminal/ae"
       }
     }
   },

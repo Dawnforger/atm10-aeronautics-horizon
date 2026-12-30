@@ -11,7 +11,7 @@ use rules::{
     CRUMBLING_SHARD_MAX_USES, GlobalPos, PORTSTONE_BLOCKS, SHARESTONE_BLOCKS, TeleportContext,
     TeleportSource, WAYSTONE_BLOCKS, WarpPlateTracker, WaystoneKind, WaystoneOrigin,
     WaystoneRegistry, WaystoneVisibility, compute_teleport_cost, consume_crumbling_shard,
-    find_memorial_placement,
+    find_memorial_placement, find_portal_placement, is_two_block,
 };
 use std::sync::{Arc, Mutex};
 
@@ -82,14 +82,14 @@ impl State {
         Ok(format!("Teleported to {target_name}."))
     }
 
-    /// Send the player a formatted list of destinations reachable from `source`.
+    /// Send the player a formatted list of destinations reachable from `source` and return them.
     fn show_destinations(
         &self,
         host: &mut dyn ServerHost,
         player: u128,
         source: TeleportSource,
         sharestone_color: Option<(rules::DyeColor, u64)>,
-    ) {
+    ) -> Vec<String> {
         self.ensure_loaded(host);
         let from = game::player_global_pos(host, player)
             .unwrap_or_else(|| GlobalPos::new(host.dimension(), [0, 64, 0]));
@@ -113,9 +113,33 @@ impl State {
                 .xp_levels
             })
         };
-        for line in lines {
-            game::tell(host, player, line);
+        for line in &lines {
+            game::tell(host, player, line.clone());
         }
+        lines
+    }
+
+    /// Remove a waystone at `gpos`, clear companion upper/lower half, and reset any warp plates pointing to it.
+    fn remove_waystone_and_cleanup(&self, host: &mut dyn ServerHost, gpos: &GlobalPos, block_id: &str) -> Option<rules::WaystoneRecord> {
+        let (removed, unlinked_plates) = {
+            let mut reg = self.registry.lock().unwrap_or_else(|e| e.into_inner());
+            let plates = reg
+                .get_by_pos(gpos)
+                .map(|w| reg.linked_plates_targeting(w.id))
+                .unwrap_or_default();
+            (reg.remove_at(gpos), plates)
+        };
+        for plate_pos in unlinked_plates {
+            game::set_warp_plate_status(host, &plate_pos.dimension, plate_pos.pos, "empty");
+        }
+        if is_two_block(block_id) {
+            let upper = [gpos.pos[0], gpos.pos[1] + 1, gpos.pos[2]];
+            game::clear_companion_half(host, &gpos.dimension, upper, block_id);
+        }
+        if removed.is_some() {
+            self.save(host);
+        }
+        removed
     }
 }
 
@@ -137,7 +161,12 @@ impl BlockPart for WaystoneBlockPart {
         self.s.ensure_loaded(host);
         let dim = event.level.dimension_id().to_owned();
         let owner = event.placer.and_then(|e| e.uuid(host));
-        let pos = GlobalPos::new(dim, event.pos);
+        let (pos, is_upper) = game::normalize_lower_pos(host, &dim, event.pos, self.block_id);
+        if is_two_block(self.block_id) && !is_upper {
+            let facing = game::block_property(host, event.level, event.pos, "facing")
+                .unwrap_or_else(|| "north".to_owned());
+            game::place_upper_half(host, &dim, pos.pos, self.block_id, &facing);
+        }
         let registered = {
             let mut reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
             reg.register_waystone(
@@ -165,7 +194,7 @@ impl BlockPart for WaystoneBlockPart {
         let player = event.click.player;
         self.s.ensure_loaded(host);
         let dim = event.click.dimension.key().id().to_owned();
-        let gpos = GlobalPos::new(dim, event.click.pos);
+        let (gpos, _) = game::normalize_lower_pos(host, &dim, event.click.pos, self.block_id);
         let sneaking = host
             .player(player)
             .and_then(|p| p.is_secondary_use_active(host))
@@ -290,7 +319,8 @@ impl BlockPart for WaystoneBlockPart {
         let item = item_id_str.as_str();
         let player = event.click.player;
         self.s.ensure_loaded(host);
-        let gpos = GlobalPos::new(event.click.dimension.key().id(), event.click.pos);
+        let dim = event.click.dimension.key().id().to_owned();
+        let (gpos, _) = game::normalize_lower_pos(host, &dim, event.click.pos, self.block_id);
 
         match item {
             "waystones:bound_scroll" | "waystones:blank_scroll" => {
@@ -371,6 +401,7 @@ impl BlockPart for WaystoneBlockPart {
                     };
                     match res {
                         Ok(tid) => {
+                            game::set_warp_plate_status(host, &gpos.dimension, gpos.pos, "idle");
                             self.s.save(host);
                             game::tell(host, player, format!("Warp plate linked to waystone #{tid}."));
                         }
@@ -390,13 +421,12 @@ impl BlockPart for WaystoneBlockPart {
         event: &mut OnDestroyedByPlayerEvent<'_>,
     ) -> Option<bool> {
         self.s.ensure_loaded(host);
-        let gpos = GlobalPos::new(game::player_dimension(host, event.player), event.pos);
-        let removed = {
-            let mut reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
-            reg.remove_at(&gpos)
-        };
-        if let Some(rec) = removed {
-            self.s.save(host);
+        let dim = game::player_dimension(host, event.player);
+        let (gpos, was_upper) = game::normalize_lower_pos(host, &dim, event.pos, self.block_id);
+        if was_upper {
+            game::clear_companion_half(host, &dim, gpos.pos, self.block_id);
+        }
+        if let Some(rec) = self.s.remove_waystone_and_cleanup(host, &gpos, self.block_id) {
             game::tell(host, event.player, format!("Removed waystone: {}", rec.name));
         }
         None
@@ -476,8 +506,29 @@ impl ItemPart for WaystoneItemPart {
                 let Some(ppos) = game::player_global_pos(host, player) else {
                     return Some(InteractionResult::Success);
                 };
-                let portal_pos = [ppos.pos[0] + 1, ppos.pos[1], ppos.pos[2]];
-                if game::set_block_in_dim(host, &ppos.dimension, portal_pos, "waystones:warp_portal") {
+                let Some(level) = host.level(&ppos.dimension) else {
+                    return Some(InteractionResult::Success);
+                };
+                let Some(portal_pos) =
+                    find_portal_placement(ppos.pos, |cand| game::is_air_at(host, level, cand))
+                else {
+                    game::tell(host, player, "Not enough space to open a Warp Portal.");
+                    return Some(InteractionResult::Success);
+                };
+                if game::set_block_state_fallback(
+                    host,
+                    &ppos.dimension,
+                    portal_pos,
+                    "waystones:warp_portal[facing=north,half=lower]",
+                    "waystones:warp_portal",
+                ) {
+                    game::place_upper_half(
+                        host,
+                        &ppos.dimension,
+                        portal_pos,
+                        "waystones:warp_portal",
+                        "north",
+                    );
                     let mut reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
                     reg.spawn_portal(GlobalPos::new(ppos.dimension, portal_pos), target_id);
                     drop(reg);
@@ -564,8 +615,17 @@ impl ItemPart for WaystoneItemPart {
     }
 }
 
-/// All `/waystones` command usages (strictly using `<name:id>` for IDs and `<name:integer>` for integers).
-const COMMANDS: [&str; 12] = [
+/// Helper accepting both `CommandArgumentValue::Id` and `CommandArgumentValue::String` for `<x:id>`.
+fn arg_id_or_string(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name)? {
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    }
+}
+
+/// All `/waystones` command usages (strictly using `<name:id>` for IDs, `<name:integer>` for integers, `<name:text>` for trailing text).
+const COMMANDS: [&str; 16] = [
     "waystones help",
     "waystones list",
     "waystones list all",
@@ -575,7 +635,11 @@ const COMMANDS: [&str; 12] = [
     "waystones teleport <target:word>",
     "waystones place <style:id> <name:word>",
     "waystones activate <x:integer> <y:integer> <z:integer>",
+    "waystones visibility <target:word>",
+    "waystones rename <target:word> <name:text>",
     "waystones forget all",
+    "waystones forget <target:word>",
+    "waystones twinbound <first:player> <second:player>",
     "waystones cooldown reset",
     "waystones cooldown set <id:id> <seconds:integer>",
 ];
@@ -599,12 +663,12 @@ fn run_command(
 
     let reply = match words.as_slice() {
         ["waystones", "help"] => {
-            "Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, forget all, cooldown reset, cooldown set <id> <secs>".to_owned()
+            "Waystones commands: list [all], count, status, gui, teleport <name|id>, place <style:id> <name>, activate <x> <y> <z>, visibility <name|id>, rename <name|id> <new_name>, forget <all|name|id>, twinbound <p1> <p2>, cooldown reset, cooldown set <id> <secs>".to_owned()
         }
         ["waystones", "list"] => {
             if let Some(player) = caller_uuid {
-                state.show_destinations(host, player, TeleportSource::Waystone, None);
-                return Some(None);
+                let lines = state.show_destinations(host, player, TeleportSource::Waystone, None);
+                return Some(Some(Text::literal(lines.join("\n"))));
             }
             let reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
             format!("Registered waystones: {}", reg.waystones.len())
@@ -666,8 +730,8 @@ fn run_command(
         }
         ["waystones", "gui"] => {
             if let Some(player) = caller_uuid {
-                state.show_destinations(host, player, TeleportSource::Waystone, None);
-                return Some(None);
+                let lines = state.show_destinations(host, player, TeleportSource::Waystone, None);
+                return Some(Some(Text::literal(lines.join("\n"))));
             }
             "This command must be run by a player.".to_owned()
         }
@@ -694,13 +758,13 @@ fn run_command(
             let Some(player) = caller_uuid else {
                 return Some(Some(Text::literal("Only players can place waystones via this command.")));
             };
-            let Some(CommandArgumentValue::String(style)) = command.argument("style") else {
+            let Some(style) = arg_id_or_string(command, "style") else {
                 return Some(Some(Text::literal("Missing waystone style id.")));
             };
             let Some(CommandArgumentValue::String(name)) = command.argument("name") else {
                 return Some(Some(Text::literal("Missing waystone name.")));
             };
-            if WaystoneKind::from_block_id(style).is_none() {
+            if WaystoneKind::from_block_id(&style).is_none() {
                 return Some(Some(Text::literal(format!("Unknown waystone block id: {style}"))));
             }
             let Some(ppos) = game::player_global_pos(host, player) else {
@@ -711,7 +775,13 @@ fn run_command(
             } else {
                 format!("waystones:{style}")
             };
-            let _ = game::set_block_in_dim(host, &ppos.dimension, ppos.pos, &place_id);
+            if is_two_block(&place_id) {
+                let lower_state = format!("{place_id}[facing=north,half=lower]");
+                let _ = game::set_block_state_fallback(host, &ppos.dimension, ppos.pos, &lower_state, &place_id);
+                let _ = game::place_upper_half(host, &ppos.dimension, ppos.pos, &place_id, "north");
+            } else {
+                let _ = game::set_block_in_dim(host, &ppos.dimension, ppos.pos, &place_id);
+            }
             let id = {
                 let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
                 reg.register_waystone(
@@ -762,6 +832,67 @@ fn run_command(
                 Err(e) => e.user_message(),
             }
         }
+        ["waystones", "visibility"] => {
+            let Some(query) = arg_id_or_string(command, "target") else {
+                return Some(Some(Text::literal("Missing target waystone.")));
+            };
+            let is_op = match source {
+                CommandSource::Console { .. } => true,
+                CommandSource::Player { player, .. } => host
+                    .player(player.uuid())
+                    .and_then(|p| p.permission_level(host))
+                    .unwrap_or(0)
+                    >= 2,
+                _ => false,
+            };
+            let actor = caller_uuid.unwrap_or(0);
+            let res = {
+                let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
+                let Some((id, name)) = reg.find_by_query(&query).map(|w| (w.id, w.name.clone())) else {
+                    return Some(Some(Text::literal(format!("Waystone '{query}' not found."))));
+                };
+                reg.cycle_visibility(actor, is_op, id).map(|v| (name, v))
+            };
+            match res {
+                Ok((name, vis)) => {
+                    state.save(host);
+                    format!("{name} visibility set to {}.", vis.as_str())
+                }
+                Err(e) => e.user_message(),
+            }
+        }
+        ["waystones", "rename"] => {
+            let Some(query) = arg_id_or_string(command, "target") else {
+                return Some(Some(Text::literal("Missing target waystone.")));
+            };
+            let Some(CommandArgumentValue::String(new_name)) = command.argument("name") else {
+                return Some(Some(Text::literal("Missing new name.")));
+            };
+            let is_op = match source {
+                CommandSource::Console { .. } => true,
+                CommandSource::Player { player, .. } => host
+                    .player(player.uuid())
+                    .and_then(|p| p.permission_level(host))
+                    .unwrap_or(0)
+                    >= 2,
+                _ => false,
+            };
+            let actor = caller_uuid.unwrap_or(0);
+            let res = {
+                let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
+                let Some((id, old_name)) = reg.find_by_query(&query).map(|w| (w.id, w.name.clone())) else {
+                    return Some(Some(Text::literal(format!("Waystone '{query}' not found."))));
+                };
+                reg.rename(actor, is_op, id, new_name).map(|_| old_name)
+            };
+            match res {
+                Ok(old_name) => {
+                    state.save(host);
+                    format!("Renamed '{old_name}' to '{}'.", new_name.trim())
+                }
+                Err(e) => e.user_message(),
+            }
+        }
         ["waystones", "forget", "all"] => {
             let Some(player) = caller_uuid else {
                 return Some(Some(Text::literal("Only players can forget waystones.")));
@@ -772,6 +903,47 @@ fn run_command(
             };
             state.save(host);
             format!("Forgot {n} waystone(s).")
+        }
+        ["waystones", "forget"] => {
+            let Some(player) = caller_uuid else {
+                return Some(Some(Text::literal("Only players can forget waystones.")));
+            };
+            let Some(query) = arg_id_or_string(command, "target") else {
+                return Some(Some(Text::literal("Missing target waystone.")));
+            };
+            let res = {
+                let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
+                let Some((id, name)) = reg.find_by_query(&query).map(|w| (w.id, w.name.clone())) else {
+                    return Some(Some(Text::literal(format!("Waystone '{query}' not found."))));
+                };
+                (name, reg.players.entry(player).or_default().forget(id))
+            };
+            if res.1 {
+                state.save(host);
+                format!("Forgot waystone '{}'.", res.0)
+            } else {
+                format!("You do not know waystone '{}'.", res.0)
+            }
+        }
+        ["waystones", "twinbound"] => {
+            let (
+                Some(CommandArgumentValue::Player(first)),
+                Some(CommandArgumentValue::Player(second)),
+            ) = (command.argument("first"), command.argument("second"))
+            else {
+                return Some(Some(Text::literal("Specify two online players to link.")));
+            };
+            let res = {
+                let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
+                reg.link_twinbound(first.uuid(), second.uuid())
+            };
+            match res {
+                Ok(()) => {
+                    state.save(host);
+                    "Linked players via Twinbound Feathers.".to_owned()
+                }
+                Err(e) => e.user_message(),
+            }
         }
         ["waystones", "cooldown", "reset"] => {
             let Some(player) = caller_uuid else {
@@ -789,9 +961,9 @@ fn run_command(
                 return Some(Some(Text::literal("Only players have cooldowns.")));
             };
             let (
-                Some(CommandArgumentValue::String(id)),
+                Some(id),
                 Some(CommandArgumentValue::Integer(secs)),
-            ) = (command.argument("id"), command.argument("seconds"))
+            ) = (arg_id_or_string(command, "id"), command.argument("seconds"))
             else {
                 return Some(Some(Text::literal("Invalid cooldown arguments.")));
             };
@@ -799,7 +971,7 @@ fn run_command(
             {
                 let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
                 let expires = if *secs > 0 { now + i64::from(*secs) } else { 0 };
-                reg.players.entry(player).or_default().set_cooldown(id, expires);
+                reg.players.entry(player).or_default().set_cooldown(&id, expires);
             }
             state.save(host);
             format!("Set cooldown '{id}' to {secs}s.")
@@ -863,45 +1035,48 @@ impl Hooks for Waystones {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        // Expire temporary warp portals.
+        // Expire temporary warp portals (clear both lower and upper halves).
         let expired = {
             let mut reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
             reg.tick_portals()
         };
         for pos in expired {
-            game::set_block_in_dim(host, &pos.dimension, pos.pos, "minecraft:air");
+            game::clear_companion_half(host, &pos.dimension, [pos.pos[0], pos.pos[1] + 1, pos.pos[2]], "waystones:warp_portal");
+            game::clear_companion_half(host, &pos.dimension, pos.pos, "waystones:warp_portal");
         }
 
-        // Advance warp plate standing dwell timers for online players.
-        let Some(level) = host.level(host.dimension()) else {
-            return;
-        };
-        let Some(players) = level.online_players(host) else {
-            return;
-        };
+        // Advance warp plate standing dwell timers across all vanilla dimensions.
         let mut triggers: Vec<(u128, u64)> = Vec::new();
-        for p in players {
-            let uuid = p.uuid();
-            let Some(gpos) = game::player_global_pos(host, uuid) else {
+        for dim in ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"] {
+            let Some(level) = host.level(dim) else {
                 continue;
             };
-            let below = [gpos.pos[0], gpos.pos[1] - 1, gpos.pos[2]];
-            let on_plate = [gpos.pos, below].into_iter().find_map(|cand| {
-                let key = level.block(host, cand)?;
-                (key.id(&*host) == "waystones:warp_plate")
-                    .then(|| GlobalPos::new(gpos.dimension.clone(), cand))
-            });
-            let triggered = {
-                let mut tracker = self.s.plates.lock().unwrap_or_else(|e| e.into_inner());
-                tracker.tick_player(uuid, on_plate)
+            let Some(players) = level.online_players(host) else {
+                continue;
             };
-            if let Some(plate_pos) = triggered {
-                let target = {
-                    let reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
-                    reg.get_by_pos(&plate_pos).and_then(|w| w.linked_target)
+            for p in players {
+                let uuid = p.uuid();
+                let Some(gpos) = game::player_global_pos(host, uuid) else {
+                    continue;
                 };
-                if let Some(tid) = target {
-                    triggers.push((uuid, tid));
+                let below = [gpos.pos[0], gpos.pos[1] - 1, gpos.pos[2]];
+                let on_plate = [gpos.pos, below].into_iter().find_map(|cand| {
+                    let key = level.block(host, cand)?;
+                    (key.id(&*host) == "waystones:warp_plate")
+                        .then(|| GlobalPos::new(gpos.dimension.clone(), cand))
+                });
+                let triggered = {
+                    let mut tracker = self.s.plates.lock().unwrap_or_else(|e| e.into_inner());
+                    tracker.tick_player(uuid, on_plate)
+                };
+                if let Some(plate_pos) = triggered {
+                    let target = {
+                        let reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
+                        reg.get_by_pos(&plate_pos).and_then(|w| w.linked_target)
+                    };
+                    if let Some(tid) = target {
+                        triggers.push((uuid, tid));
+                    }
                 }
             }
         }
@@ -966,13 +1141,42 @@ impl Hooks for Waystones {
         host: &mut dyn ServerHost,
         event: &mut PlayerDestroyedBlockEvent,
     ) {
-        let gpos = GlobalPos::new(host.dimension(), event.pos);
-        let removed = {
-            let mut reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
-            reg.remove_at(&gpos)
+        self.s.ensure_loaded(host);
+        let dim = host.dimension().to_owned();
+        let (block_id, is_upper) = match host.block_state_string(event.state) {
+            Some(s) => {
+                let (b, u) = game::parse_state_block_and_upper(&s);
+                (Some(b.to_owned()), u)
+            }
+            None => (None, false),
         };
-        if removed.is_some() {
-            self.s.save(host);
+        let pos = if is_upper {
+            [event.pos[0], event.pos[1] - 1, event.pos[2]]
+        } else {
+            event.pos
+        };
+        let gpos = GlobalPos::new(dim.clone(), pos);
+        if let Some(ref bid) = block_id {
+            if is_upper {
+                game::clear_companion_half(host, &dim, pos, bid);
+            }
+            let _ = self.s.remove_waystone_and_cleanup(host, &gpos, bid);
+        } else {
+            let unlinked_plates = {
+                let mut reg = self.s.registry.lock().unwrap_or_else(|e| e.into_inner());
+                let plates = reg
+                    .get_by_pos(&gpos)
+                    .map(|w| reg.linked_plates_targeting(w.id))
+                    .unwrap_or_default();
+                let removed = reg.remove_at(&gpos);
+                removed.map(|_| plates)
+            };
+            if let Some(plates) = unlinked_plates {
+                for plate_pos in plates {
+                    game::set_warp_plate_status(host, &plate_pos.dimension, plate_pos.pos, "empty");
+                }
+                self.s.save(host);
+            }
         }
     }
 
@@ -1035,9 +1239,21 @@ mod tests {
             let ws = Waystones { s: s.clone() };
             ws.register_commands(&mut host, &mut reg_ev);
             assert_eq!(cmds.len(), COMMANDS.len());
+            let mut seen_literals = std::collections::BTreeSet::new();
             for c in &cmds {
                 assert!(c.usage.starts_with("waystones "));
                 assert!(!c.usage.contains(":int>"), "must use :integer, not :int: {}", c.usage);
+                assert!(!c.usage.contains(":greedy>"), "must use :text, not :greedy: {}", c.usage);
+                let lit_key: Vec<&str> = c
+                    .usage
+                    .split_whitespace()
+                    .take_while(|tok| !tok.starts_with('<'))
+                    .collect();
+                assert!(
+                    seen_literals.insert(lit_key.clone()),
+                    "duplicate literal prefix {lit_key:?} in {}",
+                    c.usage
+                );
             }
 
             // Seed a waystone and verify console `count` / `list all` / `status`
@@ -1084,6 +1300,70 @@ mod tests {
                 .flatten()
                 .expect("status returns text");
             assert!(out.plain().contains("Waystones total: 1"));
+
+            // Verify visibility cycle & rename via console op commands
+            let vis_inv = CommandInvocation::new(
+                vec!["waystones".into(), "visibility".into()],
+                vec![CommandArgument::new(
+                    "target".into(),
+                    CommandArgumentValue::String("TestStone".into()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            let out = run_command(&s, &mut host, &console, &vis_inv)
+                .flatten()
+                .expect("visibility returns text");
+            assert!(out.plain().contains("shared"), "got: {}", out.plain());
+
+            let rename_inv = CommandInvocation::new(
+                vec!["waystones".into(), "rename".into()],
+                vec![
+                    CommandArgument::new(
+                        "target".into(),
+                        CommandArgumentValue::String("TestStone".into()),
+                    ),
+                    CommandArgument::new(
+                        "name".into(),
+                        CommandArgumentValue::String("Grand Spire".into()),
+                    ),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            let out = run_command(&s, &mut host, &console, &rename_inv)
+                .flatten()
+                .expect("rename returns text");
+            assert!(out.plain().contains("Grand Spire"), "got: {}", out.plain());
+            assert_eq!(
+                s.registry.lock().unwrap().find_by_query("Grand Spire").unwrap().name,
+                "Grand Spire"
+            );
+
+            // Verify arg_id_or_string handles both Id and String variants
+            let id_inv = CommandInvocation::new(
+                vec!["waystones".into(), "place".into()],
+                vec![CommandArgument::new(
+                    "style".into(),
+                    CommandArgumentValue::Id(Identifier::parse("waystones:waystone").unwrap()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            assert_eq!(arg_id_or_string(&id_inv, "style").as_deref(), Some("waystones:waystone"));
+            let str_inv = CommandInvocation::new(
+                vec!["waystones".into(), "place".into()],
+                vec![CommandArgument::new(
+                    "style".into(),
+                    CommandArgumentValue::String("waystones:red_sharestone".into()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            assert_eq!(
+                arg_id_or_string(&str_inv, "style").as_deref(),
+                Some("waystones:red_sharestone")
+            );
         });
     }
 

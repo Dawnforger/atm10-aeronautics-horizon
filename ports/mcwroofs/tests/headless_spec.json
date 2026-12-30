@@ -22,46 +22,167 @@
     },
     {
       "action": "command",
+      "cmd": "mcwroofs info mcwroofs:gutter_base"
+    },
+    {
+      "action": "assert_message",
+      "contains": "kind=rain_gutter"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwroofs info mcwroofs:oak_attic_roof"
+    },
+    {
+      "action": "assert_message",
+      "contains": "kind=attic_roof"
+    },
+    {
+      "action": "command",
       "cmd": "give @p mcwroofs:roofing_hammer 1"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 mcwroofs:oak_roof[facing=north,half=bottom,shape=straight]"
+      "cmd": "give @p mcwroofs:rain_gutter 1"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 64 0 mcwroofs:oak_attic_roof[facing=north,open=false]"
+      "cmd": "setblock 0 100 0 mcwroofs:oak_roof[facing=north,half=bottom,shape=straight]"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 64 0 mcwroofs:oak_top_roof[part=switched_0]"
+      "cmd": "setblock 1 100 0 mcwroofs:oak_attic_roof[facing=north,open=false]"
     },
     {
       "action": "command",
-      "cmd": "setblock 3 64 0 mcwroofs:gutter_base[facing=north,shape=straight,water=false]"
+      "cmd": "setblock 2 100 0 mcwroofs:oak_top_roof[part=switched_0]"
     },
     {
       "action": "command",
-      "cmd": "setblock 4 64 0 mcwroofs:gutter_middle[above=false,below=false,facing=north,water=false]"
+      "cmd": "setblock 3 100 0 mcwroofs:gutter_base[facing=north,shape=straight,water=false]"
     },
     {
       "action": "command",
-      "cmd": "setblock 5 64 0 mcwroofs:red_striped_awning[facing=north,shape=straight]"
+      "cmd": "setblock 4 100 0 mcwroofs:gutter_middle[above=false,below=false,facing=north,water=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 mcwroofs:red_striped_awning[facing=north,shape=straight]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mcwroofs:oak_upper_lower_roof[facing=east,half=bottom,shape=straight]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 mcwroofs:oak_upper_steep_roof[facing=south,half=top,shape=straight]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mcwroofs:oak_steep_roof[facing=west,half=bottom,shape=straight]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 mcwroofs:base_roof_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mcwroofs:base_roof_slab[type=bottom]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 mcwroofs:gutter_middle_red[above=true,below=true,facing=south,water=true]"
     },
     {
       "action": "assert_block",
-      "pos": [0, 64, 0],
+      "pos": [0, 100, 0],
       "block": "mcwroofs:oak_roof"
     },
     {
       "action": "assert_block",
-      "pos": [3, 64, 0],
+      "pos": [1, 100, 0],
+      "block": "mcwroofs:oak_attic_roof"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "mcwroofs:oak_top_roof"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
       "block": "mcwroofs:gutter_base"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "mcwroofs:gutter_middle"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "block": "mcwroofs:red_striped_awning"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "mcwroofs:oak_upper_lower_roof"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 100, 0],
+      "block": "mcwroofs:base_roof_block"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "block": "mcwroofs:base_roof_slab"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 0],
+      "block": "mcwroofs:gutter_middle_red"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwroofs:blocks/oak_roof"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwroofs:blocks/gutter_base"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwroofs:blocks/red_striped_awning"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwroofs:blocks/oak_attic_roof"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mcwroofs",
     "panicked at.*mcwroofs",
-    "native blocks and items of mcwroofs:"
+    "native blocks and items of mcwroofs:",
+    "recipes: invalid ingredient",
+    "invalid data file.*mcwroofs",
+    "using the missing texture for mcwroofs:",
+    "unknown.*block.*mcwroofs:",
+    "invalid blockstate.*mcwroofs"
   ]
 }

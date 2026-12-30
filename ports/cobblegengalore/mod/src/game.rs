@@ -2,70 +2,99 @@
 
 use mod_api::*;
 use std::collections::HashMap;
-use std::sync::{Mutex, MutexGuard, OnceLock};
+use std::sync::{Mutex, MutexGuard};
 
 pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Cached registry IDs (keys are stable for the lifetime of the process).
-struct Names {
-    items: HashMap<ItemKey, &'static str>,
-    item_keys: HashMap<&'static str, ItemKey>,
-    blocks: HashMap<BlockKey, &'static str>,
+/// Per-instance registry ID cache (avoids global `OnceLock` leaks across tests and refreshes on miss).
+#[derive(Default)]
+pub struct RegistryCache {
+    items: HashMap<ItemKey, String>,
+    item_keys: HashMap<String, ItemKey>,
+    blocks: HashMap<BlockKey, String>,
+    initialized: bool,
 }
 
-static NAMES: OnceLock<Names> = OnceLock::new();
+impl RegistryCache {
+    fn ensure_populated(&mut self, host: &dyn Host) {
+        if self.initialized {
+            return;
+        }
+        self.refresh(host);
+    }
 
-fn names(host: &dyn Host) -> &'static Names {
-    NAMES.get_or_init(|| {
-        let leak = |s: String| -> &'static str { Box::leak(s.into_boxed_str()) };
-        let items: HashMap<ItemKey, &'static str> = host
-            .item_keys()
-            .into_iter()
-            .map(|k| (k, leak(k.id(host))))
-            .collect();
-        let item_keys = items.iter().map(|(k, n)| (*n, *k)).collect();
-        let blocks: HashMap<BlockKey, &'static str> = host
-            .block_keys()
-            .into_iter()
-            .map(|k| (k, leak(k.id(host))))
-            .collect();
-        Names { items, item_keys, blocks }
-    })
-}
+    fn refresh(&mut self, host: &dyn Host) {
+        self.items.clear();
+        self.item_keys.clear();
+        self.blocks.clear();
+        for k in host.item_keys() {
+            let id = k.id(host);
+            self.item_keys.insert(id.clone(), k);
+            self.items.insert(k, id);
+        }
+        for k in host.block_keys() {
+            self.blocks.insert(k, k.id(host));
+        }
+        self.initialized = true;
+    }
 
-/// Resolve an `ItemKey` to its namespaced ID string.
-pub fn item_name(host: &dyn Host, item: ItemKey) -> &'static str {
-    names(host).items.get(&item).copied().unwrap_or("")
-}
+    /// Resolve an `ItemKey` to its namespaced ID string.
+    pub fn item_name(&mut self, host: &dyn Host, item: ItemKey) -> String {
+        self.ensure_populated(host);
+        if let Some(id) = self.items.get(&item) {
+            return id.clone();
+        }
+        let id = item.id(host);
+        if !id.is_empty() {
+            self.item_keys.insert(id.clone(), item);
+            self.items.insert(item, id.clone());
+        }
+        id
+    }
 
-/// Resolve a namespaced ID string to an `ItemKey`.
-pub fn item_key(host: &dyn Host, id: &str) -> Option<ItemKey> {
-    names(host).item_keys.get(id).copied()
-}
+    /// Resolve a namespaced ID string to an `ItemKey`.
+    pub fn item_key(&mut self, host: &dyn Host, id: &str) -> Option<ItemKey> {
+        self.ensure_populated(host);
+        if let Some(k) = self.item_keys.get(id).copied() {
+            return Some(k);
+        }
+        self.refresh(host);
+        self.item_keys.get(id).copied()
+    }
 
-/// Resolve a `BlockKey` to its namespaced ID string.
-pub fn block_name(host: &dyn Host, block: BlockKey) -> &'static str {
-    names(host).blocks.get(&block).copied().unwrap_or("")
+    /// Resolve a `BlockKey` to its namespaced ID string.
+    pub fn block_name(&mut self, host: &dyn Host, block: BlockKey) -> String {
+        self.ensure_populated(host);
+        if let Some(id) = self.blocks.get(&block) {
+            return id.clone();
+        }
+        let id = block.id(host);
+        if !id.is_empty() {
+            self.blocks.insert(block, id.clone());
+        }
+        id
+    }
 }
 
 /// Read the block ID at `pos` (checking a `FLUIDS` capability tank first if present).
 ///
 /// Mirrors Cobblegen Galore's `RecipeHelper.getStateAtPos`: if the neighbor exposes a fluid
-/// tank with fluid in slot 0, its fluid ID (e.g. `minecraft:water`) is used instead of the
-/// tank block itself.
+/// handler with at least one tank, its slot-0 fluid ID is returned (or `minecraft:air` if the
+/// tank is empty), matching `fluid.defaultFluidState().createLegacyBlock()`.
 pub fn state_id_at(
     host: &mut dyn ServerHost,
+    cache: &Mutex<RegistryCache>,
     level: LevelRef,
     pos: [i32; 3],
     side_towards_gen: Direction,
 ) -> String {
     if let Some(fluids) = level.capability(host, &FLUIDS, pos, Some(side_towards_gen)) {
         if fluids.size(host) > 0 {
-            if let Some(resource) = fluids.resource(host, 0) {
-                let amount = fluids.amount(host, 0);
-                if amount > 0 {
+            let amount = fluids.amount(host, 0);
+            if amount > 0 {
+                if let Some(resource) = fluids.resource(host, 0) {
                     if let Some(fk) = resource.fluid().key() {
                         let fid = fk.id(host);
                         if !fid.is_empty() && fid != "minecraft:empty" {
@@ -74,16 +103,17 @@ pub fn state_id_at(
                     }
                 }
             }
+            return "minecraft:air".to_string();
         }
     }
     let Some(state) = level.block_state(host, pos) else {
         return "minecraft:air".to_string();
     };
-    let bname = block_name(host, state.block());
+    let bname = lock(cache).block_name(host, state.block());
     if bname.is_empty() {
         "minecraft:air".to_string()
     } else {
-        bname.to_string()
+        bname
     }
 }
 
@@ -168,11 +198,16 @@ pub fn push_up(
 }
 
 /// Create a plain `ItemStack` of `count` items for `item_id`.
-pub fn make_stack(host: &dyn Host, item_id: &str, count: u32) -> Option<ItemStack> {
+pub fn make_stack(
+    host: &dyn Host,
+    cache: &Mutex<RegistryCache>,
+    item_id: &str,
+    count: u32,
+) -> Option<ItemStack> {
     if count == 0 {
         return None;
     }
-    ItemStack::new(item_key(host, item_id)?, count)
+    ItemStack::new(lock(cache).item_key(host, item_id)?, count)
 }
 
 /// Read a string tag from a `Compound`.

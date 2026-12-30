@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mob_filter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "pylons:mob_filter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "pylons:clear_mob_filter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mob_filter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pylons:clear_mob_filter"
+    ]
+  }
+}

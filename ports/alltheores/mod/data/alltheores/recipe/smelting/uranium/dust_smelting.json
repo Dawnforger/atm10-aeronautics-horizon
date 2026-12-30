@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/uranium"
-  },
+  "ingredient": "#c:dusts/uranium",
   "result": {
     "id": "alltheores:uranium_ingot",
     "count": 1

@@ -3,15 +3,16 @@
   "pkg_id": "ars_unification",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "10/10 logic + 10/10 FakeHost/parser/end-to-end tests + 3 lang assets + hmod check passed (31454 bytes, portable native-1)",
+  "status": "approved",
+  "declared_blocks": 0,
+  "parity_pct": 78,
+  "tests_summary": "12/12 logic + 12/12 FakeHost/parser/tag-expansion/end-to-end tests (0 warnings) + 3 lang assets + NOTICE bundled + texture_audit ok (100%) + portable hmod check passed (34406 bytes, SHA-256 5085059e...)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_unification.hmod",
   "gaps": [
     "Java Mixin patches on ars_nouveau:glyph_cut (EffectCutMixin), not_enough_glyphs:glyph_flatten (EffectFlattenMixin), AbstractEffectMixin, AbstractSpellPartMixin, and AUArsTechnicaCompat cannot be ported without Ars Nouveau / Not Enough Glyphs / Ars Technica mods and spell-effect hooks in Horizon 0342a42.",
     "data_pack_files runs before a reload's foreign mod recipes are parsed, so unified recipes produced via Host::recipes_of_type live in ModState + adaptive RecipeCache rather than being injected back into RecipeManager in the same reload pass.",
-    "parser.rs extracts concrete item IDs from foreign mod recipe JSON; live #tag expansion via Host::recipe_ingredient_item_keys is not yet wired.",
+    "MIProcessor / OritechProcessor fluid-input alternative matching flattens fluid_inputs into a single list (identical for single-fluid entries; minor edge difference only if a fluid input has multiple alternatives where one is ignored).",
     "JEI (client.jei) and EMI (client.emi) recipe category plugins are omitted (no JEI/EMI mods in Horizon 0342a42)."
   ]
 }

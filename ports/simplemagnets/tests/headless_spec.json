@@ -1,13 +1,20 @@
 {
   "mod_id": "simplemagnets",
   "namespaces": [
-    "simplemagnets",
-    "curios"
+    "simplemagnets"
   ],
   "steps": [
     {
       "action": "command",
-      "cmd": "tp @s 0 64 0"
+      "cmd": "tp @s 0 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -6 98 -6 6 106 6 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 0 minecraft:stone"
     },
     {
       "action": "command",
@@ -24,6 +31,26 @@
     },
     {
       "action": "command",
+      "cmd": "simplemagnets toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Basic Magnet turned ON"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Basic Magnet [ON]"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
       "cmd": "give @s simplemagnets:advancedmagnet 1"
     },
     {
@@ -33,23 +60,47 @@
     },
     {
       "action": "command",
-      "cmd": "simplemagnets toggle"
+      "cmd": "simplemagnets range items 15"
     },
     {
       "action": "assert_message",
-      "contains": "ON"
+      "contains": "11"
     },
     {
       "action": "command",
-      "cmd": "simplemagnets status"
+      "cmd": "simplemagnets mode whitelist"
     },
     {
       "action": "assert_message",
-      "contains": "Magnet"
+      "contains": "whitelist"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 64 0 simplemagnets:basic_demagnetization_coil"
+      "cmd": "simplemagnets filter add minecraft:diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:diamond"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets filter list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0:minecraft:diamond"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets filter clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared all magnet filter slots"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 simplemagnets:basic_demagnetization_coil"
     },
     {
       "action": "wait",
@@ -58,9 +109,22 @@
     {
       "action": "assert_block",
       "x": 2,
-      "y": 64,
+      "y": 100,
       "z": 0,
       "contains": "basic_demagnetization_coil"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simplemagnets:basic_demagnetization_coil",
+      "min": 1
     },
     {
       "action": "command",
@@ -68,12 +132,74 @@
     },
     {
       "action": "assert_message",
-      "contains": "Demagnetization Coil"
+      "contains": "Basic Demagnetization Coil"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets coil range 4 3 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(3,3,3)"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock -1 100 0 simplemagnets:advanced_demagnetization_coil"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "x": -1,
+      "y": 100,
+      "z": 0,
+      "contains": "advanced_demagnetization_coil"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine -1 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simplemagnets:advanced_demagnetization_coil",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets coil show_range on"
+    },
+    {
+      "action": "assert_message",
+      "contains": "show_range: ON"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets coil filter set 0 minecraft:emerald"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:emerald"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets coil filter list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0:minecraft:emerald"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*simplemagnets",
     "panicked at.*simplemagnets",
-    "refused.*simplemagnets"
+    "refused.*simplemagnets",
+    "mod simplemagnets: invalid data file",
+    "command was left out: `simplemagnets"
   ]
 }

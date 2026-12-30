@@ -85,7 +85,7 @@ impl Botanytrees {
             }
             ["botanytrees", "info"] => {
                 let query = string_arg(command, "tree")?;
-                match rules::find_recipe(query) {
+                match rules::find_recipe(&query) {
                     Some(recipe) => {
                         let active = block_exists(recipe.block);
                         Ok(rules::format_tree_info(recipe, active))
@@ -95,7 +95,7 @@ impl Botanytrees {
             }
             ["botanytrees", "soils"] => {
                 let query = string_arg(command, "tree")?;
-                match rules::find_recipe(query) {
+                match rules::find_recipe(&query) {
                     Some(recipe) => {
                         let tag = rules::soil_tag(recipe);
                         let soils = rules::vanilla_soils_for_tag(tag);
@@ -111,7 +111,7 @@ impl Botanytrees {
             }
             ["botanytrees", "roll"] => {
                 let query = string_arg(command, "tree")?;
-                let Some(recipe) = rules::find_recipe(query) else {
+                let Some(recipe) = rules::find_recipe(&query) else {
                     return Some(Err(format!("BotanyTrees: unknown tree '{query}'")));
                 };
                 let tool = match command.argument("tool") {
@@ -142,9 +142,10 @@ impl Botanytrees {
     }
 }
 
-fn string_arg<'a>(command: &'a CommandInvocation, name: &str) -> Option<&'a str> {
+fn string_arg(command: &CommandInvocation, name: &str) -> Option<String> {
     match command.argument(name) {
-        Some(CommandArgumentValue::String(s)) => Some(s.as_str()),
+        Some(CommandArgumentValue::String(s)) => Some(s.clone()),
+        Some(CommandArgumentValue::Id(id)) => Some(id.to_string()),
         _ => None,
     }
 }
@@ -210,6 +211,149 @@ mod tests {
             mod_impl.register_commands(&mut host, &mut event);
             let usages: Vec<&str> = registered.iter().map(|c| c.usage.as_str()).collect();
             assert_eq!(usages, COMMANDS);
+            for usage in usages {
+                assert!(!usage.starts_with('/'), "command must not have leading '/': {usage}");
+            }
+        });
+    }
+
+    #[test]
+    fn id_argument_variant_is_accepted_for_tree_commands() {
+        let mod_impl = Botanytrees::default();
+        let entries = vec![ModEntry::new("botanytrees", Box::new(Botanytrees::default()))];
+        testing::with_mods(entries.into(), || {
+            let only_mc = |b: &str| b.starts_with("minecraft:");
+            let oak_id = Identifier::parse("minecraft:oak_sapling").unwrap();
+            let make_id_cmd = |sub: &str, id: Identifier| {
+                CommandInvocation::new(
+                    vec!["botanytrees".into(), sub.into()],
+                    vec![CommandArgument::new("tree".into(), CommandArgumentValue::Id(id))],
+                    DimensionKey::OVERWORLD,
+                    [0.0; 3],
+                )
+            };
+
+            let info = mod_impl
+                .handle_command_with(only_mc, &make_id_cmd("info", oak_id.clone()))
+                .unwrap()
+                .unwrap();
+            assert!(info.contains("minecraft/oak [active]"), "{info}");
+
+            let soils = mod_impl
+                .handle_command_with(only_mc, &make_id_cmd("soils", oak_id.clone()))
+                .unwrap()
+                .unwrap();
+            assert!(soils.contains("botanypots:soil/dirt"), "{soils}");
+
+            let roll = mod_impl
+                .handle_command_with(only_mc, &make_id_cmd("roll", oak_id))
+                .unwrap()
+                .unwrap();
+            assert!(roll.contains("minecraft:oak_log"), "{roll}");
+        });
+    }
+
+    #[test]
+    fn inactive_render_options_all_soil_tags_and_tool_variants() {
+        let mod_impl = Botanytrees::default();
+        let entries = vec![ModEntry::new("botanytrees", Box::new(Botanytrees::default()))];
+        testing::with_mods(entries.into(), || {
+            let only_mc = |b: &str| b.starts_with("minecraft:");
+
+            let cradle = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(&["botanytrees", "info"], &[("tree", "eternal_starlight/cradlewood")]),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(cradle.contains("[inactive (block missing)]"), "{cradle}");
+            assert!(cradle.contains("rotation=X_180"), "{cradle}");
+
+            let jingle = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(&["botanytrees", "info"], &[("tree", "eternal_starlight:jinglestem_sapling")]),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(jingle.contains("offset=[0, -0.3, 0]"), "{jingle}");
+            assert!(jingle.contains("botanypots:soil/water"), "{jingle}");
+
+            let sand = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(&["botanytrees", "soils"], &[("tree", "biomeswevegone:palm_sapling")]),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(sand.contains("botanypots:soil/sand"), "{sand}");
+            assert!(sand.contains("minecraft:suspicious_sand"), "{sand}");
+
+            let sculk = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(&["botanytrees", "soils"], &[("tree", "deeperdarker:echo_sapling")]),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(sculk.contains("botanypots:soil/sculk"), "{sculk}");
+
+            let water = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(&["botanytrees", "soils"], &[("tree", "eternal_starlight:jinglestem_sapling")]),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(water.contains("botanypots:soil/water"), "{water}");
+            assert!(water.contains("minecraft:water_bucket"), "{water}");
+
+            let golden_silk = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(
+                        &["botanytrees", "roll"],
+                        &[("tree", "aether/golden_oak"), ("tool", "silk_touch")],
+                    ),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(golden_silk.contains("aether:golden_oak_log"), "{golden_silk}");
+
+            let golden_hand = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(
+                        &["botanytrees", "roll"],
+                        &[("tree", "aether/golden_oak"), ("tool", "hand")],
+                    ),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(golden_hand.contains("aether:skyroot_log"), "{golden_hand}");
+
+            let golden_both = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(
+                        &["botanytrees", "roll"],
+                        &[("tree", "aether/golden_oak"), ("tool", "both")],
+                    ),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(golden_both.contains("aether:golden_oak_log"), "{golden_both}");
+            assert!(golden_both.contains("aether:golden_oak_leaves"), "{golden_both}");
+
+            let empty_ns = mod_impl
+                .handle_command_with(
+                    only_mc,
+                    &make_invocation(&["botanytrees", "list"], &[("namespace", "does_not_exist")]),
+                )
+                .unwrap()
+                .unwrap();
+            assert!(empty_ns.contains("no recipes"), "{empty_ns}");
         });
     }
 

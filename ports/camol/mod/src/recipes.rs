@@ -2,9 +2,7 @@
 //! `camol:convert_camo_crafting`), implemented via Horizon's `CraftingRecipeKindV2`.
 
 use crate::game::{self, CamoBlockComponent};
-use crate::rules::{
-    self, ConvertCamoRecipe, CRAFTING_BLACKLIST_TAG, GridItem, SimpleCamoRecipe,
-};
+use crate::rules::{self, ConvertCamoRecipe, GridItem, SimpleCamoRecipe};
 use mod_api::*;
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
@@ -60,13 +58,13 @@ fn snapshot_grid(
     Some(cells)
 }
 
-/// Check `#camol:disallowed_camo_blocks` tag membership via `LoopContext`.
-fn is_item_blacklisted(_context: &dyn LoopContext, _key: ItemKey) -> bool {
-    // Note: `TagKey` cannot be constructed from a string inside `LoopContext` without a host tag
-    // lookup table; `CRAFTING_BLACKLIST_TAG` enforcement is performed dynamically in `use_on`
-    // and documented honestly as a minor Horizon 0342a42 gap.
-    let _ = CRAFTING_BLACKLIST_TAG;
-    false
+/// Check `#camol:disallowed_camo_blocks` tag membership via `LoopContext` using the `TagKey`
+/// resolved and cached when the host initialized (`game::warm_caches`).
+fn is_item_blacklisted(context: &dyn LoopContext, key: ItemKey) -> bool {
+    let Some(tag_key) = game::cached_crafting_blacklist_tag() else {
+        return false;
+    };
+    context.is_in_tag(key, tag_key).unwrap_or(false)
 }
 
 /// `CraftingRecipeKindV2` implementation for `camol:simple_camo_crafting`.

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GDG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "D": "minecraft:white_dye"
+  },
+  "result": {
+    "id": "xycraft_world:glass_viewer_rgb_white",
+    "count": 4
+  }
+}

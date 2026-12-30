@@ -20,8 +20,8 @@ use std::sync::{Arc, Mutex};
 use mod_api::*;
 
 use crate::rules::{
-    DETECTOR_DEFAULT_RADIUS, QuestFile, ROOT_FILE_ID, TaskKind, TeamData, format_code_string,
-    parse_code_string, splitmix64_next, task_screen_size,
+    DETECTOR_DEFAULT_RADIUS, LootCrateOpenerBuffer, QuestFile, ROOT_FILE_ID, RewardKind,
+    TaskKind, TeamData, format_code_string, parse_code_string, splitmix64_next, task_screen_size,
 };
 
 /// Shared runtime state across hooks and parts.
@@ -32,8 +32,14 @@ pub struct State {
     rng_state: AtomicU64,
     /// Task screen block pos -> bound task ID.
     screen_bindings: Mutex<BTreeMap<[i32; 3], u64>>,
+    /// Quest barrier block pos -> target quest/object ID.
+    barriers: Mutex<BTreeMap<[i32; 3], u64>>,
+    /// Stage barrier block pos -> required stage name.
+    stage_barriers: Mutex<BTreeMap<[i32; 3], String>>,
     /// Detector block pos -> `(object_id, radius)`.
     detectors: Mutex<BTreeMap<[i32; 3], (u64, i32)>>,
+    /// Loot crate opener block pos -> buffered output items.
+    opener_buffers: Mutex<BTreeMap<[i32; 3], LootCrateOpenerBuffer>>,
     /// Powered detector positions queued by `neighbor_changed_v2` for processing in `server_tick`.
     pending_detectors: Mutex<Vec<[i32; 3]>>,
 }
@@ -46,7 +52,10 @@ impl Default for State {
             ticks: AtomicU64::new(0),
             rng_state: AtomicU64::new(0x51F7_B005_1234_5678),
             screen_bindings: Mutex::new(BTreeMap::new()),
+            barriers: Mutex::new(BTreeMap::new()),
+            stage_barriers: Mutex::new(BTreeMap::new()),
             detectors: Mutex::new(BTreeMap::new()),
+            opener_buffers: Mutex::new(BTreeMap::new()),
             pending_detectors: Mutex::new(Vec::new()),
         }
     }
@@ -73,12 +82,15 @@ impl State {
     }
 
     /// Load external `.snbt` chapter and reward_table files from `config/ftbquests/quests/` if present.
-    /// Returns `(chapters_loaded, tables_loaded)`.
+    /// Returns `(chapters_loaded, tables_loaded)`. Replaces the default starter book when any file loads.
     pub fn try_load_snbt_dir(&self, root: &Path) -> (usize, usize) {
         if !root.is_dir() {
             return (0, 0);
         }
-        let mut loaded = QuestFile::default_starter();
+        let mut loaded = QuestFile {
+            title: "FTB Quests".to_owned(),
+            ..QuestFile::default()
+        };
         let mut chapters = 0usize;
         let mut tables = 0usize;
 
@@ -86,10 +98,14 @@ impl State {
         if tables_dir.is_dir()
             && let Ok(entries) = std::fs::read_dir(&tables_dir)
         {
-            for entry in entries.flatten() {
-                let path = entry.path();
-                if path.extension().and_then(|e| e.to_str()) == Some("snbt")
-                    && let Ok(text) = std::fs::read_to_string(&path)
+            let mut paths: Vec<_> = entries
+                .flatten()
+                .map(|e| e.path())
+                .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("snbt"))
+                .collect();
+            paths.sort();
+            for path in paths {
+                if let Ok(text) = std::fs::read_to_string(&path)
                     && loaded.load_reward_table_snbt(&text).is_ok()
                 {
                     tables += 1;
@@ -100,10 +116,14 @@ impl State {
         if chapters_dir.is_dir()
             && let Ok(entries) = std::fs::read_dir(&chapters_dir)
         {
-            for entry in entries.flatten() {
-                let path = entry.path();
-                if path.extension().and_then(|e| e.to_str()) == Some("snbt")
-                    && let Ok(text) = std::fs::read_to_string(&path)
+            let mut paths: Vec<_> = entries
+                .flatten()
+                .map(|e| e.path())
+                .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("snbt"))
+                .collect();
+            paths.sort();
+            for path in paths {
+                if let Ok(text) = std::fs::read_to_string(&path)
                     && loaded.load_chapter_snbt(&text).is_ok()
                 {
                     chapters += 1;
@@ -111,6 +131,13 @@ impl State {
             }
         }
         if chapters > 0 || tables > 0 {
+            let data_snbt = root.join("data.snbt");
+            if let Ok(text) = std::fs::read_to_string(data_snbt)
+                && let Ok(parsed) = snbt::parse(&text)
+                && let Some(title) = parsed.get_str("title")
+            {
+                loaded.title = title.to_owned();
+            }
             let mut guard = self.file.lock().unwrap_or_else(|e| e.into_inner());
             *guard = loaded;
         }
@@ -306,6 +333,16 @@ impl State {
         self.finish_progress_update(host, player, name, &done_q, &auto_r);
     }
 
+    /// Evaluate all `GameStage` tasks matching `stage`.
+    fn check_stage(&self, host: &mut dyn ServerHost, player: u128, name: &str, stage: &str) {
+        let now = self.now_secs();
+        let (done_q, auto_r) = self.with_team(player, |file, team| {
+            let u = team.check_game_stage(file, stage, now);
+            (u.completed_quests, u.auto_claim_rewards)
+        });
+        self.finish_progress_update(host, player, name, &done_q, &auto_r);
+    }
+
     /// Open a loot crate item (`ftbquests:lootcrate`) for `player`.
     fn open_loot_crate(
         &self,
@@ -358,15 +395,109 @@ pub struct Ftbquests {
 // Block Entity Parts (BlockEntityPart: BlockPart — attach ONLY via block_entity_part!)
 // ---------------------------------------------------------------------------
 
-struct BarrierBePart;
-struct StageBarrierBePart;
+struct BarrierBePart(Arc<State>);
+struct StageBarrierBePart(Arc<State>);
 struct DetectorBePart(Arc<State>);
-struct LootCrateOpenerBePart;
-struct TaskScreenBePart;
-struct AuxTaskScreenBePart;
+struct LootCrateOpenerBePart(Arc<State>);
+struct TaskScreenBePart(Arc<State>);
+struct AuxTaskScreenBePart(Arc<State>);
+
+fn cycle_screen_binding(state: &State, pos: [i32; 3]) -> Option<(u64, String)> {
+    let file = state.file.lock().unwrap_or_else(|e| e.into_inner());
+    let mut bindings = state.screen_bindings.lock().unwrap_or_else(|e| e.into_inner());
+    let task_ids: Vec<u64> = file.tasks.keys().copied().collect();
+    if task_ids.is_empty() {
+        return None;
+    }
+    let current = bindings.get(&pos).copied();
+    let next = match current.and_then(|c| task_ids.iter().position(|t| *t == c)) {
+        Some(i) => task_ids[(i + 1) % task_ids.len()],
+        None => task_ids[0],
+    };
+    bindings.insert(pos, next);
+    file.tasks.get(&next).map(|t| (next, t.title.clone()))
+}
+
+fn handle_screen_use_item(
+    state: &State,
+    host: &mut dyn ServerHost,
+    event: &UseItemOnEvent<'_>,
+) -> Option<InteractionResult> {
+    let stack = event.click.stack?;
+    if game::item_id(&*host, stack) != "ftbquests:task_screen_configurator" {
+        return None;
+    }
+    let pos = event.click.pos;
+    if let Some((tid, title)) = cycle_screen_binding(state, pos) {
+        game::tell(
+            host,
+            event.click.player,
+            format!(
+                "[FTB Quests] Bound screen at ({}, {}, {}) to task {} ({title})",
+                pos[0],
+                pos[1],
+                pos[2],
+                format_code_string(tid)
+            ),
+        );
+    }
+    Some(InteractionResult::SuccessServer)
+}
+
+fn handle_screen_use_empty(
+    state: &State,
+    host: &mut dyn ServerHost,
+    event: &UseWithoutItemEvent<'_>,
+) -> Option<InteractionResult> {
+    let pos = event.click.pos;
+    let bound = *state
+        .screen_bindings
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .get(&pos)?;
+    let line = state.with_team(event.click.player, |file, team| {
+        if let Some(t) = file.tasks.get(&bound) {
+            format!(
+                "[FTB Quests] Task Screen {} ({}) [{}/{}]",
+                format_code_string(bound),
+                t.title,
+                team.task_progress(bound),
+                t.kind.max_progress()
+            )
+        } else {
+            format!("[FTB Quests] Task Screen bound to unknown task {}", format_code_string(bound))
+        }
+    });
+    game::tell(host, event.click.player, line);
+    Some(InteractionResult::SuccessServer)
+}
 
 #[mod_api::horizon_part]
-impl BlockPart for BarrierBePart {}
+impl BlockPart for BarrierBePart {
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let pos = event.click.pos;
+        let target = self
+            .0
+            .barriers
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&pos)
+            .copied();
+        let line = match target {
+            Some(oid) => self.0.with_team(event.click.player, |_, team| {
+                let status = if team.is_completed(oid) { "OPEN" } else { "CLOSED" };
+                format!("[FTB Quests] Quest Barrier: {} ({status})", format_code_string(oid))
+            }),
+            None => "[FTB Quests] Quest Barrier: unconfigured (use /ftbquests barrier <x> <y> <z> <id>)".to_owned(),
+        };
+        game::tell(host, event.click.player, line);
+        Some(InteractionResult::SuccessServer)
+    }
+}
 
 #[mod_api::horizon_part]
 impl BlockEntityPart for BarrierBePart {
@@ -383,7 +514,31 @@ impl BlockEntityPart for BarrierBePart {
 }
 
 #[mod_api::horizon_part]
-impl BlockPart for StageBarrierBePart {}
+impl BlockPart for StageBarrierBePart {
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let pos = event.click.pos;
+        let stage = self
+            .0
+            .stage_barriers
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&pos)
+            .cloned();
+        let line = match stage {
+            Some(s) => self.0.with_team(event.click.player, |_, team| {
+                let status = if team.is_stage_barrier_open(&s) { "OPEN" } else { "CLOSED" };
+                format!("[FTB Quests] Stage Barrier: '{s}' ({status})")
+            }),
+            None => "[FTB Quests] Stage Barrier: unconfigured (use /ftbquests stage_barrier <x> <y> <z> <stage>)".to_owned(),
+        };
+        game::tell(host, event.click.player, line);
+        Some(InteractionResult::SuccessServer)
+    }
+}
 
 #[mod_api::horizon_part]
 impl BlockEntityPart for StageBarrierBePart {
@@ -410,6 +565,30 @@ impl BlockPart for DetectorBePart {
             }
         }
     }
+
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let pos = event.click.pos;
+        let cfg = self
+            .0
+            .detectors
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&pos)
+            .copied();
+        let line = match cfg {
+            Some((oid, r)) => format!(
+                "[FTB Quests] Detector: {} (radius={r})",
+                format_code_string(oid)
+            ),
+            None => "[FTB Quests] Detector: unconfigured (use /ftbquests detector <x> <y> <z> <id> <radius>)".to_owned(),
+        };
+        game::tell(host, event.click.player, line);
+        Some(InteractionResult::SuccessServer)
+    }
 }
 
 #[mod_api::horizon_part]
@@ -427,7 +606,83 @@ impl BlockEntityPart for DetectorBePart {
 }
 
 #[mod_api::horizon_part]
-impl BlockPart for LootCrateOpenerBePart {}
+impl BlockPart for LootCrateOpenerBePart {
+    fn use_item_on(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseItemOnEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let stack = event.click.stack?;
+        if game::item_id(&*host, stack) != "ftbquests:lootcrate" {
+            return Some(InteractionResult::TryWithEmptyHand);
+        }
+        let Some(crate_key) = game::read_loot_crate_key(stack) else {
+            game::tell(host, event.click.player, "[FTB Quests] Empty or unbound loot crate.");
+            return Some(InteractionResult::SuccessServer);
+        };
+        let table = self
+            .0
+            .file
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .find_crate_table(&crate_key)
+            .cloned();
+        let Some(table) = table else {
+            game::tell(
+                host,
+                event.click.player,
+                format!("[FTB Quests] Unknown loot crate '{crate_key}'."),
+            );
+            return Some(InteractionResult::SuccessServer);
+        };
+        if !game::consume_one_in_hand(host, event.click.player, event.click.hand) {
+            return Some(InteractionResult::SuccessServer);
+        }
+        let seed = self.0.next_seed();
+        let drops = table.roll(seed);
+        let mut inserted = 0u64;
+        {
+            let mut buffers = self.0.opener_buffers.lock().unwrap_or_else(|e| e.into_inner());
+            let buf = buffers.entry(event.click.pos).or_default();
+            for (item_id, qty) in drops {
+                if buf.insert(&item_id, qty) {
+                    inserted += u64::from(qty);
+                }
+            }
+        }
+        game::tell(
+            host,
+            event.click.player,
+            format!("[FTB Quests] Opener buffered {inserted} item(s) from '{}'.", table.title),
+        );
+        Some(InteractionResult::SuccessServer)
+    }
+
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let pos = event.click.pos;
+        let (total, popped) = {
+            let mut buffers = self.0.opener_buffers.lock().unwrap_or_else(|e| e.into_inner());
+            let buf = buffers.entry(pos).or_default();
+            let popped = buf.pop_first(64);
+            (buf.total_count(), popped)
+        };
+        if let Some((item_id, qty)) = popped {
+            let _ = game::give_item(host, event.click.player, &item_id, qty);
+            game::tell(
+                host,
+                event.click.player,
+                format!("[FTB Quests] Retrieved {qty}x {item_id} (Stored items: {total})."),
+            );
+        } else {
+            game::tell(host, event.click.player, format!("[FTB Quests] Stored items: {total}"));
+        }
+        Some(InteractionResult::SuccessServer)
+    }
+}
 
 #[mod_api::horizon_part]
 impl BlockEntityPart for LootCrateOpenerBePart {
@@ -443,7 +698,23 @@ impl BlockEntityPart for LootCrateOpenerBePart {
 }
 
 #[mod_api::horizon_part]
-impl BlockPart for TaskScreenBePart {}
+impl BlockPart for TaskScreenBePart {
+    fn use_item_on(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseItemOnEvent<'_>,
+    ) -> Option<InteractionResult> {
+        handle_screen_use_item(&self.0, host, event)
+    }
+
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        handle_screen_use_empty(&self.0, host, event)
+    }
+}
 
 #[mod_api::horizon_part]
 impl BlockEntityPart for TaskScreenBePart {
@@ -462,7 +733,23 @@ impl BlockEntityPart for TaskScreenBePart {
 }
 
 #[mod_api::horizon_part]
-impl BlockPart for AuxTaskScreenBePart {}
+impl BlockPart for AuxTaskScreenBePart {
+    fn use_item_on(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseItemOnEvent<'_>,
+    ) -> Option<InteractionResult> {
+        handle_screen_use_item(&self.0, host, event)
+    }
+
+    fn use_without_item(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseWithoutItemEvent<'_>,
+    ) -> Option<InteractionResult> {
+        handle_screen_use_empty(&self.0, host, event)
+    }
+}
 
 #[mod_api::horizon_part]
 impl BlockEntityPart for AuxTaskScreenBePart {
@@ -483,7 +770,6 @@ impl BlockEntityPart for AuxTaskScreenBePart {
 
 struct QuestBookItemPart(Arc<State>);
 struct LootCrateItemPart(Arc<State>);
-struct ConfiguratorItemPart(Arc<State>);
 
 #[mod_api::horizon_part]
 impl ItemPart for QuestBookItemPart {
@@ -515,51 +801,11 @@ impl ItemPart for LootCrateItemPart {
     }
 }
 
-#[mod_api::horizon_part]
-impl ItemPart for ConfiguratorItemPart {
-    fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else {
-            return Some(InteractionResult::Success);
-        };
-        let pos = event.pos;
-        let bound = {
-            let file = self.0.file.lock().unwrap_or_else(|e| e.into_inner());
-            let mut bindings = self.0.screen_bindings.lock().unwrap_or_else(|e| e.into_inner());
-            let task_ids: Vec<u64> = file.tasks.keys().copied().collect();
-            if task_ids.is_empty() {
-                None
-            } else {
-                let current = bindings.get(&pos).copied();
-                let next = match current.and_then(|c| task_ids.iter().position(|t| *t == c)) {
-                    Some(i) => task_ids[(i + 1) % task_ids.len()],
-                    None => task_ids[0],
-                };
-                bindings.insert(pos, next);
-                file.tasks.get(&next).map(|t| (next, t.title.clone()))
-            }
-        };
-        if let Some((tid, title)) = bound {
-            game::tell(
-                host,
-                event.player,
-                format!(
-                    "[FTB Quests] Bound screen at ({}, {}, {}) to task {} ({title})",
-                    pos[0],
-                    pos[1],
-                    pos[2],
-                    format_code_string(tid)
-                ),
-            );
-        }
-        Some(InteractionResult::SuccessServer)
-    }
-}
-
 // ---------------------------------------------------------------------------
 // Commands
 // ---------------------------------------------------------------------------
 
-const COMMANDS: [&str; 22] = [
+const COMMANDS: [&str; 25] = [
     "ftbquests status",
     "ftbquests open_book",
     "ftbquests open_book <quest_object:word>",
@@ -582,6 +828,9 @@ const COMMANDS: [&str; 22] = [
     "ftbquests stage remove <stage:word>",
     "ftbquests stage list",
     "ftbquests crate <table:word>",
+    "ftbquests detector <x:integer> <y:integer> <z:integer> <quest_object:word> <radius:integer>",
+    "ftbquests barrier <x:integer> <y:integer> <z:integer> <quest_object:word>",
+    "ftbquests stage_barrier <x:integer> <y:integer> <z:integer> <stage:word>",
 ];
 
 fn command_target_player(
@@ -703,6 +952,9 @@ fn run_command(
                         .unwrap_or_else(|e| e.into_inner())
                         .insert(player, team_copy);
                     game::tell(host, player, format!("[FTB Quests] {line}"));
+                    if let RewardKind::GameStage { stage, remove: false } = &reward.kind {
+                        s.check_stage(host, player, &player_name, stage);
+                    }
                 }
             }
             format!("[FTB Quests] Claimed {count} reward(s).")
@@ -749,6 +1001,9 @@ fn run_command(
                     .lock()
                     .unwrap_or_else(|e| e.into_inner())
                     .insert(player, team_copy);
+                if let RewardKind::GameStage { stage, remove: false } = &reward.kind {
+                    s.check_stage(host, player, &player_name, stage);
+                }
                 format!("[FTB Quests] {line}")
             } else {
                 format!("[FTB Quests] Unknown reward {}.", format_code_string(rid))
@@ -825,6 +1080,7 @@ fn run_command(
                 return Some("[FTB Quests] Missing stage name.".to_owned());
             };
             s.with_team(player, |_, team| team.stages.insert(stage.clone()));
+            s.check_stage(host, player, &player_name, stage);
             format!("[FTB Quests] Added stage '{stage}'.")
         }
         ["ftbquests", "stage", "remove"] => {
@@ -865,15 +1121,97 @@ fn run_command(
                 format!("[FTB Quests] Loot crate '{table_key}' ready (inventory full).")
             }
         }
+        ["ftbquests", "detector"] => {
+            let (
+                Some(CommandArgumentValue::Integer(x)),
+                Some(CommandArgumentValue::Integer(y)),
+                Some(CommandArgumentValue::Integer(z)),
+                Some(CommandArgumentValue::String(raw_id)),
+                Some(CommandArgumentValue::Integer(radius)),
+            ) = (
+                command.argument("x"),
+                command.argument("y"),
+                command.argument("z"),
+                command.argument("quest_object"),
+                command.argument("radius"),
+            )
+            else {
+                return Some("[FTB Quests] Usage: /ftbquests detector <x> <y> <z> <quest_object> <radius>".to_owned());
+            };
+            let Some(oid) = parse_code_string(raw_id) else {
+                return Some(format!("[FTB Quests] Invalid hex ID '{raw_id}'."));
+            };
+            let r = (*radius).clamp(0, 64);
+            s.detectors
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .insert([*x, *y, *z], (oid, r));
+            format!(
+                "[FTB Quests] Configured detector at ({x}, {y}, {z}) -> {} (radius={r}).",
+                format_code_string(oid)
+            )
+        }
+        ["ftbquests", "barrier"] => {
+            let (
+                Some(CommandArgumentValue::Integer(x)),
+                Some(CommandArgumentValue::Integer(y)),
+                Some(CommandArgumentValue::Integer(z)),
+                Some(CommandArgumentValue::String(raw_id)),
+            ) = (
+                command.argument("x"),
+                command.argument("y"),
+                command.argument("z"),
+                command.argument("quest_object"),
+            )
+            else {
+                return Some("[FTB Quests] Usage: /ftbquests barrier <x> <y> <z> <quest_object>".to_owned());
+            };
+            let Some(oid) = parse_code_string(raw_id) else {
+                return Some(format!("[FTB Quests] Invalid hex ID '{raw_id}'."));
+            };
+            s.barriers
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .insert([*x, *y, *z], oid);
+            format!(
+                "[FTB Quests] Configured barrier at ({x}, {y}, {z}) -> {}.",
+                format_code_string(oid)
+            )
+        }
+        ["ftbquests", "stage_barrier"] => {
+            let (
+                Some(CommandArgumentValue::Integer(x)),
+                Some(CommandArgumentValue::Integer(y)),
+                Some(CommandArgumentValue::Integer(z)),
+                Some(CommandArgumentValue::String(stage)),
+            ) = (
+                command.argument("x"),
+                command.argument("y"),
+                command.argument("z"),
+                command.argument("stage"),
+            )
+            else {
+                return Some("[FTB Quests] Usage: /ftbquests stage_barrier <x> <y> <z> <stage>".to_owned());
+            };
+            s.stage_barriers
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .insert([*x, *y, *z], stage.clone());
+            format!("[FTB Quests] Configured stage barrier at ({x}, {y}, {z}) -> '{stage}'.")
+        }
         _ => "[FTB Quests] Unknown subcommand.".to_owned(),
     };
     Some(msg)
 }
 
-/// Declare all FTB Quests custom data component IDs.
+/// Declare all FTB Quests custom data component IDs (matching upstream `ModDataComponents`).
 fn register_component_types(types: &mut Vec<String>) {
+    types.push(game::COMP_CUSTOM_ICON.to_owned());
+    types.push(game::COMP_ENTITY_FACE.to_owned());
     types.push(game::COMP_LOOT_CRATE.to_owned());
     types.push(game::COMP_LOOT_CRATE_ITEMS.to_owned());
+    types.push(game::COMP_SCREEN_POS.to_owned());
+    types.push(game::COMP_MISSING_ITEM.to_owned());
     types.push(game::COMP_TASK_SCREEN_SAVED.to_owned());
     types.push(game::COMP_BARRIER_SAVED.to_owned());
 }
@@ -912,20 +1250,18 @@ impl Hooks for Ftbquests {
             .blocks(&["ftbquests:aux_task_screen"])
             .build();
 
-        let _ = r.block_entity_part(&barrier, BarrierBePart);
-        let _ = r.block_entity_part(&stage_barrier, StageBarrierBePart);
+        let _ = r.block_entity_part(&barrier, BarrierBePart(s.clone()));
+        let _ = r.block_entity_part(&stage_barrier, StageBarrierBePart(s.clone()));
         let _ = r.block_entity_part(&detector, DetectorBePart(s.clone()));
-        let _ = r.block_entity_part(&opener, LootCrateOpenerBePart);
-        let _ = r.block_entity_part(&core_screen, TaskScreenBePart);
-        let _ = r.block_entity_part(&aux_screen, AuxTaskScreenBePart);
+        let _ = r.block_entity_part(&opener, LootCrateOpenerBePart(s.clone()));
+        let _ = r.block_entity_part(&core_screen, TaskScreenBePart(s.clone()));
+        let _ = r.block_entity_part(&aux_screen, AuxTaskScreenBePart(s.clone()));
 
-        // Interactive items
+        // Interactive items (TaskScreenConfigurator is handled by TaskScreenBePart/AuxTaskScreenBePart)
         let book = r.item_key("ftbquests:book");
         r.item_part(book, QuestBookItemPart(s.clone()));
         let crate_item = r.item_key("ftbquests:lootcrate");
         r.item_part(crate_item, LootCrateItemPart(s.clone()));
-        let config_item = r.item_key("ftbquests:task_screen_configurator");
-        r.item_part(config_item, ConfiguratorItemPart(s.clone()));
     }
 
     fn component_types(&self, _context: &RegistrationContext, event: &mut ComponentTypesEvent<'_>) {
@@ -960,9 +1296,24 @@ impl Hooks for Ftbquests {
                                 && rules::is_in_detector_radius(pos, ppos, radius)
                             {
                                 let uuid = p.uuid();
-                                self.s.with_team(uuid, |file, team| {
-                                    team.force_complete(file, object_id, now);
+                                let pname = p.name(&*host).unwrap_or_default();
+                                let completed_q = self.s.with_team(uuid, |file, team| {
+                                    let before: Vec<u64> = file
+                                        .collect_quests(object_id)
+                                        .into_iter()
+                                        .filter(|q| !team.is_completed(*q))
+                                        .collect();
+                                    let n = team.force_complete(file, object_id, now);
+                                    if n == 0 && before.is_empty() {
+                                        Vec::new()
+                                    } else {
+                                        before
+                                            .into_iter()
+                                            .filter(|q| team.is_completed(*q))
+                                            .collect()
+                                    }
                                 });
+                                self.s.finish_progress_update(host, uuid, &pname, &completed_q, &[]);
                             }
                         }
                     }
@@ -1307,9 +1658,174 @@ mod tests {
     fn component_types_registered() {
         let mut types = Vec::new();
         register_component_types(&mut types);
-        assert!(types.contains(&"ftbquests:loot_crate".to_owned()));
-        assert!(types.contains(&"ftbquests:loot_crate_items".to_owned()));
-        assert!(types.contains(&"ftbquests:task_screen_saved".to_owned()));
-        assert!(types.contains(&"ftbquests:barrier_saved".to_owned()));
+        assert_eq!(types.len(), 8);
+        for expected in [
+            "ftbquests:icon",
+            "ftbquests:entity_face",
+            "ftbquests:loot_crate",
+            "ftbquests:loot_crate_items",
+            "ftbquests:screen_pos",
+            "ftbquests:missing_item",
+            "ftbquests:task_screen_saved",
+            "ftbquests:barrier_saved",
+        ] {
+            assert!(types.contains(&expected.to_owned()), "missing component {expected}");
+        }
+    }
+
+    #[test]
+    fn block_config_commands_and_stage_task_advancement() {
+        with_world_mods(|| {
+            let mut host = FakeHost::new();
+            let uuid = 123u128;
+            host.join(uuid, 11);
+            let m = Ftbquests::default();
+            let src = make_source(&mut host, uuid);
+
+            // Configure detector, barrier, and stage_barrier
+            let det = make_cmd(
+                &host,
+                &["ftbquests", "detector"],
+                vec![
+                    ("x", CommandArgumentValue::Integer(1)),
+                    ("y", CommandArgumentValue::Integer(100)),
+                    ("z", CommandArgumentValue::Integer(2)),
+                    ("quest_object", CommandArgumentValue::String("0000000000003001".into())),
+                    ("radius", CommandArgumentValue::Integer(12)),
+                ],
+            );
+            let out = run_command(&m.s, &mut host, &src, &det).unwrap();
+            assert!(out.contains("radius=12"), "unexpected: {out}");
+            assert_eq!(m.s.detectors.lock().unwrap().get(&[1, 100, 2]), Some(&(0x3001, 12)));
+
+            let bar = make_cmd(
+                &host,
+                &["ftbquests", "barrier"],
+                vec![
+                    ("x", CommandArgumentValue::Integer(0)),
+                    ("y", CommandArgumentValue::Integer(100)),
+                    ("z", CommandArgumentValue::Integer(0)),
+                    ("quest_object", CommandArgumentValue::String("0000000000003001".into())),
+                ],
+            );
+            assert!(run_command(&m.s, &mut host, &src, &bar).unwrap().contains("0000000000003001"));
+            assert_eq!(m.s.barriers.lock().unwrap().get(&[0, 100, 0]), Some(&0x3001));
+
+            let sbar = make_cmd(
+                &host,
+                &["ftbquests", "stage_barrier"],
+                vec![
+                    ("x", CommandArgumentValue::Integer(0)),
+                    ("y", CommandArgumentValue::Integer(100)),
+                    ("z", CommandArgumentValue::Integer(1)),
+                    ("stage", CommandArgumentValue::String("boss_tier".into())),
+                ],
+            );
+            assert!(run_command(&m.s, &mut host, &src, &sbar).unwrap().contains("boss_tier"));
+            assert_eq!(
+                m.s.stage_barriers.lock().unwrap().get(&[0, 100, 1]).map(String::as_str),
+                Some("boss_tier")
+            );
+
+            // GameStage task completes automatically on `ftbquests stage add`
+            m.s.file.lock().unwrap().add_quest(
+                rules::Quest {
+                    id: 0x3F01,
+                    chapter_id: 0x2001,
+                    title: "Stage Gate".into(),
+                    subtitle: String::new(),
+                    x: 0,
+                    y: 0,
+                    dependencies: vec![],
+                    dependency_requirement: rules::DependencyRequirement::AllCompleted,
+                    min_required_dependencies: 0,
+                    optional: false,
+                    repeatable: false,
+                    repeat_cooldown_secs: 0,
+                    hide_until_deps_complete: false,
+                    tasks: vec![0x4F01],
+                    rewards: vec![],
+                },
+                vec![rules::Task {
+                    id: 0x4F01,
+                    quest_id: 0x3F01,
+                    title: "Enter Boss Tier".into(),
+                    kind: TaskKind::GameStage { stage: "boss_tier".into() },
+                    optional: false,
+                }],
+                vec![],
+            );
+            let add_stage = make_cmd(
+                &host,
+                &["ftbquests", "stage", "add"],
+                vec![("stage", CommandArgumentValue::String("boss_tier".into()))],
+            );
+            run_command(&m.s, &mut host, &src, &add_stage).unwrap();
+            assert!(m.s.with_team(uuid, |_, t| t.is_completed(0x3F01)));
+
+            // open_book detail & unknown id
+            let open_q = make_cmd(
+                &host,
+                &["ftbquests", "open_book"],
+                vec![("quest_object", CommandArgumentValue::String("0000000000003001".into()))],
+            );
+            assert!(run_command(&m.s, &mut host, &src, &open_q).unwrap().contains("Welcome to Quests"));
+
+            // crate error handling
+            let bad_crate = make_cmd(
+                &host,
+                &["ftbquests", "crate"],
+                vec![("table", CommandArgumentValue::String("does_not_exist".into()))],
+            );
+            assert!(run_command(&m.s, &mut host, &src, &bad_crate).unwrap().contains("Unknown loot crate"));
+        });
+    }
+
+    #[test]
+    fn snbt_dir_replaces_default_starter_deterministically() {
+        let dir = std::env::temp_dir().join(format!("ftbquests_snbt_test_{}", std::process::id()));
+        let chapters = dir.join("chapters");
+        let tables = dir.join("reward_tables");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&chapters).unwrap();
+        std::fs::create_dir_all(&tables).unwrap();
+        std::fs::write(dir.join("data.snbt"), r#"{ title: "Pack Quests" }"#).unwrap();
+        std::fs::write(
+            tables.join("t1.snbt"),
+            r#"{ id: "000000000000F100", title: "Pack Crate", rewards: [{ item: { id: "minecraft:iron_ingot", count: 2 }, weight: 10.0f }], loot_crate: { string_id: "pack_crate", item_name: "Pack Crate", color: 12345 } }"#,
+        )
+        .unwrap();
+        std::fs::write(
+            chapters.join("c1.snbt"),
+            r#"{ id: "000000000000F001", title: "Pack Chapter", quests: [{ id: "000000000000F002", title: "Pack Q", tasks: [{ id: "000000000000F003", type: "checkmark" }] }] }"#,
+        )
+        .unwrap();
+
+        let state = State::default();
+        let (ch, tb) = state.try_load_snbt_dir(&dir);
+        assert_eq!((ch, tb), (1, 1));
+        let file = state.file.lock().unwrap();
+        assert_eq!(file.title, "Pack Quests");
+        assert_eq!(file.chapters.len(), 1);
+        assert_eq!(file.reward_tables.len(), 1);
+        assert!(file.find_crate_table("pack_crate").is_some());
+        assert!(file.find_crate_table("starter").is_none());
+        drop(file);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn reload_quests_missing_dir_keeps_starter() {
+        with_world_mods(|| {
+            let mut host = FakeHost::new();
+            let uuid = 124u128;
+            host.join(uuid, 12);
+            let m = Ftbquests::default();
+            let src = make_source(&mut host, uuid);
+            let cmd = make_cmd(&host, &["ftbquests", "reload", "quests"], vec![]);
+            let out = run_command(&m.s, &mut host, &src, &cmd).unwrap();
+            assert!(out.contains("Reloaded"), "unexpected: {out}");
+            assert_eq!(m.s.file.lock().unwrap().chapters.len(), 2);
+        });
     }
 }

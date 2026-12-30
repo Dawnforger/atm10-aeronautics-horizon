@@ -1,6 +1,6 @@
 {
   "mod_id": "entangled",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-026648334230/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -23,75 +23,160 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.entangled.block] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Entangled Block] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "3:command",
+      "step": "3:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.entangled.item] to Player93151\"],\"ok\":true}"
+      "detail": "needle='Entangled Block' matched=True seen=['Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true', 'Gave 1 [Entangled Block] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Entangled Binder] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 4, 64, 0\"],\"ok\":true}"
+      "detail": "needle='Entangled Binder' matched=True seen=['Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Entangled Block at (4, 64, 0): unbound\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='unbound' matched=True seen=['Changed the block at 4, 64, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.entangled.item] to Player93151', 'Gave 1 [block.entangled.block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "8:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Entangled Block at (4, 100, 0): unbound\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='unbound' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No Entangled Block entity at (0, 100, 0)\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='No Entangled Block entity' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No Entangled Block entity at (0, 100, 0)\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='No Entangled Block entity' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Can't bind a block to itself!\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle=\"Can't bind a block to itself!\" matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Block bound!\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "18:assert_message",
       "ok": true,
-      "detail": "needle='Block bound!' matched=True seen=['Changed the block at 4, 64, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.entangled.item] to Player93151', 'Gave 1 [block.entangled.block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+      "detail": "needle='Block bound!' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
     },
     {
-      "step": "10:command",
+      "step": "19:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Entangled Block at (4, 64, 0): bound (valid) -> minecraft:chest in minecraft:overworld at (0, 64, 0) [redstone=0, analog=0]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Entangled Block at (4, 100, 0): bound (valid) -> minecraft:chest in minecraft:overworld at (0, 100, 0) [redstone=0, analog=0]\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_message",
+      "step": "20:assert_message",
       "ok": true,
-      "detail": "needle='bound (valid)' matched=True seen=['Changed the block at 4, 64, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.entangled.item] to Player93151', 'Gave 1 [block.entangled.block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+      "detail": "needle='bound (valid)' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
     },
     {
-      "step": "12:command",
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"maxDistance set to 3\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='maxDistance set to 3' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The targeted block is too far away!\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='too far away' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "25:command",
       "ok": true,
       "detail": "{\"chat\":[\"maxDistance set to 32\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "26:assert_message",
       "ok": true,
-      "detail": "needle='maxDistance set to 32' matched=True seen=['Changed the block at 4, 64, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.entangled.item] to Player93151', 'Gave 1 [block.entangled.block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+      "detail": "needle='maxDistance set to 32' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
     },
     {
-      "step": "14:command",
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"allowDimensional set to false\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='allowDimensional set to false' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "29:command",
       "ok": true,
       "detail": "{\"chat\":[\"Block unbound!\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_message",
+      "step": "30:assert_message",
       "ok": true,
-      "detail": "needle='Block unbound!' matched=True seen=['Changed the block at 4, 64, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.entangled.item] to Player93151', 'Gave 1 [block.entangled.block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+      "detail": "needle='Block unbound!' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Entangled Block] from loot table entangled:blocks/block\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='Entangled Block' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Entangled Binder] to Player93151', 'Gave 1 [Entangled Block] to Player93151', 'Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false, renderBlockHighlight=true, rotateRenderedBlock=true']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/block_picker_card.json skipped: recipe data/ae2importexportcard/recipe/block_picker_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/export_card.json skipped: recipe data/ae2importexportcard/recipe/export_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=9cdb52 defaults=63428d recipes=3d3865\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.84
+  "log_tail": "Horizon 0.1.0\nHorizon: mod entangled: jar entangled also provides assets/entangled/models/block/bound.json; the mod's own file wins\nHorizon: mod entangled: jar entangled also provides assets/entangled/models/block/bound_invalid.json; the mod's own file wins\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/2f9caf76d46ef57d\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4728 images in 4537 places (191 repeats share one)\nHorizon: block sprites: 1337 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.43s\nload pack tables: 2.52s\nload items: 2.68s\nHorizon: resources loaded in 2.7s; 37847 block states, 1692 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-entangled-191681-70769.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=a0ef04 features=53bb1d packs=c9ea33 resources=268426 defaults=508c00 recipes=0a8625\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 299.030732ms\nHorizon: live features ready in 336.300924ms\nHorizon: network recipes key: mods=5ae048 features=1d18b3 packs=12e92e resources=d85dbe defaults=6448cf recipes=f82bb7\nHorizon: the network recipes are built (26 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.32
 }

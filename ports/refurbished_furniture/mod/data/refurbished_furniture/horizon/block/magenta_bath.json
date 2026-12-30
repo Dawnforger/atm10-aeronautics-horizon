@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:stonecutter",
+  "template": "minecraft:quartz_block",
   "item": true,
   "properties": {
     "hardness": 2.0,
@@ -8,5 +8,27 @@
     "requires_tool": false,
     "occludes": false,
     "light": 0
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    "type": {
+      "type": "enum",
+      "values": [
+        "bottom",
+        "head"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "type": "bottom"
   }
 }

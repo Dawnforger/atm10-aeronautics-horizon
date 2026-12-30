@@ -1,6 +1,6 @@
 {
   "mod_id": "farmingforblockheads",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cae30a40b9ef/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-a07dfdf0e2c6/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -13,12 +13,12 @@
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 optional_presets=false\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='market_listings=68' matched=True seen=['[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 optional_presets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 optional_presets=false', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='market_listings=68' matched=True seen=['[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
     },
     {
       "step": "2:command",
@@ -28,30 +28,185 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='feedingTroughRange=8' matched=True seen=['[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 optional_presets=false', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='feedingTroughRange=8' matched=True seen=['[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald_block), melon_seeds (1x emerald_block), pumpkin_seeds (1x emerald_block), wheat_seeds (1x emerald_block), acacia_sapling (1x emerald_block), birch_sapling (1x emerald_block), cherry_sapling (1x emerald_block), dark_oak"
+      "detail": "{\"chat\":[\"[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x "
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='12 listings' matched=True seen=['[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald_block), melon_seeds (1x emerald_block), pumpkin_seeds (1x emerald_block), wheat_seeds (1x emerald_block), acacia_sapling (1x emerald_block), birch_sapling (1x emerald_block), cherry_sapling (1x emerald_block), dark_oak_sapling (1x emerald_block), jungle_sapling (1x emerald_block), oak_sapling (1x emerald_block), spruce_sapling (1x emerald_block), bone_meal (1x emerald_block)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 optional_presets=false', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='12 listings' matched=True seen=['[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
     },
     {
       "step": "6:command",
       "ok": true,
+      "detail": "{\"chat\":[\"[FFB Market: flowers] (12) allium (1x emerald [opt]), azure_bluet (1x emerald [opt]), blue_orchid (1x emerald [opt]), cornflower (1x emerald [opt]), dandelion (1x emerald [opt]), lily_of_the_valley (1x emerald [opt]), orange_tulip (1x emerald [opt]), oxeye_daisy (1x emerald [opt]), pink_tu"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='(12)' matched=True seen=['[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false', '[FFB Market: flowers] (12) allium (1x emerald [opt]), azure_bluet (1x emerald [opt]), blue_orchid (1x emerald [opt]), cornflower (1x emerald [opt]), dandelion (1x emerald [opt]), lily_of_the_valley (1x emerald [opt]), orange_tulip (1x emerald [opt]), oxeye_daisy (1x emerald [opt]), pink_tulip (1x emerald [opt]), poppy (1x emerald [opt]), red_tulip (1x emerald [opt]), white_tulip (1x emerald [opt])', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FFB Search: sapling] (7) acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='oak_sapling' matched=True seen=['[FFB Search: sapling] (7) acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald)', '[FFB Market: flowers] (12) allium (1x emerald [opt]), azure_bluet (1x emerald [opt]), blue_orchid (1x emerald [opt]), cornflower (1x emerald [opt]), dandelion (1x emerald [opt]), lily_of_the_valley (1x emerald [opt]), orange_tulip (1x emerald [opt]), oxeye_daisy (1x emerald [opt]), pink_tulip (1x emerald [opt]), poppy (1x emerald [opt]), red_tulip (1x emerald [opt]), white_tulip (1x emerald [opt])', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FFB Search: minecraft:wheat] (1) wheat_seeds (1x emerald)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='wheat_seeds' matched=True seen=['[FFB Search: sapling] (7) acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald)', '[FFB Market: flowers] (12) allium (1x emerald [opt]), azure_bluet (1x emerald [opt]), blue_orchid (1x emerald [opt]), cornflower (1x emerald [opt]), dandelion (1x emerald [opt]), lily_of_the_valley (1x emerald [opt]), orange_tulip (1x emerald [opt]), oxeye_daisy (1x emerald [opt]), pink_tulip (1x emerald [opt]), poppy (1x emerald [opt]), red_tulip (1x emerald [opt]), white_tulip (1x emerald [opt])', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Emerald] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FFB] Bought 2x minecraft:oak_sapling for 2x minecraft:emerald.\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Bought 2x minecraft:oak_sapling for 2x minecraft:emerald' matched=True seen=['[FFB Search: sapling] (7) acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald)', '[FFB Market: flowers] (12) allium (1x emerald [opt]), azure_bluet (1x emerald [opt]), blue_orchid (1x emerald [opt]), cornflower (1x emerald [opt]), dandelion (1x emerald [opt]), lily_of_the_valley (1x emerald [opt]), orange_tulip (1x emerald [opt]), oxeye_daisy (1x emerald [opt]), pink_tulip (1x emerald [opt]), poppy (1x emerald [opt]), red_tulip (1x emerald [opt]), white_tulip (1x emerald [opt])', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "minecraft:oak_sapling count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"minecr"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FFB] Optional market presets now: true\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Optional market presets now: true' matched=True seen=['[FFB Search: sapling] (7) acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald)', '[FFB Market: flowers] (12) allium (1x emerald [opt]), azure_bluet (1x emerald [opt]), blue_orchid (1x emerald [opt]), cornflower (1x emerald [opt]), dandelion (1x emerald [opt]), lily_of_the_valley (1x emerald [opt]), orange_tulip (1x emerald [opt]), oxeye_daisy (1x emerald [opt]), pink_tulip (1x emerald [opt]), poppy (1x emerald [opt]), red_tulip (1x emerald [opt]), white_tulip (1x emerald [opt])', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FFB] Optional market presets now: false\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Optional market presets now: false' matched=True seen=['[FFB Search: sapling] (7) acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald)', '[FFB Market: flowers] (12) allium (1x emerald [opt]), azure_bluet (1x emerald [opt]), blue_orchid (1x emerald [opt]), cornflower (1x emerald [opt]), dandelion (1x emerald [opt]), lily_of_the_valley (1x emerald [opt]), orange_tulip (1x emerald [opt]), oxeye_daisy (1x emerald [opt]), pink_tulip (1x emerald [opt]), poppy (1x emerald [opt]), red_tulip (1x emerald [opt]), white_tulip (1x emerald [opt])', '[FFB Market] 12 listings (showing first 12): beetroot_seeds (1x emerald), melon_seeds (1x emerald), pumpkin_seeds (1x emerald), wheat_seeds (1x emerald), acacia_sapling (1x emerald), birch_sapling (1x emerald), cherry_sapling (1x emerald), dark_oak_sapling (1x emerald), jungle_sapling (1x emerald), oak_sapling (1x emerald), spruce_sapling (1x emerald), bone_meal (1x emerald)', '[FFB Config] feedingTroughRange=8 feedingTroughMaxAnimals=24 chickenNestRange=8 bonusCrop=1 bonusGrowth=1 regression=0 optionalPresets=false', '[Farming for Blockheads] mod=farmingforblockheads v0.1.0-alpha.1 | blocks=8 items=3 recipes=6 market_listings=68 cross_mod_loaded=0 optional_presets=false']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 4 [Green Fertilizer (Rich)] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "21:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 4 [Red Fertilizer (Healthy)] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Yellow Fertilizer (Stable)] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Market] from loot table farmingforblockheads:blocks/market\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_inventory",
+      "ok": true,
+      "detail": "farmingforblockheads:market count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"farmin"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Chicken Nest] from loot table farmingforblockheads:blocks/chicken_nest\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_inventory",
+      "ok": true,
+      "detail": "farmingforblockheads:chicken_nest count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"farmin"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Feeding Trough] from loot table farmingforblockheads:blocks/feeding_trough\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_inventory",
+      "ok": true,
+      "detail": "farmingforblockheads:feeding_trough count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"farmin"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Dirt] from loot table farmingforblockheads:blocks/fertilized_farmland_rich\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_inventory",
+      "ok": true,
+      "detail": "minecraft:dirt count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"farmin"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9ea7920cd586f5ac\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5218 images in 5027 places (191 repeats share one)\nHorizon: block models incomplete (assets/minecraft/models/block/template_farmland.json); using the missing model\nHorizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json\nHorizon: block sprites: 1471 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.63s\nload items: 0.84s\nHorizon: resources loaded in 0.9s; 40024 block states, 2218 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-farmingforblockheads-1091656-77956.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 130.12279ms\nHorizon: network recipes key: mods=a410dd features=ebdc84 packs=d1c541 resources=d49dd8 defaults=aa23b7 recipes=a8b9c5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 172.069927ms\nHorizon: network recipes key: mods=5ba875 features=ef4ede packs=7b7cf8 resources=ba8de1 defaults=548915 recipes=c60fd4\nHorizon: the network recipes are built (306 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.36
+  "log_tail": "Horizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_ultramarine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/top_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/side_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_wine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_wine: assets/dyenamicsandfriends/textures/block/create/seat/top_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_wine: assets/dyenamicsandfriends/textures/block/create/seat/side_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/amber_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/amber_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/aquamarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/aquamarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/bubblegum_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/bubblegum_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/cherenkov_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/cherenkov_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/conifer_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/conifer_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/fluorescent_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/fluorescent_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/honey_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/honey_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/icy_blue_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/icy_blue_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/lavender_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/lavender_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/maroon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/maroon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/mint_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/mint_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/navy_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/navy_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/peach_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/peach_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/persimmon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/persimmon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/rose_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/rose_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/spring_green_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/spring_green_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/ultramarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/ultramarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/wine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/wine_cushion.png\nHorizon: block sprites: 1932 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.62s\nload pack tables: 0.75s\nload items: 0.96s\nHorizon: resources loaded in 1.0s; 57557 block states, 2651 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-farmingforblockheads-316401-31621.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 427.787978ms\nHorizon: network recipes key: mods=a7c3df features=332758 packs=ef4671 resources=59ef3f defaults=bb6a04 recipes=07833e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 505.051948ms\nHorizon: network recipes key: mods=e88f45 features=4b6c11 packs=262a55 resources=64960e defaults=e14036 recipes=8bdbb0\nHorizon: the network recipes are built (1440 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.89
 }

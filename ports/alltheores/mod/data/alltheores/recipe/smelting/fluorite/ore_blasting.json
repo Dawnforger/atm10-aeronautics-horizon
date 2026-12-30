@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/fluorite"
-  },
+  "ingredient": "#c:ores/fluorite",
   "result": {
     "id": "alltheores:fluorite",
     "count": 1

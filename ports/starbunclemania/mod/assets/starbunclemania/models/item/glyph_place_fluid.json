@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "starbunclemania:item/_glyph_template_component",
+    "layer1": "minecraft:item/water_bucket"
+  }
+}

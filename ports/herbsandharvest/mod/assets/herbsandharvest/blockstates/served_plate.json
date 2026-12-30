@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/served_plate"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/plate/plate"
+      }
     }
-  }
+  ]
 }

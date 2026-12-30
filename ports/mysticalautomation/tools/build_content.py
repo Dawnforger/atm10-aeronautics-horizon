@@ -9,12 +9,17 @@ Converts 1.21.1 assets/data to Horizon 26.4.1 format:
   palette of the extracted front textures, and rewrites block models to reference it so the mod
   renders cleanly even without `mysticalagriculture` installed.
 - Emits 26.4.1 client item definitions in `assets/mysticalautomation/items/<machine>.json`.
+- Emits `assets/minecraft/atlases/blocks.json` listing all 15 block textures as `minecraft:single`.
 - Converts loot tables to 26.4.1 shape (`condition: {type: ...}`, `random_sequence`).
 - Strips `neoforge:conditions` and flattens `crafting_shaped` ingredients to 26.4.1 string form.
-- Keeps all 17 `mysticalautomation:farmer` recipes (10 vanilla + 7 inferium seed recipes).
+- Keeps the 10 vanilla `mysticalautomation:farmer` recipes unconditionally in `mod/data/`, and stages
+  the 14 cross-mod recipes (7 `crafting_shaped` machine recipes + 7 `inferium_seeds_tier_0..6`
+  farmer recipes) in `mod/optional_data/{mysticalagriculture,mysticalagradditions}/` for runtime
+  injection via `Hooks::data_pack_files` when those mods are loaded.
 - Emits `data/mysticalautomation/horizon/` declarations for all 7 blocks, 7 menus, and creative tab.
 - Keeps `minecraft:tags/block/mineable/pickaxe.json` and adds `minecraft:bone_meal` to
   `mysticalautomation:tags/item/fertilizers.json` for out-of-the-box standalone Fertilizer support.
+- Copies `NOTICE` into `mod/NOTICE` so the `.hmod` bundles full MIT attribution.
 """
 from __future__ import annotations
 
@@ -34,6 +39,7 @@ PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 ASSETS_DIR = MOD_DIR / "assets"
 DATA_DIR = MOD_DIR / "data"
+OPTIONAL_DATA_DIR = MOD_DIR / "optional_data"
 
 MACHINES: dict[str, dict] = {
     "infuser": {"slots": 10, "data_slots": 7, "results": [8]},
@@ -53,6 +59,8 @@ EXTRA_EN_US = {
     "gui.mysticalautomation.status.no_crystal": "Need Crystal",
     "gui.mysticalautomation.status.output_full": "Output Full",
     "gui.mysticalautomation.status.scanning": "Scanning",
+    "gui.mysticalautomation.status.redstone": "Redstone Off",
+    "gui.mysticalautomation.status.disabled": "Disabled",
     "gui.mysticalautomation.energy": "%s / %s FE",
     "gui.mysticalautomation.tier": "Target: %s",
     "gui.mysticalautomation.level": "Level: %s",
@@ -147,9 +155,21 @@ def convert_loot_26(table: dict, random_seq: str) -> dict:
     }
 
 
+def references_namespace(obj: object, ns: str) -> bool:
+    """Return True if any string inside a JSON value references `<ns>:` or `#<ns>:`."""
+    prefix = f"{ns}:"
+    if isinstance(obj, str):
+        return prefix in obj
+    if isinstance(obj, list):
+        return any(references_namespace(v, ns) for v in obj)
+    if isinstance(obj, dict):
+        return any(references_namespace(v, ns) for v in obj.values())
+    return False
+
+
 def main() -> None:
     # Clean output directories so stale files never linger.
-    for sub in (ASSETS_DIR, DATA_DIR):
+    for sub in (ASSETS_DIR, DATA_DIR, OPTIONAL_DATA_DIR):
         if sub.exists():
             shutil.rmtree(sub)
         sub.mkdir(parents=True, exist_ok=True)
@@ -158,9 +178,12 @@ def main() -> None:
         "assets_copied": 0,
         "models_rewritten": 0,
         "item_defs": 0,
+        "atlas_entries": 0,
         "loot_tables": 0,
-        "crafting_recipes": 0,
-        "farmer_recipes": 0,
+        "crafting_recipes_optional": 0,
+        "farmer_recipes_vanilla": 0,
+        "farmer_recipes_optional_ma": 0,
+        "farmer_recipes_optional_madd": 0,
         "tags": 0,
         "horizon_blocks": 0,
         "horizon_menus": 0,
@@ -229,17 +252,30 @@ def main() -> None:
                 obj = json.loads(z.read(name).decode("utf-8"))
                 obj.pop("neoforge:conditions", None)
                 rtype = obj.get("type", "")
+                rel = name[len("data/mysticalautomation/") :]
+                has_ma = references_namespace(obj, "mysticalagriculture")
+                has_madd = references_namespace(obj, "mysticalagradditions")
                 if rtype in ("crafting_shaped", "minecraft:crafting_shaped"):
                     obj["type"] = "minecraft:crafting_shaped"
                     obj.setdefault("category", "misc")
                     if "key" in obj and isinstance(obj["key"], dict):
                         obj["key"] = {k: flatten_ingredient(v) for k, v in obj["key"].items()}
-                    write_json(MOD_DIR / name, obj)
-                    counts["crafting_recipes"] += 1
+                    if has_ma or has_madd:
+                        dep = "mysticalagradditions" if has_madd else "mysticalagriculture"
+                        write_json(OPTIONAL_DATA_DIR / dep / rel, obj)
+                        counts["crafting_recipes_optional"] += 1
+                    else:
+                        write_json(MOD_DIR / name, obj)
                 elif rtype == "mysticalautomation:farmer":
-                    # Normalize ingredient dicts while preserving schema clarity for our raw serializer.
-                    write_json(MOD_DIR / name, obj)
-                    counts["farmer_recipes"] += 1
+                    if has_madd:
+                        write_json(OPTIONAL_DATA_DIR / "mysticalagradditions" / rel, obj)
+                        counts["farmer_recipes_optional_madd"] += 1
+                    elif has_ma:
+                        write_json(OPTIONAL_DATA_DIR / "mysticalagriculture" / rel, obj)
+                        counts["farmer_recipes_optional_ma"] += 1
+                    else:
+                        write_json(MOD_DIR / name, obj)
+                        counts["farmer_recipes_vanilla"] += 1
                 else:
                     write_json(MOD_DIR / name, obj)
 
@@ -250,6 +286,15 @@ def main() -> None:
         16,
         make_cleanroom_machine_side(),
     )
+
+    # Emit minecraft:atlases/blocks.json so every block texture is explicitly stitched in Horizon 26.4.1.
+    block_tex_dir = ASSETS_DIR / "mysticalautomation/textures/block"
+    atlas_sources = []
+    for png in sorted(block_tex_dir.glob("*.png")):
+        sprite = f"mysticalautomation:block/{png.stem}"
+        atlas_sources.append({"type": "minecraft:single", "resource": sprite})
+        counts["atlas_entries"] += 1
+    write_json(ASSETS_DIR / "minecraft/atlases/blocks.json", {"sources": atlas_sources})
 
     # Emit 26.4.1 client item definitions.
     for machine in MACHINES:
@@ -313,7 +358,52 @@ def main() -> None:
     )
 
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Bundle NOTICE inside mod/ so the packaged .hmod carries full MIT attribution.
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
+
+    # Generate mod/src/optional_data.rs so the packaged .hmod is self-contained for native-build
+    # (cargo-horizon-mod packs src/, not optional_data/).
+    emit_optional_data_rs(OPTIONAL_DATA_DIR, MOD_DIR / "src/optional_data.rs")
     print(f"[PERMISSIVE_EXTRACT] {counts}")
+
+
+def emit_optional_data_rs(opt_dir: Path, out_rs: Path) -> None:
+    def collect(dep: str) -> list[tuple[str, str]]:
+        dep_dir = opt_dir / dep
+        if not dep_dir.exists():
+            return []
+        entries: list[tuple[str, str]] = []
+        for f in sorted(dep_dir.rglob("*.json")):
+            rel = f.relative_to(dep_dir).as_posix()
+            # rel is like "recipe/farmer/inferium_seeds_tier_0.json"
+            kind, rest = rel.split("/", 1)
+            key = f"{kind}/mysticalautomation:{rest[:-len('.json')]}"
+            entries.append((key, f.read_text(encoding="utf-8").strip()))
+        return entries
+
+    def format_const(name: str, items: list[tuple[str, str]]) -> str:
+        lines = [f"pub const {name}: [(&str, &str); {len(items)}] = ["]
+        for key, body in items:
+            hashes = "#"
+            while f'"{hashes}' in body:
+                hashes += "#"
+            lines.append(f'    (\n        "{key}",\n        r{hashes}"{body}"{hashes},\n    ),')
+        lines.append("];")
+        return "\n".join(lines)
+
+    ma_items = collect("mysticalagriculture")
+    madd_items = collect("mysticalagradditions")
+    src = (
+        "// Auto-generated by tools/build_content.py; do not edit by hand.\n"
+        "// Optional cross-mod recipes bundled inside src/ so .hmod native-build is self-contained.\n\n"
+        + format_const("OPTIONAL_MA_RECIPES", ma_items)
+        + "\n\n"
+        + format_const("OPTIONAL_MADD_RECIPES", madd_items)
+        + "\n"
+    )
+    out_rs.write_text(src, encoding="utf-8")
 
 
 if __name__ == "__main__":

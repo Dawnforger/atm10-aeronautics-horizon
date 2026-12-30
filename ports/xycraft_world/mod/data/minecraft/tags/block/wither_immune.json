@@ -3,45 +3,15 @@
   "values": [
     "xycraft_world:geyser",
     "xycraft_world:glass_viewer_immortal",
-    {
-      "id": "xycraft_world:immortal_aluminum_blue",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_aluminum_dark",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_aluminum_green",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_aluminum_light",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_aluminum_red",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_stone_blue",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_stone_dark",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_stone_green",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_stone_light",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:immortal_stone_red",
-      "required": false
-    }
+    "xycraft_world:immortal_aluminum_blue",
+    "xycraft_world:immortal_aluminum_dark",
+    "xycraft_world:immortal_aluminum_green",
+    "xycraft_world:immortal_aluminum_light",
+    "xycraft_world:immortal_aluminum_red",
+    "xycraft_world:immortal_stone_blue",
+    "xycraft_world:immortal_stone_dark",
+    "xycraft_world:immortal_stone_green",
+    "xycraft_world:immortal_stone_light",
+    "xycraft_world:immortal_stone_red"
   ]
 }

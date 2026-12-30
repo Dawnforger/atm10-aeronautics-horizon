@@ -2,12 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "minecraft:copper_ingot",
-    "W": "#minecraft:planks"
+    "W": "minecraft:honeycomb",
+    "C": "minecraft:composter"
   },
   "pattern": [
-    "# #",
-    "W W",
+    "WCW",
     "WWW"
   ],
   "result": {

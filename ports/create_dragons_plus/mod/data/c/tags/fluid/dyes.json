@@ -1,69 +1,21 @@
 {
   "values": [
-    {
-      "id": "#c:dyes/white",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/light_gray",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/gray",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/black",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/brown",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/red",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/orange",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/yellow",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/lime",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/green",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/cyan",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/light_blue",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/blue",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/purple",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/magenta",
-      "required": false
-    },
-    {
-      "id": "#c:dyes/pink",
-      "required": false
-    },
+    "#c:dyes/white",
+    "#c:dyes/light_gray",
+    "#c:dyes/gray",
+    "#c:dyes/black",
+    "#c:dyes/brown",
+    "#c:dyes/red",
+    "#c:dyes/orange",
+    "#c:dyes/yellow",
+    "#c:dyes/lime",
+    "#c:dyes/green",
+    "#c:dyes/cyan",
+    "#c:dyes/light_blue",
+    "#c:dyes/blue",
+    "#c:dyes/purple",
+    "#c:dyes/magenta",
+    "#c:dyes/pink",
     {
       "id": "#c:dyes/arts_and_crafts_bleached",
       "required": false

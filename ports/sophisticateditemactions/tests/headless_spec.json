@@ -75,10 +75,72 @@
     {
       "action": "assert_message",
       "contains": "Restocked 20x minecraft:cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "sia config nudges false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "discovery nudges set to false"
+    },
+    {
+      "action": "command",
+      "cmd": "sia config nudges true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "discovery nudges set to true"
+    },
+    {
+      "action": "command",
+      "cmd": "sia nudges reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Discovery nudge history reset"
+    },
+    {
+      "action": "command",
+      "cmd": "data merge block ~2 ~ ~ {Items:[{Slot:0b,id:\"minecraft:oak_planks\",count:4}]}"
+    },
+    {
+      "action": "command",
+      "cmd": "sia config recipe_restock false"
+    },
+    {
+      "action": "command",
+      "cmd": "sia restock_recipe minecraft:stick"
+    },
+    {
+      "action": "assert_message",
+      "contains": "disabled by the server"
+    },
+    {
+      "action": "command",
+      "cmd": "sia config recipe_restock true"
+    },
+    {
+      "action": "command",
+      "cmd": "sia restock_recipe minecraft:stick"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Restocked 2 recipe item(s) for minecraft:stick"
+    },
+    {
+      "action": "command",
+      "cmd": "sia restock_recipe minecraft:stick"
+    },
+    {
+      "action": "assert_message",
+      "contains": "already available"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*sophisticateditemactions",
-    "panicked at.*sophisticateditemactions"
+    "panicked at.*sophisticateditemactions",
+    "sophisticateditemactions.*invalid data file",
+    "recipes: invalid ingredient.*sophisticateditemactions"
   ]
 }

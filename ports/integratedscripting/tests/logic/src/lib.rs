@@ -293,4 +293,77 @@ mod tests {
         let out = eval_script("Math.max(3, 9, 4) + Math.floor(2.9)", DEFAULT_STATEMENT_LIMIT).unwrap();
         assert_eq!(out.value, JsValue::Float(11.0));
     }
+
+    #[test]
+    fn horizontal_facing_from_yaw_matches_mc() {
+        assert_eq!(rules::horizontal_facing_from_yaw(0.0), "south");
+        assert_eq!(rules::horizontal_facing_from_yaw(44.9), "south");
+        assert_eq!(rules::horizontal_facing_from_yaw(315.0), "south");
+        assert_eq!(rules::horizontal_facing_from_yaw(90.0), "west");
+        assert_eq!(rules::horizontal_facing_from_yaw(180.0), "north");
+        assert_eq!(rules::horizontal_facing_from_yaw(-180.0), "north");
+        assert_eq!(rules::horizontal_facing_from_yaw(270.0), "east");
+        assert_eq!(rules::horizontal_facing_from_yaw(-90.0), "east");
+    }
+
+    #[test]
+    fn split_eval_args_respects_quotes_and_brackets() {
+        assert_eq!(
+            rules::split_eval_args("[1, 2, 3] \"hello world\" 42"),
+            vec!["[1, 2, 3]", "\"hello world\"", "42"]
+        );
+        assert_eq!(rules::split_eval_args("  'a b'   {\"k\": 1}  "), vec!["'a b'", "{\"k\": 1}"]);
+        assert!(rules::split_eval_args("   ").is_empty());
+    }
+
+    #[test]
+    fn dirty_log_tracking_marks_without_source_edit() {
+        let mut data = ScriptingData::new(10);
+        data.set_script(0, "log.js", "function f() { return 1; }").unwrap();
+        assert_eq!(data.drain_dirty(), vec![(0, "log.js".to_string())]);
+        assert!(data.drain_dirty_logs().is_empty());
+
+        data.append_stdout(0, "log.js", vec!["ran".to_string()]);
+        assert!(data.drain_dirty().is_empty());
+        assert_eq!(data.drain_dirty_logs(), vec![(0, "log.js".to_string())]);
+
+        data.append_stderr(0, "log.js", vec!["err".to_string()]);
+        assert!(data.delete_script(0, "log.js"));
+        assert!(data.drain_dirty_logs().is_empty());
+    }
+
+    #[test]
+    fn js_extended_array_string_object_and_json_parse() {
+        let src = r#"
+            function check() {
+                const nums = [1, 2, 3, 4];
+                const hasEven = nums.some(n => n % 2 === 0);
+                const allPos = nums.every(n => n > 0);
+                const firstBig = nums.find(n => n >= 3);
+                const sliced = nums.slice(1, 3).concat([9]).reverse();
+                const parts = 'minecraft:oak_log'.split(':');
+                const parsed = JSON.parse('{"x":7,"y":[10,20]}');
+                const vals = Object.values({a: 1, b: 2});
+                return hasEven && allPos && firstBig === 3
+                    && sliced.join(',') === '9,3,2'
+                    && nums.indexOf(4) === 3
+                    && parts[0] === 'minecraft' && parts[1].replace('oak', 'birch') === 'birch_log'
+                    && 'abcdef'.slice(1, -1) === 'bcde'
+                    && 'abcdef'.indexOf('de') === 3
+                    && parsed.x === 7 && parsed.y[1] === 20
+                    && Array.isArray(vals) && vals.length === 2
+                    && Object.entries({k: 5}).length === 1
+                    && parseInt('42px') === 42
+                    && idContext.ops.arithmeticModulus(10, 3) === 1
+                    && idContext.ops.relationalNotEquals(1, 2)
+                    && idContext.ops.relationalLte(3, 3)
+                    && idContext.ops.relationalGte(5, 4);
+            }
+        "#;
+        let out = eval_member(src, "check", vec![], DEFAULT_STATEMENT_LIMIT).unwrap();
+        assert_eq!(out.value, JsValue::Bool(true));
+
+        let warn = eval_script("console.warn('careful'); 0;", DEFAULT_STATEMENT_LIMIT).unwrap();
+        assert_eq!(warn.stderr, vec!["careful"]);
+    }
 }

@@ -320,13 +320,13 @@ def build_recipes() -> None:
     shaped(
         "iron_backpack",
         ["III", "IBI", "III"],
-        {"I": "minecraft:iron_ingot", "B": f"{NS}:copper_backpack"},
+        {"I": "minecraft:iron_ingot", "B": f"{NS}:backpack"},
         f"{NS}:iron_backpack",
     )
     shaped(
-        "iron_backpack_from_leather",
-        ["III", "IBI", "III"],
-        {"I": "minecraft:iron_ingot", "B": f"{NS}:backpack"},
+        "iron_backpack_from_copper",
+        [" I ", "IBI", " I "],
+        {"I": "minecraft:iron_ingot", "B": f"{NS}:copper_backpack"},
         f"{NS}:iron_backpack",
     )
     shaped(
@@ -338,7 +338,7 @@ def build_recipes() -> None:
     shaped(
         "diamond_backpack",
         ["DDD", "DBD", "DDD"],
-        {"D": "minecraft:diamond_block", "B": f"{NS}:gold_backpack"},
+        {"D": "minecraft:diamond", "B": f"{NS}:gold_backpack"},
         f"{NS}:diamond_backpack",
     )
     smithing(
@@ -378,13 +378,13 @@ def build_recipes() -> None:
     shaped("jukebox_upgrade", [" J ", "IBI", " R "], {"J": "minecraft:jukebox", "I": "minecraft:iron_ingot", "B": base, "R": "minecraft:redstone"}, f"{NS}:jukebox_upgrade")
     shaped("tool_swapper_upgrade", [" R ", "PBA", " S "], {"R": "minecraft:redstone", "P": "minecraft:iron_pickaxe", "A": "minecraft:iron_axe", "S": "minecraft:iron_shovel", "B": base}, f"{NS}:tool_swapper_upgrade")
     shaped("tank_upgrade", ["GGG", "GBG", "GGG"], {"G": "minecraft:glass", "B": base}, f"{NS}:tank_upgrade")
-    shaped("battery_upgrade", ["RGR", "RBR", "RGR"], {"R": "minecraft:redstone_block", "G": "minecraft:gold_ingot", "B": base}, f"{NS}:battery_upgrade")
-    shaped("pump_upgrade", [" U ", "GBG", "RPR"], {"U": "minecraft:bucket", "G": "minecraft:glass", "B": base, "R": "minecraft:redstone", "P": "minecraft:piston"}, f"{NS}:pump_upgrade")
-    shaped("xp_pump_upgrade", ["RGR", "EBE", "RGR"], {"R": "minecraft:redstone", "G": "minecraft:experience_bottle", "E": "minecraft:ender_eye", "B": f"{NS}:pump_upgrade"}, f"{NS}:xp_pump_upgrade")
-    shaped("inception_upgrade", ["ESE", "DBD", "ESE"], {"E": "minecraft:ender_eye", "S": "minecraft:nether_star", "D": "minecraft:diamond_block", "B": base}, f"{NS}:inception_upgrade")
-    shaped("everlasting_upgrade", ["ENE", "NBN", "ENE"], {"E": "minecraft:end_crystal", "N": "minecraft:nether_star", "B": base}, f"{NS}:everlasting_upgrade")
-    shaped("alchemy_upgrade", [" S ", "RBR", "GGG"], {"S": "minecraft:brewing_stand", "R": "minecraft:redstone", "B": base, "G": "minecraft:glass_bottle"}, f"{NS}:alchemy_upgrade")
-    shaped("mob_catcher_upgrade", [" E ", "GBG", "RIR"], {"E": "minecraft:ender_eye", "G": "minecraft:gold_ingot", "B": base, "R": "minecraft:redstone", "I": "minecraft:iron_bars"}, f"{NS}:mob_catcher_upgrade")
+    shaped("battery_upgrade", ["GRG", "RBR", "GRG"], {"R": "minecraft:redstone_block", "G": "minecraft:gold_ingot", "B": base}, f"{NS}:battery_upgrade")
+    shaped("pump_upgrade", ["GUG", "PBS", "GUG"], {"U": "minecraft:bucket", "G": "minecraft:glass", "B": base, "S": "minecraft:sticky_piston", "P": "minecraft:piston"}, f"{NS}:pump_upgrade")
+    shaped("xp_pump_upgrade", ["RER", "CPC", "RER"], {"R": "minecraft:redstone", "C": "minecraft:experience_bottle", "E": "minecraft:ender_eye", "P": f"{NS}:advanced_pump_upgrade"}, f"{NS}:xp_pump_upgrade")
+    shaped("inception_upgrade", ["ESE", "DBD", "EDE"], {"E": "minecraft:ender_eye", "S": "minecraft:nether_star", "D": "minecraft:diamond", "B": base}, f"{NS}:inception_upgrade")
+    shaped("everlasting_upgrade", ["CSC", "SBS", "CSC"], {"C": "minecraft:end_crystal", "S": "minecraft:nether_star", "B": base}, f"{NS}:everlasting_upgrade")
+    shaped("alchemy_upgrade", ["TGF", "IBI", "RPR"], {"T": "minecraft:ghast_tear", "G": "minecraft:glass_bottle", "F": "minecraft:fermented_spider_eye", "I": "minecraft:iron_ingot", "B": base, "R": "minecraft:blaze_rod", "P": "minecraft:ender_pearl"}, f"{NS}:alchemy_upgrade")
+    shaped("mob_catcher_upgrade", [" E ", "IBI", "L L"], {"E": "minecraft:ender_pearl", "I": "minecraft:iron_ingot", "B": base, "L": "minecraft:lead"}, f"{NS}:mob_catcher_upgrade")
 
     # Advanced upgrades (standard gold/redstone upgrade ring)
     for adv_base in ("pickup", "filter", "magnet", "feeding", "compacting", "void", "restock", "deposit", "refill", "jukebox", "tool_swapper", "pump", "alchemy", "mob_catcher"):
@@ -394,6 +394,12 @@ def build_recipes() -> None:
             {"G": "minecraft:gold_ingot", "R": "minecraft:redstone", "B": f"{NS}:{adv_base}_upgrade"},
             f"{NS}:advanced_{adv_base}_upgrade",
         )
+    shaped(
+        "advanced_magnet_upgrade_from_basic",
+        [" D ", "GMG", "RRR"],
+        {"D": "minecraft:diamond", "G": "minecraft:gold_ingot", "M": f"{NS}:magnet_upgrade", "R": "minecraft:redstone"},
+        f"{NS}:advanced_magnet_upgrade",
+    )
     for cook in ("smelting", "smoking", "blasting"):
         shaped(
             f"auto_{cook}_upgrade",
@@ -401,16 +407,34 @@ def build_recipes() -> None:
             {"R": "minecraft:redstone", "D": "minecraft:diamond_block", "H": "minecraft:hopper", "G": "minecraft:gold_ingot", "B": f"{NS}:{cook}_upgrade"},
             f"{NS}:auto_{cook}_upgrade",
         )
+    shaped("blasting_upgrade_from_smelting_upgrade", ["III", "ISI", "TTT"], {"I": "minecraft:iron_ingot", "S": f"{NS}:smelting_upgrade", "T": "minecraft:smooth_stone"}, f"{NS}:blasting_upgrade")
+    shaped("smoking_upgrade_from_smelting_upgrade", [" L ", "LSL", " L "], {"L": "#minecraft:logs", "S": f"{NS}:smelting_upgrade"}, f"{NS}:smoking_upgrade")
+    shaped("auto_blasting_upgrade_from_auto_smelting_upgrade", ["III", "ISI", "TTT"], {"I": "minecraft:iron_ingot", "S": f"{NS}:auto_smelting_upgrade", "T": "minecraft:smooth_stone"}, f"{NS}:auto_blasting_upgrade")
+    shaped("auto_smoking_upgrade_from_auto_smelting_upgrade", [" L ", "LSL", " L "], {"L": "#minecraft:logs", "S": f"{NS}:auto_smelting_upgrade"}, f"{NS}:auto_smoking_upgrade")
 
-    # Stack upgrades & downgrades
+    # Stack upgrades, downgrades & conversions
     shaped("stack_upgrade_starter_tier", ["CCC", "CBC", "CCC"], {"C": "minecraft:copper_block", "B": base}, f"{NS}:stack_upgrade_starter_tier")
     shaped("stack_upgrade_tier_1", ["III", "IBI", "III"], {"I": "minecraft:iron_block", "B": base}, f"{NS}:stack_upgrade_tier_1")
+    shaped("stack_upgrade_tier_1_from_starter", [" I ", "ISI", " I "], {"I": "minecraft:iron_block", "S": f"{NS}:stack_upgrade_starter_tier"}, f"{NS}:stack_upgrade_tier_1")
     shaped("stack_upgrade_tier_2", ["GGG", "GBG", "GGG"], {"G": "minecraft:gold_block", "B": f"{NS}:stack_upgrade_tier_1"}, f"{NS}:stack_upgrade_tier_2")
     shaped("stack_upgrade_tier_3", ["DDD", "DBD", "DDD"], {"D": "minecraft:diamond_block", "B": f"{NS}:stack_upgrade_tier_2"}, f"{NS}:stack_upgrade_tier_3")
     shaped("stack_upgrade_tier_4", ["NNN", "NBN", "NNN"], {"N": "minecraft:netherite_block", "B": f"{NS}:stack_upgrade_tier_3"}, f"{NS}:stack_upgrade_tier_4")
+    shaped("stack_upgrade_omega_tier", ["SSS", "SSS", "SSS"], {"S": f"{NS}:stack_upgrade_tier_4"}, f"{NS}:stack_upgrade_omega_tier")
     shaped("stack_downgrade_tier_1", ["FFF", "FBF", "FFF"], {"F": "minecraft:flint", "B": base}, f"{NS}:stack_downgrade_tier_1")
     shaped("stack_downgrade_tier_2", ["FFF", "FBF", "FFF"], {"F": "minecraft:flint", "B": f"{NS}:stack_downgrade_tier_1"}, f"{NS}:stack_downgrade_tier_2")
     shaped("stack_downgrade_tier_3", ["FFF", "FBF", "FFF"], {"F": "minecraft:flint", "B": f"{NS}:stack_downgrade_tier_2"}, f"{NS}:stack_downgrade_tier_3")
+
+    # 10 stack upgrade conversion recipes (matching upstream jar)
+    shaped("stack_upgrade_starter_tier_to_tier_1_conversion", [" I ", "ILI", " I "], {"I": "minecraft:iron_block", "L": "minecraft:leather"}, f"{NS}:stack_upgrade_starter_tier_to_tier_1_conversion")
+    shaped("stack_upgrade_starter_tier_to_tier_2_conversion", ["GGG", "GSG", "GGG"], {"G": "minecraft:gold_block", "S": f"{NS}:stack_upgrade_starter_tier_to_tier_1_conversion"}, f"{NS}:stack_upgrade_starter_tier_to_tier_2_conversion")
+    shaped("stack_upgrade_starter_tier_to_tier_3_conversion", ["DDD", "DSD", "DDD"], {"D": "minecraft:diamond_block", "S": f"{NS}:stack_upgrade_starter_tier_to_tier_2_conversion"}, f"{NS}:stack_upgrade_starter_tier_to_tier_3_conversion")
+    shaped("stack_upgrade_starter_tier_to_tier_4_conversion", ["NNN", "NSN", "NNN"], {"N": "minecraft:netherite_block", "S": f"{NS}:stack_upgrade_starter_tier_to_tier_3_conversion"}, f"{NS}:stack_upgrade_starter_tier_to_tier_4_conversion")
+    shaped("stack_upgrade_tier_1_to_tier_2_conversion", ["GGG", "GLG", "GGG"], {"G": "minecraft:gold_block", "L": "minecraft:leather"}, f"{NS}:stack_upgrade_tier_1_to_tier_2_conversion")
+    shaped("stack_upgrade_tier_1_to_tier_3_conversion", ["DDD", "DSD", "DDD"], {"D": "minecraft:diamond_block", "S": f"{NS}:stack_upgrade_tier_1_to_tier_2_conversion"}, f"{NS}:stack_upgrade_tier_1_to_tier_3_conversion")
+    shaped("stack_upgrade_tier_1_to_tier_4_conversion", ["NNN", "NSN", "NNN"], {"N": "minecraft:netherite_block", "S": f"{NS}:stack_upgrade_tier_1_to_tier_3_conversion"}, f"{NS}:stack_upgrade_tier_1_to_tier_4_conversion")
+    shaped("stack_upgrade_tier_2_to_tier_3_conversion", ["DDD", "DLD", "DDD"], {"D": "minecraft:diamond_block", "L": "minecraft:leather"}, f"{NS}:stack_upgrade_tier_2_to_tier_3_conversion")
+    shaped("stack_upgrade_tier_2_to_tier_4_conversion", ["NNN", "NSN", "NNN"], {"N": "minecraft:netherite_block", "S": f"{NS}:stack_upgrade_tier_2_to_tier_3_conversion"}, f"{NS}:stack_upgrade_tier_2_to_tier_4_conversion")
+    shaped("stack_upgrade_tier_3_to_tier_4_conversion", ["NNN", "NLN", "NNN"], {"N": "minecraft:netherite_block", "L": "minecraft:leather"}, f"{NS}:stack_upgrade_tier_3_to_tier_4_conversion")
 
 
 def main() -> None:
@@ -449,7 +473,7 @@ def main() -> None:
                     {
                         "rolls": 1,
                         "entries": [{"type": "minecraft:item", "name": full_id}],
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
+                        "condition": {"type": "minecraft:survives_explosion"},
                     }
                 ],
             },
@@ -504,7 +528,19 @@ def main() -> None:
         },
     )
 
-    # 5. Clean-room lang & recipes
+    # 5. Block/item texture atlas declarations (MC 26.4.1)
+    atlas_sources = []
+    for path, *_ in BACKPACKS:
+        for face in ("front", "side", "top"):
+            atlas_sources.append({"type": "minecraft:single", "resource": f"{NS}:block/{path}_{face}"})
+    for path, *_ in UPGRADES:
+        atlas_sources.append({"type": "minecraft:single", "resource": f"{NS}:item/{path}"})
+    write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": atlas_sources},
+    )
+
+    # 6. Clean-room lang & recipes
     write_json(MOD_DIR / "assets" / NS / "lang" / "en_us.json", lang)
     build_recipes()
 

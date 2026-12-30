@@ -1,14 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "SRS",
-    "RTR",
-    "SRS"
+    " R ",
+    "RCR",
+    " R "
   ],
   "key": {
-    "S": "minecraft:stone",
-    "R": "minecraft:redstone",
-    "T": "minecraft:redstone_torch"
+    "C": "minecraft:chiseled_stone_bricks",
+    "R": "minecraft:redstone"
   },
   "result": {
     "id": "utilitarian:redstone_clock",

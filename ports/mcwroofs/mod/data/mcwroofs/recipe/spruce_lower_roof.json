@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "lower",
+  "pattern": [
+    " WW",
+    "WWS"
+  ],
+  "key": {
+    "W": "minecraft:spruce_log",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwroofs:spruce_lower_roof"
+  }
+}

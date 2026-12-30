@@ -114,14 +114,15 @@ mod tests {
         // Default is 0
         assert_eq!(store.resolve_crafting_choice(Some(7), Some(&crafter), "G2;x", &recipes), 0);
 
-        // Crafter persistent choice overrides default
+        // Player grid choice applies when no crafter overrides it
+        store.set_player_choice(7, "G2;x", "mod_b:gear");
+        assert_eq!(store.resolve_crafting_choice(Some(7), None, "G2;x", &recipes), 1);
+
+        // Crafter persistent choice overrides player's personal crafting-table choice
         store.set_block_choice(crafter.clone(), "mod_c:gear");
         assert!(store.block_choices_dirty);
         assert_eq!(store.resolve_crafting_choice(None, Some(&crafter), "G2;x", &recipes), 2);
-
-        // Player grid choice overrides crafter
-        store.set_player_choice(7, "G2;x", "mod_b:gear");
-        assert_eq!(store.resolve_crafting_choice(Some(7), Some(&crafter), "G2;x", &recipes), 1);
+        assert_eq!(store.resolve_crafting_choice(Some(7), Some(&crafter), "G2;x", &recipes), 2);
 
         // Unknown recipe falls back cleanly
         assert_eq!(
@@ -256,5 +257,125 @@ mod tests {
         let bytes = hl.encode().unwrap();
         assert_eq!(HighlightPayload::decode(&bytes).unwrap(), hl);
         assert!(HighlightPayload::decode(&[0, 0]).is_err());
+
+        // Reject empty signature in SelectPlayerPayload
+        let bad_sp = SelectPlayerPayload {
+            recipe_id: "mod_a:oak_planks".into(),
+            signature: "".into(),
+        };
+        assert!(SelectPlayerPayload::decode(&bad_sp.encode().unwrap()).is_err());
+
+        // Reject invalid recipe id / trailing bytes in SelectBlockPayload
+        let bad_sb = SelectBlockPayload {
+            dimension: "minecraft:overworld".into(),
+            pos: [0, 64, 0],
+            recipe_id: "Bad:Id".into(),
+        };
+        assert!(SelectBlockPayload::decode(&bad_sb.encode().unwrap()).is_err());
+        let mut sb_trailing = sb.encode().unwrap();
+        sb_trailing.push(0xFF);
+        assert!(SelectBlockPayload::decode(&sb_trailing).is_err());
+    }
+
+    #[test]
+    fn smithing_signature_distinguishes_components_and_empty_slots() {
+        let tmpl = StackKey::simple("minecraft:netherite_upgrade_smithing_template", 1);
+        let plain_base = StackKey::simple("minecraft:diamond_sword", 1);
+        let ench_base = StackKey::new("minecraft:diamond_sword", 1, "dmg=3;cmp={sharpness:5}");
+        let add = StackKey::simple("minecraft:netherite_ingot", 1);
+
+        let s1 = smithing_signature(Some(&tmpl), Some(&plain_base), Some(&add));
+        let s2 = smithing_signature(Some(&tmpl), Some(&ench_base), Some(&add));
+        let s3 = smithing_signature(None, Some(&plain_base), Some(&add));
+        assert_eq!(s1, "S;minecraft:netherite_upgrade_smithing_template|minecraft:diamond_sword|minecraft:netherite_ingot");
+        assert_ne!(s1, s2);
+        assert_ne!(s1, s3);
+    }
+
+    #[test]
+    fn recipe_set_signature_is_order_independent_and_deduplicated() {
+        let a = recipe_set_signature(&["mod_b:x".into(), "mod_a:x".into(), "mod_b:x".into()]);
+        let b = recipe_set_signature(&["mod_a:x".into(), "mod_b:x".into()]);
+        assert_eq!(a, b);
+        assert_eq!(a, "R;mod_a:x,mod_b:x");
+    }
+
+    #[test]
+    fn conflict_scanner_covers_blasting_smoking_shapeless_vs_shaped_and_empty() {
+        let raw_gold = IngredientSpec::of(["minecraft:raw_gold"]);
+        let beef = IngredientSpec::of(["minecraft:beef"]);
+        let plank = IngredientSpec::of(["minecraft:oak_planks"]);
+        let empty = IngredientSpec::empty();
+
+        let recipes = vec![
+            RecipeSpec::shapeless("a:blast", RecipeCategory::Blasting, vec![raw_gold.clone()]),
+            RecipeSpec::shapeless("b:blast", RecipeCategory::Blasting, vec![raw_gold]),
+            RecipeSpec::shapeless("a:smoke", RecipeCategory::Smoking, vec![beef.clone()]),
+            RecipeSpec::shapeless("b:smoke", RecipeCategory::Smoking, vec![beef]),
+            // Shaped + shapeless with same ingredient count and overlapping items conflict upstream
+            RecipeSpec::shaped("a:shaped_plank", 1, 2, vec![plank.clone(), plank.clone()]),
+            RecipeSpec::shapeless("b:shapeless_plank", RecipeCategory::Crafting, vec![plank, empty.clone()]),
+            // Empty matches empty only
+            RecipeSpec::shapeless("c:empty_a", RecipeCategory::Crafting, vec![empty.clone()]),
+            RecipeSpec::shapeless("c:empty_b", RecipeCategory::Crafting, vec![empty]),
+        ];
+        let report = scan_all_conflicts(&recipes);
+        assert_eq!(report.total_conflicts(), 3);
+        let blasting = report.categories.iter().find(|c| c.category == RecipeCategory::Blasting).unwrap();
+        assert_eq!(blasting.groups.len(), 1);
+        let smoking = report.categories.iter().find(|c| c.category == RecipeCategory::Smoking).unwrap();
+        assert_eq!(smoking.groups.len(), 1);
+        let crafting = report.categories.iter().find(|c| c.category == RecipeCategory::Crafting).unwrap();
+        assert_eq!(crafting.groups.len(), 1);
+    }
+
+    #[test]
+    fn block_choices_tsv_handles_comments_blanks_and_negative_coords() {
+        let input = b"# comment\n\nminecraft:the_end\t-100\t0\t250\tmod_x:alloy/ingot\nbad\tline\nBAD:ID\t0\t0\t0\tmod:a\n";
+        let mut store = SelectionStore::new();
+        let loaded = store.decode_block_choices(input);
+        assert_eq!(loaded, 1);
+        assert_eq!(
+            store.get_block_choice(&BlockKey::new("minecraft:the_end", [-100, 0, 250])),
+            Some("mod_x:alloy/ingot")
+        );
+    }
+
+    #[test]
+    fn menu_kind_covers_all_supported_menus_and_recipe_types() {
+        let cases = [
+            ("inventory", None, Some(MenuKind::Inventory), false, "minecraft:crafting"),
+            ("inventory", Some("minecraft:crafting"), Some(MenuKind::CraftingTable), false, "minecraft:crafting"),
+            ("inventory", Some("minecraft:crafter_3x3"), Some(MenuKind::Crafter), true, "minecraft:crafting"),
+            ("inventory", Some("minecraft:furnace"), Some(MenuKind::Furnace), true, "minecraft:smelting"),
+            ("inventory", Some("minecraft:blast_furnace"), Some(MenuKind::BlastFurnace), true, "minecraft:blasting"),
+            ("inventory", Some("minecraft:smoker"), Some(MenuKind::Smoker), true, "minecraft:smoking"),
+            ("inventory", Some("minecraft:smithing"), Some(MenuKind::Smithing), false, "minecraft:smithing"),
+        ];
+        for (screen, menu, expected, persistent, rtype) in cases {
+            let k = MenuKind::from_screen(screen, menu);
+            assert_eq!(k, expected);
+            let k = k.unwrap();
+            assert_eq!(k.is_persistent(), persistent);
+            assert_eq!(k.recipe_type(), rtype);
+        }
+        assert_eq!(MenuKind::from_screen("inventory", Some("minecraft:anvil")), None);
+        assert_eq!(MenuKind::Crafter.block_id(), Some("minecraft:crafter"));
+        assert_eq!(MenuKind::Smithing.block_id(), None);
+    }
+
+    #[test]
+    fn widget_layout_right_edge_clamping_and_sync_bounds() {
+        let layout = WidgetLayout::compute(390.0, 40.0, 5, 427.0);
+        let last = layout.output_rects.last().unwrap();
+        assert!(last[0] + last[2] <= 427.0 - 2.0 + 0.01);
+        assert_eq!(layout.hit_output(-10.0, -10.0), None);
+
+        // Invalid selected flag rejected
+        let mut bad_flag = vec![0u8, 0u8, 2u8, 0u8, 0u8];
+        assert!(SyncRecipesPayload::decode(&bad_flag).is_err());
+        bad_flag[2] = 0;
+        bad_flag.push(0x99);
+        assert!(SyncRecipesPayload::decode(&bad_flag).is_err());
     }
 }

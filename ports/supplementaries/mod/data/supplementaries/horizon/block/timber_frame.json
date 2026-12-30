@@ -7,5 +7,17 @@
     "sounds": "minecraft:oak_planks",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "has_block": {
+      "type": "enum",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  },
+  "default_state": {
+    "has_block": "false"
   }
 }

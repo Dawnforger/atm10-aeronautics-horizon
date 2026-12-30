@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/nickel"
-  },
+  "ingredient": "#c:ores/nickel",
   "result": {
     "id": "alltheores:nickel_ingot",
     "count": 1

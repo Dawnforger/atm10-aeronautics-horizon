@@ -222,6 +222,15 @@ const COMMANDS: [&str; 8] = [
 
 const CONVERT_COMMAND: &str = "camol convert";
 
+/// Extract a normalized block resource ID argument accepting both `Id` and `String` values.
+fn block_arg(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name)? {
+        CommandArgumentValue::Id(id) => rules::normalize_id(&id.to_string()),
+        CommandArgumentValue::String(s) => rules::normalize_id(s),
+        _ => None,
+    }
+}
+
 fn run_command(
     state: &State,
     host: &mut dyn ServerHost,
@@ -232,14 +241,25 @@ fn run_command(
     if words.first() != Some(&"camol") {
         return None;
     }
-    state.ensure_loaded(host);
-    // Warm registry cache on command invocation.
-    let _ = game::names(&*host);
     let dim_owned = command
         .dimension
         .id(&*host)
         .unwrap_or_else(|| host.dimension().to_string());
-    let dim = dim_owned.as_str();
+    run_command_in_dim(state, host, source, command, &dim_owned)
+}
+
+fn run_command_in_dim(
+    state: &State,
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    command: &CommandInvocation,
+    dim: &str,
+) -> Option<String> {
+    let words: Vec<&str> = command.literals.iter().map(String::as_str).collect();
+    if words.first() != Some(&"camol") {
+        return None;
+    }
+    state.ensure_loaded(host);
 
     let msg = match words.as_slice() {
         ["camol", "info"] => {
@@ -277,10 +297,9 @@ fn run_command(
             let Some(camo_type) = CamoType::parse_strict(mode_s) else {
                 return Some(format!("Unknown camo mode '{mode_s}'. Use 'normal' or 'solid'."));
             };
-            let Some(CommandArgumentValue::Id(block_id)) = command.argument("block") else {
+            let Some(block_str) = block_arg(command, "block") else {
                 return Some("Usage: /camol set <pos> <normal|solid> <block>".into());
             };
-            let block_str = block_id.to_string();
             let chunk = rules::chunk_coords(*pos);
             let entries = {
                 let mut store = lock(&state.server_store);
@@ -318,7 +337,10 @@ fn run_command(
         }
         ["camol", "clear_all"] => {
             let removed = lock(&state.server_store).clear_dimension(dim);
-            state.persist_if_dirty(&*host);
+            if removed > 0 {
+                game::broadcast_clear(host, "clear_all");
+                state.persist_if_dirty(&*host);
+            }
             format!("Cleared {removed} camo entries in {dim}")
         }
         ["camol", "give"] => {
@@ -331,10 +353,7 @@ fn run_command(
             let Some(camo_type) = CamoType::parse_strict(mode_s) else {
                 return Some(format!("Unknown camo mode '{mode_s}'. Use 'normal' or 'solid'."));
             };
-            let block_opt = match command.argument("block") {
-                Some(CommandArgumentValue::Id(id)) => Some(id.to_string()),
-                _ => None,
-            };
+            let block_opt = block_arg(command, "block");
             let Some(stack) = game::make_camo_stack(&*host, camo_type, block_opt.as_deref(), 1)
             else {
                 return Some("Failed to construct camo item.".into());
@@ -349,10 +368,9 @@ fn run_command(
             let CommandSource::Player { player, .. } = source else {
                 return Some("This subcommand must be run by a player.".into());
             };
-            let Some(CommandArgumentValue::Id(block_id)) = command.argument("block") else {
+            let Some(block_str) = block_arg(command, "block") else {
                 return Some("Usage: /camol tune <block>".into());
             };
-            let block_str = block_id.to_string();
             let Some(living) = host.living(player.entity()) else {
                 return Some("Unable to access player inventory.".into());
             };
@@ -463,6 +481,7 @@ impl Hooks for Camol {
         host: &mut dyn ClientHost,
         event: &mut BuildCreativeModeTabContentsEvent<'_>,
     ) {
+        game::warm_caches(&*host);
         if event.tab == "minecraft:functional_blocks" {
             for id in [CAMO_ITEM, SOLID_CAMO_ITEM] {
                 if let Some(key) = game::item_key(&*host, id)
@@ -519,6 +538,7 @@ impl Hooks for Camol {
         host: &mut dyn ClientHost,
         _event: &mut ClientTickPostEvent,
     ) {
+        game::warm_caches(&*host);
         let Some(player) = host.local_player() else {
             self.state.client.set_transparent(false);
             return;
@@ -539,7 +559,7 @@ impl Hooks for Camol {
     }
 
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
-        let _ = game::names(&*host);
+        game::warm_caches(&*host);
         self.state.ensure_loaded(host);
     }
 
@@ -571,6 +591,7 @@ impl Hooks for Camol {
         host: &mut dyn ServerHost,
         event: &mut RunModCommandEvent<'_>,
     ) -> Flow {
+        game::warm_caches(&*host);
         match run_command(&self.state, host, event.source, event.command) {
             None => Flow::Continue,
             Some(line) => {
@@ -828,5 +849,160 @@ mod tests {
             let cmd = Command::new(usage);
             assert_eq!(cmd.usage, usage);
         }
+    }
+
+    #[test]
+    fn commands_execute_on_fake_host_with_string_and_id_args() {
+        let camol = Camol::default();
+        let entries = vec![ModEntry::new("camol", Box::new(Camol::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let invoke = |literals: Vec<&str>, args: Vec<(&str, CommandArgumentValue)>| {
+                CommandInvocation::new(
+                    literals.into_iter().map(String::from).collect(),
+                    args.into_iter()
+                        .map(|(k, v)| CommandArgument::new(k.to_string(), v))
+                        .collect(),
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                )
+            };
+
+            // /camol info starts empty
+            let info = run_command_in_dim(
+                &camol.state,
+                &mut host,
+                &source,
+                &invoke(vec!["camol", "info"], vec![]),
+                rules::OVERWORLD,
+            );
+            assert!(info.as_deref().is_some_and(|s| s.contains("active=0")));
+
+            // /camol set accepts CommandArgumentValue::String and normalizes un-namespaced IDs
+            let set_cmd = invoke(
+                vec!["camol", "set"],
+                vec![
+                    ("pos", CommandArgumentValue::BlockPos([2, 100, 3])),
+                    ("mode", CommandArgumentValue::String("solid".into())),
+                    ("block", CommandArgumentValue::String("stone".into())),
+                ],
+            );
+            let set_out = run_command_in_dim(&camol.state, &mut host, &source, &set_cmd, rules::OVERWORLD).unwrap();
+            assert_eq!(set_out, "Set solid camo at [2, 100, 3] -> minecraft:stone");
+
+            // /camol set also accepts CommandArgumentValue::Id
+            let set_id_cmd = invoke(
+                vec!["camol", "set"],
+                vec![
+                    ("pos", CommandArgumentValue::BlockPos([3, 100, 3])),
+                    ("mode", CommandArgumentValue::String("normal".into())),
+                    (
+                        "block",
+                        CommandArgumentValue::Id(Identifier::parse("minecraft:gold_block").unwrap()),
+                    ),
+                ],
+            );
+            let set_id_out = run_command_in_dim(&camol.state, &mut host, &source, &set_id_cmd, rules::OVERWORLD).unwrap();
+            assert_eq!(
+                set_id_out,
+                "Set normal camo at [3, 100, 3] -> minecraft:gold_block"
+            );
+
+            // Invalid mode is rejected
+            let bad_mode = invoke(
+                vec!["camol", "set"],
+                vec![
+                    ("pos", CommandArgumentValue::BlockPos([4, 100, 3])),
+                    ("mode", CommandArgumentValue::String("liquid".into())),
+                    ("block", CommandArgumentValue::String("stone".into())),
+                ],
+            );
+            assert!(
+                run_command_in_dim(&camol.state, &mut host, &source, &bad_mode, rules::OVERWORLD)
+                    .unwrap()
+                    .contains("Unknown camo mode")
+            );
+
+            // /camol get returns stored entry
+            let get_out = run_command_in_dim(
+                &camol.state,
+                &mut host,
+                &source,
+                &invoke(
+                    vec!["camol", "get"],
+                    vec![("pos", CommandArgumentValue::BlockPos([2, 100, 3]))],
+                ),
+                rules::OVERWORLD,
+            )
+            .unwrap();
+            assert!(get_out.contains("solid -> minecraft:stone"));
+
+            // /camol clear removes single entry
+            let clear_out = run_command_in_dim(
+                &camol.state,
+                &mut host,
+                &source,
+                &invoke(
+                    vec!["camol", "clear"],
+                    vec![("pos", CommandArgumentValue::BlockPos([2, 100, 3]))],
+                ),
+                rules::OVERWORLD,
+            )
+            .unwrap();
+            assert_eq!(clear_out, "Cleared camo at [2, 100, 3]");
+
+            // /camol clear_all removes remaining entries and safely broadcasts clear
+            let clear_all_out = run_command_in_dim(
+                &camol.state,
+                &mut host,
+                &source,
+                &invoke(vec!["camol", "clear_all"], vec![]),
+                rules::OVERWORLD,
+            )
+            .unwrap();
+            assert!(clear_all_out.contains("Cleared 1 camo entries"));
+            assert_eq!(lock(&camol.state.server_store).total_count(), 0);
+        });
+    }
+
+    #[test]
+    fn component_and_block_arg_edge_cases() {
+        use crate::game::CamoBlockComponent;
+        let comp = CamoBlockComponent;
+        assert_eq!(comp.decode(&Tag::Int(42)), None);
+        assert_eq!(comp.decode(&Tag::String("".into())), None);
+        assert_eq!(
+            comp.decode(&Tag::String("OAK_PLANKS".into())),
+            Some("minecraft:oak_planks".to_string())
+        );
+
+        let inv_str = CommandInvocation::new(
+            vec!["camol".into(), "tune".into()],
+            vec![CommandArgument::new(
+                "block".into(),
+                CommandArgumentValue::String("oak_planks".into()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(block_arg(&inv_str, "block").as_deref(), Some("minecraft:oak_planks"));
+
+        let inv_id = CommandInvocation::new(
+            vec!["camol".into(), "tune".into()],
+            vec![CommandArgument::new(
+                "block".into(),
+                CommandArgumentValue::Id(Identifier::parse("camol:camo_configurator").unwrap()),
+            )],
+            DimensionKey::OVERWORLD,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(
+            block_arg(&inv_id, "block").as_deref(),
+            Some("camol:camo_configurator")
+        );
     }
 }

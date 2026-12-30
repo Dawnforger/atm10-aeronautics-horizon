@@ -1,6 +1,6 @@
 {
   "mod_id": "ars_additions",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-60a6759e6a3a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,17 +8,17 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":15,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Ars Additions OK | tick=18 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Ars Additions OK' matched=True seen=['Ars Additions OK | tick=18 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0', 'Ars Additions OK | tick=18 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+      "detail": "needle='Ars Additions OK' matched=True seen=['Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
     },
     {
       "step": "2:command",
@@ -38,35 +38,350 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Emberward' matched=True seen=['Gave 1 [Charm of Emberward] to Player93151', 'Active charms: Emberward', 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=18 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+      "detail": "needle='Emberward' matched=True seen=['Gave 1 [Charm of Emberward] to Player93151', 'Active charms: Emberward', 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Added 2500 source (balance: 2500/10000)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Jar of Miner's Wisdom] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:assert_inventory",
       "ok": true,
-      "detail": "needle='2500/10000' matched=True seen=['Added 2500 source (balance: 2500/10000)', 'Added 2500 source (balance: 2500/10000)', 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=18 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+      "detail": "ars_additions:xp_jar count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Handy Haversack] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_block",
+      "step": "9:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"ars_additions:ender_source_jar\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"ars_additions:ender_source_jar\"}"
+      "detail": "ars_additions:handy_haversack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
     },
     {
       "step": "10:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Wayfinder] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:wayfinder count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added 5000 source (balance: 5000/10000)\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='5000/10000' matched=True seen=['Gave 1 [Handy Haversack] to Player93151', \"Gave 1 [Jar of Miner's Wisdom] to Player93151\", 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Took 1000 source (balance: 4000/10000)\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='4000/10000' matched=True seen=['Gave 1 [Handy Haversack] to Player93151', \"Gave 1 [Jar of Miner's Wisdom] to Player93151\", 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Source: 4000/10000\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='4000/10000' matched=True seen=['Gave 1 [Handy Haversack] to Player93151', \"Gave 1 [Jar of Miner's Wisdom] to Player93151\", 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No Warp Nexuses registered.\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='No Warp Nexuses' matched=True seen=['Gave 1 [Handy Haversack] to Player93151', \"Gave 1 [Jar of Miner's Wisdom] to Player93151\", 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
       "detail": "{\"chat\":[\"No active chunk-loading rituals.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='No active chunk-loading rituals.' matched=True seen=['Gave 1 [Handy Haversack] to Player93151', \"Gave 1 [Jar of Miner's Wisdom] to Player93151\", 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No active chunk-loading rituals.\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='No active chunk-loading rituals.' matched=True seen=['Gave 1 [Handy Haversack] to Player93151', \"Gave 1 [Jar of Miner's Wisdom] to Player93151\", 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"set_loot_tables scanned 4 block(s) from [0, 100, 0] to [1, 100, 1] for minecraft:chests/simple_dungeon (block-entity LootTable NBT write gap documented).\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:chests/simple_dungeon' matched=True seen=['Gave 1 [Handy Haversack] to Player93151', \"Gave 1 [Jar of Miner's Wisdom] to Player93151\", 'Active charms: Emberward', 'Gave 1 [Charm of Emberward] to Player93151', 'Ars Additions OK | tick=12 | ender_source=0/10000 | nexuses=0 | chunks=0 | spawners=0']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:ender_source_jar\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"ars_additions:ender_source_jar[fill=6]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Ender Source Jar] from loot table ars_additions:blocks/ender_source_jar\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:ender_source_jar count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:warp_nexus\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"ars_additions:warp_nexus\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Warp Nexus] from loot table ars_additions:blocks/warp_nexus\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:warp_nexus count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:enchanting_wixie_cauldron\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"ars_additions:enchanting_wixie_cauldron\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Wixie's Enchanting Apparatus] from loot table ars_additions:blocks/enchanting_wixie_cauldron\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:enchanting_wixie_cauldron count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:source_spawner\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"ars_additions:source_spawner\"}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Source Spawner] from loot table ars_additions:blocks/source_spawner\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:source_spawner count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:cracked_sourcestone\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"ars_additions:cracked_sourcestone\"}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Cracked Sourcestone] from loot table ars_additions:blocks/cracked_sourcestone\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:cracked_sourcestone count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:golden_chain\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"ars_additions:golden_chain[axis=y,waterlogged=false]\"}"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Golden Chain] from loot table ars_additions:blocks/golden_chain\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:golden_chain count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:magelight_lantern\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"ars_additions:magelight_lantern[hanging=false,waterlogged=false]\"}"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Magelight Lantern] from loot table ars_additions:blocks/magelight_lantern\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:magelight_lantern count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "55:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:sourcestone_wall\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"ars_additions:sourcestone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]\"}"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Sourcestone Wall] from loot table ars_additions:blocks/sourcestone_wall\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:sourcestone_wall count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "59:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:sourcestone_button\",\"loaded\":true,\"pos\":[16,100,0],\"state\":\"ars_additions:sourcestone_button[face=wall,facing=north,powered=false]\"}"
+    },
+    {
+      "step": "60:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Sourcestone Button] from loot table ars_additions:blocks/sourcestone_button\"],\"ok\":true}"
+    },
+    {
+      "step": "61:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:sourcestone_button count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "62:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "63:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:sourcestone_trapdoor\",\"loaded\":true,\"pos\":[18,100,0],\"state\":\"ars_additions:sourcestone_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]\"}"
+    },
+    {
+      "step": "64:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Sourcestone Trapdoor] from loot table ars_additions:blocks/sourcestone_trapdoor\"],\"ok\":true}"
+    },
+    {
+      "step": "65:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:sourcestone_trapdoor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "66:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 20, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "67:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:sourcestone_door\",\"loaded\":true,\"pos\":[20,100,0],\"state\":\"ars_additions:sourcestone_door[facing=north,half=lower,hinge=left,open=false,powered=false]\"}"
+    },
+    {
+      "step": "68:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Sourcestone Door] from loot table ars_additions:blocks/sourcestone_door\"],\"ok\":true}"
+    },
+    {
+      "step": "69:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:sourcestone_door count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
+    },
+    {
+      "step": "70:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 22, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "71:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ars_additions:magebloom_carpet\",\"loaded\":true,\"pos\":[22,100,0],\"state\":\"ars_additions:magebloom_carpet\"}"
+    },
+    {
+      "step": "72:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Magebloom Carpet] from loot table ars_additions:blocks/magebloom_carpet\"],\"ok\":true}"
+    },
+    {
+      "step": "73:assert_inventory",
+      "ok": true,
+      "detail": "ars_additions:magebloom_carpet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ars_ad"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 7.34
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/68a915496deef1ff\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4849 images in 4656 places (193 repeats share one)\nHorizon: block models incomplete (assets/ars_elemental/models/block/spell_mirror.json); using the missing model\nHorizon: missing block model ars_elemental:block/spell_mirror: assets/ars_elemental/models/block/spell_mirror.json\nHorizon: missing block model ars_elemental:block/mermaid_rock: assets/ars_elemental/models/block/mermaid_rock.json\nHorizon: missing block model ars_elemental:block/homing_prism: assets/ars_elemental/models/block/homing_prism.json\nHorizon: missing block model ars_elemental:block/everfull_urn: assets/ars_elemental/models/block/everfull_urn.json\nHorizon: missing block model ars_elemental:block/arc_prism: assets/ars_elemental/models/block/arc_prism.json\nHorizon: missing block model apotheosis:block/gem_cutting_table: assets/apotheosis/models/block/gem_cutting_table.json\nHorizon: using the missing texture for apotheosis:blocks/ender_gem_case: assets/apotheosis/textures/blocks/ender_gem_case.png\nHorizon: using the missing texture for apotheosis:blocks/basic_gem_case: assets/apotheosis/textures/blocks/basic_gem_case.png\nHorizon: using the missing texture for ars_elemental:block/spell_prism_base: assets/ars_elemental/textures/block/spell_prism_base.png\nHorizon: block sprites: 1362 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.59s\nload items: 0.74s\nHorizon: resources loaded in 0.8s; 39664 block states, 1930 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ars_additions-153952-51484.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nars_elemental:source_vines has no block survival rule: unknown growing plant family\nars_elemental:source_vines_plant has no block survival rule: unknown growing plant family\nHorizon: worldgen data loaded in 325.089213ms\nHorizon: live features ready in 387.415648ms\nHorizon: network recipes key: mods=9ff745 features=974336 packs=a92b28 resources=018eb7 defaults=bf5824 recipes=24e248\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=f0a480 features=625ad7 packs=ed23f7 resources=ad1076 defaults=67cc37 recipes=1b9c7e\nHorizon: the network recipes are built (179 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 15.22
 }

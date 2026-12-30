@@ -3,18 +3,18 @@
   "pkg_id": "ars_elemancy",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "9/9 logic unit tests, 7/7 FakeHost SDK tests, cargo-horizon-mod build+check PASS (portable, jar SHA-512 verified, 0 assets/0 compat ns in .hmod)",
+  "status": "approved",
+  "declared_blocks": 0,
+  "parity_pct": 68,
+  "tests_summary": "10/10 logic unit tests, 10/10 FakeHost SDK tests (0 warnings), texture_audit 100% ok=True (blk=0/0 itm=105/105 arr=0), cargo-horizon-mod build+check PASS (portable, 107,816 B / 229 entries, SHA-256 f2dc79bf3879e5fcfeb6c83d77322b676d0c9531fbb2336cab65383a3a2f5dcc, jar SHA-512 verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_elemancy.hmod",
   "gaps": [
     "250 upstream recipes (7 ars_nouveau:imbuement, 27 ars_nouveau:enchanting_apparatus, 215 sauce:armor_upgrade, 1 ars_elemancy:armor_upgrade) depend on unported ars_nouveau/ars_elemental/sauce serializers and items.",
     "Curios slots (curios:an_focus, curios:bracelet) do not exist in Horizon 0342a42; foci/bangles use mainhand/offhand fallback and data/curios/ is intentionally omitted to avoid namespace collisions.",
     "Ars Nouveau spell casting integration (SchoolFocusMixin glyph amplify/discount, SPELL_DAMAGE_EFFECT, MANA_REGEN_EFFECT, SHOCKED_EFFECT) and Sauce summon_power attribute are absent; focus passive effects map to vanilla strength/regeneration/dolphins_grace and an internal per-player mana pool.",
-    "GeckoLib 3D animated armor/focus renderers (16 geo models, 1 animation) and ars_nouveau Patchouli guide page are not ported.",
-    "Biome-temperature-gated Fire bangle speed bonus (+0.035 when temp > 1.8) cannot read player biome temperature inside stateless Hooks::item_attribute_modifier (no host parameter).",
-    "1.21.1 jar supplies models/item/*.json via client-only [[jar]] rather than 26.4.1 items/*.json; clean-room item model dispatch pointers are deferred to avoid offline check errors against jar-only models.",
-    "Wave-level horizon-launcher native-build and live headless run pending orchestrator execution."
+    "GeckoLib 3D animated armor/focus renderers (16 geo models, 1 animation) and ars_nouveau Patchouli guide page are not ported; worn armor renders with diamond asset_id fallback.",
+    "Conditional bangle speed bonuses (Fire +0.035 when biome temp > 1.8, Water +0.035 when in water/rain) cannot query world state inside stateless Hooks::item_attribute_modifier (no host parameter); both are modeled in rules::bangle_modifiers_with_env and documented in tooltips.",
+    "Live wave_verify.py re-run pending verifier execution after #383 run-leases refresh."
   ]
 }

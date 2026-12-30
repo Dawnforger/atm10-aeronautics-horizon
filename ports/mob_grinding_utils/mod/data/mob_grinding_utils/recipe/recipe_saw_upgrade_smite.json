@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "GSG",
-    "SRS",
-    "GSG"
+    "GFG",
+    "FRF",
+    "GFG"
   ],
   "key": {
     "G": "#c:nuggets/gold",
-    "S": "minecraft:rotten_flesh",
+    "F": "minecraft:rotten_flesh",
     "R": "#c:dusts/redstone"
   },
   "result": {

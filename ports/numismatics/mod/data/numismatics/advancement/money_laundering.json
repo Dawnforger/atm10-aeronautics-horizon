@@ -2,7 +2,7 @@
   "parent": "numismatics:root",
   "criteria": {
     "0": {
-      "trigger": "numismatics:money_laundering_builtin"
+      "trigger": "minecraft:impossible"
     }
   },
   "display": {

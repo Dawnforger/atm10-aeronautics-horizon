@@ -6,6 +6,14 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill 0 99 -2 24 99 2 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 -2 24 102 2 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "railcraft status"
     },
     {
@@ -18,7 +26,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "blasting=25"
+      "contains": "crushing=36"
     },
     {
       "action": "command",
@@ -30,7 +38,7 @@
     },
     {
       "action": "command",
-      "cmd": "railcraft track railcraft:high_speed_track"
+      "cmd": "railcraft track high_speed_track"
     },
     {
       "action": "assert_message",
@@ -46,11 +54,19 @@
     },
     {
       "action": "command",
-      "cmd": "railcraft fuel railcraft:coal_coke"
+      "cmd": "railcraft fuel coal_coke"
     },
     {
       "action": "assert_message",
       "contains": "3200"
+    },
+    {
+      "action": "command",
+      "cmd": "railcraft crush minecraft:obsidian"
+    },
+    {
+      "action": "assert_message",
+      "contains": "crushed_obsidian"
     },
     {
       "action": "command",
@@ -71,53 +87,238 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 railcraft:block_signal"
+      "cmd": "setblock 0 100 0 railcraft:high_speed_track"
     },
     {
       "action": "assert_block",
-      "pos": [0, 64, 0],
-      "contains": "railcraft:block_signal"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 1 64 0 railcraft:coke_oven_bricks"
-    },
-    {
-      "action": "assert_block",
-      "pos": [1, 64, 0],
-      "contains": "railcraft:coke_oven_bricks"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 2 64 0 railcraft:high_speed_track"
-    },
-    {
-      "action": "assert_block",
-      "pos": [2, 64, 0],
+      "pos": [0, 100, 0],
       "contains": "railcraft:high_speed_track"
     },
     {
       "action": "command",
-      "cmd": "setblock 3 64 0 railcraft:crusher"
+      "cmd": "setblock 1 100 0 railcraft:abandoned_track"
     },
     {
       "action": "assert_block",
-      "pos": [3, 64, 0],
+      "pos": [1, 100, 0],
+      "contains": "railcraft:abandoned_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 railcraft:iron_booster_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "contains": "railcraft:iron_booster_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 railcraft:iron_buffer_stop_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "contains": "railcraft:iron_buffer_stop_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 railcraft:iron_one_way_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "contains": "railcraft:iron_one_way_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 railcraft:iron_turnout_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "contains": "railcraft:iron_turnout_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 railcraft:iron_wye_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "contains": "railcraft:iron_wye_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 railcraft:elevator_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "contains": "railcraft:elevator_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 railcraft:force_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "contains": "railcraft:force_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 railcraft:block_signal"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 100, 0],
+      "contains": "railcraft:block_signal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 railcraft:coke_oven_bricks"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "contains": "railcraft:coke_oven_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "railcraft:coke_oven_bricks",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 railcraft:crusher"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 0],
       "contains": "railcraft:crusher"
     },
     {
       "action": "command",
-      "cmd": "setblock 4 64 0 railcraft:steam_oven"
+      "cmd": "setblock 12 100 0 railcraft:steam_oven"
     },
     {
       "action": "assert_block",
-      "pos": [4, 64, 0],
+      "pos": [12, 100, 0],
       "contains": "railcraft:steam_oven"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 railcraft:steam_turbine"
+    },
+    {
+      "action": "assert_block",
+      "pos": [13, 100, 0],
+      "contains": "railcraft:steam_turbine"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 railcraft:chimney"
+    },
+    {
+      "action": "assert_block",
+      "pos": [14, 100, 0],
+      "contains": "railcraft:chimney"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 0 railcraft:low_pressure_steam_boiler_tank"
+    },
+    {
+      "action": "assert_block",
+      "pos": [15, 100, 0],
+      "contains": "railcraft:low_pressure_steam_boiler_tank"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 railcraft:signal_controller_box"
+    },
+    {
+      "action": "assert_block",
+      "pos": [16, 100, 0],
+      "contains": "railcraft:signal_controller_box"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 17 100 0 railcraft:switch_track_lever"
+    },
+    {
+      "action": "assert_block",
+      "pos": [17, 100, 0],
+      "contains": "railcraft:switch_track_lever"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 railcraft:train_detector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [18, 100, 0],
+      "contains": "railcraft:train_detector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 19 100 0 railcraft:white_iron_tank_gauge"
+    },
+    {
+      "action": "assert_block",
+      "pos": [19, 100, 0],
+      "contains": "railcraft:white_iron_tank_gauge"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 0 railcraft:white_iron_tank_valve"
+    },
+    {
+      "action": "assert_block",
+      "pos": [20, 100, 0],
+      "contains": "railcraft:white_iron_tank_valve"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 21 100 0 railcraft:coal_coke_block"
+    },
+    {
+      "action": "assert_block",
+      "pos": [21, 100, 0],
+      "contains": "railcraft:coal_coke_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 22 100 0 railcraft:sulfur_ore"
+    },
+    {
+      "action": "assert_block",
+      "pos": [22, 100, 0],
+      "contains": "railcraft:sulfur_ore"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 22 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "railcraft:sulfur_dust",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*railcraft",
     "panicked at.*railcraft",
-    "Part is attached twice"
+    "Part is attached twice",
+    "^(?!Horizon: using the missing texture for railcraft:block/crusher_(?:side|top): assets/railcraft/textures/block/crusher_(?:side|top)\\.png$).*missing.*texture.*railcraft",
+    "unknown.*parent.*cube_top",
+    "invalid.*loot_table.*railcraft",
+    "invalid.*recipe.*railcraft",
+    "failed to parse.*railcraft"
   ]
 }

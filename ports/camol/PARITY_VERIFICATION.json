@@ -1,0 +1,18 @@
+{
+  "port_id": "camol",
+  "verdict": "APPROVED",
+  "parity_pct": 84,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No per-BlockPos dynamic collision shape override in Horizon 0342a42 (MixinBlockState.getCollisionShape for solid_camo_item); vanilla_block_shapes is static per block type.",
+    "No per-BlockPos getAppearance / neighbor face culling hook (MixinBlock.shouldRenderCamoFace); visual disguises render via SectionGeometry 1.005x overlay instead.",
+    "No BakedModel sprite query API in SectionGeometry; camo_block_sprite explicitly maps 286 verified vanilla 26.4.1 full-cube blocks + camol:camo_configurator to avoid invalid-sprite section rejection (modded/unmapped blocks are skipped).",
+    "Optional Sable compat mixins (MixinSubLevelAssemblyHelper, MixinSubLevelPlayerChunkSender) have no Horizon Sable hook; pure-Rust CamoStore::move_camo helper is ready and tested.",
+    "ServerHost does not expose per-chunk player tracker lists, so broadcast_chunk_sync and broadcast_clear broadcast to all online players.",
+    "Shaped recipe uses vanilla minecraft:*_dye items instead of #c:dyes/* tags so there are zero unresolved #c: tags in active recipes."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, NOTICE bundled, 1 declared block, 3 items). Verified dist/camol.hmod (50,367 B, 40 entries, SHA-256 35422e9f9fa346b271c14342e91179273886ed8022bb5fbf88e9d47a2b74fe7f, texture_audit 100% ok=True, STATIC_OK #341, loot table & 3 advancements MC 26.4.1 clean). Live wave_verify.py passed 25/25 steps in 6.53s with 0 log_errors. Visual check PASS 1/1 (camo_configurator) in camol_blocks.png, 0 missing textures, 0 texture warnings."
+}

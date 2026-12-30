@@ -19,6 +19,9 @@ use std::collections::BTreeMap;
 /// Registered command usages (argument syntax uses `<name:id>` for identifiers).
 const COMMANDS: &[&str] = &["mcwroofs", "mcwroofs info <block:id>"];
 
+/// Vanilla `ChatFormatting.GRAY` packed as opaque RGBA (`0xFFAAAAAA`).
+const TOOLTIP_GRAY_RGBA: u32 = 0xFFAA_AAAA;
+
 #[derive(Default)]
 pub struct Mcwroofs;
 
@@ -37,6 +40,86 @@ fn shape_prop() -> BlockStateProperty {
 fn roof_part_prop() -> BlockStateProperty {
     BlockStateProperty::Enum {
         values: RoofPart::ALL.iter().map(|p| p.as_str().to_owned()).collect(),
+    }
+}
+
+fn lower_shapes() -> BlockShapes {
+    let mut values = BTreeMap::new();
+    values.insert("bottom".into(), vec![rules::LOWER_BOTTOM_SHAPE]);
+    values.insert("top".into(), vec![rules::LOWER_TOP_SHAPE]);
+    BlockShapes {
+        properties: vec!["half".into()],
+        values,
+        default: Some(vec![rules::LOWER_BOTTOM_SHAPE]),
+    }
+}
+
+fn roof_glass_outline_shapes() -> BlockShapes {
+    let mut values = BTreeMap::new();
+    for facing in Facing::ALL {
+        values.insert(
+            facing.as_str().into(),
+            rules::roof_glass_closed_shapes(facing).to_vec(),
+        );
+    }
+    BlockShapes {
+        properties: vec!["facing".into()],
+        values,
+        default: Some(rules::roof_glass_closed_shapes(Facing::North).to_vec()),
+    }
+}
+
+fn roof_glass_collision_shapes() -> BlockShapes {
+    let mut values = BTreeMap::new();
+    for facing in Facing::ALL {
+        values.insert(
+            format!("{},false", facing.as_str()),
+            rules::roof_glass_closed_shapes(facing).to_vec(),
+        );
+        values.insert(format!("{},true", facing.as_str()), Vec::new());
+    }
+    BlockShapes {
+        properties: vec!["facing".into(), "open".into()],
+        values,
+        default: Some(rules::roof_glass_closed_shapes(Facing::North).to_vec()),
+    }
+}
+
+fn rain_gutter_shapes() -> BlockShapes {
+    let mut values = BTreeMap::new();
+    for facing in Facing::ALL {
+        for shape in StairsShape::ALL {
+            let idx = rules::rain_gutter_shape_index(facing, shape);
+            values.insert(
+                format!("{},{}", facing.as_str(), shape.as_str()),
+                rules::RAIN_GUTTER_SHAPES[idx].to_vec(),
+            );
+        }
+    }
+    BlockShapes {
+        properties: vec!["facing".into(), "shape".into()],
+        values,
+        default: Some(rules::RAIN_GUTTER_SHAPES[rules::rain_gutter_shape_index(Facing::North, StairsShape::Straight)].to_vec()),
+    }
+}
+
+fn gutter_tall_shapes() -> BlockShapes {
+    let mut values = BTreeMap::new();
+    for above in [false, true] {
+        for below in [false, true] {
+            for facing in Facing::ALL {
+                let idx = rules::gutter_tall_shape_index(above, below, facing);
+                values.insert(
+                    format!("{above},{below},{}", facing.as_str()),
+                    rules::GUTTER_TALL_SHAPES[idx].to_vec(),
+                );
+            }
+        }
+    }
+    BlockShapes {
+        properties: vec!["above".into(), "below".into(), "facing".into()],
+        values,
+        default: Some(rules::GUTTER_TALL_SHAPES[rules::gutter_tall_shape_index(false, false, Facing::North)].to_vec()),
     }
 }
 
@@ -76,12 +159,25 @@ fn build_block_decl(spec: &rules::BlockSpec) -> Block {
         ..BlockProperties::default()
     };
 
+    // Declare 300-tick furnace fuel component for wooden roof blocks (`FuelItemBlock`).
+    if spec.is_fuel {
+        let mut fuel = Compound::new();
+        fuel.insert("burn_time".into(), Tag::Int(rules::FUEL_BURN_TICKS as i32));
+        b.components
+            .push(("minecraft:cooking_fuel".into(), Some(Tag::Compound(fuel))));
+    }
+
     match spec.kind {
+        RoofKind::Lower => {
+            b.shapes = Some(lower_shapes());
+        }
         RoofKind::RoofGlass => {
             b.state_properties.insert("facing".into(), facing_prop());
             b.state_properties.insert("open".into(), BlockStateProperty::Boolean);
             b.default_state.insert("facing".into(), "north".into());
             b.default_state.insert("open".into(), "false".into());
+            b.shapes = Some(roof_glass_outline_shapes());
+            b.collision_shapes = Some(roof_glass_collision_shapes());
         }
         RoofKind::RoofTopNew => {
             b.state_properties.insert("part".into(), roof_part_prop());
@@ -97,6 +193,11 @@ fn build_block_decl(spec: &rules::BlockSpec) -> Block {
             b.state_properties.insert("shape".into(), shape_prop());
             b.default_state.insert("facing".into(), "north".into());
             b.default_state.insert("shape".into(), StairsShape::Straight.as_str().into());
+            b.shapes = Some(BlockShapes {
+                properties: vec![],
+                values: BTreeMap::new(),
+                default: Some(vec![rules::AWNING_SHAPE]),
+            });
         }
         RoofKind::RainGutter => {
             b.state_properties.insert("facing".into(), facing_prop());
@@ -105,6 +206,7 @@ fn build_block_decl(spec: &rules::BlockSpec) -> Block {
             b.default_state.insert("facing".into(), "north".into());
             b.default_state.insert("shape".into(), StairsShape::Straight.as_str().into());
             b.default_state.insert("water".into(), "false".into());
+            b.shapes = Some(rain_gutter_shapes());
         }
         RoofKind::GutterTall => {
             b.state_properties.insert("above".into(), BlockStateProperty::Boolean);
@@ -115,6 +217,7 @@ fn build_block_decl(spec: &rules::BlockSpec) -> Block {
             b.default_state.insert("below".into(), "false".into());
             b.default_state.insert("facing".into(), "north".into());
             b.default_state.insert("water".into(), "false".into());
+            b.shapes = Some(gutter_tall_shapes());
         }
         _ => {}
     }
@@ -285,7 +388,7 @@ impl BlockPart for RoofBlockPart {
             .and_then(StairsShape::parse)
             .unwrap_or(StairsShape::Straight);
         let next = current.cycle();
-        let _ = host.set_block_property_with(event.click.pos, "shape", next.as_str(), 4);
+        let _ = host.set_block_property_with(event.click.pos, "shape", next.as_str(), 2);
         Some(InteractionResult::Success)
     }
 
@@ -451,7 +554,7 @@ impl BlockPart for RoofTopNewPart {
             .and_then(RoofPart::parse)
             .unwrap_or(RoofPart::Switched0);
         let next = current.cycle();
-        let _ = host.set_block_property_with(event.click.pos, "part", next.as_str(), 4);
+        let _ = host.set_block_property_with(event.click.pos, "part", next.as_str(), 2);
         Some(InteractionResult::Success)
     }
 }
@@ -793,7 +896,7 @@ impl ItemPart for HammerItemPart {
     fn tooltip(&self, _host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
         event.lines.push((
             Text::literal("Right-click a roof, awning, attic window, or gutter to cycle its state"),
-            0x00AA_AAAA,
+            TOOLTIP_GRAY_RGBA,
         ));
     }
 }
@@ -803,7 +906,7 @@ struct RoofItemPart;
 #[mod_api::horizon_part]
 impl ItemPart for RoofItemPart {
     fn tooltip(&self, _host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
-        event.lines.push((Text::literal("Crafting Ingredient"), 0x00AA_AAAA));
+        event.lines.push((Text::literal("Crafting Ingredient"), TOOLTIP_GRAY_RGBA));
     }
 }
 
@@ -925,14 +1028,32 @@ mod tests {
             assert_eq!(fuel_block_count(), 148, "expected 148 FuelItemBlock wooden roof blocks");
 
             let mut seen_ids = HashSet::new();
-            let bad_sounds = ["minecraft:iron_block", "minecraft:oak_planks", "minecraft:white_wool", "minecraft:grass_block"];
+            let bad_sound_groups = [
+                "wood",
+                "cherry_wood",
+                "bamboo_wood",
+                "stone",
+                "grass",
+                "wool",
+                "metal",
+            ];
+            let allowed_sounds = [
+                "minecraft:oak_planks",
+                "minecraft:cherry_planks",
+                "minecraft:bamboo_planks",
+                "minecraft:stone",
+                "minecraft:grass_block",
+                "minecraft:white_wool",
+                "minecraft:iron_block",
+            ];
             for b in &blocks {
                 assert!(b.id.starts_with("mcwroofs:"), "unexpected namespace on {}", b.id);
                 assert!(seen_ids.insert(b.id.clone()), "duplicate block id {}", b.id);
                 if let Some(snd) = &b.properties.sounds {
                     assert!(
-                        !bad_sounds.contains(&snd.as_str()),
-                        "block {} uses sound-group name {snd} instead of a real block ID",
+                        !bad_sound_groups.contains(&snd.as_str())
+                            && allowed_sounds.contains(&snd.as_str()),
+                        "block {} uses invalid sound block id {snd}",
                         b.id
                     );
                 }
@@ -1023,5 +1144,104 @@ mod tests {
             .count();
         assert_eq!(interactive_count, 595, "605 total minus 5 full blocks and 5 slabs");
         let _fake = FakeHost::new();
+    }
+
+    #[test]
+    fn wooden_roof_blocks_declare_300_tick_cooking_fuel_component() {
+        let blocks = all_block_declarations();
+        let mut fuel_found = 0usize;
+        let mut non_fuel_found = 0usize;
+        for (spec, decl) in catalog::BLOCKS.iter().zip(blocks.iter()) {
+            let entry = decl.components.iter().find(|(k, _)| k == "minecraft:cooking_fuel");
+            if spec.is_fuel {
+                let Some((_, Some(Tag::Compound(c)))) = entry else {
+                    panic!("expected minecraft:cooking_fuel compound on {}", decl.id);
+                };
+                assert_eq!(
+                    c.get(&"burn_time".into()),
+                    Some(&Tag::Int(rules::FUEL_BURN_TICKS as i32)),
+                    "unexpected burn_time on {}",
+                    decl.id
+                );
+                fuel_found += 1;
+            } else {
+                assert!(entry.is_none(), "non-fuel block {} unexpectedly has cooking_fuel", decl.id);
+                non_fuel_found += 1;
+            }
+        }
+        assert_eq!(fuel_found, 148);
+        assert_eq!(non_fuel_found, 457);
+    }
+
+    #[test]
+    fn non_full_blocks_declare_exact_outline_and_collision_shapes() {
+        let blocks = all_block_declarations();
+        let by_id: std::collections::HashMap<_, _> = blocks.iter().map(|b| (b.id.as_str(), b)).collect();
+
+        let lower = by_id["mcwroofs:oak_upper_lower_roof"];
+        let lshapes = lower.shapes.as_ref().expect("Lower must declare shapes");
+        assert_eq!(lshapes.properties, vec!["half"]);
+        assert_eq!(lshapes.values["bottom"], vec![rules::LOWER_BOTTOM_SHAPE]);
+        assert_eq!(lshapes.values["top"], vec![rules::LOWER_TOP_SHAPE]);
+
+        let awning = by_id["mcwroofs:red_striped_awning"];
+        let ashapes = awning.shapes.as_ref().expect("Awning must declare shapes");
+        assert_eq!(ashapes.default.as_deref(), Some(&[rules::AWNING_SHAPE][..]));
+
+        let attic = by_id["mcwroofs:oak_attic_roof"];
+        let oshapes = attic.shapes.as_ref().expect("RoofGlass must declare outline shapes");
+        assert_eq!(oshapes.properties, vec!["facing"]);
+        assert_eq!(oshapes.values.len(), 4);
+        let cshapes = attic
+            .collision_shapes
+            .as_ref()
+            .expect("RoofGlass must declare collision shapes");
+        assert_eq!(cshapes.properties, vec!["facing", "open"]);
+        assert_eq!(cshapes.values.len(), 8);
+        for f in Facing::ALL {
+            assert!(
+                cshapes.values[&format!("{},true", f.as_str())].is_empty(),
+                "open attic roof facing {} must have empty collision",
+                f.as_str()
+            );
+            assert_eq!(
+                cshapes.values[&format!("{},false", f.as_str())],
+                oshapes.values[f.as_str()]
+            );
+        }
+
+        let gutter = by_id["mcwroofs:gutter_base"];
+        let gshapes = gutter.shapes.as_ref().expect("RainGutter must declare shapes");
+        assert_eq!(gshapes.properties, vec!["facing", "shape"]);
+        assert_eq!(gshapes.values.len(), 20);
+
+        let tall = by_id["mcwroofs:gutter_middle"];
+        let tshapes = tall.shapes.as_ref().expect("GutterTall must declare shapes");
+        assert_eq!(tshapes.properties, vec!["above", "below", "facing"]);
+        assert_eq!(tshapes.values.len(), 16);
+    }
+
+    #[test]
+    fn command_handler_and_tooltip_color_behave_correctly() {
+        let dim = DimensionKey::OVERWORLD;
+        let mut root_inv = CommandInvocation::new(vec!["mcwroofs".into()], vec![], dim.clone(), [0.0, 100.0, 0.0]);
+        assert_eq!(
+            handle_command(&root_inv).as_deref(),
+            Some("Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)")
+        );
+        root_inv = CommandInvocation::new(
+            vec!["mcwroofs".into(), "info".into()],
+            vec![CommandArgument::new(
+                "block".into(),
+                CommandArgumentValue::String("mcwroofs:gutter_base".into()),
+            )],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        let info = handle_command(&root_inv).expect("expected info output");
+        assert!(info.contains("kind=rain_gutter"), "got: {info}");
+        assert!(info.contains("sound=minecraft:iron_block"), "got: {info}");
+        assert!(info.contains("fuel=no"), "got: {info}");
+        assert_eq!(TOOLTIP_GRAY_RGBA >> 24, 0xFF, "tooltip alpha must be opaque");
     }
 }

@@ -118,7 +118,7 @@ impl BlockPart for GeneratorPart {
         if sneaking {
             let enabled = lock(&self.0.network).toggle_enabled(dim, pos).unwrap_or(false);
             let powered = lock(&self.0.network).is_powered(dim, pos);
-            game::set_bool_prop(host, pos, "lit", powered);
+            game::set_bool_prop(host, pos, "powered", powered);
             game::play_sound(host, dim, "minecraft:block.lever.click", pos, 0.5, 1.0);
             tell(host, click.player, format!("[RF] Generator {}", if enabled { "enabled" } else { "disabled" }));
             return Some(InteractionResult::SuccessServer);
@@ -134,7 +134,7 @@ impl BlockPart for GeneratorPart {
                     game::give_or_drop(host, click.player, "minecraft:bucket", 1);
                 }
                 let powered = lock(&self.0.network).is_powered(dim, pos);
-                game::set_bool_prop(host, pos, "lit", powered);
+                game::set_bool_prop(host, pos, "powered", powered);
                 tell(host, click.player, format!("[RF] Added fuel (+{added} energy ticks)."));
                 return Some(InteractionResult::SuccessServer);
             }
@@ -310,7 +310,9 @@ impl BlockPart for AppliancePart {
             }
             slots.push(ProcessingSlot::new(in_id, out_id.clone(), out_count, time));
             game::use_one(host, click.player, click.hand);
-            game::set_bool_prop(host, pos, "lit", true);
+            if let Some(prop) = rules::active_state_property(block_id) {
+                game::set_bool_prop(host, pos, prop, true);
+            }
             tell(host, click.player, format!("[RF] Processing {in_id} -> {out_id} ({time} ticks)."));
             return Some(InteractionResult::SuccessServer);
         }
@@ -405,7 +407,9 @@ impl BlockPart for DevicePart {
 
         if rules::is_lightswitch(block_id) {
             let enabled = lock(&self.0.network).toggle_enabled(dim, pos).unwrap_or(false);
-            game::set_bool_prop(host, pos, "powered", enabled);
+            let powered = lock(&self.0.network).is_powered(dim, pos);
+            game::set_bool_prop(host, pos, "enabled", enabled);
+            game::set_bool_prop(host, pos, "powered", powered);
             game::play_sound(host, dim, "minecraft:block.lever.click", pos, 0.5, 1.0);
             tell(host, click.player, format!("[RF] Lightswitch {}", if enabled { "ON" } else { "OFF" }));
             return Some(InteractionResult::SuccessServer);
@@ -435,7 +439,7 @@ impl BlockPart for DevicePart {
 
         if rules::is_lamp(block_id) || rules::is_ceiling_light(block_id) {
             let powered = lock(&self.0.network).is_powered(dim, pos);
-            game::set_bool_prop(host, pos, "lit", powered);
+            game::set_bool_prop(host, pos, "powered", powered);
             tell(host, click.player, format!("[RF] {} | powered={powered}", rules::short_id(block_id)));
             return Some(InteractionResult::SuccessServer);
         }
@@ -779,11 +783,11 @@ pub fn run_command(state: &State, host: &mut dyn ServerHost, source: &CommandSou
                 return Some(format!("Unknown workbench recipe: {recipe_id}"));
             };
             let inv = game::snapshot_inventory(&*host, player);
-            if !rules::can_craft_workbench(&recipe, &inv) {
+            let Some(deductions) = rules::plan_workbench_craft(&recipe, &inv, |tag| game::tag_items(&*host, tag)) else {
                 return Some(format!("Missing materials for {recipe_id}."));
-            }
-            for req in &recipe.materials {
-                game::consume_player_item(host, player, &req.id, req.count);
+            };
+            for (item_id, count) in deductions {
+                game::consume_player_item(host, player, &item_id, count);
             }
             game::give_or_drop(host, player, &recipe.result_id, recipe.result_count);
             Some(format!("Crafted {}x {}!", recipe.result_count, recipe.result_id))
@@ -911,7 +915,12 @@ impl Hooks for RefurbishedFurniture {
             let changes = lock(&self.state.network).tick_dim(&dim);
             if dim == host.dimension() {
                 for (pos, powered) in changes {
-                    game::set_bool_prop(host, pos, "lit", powered);
+                    let prop = host
+                        .level(&dim)
+                        .map(|l| game::block_name(&*host, l.block(&*host, pos)))
+                        .and_then(rules::active_state_property)
+                        .unwrap_or("powered");
+                    game::set_bool_prop(host, pos, prop, powered);
                 }
             }
         }
@@ -942,7 +951,14 @@ impl Hooks for RefurbishedFurniture {
             let at = [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 1.0, f64::from(pos[2]) + 0.5];
             game::drop_at(host, &dim, at, &out_id, out_count);
             if now_idle && dim == host.dimension() {
-                game::set_bool_prop(host, pos, "lit", false);
+                let prop = host
+                    .level(&dim)
+                    .map(|l| game::block_name(&*host, l.block(&*host, pos)))
+                    .and_then(rules::active_state_property);
+                if let Some(prop) = prop {
+                    let keep_on = prop == "powered" && lock(&self.state.network).is_powered(&dim, pos);
+                    game::set_bool_prop(host, pos, prop, keep_on);
+                }
             }
         }
         // Tick recycle bins
@@ -1103,5 +1119,85 @@ mod tests {
             assert!(run_command(&state, &mut host, &src, &invoke(&["rf", "fluid"], vec![])).unwrap().contains("0"));
             assert!(run_command(&state, &mut host, &src, &invoke(&["rf", "recycle"], vec![])).unwrap().contains("0 XP"));
         });
+    }
+
+    #[test]
+    fn rf_commands_handle_errors_and_have_no_shadowing() {
+        // Ensure no command usage string's literal prefix is shadowed by an earlier literal-only command.
+        let mut seen_lit_only = std::collections::BTreeSet::new();
+        for usage in COMMANDS {
+            let lits: Vec<&str> = usage.split_whitespace().take_while(|t| !t.starts_with('<')).collect();
+            let has_args = usage.split_whitespace().any(|t| t.starts_with('<'));
+            if has_args {
+                assert!(
+                    !seen_lit_only.contains(&lits),
+                    "command `{usage}` shadowed by literal-only command `{lits:?}`"
+                );
+            } else {
+                seen_lit_only.insert(lits);
+            }
+        }
+        let entries = vec![ModEntry::new("refurbished_furniture", Box::new(RefurbishedFurniture::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = State::default();
+            lock(&state.recipes).mark_loaded_for_test();
+            let src = console_source();
+
+            let craft_console = run_command(
+                &state,
+                &mut host,
+                &src,
+                &invoke(
+                    &["rf", "craft"],
+                    vec![CommandArgument::new("recipe".into(), CommandArgumentValue::String("refurbished_furniture:oak_chair".into()))],
+                ),
+            )
+            .unwrap();
+            assert!(craft_console.contains("Must be run by a player"));
+
+            let rec_missing = run_command(
+                &state,
+                &mut host,
+                &src,
+                &invoke(
+                    &["rf", "recipes"],
+                    vec![CommandArgument::new("kind".into(), CommandArgumentValue::String("refurbished_furniture:unknown".into()))],
+                ),
+            )
+            .unwrap();
+            assert!(rec_missing.contains(": 0"));
+
+            let link_bad = exec_link(
+                &state,
+                "minecraft:overworld",
+                &invoke(
+                    &["rf", "link"],
+                    vec![
+                        CommandArgument::new("x".into(), CommandArgumentValue::Integer(0)),
+                        CommandArgument::new("y".into(), CommandArgumentValue::Integer(100)),
+                        CommandArgument::new("z".into(), CommandArgumentValue::Integer(0)),
+                        CommandArgument::new("tx".into(), CommandArgumentValue::Integer(0)),
+                        CommandArgument::new("ty".into(), CommandArgumentValue::Integer(100)),
+                        CommandArgument::new("tz".into(), CommandArgumentValue::Integer(0)),
+                    ],
+                ),
+            );
+            assert!(link_bad.contains("SamePosition"));
+
+            assert!(run_command(&state, &mut host, &src, &invoke(&["other"], vec![])).is_none());
+            assert!(run_command(&state, &mut host, &src, &invoke(&["rf", "bogus"], vec![])).unwrap().contains("Usage:"));
+        });
+    }
+
+    #[test]
+    fn block_active_property_helper_covers_all_device_families() {
+        for id in generated_blocks::GENERATOR_BLOCKS {
+            assert_eq!(rules::active_state_property(id), Some("powered"), "{id}");
+        }
+        assert_eq!(rules::active_state_property("refurbished_furniture:frying_pan"), Some("lit"));
+        assert_eq!(rules::active_state_property("refurbished_furniture:dark_toaster"), Some("powered"));
+        assert_eq!(rules::active_state_property("refurbished_furniture:white_lamp"), Some("powered"));
+        assert_eq!(rules::active_state_property("refurbished_furniture:dark_stove"), None);
     }
 }

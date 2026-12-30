@@ -1,0 +1,18 @@
+{
+  "port_id": "oritechsablecompat",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Oritech or Sable Java classes/mixins in Horizon 0342a42: all 9 upstream mixins (EndericLaserBlockEntityMixin, GenericPipeBlockMixin, LaserArmRendererMixin, NukeBlockMixin, NuclearExplosionEntityMixin, DirectionExplosionWaveMixin, SubLevelAssemblyHelperMixin, AutoPlayingSoundKeyFrameHandlerMixin, BlockOutlineRendererMixin) are ported as clean-room Rust rules + Horizon CompatRegistry/hooks/commands rather than bytecode injections.",
+    "Client-side sound relocation gap: PlayLevelSoundAtPositionEvent::position is immutable and LevelRef::play_sound is server-only, so only HostSide::Server sounds are cancelled and replayed at projected world coordinates (client-side sounds are only counted/recorded).",
+    "ExplosionPrimeEvent exposes only center and radius with no cancel or mutable center in Horizon 0342a42; explosion relocation executes in explosion_start via Flow::Cancel + LevelRef::explode instead.",
+    "Client-side custom rendering gaps: BlockOutlineRendererMixin multiblock placement outlines (LevelRenderer.renderShape) and LaserArmRendererMixin beam rendering (BeamRenderer.renderStraightBeam) have no equivalent Horizon 0342a42 renderer hooks.",
+    "Upstream 0.2.0-RELEASE bug: BlockOutlineRendererMixin.getFacingFromState literally returns null in bytecode; Rust accepts an explicit state_facing parameter instead of crashing.",
+    "Horizon 0342a42 FakeHost does not implement BackendMut::level_explode (test harness only; real server runtime implements it). Production code uses ReentryGuard (Drop) so recursion flags reset even on unwind."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 23/23 headless steps pass (log_errors=[]), covering all 9 commands (status, plot add, plot list, project, laser_energy, sound_params, nuke_plan boring+reactor, plot remove, plot clear). PERMISSIVE_EXTRACT with NOTICE bundled at zip root. 11/11 logic + 6/6 FakeHost SDK tests, visual_target_in_sublevel pose fix, parse_sound_keyframe trim, ExplosionPrime/beam/container rules aligned to all 12 bytecode classes. texture_audit ok=True (0 declared blocks, arr=0); visual check n/a (0 declared blocks)."
+}

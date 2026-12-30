@@ -81,6 +81,8 @@ def loot_26(node):
                 loot_26({("type" if fk == "function" else fk): fv for fk, fv in fn.items()})
                 for fn in v
             ]
+        elif k == "rolls" and isinstance(v, float) and v.is_integer():
+            out[k] = int(v)
         elif k == "bonus_rolls" and not v:
             continue
         elif k == "neoforge:conditions":
@@ -88,6 +90,34 @@ def loot_26(node):
         else:
             out[k] = loot_26(v)
     return out
+
+
+def qualify_vanilla_entity_textures(model_obj: dict) -> dict:
+    """Prefix unqualified vanilla entity/conduit/* refs with `minecraft:` so MC 26.4.1 & auditors resolve them."""
+    tex = model_obj.get("textures")
+    if not isinstance(tex, dict):
+        return model_obj
+    out = dict(model_obj)
+    new_tex = {}
+    for k, v in tex.items():
+        if isinstance(v, str) and ":" not in v and not v.startswith("#") and v.startswith("entity/"):
+            new_tex[k] = f"minecraft:{v}"
+        else:
+            new_tex[k] = v
+    out["textures"] = new_tex
+    return out
+
+
+def shift_element_y(elem: dict, dy: float) -> dict:
+    e = dict(elem)
+    e["from"] = [e["from"][0], e["from"][1] + dy, e["from"][2]]
+    e["to"] = [e["to"][0], e["to"][1] + dy, e["to"][2]]
+    if "rotation" in e and isinstance(e["rotation"], dict) and "origin" in e["rotation"]:
+        rot = dict(e["rotation"])
+        orig = rot["origin"]
+        rot["origin"] = [orig[0], orig[1] + dy, orig[2]]
+        e["rotation"] = rot
+    return e
 
 
 def convert_ingredient_26(ing):
@@ -229,9 +259,81 @@ def extract_assets_and_item_defs(z: zipfile.ZipFile) -> dict[str, int]:
             skipped += 1
             continue
         dest = MOD_DIR / name
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(z.read(name))
+        raw = z.read(name)
+        if name.startswith(f"assets/{NS}/models/block/") and name.endswith(".json"):
+            model_obj = qualify_vanilla_entity_textures(json.loads(raw.decode("utf-8")))
+            cc.write_json(dest, model_obj)
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
         copied += 1
+
+    # Build in-world core models for idle vs awakened mechanical_conduit multipart blockstate
+    item_model = json.loads(z.read(f"assets/{NS}/models/block/mechanical_conduit/item.json").decode("utf-8"))
+    head_elem = next(e for e in item_model["elements"] if e.get("name") == "head")
+    idle_head = dict(head_elem)
+    idle_head["faces"] = {
+        fn: {**fv, "texture": "#0"} for fn, fv in head_elem["faces"].items()
+    }
+    cc.write_json(
+        MOD_DIR / f"assets/{NS}/models/block/conduit_core_idle.json",
+        {
+            "render_type": "minecraft:cutout",
+            "texture_size": [32, 16],
+            "textures": {
+                "0": "minecraft:entity/conduit/base",
+                "particle": "minecraft:entity/conduit/base",
+            },
+            "elements": [idle_head],
+        },
+    )
+
+    cage_model = json.loads(z.read(f"assets/{NS}/models/block/conduit_cage.json").decode("utf-8"))
+    eye_model = json.loads(z.read(f"assets/{NS}/models/block/conduit_eye.json").decode("utf-8"))
+    awakened_elements = [shift_element_y(e, 2) for e in cage_model["elements"]]
+    eye_ns = shift_element_y(eye_model["elements"][0], 2)
+    awakened_elements.append(eye_ns)
+    awakened_elements.append(
+        {
+            "name": "eye_ew",
+            "from": [8, 7.5, 5.5],
+            "to": [8, 12.5, 10.5],
+            "faces": {
+                "east": {"uv": [0, 0, 8, 8], "texture": "#1"},
+                "west": {"uv": [0, 0, 8, 8], "texture": "#1"},
+            },
+        }
+    )
+    cc.write_json(
+        MOD_DIR / f"assets/{NS}/models/block/conduit_core_awakened.json",
+        {
+            "render_type": "minecraft:cutout",
+            "texture_size": [64, 64],
+            "textures": {
+                "0": "minecraft:entity/conduit/cage",
+                "1": "minecraft:entity/conduit/open_eye",
+                "particle": "minecraft:entity/conduit/cage",
+            },
+            "elements": awakened_elements,
+        },
+    )
+
+    cc.write_json(
+        MOD_DIR / f"assets/{NS}/blockstates/mechanical_conduit.json",
+        {
+            "multipart": [
+                {"apply": {"model": f"{NS}:block/mechanical_conduit/block"}},
+                {
+                    "when": {"conduit": "idle"},
+                    "apply": {"model": f"{NS}:block/conduit_core_idle"},
+                },
+                {
+                    "when": {"conduit": "awakened"},
+                    "apply": {"model": f"{NS}:block/conduit_core_awakened"},
+                },
+            ]
+        },
+    )
 
     # Generate Horizon 26.4.1 item model definitions (assets/<ns>/items/<id>.json)
     for item_id in STANDALONE_ITEMS:
@@ -239,7 +341,7 @@ def extract_assets_and_item_defs(z: zipfile.ZipFile) -> dict[str, int]:
     cc.write_item_definition(MOD_DIR, NS, "prismarine_alloy_block", f"{NS}:block/prismarine_alloy_block")
     cc.write_item_definition(MOD_DIR, NS, "mechanical_conduit", f"{NS}:block/mechanical_conduit/item")
 
-    return {"assets_copied": copied, "assets_skipped": skipped, "item_defs": len(ALL_ITEMS)}
+    return {"assets_copied": copied, "assets_skipped": skipped, "generated_models": 2, "item_defs": len(ALL_ITEMS)}
 
 
 def extract_and_convert_data(z: zipfile.ZipFile) -> dict[str, int]:
@@ -281,8 +383,14 @@ def extract_and_convert_data(z: zipfile.ZipFile) -> dict[str, int]:
         obj = json.loads(raw.decode("utf-8"))
 
         if folder == "loot_table" and ns == NS:
-            converted = loot_26(obj)
-            # fake_active_conduit drops nothing; replace minecraft:air entry with empty pool if desired
+            if name.endswith("/fake_active_conduit.json"):
+                converted = {
+                    "type": "minecraft:block",
+                    "pools": [],
+                    "random_sequence": f"{NS}:blocks/fake_active_conduit",
+                }
+            else:
+                converted = loot_26(obj)
             cc.write_json(MOD_DIR / name, converted)
             counts["loot_tables"] += 1
             continue
@@ -367,6 +475,10 @@ def main():
         asset_counts = extract_assets_and_item_defs(z)
         data_counts = extract_and_convert_data(z)
     lic = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Also copy NOTICE into mod/ so attribution ships inside the packed .hmod
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.is_file():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
     print(f"[PERMISSIVE_EXTRACT] assets={asset_counts} data={data_counts} licenses={lic}")
 
 

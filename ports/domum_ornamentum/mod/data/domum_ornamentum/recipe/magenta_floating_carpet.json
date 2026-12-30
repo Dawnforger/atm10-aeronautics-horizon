@@ -3,15 +3,9 @@
   "category": "misc",
   "group": "floating_carpets",
   "ingredients": [
-    {
-      "item": "minecraft:magenta_wool"
-    },
-    {
-      "item": "minecraft:magenta_wool"
-    },
-    {
-      "item": "minecraft:string"
-    }
+    "minecraft:magenta_wool",
+    "minecraft:magenta_wool",
+    "minecraft:string"
   ],
   "result": {
     "count": 3,

@@ -77,11 +77,15 @@ pub const TIRE_SPECS: [TireSpec; 7] = [
     },
 ];
 
-/// Look up a `TireSpec` by id (accepts both `offroad:tire` and bare `tire`).
+/// Look up a `TireSpec` by id (accepts `offroad:tire`, bare `tire`, or `<x:id>`-prefixed `minecraft:tire`).
 pub fn tire_spec(id: &str) -> Option<&'static TireSpec> {
+    let bare = id
+        .strip_prefix("minecraft:")
+        .or_else(|| id.strip_prefix("offroad:"))
+        .unwrap_or(id);
     TIRE_SPECS
         .iter()
-        .find(|t| t.id == id || t.id.split_once(':').map(|(_, p)| p) == Some(id))
+        .find(|t| t.id == id || t.id.split_once(':').map(|(_, p)| p) == Some(bare))
 }
 
 /// Linear ground speed (m/s) of a wheel of radius `r` spinning at `rpm`.

@@ -1,0 +1,110 @@
+{
+  "port_id": "relics",
+  "pkg_id": "relics",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "relics"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 25,
+  "blocks": {
+    "total": 0,
+    "blockstates_present": 0,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 25,
+    "item_defs_present": 25,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 18,
+    "samples": [
+      {
+        "path": "assets/relics/models/item/chorus_staff_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/chorus_staff_non_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/clot_of_time_disabled.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/clot_of_time_disabled_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/clot_of_time_enabled.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/clot_of_time_enabled_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/rider_flute_empty.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/rider_flute_empty_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/rider_flute_full.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/rider_flute_full_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/shield_of_retaliation_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      },
+      {
+        "path": "assets/relics/models/item/shield_of_retaliation_non_flawless.json",
+        "loader": "neoforge:separate_transforms"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/relics/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

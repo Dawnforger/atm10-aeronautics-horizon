@@ -32,6 +32,10 @@ pub const FACTORY_ID: &str = "refinedstorage_curios_integration:curios";
 /// Upstream item tag ID (`data/curios/tags/item/refinedstorage_curios_integration.json`).
 pub const ITEM_TAG: &str = "curios:refinedstorage_curios_integration";
 
+/// Datapack overlay key for `Hooks::data_pack_files` so we contribute the tag without claiming
+/// ownership of the foreign `curios` namespace in `horizon-mod.toml`.
+pub const ITEM_TAG_PACK_KEY: &str = "tags/curios:item/refinedstorage_curios_integration";
+
 /// Upstream localization key and display label.
 pub const LANG_KEY: &str = "curios.identifier.refinedstorage_curios_integration";
 pub const LANG_DISPLAY: &str = "Refined Storage";
@@ -311,6 +315,10 @@ pub enum SlotMutationError {
     SlotEmpty(usize),
     /// A `mod_slot_will_change` listener cancelled the mutation.
     Cancelled,
+    /// Attempted to equip a stack whose count was not 1.
+    InvalidStackCount(u32),
+    /// Failed to serialize or persist the slot attachment.
+    PersistenceFailed(String),
 }
 
 /// Fixed-size slot container mirroring a player's `refinedstorage_curios_integration` Curios slots.
@@ -481,6 +489,20 @@ impl PlaceKeyTable {
     pub fn is_empty(&self) -> bool {
         self.by_key.is_empty()
     }
+}
+
+/// Serializes the canonical `curios:refinedstorage_curios_integration` item tag JSON.
+///
+/// Marks all 6 upstream entries `"required": false` so standalone loads succeed when
+/// `refinedstorage` / `refinedstorage_quartz_arsenal` are absent, while resolving identically
+/// whenever those mods are present.
+pub fn item_tag_json() -> String {
+    let entries = ELIGIBLE_ITEMS
+        .iter()
+        .map(|id| format!("    {{\n      \"id\": \"{id}\",\n      \"required\": false\n    }}"))
+        .collect::<Vec<_>>()
+        .join(",\n");
+    format!("{{\n  \"replace\": false,\n  \"values\": [\n{entries}\n  ]\n}}\n")
 }
 
 /// Formats a concise status summary line for `/rscurios status`.

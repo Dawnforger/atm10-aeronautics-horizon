@@ -29,6 +29,13 @@ pub const SOUL_FIRE_PARTICLE: &str = "minecraft:soul_fire_flame";
 pub const FIRE_PACKET_CHANNEL: &str = "blueflame:fire_packet";
 pub const FIRE_PACKET_VERSION: &str = "1";
 
+/// Serializable attachment namespace, name, and NBT boolean key matching `BlueFlameHandler`.
+pub const ATTACHMENT_NAME: &str = "blue_flame_handler";
+pub const NBT_IS_ON_FIRE_KEY: &str = "isOnFire";
+
+/// Vanilla soul fire ignition duration (8 seconds = 160 ticks).
+pub const SOUL_FIRE_IGNITE_TICKS: i32 = 160;
+
 /// Exact AABB deflation used when scanning overlapping fluids during `lavaHurt`.
 pub const AABB_DEFLATE: f64 = 0.001;
 
@@ -50,10 +57,17 @@ pub const ZOMBIE_TYPES: &[&str] = &[
     "minecraft:zombie_villager",
 ];
 
+/// Vanilla melee damage types emitted by `Zombie.doHurtTarget`.
+pub const MOB_ATTACK_DAMAGE_TYPES: &[&str] = &[
+    "minecraft:mob_attack",
+    "minecraft:mob_attack_no_knockback",
+];
+
 /// Vanilla arrow-family projectile types matching Java `AbstractArrow`.
 pub const ARROW_TYPES: &[&str] = &[
     "minecraft:arrow",
     "minecraft:spectral_arrow",
+    "minecraft:trident",
 ];
 
 /// How often (in client ticks) a burning entity emits a subtle `soul_fire_flame` cue.
@@ -89,6 +103,12 @@ pub fn is_soul_fire_block(block_id: &str) -> bool {
 /// True when `damage_type` is `minecraft:lava` (or unqualified `lava`).
 pub fn is_lava_damage(damage_type: &str) -> bool {
     normalize_id(damage_type) == LAVA_DAMAGE_TYPE
+}
+
+/// True when `damage_type` is a direct melee mob attack (`Zombie.doHurtTarget`).
+pub fn is_mob_attack_damage(damage_type: &str) -> bool {
+    let norm = normalize_id(damage_type);
+    MOB_ATTACK_DAMAGE_TYPES.contains(&norm.as_ref())
 }
 
 /// True when `entity_kind` belongs to the zombie family (`instanceof Zombie`).
@@ -214,10 +234,18 @@ impl FirePacket {
 pub struct BlueFlameState {
     burning: BTreeSet<u32>,
     pending: VecDeque<FirePacket>,
+    /// Entities explicitly enabled via `/blueflame set on` when the host refused ignition
+    /// (e.g. cold creative player) so idle ticks don't immediately wipe the admin toggle.
+    /// Automatically cleared as soon as the entity actually catches fire (`fire_ticks > 0`),
+    /// is toggled off, respawns, or leaves the level.
+    pinned: BTreeSet<u32>,
     /// Entities recently hurt by `minecraft:lava` awaiting full-host fluid-tag check.
     pending_lava_checks: BTreeSet<u32>,
     /// Entities recently hit by a blue-burning zombie awaiting `is_on_fire()` verification.
     pending_zombie_checks: BTreeSet<u32>,
+    /// Entities whose blue-flame state changed inside a `LevelRandomHost` hook and still need
+    /// persistent attachment writeback on the next `ServerHost` tick.
+    pending_persist_updates: VecDeque<(u32, bool)>,
 }
 
 impl BlueFlameState {
@@ -246,6 +274,7 @@ impl BlueFlameState {
 
     /// Clear `entity_id`'s blue-burning state. Returns `true` and queues sync if state changed.
     pub fn unset_on_fire(&mut self, entity_id: u32) -> bool {
+        self.pinned.remove(&entity_id);
         if self.burning.remove(&entity_id) {
             self.pending.push_back(FirePacket {
                 entity_id,
@@ -255,6 +284,23 @@ impl BlueFlameState {
         } else {
             false
         }
+    }
+
+    /// Pin an entity's manually enabled blue-flame flag against idle-tick clearing.
+    pub fn pin(&mut self, entity_id: u32) {
+        if self.burning.contains(&entity_id) {
+            self.pinned.insert(entity_id);
+        }
+    }
+
+    /// Remove any manual-enable pin for `entity_id` (called once real fire ticks are active).
+    pub fn unpin(&mut self, entity_id: u32) {
+        self.pinned.remove(&entity_id);
+    }
+
+    /// True if `entity_id` has a manual-enable pin active.
+    pub fn is_pinned(&self, entity_id: u32) -> bool {
+        self.pinned.contains(&entity_id)
     }
 
     /// Queue a deferred lava-source fluid check for `entity_id` (used from `LevelRandomHost` hooks).
@@ -285,11 +331,36 @@ impl BlueFlameState {
             .collect()
     }
 
-    /// Remove an entity that left the level. Drops local state without queuing a packet.
+    /// Queue a deferred persistent attachment write for `entity_id` (used from `LevelRandomHost` hooks).
+    pub fn queue_persist(&mut self, entity_id: u32, is_on_fire: bool) {
+        self.pending_persist_updates.push_back((entity_id, is_on_fire));
+    }
+
+    /// Drain all queued persistent attachment writes in FIFO order.
+    pub fn drain_persist_updates(&mut self) -> Vec<(u32, bool)> {
+        self.pending_persist_updates.drain(..).collect()
+    }
+
+    /// Remove an entity that left the level. Drops local state and queues a client-side clear
+    /// packet when it was burning so reused network entity IDs never inherit stale blue fire.
     pub fn remove(&mut self, entity_id: u32) -> bool {
+        self.pinned.remove(&entity_id);
         self.pending_lava_checks.remove(&entity_id);
         self.pending_zombie_checks.remove(&entity_id);
-        self.burning.remove(&entity_id)
+        if self.burning.remove(&entity_id) {
+            self.pending.push_back(FirePacket {
+                entity_id,
+                is_on_fire: false,
+            });
+            true
+        } else {
+            false
+        }
+    }
+
+    /// Mark an entity blue-burning from disk without queuing a redundant writeback.
+    pub fn load_on_fire(&mut self, entity_id: u32) -> bool {
+        self.set_on_fire(entity_id)
     }
 
     /// Apply a sync packet received on the client mirror without re-queueing.
@@ -319,9 +390,11 @@ impl BlueFlameState {
     /// Reset all tracked state and queued work.
     pub fn clear(&mut self) {
         self.burning.clear();
+        self.pinned.clear();
         self.pending.clear();
         self.pending_lava_checks.clear();
         self.pending_zombie_checks.clear();
+        self.pending_persist_updates.clear();
     }
 }
 

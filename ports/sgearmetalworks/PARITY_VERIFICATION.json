@@ -1,0 +1,17 @@
+{
+  "port_id": "sgearmetalworks",
+  "verdict": "APPROVED",
+  "parity_pct": 66,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Productive Metalworks, Silent Gear, Silent Gems, and Productive Bees runtime integrations & foreign-namespace data await those Horizon ports.",
+    "JEI SilentGearCastingRecipeCategory omitted (inspectable via /sgmw).",
+    "HotLiquidBlock contact burn and 0.7f speed factor on custom molten fluids unsupported on Horizon 0342a42.",
+    "Single-player host player on_equip lacks entity id in OnEquipEvent (living_equipment_change covers mobs & connected players).",
+    "CurseForge-only jar: cargo-horizon-mod check <file> misses Modrinth lookup; staged local SHA-512 verified."
+  ],
+  "notes": "Verified local staged SHA-512 of sgearmetalworks-1.21.1-1.5.0.jar, dist/sgearmetalworks.hmod (85,895 B, 218 entries, 0 ARR leaks), texture_audit 100% ok=True blk=1/1 itm=37/37 arr=0, 1/1 MC 26.4.1 loot table, 4/4 clean recipes, wave_verify.py 32/32 (7.32s, 0 log errors; loot give mine dropped 1 Uru Metal Block, ring_cast uru_override=true live), and visual_block_check.py PASS (1/1 crisp 139-frame animated deep-navy/cyan Uru Metal Block; only cloudfx warning in shared batch came from companion xycraft_world)."
+}

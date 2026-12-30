@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "AE2:Crafting Tree"
+      "contains": "compact=false | screenshot_show_count=false | show_missing_only_by_default=false"
     },
     {
       "action": "command",
@@ -18,23 +18,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "minecraft:iron_pickaxe"
-    },
-    {
-      "action": "command",
-      "cmd": "ae2ct config set use_compact_tree true"
-    },
-    {
-      "action": "assert_message",
-      "contains": "use_compact_tree = true"
-    },
-    {
-      "action": "command",
-      "cmd": "ae2ct tree missing"
-    },
-    {
-      "action": "assert_message",
-      "contains": "MISSING 3"
+      "contains": "ae2ct tree (loose, missing_only=false, nodes=7, missing=1, grid=4x5)"
     },
     {
       "action": "command",
@@ -42,7 +26,47 @@
     },
     {
       "action": "assert_message",
-      "contains": "minecraft:iron_pickaxe"
+      "contains": "minecraft:iron_pickaxe | Output: 2"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct config set use_compact_tree true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2ct config updated: use_compact_tree = true"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct tree missing"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2ct tree (compact, missing_only=true, nodes=3, missing=1, grid=1x3)"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct tooltip 1 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:stick | Use: 4 | Info: | Crafting: 4"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct tooltip 99 99"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no node at (99,99)"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct config set screenshot_show_count true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2ct config updated: screenshot_show_count = true"
     },
     {
       "action": "command",
@@ -50,11 +74,28 @@
     },
     {
       "action": "assert_message",
-      "contains": "ae2ct screenshot saved:"
+      "contains": "show_count=true)"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct config set use_compact_tree false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2ct config updated: use_compact_tree = false"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct config set screenshot_show_count false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2ct config updated: screenshot_show_count = false"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ae2ct",
-    "panicked at.*ae2ct"
+    "panicked at.*ae2ct",
+    "a client command was left out.*ae2ct"
   ]
 }

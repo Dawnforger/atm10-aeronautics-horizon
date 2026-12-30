@@ -1,0 +1,130 @@
+{
+  "port_id": "rechiseled",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5e22627f307c/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "rechiseled:oak_planks_bricks",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:oak_planks_bricks_connecting",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:oak_planks_bricks_slab",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:oak_planks_bricks_stairs",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:bone_block_connecting_connecting",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:diamond_block_connecting_connecting",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:iron_block_connecting_connecting",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:lapis_block_connecting_connecting",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:quartz_block_connecting_connecting",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:glowstone_tiles",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "rechiseled:andesite_polished",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'rechiseled:andesite_polished'\",\"...ck 8 80 2 rechiseled:andesite_polished<--[HERE]\"],\"ok\":"
+    },
+    {
+      "block": "rechiseled:granite_polished",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'rechiseled:granite_polished'\",\"...k 10 80 2 rechiseled:granite_polished<--[HERE]\"],\"ok\":tr"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/rechiseled_blocks.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

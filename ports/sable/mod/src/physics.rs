@@ -1081,13 +1081,27 @@ impl SubLevelWorld {
                         .linear_velocity
                         .scale(w2 / w_sum)
                         .add(b2.linear_velocity.scale(w1 / w_sum));
-                    if let Some(s1) = self.sub_levels.get_mut(&joint.body1) {
-                        s1.linear_velocity = avg_v;
-                        s1.orientation = b2.orientation;
-                        s1.angular_velocity = b2.angular_velocity;
-                    }
-                    if let Some(s2) = self.sub_levels.get_mut(&b2.id) {
-                        s2.linear_velocity = avg_v;
+                    if b1.static_body && !b2.static_body {
+                        if let Some(s2) = self.sub_levels.get_mut(&b2.id) {
+                            s2.linear_velocity = b1.linear_velocity;
+                            s2.orientation = b1.orientation;
+                            s2.angular_velocity = b1.angular_velocity;
+                        }
+                    } else if b2.static_body && !b1.static_body {
+                        if let Some(s1) = self.sub_levels.get_mut(&joint.body1) {
+                            s1.linear_velocity = b2.linear_velocity;
+                            s1.orientation = b2.orientation;
+                            s1.angular_velocity = b2.angular_velocity;
+                        }
+                    } else {
+                        if let Some(s1) = self.sub_levels.get_mut(&joint.body1) {
+                            s1.linear_velocity = avg_v;
+                            s1.orientation = b2.orientation;
+                            s1.angular_velocity = b2.angular_velocity;
+                        }
+                        if let Some(s2) = self.sub_levels.get_mut(&b2.id) {
+                            s2.linear_velocity = avg_v;
+                        }
                     }
                 }
                 None => {
@@ -1219,7 +1233,7 @@ impl SubLevelWorld {
     pub fn encode_snapshot(&self) -> String {
         let mut out = String::from("SABLE_STATE_V1\n");
         out.push_str(&format!(
-            "META\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+            "META\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
             self.paused as u8,
             self.tick_count,
             self.next_id,
@@ -1231,12 +1245,13 @@ impl SubLevelWorld {
             self.config.stabilization_iterations,
             self.config.pgs_iterations,
             self.config.contact_spring_natural_frequency,
+            self.config.contact_spring_damping_ratio,
         ));
         for sl in self.sub_levels.values() {
             let name = sl.name.as_deref().unwrap_or("");
             let floor = sl.floor_y.map_or(String::new(), |v| v.to_string());
             out.push_str(&format!(
-                "SL\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+                "SL\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
                 sl.id,
                 escape_tab(name),
                 escape_tab(&sl.dimension),
@@ -1256,6 +1271,7 @@ impl SubLevelWorld {
                 floor,
                 sl.forceloaded as u8,
                 sl.age_ticks,
+                sl.static_body as u8,
             ));
             for (&pos, blk) in &sl.blocks {
                 out.push_str(&format!(
@@ -1292,6 +1308,7 @@ impl SubLevelWorld {
             return Err("Invalid Sable snapshot header".to_owned());
         }
         let mut world = Self::new();
+        let mut static_overrides = BTreeSet::new();
         for line in lines {
             if line.is_empty() {
                 continue;
@@ -1310,6 +1327,10 @@ impl SubLevelWorld {
                     world.config.stabilization_iterations = f[9].parse().map_err(|_| "bad stab_iterations")?;
                     world.config.pgs_iterations = f[10].parse().map_err(|_| "bad pgs_iterations")?;
                     world.config.contact_spring_natural_frequency = f[11].parse().map_err(|_| "bad freq")?;
+                    if f.len() >= 13 {
+                        world.config.contact_spring_damping_ratio =
+                            f[12].parse().map_err(|_| "bad damping_ratio")?;
+                    }
                 }
                 Some("SL") if f.len() >= 20 => {
                     let id: u64 = f[1].parse().map_err(|_| "bad sl id")?;
@@ -1329,6 +1350,9 @@ impl SubLevelWorld {
                     sl.floor_y = if f[17].is_empty() { None } else { Some(p(17)?) };
                     sl.forceloaded = f[18] == "1";
                     sl.age_ticks = f[19].parse().map_err(|_| "bad age_ticks")?;
+                    if f.len() >= 21 && f[20] == "1" {
+                        static_overrides.insert(id);
+                    }
                     world.sub_levels.insert(id, sl);
                 }
                 Some("BLK") if f.len() >= 6 => {
@@ -1377,6 +1401,9 @@ impl SubLevelWorld {
         }
         for sl in world.sub_levels.values_mut() {
             sl.recompute_properties();
+            if static_overrides.contains(&sl.id) {
+                sl.static_body = true;
+            }
         }
         Ok(world)
     }

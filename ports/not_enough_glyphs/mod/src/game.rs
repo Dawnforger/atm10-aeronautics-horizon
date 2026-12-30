@@ -21,6 +21,7 @@ pub const COMMANDS: &[&str] = &[
     "neg binder cast <base_mana:integer>",
     "neg contingency <trigger:word> <seconds:integer>",
     "neg filter <filter:id> <amp:integer> <light:integer>",
+    "neg flatten <hardness:integer> <amp:integer>",
     "neg resize <amp:integer>",
     "neg stuffed <level:integer>",
 ];
@@ -272,8 +273,19 @@ pub fn run_command(
                     seconds,
                     format!("contingency_{}", trigger.as_str()),
                 ));
+            let extra = match trigger {
+                ContingencyTrigger::Fall => format!(
+                    " threshold={:.1}blocks",
+                    rules::CONTINGENCY_FALL_BASE_BLOCKS
+                ),
+                ContingencyTrigger::Health => format!(
+                    " threshold={:.0}%",
+                    rules::CONTINGENCY_HEALTH_BASE_FRACTION * 100.0
+                ),
+                _ => String::new(),
+            };
             format!(
-                "Armed contingency={} duration={}s entity={eid}",
+                "Armed contingency={} duration={}s entity={eid}{extra}",
                 trigger.as_str(),
                 seconds
             )
@@ -295,15 +307,24 @@ pub fn run_command(
             };
             match rules::evaluate_filter(&fid, snap, amp, &mut st.rng) {
                 Some(pass) => {
-                    let extra = if rules::bare_id(&fid).contains("random") {
+                    let bare = rules::bare_id(&fid);
+                    let extra = if bare.contains("random") {
                         format!(" chance={:.2}%", rules::random_filter_chance(amp) * 100.0)
+                    } else if bare.contains("light") || bare.contains("dark") {
+                        format!(" threshold={:.0}", rules::light_filter_threshold(amp))
                     } else {
                         String::new()
                     };
-                    format!("Filter {} amp={amp} light={light} => pass={pass}{extra}", rules::bare_id(&fid))
+                    format!("Filter {bare} amp={amp} light={light} => pass={pass}{extra}")
                 }
                 None => format!("Unknown filter glyph: {fid}"),
             }
+        }
+        ["neg", "flatten"] => {
+            let hardness = arg_int(cmd, "hardness").unwrap_or(0);
+            let amp = arg_int(cmd, "amp").unwrap_or(0).max(0);
+            let dmg = rules::flatten_damage(hardness as f32, f64::from(amp));
+            format!("Flatten hardness={hardness} amp={amp} => damage={dmg:.2}")
         }
         ["neg", "resize"] => {
             let amp = arg_int(cmd, "amp").unwrap_or(0);

@@ -3,7 +3,9 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/warped_wart_block_4x"
+        "recipes": [
+          "allthecompressed:decompress/warped_wart_block_4x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     },

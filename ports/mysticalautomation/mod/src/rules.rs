@@ -433,6 +433,7 @@ pub fn infuser_next_index(
     if progress > 0 {
         if let Some(idx) = progressing_index
             && idx < 6
+            && idx < selected_index
             && input_counts[idx] >= INFUSER_INPUT_COUNT
         {
             return (Some(idx), false);
@@ -446,6 +447,53 @@ pub fn infuser_next_index(
         }
     }
     (None, reset)
+}
+
+/// Exact `InfuserTileEntity.tick()` output slot routing.
+///
+/// When producing the selected target tier (`progressing_index + 1 == selected_index`), routes
+/// directly to output slot `8`; otherwise chains into the next essence tier's input slot
+/// (`INPUT_SLOTS[progressing_index + 1]` = `2 + progressing_index`).
+pub const fn infuser_output_slot(progressing_index: usize, selected_index: usize) -> usize {
+    let next_idx = progressing_index + 1;
+    if next_idx == selected_index || next_idx >= 6 {
+        8
+    } else {
+        1 + next_idx
+    }
+}
+
+/// Hit-test the 6 Infuser target tier buttons (GUI-local pixels).
+/// Returns menu button id `0..=5` (`EssenceTier` index).
+pub fn infuser_button_hit(x: f32, y: f32) -> Option<i32> {
+    if !(43.0..=51.0).contains(&y) {
+        return None;
+    }
+    for i in 0..6 {
+        let bx = 28.0 + (i as f32) * 18.0;
+        if x >= bx && x <= bx + 12.0 {
+            return Some(i);
+        }
+    }
+    None
+}
+
+/// Menu button IDs for the Enchanternator level `-` / `+` controls.
+pub const ENCHANTERNATOR_BTN_DEC: i32 = 10;
+pub const ENCHANTERNATOR_BTN_INC: i32 = 11;
+
+/// Hit-test the Enchanternator `-` / `+` buttons (GUI-local pixels).
+pub fn enchanternator_button_hit(x: f32, y: f32) -> Option<i32> {
+    if !(51.0..=62.0).contains(&y) {
+        return None;
+    }
+    if (88.0..=100.0).contains(&x) {
+        return Some(ENCHANTERNATOR_BTN_DEC);
+    }
+    if (104.0..=116.0).contains(&x) {
+        return Some(ENCHANTERNATOR_BTN_INC);
+    }
+    None
 }
 
 /// Horizontal facing direction for machine blocks.
@@ -806,6 +854,8 @@ pub enum MachineStatus {
     NoCrystal = 4,
     OutputFull = 5,
     Scanning = 6,
+    RedstonePaused = 7,
+    Disabled = 8,
 }
 
 impl MachineStatus {
@@ -817,6 +867,8 @@ impl MachineStatus {
             4 => Self::NoCrystal,
             5 => Self::OutputFull,
             6 => Self::Scanning,
+            7 => Self::RedstonePaused,
+            8 => Self::Disabled,
             _ => Self::Idle,
         }
     }
@@ -830,18 +882,181 @@ impl MachineStatus {
             Self::NoCrystal => "gui.mysticalautomation.status.no_crystal",
             Self::OutputFull => "gui.mysticalautomation.status.output_full",
             Self::Scanning => "gui.mysticalautomation.status.scanning",
+            Self::RedstonePaused => "gui.mysticalautomation.status.redstone",
+            Self::Disabled => "gui.mysticalautomation.status.disabled",
         }
     }
 }
 
-/// Clamp Enchanternator selectable level into `1..=5`.
+/// Clamp Enchanternator selectable level into `1..=5` (display helper).
 pub fn clamp_enchanternator_level(level: i32) -> i32 {
     level.clamp(ENCHANTERNATOR_MIN_LEVEL, ENCHANTERNATOR_MAX_LEVEL)
+}
+
+/// Clamp Enchanternator selectable level into `0..=5` (`0` = disabled, matching upstream Java).
+pub fn clamp_enchanternator_level_with_off(level: i32) -> i32 {
+    level.clamp(0, ENCHANTERNATOR_MAX_LEVEL)
 }
 
 /// Clamp Infuser target essence index into `0..=5`.
 pub fn clamp_infuser_index(idx: i32) -> usize {
     idx.clamp(0, 5) as usize
+}
+
+/// Upstream `ModConfigs.java` (`mysticalautomation-common.toml`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MachineConfig {
+    pub enabled: [bool; 7],
+    pub farmer_dynamic_mystical_agriculture_recipes: bool,
+}
+
+impl Default for MachineConfig {
+    fn default() -> Self {
+        Self {
+            enabled: [true; 7],
+            farmer_dynamic_mystical_agriculture_recipes: true,
+        }
+    }
+}
+
+impl MachineConfig {
+    pub const FILE_NAME: &'static str = "mysticalautomation-common.toml";
+
+    const fn kind_index(kind: MachineKind) -> usize {
+        match kind {
+            MachineKind::Infuser => 0,
+            MachineKind::Crafter => 1,
+            MachineKind::Farmer => 2,
+            MachineKind::Fertilizer => 3,
+            MachineKind::Enchanternator => 4,
+            MachineKind::InfusionAltarnator => 5,
+            MachineKind::AwakeningAltarnator => 6,
+        }
+    }
+
+    const fn section_name(kind: MachineKind) -> &'static str {
+        match kind {
+            MachineKind::Infuser => "Machines.Infuser",
+            MachineKind::Crafter => "Machines.Crafter",
+            MachineKind::Farmer => "Machines.Farmer",
+            MachineKind::Fertilizer => "Machines.Fertilizer",
+            MachineKind::Enchanternator => "Machines.Enchanternator",
+            MachineKind::InfusionAltarnator => "Machines.Infusion Altarnator",
+            MachineKind::AwakeningAltarnator => "Machines.Awakening Altarnator",
+        }
+    }
+
+    pub fn is_enabled(&self, kind: MachineKind) -> bool {
+        self.enabled[Self::kind_index(kind)]
+    }
+
+    pub fn set_enabled(&mut self, kind: MachineKind, value: bool) {
+        self.enabled[Self::kind_index(kind)] = value;
+    }
+
+    pub fn default_toml() -> String {
+        Self::default().to_toml()
+    }
+
+    pub fn to_toml(&self) -> String {
+        let mut out = String::from("# Mystical Automation common configuration\n");
+        for kind in MachineKind::ALL {
+            let section = Self::section_name(kind);
+            let en = self.is_enabled(kind);
+            out.push_str(&format!("\n[{section}]\nenabled = {en}\n"));
+            if kind == MachineKind::Farmer {
+                out.push_str(&format!(
+                    "dynamicMysticalAgricultureRecipes = {}\n",
+                    self.farmer_dynamic_mystical_agriculture_recipes
+                ));
+            }
+        }
+        out
+    }
+
+    /// Minimal deterministic TOML parser for `mysticalautomation-common.toml`.
+    pub fn parse_toml(text: &str) -> Self {
+        let mut cfg = Self::default();
+        let mut section = String::new();
+        for raw_line in text.lines() {
+            let line = raw_line.split('#').next().unwrap_or("").trim();
+            if line.is_empty() {
+                continue;
+            }
+            if let Some(rest) = line.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+                section = rest.trim().trim_matches('"').to_string();
+                continue;
+            }
+            let Some((k, v)) = line.split_once('=') else {
+                continue;
+            };
+            let key = k.trim();
+            let val = match v.trim() {
+                "true" => true,
+                "false" => false,
+                _ => continue,
+            };
+            match (section.as_str(), key) {
+                ("Machines.Infuser", "enabled") => cfg.set_enabled(MachineKind::Infuser, val),
+                ("Machines.Crafter", "enabled") => cfg.set_enabled(MachineKind::Crafter, val),
+                ("Machines.Farmer", "enabled") => cfg.set_enabled(MachineKind::Farmer, val),
+                ("Machines.Farmer", "dynamicMysticalAgricultureRecipes") => {
+                    cfg.farmer_dynamic_mystical_agriculture_recipes = val;
+                }
+                ("Machines.Fertilizer", "enabled") => cfg.set_enabled(MachineKind::Fertilizer, val),
+                ("Machines.Enchanternator", "enabled") => {
+                    cfg.set_enabled(MachineKind::Enchanternator, val);
+                }
+                ("Machines.Infusion Altarnator", "enabled") => {
+                    cfg.set_enabled(MachineKind::InfusionAltarnator, val);
+                }
+                ("Machines.Awakening Altarnator", "enabled") => {
+                    cfg.set_enabled(MachineKind::AwakeningAltarnator, val);
+                }
+                _ => {}
+            }
+        }
+        cfg
+    }
+
+    pub fn summary(&self) -> String {
+        let flags: Vec<String> = MachineKind::ALL
+            .iter()
+            .map(|&k| format!("{}={}", k.path(), if self.is_enabled(k) { "on" } else { "off" }))
+            .collect();
+        format!(
+            "Config ({}): {}, dynamicMA={}",
+            Self::FILE_NAME,
+            flags.join(", "),
+            self.farmer_dynamic_mystical_agriculture_recipes
+        )
+    }
+}
+
+/// Overlay keys for cross-mod recipes gated on optional dependencies.
+pub fn optional_recipe_keys(has_mystical_agriculture: bool, has_mystical_agradditions: bool) -> Vec<&'static str> {
+    if !has_mystical_agriculture {
+        return Vec::new();
+    }
+    let mut keys = vec![
+        "recipe/mysticalautomation:awakening_altarnator",
+        "recipe/mysticalautomation:crafter",
+        "recipe/mysticalautomation:enchanternator",
+        "recipe/mysticalautomation:farmer",
+        "recipe/mysticalautomation:fertilizer",
+        "recipe/mysticalautomation:infuser",
+        "recipe/mysticalautomation:infusion_altarnator",
+        "recipe/mysticalautomation:farmer/inferium_seeds_tier_0",
+        "recipe/mysticalautomation:farmer/inferium_seeds_tier_1",
+        "recipe/mysticalautomation:farmer/inferium_seeds_tier_2",
+        "recipe/mysticalautomation:farmer/inferium_seeds_tier_3",
+        "recipe/mysticalautomation:farmer/inferium_seeds_tier_4",
+        "recipe/mysticalautomation:farmer/inferium_seeds_tier_5",
+    ];
+    if has_mystical_agradditions {
+        keys.push("recipe/mysticalautomation:farmer/inferium_seeds_tier_6");
+    }
+    keys
 }
 
 /// Vanilla crop max age lookup for Fertilizer growth stepping.

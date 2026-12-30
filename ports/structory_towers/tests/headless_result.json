@@ -10,7 +10,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,62 +23,257 @@
       "detail": "needle='Loaded template \"structory_towers:lighthouse\"' matched=True seen=['Loaded template \"structory_towers:lighthouse\" at 0, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
     },
     {
-      "step": "2:command",
+      "step": "2:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:farmer_outpost\\\" at 40, 70, 0\"],\"ok\":true}"
+      "detail": "{\"block\":\"minecraft:oak_planks\",\"loaded\":true,\"pos\":[3,70,5],\"state\":\"minecraft:oak_planks\"}"
     },
     {
-      "step": "3:assert_message",
+      "step": "3:command",
       "ok": true,
-      "detail": "needle='Loaded template \"structory_towers:farmer_outpost\"' matched=True seen=['Loaded template \"structory_towers:lighthouse\" at 0, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 40, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 40, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:farmer_outpost\\\" at 24, 70, 0\"],\"ok\":true}"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+      "detail": "needle='Loaded template \"structory_towers:farmer_outpost\"' matched=True seen=['Loaded template \"structory_towers:lighthouse\" at 0, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
     },
     {
-      "step": "5:assert_message",
+      "step": "5:assert_block",
       "ok": true,
-      "detail": "needle='Dropped' matched=True seen=['Loaded template \"structory_towers:lighthouse\" at 0, 70, 0', 'Dropped 4 items', 'Dropped 4 items', 'Loaded template \"structory_towers:farmer_outpost\" at 40, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+      "detail": "{\"block\":\"minecraft:oak_planks\",\"loaded\":true,\"pos\":[26,70,5],\"state\":\"minecraft:oak_planks\"}"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:small_firetower\\\" at -24, 70, 0\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 1 [Splash Uncraftable Potion]\"],\"ok\":true}"
+      "detail": "needle='Loaded template \"structory_towers:small_firetower\"' matched=True seen=['Loaded template \"structory_towers:lighthouse\" at 0, 70, 0', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
     },
     {
-      "step": "8:assert_message",
+      "step": "8:assert_block",
       "ok": true,
-      "detail": "needle='Potion' matched=True seen=['Dropped 4 items', 'Player21062 has made the advancement [Stone Age]', 'Dropped 4 items', 'Loaded template \"structory_towers:farmer_outpost\" at 40, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+      "detail": "{\"block\":\"minecraft:cobblestone\",\"loaded\":true,\"pos\":[-20,70,4],\"state\":\"minecraft:cobblestone\"}"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Running function structory_towers:fix_pillager\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:ocean_pillar\\\" at 0, 70, 24\"],\"ok\":true}"
     },
     {
       "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='Running function structory_towers:fix_pillager' matched=True seen=['Dropped 4 items', 'Player21062 has made the advancement [Stone Age]', 'Dropped 4 items', 'Loaded template \"structory_towers:farmer_outpost\" at 40, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+      "detail": "needle='Loaded template \"structory_towers:ocean_pillar\"' matched=True seen=['Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
     },
     {
-      "step": "11:command",
+      "step": "11:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"[Player21062] headless_probe_structory_towers\"],\"ok\":true}"
+      "detail": "{\"block\":\"minecraft:sand\",\"loaded\":true,\"pos\":[0,70,27],\"state\":\"minecraft:sand\"}"
     },
     {
-      "step": "12:assert_message",
+      "step": "12:command",
       "ok": true,
-      "detail": "needle='headless_probe_structory_towers' matched=True seen=['Dropped 4 items', 'Player21062 has made the advancement [Stone Age]', 'Dropped 4 items', 'Loaded template \"structory_towers:farmer_outpost\" at 40, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:fortress_tower\\\" at 0, 70, -24\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"structory_towers:fortress_tower\"' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "14:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:netherrack\",\"loaded\":true,\"pos\":[0,70,-21],\"state\":\"minecraft:netherrack\"}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:end_tower_1\\\" at 24, 70, 24\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"structory_towers:end_tower_1\"' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:end_stone\",\"loaded\":true,\"pos\":[29,70,29],\"state\":\"minecraft:end_stone\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:wizard_tower\\\" at -24, 70, -24\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"structory_towers:wizard_tower\"' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "20:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:magenta_terracotta\",\"loaded\":true,\"pos\":[-20,70,-17],\"state\":\"minecraft:magenta_terracotta\"}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"structory_towers:warped_outpost\\\" at -24, 70, 24\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"structory_towers:warped_outpost\"' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:polished_blackstone_bricks\",\"loaded\":true,\"pos\":[-19,82,29],\"state\":\"minecraft:polished_blackstone_bricks\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 3 items\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Saddle]\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Uncraftable Potion]\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Uncraftable Potion' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Uncraftable Potion]\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Uncraftable Potion' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Splash Uncraftable Potion]\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Splash Uncraftable Potion' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Uncraftable Potion]\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Uncraftable Potion' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Splash Uncraftable Potion]\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='Splash Uncraftable Potion' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Uncraftable Potion]\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_message",
+      "ok": true,
+      "detail": "needle='Uncraftable Potion' matched=True seen=['Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0', 'Loaded template \"structory_towers:lighthouse\" at 0, 70, 0']"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Running function structory_towers:fix_pillager\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_message",
+      "ok": true,
+      "detail": "needle='Running function structory_towers:fix_pillager' matched=True seen=['Loaded template \"structory_towers:end_tower_1\" at 24, 70, 24', 'Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0', 'Loaded template \"structory_towers:farmer_outpost\" at 24, 70, 0']"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player13547] headless_probe_structory_towers\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_message",
+      "ok": true,
+      "detail": "needle='headless_probe_structory_towers' matched=True seen=['Loaded template \"structory_towers:wizard_tower\" at -24, 70, -24', 'Loaded template \"structory_towers:end_tower_1\" at 24, 70, 24', 'Loaded template \"structory_towers:fortress_tower\" at 0, 70, -24', 'Loaded template \"structory_towers:ocean_pillar\" at 0, 70, 24', 'Loaded template \"structory_towers:small_firetower\" at -24, 70, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod structory_towers: invalid data file data/structory_towers/loot_table/basic/farm_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/fortress_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":7,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/lighthouse_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/mangrove_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/paranoid_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/pillager_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}; .pools[0].bonus_rolls: No key type in minecraft:context_float_provider_type {\"max\":1,\"min\":0}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/sacred_temple_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/strange_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/trader_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":7,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/warped_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/wizard_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/workshop_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/end_tower.json skipped: .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/sword_portal.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":3,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/toadstool.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":4}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":0,\"min\":{\"max\":8,\"min\":4}}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/crimson_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/dark_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/desert_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/farm_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/forager_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":7,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/fortress_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/lighthouse_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/mangrove_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/nomad_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/paranoid_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/pillager_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":3,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/sacred_temple_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/small_firetower_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/strange_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/trader_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":5}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/warped_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/wizard_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":3,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/workshop_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}\nmod structory_towers: invalid data file data/structory_towers/loot_table/workshop_minecart.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nHorizon: network recipes key: mods=c1ca14 features=cfe2f3 packs=75bc60 resources=37da7b defaults=4bffe6 recipes=0d09ff\nHorizon: the network recipes are built (31 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[12:59:21] [Server thread/INFO]: System chat: Player21062 has made the advancement [Stone Age]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.9
+  "log_tail": "mod structory_towers: invalid data file data/structory_towers/loot_table/basic/dark_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/desert_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/farm_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/fortress_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":7,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/lighthouse_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/mangrove_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/paranoid_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/pillager_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}; .pools[0].bonus_rolls: No key type in minecraft:context_float_provider_type {\"max\":1,\"min\":0}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/sacred_temple_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/strange_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/trader_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":7,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/warped_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/wizard_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/basic/workshop_basic.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/end_tower.json skipped: .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/sword_portal.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":3,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/toadstool.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":4}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":0,\"min\":{\"max\":8,\"min\":4}}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/crimson_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/dark_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/desert_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/farm_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/forager_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":7,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/fortress_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/lighthouse_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/mangrove_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":4,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/nomad_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/paranoid_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/pillager_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":3,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/sacred_temple_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/small_firetower_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/strange_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/trader_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":5}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/warped_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/wizard_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":3,\"min\":2}\nmod structory_towers: invalid data file data/structory_towers/loot_table/top/workshop_top.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":5,\"min\":3}; .pools[1].rolls: No key type in minecraft:context_int_provider_type {\"max\":2,\"min\":1}\nmod structory_towers: invalid data file data/structory_towers/loot_table/workshop_minecart.json skipped: .pools[0].rolls: No key type in minecraft:context_int_provider_type {\"max\":6,\"min\":4}\nHorizon: network recipes key: mods=c1ca14 features=cfe2f3 packs=75bc60 resources=41d70f defaults=627bb3 recipes=94976b\nHorizon: the network recipes are built (31 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 7.07
 }

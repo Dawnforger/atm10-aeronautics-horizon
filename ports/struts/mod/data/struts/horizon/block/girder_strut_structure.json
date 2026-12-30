@@ -6,7 +6,9 @@
     "explosion_resistance": 6.0,
     "sounds": "minecraft:netherite_block",
     "requires_tool": false,
-    "occludes": false
+    "occludes": false,
+    "replaceable": true,
+    "map_color": 6
   },
   "shapes": {
     "default": []

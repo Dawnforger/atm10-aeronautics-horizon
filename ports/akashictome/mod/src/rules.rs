@@ -287,11 +287,23 @@ pub fn format_mod_display_name(mod_id: &str) -> String {
 ///
 /// Returns `Vec<(text, argb_color)>`. Empty when there are no stored books.
 pub fn build_tooltip_lines(entries: &[(String, String)], shift_down: bool) -> Vec<(String, u32)> {
+    build_tooltip_lines_localized(entries, shift_down, None)
+}
+
+/// Builds tooltip lines using an optional translated shift-hint string from the client host.
+pub fn build_tooltip_lines_localized(
+    entries: &[(String, String)],
+    shift_down: bool,
+    shift_hint: Option<&str>,
+) -> Vec<(String, u32)> {
     if entries.is_empty() {
         return Vec::new();
     }
     if !shift_down {
-        return vec![("§7Hold §bSHIFT§7 for more info".to_string(), COLOR_GRAY)];
+        let hint = shift_hint
+            .filter(|s| !s.is_empty())
+            .unwrap_or("§7Hold §bSHIFT§7 for more info");
+        return vec![(hint.to_string(), COLOR_GRAY)];
     }
     let mut lines = Vec::new();
     let mut last_mod = String::new();
@@ -306,6 +318,14 @@ pub fn build_tooltip_lines(entries: &[(String, String)], shift_down: bool) -> Ve
         lines.push((format!("  - {name}"), COLOR_WHITE));
     }
     lines
+}
+
+/// Resolves a stored entry's effective mod key, ignoring empty `defined_mod` values.
+pub fn resolve_defined_mod_key(cfg: &Config, defined_mod: Option<&str>, item_id: &str) -> String {
+    if let Some(dm) = defined_mod.filter(|s| !s.is_empty()) {
+        return dm.to_string();
+    }
+    mod_from_item_id(cfg, item_id)
 }
 
 /// Returns `true` when the crafting grid contains at least 2 slots (`canCraftInDimensions`).
@@ -334,9 +354,7 @@ pub fn compute_picker_layout(
     let cols = cols.min(7);
     let rows = count.div_ceil(cols);
     let step = slot_size + gap;
-    let total_w = (cols as f32) * step - gap;
     let total_h = (rows as f32) * step - gap;
-    let start_x = center[0] - total_w * 0.5;
     let start_y = center[1] - total_h * 0.5;
 
     let mut out = Vec::with_capacity(count);
@@ -346,7 +364,6 @@ pub fn compute_picker_layout(
         let items_in_row = if r + 1 == rows { count - r * cols } else { cols };
         let row_w = (items_in_row as f32) * step - gap;
         let row_x = center[0] - row_w * 0.5;
-        let _ = start_x;
         out.push([row_x + (c as f32) * step, start_y + (r as f32) * step]);
     }
     out
@@ -446,11 +463,17 @@ impl TomeState {
         Ok(defined_mod)
     }
 
-    /// Finds a stored book matching `target_mod` by `defined_mod` or resolved item namespace.
+    /// Finds a stored book matching `target_mod`: exact `defined_mod` match first,
+    /// then fallback to alias-resolved item namespace.
     pub fn find_index_for_mod(&self, cfg: &Config, target_mod: &str) -> Option<usize> {
-        self.stored.iter().position(|b| {
-            b.defined_mod == target_mod || mod_from_item_id(cfg, &b.item_id) == target_mod
-        })
+        self.stored
+            .iter()
+            .position(|b| b.defined_mod == target_mod)
+            .or_else(|| {
+                self.stored
+                    .iter()
+                    .position(|b| mod_from_item_id(cfg, &b.item_id) == target_mod)
+            })
     }
 
     /// Morphs the tome to `target_mod` (or unmorphs when `target_mod == "minecraft"`).

@@ -1,0 +1,18 @@
+{
+  "port_id": "createthrusters_bundled",
+  "verdict": "APPROVED",
+  "parity_pct": 48,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ARR_USE_JAR: outer jar gadgets-and-gizmos-bundled-2.0-pre-release-4.jar is a JarJar wrapper (createthrusters=All Rights Reserved, gadgetsngizmos=MIT) so [[jar]]/use-jar cannot expose nested META-INF/jarjar/createthrusters assets; all 51 blocks & 37 items use clean-room procedurally generated 16x16 PNG textures and exact template-matched JSON instead of upstream textures/sounds",
+    "No Create/Sable/Simulated native ports in Horizon 0342a42: rotational SU torque networks, sub-level ship physics thrust forces, and gyroscope sub-level orientation feeds cannot bind directly",
+    "Custom GLSL thruster plume shaders, live CCTV camera feed textures, and Ponder 3D scenes are outside Horizon 0342a42 mod API",
+    "Interactive Advanced Contraption Controller V2 node-graph UI and Smart Tablet app ecosystem are not yet implemented (graph validation rules and node cap 512 are ported)",
+    "264 upstream NeoForge Mixins (createthrusters: 165, gadgetsngizmos: 99), Curios/Accessories slots, and ComputerCraft Lua peripherals (53 files) are not supported by Horizon 0342a42 mod API",
+    "Foreign-namespace recipes (create:*, tfmg:*, oritech:*, ad_astra:*) are represented via 86 clean-room vanilla-compatible crafting recipes and 40 fuel lookup table entries rather than foreign data/<ns>/ files"
+  ],
+  "notes": "Verified clean via wave_verify.py (104/104 steps ok, 0 log_errors, 11.68s), texture_audit.py (upgraded from 36% blk=0/51 itm=0/88 furn=2 fb=51 to 100%, ok=True, 51/51 blocks, 88/88 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), deep nested-jar ARR check (0 leaks across 923 outer+nested asset hashes), NOTICE bundled (split license: outer/createthrusters ARR, gadgetsngizmos MIT), and visual_block_check.py createthrusters_bundled_blocks.png (12/12 crisp procedural blocks incl. analogue_joystick, 0 missing/X-ray; the texture_warnings printed during the batch run came from co-installed aether nitrogen_internals/cube_top/template_farmland). dist/createthrusters_bundled.hmod (287,191 B, sha256=2e750cacee38990dc865ca6ada896b70175c1295a8d39b199aa4f6aecb9bf69d). Parity 48% reflects missing Create/Sable/Simulated rotational physics, procedural assets, no GLSL/CCTV/Ponder/ACC UI, 264 Mixins/Curios/CC Lua unsupported."
+}

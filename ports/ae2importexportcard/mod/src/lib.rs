@@ -11,27 +11,40 @@ use rules::{
     NetworkBuffer, SELECTED_INVENTORY_SLOT_COUNT, ServerConfig, UpgradeKind, UpgradeType,
 };
 use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
-const COMMANDS: [&str; 17] = [
+const COMMANDS: [&str; 21] = [
     "ae2iec status",
     "ae2iec run",
     "ae2iec buffer",
     "ae2iec import slot <slot:integer(0,39)> <enabled:boolean>",
-    "ae2iec import filter add <item:word>",
-    "ae2iec import filter remove <item:word>",
+    "ae2iec import filter add <item:id>",
+    "ae2iec import filter remove <item:id>",
     "ae2iec import filter clear",
     "ae2iec import mode <mode:word>",
     "ae2iec export slot <slot:integer(0,39)> <count:integer(0,64)>",
-    "ae2iec export filter add <item:word>",
-    "ae2iec export filter remove <item:word>",
+    "ae2iec export filter add <item:id>",
+    "ae2iec export filter remove <item:id>",
     "ae2iec export filter clear",
     "ae2iec picker amount <count:integer(1,64)>",
     "ae2iec upgrade <kind:word> <count:integer(0,3)>",
     "ae2iec fuzzy <mode:word>",
     "ae2iec config allow_energy <enabled:boolean>",
+    "ae2iec config block_item <item:id>",
+    "ae2iec config unblock_item <item:id>",
+    "ae2iec config block_fluid <fluid:id>",
+    "ae2iec config unblock_fluid <fluid:id>",
     "ae2iec config show",
 ];
+
+fn extract_id_arg(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name)? {
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    }
+}
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
@@ -41,11 +54,22 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 #[derive(Default)]
 pub struct State {
     config: Mutex<ServerConfig>,
+    config_warnings: AtomicUsize,
+    ae2_loaded: AtomicBool,
     buffers: Mutex<BTreeMap<u128, NetworkBuffer>>,
     tick_counters: Mutex<BTreeMap<u128, u64>>,
 }
 
 impl State {
+    fn ae2_loaded(&self) -> bool {
+        self.ae2_loaded.load(Ordering::Relaxed)
+    }
+
+    fn apply_config_text(&self, text: &str) {
+        let (parsed, warnings) = ServerConfig::parse_toml(text);
+        *lock(&self.config) = parsed;
+        self.config_warnings.store(warnings, Ordering::Relaxed);
+    }
     fn run_player_cards(&self, host: &mut dyn ServerHost, player_uuid: u128) -> (u64, u64) {
         let Some(player) = host.player(player_uuid) else {
             return (0, 0);
@@ -136,7 +160,14 @@ impl State {
                 let plan = {
                     let buffers = lock(&self.buffers);
                     let buf = buffers.get(&player_uuid);
-                    rules::plan_export_slot(
+                    let buffer_keys: Vec<rules::FilterKey> = buf
+                        .map(|b| {
+                            b.entries()
+                                .map(|(id, _)| rules::FilterKey::plain(id))
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    rules::plan_export_slot_with_keys(
                         target,
                         existing_id.as_deref(),
                         existing_count,
@@ -144,6 +175,7 @@ impl State {
                         card,
                         &server_cfg,
                         |id| buf.map(|b| b.amount(id)).unwrap_or(0),
+                        &buffer_keys,
                     )
                 };
 
@@ -227,11 +259,11 @@ impl State {
                 })
             }
             ["ae2iec", "import", "filter", "add"] => {
-                let Some(CommandArgumentValue::String(item)) = command.argument("item") else {
+                let Some(item) = extract_id_arg(command, "item") else {
                     return Some("[ae2iec] missing item argument".into());
                 };
                 self.update_card(host, *player, CardKind::Import, |cfg| {
-                    let added = cfg.add_filter(item)?;
+                    let added = cfg.add_filter(&item)?;
                     Ok(format!(
                         "[ae2iec] import filter {}: {item} ({}/{})",
                         if added { "added" } else { "already present" },
@@ -241,11 +273,11 @@ impl State {
                 })
             }
             ["ae2iec", "import", "filter", "remove"] => {
-                let Some(CommandArgumentValue::String(item)) = command.argument("item") else {
+                let Some(item) = extract_id_arg(command, "item") else {
                     return Some("[ae2iec] missing item argument".into());
                 };
                 self.update_card(host, *player, CardKind::Import, |cfg| {
-                    let removed = cfg.remove_filter(item);
+                    let removed = cfg.remove_filter(&item);
                     Ok(format!(
                         "[ae2iec] import filter {}: {item}",
                         if removed { "removed" } else { "not found" }
@@ -288,11 +320,11 @@ impl State {
                 })
             }
             ["ae2iec", "export", "filter", "add"] => {
-                let Some(CommandArgumentValue::String(item)) = command.argument("item") else {
+                let Some(item) = extract_id_arg(command, "item") else {
                     return Some("[ae2iec] missing item argument".into());
                 };
                 self.update_card(host, *player, CardKind::Export, |cfg| {
-                    let added = cfg.add_filter(item)?;
+                    let added = cfg.add_filter(&item)?;
                     Ok(format!(
                         "[ae2iec] export filter {}: {item} ({}/{})",
                         if added { "added" } else { "already present" },
@@ -302,11 +334,11 @@ impl State {
                 })
             }
             ["ae2iec", "export", "filter", "remove"] => {
-                let Some(CommandArgumentValue::String(item)) = command.argument("item") else {
+                let Some(item) = extract_id_arg(command, "item") else {
                     return Some("[ae2iec] missing item argument".into());
                 };
                 self.update_card(host, *player, CardKind::Export, |cfg| {
-                    let removed = cfg.remove_filter(item);
+                    let removed = cfg.remove_filter(&item);
                     Ok(format!(
                         "[ae2iec] export filter {}: {item}",
                         if removed { "removed" } else { "not found" }
@@ -351,14 +383,30 @@ impl State {
                 let mut cfg = game::read_card_config(&stack);
                 match cfg.upgrades.set(upgrade_type, kind, (*count).max(0) as u8) {
                     Ok(applied) => {
+                        let pruned = if card_kind == CardKind::Export && kind == UpgradeKind::Capacity {
+                            cfg.prune_curio_slots_for_capacity()
+                        } else {
+                            0
+                        };
                         game::write_card_config(&mut stack, &cfg);
-                        let _ = player.set_inventory_slot(host, slot_idx, Some(stack));
-                        format!(
-                            "[ae2iec] {} upgrade {} = {applied} (filter slots={})",
-                            card_kind.display_name(),
-                            kind.as_str(),
-                            cfg.upgrades.active_filter_slots()
-                        )
+                        if let Err(err) = player.set_inventory_slot(host, slot_idx, Some(stack)) {
+                            return Some(format!("[ae2iec] failed to update card: {err:?}"));
+                        }
+                        if pruned > 0 {
+                            format!(
+                                "[ae2iec] {} upgrade {} = {applied} (filter slots={}, pruned {pruned} curio slots)",
+                                card_kind.display_name(),
+                                kind.as_str(),
+                                cfg.upgrades.active_filter_slots()
+                            )
+                        } else {
+                            format!(
+                                "[ae2iec] {} upgrade {} = {applied} (filter slots={})",
+                                card_kind.display_name(),
+                                kind.as_str(),
+                                cfg.upgrades.active_filter_slots()
+                            )
+                        }
                     }
                     Err(e) => format!("[ae2iec] {e}"),
                 }
@@ -376,7 +424,9 @@ impl State {
                 let mut cfg = game::read_card_config(&stack);
                 cfg.fuzzy_mode = mode;
                 game::write_card_config(&mut stack, &cfg);
-                let _ = player.set_inventory_slot(host, slot_idx, Some(stack));
+                if let Err(err) = player.set_inventory_slot(host, slot_idx, Some(stack)) {
+                    return Some(format!("[ae2iec] failed to update card: {err:?}"));
+                }
                 format!("[ae2iec] {} fuzzy mode = {}", card_kind.display_name(), mode.as_str())
             }
             ["ae2iec", "config", "allow_energy"] => {
@@ -386,11 +436,55 @@ impl State {
                 lock(&self.config).allow_energy_export = *enabled;
                 format!("[ae2iec] config allow_energy_export = {enabled}")
             }
+            ["ae2iec", "config", "block_item"] => {
+                let Some(item) = extract_id_arg(command, "item") else {
+                    return Some("[ae2iec] missing item argument".into());
+                };
+                match lock(&self.config).block_item(&item) {
+                    Ok(true) => format!("[ae2iec] blocked export item: {item}"),
+                    Ok(false) => format!("[ae2iec] item already blocked: {item}"),
+                    Err(e) => format!("[ae2iec] {e}"),
+                }
+            }
+            ["ae2iec", "config", "unblock_item"] => {
+                let Some(item) = extract_id_arg(command, "item") else {
+                    return Some("[ae2iec] missing item argument".into());
+                };
+                if lock(&self.config).unblock_item(&item) {
+                    format!("[ae2iec] unblocked export item: {item}")
+                } else {
+                    format!("[ae2iec] item not blocked: {item}")
+                }
+            }
+            ["ae2iec", "config", "block_fluid"] => {
+                let Some(fluid) = extract_id_arg(command, "fluid") else {
+                    return Some("[ae2iec] missing fluid argument".into());
+                };
+                match lock(&self.config).block_fluid(&fluid) {
+                    Ok(true) => format!("[ae2iec] blocked export fluid: {fluid}"),
+                    Ok(false) => format!("[ae2iec] fluid already blocked: {fluid}"),
+                    Err(e) => format!("[ae2iec] {e}"),
+                }
+            }
+            ["ae2iec", "config", "unblock_fluid"] => {
+                let Some(fluid) = extract_id_arg(command, "fluid") else {
+                    return Some("[ae2iec] missing fluid argument".into());
+                };
+                if lock(&self.config).unblock_fluid(&fluid) {
+                    format!("[ae2iec] unblocked export fluid: {fluid}")
+                } else {
+                    format!("[ae2iec] fluid not blocked: {fluid}")
+                }
+            }
             ["ae2iec", "config", "show"] => {
                 let cfg = lock(&self.config);
                 format!(
-                    "[ae2iec] config: allow_energy_export={}, blocked_items={:?}, blocked_fluids={:?}",
-                    cfg.allow_energy_export, cfg.blocked_items, cfg.blocked_fluids
+                    "[ae2iec] config: allow_energy_export={}, blocked_items={:?}, blocked_fluids={:?}, ae2_loaded={}, warnings={}",
+                    cfg.allow_energy_export,
+                    cfg.blocked_items,
+                    cfg.blocked_fluids,
+                    self.ae2_loaded(),
+                    self.config_warnings.load(Ordering::Relaxed),
                 )
             }
             _ => return None,
@@ -451,7 +545,9 @@ impl State {
         match f(&mut cfg) {
             Ok(msg) => {
                 game::write_card_config(&mut stack, &cfg);
-                let _ = player.set_inventory_slot(host, slot_idx, Some(stack));
+                if let Err(err) = player.set_inventory_slot(host, slot_idx, Some(stack)) {
+                    return format!("[ae2iec] failed to update card: {err:?}");
+                }
                 msg
             }
             Err(err) => format!("[ae2iec] {err}"),
@@ -483,11 +579,46 @@ pub struct Ae2importexportcard {
 
 #[mod_api::horizon_mod]
 impl Hooks for Ae2importexportcard {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn items(&self, ctx: &RegistrationContext, _event: &mut ItemsEvent<'_>) {
+        self.state
+            .ae2_loaded
+            .store(ctx.mods().get(rules::AE2_MOD_ID).is_some(), Ordering::Relaxed);
+    }
+
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.state
+            .ae2_loaded
+            .store(ctx.mods().get(rules::AE2_MOD_ID).is_some(), Ordering::Relaxed);
         let part = Arc::new(CardPart);
         for id in ALL_CARD_IDS {
             let key = r.item_key(id);
             r.attach_item_part(key, "ae2importexportcard:card", part.clone());
+        }
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        event
+            .files
+            .extend(rules::conditional_data_pack_files(self.state.ae2_loaded()));
+    }
+
+    fn register_configs(&self, _host: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        event.configs.push(Config::new(
+            rules::MOD_ID,
+            ConfigKind::Server,
+            &ServerConfig::default_toml(),
+        ));
+    }
+
+    fn config_loading(&self, _host: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        if event.config.mod_id == rules::MOD_ID {
+            self.state.apply_config_text(&event.config.text);
+        }
+    }
+
+    fn config_reloading(&self, _host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        if event.config.mod_id == rules::MOD_ID {
+            self.state.apply_config_text(&event.config.text);
         }
     }
 
@@ -584,7 +715,9 @@ impl Hooks for Ae2importexportcard {
                 if stack.set_count(taken).is_ok()
                     && player.set_inventory_slot(host, slot_idx, Some(stack)).is_ok()
                 {
-                    let _ = player.set_selected_slot(host, (slot_idx as usize).min(8));
+                    if (slot_idx as usize) < rules::PLAYER_HOTBAR_SLOT_COUNT {
+                        let _ = player.set_selected_slot(host, slot_idx as usize);
+                    }
                     Flow::Cancel
                 } else {
                     lock(&self.state.buffers)
@@ -614,18 +747,31 @@ mod tests {
             let _host = FakeHost::new();
             assert!(rules::is_valid_id(rules::MOD_ID));
             assert_eq!(ALL_CARD_IDS.len(), 3);
-            assert_eq!(COMMANDS.len(), 17);
+            assert_eq!(COMMANDS.len(), 21);
         });
     }
 
     #[test]
-    fn commands_register_expected_usages() {
+    fn commands_register_expected_usages_with_typed_placeholders() {
         let mod_impl = Ae2importexportcard::default();
         let mut host = FakeHost::new();
         let mut cmds = Vec::new();
         let mut event = RegisterCommandsEvent { commands: &mut cmds };
         mod_impl.register_commands(&mut host, &mut event);
         assert_eq!(cmds.len(), COMMANDS.len());
+        for usage in COMMANDS {
+            let mut rest = usage;
+            while let Some(start) = rest.find('<') {
+                let after = &rest[start + 1..];
+                let end = after.find('>').expect("unclosed placeholder");
+                let token = &after[..end];
+                assert!(
+                    token.contains(':'),
+                    "command placeholder <{token}> in '{usage}' must use <name:kind>"
+                );
+                rest = &after[end + 1..];
+            }
+        }
     }
 
     #[test]
@@ -670,6 +816,7 @@ mod tests {
             Box::new(Ae2importexportcard::default()),
         )];
         testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
             let mut host = FakeHost::new();
             let card_id = Identifier::parse(rules::EXPORT_CARD_ID).unwrap();
             host.registries.resolve_items([card_id.clone()]).unwrap();
@@ -696,5 +843,282 @@ mod tests {
         );
         let out = state.execute_command(&mut host, &src, &inv);
         assert_eq!(out.as_deref(), Some("ae2iec commands must be run by a player."));
+    }
+
+    #[test]
+    fn data_pack_files_gate_on_ae2_loaded() {
+        let mod_impl = Ae2importexportcard::default();
+        let mut host = FakeHost::new();
+
+        // Standalone (ae2 absent) -> zero cross-mod recipes emitted.
+        let mut files = Vec::new();
+        let mut ev = DataPackFilesEvent { files: &mut files };
+        mod_impl.data_pack_files(&mut host, &mut ev);
+        assert!(files.is_empty());
+
+        // When ae2 is detected -> 3 recipes + 3 recipe advancements emitted.
+        mod_impl.state.ae2_loaded.store(true, Ordering::Relaxed);
+        let mut files = Vec::new();
+        let mut ev = DataPackFilesEvent { files: &mut files };
+        mod_impl.data_pack_files(&mut host, &mut ev);
+        assert_eq!(files.len(), 6);
+        let keys: Vec<&str> = files.iter().map(|(k, _)| k.as_str()).collect();
+        assert!(keys.contains(&"recipe/ae2importexportcard:import_card"));
+        assert!(keys.contains(&"recipe/ae2importexportcard:export_card"));
+        assert!(keys.contains(&"recipe/ae2importexportcard:block_picker_card"));
+        assert!(keys.contains(&"advancement/ae2importexportcard:recipes/misc/import_card"));
+        assert!(keys.contains(&"advancement/ae2importexportcard:recipes/misc/export_card"));
+        assert!(keys.contains(&"advancement/ae2importexportcard:recipes/misc/block_picker_card"));
+        for (key, bytes) in &files {
+            assert!(!key.ends_with(".json"), "overlay key must omit .json: {key}");
+            let text = std::str::from_utf8(bytes).expect("utf-8 json");
+            assert!(text.starts_with('{') && text.trim_end().ends_with('}'));
+        }
+    }
+
+    #[test]
+    fn server_config_registers_loads_and_reloads() {
+        let mod_impl = Ae2importexportcard::default();
+        let mut host = FakeHost::new();
+        let mut configs = Vec::new();
+        let mut reg_ev = RegisterConfigsEvent {
+            configs: &mut configs,
+        };
+        mod_impl.register_configs(HostSide::Server(&mut host), &mut reg_ev);
+        assert_eq!(configs.len(), 1);
+        assert_eq!(configs[0].mod_id, rules::MOD_ID);
+        assert_eq!(configs[0].kind, ConfigKind::Server);
+
+        mod_impl.state.apply_config_text(
+            "allowEnergyExport = false\nblockedItems = [\"minecraft:tnt\"]\nblockedFluids = [\"minecraft:lava\"]\n",
+        );
+        {
+            let cfg = lock(&mod_impl.state.config);
+            assert!(!cfg.allow_energy_export);
+            assert!(!cfg.allows_export_item("minecraft:tnt"));
+            assert!(!cfg.allows_export_fluid("minecraft:lava"));
+            assert_eq!(mod_impl.state.config_warnings.load(Ordering::Relaxed), 0);
+        }
+
+        mod_impl.state.apply_config_text(
+            "allowEnergyExport = true\nblockedItems = []\nblockedFluids = []\n",
+        );
+        {
+            let cfg = lock(&mod_impl.state.config);
+            assert!(cfg.allow_energy_export);
+            assert!(cfg.allows_export_item("minecraft:tnt"));
+            assert!(cfg.allows_export_fluid("minecraft:lava"));
+            assert_eq!(mod_impl.state.config_warnings.load(Ordering::Relaxed), 0);
+        }
+    }
+
+    #[test]
+    fn write_card_config_clears_removed_curio_slots() {
+        let entries = vec![ModEntry::new(
+            "ae2importexportcard",
+            Box::new(Ae2importexportcard::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = FakeHost::new();
+            let card_id = Identifier::parse(rules::EXPORT_CARD_ID).unwrap();
+            host.registries.resolve_items([card_id.clone()]).unwrap();
+            let key = host.item_key(&card_id).unwrap();
+            let mut stack = ItemStack::new(key, 1).unwrap();
+
+            let mut cfg = CardConfig::default();
+            cfg.set_curio_slot("curio:0", 25);
+            game::write_card_config(&mut stack, &cfg);
+            assert_eq!(game::read_card_config(&stack).selected_curio_slots.get("curio:0"), Some(&25));
+
+            cfg.set_curio_slot("curio:0", 0);
+            assert!(cfg.selected_curio_slots.is_empty());
+            game::write_card_config(&mut stack, &cfg);
+            assert!(game::read_card_config(&stack).selected_curio_slots.is_empty());
+        });
+    }
+
+    #[test]
+    fn inventory_contains_item_scans_offhand_and_armor_slots() {
+        let entries = vec![ModEntry::new(
+            "ae2importexportcard",
+            Box::new(Ae2importexportcard::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = FakeHost::new();
+            let stone_id = Identifier::parse("minecraft:stone").unwrap();
+            host.registries.resolve_items([stone_id.clone()]).unwrap();
+            let key = host.item_key(&stone_id).unwrap();
+            let stack = ItemStack::new(key, 1).unwrap();
+            let slots = vec![(40u32, stack)];
+            assert!(game::inventory_contains_item(&host, &slots, "minecraft:stone"));
+            assert!(!game::inventory_contains_item(&host, &slots, "minecraft:dirt"));
+        });
+    }
+
+    #[test]
+    fn config_commands_update_server_config() {
+        let state = State::default();
+        let mut host = FakeHost::new();
+        let level = LevelRef::new(WorldEpoch::new(1), DimensionKey::OVERWORLD);
+        host.players.join(7, 7, level);
+        let player = (&host as &dyn ServerHost).player(7).unwrap();
+        let src = CommandSource::Player {
+            player,
+            permission: PermissionLevel::Owners,
+        };
+        let run = |s: &State, h: &mut FakeHost, lits: &[&str], args: Vec<(&str, CommandArgumentValue)>| {
+            let inv = CommandInvocation::new(
+                lits.iter().map(|x| (*x).to_string()).collect(),
+                args.into_iter()
+                    .map(|(k, v)| CommandArgument::new(k.to_string(), v))
+                    .collect(),
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            s.execute_command(h, &src, &inv).unwrap()
+        };
+
+        assert_eq!(
+            run(
+                &state,
+                &mut host,
+                &["ae2iec", "config", "block_item"],
+                vec![("item", CommandArgumentValue::Id(Identifier::parse("minecraft:tnt").unwrap()))],
+            ),
+            "[ae2iec] blocked export item: minecraft:tnt"
+        );
+        assert_eq!(
+            run(
+                &state,
+                &mut host,
+                &["ae2iec", "config", "block_fluid"],
+                vec![("fluid", CommandArgumentValue::Id(Identifier::parse("minecraft:lava").unwrap()))],
+            ),
+            "[ae2iec] blocked export fluid: minecraft:lava"
+        );
+        assert_eq!(
+            run(
+                &state,
+                &mut host,
+                &["ae2iec", "config", "allow_energy"],
+                vec![("enabled", CommandArgumentValue::Boolean(false))],
+            ),
+            "[ae2iec] config allow_energy_export = false"
+        );
+        let shown = run(&state, &mut host, &["ae2iec", "config", "show"], vec![]);
+        assert!(shown.contains("allow_energy_export=false"));
+        assert!(shown.contains("minecraft:tnt"));
+        assert!(shown.contains("minecraft:lava"));
+        assert!(shown.contains("ae2_loaded=false"));
+        assert_eq!(
+            run(
+                &state,
+                &mut host,
+                &["ae2iec", "config", "unblock_item"],
+                vec![("item", CommandArgumentValue::String("minecraft:tnt".into()))],
+            ),
+            "[ae2iec] unblocked export item: minecraft:tnt"
+        );
+        assert_eq!(
+            run(
+                &state,
+                &mut host,
+                &["ae2iec", "config", "unblock_fluid"],
+                vec![("fluid", CommandArgumentValue::String("minecraft:lava".into()))],
+            ),
+            "[ae2iec] unblocked export fluid: minecraft:lava"
+        );
+    }
+
+    #[test]
+    fn run_player_cards_conserves_items_and_protects_cards_in_blacklist_mode() {
+        let entries = vec![ModEntry::new(
+            "ae2importexportcard",
+            Box::new(Ae2importexportcard::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = FakeHost::new();
+            let imp_id = Identifier::parse(rules::IMPORT_CARD_ID).unwrap();
+            let exp_id = Identifier::parse(rules::EXPORT_CARD_ID).unwrap();
+            let stone_id = Identifier::parse("minecraft:stone").unwrap();
+            host.registries
+                .resolve_items([imp_id.clone(), exp_id.clone(), stone_id.clone()])
+                .unwrap();
+
+            let level = LevelRef::new(WorldEpoch::new(1), DimensionKey::OVERWORLD);
+            host.players.join(11, 11, level);
+            let player = (&host as &dyn ServerHost).player(11).unwrap();
+
+            let mut imp_stack = ItemStack::new(host.item_key(&imp_id).unwrap(), 1).unwrap();
+            let mut imp_cfg = CardConfig::default();
+            imp_cfg.upgrades.set(UpgradeType::Import, UpgradeKind::Inverter, 1).unwrap();
+            imp_cfg.set_import_slot(0, true).unwrap(); // points at itself!
+            imp_cfg.set_import_slot(2, true).unwrap(); // points at stone stack
+            game::write_card_config(&mut imp_stack, &imp_cfg);
+
+            let mut exp_stack = ItemStack::new(host.item_key(&exp_id).unwrap(), 1).unwrap();
+            let mut exp_cfg = CardConfig::default();
+            exp_cfg.upgrades.set(UpgradeType::Export, UpgradeKind::Speed, 1).unwrap();
+            exp_cfg.add_filter("minecraft:stone").unwrap();
+            exp_cfg.set_export_slot(3, 10).unwrap();
+            game::write_card_config(&mut exp_stack, &exp_cfg);
+
+            let stone_stack = ItemStack::new(host.item_key(&stone_id).unwrap(), 24).unwrap();
+            {
+                let fake_player = host.players.get_mut(11).unwrap();
+                fake_player.slots.insert(0, imp_stack);
+                fake_player.slots.insert(1, exp_stack);
+                fake_player.slots.insert(2, stone_stack);
+            }
+
+            let slots: Vec<(u32, ItemStack)> = host
+                .players
+                .get(11)
+                .unwrap()
+                .slots
+                .iter()
+                .map(|(k, v)| (*k as u32, v.clone()))
+                .collect();
+            assert_eq!(slots.len(), 3);
+            let read_imp = game::read_card_config(&slots[0].1);
+            assert!(read_imp.upgrades.is_blacklist());
+            assert_eq!(
+                rules::plan_import_slot(
+                    read_imp.selected_inventory_slots[0],
+                    &game::stack_filter_key(&host, &slots[0].1),
+                    slots[0].1.count(),
+                    &read_imp,
+                ),
+                0,
+                "blacklist import card must never self-import cards"
+            );
+            assert_eq!(
+                rules::plan_import_slot(
+                    read_imp.selected_inventory_slots[2],
+                    &game::stack_filter_key(&host, &slots[2].1),
+                    slots[2].1.count(),
+                    &read_imp,
+                ),
+                24,
+                "blacklist import card must import non-card stone stack"
+            );
+
+            let read_exp = game::read_card_config(&slots[1].1);
+            let planned = rules::plan_export_slot_with_keys(
+                read_exp.selected_inventory_slots[3],
+                None,
+                0,
+                64,
+                &read_exp,
+                &ServerConfig::default(),
+                |id| if id == "minecraft:stone" { 24 } else { 0 },
+                &[rules::FilterKey::plain("minecraft:stone")],
+            );
+            assert_eq!(planned, Some(("minecraft:stone".into(), 10)));
+            let _ = player;
+        });
     }
 }

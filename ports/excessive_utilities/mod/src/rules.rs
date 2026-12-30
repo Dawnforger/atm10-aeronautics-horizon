@@ -232,10 +232,10 @@ pub fn wind_mill_gp(
         return 0.0;
     }
     let wave = ((game_time as f32 * TAU as f32) as f64 / 6000.0).sin();
-    let weather = if is_raining {
-        1.0
-    } else if is_thundering {
+    let weather = if is_thundering {
         2.0
+    } else if is_raining {
+        1.0
     } else {
         0.0
     };

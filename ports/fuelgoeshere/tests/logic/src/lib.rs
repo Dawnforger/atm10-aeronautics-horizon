@@ -354,5 +354,205 @@ mod tests {
 
         let empty = rules::format_status_message(false, &[]);
         assert!(empty.contains("(fallback)=[(empty)]"));
+
+        let bound_empty = rules::format_status_message(true, &[]);
+        assert!(bound_empty.contains("(tag)=[(empty)]"));
+    }
+
+    #[test]
+    fn forced_fuels_tag_json_matches_defaults() {
+        let raw = include_str!("../../../mod/data/fuelgoeshere/tags/item/forced_fuels.json");
+        assert!(
+            raw.contains("\"replace\": false"),
+            "expected replace: false in forced_fuels.json: {raw}"
+        );
+        for fuel in rules::DEFAULT_FORCED_FUELS {
+            let needle = format!("\"{fuel}\"");
+            assert!(
+                raw.contains(&needle),
+                "missing default fuel {needle} in forced_fuels.json: {raw}"
+            );
+        }
+    }
+
+    #[test]
+    fn handles_custom_fuel_slot_caps_and_overstacked_sources() {
+        // Non-stackable fuel (e.g., lava bucket added via datapack)
+        assert_eq!(
+            rules::plan_fuel_route(
+                true,
+                true,
+                FurnaceContext::vanilla(),
+                StackView::new(1, 1),
+                None,
+                false,
+            ),
+            FuelRoutePlan::MoveToFuel {
+                move_count: 1,
+                remaining: 0
+            }
+        );
+        assert_eq!(
+            rules::plan_fuel_route(
+                true,
+                true,
+                FurnaceContext::vanilla(),
+                StackView::new(1, 1),
+                Some(StackView::new(1, 1)),
+                true,
+            ),
+            FuelRoutePlan::Default
+        );
+        // Modded fuel slot limit (16) with 20 coal source
+        let plan = rules::plan_fuel_route(
+            true,
+            true,
+            FurnaceContext::vanilla(),
+            StackView::new(20, 16),
+            None,
+            false,
+        );
+        assert_eq!(
+            plan,
+            FuelRoutePlan::MoveToFuel {
+                move_count: 16,
+                remaining: 4
+            }
+        );
+        assert_eq!(
+            rules::plan_client_clicks(30, FUEL_SLOT_INDEX, plan).len(),
+            3
+        );
+        // Overstacked source into empty fuel slot (max 64)
+        assert_eq!(
+            rules::plan_fuel_route(
+                true,
+                true,
+                FurnaceContext::vanilla(),
+                StackView::new(80, 64),
+                None,
+                false,
+            ),
+            FuelRoutePlan::MoveToFuel {
+                move_count: 64,
+                remaining: 16
+            }
+        );
+    }
+
+    #[test]
+    fn iron_furnaces_combined_factory_generator_disallowed() {
+        let both = FurnaceContext {
+            is_factory: true,
+            is_generator: true,
+        };
+        assert!(!both.allows_forced_fuel());
+        assert_eq!(
+            rules::plan_fuel_route(true, true, both, StackView::new(16, 64), None, false),
+            FuelRoutePlan::Default
+        );
+    }
+
+    #[test]
+    fn sequential_shift_click_routing_scenario_across_all_furnace_menus() {
+        for menu_kind in ["minecraft:furnace", "minecraft:blast_furnace", "minecraft:smoker"] {
+            assert!(rules::should_intercept_client_mouse(
+                Some(menu_kind),
+                GLFW_MOUSE_LEFT,
+                true,
+                GLFW_MOD_SHIFT,
+                Some(30),
+                false,
+            ));
+            // 1. Shift-click 40 coal into empty fuel slot -> all 40 move (2 clicks)
+            let p1 = rules::plan_fuel_route(
+                true,
+                true,
+                FurnaceContext::vanilla(),
+                StackView::new(40, 64),
+                None,
+                false,
+            );
+            assert_eq!(
+                p1,
+                FuelRoutePlan::MoveToFuel {
+                    move_count: 40,
+                    remaining: 0
+                }
+            );
+            assert_eq!(rules::plan_client_clicks(30, FUEL_SLOT_INDEX, p1).len(), 2);
+
+            // 2. Shift-click 32 more coal when fuel slot has 40 -> 24 move, 8 remain (3 clicks)
+            let p2 = rules::plan_fuel_route(
+                true,
+                true,
+                FurnaceContext::vanilla(),
+                StackView::new(32, 64),
+                Some(StackView::new(40, 64)),
+                true,
+            );
+            assert_eq!(
+                p2,
+                FuelRoutePlan::MoveToFuel {
+                    move_count: 24,
+                    remaining: 8
+                }
+            );
+            assert_eq!(rules::plan_client_clicks(30, FUEL_SLOT_INDEX, p2).len(), 3);
+
+            // 3. Shift-click remaining 8 coal when fuel slot is full (64) -> vanilla default (0 clicks)
+            let p3 = rules::plan_fuel_route(
+                true,
+                true,
+                FurnaceContext::vanilla(),
+                StackView::new(8, 64),
+                Some(StackView::new(64, 64)),
+                true,
+            );
+            assert_eq!(p3, FuelRoutePlan::Default);
+            assert!(rules::plan_client_clicks(30, FUEL_SLOT_INDEX, p3).is_empty());
+        }
+    }
+
+    #[test]
+    fn client_mouse_edge_cases_none_and_non_shift_modifiers() {
+        assert!(!rules::should_intercept_client_mouse(
+            None,
+            GLFW_MOUSE_LEFT,
+            true,
+            GLFW_MOD_SHIFT,
+            Some(30),
+            false,
+        ));
+        assert!(!rules::should_intercept_client_mouse(
+            Some("minecraft:smoker"),
+            GLFW_MOUSE_LEFT,
+            true,
+            GLFW_MOD_SHIFT,
+            None,
+            false,
+        ));
+        // Ctrl (2) and Alt (4) without Shift (1) must not intercept
+        for mods in [2, 4, 6, 8] {
+            assert!(!rules::should_intercept_client_mouse(
+                Some("minecraft:furnace"),
+                GLFW_MOUSE_LEFT,
+                true,
+                mods,
+                Some(30),
+                false,
+            ));
+        }
+    }
+
+    #[test]
+    fn server_click_edge_cases() {
+        assert!(!rules::should_intercept_server_click(1, QUICK_MOVE_MODE, 0, i32::MIN));
+        assert!(!rules::should_intercept_server_click(1, QUICK_MOVE_MODE, -1, 30));
+        for mode in [0, 2, 3, 4, 5, 6] {
+            assert!(!rules::should_intercept_server_click(1, mode, 0, 30));
+        }
+        assert!(rules::should_intercept_server_click(100, QUICK_MOVE_MODE, 0, 30));
+        assert!(!rules::should_intercept_server_click(0, QUICK_MOVE_MODE, 0, 30));
     }
 }

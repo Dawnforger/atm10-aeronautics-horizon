@@ -5,6 +5,7 @@
 
 pub mod rules;
 mod game;
+mod gated_data;
 
 use mod_api::*;
 use rules::{
@@ -17,8 +18,8 @@ use rules::{
 const COMMANDS: [&str; 7] = [
     "appmek info",
     "appmek cell",
-    "appmek fill <chemical:word> <amount:long>",
-    "appmek drain <chemical:word> <amount:long>",
+    "appmek fill <chemical:id> <amount:long>",
+    "appmek drain <chemical:id> <amount:long>",
     "appmek upgrade <tier:word>",
     "appmek disassemble",
     "appmek p2p <amount:long> <capacities:text>",
@@ -84,6 +85,23 @@ impl ItemPart for ChemicalCellPart {
                 ));
             }
         }
+        let upgrades = cell
+            .spec
+            .supported_upgrades()
+            .iter()
+            .map(|(card, max)| {
+                if *max > 1 {
+                    format!("{} x{max}", card.label())
+                } else {
+                    card.label().to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
+        let _ = event.lines.push((
+            Text::literal(format!("Upgrades: {upgrades}")),
+            COLOR_GRAY,
+        ));
         let _ = event.lines.push((
             Text::literal("Rejects radioactive chemicals"),
             COLOR_GOLD,
@@ -191,6 +209,15 @@ impl Hooks for Appmek {
         r.item_part(p2p, P2PTunnelPart);
     }
 
+    fn data_pack_files(&self, host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let mods = host.mods();
+        let has_ae2 = mods.get("ae2").is_some();
+        let has_mekanism = mods.get("mekanism").is_some();
+        event
+            .files
+            .extend(gated_data::collect_gated_files(has_ae2, has_mekanism));
+    }
+
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         for usage in COMMANDS {
             event.commands.push(Command::new(usage));
@@ -270,6 +297,23 @@ fn run_command(
     }
 }
 
+fn chemical_arg(command: &CommandInvocation) -> Option<String> {
+    let raw = match command.argument("chemical")? {
+        CommandArgumentValue::Id(id) => id.to_string(),
+        CommandArgumentValue::String(s) => s.clone(),
+        _ => return None,
+    };
+    let trimmed = raw.trim();
+    // Brigadier `<chemical:id>` defaults bare names (`oxygen`, `polonium`) to `minecraft:`,
+    // and Horizon 0342a42 delivers it as `CommandArgumentValue::String` (or `Id`).
+    if let Some((ns, path)) = trimmed.split_once(':')
+        && ns.eq_ignore_ascii_case("minecraft")
+    {
+        return Some(format!("mekanism:{path}"));
+    }
+    Some(trimmed.to_string())
+}
+
 fn run_cell_command(
     host: &dyn Host,
     sub: &str,
@@ -280,7 +324,7 @@ fn run_cell_command(
     match sub {
         "cell" => (game::summarize_cell(&cell), None),
         "fill" => {
-            let Some(CommandArgumentValue::String(chem)) = command.argument("chemical") else {
+            let Some(chem) = chemical_arg(command) else {
                 return ("Usage: /appmek fill <chemical> <amount>".into(), None);
             };
             let Some(CommandArgumentValue::Long(amount)) = command.argument("amount") else {
@@ -289,24 +333,27 @@ fn run_cell_command(
             if *amount <= 0 {
                 return ("Amount must be positive (in mB).".into(), None);
             }
-            match cell.insert(chem, *amount as u64, false, false) {
+            match cell.insert(&chem, *amount as u64, false, false) {
                 InsertResult::Inserted(actual) => {
-                    game::save_cell(&mut stack, &cell);
+                    let changed = actual > 0;
+                    if changed {
+                        game::save_cell(&mut stack, &cell);
+                    }
                     (
                         format!(
                             "Inserted {} of {} (remainder {}). {}",
                             format_amount(actual),
-                            rules::normalize_chemical_id(chem),
+                            rules::normalize_chemical_id(&chem),
                             format_amount((*amount as u64).saturating_sub(actual)),
                             game::summarize_cell(&cell),
                         ),
-                        Some(Some(stack)),
+                        if changed { Some(Some(stack)) } else { None },
                     )
                 }
                 InsertResult::Blacklisted => (
                     format!(
                         "Rejected {}: radioactive chemicals are blacklisted from ME chemical cells.",
-                        rules::normalize_chemical_id(chem)
+                        rules::normalize_chemical_id(&chem)
                     ),
                     None,
                 ),
@@ -314,7 +361,7 @@ fn run_cell_command(
             }
         }
         "drain" => {
-            let Some(CommandArgumentValue::String(chem)) = command.argument("chemical") else {
+            let Some(chem) = chemical_arg(command) else {
                 return ("Usage: /appmek drain <chemical> <amount>".into(), None);
             };
             let Some(CommandArgumentValue::Long(amount)) = command.argument("amount") else {
@@ -323,16 +370,19 @@ fn run_cell_command(
             if *amount <= 0 {
                 return ("Amount must be positive (in mB).".into(), None);
             }
-            let taken = cell.extract(chem, *amount as u64, false);
-            game::save_cell(&mut stack, &cell);
+            let taken = cell.extract(&chem, *amount as u64, false);
+            let changed = taken > 0;
+            if changed {
+                game::save_cell(&mut stack, &cell);
+            }
             (
                 format!(
                     "Extracted {} of {}. {}",
                     format_amount(taken),
-                    rules::normalize_chemical_id(chem),
+                    rules::normalize_chemical_id(&chem),
                     game::summarize_cell(&cell),
                 ),
-                Some(Some(stack)),
+                if changed { Some(Some(stack)) } else { None },
             )
         }
         "upgrade" => {
@@ -615,6 +665,280 @@ mod tests {
             assert_eq!(reloaded.amount_of("mekanism:hydrogen"), 160_000);
             assert_eq!(reloaded.used_types(), 1);
             assert!(reloaded.item_bar().is_some());
+        });
+    }
+
+    #[test]
+    fn gated_data_pack_files_gate_on_ae2_and_mekanism() {
+        assert!(gated_data::collect_gated_files(false, false).is_empty());
+        assert!(gated_data::collect_gated_files(false, true).is_empty());
+
+        let ae2_only = gated_data::collect_gated_files(true, false);
+        assert_eq!(ae2_only.len(), 20);
+        assert!(
+            !ae2_only
+                .iter()
+                .any(|(p, _)| p.contains("chemical_cell_housing"))
+        );
+
+        let both = gated_data::collect_gated_files(true, true);
+        assert_eq!(both.len(), 22);
+        let recipe_count = both.iter().filter(|(p, _)| p.starts_with("recipe/")).count();
+        let adv_count = both
+            .iter()
+            .filter(|(p, _)| p.starts_with("advancement/"))
+            .count();
+        assert_eq!(recipe_count, 11);
+        assert_eq!(adv_count, 11);
+
+        for (path, bytes) in &both {
+            assert!(!path.ends_with(".json"), "overlay key has .json suffix: {path}");
+            let body = std::str::from_utf8(bytes).expect("utf-8 json");
+            assert!(
+                body.starts_with('{') && body.ends_with('}'),
+                "malformed json object in {path}: {body}"
+            );
+            assert!(
+                !body.contains("neoforge:conditions"),
+                "unexpected neoforge:conditions in gated file {path}"
+            );
+        }
+    }
+
+    #[test]
+    fn noop_fill_drain_and_downgrade_do_not_mutate_hand() {
+        with_test_host(|host| {
+            let key = game::item_key(host, "appmek:chemical_storage_cell_4k").unwrap();
+            let stack = ItemStack::new(key, 1).unwrap();
+            let cell = game::load_cell(host, &stack).unwrap();
+
+            // Draining an empty cell reports 0 and skips rewriting the hand stack.
+            let (drain_msg, drain_up) = run_cell_command(
+                host,
+                "drain",
+                &cmd(
+                    &["appmek", "drain"],
+                    vec![
+                        ("chemical", CommandArgumentValue::String("oxygen".into())),
+                        ("amount", CommandArgumentValue::Long(1_000)),
+                    ],
+                ),
+                stack.clone(),
+                cell.clone(),
+            );
+            assert!(drain_msg.contains("Extracted 0 mB"), "unexpected: {drain_msg}");
+            assert!(drain_up.is_none());
+
+            // Downgrading 4k -> 1k is rejected.
+            let (down_msg, down_up) = run_cell_command(
+                host,
+                "upgrade",
+                &cmd(
+                    &["appmek", "upgrade"],
+                    vec![("tier", CommandArgumentValue::String("1k".into()))],
+                ),
+                stack.clone(),
+                cell.clone(),
+            );
+            assert!(
+                down_msg.contains("target tier must be higher"),
+                "unexpected: {down_msg}"
+            );
+            assert!(down_up.is_none());
+
+            // Invalid chemical id is rejected cleanly.
+            let (bad_msg, bad_up) = run_cell_command(
+                host,
+                "fill",
+                &cmd(
+                    &["appmek", "fill"],
+                    vec![
+                        ("chemical", CommandArgumentValue::String("Bad ID!".into())),
+                        ("amount", CommandArgumentValue::Long(100)),
+                    ],
+                ),
+                stack,
+                cell,
+            );
+            assert!(bad_msg.contains("Invalid chemical id"), "unexpected: {bad_msg}");
+            assert!(bad_up.is_none());
+        });
+    }
+
+    #[test]
+    fn p2p_command_rejects_invalid_inputs_and_console_cell_warns() {
+        with_test_host(|host| {
+            let console = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+            let neg = run_command(
+                host,
+                &console,
+                &cmd(
+                    &["appmek", "p2p"],
+                    vec![
+                        ("amount", CommandArgumentValue::Long(-5)),
+                        ("capacities", CommandArgumentValue::String("100,100".into())),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(neg.contains("non-negative"), "unexpected: {neg}");
+
+            let bad_caps = run_command(
+                host,
+                &console,
+                &cmd(
+                    &["appmek", "p2p"],
+                    vec![
+                        ("amount", CommandArgumentValue::Long(100)),
+                        ("capacities", CommandArgumentValue::String("100,,200".into())),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(bad_caps.contains("Invalid capacities"), "unexpected: {bad_caps}");
+
+            let no_hand = run_command(host, &console, &cmd(&["appmek", "cell"], vec![])).unwrap();
+            assert!(no_hand.contains("Hold an Applied Mekanistics"), "unexpected: {no_hand}");
+        });
+    }
+
+    #[test]
+    fn chemical_id_argument_handles_namespaced_and_bare_ids() {
+        with_test_host(|host| {
+            let key = game::item_key(host, "appmek:portable_chemical_cell_1k").unwrap();
+            let stack = ItemStack::new(key, 1).unwrap();
+            let cell = game::load_cell(host, &stack).unwrap();
+
+            // Bare `hydrogen` parsed by `<chemical:id>` arrives as `minecraft:hydrogen`.
+            let (fill_msg, fill_up) = run_cell_command(
+                host,
+                "fill",
+                &cmd(
+                    &["appmek", "fill"],
+                    vec![
+                        (
+                            "chemical",
+                            CommandArgumentValue::Id(
+                                Identifier::parse("minecraft:hydrogen").unwrap(),
+                            ),
+                        ),
+                        ("amount", CommandArgumentValue::Long(8_000)),
+                    ],
+                ),
+                stack.clone(),
+                cell.clone(),
+            );
+            assert!(fill_msg.contains("mekanism:hydrogen"), "unexpected: {fill_msg}");
+            assert!(fill_msg.contains("9 / 512 bytes"), "unexpected: {fill_msg}");
+            let filled = fill_up.unwrap().unwrap();
+            let filled_cell = game::load_cell(host, &filled).unwrap();
+
+            // Namespaced `mekanism:nuclear_waste` arrives as `CommandArgumentValue::Id`.
+            let (rad_msg, rad_up) = run_cell_command(
+                host,
+                "fill",
+                &cmd(
+                    &["appmek", "fill"],
+                    vec![
+                        (
+                            "chemical",
+                            CommandArgumentValue::Id(
+                                Identifier::parse("mekanism:nuclear_waste").unwrap(),
+                            ),
+                        ),
+                        ("amount", CommandArgumentValue::Long(500)),
+                    ],
+                ),
+                filled.clone(),
+                filled_cell.clone(),
+            );
+            assert!(
+                rad_msg.contains("Rejected mekanism:nuclear_waste"),
+                "unexpected: {rad_msg}"
+            );
+            assert!(rad_up.is_none());
+
+            // Drain via `CommandArgumentValue::Id`.
+            let (drain_msg, drain_up) = run_cell_command(
+                host,
+                "drain",
+                &cmd(
+                    &["appmek", "drain"],
+                    vec![
+                        (
+                            "chemical",
+                            CommandArgumentValue::Id(
+                                Identifier::parse("mekanism:hydrogen").unwrap(),
+                            ),
+                        ),
+                        ("amount", CommandArgumentValue::Long(8_000)),
+                    ],
+                ),
+                filled,
+                filled_cell,
+            );
+            assert!(
+                drain_msg.contains("Extracted 8 B of mekanism:hydrogen"),
+                "unexpected: {drain_msg}"
+            );
+            assert!(drain_up.is_some());
+
+            // Custom namespace preserved intact.
+            assert_eq!(
+                chemical_arg(&cmd(
+                    &["appmek", "fill"],
+                    vec![(
+                        "chemical",
+                        CommandArgumentValue::Id(Identifier::parse("custom:gas").unwrap()),
+                    )],
+                )),
+                Some("custom:gas".into())
+            );
+
+            // Horizon 0342a42 delivers `<chemical:id>` as `CommandArgumentValue::String("minecraft:...")`.
+            assert_eq!(
+                chemical_arg(&cmd(
+                    &["appmek", "fill"],
+                    vec![(
+                        "chemical",
+                        CommandArgumentValue::String("minecraft:oxygen".into()),
+                    )],
+                )),
+                Some("mekanism:oxygen".into())
+            );
+            assert_eq!(
+                chemical_arg(&cmd(
+                    &["appmek", "fill"],
+                    vec![(
+                        "chemical",
+                        CommandArgumentValue::String("custom:gas".into()),
+                    )],
+                )),
+                Some("custom:gas".into())
+            );
+            let (str_rad_msg, str_rad_up) = run_cell_command(
+                host,
+                "fill",
+                &cmd(
+                    &["appmek", "fill"],
+                    vec![
+                        (
+                            "chemical",
+                            CommandArgumentValue::String("minecraft:polonium".into()),
+                        ),
+                        ("amount", CommandArgumentValue::Long(1_000)),
+                    ],
+                ),
+                stack,
+                cell,
+            );
+            assert!(
+                str_rad_msg.contains("Rejected mekanism:polonium"),
+                "unexpected: {str_rad_msg}"
+            );
+            assert!(str_rad_up.is_none());
         });
     }
 }

@@ -234,4 +234,52 @@ mod tests {
         assert!(meta.should_compact("minecraft:iron_ingot"));
         assert!(meta.should_refill("minecraft:torch"));
     }
+
+    #[test]
+    fn compact_rules_no_self_loops_and_diamond_emerald_fixed() {
+        for rule in COMPACT_RULES {
+            assert_ne!(rule.input, rule.output, "compact rule must not self-loop: {:?}", rule);
+            assert!(rule.count >= 2, "compact count must be >= 2: {:?}", rule);
+        }
+        assert_eq!(find_compact_rule("minecraft:diamond").unwrap().output, "minecraft:diamond_block");
+        assert_eq!(find_compact_rule("minecraft:diamond").unwrap().count, 9);
+        assert_eq!(find_compact_rule("minecraft:emerald").unwrap().output, "minecraft:emerald_block");
+        assert_eq!(find_compact_rule("minecraft:emerald").unwrap().count, 9);
+        assert!(find_compact_rule("minecraft:diamond_block").is_none());
+        assert!(find_compact_rule("minecraft:emerald_block").is_none());
+    }
+
+    #[test]
+    fn pickup_filter_mode_everlasting_and_unique_upgrade_paths() {
+        let mut seen = std::collections::BTreeSet::new();
+        for spec in UPGRADE_SPECS {
+            assert!(seen.insert(spec.path), "duplicate upgrade path: {}", spec.path);
+            assert!(is_valid_id(spec.path), "invalid upgrade path: {}", spec.path);
+        }
+        assert_eq!(UPGRADE_SPECS.len(), 65);
+
+        let mut meta = BackpackMeta::default();
+        assert!(!meta.should_pickup("minecraft:cobblestone"));
+        assert!(!meta.has_everlasting());
+
+        meta.install_upgrade(BackpackTier::Diamond, "pickup_upgrade").unwrap();
+        assert!(meta.should_pickup("minecraft:cobblestone"));
+        assert!(!meta.should_pickup("sophisticatedbackpacks:backpack")); // anti-nesting
+
+        // Allow-list with cobblestone only matches cobblestone
+        assert_eq!(meta.toggle_filter_item("cobblestone"), Ok(("pickup_upgrade".into(), true)));
+        assert!(meta.should_pickup("minecraft:cobblestone"));
+        assert!(!meta.should_pickup("minecraft:diamond"));
+
+        // Switch to BLOCK-LIST via toggle_filter_mode / /sbp mode
+        assert_eq!(parse_command("/sbp mode"), Some(SbpCommand::Mode));
+        assert_eq!(meta.toggle_filter_mode(), Ok(("pickup_upgrade".into(), false)));
+        assert!(!meta.should_pickup("minecraft:cobblestone"));
+        assert!(meta.should_pickup("minecraft:diamond"));
+
+        // Everlasting upgrade detection
+        meta.install_upgrade(BackpackTier::Diamond, "everlasting_upgrade").unwrap();
+        assert!(meta.has_everlasting());
+        assert_eq!(meta.toggle_upgrade(1), Err(UpgradeError::NotToggleable("everlasting_upgrade".into())));
+    }
 }

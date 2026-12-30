@@ -1,0 +1,304 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/adv_pattern_provider"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/adv_pattern_provider_alt"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/adv_pattern_provider_back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/adv_pattern_provider_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/data_entangler"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_accelerator"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_core"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_core_nucleus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_core_out"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_multi_threader"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_storage_128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_storage_256"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_structure"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/crafting/quantum_unit"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/quantum_alloy_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/quantum_crafter_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/quantum_crafter_grid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/quantum_crafter_grid_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/quantum_crafter_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/reaction_chamber_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/reaction_chamber_details"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/reaction_chamber_rod"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/reaction_chamber_sides"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/reaction_chamber_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/small_adv_pattern_provider"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/small_adv_pattern_provider_alt"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/small_adv_pattern_provider_back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:block/small_adv_pattern_provider_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/adv_pattern_encoder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/adv_pattern_provider_capacity_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/adv_pattern_provider_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/adv_processing_pattern"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/printed_quantum_processor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_alloy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_alloy_plate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_boots_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_boots_tint"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_chestplate_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_chestplate_tint"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_helmet_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_helmet_tint"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_infused_dust"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_leggings_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_leggings_tint"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_processor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_processor_press"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/quantum_storage_component"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/shattered_singularity"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/throughput_monitor_configurator"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/attack_speed_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/auto_feeding_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/auto_stock_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/camo_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/evasion_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/flight_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/flight_drift_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/hp_buffer_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/jump_height_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/lava_immunity_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/luck_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/magnet_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/night_vision_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/pick_craft_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/portable_workbench_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/quantum_upgrade_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/reach_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/recharging_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/regeneration_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/sprint_speed_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/step_assist_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/strength_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/swim_speed_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/walk_speed_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/upgrades/water_breathing_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "advanced_ae:item/wireless_quantum_crafter_terminal"
+    }
+  ]
+}

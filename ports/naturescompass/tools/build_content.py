@@ -168,8 +168,14 @@ def build_compass_models(mod_dir: Path) -> None:
         }
     )
 
+    # Keep only the registered item's range_dispatch definition under assets/naturescompass/items/.
+    items_dir = mod_dir / "assets" / "naturescompass" / "items"
+    if items_dir.is_dir():
+        for stale in list(items_dir.glob("naturescompass_*.json")):
+            stale.unlink()
+
     cc.write_json(
-        mod_dir / "assets" / "naturescompass" / "items" / "naturescompass.json",
+        items_dir / "naturescompass.json",
         {
             "model": {
                 "type": "minecraft:range_dispatch",
@@ -185,6 +191,49 @@ def build_compass_models(mod_dir: Path) -> None:
     )
 
 
+def write_atlas_blocks_json(mod_dir: Path) -> None:
+    """Register all 32 compass frame sprites in the Horizon blocks atlas."""
+    sources = [
+        {"type": "minecraft:single", "resource": f"naturescompass:item/naturescompass_{i:02d}"}
+        for i in range(32)
+    ]
+    cc.write_json(
+        mod_dir / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": sources},
+    )
+
+
+def fix_advancements(mod_dir: Path) -> int:
+    """Convert extracted 1.21.1 recipe-unlock advancements to MC 26.4.1 schema."""
+    adv_dir = mod_dir / "data" / "naturescompass" / "advancement"
+    if not adv_dir.is_dir():
+        return 0
+    count = 0
+    for path in sorted(adv_dir.rglob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        criteria = data.get("criteria", {})
+        for crit in criteria.values():
+            cond = crit.get("conditions", {})
+            if crit.get("trigger") == "minecraft:recipe_unlocked" and "recipe" in cond:
+                rec = cond.pop("recipe")
+                cond["recipes"] = rec if isinstance(rec, list) else [rec]
+            if crit.get("trigger") == "minecraft:inventory_changed":
+                for pred in cond.get("items", []):
+                    items = pred.get("items")
+                    if isinstance(items, list) and len(items) == 1:
+                        pred["items"] = items[0]
+        cc.write_json(path, data)
+        count += 1
+    return count
+
+
+def bundle_notice(port_dir: Path, mod_dir: Path) -> None:
+    """Ensure PERMISSIVE_EXTRACT NOTICE attribution ships inside the packaged .hmod."""
+    src = port_dir / "NOTICE"
+    if src.is_file():
+        shutil.copy2(src, mod_dir / "NOTICE")
+
+
 def main() -> None:
     if ASSET_POLICY != "PERMISSIVE_EXTRACT":
         raise RuntimeError(f"Unexpected asset policy: {ASSET_POLICY}")
@@ -198,16 +247,20 @@ def main() -> None:
     counts = cc.extract_filtered_data(JAR_PATH, MOD_DIR, NAMESPACES, convert_loot=True)
     assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    bundle_notice(PORT_DIR, MOD_DIR)
 
     recipe_count = convert_recipes(MOD_DIR)
+    adv_count = fix_advancements(MOD_DIR)
     write_compass_item_and_tab(MOD_DIR)
     extract_minecraft_compasses_tag(JAR_PATH, MOD_DIR)
     clean_lang_files(MOD_DIR)
     build_compass_models(MOD_DIR)
+    write_atlas_blocks_json(MOD_DIR)
 
     print(
         f"[PERMISSIVE] data={counts} assets={assets} "
-        f"converted_recipes={recipe_count} item_def=naturescompass:angle(32_frames)"
+        f"converted_recipes={recipe_count} fixed_advancements={adv_count} "
+        f"item_def=naturescompass:angle(32_frames) atlas=32_sprites notice=bundled"
     )
 
 

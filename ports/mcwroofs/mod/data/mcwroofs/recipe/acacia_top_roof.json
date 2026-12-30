@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "top",
+  "pattern": [
+    "WSW"
+  ],
+  "key": {
+    "W": "minecraft:acacia_log",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 2,
+    "id": "mcwroofs:acacia_top_roof"
+  }
+}

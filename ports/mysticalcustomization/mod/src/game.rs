@@ -65,11 +65,18 @@ impl RegistryProbe for HostProbe<'_> {
     }
 }
 
+/// Maximum subdirectory recursion depth when walking `config/mysticalcustomization/<dir>/`.
+const MAX_WALK_DEPTH: usize = 16;
+
 /// Read all customization JSON files from `config/mysticalcustomization/` via Horizon's
 /// mod-scoped `ConfigFiles` service. Auto-creates empty `{}` for missing `configure-*.json`
 /// files, matching upstream Mystical Customization loaders.
 pub fn read_config_bundle(host: &dyn ServerHost) -> ConfigBundle {
-    let files = host.config_files();
+    read_config_bundle_from(host.config_files())
+}
+
+/// Read all customization JSON files from a [`ConfigFiles`] implementation.
+pub fn read_config_bundle_from(files: &dyn ConfigFiles) -> ConfigBundle {
     let mut bundle = ConfigBundle::default();
 
     // Ensure default empty configure-*.json files exist (matches upstream loaders).
@@ -105,34 +112,70 @@ fn read_utf8_file(files: &dyn ConfigFiles, name: &str) -> Option<String> {
 
 fn read_json_dir(files: &dyn ConfigFiles, subdir: &str) -> Vec<(String, String)> {
     let dir_rel = format!("{MOD_ID}/{subdir}");
-    let Ok(dir_path) = ConfigPath::new(&dir_rel) else {
-        return Vec::new();
-    };
+    read_json_dir_with(
+        &dir_rel,
+        |dir, after, limit| {
+            let path = ConfigPath::new(dir).ok()?;
+            let page = files.list(&path, after, limit).ok()?;
+            Some(
+                page.into_iter()
+                    .filter_map(|e| match e.stat.kind {
+                        ConfigEntryKind::Folder => Some((e.name, true)),
+                        ConfigEntryKind::File => Some((e.name, false)),
+                        _ => None,
+                    })
+                    .collect(),
+            )
+        },
+        |rel| {
+            let path = ConfigPath::new(rel).ok()?;
+            let bytes = files.read(&path).ok()?;
+            String::from_utf8(bytes).ok()
+        },
+    )
+}
+
+/// Recursively walk `dir_rel` using caller-supplied listing and file-reading closures.
+/// Matches upstream `Files.walk(...)` + `file.getName()`, sorted deterministically by full path.
+pub(crate) fn read_json_dir_with(
+    dir_rel: &str,
+    list: impl Fn(&str, Option<&str>, u32) -> Option<Vec<(String, bool)>>,
+    read: impl Fn(&str) -> Option<String>,
+) -> Vec<(String, String)> {
     let mut entries = Vec::new();
+    walk_json_dir(dir_rel, 0, &list, &read, &mut entries);
+    entries.sort_by(|a, b| a.0.cmp(&b.0));
+    entries.into_iter().map(|(_, name, text)| (name, text)).collect()
+}
+
+fn walk_json_dir(
+    dir_rel: &str,
+    depth: usize,
+    list: &impl Fn(&str, Option<&str>, u32) -> Option<Vec<(String, bool)>>,
+    read: &impl Fn(&str) -> Option<String>,
+    out: &mut Vec<(String, String, String)>,
+) {
+    if depth > MAX_WALK_DEPTH {
+        return;
+    }
     let mut after: Option<String> = None;
     loop {
-        let page = match files.list(&dir_path, after.as_deref(), CONFIG_LIST_MAX as u32) {
-            Ok(p) => p,
-            Err(_) => break,
+        let Some(page) = list(dir_rel, after.as_deref(), CONFIG_LIST_MAX as u32) else {
+            break;
         };
         if page.is_empty() {
             break;
         }
-        for entry in &page {
-            if entry.stat.kind == ConfigEntryKind::File
-                && entry.name.to_ascii_lowercase().ends_with(".json")
+        for (name, is_dir) in &page {
+            let entry_rel = format!("{dir_rel}/{name}");
+            if *is_dir {
+                walk_json_dir(&entry_rel, depth + 1, list, read, out);
+            } else if name.to_ascii_lowercase().ends_with(".json")
+                && let Some(text) = read(&entry_rel)
             {
-                let file_rel = format!("{dir_rel}/{}", entry.name);
-                if let Ok(file_path) = ConfigPath::new(&file_rel)
-                    && let Ok(bytes) = files.read(&file_path)
-                    && let Ok(text) = String::from_utf8(bytes)
-                {
-                    entries.push((entry.name.clone(), text));
-                }
+                out.push((entry_rel, name.clone(), text));
             }
         }
-        after = page.last().map(|e| e.name.clone());
+        after = page.last().map(|(name, _)| name.clone());
     }
-    entries.sort_by(|a, b| a.0.cmp(&b.0));
-    entries
 }

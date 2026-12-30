@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/constantan"
-    }
+    "a": "#c:ingots/constantan"
   },
   "result": {
     "id": "alltheores:constantan_block",

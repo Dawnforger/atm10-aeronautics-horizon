@@ -3,14 +3,13 @@
   "pkg_id": "hellish_trials",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 85,
-  "tests_summary": "logic: 8/8, mod_unit: 5/5, sdk_fakehost: 2/2 (15/15 total); check.sh passed, .hmod built & verified (20634 bytes, SHA-256 3bcec702b07a8afd680d355171fcc5e6a6f0b95e4204f3b107d4e1c85b50901b, jar hellish_trials 1.0.5 verified)",
+  "status": "ready_for_verify",
+  "parity_pct": 97,
+  "tests_summary": "logic: 9/9, mod_unit: 7/7, sdk_fakehost: 3/3 (19/19 total); check.sh passed, .hmod built & verified (34629 bytes, SHA-256 7fd72ac182679f6b3aaab61baf31f54b24a2b7a9cf57860d46ae62bb20b475f8, portable, jar hellish_trials 1.0.5 verified); wave_verify.py 42/42 passed (7.13s, 0 log errors, loot_seen=9 loot_upgraded=9, spawners_upgraded=1 then 0 idempotent, vaults damage_resistant/aqua verified, 3/3 loot give dropped items)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/hellish_trials.hmod",
   "gaps": [
-    "ARR external jar spawner NBT (DataVersion 3955) uses 1.21.1 minecraft:generic.max_health/scale attribute IDs instead of 26.4.1 unprefixed attribute IDs; unmodified ARR .nbt cannot be rewritten inside .hmod",
-    "ARR external jar spawner NBT (DataVersion 3955) uses 1.21.1 HandItems/ArmorItems/HandDropChances/ArmorDropChances and nested minecraft:enchantments.levels instead of 26.4.1 equipment/drop_chances/flat enchantments",
-    "ARR external jar vault config.key_item NBT uses 1.21.1 minecraft:fire_resistant and JSON-string minecraft:custom_name instead of 26.4.1 minecraft:damage_resistant (#minecraft:is_fire) and text component compound"
+    "3 upstream templates (nether_trial_corridor_2_trap, nether_trial_corridor_center_0, nether_trial_corridor_center_1) are unreferenced by any template pool in the upstream jar (44 pooled + 3 unreferenced = 47 total)",
+    "Worldgen data (including processor_list/nether_trial_main.json with output_state.Name + decorated_pot append_loot) loaded with 0 warnings/errors, though live Nether jigsaw generation via /locate & /place structure was not tested under --test-terrain"
   ]
 }

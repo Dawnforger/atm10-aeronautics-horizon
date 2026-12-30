@@ -15,7 +15,124 @@
     },
     {
       "action": "command",
-      "cmd": "give @p ftbquests:screen_1 1"
+      "cmd": "give @p ftbquests:task_screen_configurator 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:task_screen_configurator",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ftbquests:missing_item 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:missing_item",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ftbquests:custom_icon 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:custom_icon",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 ftbquests:barrier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "ftbquests:barrier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 ftbquests:stage_barrier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 0],
+      "contains": "ftbquests:stage_barrier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 ftbquests:detector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "contains": "ftbquests:detector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 ftbquests:loot_crate_opener"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "contains": "ftbquests:loot_crate_opener"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 ftbquests:screen_1"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "contains": "ftbquests:screen_1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 ftbquests:screen_3"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "contains": "ftbquests:screen_3"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 ftbquests:screen_5"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "contains": "ftbquests:screen_5"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 ftbquests:screen_7"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "contains": "ftbquests:screen_7"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 ftbquests:aux_task_screen"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "contains": "ftbquests:aux_task_screen"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:loot_crate_opener",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0 minecraft:iron_pickaxe"
     },
     {
       "action": "assert_inventory",
@@ -24,12 +141,30 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 100 0 ftbquests:detector"
+      "cmd": "loot give @p mine 5 100 0 minecraft:iron_pickaxe"
     },
     {
-      "action": "assert_block",
-      "pos": [0, 100, 0],
-      "contains": "ftbquests:detector"
+      "action": "assert_inventory",
+      "item": "ftbquests:screen_3",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:screen_5",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 7 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:screen_7",
+      "min": 1
     },
     {
       "action": "command",
@@ -38,6 +173,14 @@
     {
       "action": "assert_message",
       "contains": "Horizon Quests"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests open_book 0000000000003001"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Welcome to Quests"
     },
     {
       "action": "command",
@@ -65,6 +208,46 @@
     },
     {
       "action": "command",
+      "cmd": "ftbquests stage list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "horizon_alpha"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests stage remove horizon_alpha"
+    },
+    {
+      "action": "assert_message",
+      "contains": "removed"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests detector 2 100 0 0000000000003002 8"
+    },
+    {
+      "action": "assert_message",
+      "contains": "radius=8"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests barrier 0 100 0 0000000000003001"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0000000000003001"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests stage_barrier 1 100 0 horizon_alpha"
+    },
+    {
+      "action": "assert_message",
+      "contains": "horizon_alpha"
+    },
+    {
+      "action": "command",
       "cmd": "ftbquests crate starter"
     },
     {
@@ -76,6 +259,9 @@
   "forbidden_log_patterns": [
     "failed to load mod.*ftbquests",
     "panicked at.*ftbquests",
-    "Part is attached twice"
+    "Part is attached twice",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for ftbquests:"
   ]
 }

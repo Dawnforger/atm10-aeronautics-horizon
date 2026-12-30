@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:carved_pumpkin",
+  "template": "minecraft:glass",
   "item": true,
   "properties": {
     "hardness": 1.0,

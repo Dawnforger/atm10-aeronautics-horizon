@@ -22,16 +22,54 @@
     },
     {
       "action": "command",
-      "cmd": "give @p minecraft:armadillo_scute 1"
+      "cmd": "clear @s"
     },
     {
-      "action": "assert_message",
-      "contains": "Armadillo Scute"
+      "action": "raw",
+      "args": [
+        "command",
+        "loot give @s loot minecraft:gameplay/armadillo_shed"
+      ],
+      "contains": "Dropped 0 items"
+    },
+    {
+      "action": "raw",
+      "args": [
+        "command",
+        "loot give @s loot minecraft:brush/armadillo"
+      ],
+      "contains": "Dropped 0 items"
+    },
+    {
+      "action": "raw",
+      "args": [
+        "command",
+        "clear @s minecraft:armadillo_scute"
+      ],
+      "contains": "No items were found"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot minecraft:entities/armadillo"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:armadillo_scute",
+      "min": 1
+    },
+    {
+      "action": "raw",
+      "args": [
+        "command",
+        "clear @s minecraft:armadillo_scute"
+      ],
+      "contains": "Removed"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*hardenedarmadillos",
     "panicked at.*hardenedarmadillos",
-    "refused.*hardenedarmadillos"
+    "refused.*hardenedarmadillos",
+    "panicked at"
   ]
 }

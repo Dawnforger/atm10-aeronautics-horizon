@@ -21,6 +21,14 @@ const COMMANDS: &[&str] = &[
     "herbsandharvest cheese <name:id>",
 ];
 
+fn command_name_arg(value: Option<&CommandArgumentValue>) -> Option<String> {
+    match value {
+        Some(CommandArgumentValue::Id(id)) => Some(id.to_string()),
+        Some(CommandArgumentValue::String(s)) => Some(s.clone()),
+        _ => None,
+    }
+}
+
 #[derive(Default)]
 pub struct State {
     greeted_players: Mutex<HashSet<u128>>,
@@ -829,11 +837,8 @@ impl Hooks for Herbsandharvest {
             return Flow::Continue;
         }
         let sub = literals.get(1).map(String::as_str).unwrap_or("");
-        let arg = match event.command.argument("name") {
-            Some(CommandArgumentValue::String(s)) => Some(s.as_str()),
-            _ => None,
-        };
-        let Some(action) = rules::parse_command(sub, arg) else {
+        let arg = command_name_arg(event.command.argument("name"));
+        let Some(action) = rules::parse_command(sub, arg.as_deref()) else {
             return Flow::Continue;
         };
         match action {
@@ -907,7 +912,7 @@ mod tests {
             assert!(rules::is_valid_id(spec.name));
             assert!(spec.sounds.starts_with("minecraft:"), "sound must be block id: {}", spec.sounds);
             assert!(
-                !matches!(spec.sounds, "minecraft:iron_block" | "minecraft:oak_planks" | "minecraft:white_wool" | "minecraft:grass_block"),
+                !matches!(spec.sounds, "minecraft:metal" | "minecraft:wood" | "minecraft:wool" | "minecraft:grass" | "minecraft:crop" | "minecraft:leaves"),
                 "sound must be real block id, not sound group: {}",
                 spec.sounds
             );
@@ -963,5 +968,59 @@ mod tests {
         };
         game::save_shelf(&mut sn, &sh);
         assert_eq!(game::load_shelf(&sn), sh);
+    }
+
+    #[test]
+    fn command_name_arg_accepts_id_and_string() {
+        let id = Identifier::parse("herbsandharvest:parmesan").unwrap();
+        assert_eq!(
+            command_name_arg(Some(&CommandArgumentValue::Id(id))),
+            Some("herbsandharvest:parmesan".to_string())
+        );
+        assert_eq!(
+            command_name_arg(Some(&CommandArgumentValue::String("ricotta".into()))),
+            Some("ricotta".to_string())
+        );
+        assert_eq!(command_name_arg(Some(&CommandArgumentValue::Integer(42))), None);
+        assert_eq!(command_name_arg(None), None);
+    }
+
+    #[test]
+    fn custom_block_state_properties_and_selectors_match() {
+        let check = |name: &str, expected: &[&str]| {
+            let spec = catalog::find_block(name).expect("block spec");
+            let decl = build_block_decl(spec);
+            let keys: Vec<&str> = decl.state_properties.keys().map(String::as_str).collect();
+            assert_eq!(keys, expected, "state props mismatch for {name}");
+            for k in expected {
+                assert!(decl.default_state.contains_key(*k), "missing default_state {k} on {name}");
+            }
+        };
+        check("cheese_cauldron", &["heated", "milk", "stage"]);
+        check("salt_basin", &["drying", "stage"]);
+        check("butter_churn", &["churning"]);
+        check("cheese_shelf", &["processing", "slot_0", "slot_1"]);
+        check("cheese_wheel", &["cheese", "wedges"]);
+        check("crop_basket", &["fill_level"]);
+
+        let sb = game::parse_salt_basin_text("herbsandharvest:salt_basin[drying=true,stage=2]");
+        assert_eq!(sb, rules::SaltBasinState { stage: 2, drying: true });
+        assert_eq!(sb.blockstate_id(), "herbsandharvest:salt_basin[drying=true,stage=2]");
+
+        let cs = rules::CauldronState::with_milk(rules::MilkType::MixCowGoat, true);
+        assert_eq!(
+            game::cauldron_state_str(cs),
+            "herbsandharvest:cheese_cauldron[heated=true,milk=mix_cow_goat,stage=milk]"
+        );
+
+        let sh = rules::CheeseShelfState {
+            input: [Some("herbsandharvest:raw_cheddar".into()), Some("herbsandharvest:raw_gouda".into())],
+            output: [None, None],
+            progress: [10, 20],
+        };
+        assert_eq!(
+            game::shelf_state_str(&sh),
+            "herbsandharvest:cheese_shelf[processing=true,slot_0=cheddar,slot_1=gouda]"
+        );
     }
 }

@@ -290,4 +290,62 @@ mod tests {
         assert!(parse_command("apoth tier nonexistent").unwrap().is_err());
         assert!(parse_command("say hello").is_none());
     }
+
+    #[test]
+    fn all_affixes_and_gems_valid_and_monotonic() {
+        let mut affix_ids = Vec::new();
+        for def in AFFIXES {
+            assert!(!def.id.is_empty());
+            affix_ids.push(def.id);
+            let mut has_any = false;
+            for r in Rarity::ALL {
+                if let Some(v) = def.value_for(r, 1.0) {
+                    assert!(v.is_finite(), "non-finite affix value for {}", def.id);
+                    has_any = true;
+                }
+            }
+            assert!(has_any, "affix {} has no rarity values", def.id);
+        }
+        affix_ids.sort();
+        let before_a = affix_ids.len();
+        affix_ids.dedup();
+        assert_eq!(before_a, affix_ids.len(), "duplicate affix IDs");
+
+        let mut gem_ids = Vec::new();
+        for g in GEMS {
+            assert!(g.id.starts_with("apotheosis:"), "gem id missing namespace: {}", g.id);
+            gem_ids.push(g.id);
+            let mut prev = f32::NEG_INFINITY;
+            for p in Purity::ALL {
+                let v = g.value_at(p);
+                assert!(v.is_finite() && v >= prev, "gem {} not monotonic at {:?}", g.id, p);
+                prev = v;
+            }
+        }
+        gem_ids.sort();
+        let before_g = gem_ids.len();
+        gem_ids.dedup();
+        assert_eq!(before_g, gem_ids.len(), "duplicate gem IDs");
+    }
+
+    #[test]
+    fn parse_command_extended_subcommands() {
+        assert_eq!(parse_command("apoth help"), Some(Ok(ApothCommand::Help)));
+        assert_eq!(parse_command("apoth affix list"), Some(Ok(ApothCommand::AffixList)));
+        assert_eq!(parse_command("apoth gem cut"), Some(Ok(ApothCommand::GemCut)));
+        assert_eq!(
+            parse_command("apoth socket insert core/ballast flawless"),
+            Some(Ok(ApothCommand::SocketInsert {
+                id: "core/ballast".into(),
+                purity: Purity::Flawless
+            }))
+        );
+        assert_eq!(parse_command("apoth socket withdraw"), Some(Ok(ApothCommand::SocketWithdraw)));
+        assert_eq!(parse_command("apoth gem give core/breach"), Some(Ok(ApothCommand::GemGive {
+            id: "core/breach".into(),
+            purity: Purity::Normal
+        })));
+        assert!(parse_command("apoth affix apply violent notanumber").unwrap().is_err());
+        assert!(parse_command("apoth socket insert").unwrap().is_err());
+    }
 }

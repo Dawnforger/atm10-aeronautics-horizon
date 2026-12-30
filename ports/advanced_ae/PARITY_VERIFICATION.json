@@ -1,0 +1,19 @@
+{
+  "port_id": "advanced_ae",
+  "verdict": "APPROVED",
+  "parity_pct": 54,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No AE2 ME grid networking dependency yet: live ME channels, cable bus multipart parts, crafting CPU execution, and AE2 wireless terminal linking are not active.",
+    "Custom client GUIs (36 upstream screens for Reaction Chamber, Quantum Crafter, Quantum Armor Config/Tint/Filter, Adv Pattern Encoder/Provider) are not ported; interaction uses /aae commands and block right-click actions/status messages.",
+    "GeckoLib animated 3D Quantum Armor rendering and custom armor tint shaders are not ported; armor items use vanilla Netherite-tier equippable models and components.",
+    "AE2-parented cable part models fall back to standalone block/vanilla item models; quantum_infusion_block is a replaceable non-occluding block using minecraft:block/water_still particles pending custom fluid rendering.",
+    "No Curios slot API in Horizon 0342a42 for the adv_pattern_encoder curio slot.",
+    "State for placed Reaction Chambers, Quantum Crafters, Pattern Provider directions, and Quantum Armor loadouts is currently in-memory per session (not yet persisted to world save files).",
+    "45 cross-mod recipes and 41 advancements requiring ae2/extendedae/appflux/megacells are gated inline via Hooks::data_pack_files (mod/src/optional_data.rs) and inactive when those mods are absent; 10 upstream recipes requiring unported recipe serializers (ae2:inscriber, extendedae:*, mekanism:crushing, ae2wtlib:*) are stripped."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled). Verified dist/advanced_ae.hmod (3,813,263 B, SHA-256 d1a84e7c6e0eb389e5e2928cb8687918f12ebaeaa10ff00f2b16e1a475ce387a, 17 declared blocks, 51 standalone items, texture_audit 100% ok=True, STATIC_OK #303). Live wave_verify.py passed 49/49 steps in 7.82s with 0 log_errors. Visual check PASS 17/17 (every declared block) across advanced_ae_blocks.png and advanced_ae_extra.png, 0 missing textures, 0 texture warnings."
+}

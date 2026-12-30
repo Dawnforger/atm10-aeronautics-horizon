@@ -74,6 +74,109 @@ pub fn set_block_in_dim(host: &mut dyn ServerHost, dimension: &str, pos: [i32; 3
     set_block(host, level, pos, name)
 }
 
+/// Set a block state string (falling back to bare block ID if the host cannot parse properties).
+pub fn set_block_state_fallback(
+    host: &mut dyn ServerHost,
+    dimension: &str,
+    pos: [i32; 3],
+    state_str: &str,
+    fallback_id: &str,
+) -> bool {
+    if set_block_in_dim(host, dimension, pos, state_str) {
+        return true;
+    }
+    set_block_in_dim(host, dimension, pos, fallback_id)
+}
+
+/// Read a single block state property (`half`, `facing`, `status`) at `pos`.
+pub fn block_property(host: &dyn ServerHost, level: LevelRef, pos: [i32; 3], key: &str) -> Option<String> {
+    level.block_property(host, pos, key)
+}
+
+/// Parse a serialized block state (`"waystones:waystone[facing=north,half=upper]"`) into `(block_id, is_upper)`.
+pub fn parse_state_block_and_upper(state_str: &str) -> (&str, bool) {
+    match state_str.split_once('[') {
+        Some((block, rest)) => {
+            let props = rest.trim_end_matches(']');
+            let is_upper = props.split(',').any(|kv| kv.trim() == "half=upper");
+            (block, is_upper)
+        }
+        None => (state_str, false),
+    }
+}
+
+/// Normalize a two-block waystone/sharestone/portstone/portal click or break position to its `half=lower` base.
+pub fn normalize_lower_pos(
+    host: &dyn ServerHost,
+    dimension: &str,
+    pos: [i32; 3],
+    block_id: &str,
+) -> (GlobalPos, bool) {
+    if crate::rules::is_two_block(block_id)
+        && let Some(level) = host.level(dimension)
+        && block_property(host, level, pos, "half").as_deref() == Some("upper")
+    {
+        return (GlobalPos::new(dimension, [pos[0], pos[1] - 1, pos[2]]), true);
+    }
+    (GlobalPos::new(dimension, pos), false)
+}
+
+/// Place the companion `half=upper` block above a two-block block when air is available.
+pub fn place_upper_half(
+    host: &mut dyn ServerHost,
+    dimension: &str,
+    lower_pos: [i32; 3],
+    block_id: &str,
+    facing: &str,
+) -> bool {
+    if !crate::rules::is_two_block(block_id) {
+        return false;
+    }
+    let upper_pos = [lower_pos[0], lower_pos[1] + 1, lower_pos[2]];
+    let Some(level) = host.level(dimension) else {
+        return false;
+    };
+    if !is_air_at(host, level, upper_pos) {
+        return false;
+    }
+    let full_id = if block_id.contains(':') {
+        block_id.to_owned()
+    } else {
+        format!("waystones:{block_id}")
+    };
+    let state_str = format!("{full_id}[facing={facing},half=upper]");
+    set_block_state_fallback(host, dimension, upper_pos, &state_str, &full_id)
+}
+
+/// Clear the companion half (`half=upper` or `half=lower`) if it matches `block_id`.
+pub fn clear_companion_half(
+    host: &mut dyn ServerHost,
+    dimension: &str,
+    pos: [i32; 3],
+    block_id: &str,
+) {
+    if !crate::rules::is_two_block(block_id) {
+        return;
+    }
+    let Some(level) = host.level(dimension) else {
+        return;
+    };
+    let full_id = if block_id.contains(':') {
+        block_id.to_owned()
+    } else {
+        format!("waystones:{block_id}")
+    };
+    if level.block(host, pos).is_some_and(|k| k.id(host) == full_id) {
+        let _ = set_block(host, level, pos, "minecraft:air");
+    }
+}
+
+/// Update a `waystones:warp_plate` blockstate's `status` property (`empty`, `idle`, etc.).
+pub fn set_warp_plate_status(host: &mut dyn ServerHost, dimension: &str, pos: [i32; 3], status: &str) {
+    let state_str = format!("waystones:warp_plate[status={status}]");
+    let _ = set_block_state_fallback(host, dimension, pos, &state_str, "waystones:warp_plate");
+}
+
 /// Check if a block at `pos` in `level` is air / replaceable for placing a fleeting memorial or portal.
 pub fn is_air_at(host: &dyn ServerHost, level: LevelRef, pos: [i32; 3]) -> bool {
     level

@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " L ",
-    "LGL",
+    "LRL",
     " L "
   ],
   "key": {
     "L": "minecraft:lapis_lazuli",
-    "G": "minecraft:glowstone"
+    "R": "minecraft:redstone_lamp"
   },
   "result": {
     "id": "utilitarian:lapis_lamp",

@@ -1,0 +1,17 @@
+{
+  "port_id": "betteradvancements",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 lacks AdvancementsClientHost::tree() and AdvancementsServerHost::list_advancements() to enumerate all loaded advancement definitions and DisplayInfo; vanilla screen preserved with live toolbar/overlay/debug-coords while clean-room Screen::Mod viewer renders tracked progress and criteria.",
+    "No ClientHost::open_screen(ScreenTarget::Advancements) outside screen_opening; optional inventory 'BA' button opens the clean-room Screen::Mod viewer.",
+    "Hooks::data_pack_files is write-only, so third-party better_display JSON overrides cannot be auto-scanned at reload time (parser implemented in rules.rs).",
+    "Dedicated-server remote-client progress sync payload not yet wired.",
+    "Upstream NeoForge bytecode/API hooks (AdvancementDrawConnectionsEvent, AdvancementMovedEvent, IBetterDisplayInfo mixin, publicguiannouncement compat) have no Horizon equivalent."
+  ],
+  "notes": "Verified SHA-512 of BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar, dist/betteradvancements.hmod (42,202 B, 7 entries, 0 ARR leaks), texture_audit 100% ok=True blk=0/0 itm=0/0 arr=0, features=['testing'] dev-only, and wave_verify.py 30/30 (5.2s, 0 log errors). All 7 bytecode audit fixes verified; live progress showed WIP adventuring_time (1/57), recipes_hidden=1, progress recipes showed DONE crafting_table (1/2), ba reset restored 16 options, ba status confirmed defaults."
+}

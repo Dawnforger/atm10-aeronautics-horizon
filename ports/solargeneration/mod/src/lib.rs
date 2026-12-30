@@ -82,38 +82,9 @@ impl BlockEntityPart for SolarPanelPart {
             *event.reply = BlockEntityTickReply::Unchanged;
             return;
         };
-
-        let stored = game::read_u32(&event.entity.nbt, rules::ENERGY_NBT_KEY);
-        let last_energy = game::read_u32(&event.entity.nbt, rules::LAST_ENERGY_NBT_KEY);
-        let last_prod = game::read_u32(&event.entity.nbt, rules::LAST_PRODUCTION_NBT_KEY);
-
         let (raw_prod, _, _, _, _) = game::live_generation(host, level, event.pos, self.tier);
-        let mut battery = rules::SolarPanelBattery::with_energy(self.tier, stored);
-        battery.generate_power(raw_prod);
-        game::push_panel_energy(host, level, event.pos, self.tier, &mut battery);
-
-        let new_energy = battery.energy();
-        let shown_prod = battery.displayed_production(raw_prod);
-
-        if new_energy == stored && new_energy == last_energy && shown_prod == last_prod {
-            *event.reply = BlockEntityTickReply::Unchanged;
-            return;
-        }
-
-        let nbt = &mut event.entity.nbt;
-        nbt.insert(
-            rules::ENERGY_NBT_KEY.into(),
-            Tag::Int(new_energy.min(i32::MAX as u32) as i32),
-        );
-        nbt.insert(
-            rules::LAST_ENERGY_NBT_KEY.into(),
-            Tag::Int(new_energy.min(i32::MAX as u32) as i32),
-        );
-        nbt.insert(
-            rules::LAST_PRODUCTION_NBT_KEY.into(),
-            Tag::Int(shown_prod.min(i32::MAX as u32) as i32),
-        );
-        *event.reply = BlockEntityTickReply::Changed;
+        *event.reply =
+            tick_panel_with_generation(host, level, event.pos, self.tier, &mut event.entity.nbt, raw_prod);
     }
 
     fn block_entity_collect_components(
@@ -220,27 +191,42 @@ impl ItemPart for SolarHelmetPart {
             let Some(receiver) = target_place.capability(host, &ITEM_ENERGY) else {
                 continue;
             };
-            let held = receiver.amount(host);
-            let cap = receiver.capacity(host);
-            if held >= cap {
-                continue;
-            }
-            let want = rules::helmet_transfer_step(energy, self.tier.max_transfer(), cap - held);
-            if want == 0 {
-                continue;
-            }
-            let moved = host.transaction(|host, tx| {
-                let accepted = receiver.insert(host, tx, want).min(want);
-                if accepted > 0 {
-                    let mut updated = helmet_place.stack(host).unwrap_or_else(|| event.stack.clone());
-                    let cur = game::read_item_energy(&updated, self.tier.capacity());
-                    game::write_item_energy(&mut updated, cur.saturating_sub(accepted), self.tier.capacity());
-                    let _ = helmet_place.exchange(host, tx, &ItemResource::of(&updated), 1);
+            // Match SolarHelmet.chargeItem: loop transferring up to max_transfer per step
+            // until the target is full, helmet is empty, or receiver stops accepting.
+            for _ in 0..1024 {
+                let held = receiver.amount(host);
+                let cap = receiver.capacity(host);
+                if energy == 0 || held >= cap {
+                    break;
                 }
-                Ok::<u32, ()>(accepted)
-            });
-            if let Ok(accepted) = moved {
-                energy = energy.saturating_sub(accepted);
+                let want = rules::helmet_transfer_step(energy, self.tier.max_transfer(), cap - held);
+                if want == 0 {
+                    break;
+                }
+                let moved = host.transaction(|host, tx| {
+                    let accepted = receiver.insert(host, tx, want).min(want);
+                    if accepted > 0 {
+                        let mut updated = helmet_place
+                            .stack(host)
+                            .unwrap_or_else(|| event.stack.clone());
+                        let cur = game::read_item_energy(&updated, self.tier.capacity());
+                        game::write_item_energy(
+                            &mut updated,
+                            cur.saturating_sub(accepted),
+                            self.tier.capacity(),
+                        );
+                        if helmet_place.exchange(host, tx, &ItemResource::of(&updated), 1) != 1 {
+                            return Err(());
+                        }
+                    }
+                    Ok::<u32, ()>(accepted)
+                });
+                match moved {
+                    Ok(accepted) if accepted > 0 => {
+                        energy = energy.saturating_sub(accepted);
+                    }
+                    _ => break,
+                }
             }
         }
     }
@@ -261,6 +247,56 @@ impl ItemPart for SolarHelmetPart {
         for (line, color) in rules::tooltip_lines(self.tier, energy, shift, ctrl) {
             event.lines.push((Text::literal(line), color));
         }
+    }
+}
+
+fn tick_panel_with_generation(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    tier: SolarPanelLevel,
+    nbt: &mut Compound,
+    raw_prod: u32,
+) -> BlockEntityTickReply {
+    let stored = game::read_u32(nbt, rules::ENERGY_NBT_KEY);
+    let last_energy = game::read_u32(nbt, rules::LAST_ENERGY_NBT_KEY);
+    let last_prod = game::read_u32(nbt, rules::LAST_PRODUCTION_NBT_KEY);
+
+    let mut battery = rules::SolarPanelBattery::with_energy(tier, stored);
+    battery.generate_power(raw_prod);
+    game::push_panel_energy(host, level, pos, tier, &mut battery);
+
+    let new_energy = battery.energy();
+    let shown_prod = battery.displayed_production(raw_prod);
+
+    if new_energy == stored && new_energy == last_energy && shown_prod == last_prod {
+        return BlockEntityTickReply::Unchanged;
+    }
+
+    nbt.insert(
+        rules::ENERGY_NBT_KEY.into(),
+        Tag::Int(new_energy.min(i32::MAX as u32) as i32),
+    );
+    nbt.insert(
+        rules::LAST_ENERGY_NBT_KEY.into(),
+        Tag::Int(new_energy.min(i32::MAX as u32) as i32),
+    );
+    nbt.insert(
+        rules::LAST_PRODUCTION_NBT_KEY.into(),
+        Tag::Int(shown_prod.min(i32::MAX as u32) as i32),
+    );
+    BlockEntityTickReply::Changed
+}
+
+fn dimension_name_for_command(host: &dyn ServerHost, dim: DimensionKey) -> String {
+    if dim == DimensionKey::OVERWORLD {
+        "minecraft:overworld".to_owned()
+    } else if dim == DimensionKey::NETHER {
+        "minecraft:the_nether".to_owned()
+    } else if dim == DimensionKey::END {
+        "minecraft:the_end".to_owned()
+    } else {
+        host.dimension().to_owned()
     }
 }
 
@@ -300,9 +336,12 @@ fn run_command(
             Some(Text::literal(lines.join("\n")))
         }
         Some("sun") => {
+            let cmd_dim = dimension_name_for_command(host, command.dimension);
             let (level, pos) = match source {
                 CommandSource::Player { player, .. } => {
-                    let lvl = player.level(host).or_else(|| host.level(&host.dimension()));
+                    let lvl = player
+                        .level(host)
+                        .or_else(|| host.level(&cmd_dim));
                     let p = player
                         .entity()
                         .position(host)
@@ -310,7 +349,7 @@ fn run_command(
                         .unwrap_or([0, 64, 0]);
                     (lvl, p)
                 }
-                _ => (host.level(&host.dimension()), [0, 64, 0]),
+                _ => (host.level(&cmd_dim), [0, 64, 0]),
             };
             let Some(level) = level else {
                 return Some(Text::literal("SolarGeneration: no active level"));
@@ -351,12 +390,11 @@ fn run_command(
             let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
                 return Some(Text::literal("Usage: /solargen panel <x> <y> <z>"));
             };
-            let level = match source {
-                CommandSource::Player { player, .. } => {
-                    player.level(host).or_else(|| host.level(&host.dimension()))
-                }
-                _ => host.level(&host.dimension()),
-            };
+            let cmd_dim = dimension_name_for_command(host, command.dimension);
+            let level = host.level(&cmd_dim).or_else(|| match source {
+                CommandSource::Player { player, .. } => player.level(host),
+                _ => None,
+            });
             let Some(level) = level else {
                 return Some(Text::literal("SolarGeneration: no active level"));
             };
@@ -720,6 +758,190 @@ mod tests {
                 ),
             );
             assert!(other.is_none());
+        });
+    }
+
+    #[test]
+    fn helmet_energy_handler_round_trip_and_rate_limit() {
+        use mod_api::prelude::ItemsHost;
+        let entries = vec![ModEntry::new("solargeneration", Box::new(Solargeneration::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let uuid: u128 = 0x1234_5678_9abc_def0;
+            let helmet_id = Identifier::from_parts(rules::MOD_ID, SolarPanelLevel::Hardened.helmet_path()).unwrap();
+            host.registries.resolve_items([helmet_id.clone()]).unwrap();
+            let helmet_key = ItemsHost::item_key(&host, &helmet_id).expect("hardened helmet key");
+            let stack = ItemStack::new(helmet_key, 1).expect("stack");
+            host.join(uuid, 1)
+                .slots
+                .insert(rules::HEAD_ARMOR_SLOT, stack);
+
+            let helmet_place = ItemPlace::PlayerSlot {
+                player: uuid,
+                slot: rules::HEAD_ARMOR_SLOT,
+            };
+            let handler = game::HelmetEnergyHandler {
+                place: helmet_place,
+                tier: SolarPanelLevel::Hardened,
+            };
+            assert_eq!(handler.amount(&mut host), 0);
+            assert_eq!(handler.capacity(&mut host), 8_000);
+
+            // Hardened max_transfer is 16 FE/t
+            let inserted = host
+                .transaction(|h, tx| Ok::<u32, ()>(handler.insert(h, tx, 100)))
+                .unwrap();
+            assert_eq!(inserted, 16);
+            assert_eq!(handler.amount(&mut host), 16);
+
+            let extracted = host
+                .transaction(|h, tx| Ok::<u32, ()>(handler.extract(h, tx, 10)))
+                .unwrap();
+            assert_eq!(extracted, 10);
+            assert_eq!(handler.amount(&mut host), 6);
+
+            let extracted_rest = host
+                .transaction(|h, tx| Ok::<u32, ()>(handler.extract(h, tx, 50)))
+                .unwrap();
+            assert_eq!(extracted_rest, 6);
+            assert_eq!(handler.amount(&mut host), 0);
+        });
+    }
+
+    #[test]
+    fn solargen_panel_command_usage_and_unloaded_handling() {
+        let entries = vec![ModEntry::new("solargeneration", Box::new(Solargeneration::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let console = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let usage = run_command(
+                &mut host,
+                &console,
+                &CommandInvocation::new(
+                    vec!["solargen".into(), "panel".into()],
+                    Vec::new(),
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+            assert!(format!("{usage:?}").contains("Usage: /solargen panel"));
+
+            let unloaded = run_command(
+                &mut host,
+                &console,
+                &CommandInvocation::new(
+                    vec!["solargen".into(), "panel".into()],
+                    vec![CommandArgument::new(
+                        "pos".into(),
+                        CommandArgumentValue::BlockPos([2, 100, 0]),
+                    )],
+                    DimensionKey::OVERWORLD,
+                    [0.0, 100.0, 0.0],
+                ),
+            )
+            .unwrap();
+            assert!(format!("{unloaded:?}").contains("No block loaded"));
+
+            // Also verify run_mod_command returns Flow::Cancel for handled commands
+            let cmd = CommandInvocation::new(
+                vec!["solargen".into(), "info".into()],
+                Vec::new(),
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ev = RunModCommandEvent {
+                source: &console,
+                command: &cmd,
+                cancelled: false,
+            };
+            assert_eq!(Solargeneration::default().run_mod_command(&mut host, &mut ev), Flow::Cancel);
+        });
+    }
+
+    #[test]
+    fn block_entity_tick_pushes_to_adjacent_and_updates_nbt() {
+        use mod_api::prelude::EntitiesHost;
+        use mod_api::testing::FakeBattery;
+        let entries = vec![ModEntry::new("solargeneration", Box::new(Solargeneration::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let pos = [3, 100, 3];
+            let below = [3, 99, 3];
+            host.level.block_entity(below).energy = Some(FakeBattery::new(0, 10_000));
+            let level = EntitiesHost::level(&host, "minecraft:overworld").unwrap();
+
+            // Tick 1: starts at 1000, generates 1000 (=2000), pushes 1024 DOWN -> 976 left
+            let mut nbt = Compound::new();
+            nbt.insert(rules::ENERGY_NBT_KEY.into(), Tag::Int(1_000));
+            let reply =
+                tick_panel_with_generation(&mut host, level, pos, SolarPanelLevel::Signalum, &mut nbt, 1_000);
+            assert_eq!(reply, BlockEntityTickReply::Changed);
+            assert_eq!(game::read_u32(&nbt, rules::ENERGY_NBT_KEY), 976);
+            assert_eq!(game::read_u32(&nbt, rules::LAST_ENERGY_NBT_KEY), 976);
+            assert_eq!(game::read_u32(&nbt, rules::LAST_PRODUCTION_NBT_KEY), 1_000);
+            assert_eq!(
+                host.level
+                    .block_entity_at(below)
+                    .unwrap()
+                    .energy
+                    .as_ref()
+                    .unwrap()
+                    .amount,
+                1_024
+            );
+
+            // Tick 2: no generation drains remaining 976 FE
+            let reply2 =
+                tick_panel_with_generation(&mut host, level, pos, SolarPanelLevel::Signalum, &mut nbt, 0);
+            assert_eq!(reply2, BlockEntityTickReply::Changed);
+            assert_eq!(game::read_u32(&nbt, rules::ENERGY_NBT_KEY), 0);
+            assert_eq!(game::read_u32(&nbt, rules::LAST_PRODUCTION_NBT_KEY), 0);
+
+            // Tick 3: empty & 0 generation is Unchanged
+            let reply3 =
+                tick_panel_with_generation(&mut host, level, pos, SolarPanelLevel::Signalum, &mut nbt, 0);
+            assert_eq!(reply3, BlockEntityTickReply::Unchanged);
+        });
+    }
+
+    #[test]
+    fn item_bar_and_write_item_energy_preserve_other_custom_data() {
+        use mod_api::prelude::ItemsHost;
+        let entries = vec![ModEntry::new("solargeneration", Box::new(Solargeneration::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let ult_id = Identifier::from_parts(rules::MOD_ID, SolarPanelLevel::Ultimate.helmet_path()).unwrap();
+            host.registries.resolve_items([ult_id.clone()]).unwrap();
+            let ult_key = ItemsHost::item_key(&host, &ult_id).expect("ultimate helmet key");
+            let mut stack = ItemStack::new(ult_key, 1).expect("stack");
+            let mut custom = Compound::new();
+            custom.insert("other_mod:flag".into(), Tag::Byte(1));
+            let _ = stack.set(&game::Nbt("minecraft:custom_data"), Tag::Compound(custom));
+
+            game::write_item_energy(&mut stack, 131_072_000, SolarPanelLevel::Ultimate.capacity());
+            assert_eq!(
+                game::read_item_energy(&stack, SolarPanelLevel::Ultimate.capacity()),
+                131_072_000
+            );
+            let Some(Tag::Compound(after)) = stack.get(&game::Nbt("minecraft:custom_data")) else {
+                panic!("missing custom_data");
+            };
+            assert_eq!(after.get(&"other_mod:flag".into()), Some(&Tag::Byte(1)));
+
+            let part = SolarHelmetPart {
+                tier: SolarPanelLevel::Ultimate,
+            };
+            let mut bar = None;
+            let mut ev = ItemBarEvent {
+                stack: &stack,
+                bar: &mut bar,
+            };
+            part.item_bar(&host, &mut ev);
+            assert_eq!(bar, Some((7, 0xFFFF00)));
         });
     }
 }

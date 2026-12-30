@@ -192,7 +192,7 @@ def main() -> None:
         },
     )
 
-    # 4. Clean-room 26.4.1 item model definition + model + procedural PNG + lang
+    # 4. Clean-room 26.4.1 item model definition + model + procedural PNG + atlas + lang
     write_json(
         MOD_DIR / "assets" / NS / "items" / "mimi_dust.json",
         {"model": {"type": "minecraft:model", "model": f"{NS}:item/mimi_dust"}},
@@ -209,6 +209,17 @@ def main() -> None:
         16,
         16,
         generate_mimi_dust_texture(),
+    )
+    write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {
+                    "type": "minecraft:single",
+                    "resource": f"{NS}:item/mimi_dust",
+                }
+            ]
+        },
     )
     write_json(
         MOD_DIR / "assets" / NS / "lang" / "en_us.json",

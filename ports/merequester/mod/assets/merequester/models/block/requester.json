@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/orientable",
   "textures": {
-    "all": "merequester:block/requester"
+    "front": "merequester:block/requester",
+    "side": "minecraft:block/iron_block",
+    "top": "minecraft:block/iron_block"
   }
 }

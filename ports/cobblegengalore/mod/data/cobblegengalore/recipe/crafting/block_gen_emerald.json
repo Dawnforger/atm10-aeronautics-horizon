@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "G": "minecraft:glass",
-    "R": "minecraft:emerald_block"
+    "R": "minecraft:emerald"
   },
   "pattern": [
     "RRR",

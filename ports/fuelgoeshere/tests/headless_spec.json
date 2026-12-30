@@ -14,23 +14,133 @@
     },
     {
       "action": "assert_message",
-      "contains": "#fuelgoeshere:forced_fuels"
+      "contains": "menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker"
     },
     {
       "action": "assert_message",
-      "contains": "minecraft:coal"
+      "contains": "#fuelgoeshere:forced_fuels (tag)=[minecraft:charcoal, minecraft:coal]"
     },
     {
-      "action": "assert_message",
-      "contains": "minecraft:charcoal"
+      "action": "command",
+      "cmd": "fill -1 99 -1 3 103 3 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 99 0 2 99 0 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 2 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:furnace[facing=south]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        0
+      ],
+      "contains": "minecraft:furnace[facing=south"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 minecraft:blast_furnace[facing=south]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        0
+      ],
+      "contains": "minecraft:blast_furnace[facing=south"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 minecraft:smoker[facing=south]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        0
+      ],
+      "contains": "minecraft:smoker[facing=south"
+    },
+    {
+      "action": "raw",
+      "args": [
+        "container",
+        "0",
+        "100",
+        "0"
+      ],
+      "contains": "\"slots\":[null,null,null]"
+    },
+    {
+      "action": "raw",
+      "args": [
+        "container",
+        "1",
+        "100",
+        "0"
+      ],
+      "contains": "\"slots\":[null,null,null]"
+    },
+    {
+      "action": "raw",
+      "args": [
+        "container",
+        "2",
+        "100",
+        "0"
+      ],
+      "contains": "\"slots\":[null,null,null]"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
     },
     {
       "action": "command",
       "cmd": "give @s minecraft:coal 16"
     },
     {
+      "action": "assert_inventory",
+      "item": "minecraft:coal",
+      "min": 16
+    },
+    {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 minecraft:furnace"
+      "cmd": "give @s minecraft:charcoal 16"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:charcoal",
+      "min": 16
+    },
+    {
+      "action": "raw",
+      "args": [
+        "tp",
+        "0",
+        "100",
+        "2"
+      ]
+    },
+    {
+      "action": "raw",
+      "args": [
+        "look-at",
+        "block",
+        "0",
+        "100",
+        "0"
+      ]
     }
   ],
   "forbidden_log_patterns": [

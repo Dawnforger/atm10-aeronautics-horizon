@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:optical_sensor"
+    },
+    "title": {
+      "translate": "advancement.simulated.nearsighted"
+    },
+    "description": {
+      "translate": "advancement.simulated.nearsighted.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "simulated:optical_sensor"
+        }
+      }
+    }
+  },
+  "parent": "simulated:big_beam",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

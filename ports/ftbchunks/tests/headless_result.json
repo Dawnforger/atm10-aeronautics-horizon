@@ -1,6 +1,6 @@
 {
   "mod_id": "ftbchunks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-d7486d6ee7a8/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Claimed' matched=True seen=['Claimed 1 chunk(s) (1/500 used).', 'Claimed 1 chunk(s) (1/500 used).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='Claimed 1 chunk(s)' matched=True seen=['Claimed 1 chunk(s) (1/500 used).', 'Claimed 1 chunk(s) (1/500 used).']"
     },
     {
       "step": "2:command",
@@ -28,7 +28,7 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='Force-loaded' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='Force-loaded: No' matched=True seen=['Claimed 1 chunk(s) (1/500 used).', 'Claimed 1 chunk(s) (1/500 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).']"
     },
     {
       "step": "4:command",
@@ -38,50 +38,140 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Force-loaded' matched=True seen=['Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='Force-loaded 1 chunk(s)' matched=True seen=['Claimed 1 chunk(s) (1/500 used).', 'Force-loaded 1 chunk(s) (1/25 used).', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Added waypoint #1 'Home' at (0, 69, 0) in minecraft:overworld.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Home' matched=True seen=['Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='Force-loaded: Yes' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"#1 Home [minecraft:overworld] (0, 69, 0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Team 'Player93151' | Claims: 1/500 | Force-loaded: 1/25 | Allies: 0 | edit=private interact=allies explosions=false mob_griefing=false pvp=true fake_players=false fake_by_id=true\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Home' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.', \"Player93151's Claim\"]"
+      "detail": "needle='Claims: 1/500' matched=True seen=[\"Team 'Player93151' | Claims: 1/500 | Force-loaded: 1/25 | Allies: 0 | edit=private interact=allies explosions=false mob_griefing=false pvp=true fake_players=false fake_by_id=true\", 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Unloaded 1 chunk(s) (0/25 used).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set team property 'allow_explosions' = 'true'.\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='Unloaded' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.', \"Player93151's Claim\"]"
+      "detail": "needle='allow_explosions' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Unclaimed 1 chunk(s) (0/500 used).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set team property 'allow_explosions' = 'false'.\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='Unclaimed' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.', \"Player93151's Claim\"]"
+      "detail": "needle='false' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set team property 'block_edit_mode' = 'private'.\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle=\"'block_edit_mode' = 'private'\" matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added waypoint #3 'Home' at (0, 69, 0) in minecraft:overworld.\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Added waypoint #' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"#2 Home [minecraft:overworld] (0, 69, 0)\\n#3 Home [minecraft:overworld] (0, 69, 0)\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Home' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Waypoint #1 not found.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='#1' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unloaded 1 chunk(s) (0/25 used).\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Unloaded 1 chunk(s)' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unclaimed 1 chunk(s) (0/500 used).\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Unclaimed 1 chunk(s)' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', \"Player93151's Claim\"]"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Chunk (0, 0) in minecraft:overworld: Unclaimed (Wilderness)\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Wilderness' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', 'Wilderness']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Claimed 6 chunk(s) (6/500 used).\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Claimed' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', 'Wilderness']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unclaimed 6 chunk(s).\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='chunk(s).' matched=True seen=['Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: Yes', 'Force-loaded 1 chunk(s) (1/25 used).', 'Chunk (0, 0) in minecraft:overworld | Owner: Player93151 | Force-loaded: No', 'Claimed 1 chunk(s) (1/500 used).', 'Wilderness']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.89s\nload pack tables: 2.99s\nload items: 3.19s\nHorizon: resources loaded in 3.3s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbchunks-1121909-95658.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 317.169526ms\nHorizon: live features ready in 357.324318ms\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 6.39
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/0f3e20c914361727\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.72s\nload pack tables: 0.92s\nload items: 1.12s\nHorizon: resources loaded in 1.2s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbchunks-418443-90764.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=3ed804 features=b20dd9 packs=fee645 resources=2fcd74 defaults=476ab1 recipes=afeb86\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 670.636555ms\nHorizon: live features ready in 730.802306ms\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 5.36
 }

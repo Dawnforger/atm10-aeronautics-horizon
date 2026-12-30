@@ -187,6 +187,24 @@ def build_assets(jar_path: Path, mod_dir: Path) -> int:
     lang.setdefault("shrink.gui.title", "Personal Shrinking Device")
     write_json(lang_path, lang)
 
+    # Register item sprites in Horizon's blocks atlas so both powered and unpowered
+    # device textures are guaranteed to resolve without missing-texture fallbacks.
+    write_json(
+        mod_dir / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {
+                    "type": "minecraft:single",
+                    "resource": "shrink:item/shrinking_device",
+                },
+                {
+                    "type": "minecraft:single",
+                    "resource": "shrink:item/shrinking_device_no_power",
+                },
+            ]
+        },
+    )
+
     return count
 
 
@@ -201,6 +219,9 @@ def main() -> None:
     build_horizon_data(MOD_DIR)
     assets = build_assets(JAR_PATH, MOD_DIR)
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.is_file():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
     print(f"[PERMISSIVE_EXTRACT] recipes={recipes} assets={assets}")
 
 

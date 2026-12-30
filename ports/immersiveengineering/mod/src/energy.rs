@@ -294,7 +294,7 @@ impl SideMode {
     }
 }
 
-/// Stateful capacitor model (persisted via NBT in `game.rs`).
+/// Stateful capacitor model (currently held in memory; NBT persistence pending).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CapacitorState {
     pub tier: CapacitorTier,

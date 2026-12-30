@@ -190,9 +190,32 @@ mod tests {
     fn offroad_tires_suspension_and_borehead() {
         assert_eq!(offroad::tire_spec("offroad:small_tire").unwrap().radius, 0.75);
         assert_eq!(offroad::tire_spec("tire").unwrap().radius, 0.96875);
+        assert_eq!(offroad::tire_spec("minecraft:monstrous_tire").unwrap().radius, 2.0);
         assert_eq!(offroad::tire_spec("offroad:large_tire").unwrap().radius, 1.25);
         assert_eq!(offroad::tire_spec("offroad:monstrous_tire").unwrap().radius, 2.0);
+        assert_eq!(offroad::tire_spec("offroad:rockcutting_wheel").unwrap().radius, 1.0);
         assert!(offroad::tire_spec("offroad:missing_tire").is_none());
+
+        assert_eq!(
+            rules::dye_variant("simulated:white_symmetric_sail", "minecraft:light_blue_dye"),
+            Some("simulated:light_blue_symmetric_sail".to_string())
+        );
+        assert_eq!(
+            rules::dye_variant("aeronautics:red_envelope", "minecraft:red_dye"),
+            None
+        );
+        assert_eq!(
+            rules::dye_variant("aeronautics:white_envelope_encased_shaft", "minecraft:cyan_dye"),
+            Some("aeronautics:cyan_envelope_encased_shaft".to_string())
+        );
+        assert_eq!(
+            rules::dye_variant("simulated:red_portable_engine", "minecraft:black_dye"),
+            Some("simulated:black_portable_engine".to_string())
+        );
+        assert_eq!(
+            rules::dye_variant("aeronautics:propeller_bearing", "minecraft:red_dye"),
+            None
+        );
 
         let monster = offroad::tire_spec("offroad:monstrous_tire").unwrap();
         let small = offroad::tire_spec("offroad:small_tire").unwrap();

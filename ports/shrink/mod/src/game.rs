@@ -165,6 +165,21 @@ pub fn remove_scale_modifier(host: &mut dyn ServerHost, living: LivingRef) -> bo
     ok
 }
 
+/// Outcome of toggling a living entity's `minecraft:scale` modifier with the device.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ToggleOutcome {
+    /// Applied the Shrink modifier and consumed energy (if not creative).
+    Applied,
+    /// Removed the Shrink modifier and consumed energy (if not creative).
+    Removed,
+    /// Entity has a `minecraft:scale` modifier, but it is not Shrink's modifier.
+    NotOwnedModifier,
+    /// Player lacks enough energy to toggle in survival mode.
+    NoPower,
+    /// Attribute operation failed on the host.
+    Failed,
+}
+
 /// Toggle `living`'s scale modifier and deduct energy from `stack` if not creative.
 pub fn toggle_device_on_living(
     host: &mut dyn ServerHost,
@@ -173,20 +188,26 @@ pub fn toggle_device_on_living(
     stack: &ItemStack,
     target: LivingRef,
     cfg: rules::ShrinkConfig,
-) -> Option<bool> {
+) -> ToggleOutcome {
     let is_creative = player.is_creative(&*host).unwrap_or(false);
     let energy = device_energy(stack, cfg);
     if !cfg.has_power(is_creative, energy) {
-        return None;
+        return ToggleOutcome::NoPower;
     }
     let shrunk = is_entity_shrunk(&*host, target);
-    let applied = if shrunk {
-        remove_scale_modifier(host, target);
-        false
+    let outcome = if shrunk {
+        if remove_scale_modifier(host, target) {
+            ToggleOutcome::Removed
+        } else {
+            return ToggleOutcome::NotOwnedModifier;
+        }
     } else {
         let scale = device_scale(stack, cfg);
-        apply_scale_modifier(host, target, scale);
-        true
+        if apply_scale_modifier(host, target, scale) {
+            ToggleOutcome::Applied
+        } else {
+            return ToggleOutcome::Failed;
+        }
     };
     if !is_creative {
         let mut updated = stack.clone();
@@ -196,7 +217,7 @@ pub fn toggle_device_on_living(
             let _ = p_living.set_hand_item(host, hand, Some(updated));
         }
     }
-    Some(applied)
+    outcome
 }
 
 /// Give a stack to a player's inventory, dropping any remainder at their feet.

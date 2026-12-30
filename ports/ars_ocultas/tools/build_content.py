@@ -66,16 +66,41 @@ def write_clean_room_data() -> dict[str, int]:
     cc.write_item_definition(MOD_DIR, "ars_ocultas", "altar", "ars_ocultas:block/altar")
     counts["item_def"] += 1
 
-    # Standard self-drop block loot table
+    # Clean-room block model override: upstream jar uses `minecraft:block/cube_top`,
+    # which Horizon 0342a42 does not ship; `minecraft:block/cube_bottom_top` is present.
+    cc.write_json(
+        MOD_DIR / "assets/ars_ocultas/models/block/altar.json",
+        {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {
+                "top": "ars_ocultas:block/altar_top",
+                "bottom": "ars_ocultas:block/altar_side",
+                "side": "ars_ocultas:block/altar_side",
+            },
+        },
+    )
+
+    # Clean-room block atlas entries for textures referenced by jar model `ars_ocultas:block/altar`
+    cc.write_json(
+        MOD_DIR / "assets/minecraft/atlases/blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": "ars_ocultas:block/altar_side"},
+                {"type": "minecraft:single", "resource": "ars_ocultas:block/altar_top"},
+            ]
+        },
+    )
+
+    # Standard self-drop block loot table (Horizon 26.4.1 schema: int rolls, no bonus_rolls,
+    # singular pool-level `condition: { "type": ... }`)
     cc.write_json(
         MOD_DIR / "data/ars_ocultas/loot_table/blocks/altar.json",
         {
             "type": "minecraft:block",
             "pools": [
                 {
-                    "rolls": 1.0,
-                    "bonus_rolls": 0.0,
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                    "rolls": 1,
+                    "condition": {"type": "minecraft:survives_explosion"},
                     "entries": [{"type": "minecraft:item", "name": "ars_ocultas:altar"}],
                 }
             ],

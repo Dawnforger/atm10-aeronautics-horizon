@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    " NN",
+    "S  "
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:roofing_hammer"
+  }
+}

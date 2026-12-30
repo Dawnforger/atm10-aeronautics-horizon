@@ -132,7 +132,10 @@ pub fn snapshot_online_player(
     if let Some(json_str) = player.statistics(host) {
         ingest_vanilla_stats_json(&json_str, &mut stats);
     }
-    stats.entry("minecraft:play_time".to_owned()).or_insert(playtime_ticks);
+    stats
+        .entry("minecraft:play_time".to_owned())
+        .and_modify(|v| *v = (*v).max(playtime_ticks))
+        .or_insert(playtime_ticks);
 
     PlayerSnapshot {
         uuid,
@@ -211,14 +214,18 @@ pub fn load_store(host: &dyn ServerHost, store: &mut RankStore) {
 
     if let Ok(path) = ConfigPath::new(RANKS_FILE) {
         match files.read(&path) {
-            Ok(bytes) => {
-                if let Ok(text) = std::str::from_utf8(&bytes) {
+            Ok(bytes) => match std::str::from_utf8(&bytes) {
+                Ok(text) => {
                     if let Err(err) = store.load_ranks_json(text) {
                         eprintln!("[ftbranks] Failed to parse {RANKS_FILE}: {err}");
                         store.create_default_ranks();
                     }
                 }
-            }
+                Err(err) => {
+                    eprintln!("[ftbranks] Invalid UTF-8 in {RANKS_FILE}: {err}");
+                    store.create_default_ranks();
+                }
+            },
             Err(_) => {
                 store.create_default_ranks();
                 let json = store.ranks_to_json();
@@ -231,13 +238,16 @@ pub fn load_store(host: &dyn ServerHost, store: &mut RankStore) {
 
     if let Ok(path) = ConfigPath::new(PLAYERS_FILE) {
         match files.read(&path) {
-            Ok(bytes) => {
-                if let Ok(text) = std::str::from_utf8(&bytes)
-                    && let Err(err) = store.load_players_json(text)
-                {
-                    eprintln!("[ftbranks] Failed to parse {PLAYERS_FILE}: {err}");
+            Ok(bytes) => match std::str::from_utf8(&bytes) {
+                Ok(text) => {
+                    if let Err(err) = store.load_players_json(text) {
+                        eprintln!("[ftbranks] Failed to parse {PLAYERS_FILE}: {err}");
+                    }
                 }
-            }
+                Err(err) => {
+                    eprintln!("[ftbranks] Invalid UTF-8 in {PLAYERS_FILE}: {err}");
+                }
+            },
             Err(_) => {
                 let json = store.players_to_json();
                 if files.write(&path, json.as_bytes()).is_ok() {
@@ -246,6 +256,62 @@ pub fn load_store(host: &dyn ServerHost, store: &mut RankStore) {
             }
         }
     }
+}
+
+/// Transactionally reload `ranks.json` and `players.json` from disk into `store`.
+/// On parse or UTF-8 failure, leaves `store` untouched and returns the error message.
+pub fn reload_store(host: &dyn ServerHost, store: &mut RankStore) -> Result<(usize, usize), String> {
+    let files = host.world_data_files();
+    let mut candidate = RankStore::new_empty();
+    let mut create_ranks = false;
+    let mut create_players = false;
+
+    let ranks_path = ConfigPath::new(RANKS_FILE).map_err(|e| format!("{e:?}"))?;
+    let rank_count = match files.read(&ranks_path) {
+        Ok(bytes) => {
+            let text = std::str::from_utf8(&bytes)
+                .map_err(|e| format!("Invalid UTF-8 in {RANKS_FILE}: {e}"))?;
+            candidate
+                .load_ranks_json(text)
+                .map_err(|e| format!("Failed to parse {RANKS_FILE}: {e}"))?
+        }
+        Err(_) => {
+            candidate.create_default_ranks();
+            create_ranks = true;
+            candidate.rank_count()
+        }
+    };
+
+    let players_path = ConfigPath::new(PLAYERS_FILE).map_err(|e| format!("{e:?}"))?;
+    let player_count = match files.read(&players_path) {
+        Ok(bytes) => {
+            let text = std::str::from_utf8(&bytes)
+                .map_err(|e| format!("Invalid UTF-8 in {PLAYERS_FILE}: {e}"))?;
+            candidate
+                .load_players_json(text)
+                .map_err(|e| format!("Failed to parse {PLAYERS_FILE}: {e}"))?
+        }
+        Err(_) => {
+            create_players = true;
+            0
+        }
+    };
+
+    if create_ranks {
+        let json = candidate.ranks_to_json();
+        if files.write(&ranks_path, json.as_bytes()).is_ok() {
+            candidate.clear_ranks_dirty();
+        }
+    }
+    if create_players {
+        let json = candidate.players_to_json();
+        if files.write(&players_path, json.as_bytes()).is_ok() {
+            candidate.clear_players_dirty();
+        }
+    }
+
+    *store = candidate;
+    Ok((rank_count, player_count))
 }
 
 /// Persist `ranks.json` and/or `players.json` when dirty (or always when `force` is true).

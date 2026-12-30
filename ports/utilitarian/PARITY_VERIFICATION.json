@@ -1,0 +1,19 @@
+{
+  "port_id": "utilitarian",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "cargo-horizon-mod check <hmod> expectedly fails Modrinth SHA-512 lookup (CurseForge-only jar); local jar SHA-512 verified and texture_audit jar_errors=[].",
+    "block_step_on has no Host handle in Horizon 0342a42 (no drit/grrass/cursed_grrass step-on damage).",
+    "living_damage_post provides LevelRandomHost only (no falling-anvil villager->nitwit conversion).",
+    "Unported mixins (MixinMob, MixinCryingObsidianBlock, MixinServerAdvancementManager, MixinSpellParticle) and client log suppressor/DingDong.",
+    "Secondary block/item behaviors awaiting live world wiring: FluidHopper transfer, WellBehavedDropper ejection, Magnet physics, HoePlanting, WindCharge air refill, Drit/Grrass spread/CursedGrrass spawning, client tooltips/Lapis Lamp client light.",
+    "56 core clean-room recipes ported; 268 upstream vanilla-QoL/redying + 48 dye recipes omitted.",
+    "No Curios slot integration for Restraining Order."
+  ],
+  "notes": "Verified SHA-512 of utilitarian-1.21.1-0.19.2.jar, dist/utilitarian.hmod (116,751 B, 257 entries, 0 ARR leaks), texture_audit 100% ok=True blk=51/51 itm=56/56 arr=0, features=['testing'] dev-only, zero foreign namespaces, 51 block loot tables match MC 26.4.1 schema (incl. grrass/cursed_grrass matching vanilla grass_block.json 'condition': 'minecraft:tool/can_silk_touch'), damage-type tags required:false eliminated startup errors, wave_verify.py 44/44 (6.11s, 0 log errors), and visual_block_check.py PASS (12/12 crisp blocks, 0 missing/fallback textures)."
+}

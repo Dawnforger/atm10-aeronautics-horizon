@@ -3,18 +3,18 @@
   "pkg_id": "aeroworks",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 52,
-  "tests_summary": "14/14 logic unit tests (0 warnings) + 4/4 FakeHost SDK tests (0 warnings) + portable native .hmod/.so build + horizon-mod fits 0342a42 + compliance audit passed",
+  "status": "approved",
+  "parity_pct": 58,
+  "tests_summary": "14/14 logic + 4/4 FakeHost SDK tests; 62/62 live headless steps passed (log_errors=[]); visual check 8/8 clean (texture_warnings=[]); tex=100% ok=True ldr=0 mtex=0 arr=0; NOTICE bundled",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/aeroworks.hmod",
   "gaps": [
     "cargo-horizon-mod check fails solely in verify_jars() because aeroworks-1.5.0.jar (CurseForge) is not indexed on Modrinth CDN by SHA-512 (bundle/manifest/data/uses.json/license checks all pass)",
     "joystick.json (create:mechanical_crafting) skipped because Horizon refuses unregistered foreign recipe serializers",
-    "Recipes referencing create:*/simulated:* items (and the 8 create:andesite_alloy transform_module recipes) require companion mods to match in-game",
+    "22 companion-only recipes referencing create:*/simulated:*/#c:ingots/brass/#create:valve_handles (14 crafting_shaped/shapeless + 8 create:andesite_alloy transform_module recipes) are omitted from standalone Horizon data/ so zero broken recipes or unresolved #item-tags load; ItemCatalog omits create:andesite_alloy because Registrar::item_key is non-optional",
     "Create kinetic network (RPM/SU supply), Sable physics torque integration, and Drive-By-Wire / Drive-By-Sable / Simulated compat mixins require parent mods and Mixin bytecode",
     "Client-side Flywheel visuals, custom renderers, custom GUIs (ConsoleScreen/ModuleConfigScreen/MechanicalServoScreen), core shaders, 3D raycasting, and Ponder scenes lack Horizon 0342a42 equivalents",
-    "26.4.1 assets/aeroworks/items/*.json definitions are omitted to keep mod/assets/ strictly empty under ARR_USE_JAR",
-    "ResetModuleKind clears top-level aeroworks:module_config; recursive clearing inside aeroworks:submodules heads is deferred"
+    "ResetModuleKind clears top-level aeroworks:module_config; recursive clearing inside aeroworks:submodules heads is deferred",
+    "2 upstream unreferenced neoforge:obj models (throttle/quadrant.json, gyroscope/flywheel.json) remain in the [[jar]] layer only; all 18 referenced wheel models and 9 create:-dependent models have clean-room JSON overrides"
   ]
 }

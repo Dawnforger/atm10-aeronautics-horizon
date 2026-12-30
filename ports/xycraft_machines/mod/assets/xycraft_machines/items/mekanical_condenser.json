@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/mekanical_condenser"
+    "model": "xycraft_machines:block/mekanical_condenser"
   }
 }

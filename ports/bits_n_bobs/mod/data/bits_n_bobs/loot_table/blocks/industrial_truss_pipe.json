@@ -3,14 +3,14 @@
   "random_sequence": "bits_n_bobs:blocks/industrial_truss_pipe",
   "pools": [
     {
-      "rolls": 1.0,
+      "rolls": 1,
       "condition": {
         "type": "minecraft:survives_explosion"
       },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create:fluid_pipe"
+          "name": "bits_n_bobs:industrial_truss_pipe"
         }
       ]
     }

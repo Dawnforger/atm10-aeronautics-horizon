@@ -30,6 +30,30 @@
     },
     {
       "action": "command",
+      "cmd": "pmw cooling 90"
+    },
+    {
+      "action": "assert_message",
+      "contains": "23 ticks"
+    },
+    {
+      "action": "command",
+      "cmd": "pmw recipe minecraft:iron_ingot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "molten_iron"
+    },
+    {
+      "action": "command",
+      "cmd": "pmw help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Usage: /pmw"
+    },
+    {
+      "action": "command",
       "cmd": "give @s productivemetalworks:black_foundry_controller 1"
     },
     {
@@ -38,11 +62,129 @@
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 productivemetalworks:casting_table"
+      "cmd": "give @s productivemetalworks:meat_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 12 103 4 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 12 99 4 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 productivemetalworks:black_foundry_controller[facing=south,attached=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 productivemetalworks:red_foundry_controller[facing=south,attached=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 productivemetalworks:black_foundry_tank[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 productivemetalworks:black_foundry_drain[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 productivemetalworks:black_foundry_window[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 productivemetalworks:black_foundry_capacitor[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 productivemetalworks:black_fire_bricks[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 productivemetalworks:casting_table[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 productivemetalworks:casting_basin[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 productivemetalworks:foundry_tap[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 productivemetalworks:liquid_heating_coil[attached=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 2 productivemetalworks:powered_heating_coil[attached=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 productivemetalworks:high_powered_heating_coil[attached=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 productivemetalworks:fire_clay"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 productivemetalworks:meat_block[axis=y,meat_bites=0]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 ["
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 ["
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 7 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 ["
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 ["
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 ["
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 ["
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*productivemetalworks",
-    "panicked at.*productivemetalworks"
+    "panicked at.*productivemetalworks",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

@@ -307,6 +307,33 @@ pub fn effective_spawn_chance(kind: &str, map_override: Option<f64>, global_chan
     validate_chance(global_chance).unwrap_or(DEFAULT_SHINY_CHANCE)
 }
 
+/// Returns `true` for eligible entities that should be rolled in `entity_join_level`
+/// rather than `finalize_spawn` (matching upstream `onDragonSpawn` and `ArmorStand`
+/// bypassing `Mob.getSpawnType()`).
+pub fn should_roll_on_join(kind: &str) -> bool {
+    matches!(
+        canonical_entity_id(kind).as_str(),
+        "minecraft:ender_dragon" | "minecraft:armor_stand"
+    )
+}
+
+/// Returns `true` for entities that `finalize_spawn` must skip to avoid double-rolling
+/// (Ender Dragon is handled solely in `entity_join_level`).
+pub fn should_skip_finalize_spawn(kind: &str) -> bool {
+    canonical_entity_id(kind) == "minecraft:ender_dragon"
+}
+
+/// Returns `true` if a shiny display name should be written over `existing_custom_name`.
+///
+/// Updates unnamed entities and replaces auto-generated `"Shiny <OldMob>"` names on conversion
+/// (e.g. `Shiny Zombie` → `Shiny Drowned`), while preserving player-given custom names.
+pub fn should_update_shiny_name(existing_custom_name: Option<&str>) -> bool {
+    match existing_custom_name {
+        None => true,
+        Some(name) => is_shiny_name(name),
+    }
+}
+
 /// Exact breeding shiny inheritance probability matching `EventHandler.onBabySpawn`.
 pub fn breeding_shiny_chance(
     parent_a_shiny: bool,
@@ -320,6 +347,26 @@ pub fn breeding_shiny_chance(
         0 => 0.0,
         1 => BREEDING_ONE_PARENT_CHANCE,
         _ => BREEDING_TWO_PARENT_CHANCE,
+    }
+}
+
+/// Full breeding shiny probability combining `onBabySpawn` inheritance (50%/100%)
+/// with upstream `onEntitySpawn` allowing `MobSpawnType.BREEDING` at `base_spawn_chance`
+/// when neither parent is shiny.
+pub fn effective_breeding_shiny_chance(
+    parent_a_shiny: bool,
+    parent_b_shiny: bool,
+    child_already_shiny: bool,
+    base_spawn_chance: f64,
+) -> f64 {
+    if child_already_shiny {
+        return 0.0;
+    }
+    let inherited = breeding_shiny_chance(parent_a_shiny, parent_b_shiny, false);
+    if inherited > 0.0 {
+        inherited
+    } else {
+        validate_chance(base_spawn_chance).unwrap_or(0.0)
     }
 }
 

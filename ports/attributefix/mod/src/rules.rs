@@ -249,7 +249,7 @@ pub const VANILLA_ATTRIBUTES: &[AttributeBaseline] = &[
     AttributeBaseline {
         id: "minecraft:jump_strength",
         legacy_id: Some("minecraft:generic.jump_strength"),
-        default: 0.42,
+        default: 0.419_999_986_886_978_15,
         vanilla_min: 0.0,
         vanilla_max: 32.0,
         default_modify: false,
@@ -463,6 +463,15 @@ pub fn default_override_attributes() -> impl Iterator<Item = &'static AttributeB
     VANILLA_ATTRIBUTES.iter().filter(|a| a.default_modify)
 }
 
+/// Safe lower bound for an Options > Mods cap slider.
+///
+/// Guarantees `slider_min > vanilla_min` and `slider_min >= default` so users
+/// cannot accidentally drag a slider to `min == vanilla_min` and trigger
+/// upstream's `MinNotLessThanMax` error.
+pub fn slider_min_for(base: &AttributeBaseline) -> f64 {
+    base.default.max(base.vanilla_min + 1.0)
+}
+
 /// Checks whether a string is a valid identifier segment or namespaced identifier.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -646,10 +655,11 @@ pub fn format_json_f64(value: f64) -> String {
 
 /// Format an `f64` compactly for chat/command display.
 pub fn format_display_f64(value: f64) -> String {
-    if value.is_finite() && value.fract() == 0.0 && value.abs() < 1e15 {
-        format!("{value:.0}")
+    let normalized = if value == 0.0 { 0.0 } else { value };
+    if normalized.is_finite() && normalized.fract() == 0.0 && normalized.abs() < 1e15 {
+        format!("{normalized:.0}")
     } else {
-        format!("{value}")
+        format!("{normalized}")
     }
 }
 
@@ -944,13 +954,28 @@ pub fn format_list_report(
     applied: &[AppliedBounds],
     pending_restart_count: usize,
 ) -> String {
+    format_list_report_with_errors(enabled, applied, pending_restart_count, 0)
+}
+
+/// Formats a concise summary for `/attributefix` and `/attributefix list`,
+/// including any recorded config/validation error count.
+pub fn format_list_report_with_errors(
+    enabled: bool,
+    applied: &[AppliedBounds],
+    pending_restart_count: usize,
+    error_count: usize,
+) -> String {
     if !enabled {
-        return "[AttributeFix] Disabled via mod setting (enabled=false).".to_owned();
+        return format!(
+            "[AttributeFix] Disabled via mod setting (enabled=false){}.",
+            error_suffix(error_count)
+        );
     }
     if applied.is_empty() {
         return format!(
-            "[AttributeFix] Enabled, 0 attribute ranges widened{}.",
-            pending_suffix(pending_restart_count)
+            "[AttributeFix] Enabled, 0 attribute ranges widened{}{}.",
+            pending_suffix(pending_restart_count),
+            error_suffix(error_count)
         );
     }
     let mut parts = Vec::with_capacity(applied.len());
@@ -963,11 +988,39 @@ pub fn format_list_report(
         ));
     }
     format!(
-        "[AttributeFix] Widened {} attributes: {}{}.",
+        "[AttributeFix] Widened {} attributes: {}{}{}.",
         applied.len(),
         parts.join(", "),
-        pending_suffix(pending_restart_count)
+        pending_suffix(pending_restart_count),
+        error_suffix(error_count)
     )
+}
+
+fn error_suffix(error_count: usize) -> String {
+    if error_count == 0 {
+        String::new()
+    } else if error_count == 1 {
+        " (1 error; run /attributefix errors)".to_owned()
+    } else {
+        format!(" ({error_count} errors; run /attributefix errors)")
+    }
+}
+
+/// Formats recorded load/reload/validation errors for `/attributefix errors`.
+pub fn format_errors_report(errors: &[String]) -> String {
+    if errors.is_empty() {
+        return "[AttributeFix] 0 errors recorded.".to_owned();
+    }
+    let shown: Vec<&str> = errors.iter().take(5).map(String::as_str).collect();
+    if errors.len() > 5 {
+        format!(
+            "[AttributeFix] {} errors (showing first 5): {}",
+            errors.len(),
+            shown.join(" | ")
+        )
+    } else {
+        format!("[AttributeFix] {} error(s): {}", errors.len(), shown.join(" | "))
+    }
 }
 
 fn pending_suffix(pending_restart_count: usize) -> String {
@@ -1055,12 +1108,14 @@ pub fn config_changed(active: Option<&RangeConfig>, reloaded: &RangeConfig) -> b
 pub enum ModCommand {
     List,
     Info(String),
+    Errors,
 }
 
 /// Parses a parsed Horizon command invocation (`literals` + optional `attribute` arg).
 pub fn parse_command_parts(literals: &[&str], attribute_arg: Option<&str>) -> Option<ModCommand> {
     match literals {
         [MOD_ID] | [MOD_ID, "list"] => Some(ModCommand::List),
+        [MOD_ID, "errors"] => Some(ModCommand::Errors),
         [MOD_ID, "info"] => Some(ModCommand::Info(attribute_arg?.to_owned())),
         _ => None,
     }
@@ -1076,6 +1131,7 @@ pub fn parse_command(line: &str) -> Option<ModCommand> {
     }
     match parts.next() {
         None | Some("list") if parts.next().is_none() => Some(ModCommand::List),
+        Some("errors") if parts.next().is_none() => Some(ModCommand::Errors),
         Some("info") => {
             let arg = parts.next()?;
             if parts.next().is_some() {
@@ -1153,9 +1209,32 @@ impl<'a> JsonParser<'a> {
                         b'"' => out.push('"'),
                         b'\\' => out.push('\\'),
                         b'/' => out.push('/'),
+                        b'b' => out.push('\u{0008}'),
+                        b'f' => out.push('\u{000C}'),
                         b'n' => out.push('\n'),
                         b'r' => out.push('\r'),
                         b't' => out.push('\t'),
+                        b'u' => {
+                            let unit = self.parse_hex4()?;
+                            let ch = if (0xD800..=0xDBFF).contains(&unit) {
+                                if self.bytes.get(self.pos..self.pos + 2) != Some(b"\\u") {
+                                    return Err(ConfigParseError::InvalidString);
+                                }
+                                self.pos += 2;
+                                let low = self.parse_hex4()?;
+                                if !(0xDC00..=0xDFFF).contains(&low) {
+                                    return Err(ConfigParseError::InvalidString);
+                                }
+                                let code = 0x10000
+                                    + (((unit as u32 - 0xD800) << 10) | (low as u32 - 0xDC00));
+                                char::from_u32(code).ok_or(ConfigParseError::InvalidString)?
+                            } else if (0xDC00..=0xDFFF).contains(&unit) {
+                                return Err(ConfigParseError::InvalidString);
+                            } else {
+                                char::from_u32(unit as u32).ok_or(ConfigParseError::InvalidString)?
+                            };
+                            out.push(ch);
+                        }
                         _ => return Err(ConfigParseError::InvalidString),
                     }
                 }
@@ -1176,6 +1255,19 @@ impl<'a> JsonParser<'a> {
             }
         }
         Err(ConfigParseError::InvalidString)
+    }
+
+    fn parse_hex4(&mut self) -> Result<u16, ConfigParseError> {
+        let slice = self
+            .bytes
+            .get(self.pos..self.pos + 4)
+            .ok_or(ConfigParseError::InvalidString)?;
+        self.pos += 4;
+        let s = std::str::from_utf8(slice).map_err(|_| ConfigParseError::InvalidString)?;
+        if !s.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err(ConfigParseError::InvalidString);
+        }
+        u16::from_str_radix(s, 16).map_err(|_| ConfigParseError::InvalidString)
     }
 
     fn parse_number(&mut self) -> Result<f64, ConfigParseError> {

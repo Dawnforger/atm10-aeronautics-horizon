@@ -30,6 +30,14 @@
     },
     {
       "action": "command",
+      "cmd": "supplementaries globe resetseed"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Globe seed reset"
+    },
+    {
+      "action": "command",
       "cmd": "supplementaries flute"
     },
     {
@@ -46,41 +54,217 @@
     },
     {
       "action": "command",
-      "cmd": "give @p supplementaries:hourglass 1"
+      "cmd": "supplementaries speaker 2 100 2 HelloHisora"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Speaker at 2,100,2 set to: HelloHisora"
     },
     {
       "action": "command",
-      "cmd": "give @p supplementaries:wrench 1"
+      "cmd": "clear @p"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 supplementaries:hourglass"
+      "cmd": "fill -2 99 -2 12 99 4 minecraft:stone"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 64 0 supplementaries:spring_launcher"
+      "cmd": "fill -2 100 -2 12 102 4 minecraft:air"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 64 0 supplementaries:sconce"
+      "cmd": "setblock 0 100 0 supplementaries:hourglass"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "supplementaries:hourglass"
     },
     {
       "action": "command",
-      "cmd": "setblock 3 64 0 supplementaries:rope"
+      "cmd": "setblock 1 100 0 supplementaries:blackboard"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 0],
+      "contains": "supplementaries:blackboard"
     },
     {
       "action": "command",
-      "cmd": "setblock 4 64 0 supplementaries:crank"
+      "cmd": "setblock 2 100 0 supplementaries:flower_box"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "contains": "supplementaries:flower_box"
     },
     {
       "action": "command",
-      "cmd": "setblock 5 64 0 supplementaries:redstone_illuminator"
+      "cmd": "setblock 3 100 0 supplementaries:jar"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "contains": "supplementaries:jar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 supplementaries:timber_frame"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "contains": "supplementaries:timber_frame"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 supplementaries:rope"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "contains": "supplementaries:rope"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 supplementaries:crank"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "contains": "supplementaries:crank"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 supplementaries:redstone_illuminator"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "contains": "supplementaries:redstone_illuminator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 supplementaries:sconce"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "contains": "supplementaries:sconce"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 supplementaries:sconce_lever"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 100, 0],
+      "contains": "supplementaries:sconce_lever"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 supplementaries:bubble_block"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "contains": "supplementaries:bubble_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 supplementaries:fodder"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 0],
+      "contains": "supplementaries:fodder"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 supplementaries:clock_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 supplementaries:speaker_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 supplementaries:spring_launcher"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 supplementaries:wind_vane"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 2 supplementaries:cage"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 2 supplementaries:enderman_head"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "supplementaries:hourglass",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "supplementaries:jar",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:speedometer 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "supplementaries:speedometer",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:flint_shard 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "supplementaries:flint_shard",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:flute 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:quiver 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:confetti_popper 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:altimeter 1"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*supplementaries",
     "panicked at.*supplementaries",
     "Part is attached twice",
-    "duplicate namespace"
+    "duplicate namespace",
+    "mod supplementaries: invalid data file",
+    "^(?!Horizon: using the missing texture for supplementaries:block/bubble_block: assets/supplementaries/textures/block/bubble_block\\.png$).*missing.*texture.*supplementaries",
+    "unknown block.*supplementaries",
+    "native blocks and items of supplementaries"
   ]
 }

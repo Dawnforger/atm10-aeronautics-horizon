@@ -1350,6 +1350,12 @@ pub enum CommandAction {
     SubAccountList,
     SubAccountReset { label: String },
     SubAccountLimit { label: String, limit: u64 },
+    DepositorPrice { amount: u64, coin: Coin },
+    DepositorCoin { coin: Coin },
+    VendorPrice { amount: u64, coin: Coin },
+    VendorModeToggle,
+    SalepointPrice { amount: u64, coin: Coin },
+    SalepointTarget,
 }
 
 /// Parse `/numismatics` literal words + optional coin string into a structured action.
@@ -1389,17 +1395,52 @@ pub fn parse_command_action(literals: &[&str], amount: Option<i64>, coin_name: O
             amount: pos_amount()?,
             coin,
         }),
-        ["bank", "subaccount", "add"] => Some(CommandAction::SubAccountAdd {
-            label: label?.trim().to_string(),
-        }),
+        ["bank", "subaccount", "add"] => {
+            let trimmed = label?.trim();
+            if trimmed.is_empty() {
+                return None;
+            }
+            Some(CommandAction::SubAccountAdd {
+                label: trimmed.to_string(),
+            })
+        }
         ["bank", "subaccount", "list"] => Some(CommandAction::SubAccountList),
-        ["bank", "subaccount", "reset"] => Some(CommandAction::SubAccountReset {
-            label: label?.trim().to_string(),
+        ["bank", "subaccount", "reset"] => {
+            let trimmed = label?.trim();
+            if trimmed.is_empty() {
+                return None;
+            }
+            Some(CommandAction::SubAccountReset {
+                label: trimmed.to_string(),
+            })
+        }
+        ["bank", "subaccount", "limit"] => {
+            let trimmed = label?.trim();
+            if trimmed.is_empty() {
+                return None;
+            }
+            Some(CommandAction::SubAccountLimit {
+                label: trimmed.to_string(),
+                limit: amount.filter(|&a| a >= 0)? as u64,
+            })
+        }
+        ["depositor", "price"] => Some(CommandAction::DepositorPrice {
+            amount: amount.filter(|&a| a >= 0)? as u64,
+            coin,
         }),
-        ["bank", "subaccount", "limit"] => Some(CommandAction::SubAccountLimit {
-            label: label?.trim().to_string(),
-            limit: amount.filter(|&a| a >= 0)? as u64,
+        ["depositor", "coin"] => Some(CommandAction::DepositorCoin {
+            coin: Coin::from_name(coin_name?)?,
         }),
+        ["vendor", "price"] => Some(CommandAction::VendorPrice {
+            amount: amount.filter(|&a| a >= 0)? as u64,
+            coin,
+        }),
+        ["vendor", "mode"] => Some(CommandAction::VendorModeToggle),
+        ["salepoint", "price"] => Some(CommandAction::SalepointPrice {
+            amount: amount.filter(|&a| a >= 0)? as u64,
+            coin,
+        }),
+        ["salepoint", "target"] => Some(CommandAction::SalepointTarget),
         _ => None,
     }
 }

@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/cinnamon_tree_top"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/tree/cinnamon_top_3"
+      }
     }
-  }
+  ]
 }

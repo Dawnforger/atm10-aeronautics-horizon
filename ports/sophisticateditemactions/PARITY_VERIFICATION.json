@@ -1,0 +1,17 @@
+{
+  "port_id": "sophisticateditemactions",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Third-party mod compat handlers not ported: ae2, refinedstorage (incl. mixins), create contraptions/vaults, sophisticatedbackpacks, sophisticatedstorage, sophisticatedstorageinmotion, sable sub-levels, ftblibrary",
+    "Recipe viewer restock buttons (jei, emi, rei) and GUI-slot hover keybind invocation inside open container screens not wired (Horizon SDK ScreenView.slots exposes count only, not hovered slot stack)",
+    "ChestOpeningAnimator lid animation and 3D ItemFlightAnimator item-entity flight replaced with clean-room colored dust particle trails along the flight curve",
+    "Discovery nudge counters are in-memory per server lifetime (not persisted to disk across server restarts)",
+    "cargo-horizon-mod check reports 'not found by SHA-512' for d9b4e07e82b5 (also seen on untouched baseline .hmod and sibling ARR ports) despite exact matching file in ~/.local/share/horizon/jars/ confirmed by sha512sum and use-jar"
+  ],
+  "notes": "Verified live on Horizon 0342a42: 34/34 headless steps pass (log_errors=[]), covering status, recipe_restock false/true, nudges, highlight 1 storage, deposit 32 items, restock 20x cobblestone, discovery nudges false/true/reset, restock_recipe minecraft:stick (disabled check, pulled 2 oak planks, already available). 16/16 logic + 9/9 FakeHost SDK tests, exact GLFW default keybinds (;/backslash/apostrophe), 2-pass deposit ordering, 2D HighlightDirectionOverlay HUD compass bar, screen_closing/player_logged_out cleanup. texture_audit ok=True (0 declared blocks, 0 assets, arr=0); visual check n/a (0 declared blocks)."
+}

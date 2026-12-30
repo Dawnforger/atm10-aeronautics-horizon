@@ -7,7 +7,6 @@
           "type": "minecraft:item",
           "modifier": [
             {
-              "add": false,
               "condition": {
                 "type": "minecraft:match_block",
                 "blocks": "merrymaking:bamboo_roof_slab",
@@ -15,7 +14,7 @@
                   "type": "double"
                 }
               },
-              "count": 2.0,
+              "count": 2,
               "type": "minecraft:set_count"
             },
             {
@@ -25,7 +24,7 @@
           "name": "merrymaking:bamboo_roof_slab"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "merrymaking:blocks/bamboo_roof_slab"

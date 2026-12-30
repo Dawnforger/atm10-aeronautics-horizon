@@ -1,14 +1,14 @@
 {
   "mod_id": "apotheosis",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-85c806496db8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-60a6759e6a3a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
-  "ok": true,
+  "ok": false,
   "steps": [
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,45 +23,123 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='World Tier set to Frontier' matched=True seen=['Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
+      "detail": "needle='Apotheosis commands:' matched=True seen=['Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gems (23): core/ballast, core/brawlers, core/breach, core/combatant, core/guardian, core/lightning, core/lunar, core/samurai, core/slipstream, core/solar, core/splendor, core/tyrannical, core/warlord, overworld/earth, overworld/royalty, overworld/verdant_ruin, the_nether/blood_lord, the_ne"
+      "detail": "{\"chat\":[\"World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Gems (23)' matched=True seen=['Gems (23): core/ballast, core/brawlers, core/breach, core/combatant, core/guardian, core/lightning, core/lunar, core/samurai, core/slipstream, core/solar, core/splendor, core/tyrannical, core/warlord, overworld/earth, overworld/royalty, overworld/verdant_ruin, the_nether/blood_lord, the_nether/inferno, the_nether/molten_breach, the_end/endersurge, the_end/mageslayer, twilight/forest, twilight/queen', 'Gems (23): core/ballast, core/brawlers, core/breach, core/combatant, core/guardian, core/lightning, core/lunar, core/samurai, core/slipstream, core/solar, core/splendor, core/tyrannical, core/warlord, overworld/earth, overworld/royalty, overworld/verdant_ruin, the_nether/blood_lord, the_nether/inferno, the_nether/molten_breach, the_end/endersurge, the_end/mageslayer, twilight/forest, twilight/queen', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
+      "detail": "needle='World Tier set to Frontier' matched=True seen=['Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
     },
     {
       "step": "6:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Affixes (30): apotheosis:armor/attribute/blessed, apotheosis:armor/attribute/adamantine, apotheosis:armor/attribute/ironforged, apotheosis:armor/attribute/steel_touched, apotheosis:armor/attribute/steadfast, apotheosis:armor/attribute/windswept, apotheosis:armor/attribute/fortunate, apothe"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Affixes (' matched=True seen=['Affixes (30): apotheosis:armor/attribute/blessed, apotheosis:armor/attribute/adamantine, apotheosis:armor/attribute/ironforged, apotheosis:armor/attribute/steel_touched, apotheosis:armor/attribute/steadfast, apotheosis:armor/attribute/windswept, apotheosis:armor/attribute/fortunate, apotheosis:armor/dmg_reduction/blockading, apotheosis:armor/dmg_reduction/runed, apotheosis:boots/ability/retreating, apotheosis:armor/ability/aegis, apotheosis:melee/attribute/violent, apotheosis:melee/attribute/intricate, apotheosis:melee/attribute/lacerating, apotheosis:melee/attribute/berzerking, apotheosis:melee/executing, apotheosis:melee/festive, apotheosis:melee/cleaving, apotheosis:melee/thunderstruck, apotheosis:breaker/attribute/destructive, apotheosis:breaker/attribute/lengthy, apotheosis:breaker/effect/telepathic, apotheosis:breaker/ability/radial, apotheosis:ranged/attribute/elven, apotheosis:ranged/spectral, apotheosis:ranged/magical, apotheosis:shield/attribute/reinforced, apotheosis:shield/attribute/vigilant, apotheosis:shield/catalyzing, apotheosis:shield/psychic', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gems (23): core/ballast, core/brawlers, core/breach, core/combatant, core/guardian, core/lightning, core/lunar, core/samurai, core/slipstream, core/solar, core/splendor, core/tyrannical, core/warlord, overworld/earth, overworld/royalty, overworld/verdant_ruin, the_nether/blood_lord, the_ne"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Gems (23)' matched=True seen=['Affixes (30): apotheosis:armor/attribute/blessed, apotheosis:armor/attribute/adamantine, apotheosis:armor/attribute/ironforged, apotheosis:armor/attribute/steel_touched, apotheosis:armor/attribute/steadfast, apotheosis:armor/attribute/windswept, apotheosis:armor/attribute/fortunate, apotheosis:armor/dmg_reduction/blockading, apotheosis:armor/dmg_reduction/runed, apotheosis:boots/ability/retreating, apotheosis:armor/ability/aegis, apotheosis:melee/attribute/violent, apotheosis:melee/attribute/intricate, apotheosis:melee/attribute/lacerating, apotheosis:melee/attribute/berzerking, apotheosis:melee/executing, apotheosis:melee/festive, apotheosis:melee/cleaving, apotheosis:melee/thunderstruck, apotheosis:breaker/attribute/destructive, apotheosis:breaker/attribute/lengthy, apotheosis:breaker/effect/telepathic, apotheosis:breaker/ability/radial, apotheosis:ranged/attribute/elven, apotheosis:ranged/spectral, apotheosis:ranged/magical, apotheosis:shield/attribute/reinforced, apotheosis:shield/attribute/vigilant, apotheosis:shield/catalyzing, apotheosis:shield/psychic', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [item.apotheosis.godforged_pearl] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "11:command",
       "ok": true,
       "detail": "{\"chat\":[\"Granted Gem of the Ballast (Flawless).\"],\"ok\":true}"
     },
     {
-      "step": "8:assert_message",
+      "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='Gem of the Ballast (Flawless)' matched=True seen=['Gave 1 [item.apotheosis.godforged_pearl] to Player93151', 'Gems (23): core/ballast, core/brawlers, core/breach, core/combatant, core/guardian, core/lightning, core/lunar, core/samurai, core/slipstream, core/solar, core/splendor, core/tyrannical, core/warlord, overworld/earth, overworld/royalty, overworld/verdant_ruin, the_nether/blood_lord, the_nether/inferno, the_nether/molten_breach, the_end/endersurge, the_end/mageslayer, twilight/forest, twilight/queen', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
+      "detail": "needle='Gem of the Ballast (Flawless)' matched=True seen=['Affixes (30): apotheosis:armor/attribute/blessed, apotheosis:armor/attribute/adamantine, apotheosis:armor/attribute/ironforged, apotheosis:armor/attribute/steel_touched, apotheosis:armor/attribute/steadfast, apotheosis:armor/attribute/windswept, apotheosis:armor/attribute/fortunate, apotheosis:armor/dmg_reduction/blockading, apotheosis:armor/dmg_reduction/runed, apotheosis:boots/ability/retreating, apotheosis:armor/ability/aegis, apotheosis:melee/attribute/violent, apotheosis:melee/attribute/intricate, apotheosis:melee/attribute/lacerating, apotheosis:melee/attribute/berzerking, apotheosis:melee/executing, apotheosis:melee/festive, apotheosis:melee/cleaving, apotheosis:melee/thunderstruck, apotheosis:breaker/attribute/destructive, apotheosis:breaker/attribute/lengthy, apotheosis:breaker/effect/telepathic, apotheosis:breaker/ability/radial, apotheosis:ranged/attribute/elven, apotheosis:ranged/spectral, apotheosis:ranged/magical, apotheosis:shield/attribute/reinforced, apotheosis:shield/attribute/vigilant, apotheosis:shield/catalyzing, apotheosis:shield/psychic', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
     },
     {
-      "step": "9:command",
+      "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.apotheosis.reforging_table] from loot table apotheosis:blocks/reforging_table\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='reforging_table' matched=True seen=['Affixes (30): apotheosis:armor/attribute/blessed, apotheosis:armor/attribute/adamantine, apotheosis:armor/attribute/ironforged, apotheosis:armor/attribute/steel_touched, apotheosis:armor/attribute/steadfast, apotheosis:armor/attribute/windswept, apotheosis:armor/attribute/fortunate, apotheosis:armor/dmg_reduction/blockading, apotheosis:armor/dmg_reduction/runed, apotheosis:boots/ability/retreating, apotheosis:armor/ability/aegis, apotheosis:melee/attribute/violent, apotheosis:melee/attribute/intricate, apotheosis:melee/attribute/lacerating, apotheosis:melee/attribute/berzerking, apotheosis:melee/executing, apotheosis:melee/festive, apotheosis:melee/cleaving, apotheosis:melee/thunderstruck, apotheosis:breaker/attribute/destructive, apotheosis:breaker/attribute/lengthy, apotheosis:breaker/effect/telepathic, apotheosis:breaker/ability/radial, apotheosis:ranged/attribute/elven, apotheosis:ranged/spectral, apotheosis:ranged/magical, apotheosis:shield/attribute/reinforced, apotheosis:shield/attribute/vigilant, apotheosis:shield/catalyzing, apotheosis:shield/psychic', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.apotheosis.gem_case] from loot table apotheosis:blocks/gem_case\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='gem_case' matched=True seen=['Affixes (30): apotheosis:armor/attribute/blessed, apotheosis:armor/attribute/adamantine, apotheosis:armor/attribute/ironforged, apotheosis:armor/attribute/steel_touched, apotheosis:armor/attribute/steadfast, apotheosis:armor/attribute/windswept, apotheosis:armor/attribute/fortunate, apotheosis:armor/dmg_reduction/blockading, apotheosis:armor/dmg_reduction/runed, apotheosis:boots/ability/retreating, apotheosis:armor/ability/aegis, apotheosis:melee/attribute/violent, apotheosis:melee/attribute/intricate, apotheosis:melee/attribute/lacerating, apotheosis:melee/attribute/berzerking, apotheosis:melee/executing, apotheosis:melee/festive, apotheosis:melee/cleaving, apotheosis:melee/thunderstruck, apotheosis:breaker/attribute/destructive, apotheosis:breaker/attribute/lengthy, apotheosis:breaker/effect/telepathic, apotheosis:breaker/ability/radial, apotheosis:ranged/attribute/elven, apotheosis:ranged/spectral, apotheosis:ranged/magical, apotheosis:shield/attribute/reinforced, apotheosis:shield/attribute/vigilant, apotheosis:shield/catalyzing, apotheosis:shield/psychic', 'World Tier set to Frontier (Mob Armor +4, Toughness +0, Pierce +0, Max Eterna \u0394-55)', 'Apotheosis commands: /apoth info | tier [name] | rarity <r> | affix <list|apply id [lvl]> | gem <list|give id [purity]|cut> | reforge [rarity] | salvage | socket <add|insert id [purity]|withdraw> | boss [tier]', 'Stats: 0 affix drops, 0 gem drops, 0 reforges, 0 salvages, 0 bosses summoned', 'Apotheosis | World Tier: Haven (Mob Armor +0, Pierce +0, Player XP +0%, Luck +0%)']"
     }
   ],
-  "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c9bf5acb2595f166\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4717 images in 4526 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.40s\nload pack tables: 2.49s\nload items: 2.64s\nHorizon: resources loaded in 2.7s; 37880 block states, 1842 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-apotheosis-794198-43138.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=bb2953 features=56d864 packs=11fd20 resources=9809af defaults=5bf3d9 recipes=24d260\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 704.360664ms\nHorizon: live features ready in 762.382884ms\nHorizon: network recipes key: mods=fdc9cf features=21a526 packs=917c3e resources=a6e490 defaults=c7114c recipes=3517cc\nHorizon: the network recipes are built (33 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nItem component apotheosis:gem_data has no network encoder: clients see the item's default\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.92
+  "log_errors": [
+    "Horizon: using the missing texture for apotheosis:blocks/ender_gem_case: assets/apotheosis/textures/blocks/ender_gem_case.png",
+    "Horizon: using the missing texture for apotheosis:blocks/basic_gem_case: assets/apotheosis/textures/blocks/basic_gem_case.png"
+  ],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/68a915496deef1ff\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4849 images in 4656 places (193 repeats share one)\nHorizon: block models incomplete (assets/ars_elemental/models/block/spell_mirror.json); using the missing model\nHorizon: missing block model ars_elemental:block/spell_mirror: assets/ars_elemental/models/block/spell_mirror.json\nHorizon: missing block model ars_elemental:block/mermaid_rock: assets/ars_elemental/models/block/mermaid_rock.json\nHorizon: missing block model ars_elemental:block/homing_prism: assets/ars_elemental/models/block/homing_prism.json\nHorizon: missing block model ars_elemental:block/everfull_urn: assets/ars_elemental/models/block/everfull_urn.json\nHorizon: missing block model ars_elemental:block/arc_prism: assets/ars_elemental/models/block/arc_prism.json\nHorizon: missing block model apotheosis:block/gem_cutting_table: assets/apotheosis/models/block/gem_cutting_table.json\nHorizon: using the missing texture for apotheosis:blocks/ender_gem_case: assets/apotheosis/textures/blocks/ender_gem_case.png\nHorizon: using the missing texture for apotheosis:blocks/basic_gem_case: assets/apotheosis/textures/blocks/basic_gem_case.png\nHorizon: using the missing texture for ars_elemental:block/spell_prism_base: assets/ars_elemental/textures/block/spell_prism_base.png\nHorizon: block sprites: 1362 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.46s\nload pack tables: 0.55s\nload items: 0.71s\nHorizon: resources loaded in 0.8s; 39664 block states, 1930 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-apotheosis-153952-66708.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nars_elemental:source_vines has no block survival rule: unknown growing plant family\nars_elemental:source_vines_plant has no block survival rule: unknown growing plant family\nHorizon: worldgen data loaded in 336.339152ms\nHorizon: network recipes key: mods=9ff745 features=974336 packs=a92b28 resources=018eb7 defaults=bf5824 recipes=24e248\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 394.601536ms\nHorizon: network recipes key: mods=f0a480 features=625ad7 packs=ed23f7 resources=ad1076 defaults=67cc37 recipes=1b9c7e\nHorizon: the network recipes are built (179 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nItem component apotheosis:gem_data has no network encoder: clients see the item's default\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.96
 }

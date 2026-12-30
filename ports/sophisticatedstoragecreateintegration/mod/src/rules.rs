@@ -53,8 +53,14 @@ pub const SAFE_NBT_WOODEN_BE_TYPES: [&str; 3] = [
 /// Non-wooden storage block entity types registered with base `SophisticatedStorageSafeNbtWriter`.
 pub const SAFE_NBT_BASE_BE_TYPES: [&str; 1] = ["sophisticatedstorage:shulker_box"];
 
-/// Known `StorageBlockBase` block IDs from `sophisticatedstorage` recognized by movement checks.
-pub const KNOWN_STORAGE_BLOCKS: [&str; 22] = [
+/// All 42 `StorageBlockBase` block IDs from `sophisticatedstorage` 1.6.10 recognized by movement checks.
+///
+/// Verified directly against `sophisticatedstorage-1.21.1-1.6.10.2206.jar`:
+/// 6 chests, 6 barrels, 24 limited barrels (`limited_barrel_{1..4}` and
+/// `limited_<tier>_barrel_{1..4}`), and 6 shulker boxes. Non-`StorageBlockBase`
+/// blocks (`controller`, `storage_io`, `storage_input`, `storage_output`,
+/// `storage_link`, `decoration_table`, `*_storage_connector`) are intentionally excluded.
+pub const KNOWN_STORAGE_BLOCKS: [&str; 42] = [
     "sophisticatedstorage:chest",
     "sophisticatedstorage:copper_chest",
     "sophisticatedstorage:iron_chest",
@@ -71,6 +77,26 @@ pub const KNOWN_STORAGE_BLOCKS: [&str; 22] = [
     "sophisticatedstorage:limited_barrel_2",
     "sophisticatedstorage:limited_barrel_3",
     "sophisticatedstorage:limited_barrel_4",
+    "sophisticatedstorage:limited_copper_barrel_1",
+    "sophisticatedstorage:limited_copper_barrel_2",
+    "sophisticatedstorage:limited_copper_barrel_3",
+    "sophisticatedstorage:limited_copper_barrel_4",
+    "sophisticatedstorage:limited_iron_barrel_1",
+    "sophisticatedstorage:limited_iron_barrel_2",
+    "sophisticatedstorage:limited_iron_barrel_3",
+    "sophisticatedstorage:limited_iron_barrel_4",
+    "sophisticatedstorage:limited_gold_barrel_1",
+    "sophisticatedstorage:limited_gold_barrel_2",
+    "sophisticatedstorage:limited_gold_barrel_3",
+    "sophisticatedstorage:limited_gold_barrel_4",
+    "sophisticatedstorage:limited_diamond_barrel_1",
+    "sophisticatedstorage:limited_diamond_barrel_2",
+    "sophisticatedstorage:limited_diamond_barrel_3",
+    "sophisticatedstorage:limited_diamond_barrel_4",
+    "sophisticatedstorage:limited_netherite_barrel_1",
+    "sophisticatedstorage:limited_netherite_barrel_2",
+    "sophisticatedstorage:limited_netherite_barrel_3",
+    "sophisticatedstorage:limited_netherite_barrel_4",
     "sophisticatedstorage:shulker_box",
     "sophisticatedstorage:copper_shulker_box",
     "sophisticatedstorage:iron_shulker_box",
@@ -102,24 +128,34 @@ pub enum MovementCheckResult {
 /// Mirrors `ModContent.onModSetup` movement-allowed check lambda.
 /// Returns `Success` for Sophisticated Storage blocks (chests, barrels, limited barrels, shulker boxes).
 pub fn check_movement_allowed(block_id: &str) -> MovementCheckResult {
-    if KNOWN_STORAGE_BLOCKS.contains(&block_id) || is_limited_barrel_tier(block_id) {
+    if KNOWN_STORAGE_BLOCKS.contains(&block_id) || limited_barrel_slots(block_id).is_some() {
         MovementCheckResult::Success
     } else {
         MovementCheckResult::Pass
     }
 }
 
-/// Recognizes tiered limited barrels (`sophisticatedstorage:<tier>_limited_barrel_<1..=4>`).
-fn is_limited_barrel_tier(block_id: &str) -> bool {
-    let Some(path) = block_id.strip_prefix("sophisticatedstorage:") else {
-        return false;
+/// Parses slot count (`1..=4`) from a limited barrel ID:
+/// `sophisticatedstorage:limited_barrel_<1..=4>` or
+/// `sophisticatedstorage:limited_<tier>_barrel_<1..=4>`.
+pub fn limited_barrel_slots(block_id: &str) -> Option<i32> {
+    let path = block_id.strip_prefix("sophisticatedstorage:limited_")?;
+    let suffix = if let Some(n) = path.strip_prefix("barrel_") {
+        n
+    } else {
+        const TIERS: [&str; 5] = ["copper", "iron", "gold", "diamond", "netherite"];
+        TIERS.iter().find_map(|tier| {
+            path.strip_prefix(tier)
+                .and_then(|rest| rest.strip_prefix("_barrel_"))
+        })?
     };
-    const TIERS: [&str; 5] = ["copper", "iron", "gold", "diamond", "netherite"];
-    TIERS.iter().any(|tier| {
-        path.strip_prefix(tier)
-            .and_then(|rest| rest.strip_prefix("_limited_barrel_"))
-            .is_some_and(|n| matches!(n, "1" | "2" | "3" | "4"))
-    })
+    match suffix {
+        "1" => Some(1),
+        "2" => Some(2),
+        "3" => Some(3),
+        "4" => Some(4),
+        _ => None,
+    }
 }
 
 /// Whether a block ID uses `SophisticatedChestBlockTransformer`.
@@ -142,7 +178,7 @@ impl StorageKind {
         if check_movement_allowed(block_id) != MovementCheckResult::Success {
             return None;
         }
-        if block_id.contains("limited_barrel") {
+        if limited_barrel_slots(block_id).is_some() {
             Some(Self::LimitedBarrel)
         } else if block_id.contains("barrel") {
             Some(Self::Barrel)
@@ -401,12 +437,23 @@ pub fn transform_chest_state(mut state: ChestState, t: StructureTransform) -> Ch
 }
 
 /// Mirrors vanilla `ChestBlock.getConnectedDirection` used by `MountedSophisticatedStorage.handleInteraction`
-/// to redirect clicks on the `LEFT` half of a double chest to its connected `RIGHT` half.
+/// and `openMenu` to redirect clicks on the `LEFT` half of a double chest to its connected `RIGHT` half.
 pub fn connected_chest_pos(pos: [i32; 3], state: ChestState) -> [i32; 3] {
     if state.chest_type != ChestType::Left {
         return pos;
     }
-    let dir = state.facing.rotate_cw();
+    double_chest_partner_pos(pos, state.facing, state.chest_type)
+}
+
+/// Computes the partner half position of a double chest, matching `MountedSophisticatedStorage.unmount`:
+/// `LEFT` partners clockwise of `facing`, `RIGHT` partners counter-clockwise of `facing`.
+/// For `ChestType::Single`, returns `pos` unchanged.
+pub fn double_chest_partner_pos(pos: [i32; 3], facing: Direction, chest_type: ChestType) -> [i32; 3] {
+    let dir = match chest_type {
+        ChestType::Single => return pos,
+        ChestType::Left => facing.rotate_cw(),
+        ChestType::Right => facing.rotate_ccw(),
+    };
     let [dx, dy, dz] = dir.step();
     [pos[0] + dx, pos[1] + dy, pos[2] + dz]
 }
@@ -513,6 +560,17 @@ pub fn map_components_to_nbt(
     components: &BTreeMap<String, TagValue>,
 ) -> BTreeMap<String, TagValue> {
     let mut nbt = BTreeMap::new();
+    apply_components_to_nbt(kind, &mut nbt, components);
+    nbt
+}
+
+/// Exact port of `MountedSophisticatedStorage.setNbtValueFromComponent` over all applicable mappers:
+/// present components write their normalized NBT key, while absent components **remove** stale keys.
+pub fn apply_components_to_nbt(
+    kind: StorageKind,
+    nbt: &mut BTreeMap<String, TagValue>,
+    components: &BTreeMap<String, TagValue>,
+) {
     for spec in NBT_COMPONENT_MAPPERS {
         if !spec.scope.applies_to(kind) {
             continue;
@@ -527,9 +585,10 @@ pub fn map_components_to_nbt(
                 value.clone()
             };
             nbt.insert(spec.nbt_key.to_owned(), mapped);
+        } else {
+            nbt.remove(spec.nbt_key);
         }
     }
-    nbt
 }
 
 // ---------------------------------------------------------------------------
@@ -648,6 +707,23 @@ pub enum HeldItemAction {
     Paintbrush,
 }
 
+impl HeldItemAction {
+    /// Parse a CLI word into a held-item interaction action.
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.to_ascii_lowercase().as_str() {
+            "none" | "empty" => Some(Self::None),
+            "packing_tape" => Some(Self::PackingTape),
+            "ender_linker" => Some(Self::EnderLinker),
+            "tier_upgrade" | "storage_tier_upgrade" => Some(Self::StorageTierUpgrade),
+            "tool_lock" | "storage_tool_lock" => Some(Self::StorageTool(StorageToolMode::Lock)),
+            "tool_other" | "storage_tool" => Some(Self::StorageTool(StorageToolMode::Other)),
+            "upgrade" | "upgrade_item" => Some(Self::UpgradeItem),
+            "paintbrush" | "paint" => Some(Self::Paintbrush),
+            _ => None,
+        }
+    }
+}
+
 /// Input context for `resolve_interaction`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct InteractionContext {
@@ -675,6 +751,7 @@ pub enum InteractionOutcome {
     /// Redirected to `EnderLinkerItem.tryLinkInteractionTarget`.
     TryLink { target_pos: [i32; 3] },
     /// Redirected to `StorageHolderTierUpgradeHandler.upgrade`.
+    /// Per upstream bytecode, a `PASS` result falls straight through to `OpenMenu`.
     TryTierUpgrade {
         target_pos: [i32; 3],
         update_aux_half: bool,
@@ -696,6 +773,40 @@ pub enum InteractionOutcome {
         target_pos: [i32; 3],
         menu_id: &'static str,
     },
+}
+
+impl InteractionOutcome {
+    /// Concise deterministic summary for `/ssci interact`.
+    pub fn as_summary(&self) -> String {
+        match self {
+            Self::DeniedPacked => "DeniedPacked".to_owned(),
+            Self::DenyPackingLinked {
+                target_pos,
+                play_bass_sound,
+                message_key,
+            } => format!(
+                "DenyPackingLinked target={target_pos:?} play_bass_sound={play_bass_sound} message_key={message_key}"
+            ),
+            Self::TryLink { target_pos } => format!("TryLink target={target_pos:?}"),
+            Self::TryTierUpgrade {
+                target_pos,
+                update_aux_half,
+            } => format!("TryTierUpgrade target={target_pos:?} update_aux_half={update_aux_half}"),
+            Self::TryTool {
+                target_pos,
+                refresh_render,
+            } => format!("TryTool target={target_pos:?} refresh_render={refresh_render}"),
+            Self::TryAddUpgrade { target_pos } => format!("TryAddUpgrade target={target_pos:?}"),
+            Self::TryPaint {
+                target_pos,
+                refresh_render,
+            } => format!("TryPaint target={target_pos:?} refresh_render={refresh_render}"),
+            Self::OpenMenu {
+                target_pos,
+                menu_id,
+            } => format!("OpenMenu target={target_pos:?} menu={menu_id}"),
+        }
+    }
 }
 
 /// Exact port of `MountedSophisticatedStorage.handleInteraction` priority order.
@@ -776,6 +887,7 @@ pub struct MountedStorageState {
     pub storage_uuid: Option<String>,
     pub linked_endpoint: Option<LinkedEndpointData>,
     pub is_primary_endpoint: bool,
+    pub is_double_chest_main: bool,
     pub slot_count: i32,
     pub upgrade_slot_count: i32,
     pub sort_by: String,
@@ -786,7 +898,7 @@ pub struct MountedStorageState {
 impl MountedStorageState {
     pub fn new(block_id: &str, kind: StorageKind, local_pos: [i32; 3]) -> Self {
         let (slot_count, upgrade_slot_count) = match kind {
-            StorageKind::LimitedBarrel => (4, 1),
+            StorageKind::LimitedBarrel => (limited_barrel_slots(block_id).unwrap_or(4), 1),
             StorageKind::Chest | StorageKind::Barrel | StorageKind::ShulkerBox => (27, 1),
         };
         Self {
@@ -808,12 +920,33 @@ impl MountedStorageState {
             storage_uuid: None,
             linked_endpoint: None,
             is_primary_endpoint: false,
+            is_double_chest_main: true,
             slot_count,
             upgrade_slot_count,
             sort_by: "name".to_owned(),
             inventory_empty: true,
             upgrades_empty: true,
         }
+    }
+
+    /// Mirrors `MountedStorageHolder.isLinkedStorageLinkCandidate`:
+    /// requires a live entity, not packed, and a recognized `StorageBlockItem` block ID.
+    pub fn is_linked_link_candidate(&self, entity_alive: bool) -> bool {
+        entity_alive && !self.is_packed && StorageKind::from_block_id(&self.block_id).is_some()
+    }
+
+    /// Mirrors `MountedSophisticatedStorage.getExternalItemHandler`:
+    /// auxiliary (non-main) double-chest halves expose `NoopStorageWrapper` so Create
+    /// contraptions do not double-count shared chest slots.
+    pub fn has_external_item_handler(&self) -> bool {
+        !(self.kind == StorageKind::Chest && !self.is_double_chest_main)
+    }
+
+    /// Mirrors `MountedSophisticatedStorage.onContraptionDestroyed`:
+    /// returns `(detached_linked_endpoint, removed_storage_uuid)` for cleanup.
+    pub fn on_contraption_destroyed(&mut self) -> (Option<LinkedEndpointData>, Option<String>) {
+        self.is_primary_endpoint = false;
+        (self.linked_endpoint.take(), self.storage_uuid.take())
     }
 
     /// Mirrors `SophisticatedStorageMovementBehaviour.tick`: clears cached NBT once mounted.
@@ -869,11 +1002,29 @@ pub struct MountedStorageRegistry {
 
 impl MountedStorageRegistry {
     pub fn mount(&mut self, key: MountedKey, block_id: &str) -> Result<StorageKind, &'static str> {
+        self.mount_with_options(key, block_id, false, None)
+    }
+
+    /// Mount with explicit auxiliary double-chest flag and optional `storage_uuid`.
+    /// Per `MountedSophisticatedStorage.from`, auxiliary halves do not allocate a `storage_uuid`.
+    pub fn mount_with_options(
+        &mut self,
+        key: MountedKey,
+        block_id: &str,
+        is_auxiliary_half: bool,
+        storage_uuid: Option<String>,
+    ) -> Result<StorageKind, &'static str> {
         let Some(kind) = StorageKind::from_block_id(block_id) else {
             return Err("block is not a recognized sophisticatedstorage block");
         };
-        self.entries
-            .insert(key, MountedStorageState::new(block_id, kind, key.local_pos));
+        let mut entry = MountedStorageState::new(block_id, kind, key.local_pos);
+        if kind == StorageKind::Chest && is_auxiliary_half {
+            entry.is_double_chest_main = false;
+            entry.storage_uuid = None;
+        } else {
+            entry.storage_uuid = storage_uuid;
+        }
+        self.entries.insert(key, entry);
         Ok(kind)
     }
 
@@ -887,6 +1038,10 @@ impl MountedStorageRegistry {
 
     pub fn get_mut(&mut self, key: MountedKey) -> Option<&mut MountedStorageState> {
         self.entries.get_mut(&key)
+    }
+
+    pub fn entries(&self) -> impl Iterator<Item = (&MountedKey, &MountedStorageState)> {
+        self.entries.iter()
     }
 
     pub fn set_openness(&mut self, key: MountedKey, open: bool) -> bool {

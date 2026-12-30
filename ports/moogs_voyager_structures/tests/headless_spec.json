@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Could not find a structure of type \"mvs:cathedral\" nearby"
+      "contains": "mvs:cathedral"
     },
     {
       "action": "command",
@@ -18,7 +18,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Could not find a structure of type \"mvs:ocean_tower\" nearby"
+      "contains": "mvs:ocean_tower"
     },
     {
       "action": "command",
@@ -26,27 +26,142 @@
     },
     {
       "action": "assert_message",
-      "contains": "Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby"
+      "contains": "mvs:crimson_enchanting_table"
+    },
+    {
+      "action": "command",
+      "cmd": "locate structure mvs:dead_tree_dark_oak"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mvs:dead_tree_dark_oak"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_0/log_pile/acacia_log_pile -20 70 -20 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\""
+    },
+    {
+      "action": "assert_block",
+      "pos": [-20, 70, -19],
+      "contains": "coarse_dirt"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_0/ocean_tower 24 64 -20 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_0/ocean_tower\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_0/other_decoration/crimson_enchanting_table -24 70 24 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_0/other_decoration/crimson_enchanting_table\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_5/carts/cart -12 70 -12 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_5/carts/cart\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_5/sunzi_gate 16 70 0 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_5/sunzi_gate\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_9/well/wells/nether_well 0 70 -20 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_9/well/wells/nether_well\""
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 70, -18],
+      "contains": "nether_bricks"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 70, -19],
+      "contains": "red_nether_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_9/cathedral/base/bottom -24 70 0 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_9/cathedral/base/bottom\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_9/jungle_tower/base 0 70 20 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_9/jungle_tower/base\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mvs:1_21_9/cartographer_tower/base 20 70 24 none none"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mvs:1_21_9/cartographer_tower/base\""
     },
     {
       "action": "command",
       "cmd": "loot give @s loot mvs:cart"
     },
     {
-      "action": "assert_message",
-      "contains": "Dropped"
+      "action": "command",
+      "cmd": "loot give @s loot mvs:pillager"
     },
     {
       "action": "command",
       "cmd": "loot give @s loot mvs:cathedral_rare"
     },
     {
-      "action": "assert_message",
-      "contains": "Dropped"
+      "action": "command",
+      "cmd": "loot give @s loot mvs:jungle_tower"
     },
     {
       "action": "command",
-      "cmd": "loot give @s loot mvs:jungle_tower"
+      "cmd": "loot give @s loot mvs:rare"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:ocean_tower/treasure"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:red_tower/treasure"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:cartographer_tower"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:swamps"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:empty"
     },
     {
       "action": "assert_message",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/charger"
+    "model": "xycraft_machines:block/charger"
   }
 }

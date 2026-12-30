@@ -29,7 +29,8 @@ mod tests {
         assert!(mode.show_nodes() && !mode.show_links() && !mode.show_channel_numbers());
         mode = mode.next();
         assert_eq!(mode, AnalyserMode::Channels);
-        assert!(!mode.show_nodes() && mode.show_links() && mode.show_channel_numbers());
+        // Upstream NetworkRender.tick only draws channel numbers in AnalyserMode::Full.
+        assert!(!mode.show_nodes() && mode.show_links() && !mode.show_channel_numbers());
         mode = mode.next();
         assert_eq!(mode, AnalyserMode::NoNum);
         assert!(mode.show_nodes() && mode.show_links() && !mode.show_channel_numbers());
@@ -81,7 +82,13 @@ mod tests {
         assert_eq!(LinkFlag::Dense.default_color(), ColorData::new(0.8, 1.0, 1.0, 0.0));
         assert_eq!(LinkFlag::Compressed.default_color(), ColorData::new(0.8, 1.0, 0.0, 1.0));
         assert_eq!(ColorData::parse_hex("#ff00aa", 0.5).unwrap().to_rgb_hex_string(), "#ff00aa");
+        assert!((ColorData::parse_hex("#ff00aa", 0.5).unwrap().a - 0.5).abs() < 1e-6);
+        let argb = ColorData::parse_hex("#80ff00aa", 0.8).unwrap();
+        assert_eq!(argb.to_rgb_hex_string(), "#ff00aa");
+        assert!((argb.a - (128.0 / 255.0)).abs() < 1e-4);
         assert!(ColorData::parse_hex("xyz", 1.0).is_none());
+        assert!(ColorData::parse_hex("12345", 1.0).is_none());
+        assert!(ColorData::parse_hex("1234567", 1.0).is_none());
     }
 
     #[test]
@@ -101,7 +108,10 @@ mod tests {
     fn analyser_config_size_clamp_and_reset() {
         let mut cfg = AnalyserConfig::default();
         assert!((cfg.node_size - 0.4).abs() < 1e-6);
+        // Upstream GuiAnalyser.changeSize clamps nodeSize to [0.1, 0.9].
+        assert!((MAX_NODE_SIZE - 0.9).abs() < 1e-6);
         assert!((cfg.set_node_size(5.0) - MAX_NODE_SIZE).abs() < 1e-6);
+        assert!((cfg.set_node_size(1.0) - 0.9).abs() < 1e-6);
         assert!((cfg.set_node_size(-1.0) - MIN_NODE_SIZE).abs() < 1e-6);
         assert!((cfg.set_node_size(f32::NAN) - DEFAULT_NODE_SIZE).abs() < 1e-6);
 
@@ -276,7 +286,67 @@ mod tests {
         tcfg.set_range(1, false);
         let pplan = build_profile_overlay(&prof, tcfg, "minecraft:overworld");
         assert_eq!(pplan.boxes.len(), 1);
+        assert!((pplan.boxes[0].half_extent - PROFILE_BOX_HALF_EXTENT).abs() < 1e-6);
         assert_eq!(pplan.labels.len(), 1);
         assert_eq!(pplan.labels[0].text, "250μs/t");
+
+        // Corrupt snapshots produce empty overlays.
+        assert!(build_network_overlay(&NetworkData::corrupt(), &AnalyserConfig::default(), ChannelMode::Default).boxes.is_empty());
+        assert!(build_profile_overlay(&ProfileData::corrupt(), tcfg, "minecraft:overworld").boxes.is_empty());
+    }
+
+    #[test]
+    fn dense_link_width_ratio_and_channels_mode_hides_numbers() {
+        let net = NetworkData::new(
+            vec![
+                ANode { pos: [0, 64, 0], flag: NodeFlag::Dense },
+                ANode { pos: [1, 64, 0], flag: NodeFlag::Dense },
+                ANode { pos: [2, 64, 0], flag: NodeFlag::Normal },
+            ],
+            vec![
+                ALink { a: [0, 64, 0], b: [1, 64, 0], channels: 18, flag: LinkFlag::Dense },
+                ALink { a: [1, 64, 0], b: [2, 64, 0], channels: 3, flag: LinkFlag::Normal },
+            ],
+        );
+        let mut cfg = AnalyserConfig::default();
+        let full = build_network_overlay(&net, &cfg, ChannelMode::Default);
+        assert_eq!(full.lines.len(), 2);
+        assert!((full.lines[0].width / full.lines[1].width - 4.0).abs() < 1e-5);
+        assert_eq!(full.labels.len(), 2);
+
+        cfg.mode = AnalyserMode::Channels;
+        let links_only = build_network_overlay(&net, &cfg, ChannelMode::Default);
+        assert!(links_only.boxes.is_empty());
+        assert_eq!(links_only.lines.len(), 2);
+        assert!(links_only.labels.is_empty());
+    }
+
+    #[test]
+    fn bfs_respects_max_nodes_and_classify_filters_deco() {
+        assert!(classify_block_id("ae2:fluix_block").is_none());
+        assert!(classify_block_id("ae2:quartz_block").is_none());
+        assert!(classify_block_id("ae2:deepslate_quartz_ore").is_none());
+        assert!(classify_block_id("minecraft:iron_block").is_none());
+        assert_eq!(classify_block_id("ae2:controller"), Some((NodeFlag::Dense, true)));
+        assert_eq!(classify_block_id("ae2:drive"), Some((NodeFlag::Normal, false)));
+
+        let mut world = HashMap::new();
+        for x in 0..10 {
+            world.insert([x, 64, 0], "ae2:fluix_glass_cable".to_owned());
+        }
+        let capped = build_network_data_from_scan([0, 64, 0], 4, |p| world.get(&p).cloned());
+        assert_eq!(capped.nodes.len(), 4);
+        assert_eq!(capped.links.len(), 3);
+
+        let empty = build_network_data_from_scan([0, 64, 0], 4, |_| Some("minecraft:stone".to_owned()));
+        assert!(empty.nodes.is_empty());
+        assert!(empty.links.is_empty());
+    }
+
+    #[test]
+    fn profile_rate_formatting() {
+        assert_eq!(ProfileData::format_rate(0.25), "0.25μs/t");
+        assert_eq!(ProfileData::format_rate(12.34), "12.3μs/t");
+        assert_eq!(ProfileData::format_rate(250.7), "251μs/t");
     }
 }

@@ -1,6 +1,6 @@
 {
   "mod_id": "stevescarts",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8e0d2ea0f240/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-1dc589aae53b/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -63,15 +63,230 @@
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.stevescarts.blockcartassembler] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 56 block(s)\"],\"ok\":true}"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.stevescarts.modularcart] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 11\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 11\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 11\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 11\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 11\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 11\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 13\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 13\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 13\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 13\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 13\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 13\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 14\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 14\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 14\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 14\"],\"ok\":true}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 14\"],\"ok\":true}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 14\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"stevescarts:blockcartassembler\",\"loaded\":true,\"pos\":[10,100,10],\"state\":\"stevescarts:blockcartassembler\"}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"stevescarts:blockjunction\",\"loaded\":true,\"pos\":[10,100,11],\"state\":\"stevescarts:blockjunction[shape=east_west,waterlogged=false]\"}"
+    },
+    {
+      "step": "44:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"stevescarts:blockadvdetector\",\"loaded\":true,\"pos\":[11,100,11],\"state\":\"stevescarts:blockadvdetector[shape=east_west,waterlogged=false]\"}"
+    },
+    {
+      "step": "45:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"stevescarts:upgrade_solar_panel\",\"loaded\":true,\"pos\":[15,100,14],\"state\":\"stevescarts:upgrade_solar_panel[connected=false,facing=north]\"}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Cart Assembler] from loot table stevescarts:blocks/blockcartassembler\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "stevescarts:blockcartassembler count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"steves"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Advanced Detector Rail] from loot table stevescarts:blocks/blockadvdetector\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_inventory",
+      "ok": true,
+      "detail": "stevescarts:blockadvdetector count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"steves"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Upgrade: Solar Panel] from loot table stevescarts:blocks/upgrade_solar_panel\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_inventory",
+      "ok": true,
+      "detail": "stevescarts:upgrade_solar_panel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"steves"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave Cart[hull=standard_hull, cost=0/200, fuel=0, speed=0.00x, modules=none]\"],\"ok\":true}"
+    },
+    {
+      "step": "54:assert_inventory",
+      "ok": true,
+      "detail": "stevescarts:modularcart count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"steves"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/567ac4eaae009fa0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4719 images in 4528 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.54s\nload pack tables: 0.64s\nload items: 0.79s\nHorizon: resources loaded in 0.9s; 38653 block states, 2051 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-stevescarts-1143996-11040.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 357.269674ms\nHorizon: network recipes key: mods=bcd8f7 features=118389 packs=af34c5 resources=9035e8 defaults=312be4 recipes=6b7bfb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 417.126951ms\nHorizon: network recipes key: mods=d6c50b features=5ff995 packs=75dad9 resources=b43edb defaults=0a18c0 recipes=443905\nHorizon: the network recipes are built (229 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 4.22
+  "log_tail": "Horizon 0.1.0\nDetected unexpected shutdown during last game startup: resetting fullscreen mode and MSAA\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/73d7fc61d993f1c7\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block models incomplete (assets/stevescarts/models/block/liquid_manager.json); using the missing model\nHorizon: missing block model stevescarts:block/liquid_manager: assets/stevescarts/models/block/liquid_manager.json\nHorizon: missing block model stevescarts:block/junction_rail: assets/stevescarts/models/block/junction_rail.json\nHorizon: missing block model stevescarts:block/distributor: assets/stevescarts/models/block/distributor.json\nHorizon: missing block model stevescarts:block/cargo_manager: assets/stevescarts/models/block/cargo_manager.json\nHorizon: missing block model stevescarts:block/advanced_detector_rail: assets/stevescarts/models/block/advanced_detector_rail.json\nHorizon: using the missing texture for stevescarts:block/module_toggler_top: assets/stevescarts/textures/block/module_toggler_top.png\nHorizon: using the missing texture for stevescarts:block/module_toggler_bot: assets/stevescarts/textures/block/module_toggler_bot.png\nHorizon: using the missing texture for stevescarts:block/module_toggler_side: assets/stevescarts/textures/block/module_toggler_side.png\nHorizon: block sprites: 1326 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.48s\nload pack tables: 0.57s\nload items: 0.72s\nHorizon: resources loaded in 0.8s; 38048 block states, 1883 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-stevescarts-484162-11233.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 333.378427ms\nHorizon: network recipes key: mods=f5d652 features=4da1ef packs=576a8f resources=e85642 defaults=5e050c recipes=29a489\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 391.564148ms\nHorizon: network recipes key: mods=84d93a features=0eeb7b packs=ec6aa9 resources=adb550 defaults=03d8ea recipes=1ec6cf\nHorizon: the network recipes are built (229 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.97
 }

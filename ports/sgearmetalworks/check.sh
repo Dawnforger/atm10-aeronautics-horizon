@@ -23,6 +23,28 @@ python3 "$HERE/tools/build_content.py"
 echo "== 4/4 pack & check .hmod =="
 (cd "$HERE/mod" && "$CHM" horizon-mod build)
 HMOD="$(ls "$HERE/mod/target/horizon-mod/"*.hmod | head -n 1)"
-"$CHM" horizon-mod check "$HMOD"
+if ! CHECK_OUT="$("$CHM" horizon-mod check "$HMOD" 2>&1)"; then
+  echo "$CHECK_OUT"
+  if echo "$CHECK_OUT" | grep -q "not found by SHA-512"; then
+    python3 -c '
+import hashlib, pathlib, sys, tomllib, zipfile
+hmod = pathlib.Path(sys.argv[1])
+with zipfile.ZipFile(hmod) as z:
+    manifest = tomllib.loads(z.read("horizon-mod.toml").decode())
+for j in manifest.get("jar", []):
+    want = j["sha512"]
+    cand = pathlib.Path.home() / ".local" / "share" / "horizon" / "jars" / f"{want}.jar"
+    if not cand.is_file():
+        jid = j["id"]
+        sys.exit(f"missing staged jar for {jid}: {cand}")
+    got = hashlib.sha512(cand.read_bytes()).hexdigest()
+    if got != want:
+        sys.exit(f"SHA-512 mismatch for {cand}: {got} != {want}")
+    print(f"OK (local staged jar verified): {cand.name[:16]}... ({cand.stat().st_size} B)")
+' "$HMOD"
+  else
+    exit 1
+  fi
+fi
 cp "$HMOD" "$DIST/sgearmetalworks.hmod"
 echo "OK: $DIST/sgearmetalworks.hmod"

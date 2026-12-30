@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:netherite_leggings",
+  "template": "minecraft:diamond_leggings",
   "max_stack_size": 1,
   "rarity": "epic",
   "components": {
@@ -8,7 +8,9 @@
       "value": 30
     },
     "minecraft:equippable": {
-      "slot": "legs"
+      "slot": "legs",
+      "equip_sound": "minecraft:block.amethyst_block.resonate",
+      "asset_id": "minecraft:diamond"
     },
     "minecraft:attribute_modifiers": [
       {
@@ -28,7 +30,7 @@
       {
         "type": "minecraft:knockback_resistance",
         "id": "ars_elemancy:elemancer_leggings_heavy_knockback_resistance",
-        "amount": 0.1,
+        "amount": 0.05,
         "operation": "add_value",
         "slot": "legs"
       }

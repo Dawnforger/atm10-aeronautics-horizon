@@ -2,8 +2,8 @@
   "template": "minecraft:glass",
   "item": true,
   "properties": {
-    "hardness": 1.5,
-    "explosion_resistance": 6.0,
+    "hardness": 2.2,
+    "explosion_resistance": 11.0,
     "sounds": "minecraft:glass",
     "requires_tool": false,
     "occludes": false

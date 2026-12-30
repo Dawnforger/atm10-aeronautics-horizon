@@ -1,0 +1,16 @@
+{
+  "port_id": "trashcans",
+  "verdict": "APPROVED",
+  "parity_pct": 84,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom GUI screens (Item/Liquid/Energy/UltimateTrashCanScreen) with ghost filters, arrow buttons, checkboxes, and deleted-items drawer replaced by /trashcans commands and right-click status/bucket drain.",
+    "Held fluid/energy item draining slots inside the screen during block_entity_tick are inactive without the custom container menu; pipes (ITEMS/FLUIDS/ENERGY capabilities) and right-click fluid containers void directly.",
+    "Optional soft-compat for Mekanism gas/chemical capability (compat.mekanism) and JEI ghost-ingredient dragging (compat.jei) not ported.",
+    "supermartijn642configlib TOML config loading uses upstream default values (retrieve_deleted_items=true, allow_voiding_nuclear_waste=false)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 4 declared blocks, 4 items, 4 loot tables, 4 flat recipes, 6 plural-recipes advancements). Verified dist/trashcans.hmod (40,970 B, 39 entries, SHA-256 8370165a..., texture_audit 100% ok=True, STATIC_OK #550). Live wave_verify.py passed 44/44 steps in 4.50s (0 log_errors), verifying all 4 trash cans, item/fluid filters, blacklist/whitelist, energy transfer limits, history, 4 loot give checks, and live advancement unlocks ([Clean Disposal], [All-in-One Void]). Visual check PASS 4/4 in trashcans_blocks.png (grey item, blue liquid, red energy, purple ultimate), 0 checkerboards, 0 texture warnings."
+}

@@ -1,0 +1,23 @@
+{
+  "port_id": "ars_additions",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Curios accessory slots not available in Horizon 0342a42; all 12 charms activate from player inventory instead.",
+    "Ars Nouveau runtime dependency (Source network, SpellBook/Mark/Recall/Retaliate glyph execution, Imbuement Chamber, Enchanting Apparatus, Mob Jars, Storage Lectern, Wixie Cauldron mixins) is not yet present; 132 cross-mod recipes/advancements/loot tables are gated inline in mod/src/optional_data.rs via Hooks::data_pack_files (checked against ctx.mods().get(\"ars_nouveau\") in register()).",
+    "Worldgen structures/pools/processor_lists (arcane_library, nexus_tower, ruined_portal, ruined_portal_large) contain ars_nouveau blocks/mobs and Horizon data_pack_files does not support worldgen/ keys, so they are omitted standalone (structure tags mark them required: false).",
+    "2 upstream advancements using custom NeoForge triggers (ars_additions:find_ruined_portal, ars_additions:create_ruined_portal) are dropped.",
+    "No Mixin bytecode support for PiglinAiMixin, PiglinBruteAiMixin, EffectBlinkMixin, CasterTomeRegistryMixin, AlterationTableMixin, EnchantmentMixin, PerkRegistryMixin, or Wixie mixins (Piglin/Enderman pacification uses living_change_target hook instead).",
+    "Void Protection Charm cancels out_of_world damage and caches last safe position in player_tick_post, because living_incoming_damage receives LevelRandomHost rather than ServerHost for immediate teleport.",
+    "Powdered Snow Walk Charm consumes charge on freezing ticks; Horizon 0342a42 EntityRef has ticks_frozen getter without a setter or powder-snow collision override.",
+    "set_loot_tables command accepts <loot:id> (fixes :word colon truncation) and scans/counts blocks in the box, but Horizon 0342a42 lacks direct block-entity LootTable NBT mutation.",
+    "Chunk-loading ritual upkeep and command management (/ars-chunks) are implemented in pure Rust and hooked into server_tick, but Horizon 0342a42 does not expose a forced-chunk ticket API.",
+    "Warp Nexus uses a static Java block model converted from warp_nexus.geo.json (no GeckoLib animation) and sneak+use chat feedback instead of Warp Nexus/radial GUIs.",
+    "Compat namespaces (curios, carryon, neoforge, ars_nouveau) are intentionally omitted from horizon-mod.toml; 6 clean-room 16x16 procedural textures replace external ars_nouveau texture refs."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 35 declared blocks, 67 items). Verified dist/ars_additions.hmod (313,738 B, 623 entries, SHA-256 0c4708d8..., texture_audit 100% ok=True, STATIC_OK #464, all 4 chain models updated to minecraft:block/template_chain). Live wave_verify.py passed 75/75 steps in 15.22s with 0 log_errors. Visual check PASS across ars_additions_blocks.png, ars_additions_extra.png, and ars_additions_chains_v2.png (3D hanging chains, warp_nexus, ender_source_jar, source_spawner, lanterns, carpet, cracked sourcetones, enchanting_wixie_cauldron), 0 checkerboards (ars_nouveau:block/empty warning in shared batch belonged to ars_elemental)."
+}

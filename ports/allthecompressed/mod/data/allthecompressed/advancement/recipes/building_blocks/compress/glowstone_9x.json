@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/glowstone_9x"
+        "recipes": [
+          "allthecompressed:compress/glowstone_9x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

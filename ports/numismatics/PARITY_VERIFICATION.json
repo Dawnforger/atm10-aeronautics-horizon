@@ -1,0 +1,22 @@
+{
+  "port_id": "numismatics",
+  "verdict": "APPROVED",
+  "parity_pct": 76,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 disallows assets/minecraft/font/default.json overrides in mods, so coin private-use bitmap font glyphs (\\uf011..\\uf016) are omitted and chat/tooltips render the currency symbol '\u00a4' instead.",
+    "Horizon 0342a42 disallows writing into foreign mod namespaces (data/create/tags/block/fan_transparent.json and data/create/tags/block/passive_boiler_heaters.json) without owning 'create', so those 2 Create compatibility tags are omitted.",
+    "Custom container GUIs/menus for Bank Terminal, Blaze Banker, Depositors, Vendor, and Salepoint are not yet implemented (interactions work via right-click/sneak-click and /numismatics commands including subaccount, depositor, vendor, and salepoint config commands).",
+    "Salepoint fluid/energy trade handlers, hopper/pipe automation capabilities (WorldlyContainer / NeoForge capabilities), and redstone comparator analog output hooks are not yet wired.",
+    "Create Ponder scenes (11 scenes), JEI ghost ingredient handler, ComputerCraft peripheral compat, and mixin-based Create bogey/portable-interface hooks are not supported in Horizon 0342a42.",
+    "38 Create-dependent crafting recipes and all 54 recipe advancements are gated in mod/src/optional_data.rs via Hooks::data_pack_files (loaded only when 'create' is present); 16 create-free id_card recipes stay active with minimal replace:false c: item tags. Banking Guide's blaze_burner conversion also requires Create.",
+    "Standalone blaze_banker loot table drops numismatics:banking_guide only (create:blaze_burner pool omitted to avoid unknown-item loot errors without Create).",
+    "Gameplay advancements (money_laundering, is_this_legal, questionable_investment) use minecraft:impossible triggers because Horizon 0342a42 does not register custom NeoForge builtin trigger types (parent chain preserved).",
+    "Original procedural 16x16 compat textures (andesite_casing, brass_casing, blaze_banker_cage, blaze_banker_core) and 3D blaze_banker model replace Create ARR assets so standalone rendering is 100% without copying Create assets.",
+    "Upstream jar contains no standalone LICENSE file (only license = \"LGPL\" in META-INF/neoforge.mods.toml); attribution is preserved in NOTICE (bundled inside .hmod)."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled). Verified dist/numismatics.hmod (441,748 B, 428 entries, SHA-256 8e691456a75cee90f86c43bad0721debc643b1da6681bb0132462ae20eed491c, 7 declared blocks, 55 standalone items / 62 item defs, texture_audit 100% ok=True, STATIC_OK #318). Live wave_verify.py passed 56/56 steps in 12.76s with 0 log_errors (all 3 custom builtin advs switched to minecraft:impossible, all 7/7 loot tables dropped English names, buy mode / 512 / enabled config asserts passed). Visual check PASS 7/7 (every declared block) in numismatics_blocks.png, 0 missing textures, 0 texture warnings."
+}

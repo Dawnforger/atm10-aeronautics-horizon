@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sophisticatedstorage:item/decoration_table"
+    "model": "sophisticatedstorage:block/decoration_table"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "upper_steep",
+  "pattern": [
+    " W",
+    " W",
+    "WS"
+  ],
+  "key": {
+    "W": "minecraft:birch_log",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 3,
+    "id": "mcwroofs:birch_upper_steep_roof"
+  }
+}

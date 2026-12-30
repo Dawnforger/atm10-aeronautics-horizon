@@ -8,7 +8,6 @@
           "name": "herbsandharvest:plum",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,

@@ -30,31 +30,6 @@ const SIGNAL_BLOCKS: [&str; 10] = [
     "simulated:redstone_inductor",
 ];
 
-/// Interactive contraption blocks whose right-click adjusts state and reports telemetry.
-const INTERACTIVE_BLOCKS: [&str; 14] = [
-    "aeronautics:adjustable_burner",
-    "aeronautics:steam_vent",
-    "aeronautics:propeller_bearing",
-    "aeronautics:gyroscopic_propeller_bearing",
-    "aeronautics:wooden_propeller",
-    "aeronautics:andesite_propeller",
-    "aeronautics:smart_propeller",
-    "aeronautics:mounted_potato_cannon",
-    "offroad:wheel_mount",
-    "simulated:physics_assembler",
-    "simulated:steering_wheel",
-    "simulated:docking_connector",
-    "simulated:rope_winch",
-    "simulated:redstone_magnet",
-];
-
-/// Extra interactive blocks that also support right-click tuning.
-const EXTRA_INTERACTIVE_BLOCKS: [&str; 3] = [
-    "offroad:borehead_bearing",
-    "simulated:navigation_table",
-    "simulated:swivel_bearing",
-];
-
 /// Interactive standalone items wired via `right_click_item`.
 const AVIATORS_GOGGLES: &str = "aeronautics:aviators_goggles";
 const PHYSICS_STAFF: &str = "simulated:creative_physics_staff";
@@ -334,6 +309,18 @@ impl State {
         held_id: &str,
         sneaking: bool,
     ) -> Option<String> {
+        // In-world dye swapping for envelopes, encased shafts, symmetric sails, nameplates, and portable engines.
+        if let Some(target_id) = rules::dye_variant(block_id, held_id)
+            && let Some(level) = host.level(dim)
+            && game::set_block(host, level, pos, &target_id)
+        {
+            return Some(format!(
+                "[Aero] Dyed {} -> {}",
+                rules::block_label(block_id),
+                rules::block_label(&target_id)
+            ));
+        }
+
         match block_id {
             "aeronautics:adjustable_burner" => {
                 let step = self.update_block(dim, pos, block_id, |rt| {
@@ -585,6 +572,111 @@ impl State {
                 });
                 Some(format!("[Simulated] Redstone Inductor target={} (redstone {})", step, sig))
             }
+            "simulated:directional_gearshift" => {
+                let step = self.update_block(dim, pos, block_id, |rt| {
+                    rt.power_step = if sneaking { 0 } else { (rt.power_step + 1) % 3 };
+                    rt.power_step
+                });
+                let (fwd, rev, label) = match step {
+                    1 => (true, false, "FORWARD"),
+                    2 => (false, true, "REVERSE"),
+                    _ => (false, false, "NEUTRAL"),
+                };
+                let out_rpm = propulsion::directional_gearshift_rpm(64.0, fwd, rev);
+                Some(format!(
+                    "[Simulated] Directional Gearshift: {} ({:+.0} RPM @ 64 input)",
+                    label, out_rpm
+                ))
+            }
+            "simulated:analog_transmission" => {
+                let step = self.update_block(dim, pos, block_id, |rt| {
+                    rt.power_step = if sneaking { 0 } else { (rt.power_step + 1) % 16 };
+                    rt.power_step
+                });
+                let out_rpm = propulsion::analog_transmission_rpm(64.0, step);
+                Some(format!(
+                    "[Simulated] Analog Transmission: redstone {} -> {:.1} RPM (@ 64 input)",
+                    step, out_rpm
+                ))
+            }
+            "simulated:torsion_spring" => {
+                let angle_deg = self.update_block(dim, pos, block_id, |rt| {
+                    rt.yaw_trim_deg = if sneaking { 0 } else { (rt.yaw_trim_deg + 15) % 105 };
+                    rt.yaw_trim_deg
+                });
+                let torque = propulsion::torsion_spring_torque(
+                    (angle_deg as f64).to_radians(),
+                    100.0,
+                    10.0,
+                    0.0,
+                );
+                Some(format!(
+                    "[Simulated] Torsion Spring angle={}deg | restoring torque={:.1}",
+                    angle_deg, torque
+                ))
+            }
+            "simulated:rope_connector" => {
+                let len = self.ensure_block(dim, pos, block_id).rope_length;
+                let state = contraption::rope_constraint_state(len, 10.0);
+                Some(format!(
+                    "[Simulated] Rope Connector: length={:.1}m | state={:?} (max {:.0}m)",
+                    len,
+                    state,
+                    contraption::MAX_ROPE_RANGE
+                ))
+            }
+            "offroad:rockcutting_wheel" => {
+                let spec = offroad::tire_spec(block_id)?;
+                let speed = offroad::rolling_speed(64.0, spec.radius);
+                Some(format!(
+                    "[Offroad] Rockcutting Wheel: r={:.2}m, max_load={:.0}, traction={:.2}, speed@64RPM={:.2}m/s",
+                    spec.radius, spec.max_load, spec.traction, speed
+                ))
+            }
+            "aeronautics:levitite" | "aeronautics:pearlescent_levitite" => {
+                let (lift, drag) = balloons::levitite_lift_and_drag(1, [0.0, 1.0, 0.0], 1.0);
+                Some(format!(
+                    "[Aero] {}: lift={:.1}/blk, drag_y@1m/s={:.2}, transition={:.1}m/s",
+                    rules::block_label(block_id),
+                    lift,
+                    drag[1],
+                    balloons::LEVITITE_TRANSITION_SPEED
+                ))
+            }
+            id if id.starts_with("aeronautics:") && id.ends_with("_envelope") => {
+                let res = if let Some(level) = host.level(dim) {
+                    let origin = [pos[0], pos[1] - 1, pos[2]];
+                    balloons::flood_fill_cavity(origin, 128, |p| {
+                        let bid = game::block_name(host, level.block(host, p));
+                        rules::block_properties(bid, false).is_airtight
+                    })
+                } else {
+                    balloons::CavityResult {
+                        volume: 0,
+                        leaked: true,
+                        sealed_faces: 0,
+                    }
+                };
+                Some(format!(
+                    "[Aero] {} cavity below: volume={} sealed_faces={} ({})",
+                    rules::block_label(id),
+                    res.volume,
+                    res.sealed_faces,
+                    if res.leaked { "OPEN/LEAKED" } else { "SEALED" }
+                ))
+            }
+            id if id.starts_with("simulated:") && id.ends_with("_portable_engine") => {
+                let step = self.update_block(dim, pos, id, |rt| {
+                    rt.power_step = if sneaking { 0 } else { (rt.power_step + 1) % 3 };
+                    rt.power_step
+                });
+                let mode = match step {
+                    1 => "RUNNING (1.0x SU)",
+                    2 => "SUPERHEATED (2.0x SU)",
+                    _ => "IDLE (0 SU)",
+                };
+                Some(format!("[Simulated] {}: {}", rules::block_label(id), mode))
+            }
             _ => None,
         }
     }
@@ -656,7 +748,6 @@ impl Hooks for AeronauticsBundled {
             tell(host, click.player, msg);
             return Flow::Cancel;
         }
-        let _ = (INTERACTIVE_BLOCKS, EXTRA_INTERACTIVE_BLOCKS);
         Flow::Continue
     }
 
@@ -751,7 +842,12 @@ pub fn run_command(
             )
         }
         ["aero", "catalog"] => {
-            "Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => 141 blocks, 17 standalone items, 37 vanilla-clean recipes".to_string()
+            format!(
+                "Catalog: aeronautics (43 blocks, 4 items) | offroad (3 blocks, 4 items) | simulated (95 blocks, 9 items) => {} blocks, {} standalone items, {} vanilla-clean recipes",
+                rules::TOTAL_BLOCKS,
+                rules::TOTAL_STANDALONE_ITEMS,
+                rules::TOTAL_RECIPES
+            )
         }
         ["aero", "config"] => {
             let a = rules::AeroPhysicsDefaults::default();
@@ -1057,6 +1153,20 @@ mod tests {
         .unwrap();
         assert!(tire.contains("radius=2.00000m"));
 
+        // Verify Horizon <tire:id> bare-name prefixing (minecraft:<name>) resolves properly.
+        let tire_bare = run_command(
+            &state,
+            &mut host,
+            &src,
+            &make_cmd(
+                &["aero", "tire"],
+                vec![("tire", CommandArgumentValue::Id(Identifier::parse("minecraft:monstrous_tire").unwrap()))],
+            ),
+        )
+        .unwrap();
+        assert!(tire_bare.contains("offroad:monstrous_tire"));
+        assert!(tire_bare.contains("radius=2.00000m"));
+
         let cfg = run_command(&state, &mut host, &src, &make_cmd(&["aero", "config"], vec![])).unwrap();
         assert!(cfg.contains("burner_max=500"));
         assert!(cfg.contains("vent_max=5000"));
@@ -1134,5 +1244,47 @@ mod tests {
             .unwrap();
         assert!(nav_msg.contains("(100, 64, 0)"));
         assert_eq!(*lock(&state.waypoints).get(&42).unwrap(), [100, 64, 0]);
+
+        // Verify newly wired interactive blocks execute pure-Rust math cleanly.
+        let gs = state
+            .handle_block_interact(&mut host, 1, dim, [8, 80, 0], "simulated:directional_gearshift", "", false)
+            .unwrap();
+        assert!(gs.contains("NEUTRAL"));
+        let gs2 = state
+            .handle_block_interact(&mut host, 1, dim, [8, 80, 0], "simulated:directional_gearshift", "", false)
+            .unwrap();
+        assert!(gs2.contains("FORWARD"));
+        let at = state
+            .handle_block_interact(&mut host, 1, dim, [9, 80, 0], "simulated:analog_transmission", "", false)
+            .unwrap();
+        assert!(at.contains("redstone 3"));
+        let ts = state
+            .handle_block_interact(&mut host, 1, dim, [10, 80, 0], "simulated:torsion_spring", "", false)
+            .unwrap();
+        assert!(ts.contains("angle=15deg"));
+        let rc = state
+            .handle_block_interact(&mut host, 1, dim, [11, 80, 0], "simulated:rope_connector", "", false)
+            .unwrap();
+        assert!(rc.contains("Taut"));
+        let rw = state
+            .handle_block_interact(&mut host, 1, dim, [12, 80, 0], "offroad:rockcutting_wheel", "", false)
+            .unwrap();
+        assert!(rw.contains("traction=1.35"));
+        let lev = state
+            .handle_block_interact(&mut host, 1, dim, [13, 80, 0], "aeronautics:levitite", "", false)
+            .unwrap();
+        assert!(lev.contains("lift=10.0/blk"));
+        let pe = state
+            .handle_block_interact(&mut host, 1, dim, [14, 80, 0], "simulated:red_portable_engine", "", false)
+            .unwrap();
+        assert!(pe.contains("IDLE"));
+        let pe2 = state
+            .handle_block_interact(&mut host, 1, dim, [14, 80, 0], "simulated:red_portable_engine", "", false)
+            .unwrap();
+        assert!(pe2.contains("RUNNING"));
+        let env = state
+            .handle_block_interact(&mut host, 1, dim, [15, 80, 0], "aeronautics:white_envelope", "", false)
+            .unwrap();
+        assert!(env.contains("cavity below"));
     }
 }

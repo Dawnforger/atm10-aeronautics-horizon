@@ -6,6 +6,7 @@
 
 pub mod rules;
 mod game;
+mod gated_data;
 
 use mod_api::*;
 use rules::{
@@ -25,7 +26,7 @@ const COMMANDS: &[&str] = &[
     "extrastorage crafter <tier:word>",
     "extrastorage crafter <tier:word> <upgrades:integer>",
     "extrastorage storage <variant:word>",
-    "extrastorage upgrade <base:word> <part:word>",
+    "extrastorage upgrade <base:id> <part:id>",
 ];
 
 type PosKey = (String, [i32; 3]);
@@ -193,8 +194,23 @@ impl CraftingRecipeKind for UpgradeRecipeKind {
         Some(out)
     }
 
-    fn remaining_items(&self, _value: &Self::Value, grid: CraftingGrid) -> Option<Vec<Option<ItemStack>>> {
-        Some(vec![None; grid.cells.len()])
+    fn remaining_items(&self, value: &Self::Value, grid: CraftingGrid) -> Option<Vec<Option<ItemStack>>> {
+        let mut out = vec![None; grid.cells.len()];
+        // Match ESStorageContainerUpgradeRecipe.getRemainingItems: return the old
+        // base storage part left behind when upgrading a disk or storage block.
+        for (i, slot) in grid.cells.iter().enumerate() {
+            let Some(stack) = slot else { continue };
+            let Some(item_id) = self.key_id(stack.item()) else { continue };
+            if item_id == value.storage_part {
+                continue;
+            }
+            if let Some(part_id) = rules::base_storage_part(item_id)
+                && let Some((part_key, _)) = self.known_ids.iter().find(|(_, id)| id.as_str() == part_id)
+            {
+                out[i] = ItemStack::new(*part_key, 1);
+            }
+        }
+        Some(out)
     }
 }
 
@@ -352,14 +368,22 @@ impl BlockEntityPart for CrafterBePart {
         let pos = event.pos;
         let k = State::key(host, pos);
         let mut map = game::lock(&self.0.crafters);
-        let entry = map.entry(k).or_insert_with(|| {
-            game::nbt_str(&event.entity.nbt, NBT_CRAFTER)
-                .and_then(|s| CrafterState::decode(&s))
-                .unwrap_or_else(|| CrafterState::new(CrafterTier::Iron))
-        });
-        let did = entry.tick(&self.0.config, None);
-        if did > 0 {
-            game::nbt_set_str(&mut event.entity.nbt, NBT_CRAFTER, entry.encode());
+        let existing_nbt = game::nbt_str(&event.entity.nbt, NBT_CRAFTER);
+        let entry = if let Some(st) = map.get_mut(&k) {
+            st
+        } else if let Some(st) = existing_nbt.as_deref().and_then(CrafterState::decode) {
+            map.entry(k).or_insert(st)
+        } else {
+            *event.reply = BlockEntityTickReply::Unchanged;
+            return;
+        };
+        let _ = entry.tick(&self.0.config, None);
+        let encoded = entry.encode();
+        if existing_nbt.as_deref() != Some(encoded.as_str()) {
+            game::nbt_set_str(&mut event.entity.nbt, NBT_CRAFTER, encoded);
+            *event.reply = BlockEntityTickReply::Changed;
+        } else {
+            *event.reply = BlockEntityTickReply::Unchanged;
         }
     }
 }
@@ -453,11 +477,17 @@ impl BlockEntityPart for StorageBePart {
             let encoded = cell.encode();
             if game::nbt_str(&event.entity.nbt, NBT_STORAGE).as_deref() != Some(encoded.as_str()) {
                 game::nbt_set_str(&mut event.entity.nbt, NBT_STORAGE, encoded);
+                *event.reply = BlockEntityTickReply::Changed;
+            } else {
+                *event.reply = BlockEntityTickReply::Unchanged;
             }
         } else if let Some(encoded) = game::nbt_str(&event.entity.nbt, NBT_STORAGE)
             && let Some(cell) = StorageCell::decode(&encoded)
         {
             game::lock(&self.0.storages).insert(k, cell);
+            *event.reply = BlockEntityTickReply::Unchanged;
+        } else {
+            *event.reply = BlockEntityTickReply::Unchanged;
         }
     }
 }
@@ -568,11 +598,17 @@ impl BlockEntityPart for CableBePart {
             let encoded = bus.encode();
             if game::nbt_str(&event.entity.nbt, NBT_CABLE).as_deref() != Some(encoded.as_str()) {
                 game::nbt_set_str(&mut event.entity.nbt, NBT_CABLE, encoded);
+                *event.reply = BlockEntityTickReply::Changed;
+            } else {
+                *event.reply = BlockEntityTickReply::Unchanged;
             }
         } else if let Some(encoded) = game::nbt_str(&event.entity.nbt, NBT_CABLE)
             && let Some(bus) = CableBusState::decode(&encoded)
         {
             game::lock(&self.0.cables).insert(k, bus);
+            *event.reply = BlockEntityTickReply::Unchanged;
+        } else {
+            *event.reply = BlockEntityTickReply::Unchanged;
         }
     }
 }
@@ -700,6 +736,11 @@ impl Hooks for Extrastorage {
         debug_assert_eq!(ALL_BLOCKS.len(), 14);
     }
 
+    fn data_pack_files(&self, host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let has_rs = host.mods().get("refinedstorage").is_some();
+        event.files.extend(gated_data::collect_gated_files(has_rs));
+    }
+
     fn component_types(&self, _ctx: &RegistrationContext, event: &mut ComponentTypesEvent<'_>) {
         event.types.push(STORAGE_COMPONENT.to_string());
     }
@@ -717,10 +758,16 @@ impl Hooks for Extrastorage {
                 for name in ["tier", "upgrades", "variant", "base", "part"] {
                     if let Some(val) = event.command.argument(name) {
                         match val {
+                            CommandArgumentValue::Id(id) => {
+                                parts.push(id.to_string());
+                            }
                             CommandArgumentValue::String(s) => {
                                 parts.push(s.clone());
                             }
                             CommandArgumentValue::Integer(n) => {
+                                parts.push(n.to_string());
+                            }
+                            CommandArgumentValue::Long(n) => {
                                 parts.push(n.to_string());
                             }
                             _ => {}
@@ -834,5 +881,94 @@ mod tests {
         assert!(def.matches_pair("extrastorage:storagepart_256k", "refinedstorage:1k_storage_disk"));
         assert!(!def.matches_pair("minecraft:dirt", "extrastorage:storagepart_256k"));
         assert_eq!(def.result_id, "extrastorage:disk_256k");
+    }
+
+    #[test]
+    fn upgrade_recipe_decodes_tag_entries_and_reclaims_base_part() {
+        let json = r#"{
+          "type": "extrastorage:upgrade_recipe",
+          "base_disk": [
+            {"item": "refinedstorage:64k_storage_disk"},
+            {"tag": "refinedstorage:disks/items/256k"},
+            {"tag": "refinedstorage:disks/items/1024k"}
+          ],
+          "storage_part": {"item": "extrastorage:storagepart_4096k"},
+          "result": {"count": 1, "id": "extrastorage:disk_4096k"}
+        }"#;
+        let def = rules::parse_upgrade_recipe_json(json).unwrap();
+        assert!(def.matches_pair("extrastorage:disk_256k", "extrastorage:storagepart_4096k"));
+        assert!(def.matches_pair("extrastorage:disk_1024k", "extrastorage:storagepart_4096k"));
+        assert_eq!(
+            rules::base_storage_part("extrastorage:disk_256k"),
+            Some("extrastorage:storagepart_256k")
+        );
+        assert_eq!(
+            rules::base_storage_part("extrastorage:block_262144b_fluid"),
+            Some("extrastorage:storagepart_262144b_fluid")
+        );
+    }
+
+    #[test]
+    fn gated_data_pack_files_gate_on_refinedstorage() {
+        assert!(gated_data::collect_gated_files(false).is_empty());
+        let files = gated_data::collect_gated_files(true);
+        let n_recipes = files.iter().filter(|(p, _)| p.starts_with("recipe/")).count();
+        let n_advs = files.iter().filter(|(p, _)| p.starts_with("advancement/")).count();
+        assert_eq!(n_recipes, 52, "expected 52 RS-dependent recipes");
+        assert_eq!(n_advs, 36, "expected 36 RS-dependent advancements");
+        assert_eq!(files.len(), 88);
+        for (path, bytes) in &files {
+            assert!(!bytes.is_empty(), "empty gated payload: {path}");
+            assert!(bytes.starts_with(b"{") && bytes.ends_with(b"}"), "non-JSON payload: {path}");
+        }
+    }
+
+    #[test]
+    fn command_placeholders_use_name_kind_and_id_for_upgrade() {
+        for usage in COMMANDS {
+            for tok in usage.split_whitespace() {
+                if tok.starts_with('<') {
+                    assert!(tok.ends_with('>') && tok.contains(':'), "bad placeholder: {tok}");
+                }
+            }
+        }
+        assert!(COMMANDS.iter().any(|u| *u == "extrastorage upgrade <base:id> <part:id>"));
+    }
+
+    #[test]
+    fn run_mod_command_accepts_identifier_arguments() {
+        let entries = vec![ModEntry::new("extrastorage", Box::new(Extrastorage::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mod_inst = Extrastorage::default();
+            let source = CommandSource::Console {
+                permission: PermissionLevel::All,
+            };
+            let cmd = CommandInvocation::new(
+                vec!["extrastorage".to_string(), "upgrade".to_string()],
+                vec![
+                    CommandArgument::new(
+                        "base".to_string(),
+                        CommandArgumentValue::Id(
+                            Identifier::parse("extrastorage:disk_256k").unwrap(),
+                        ),
+                    ),
+                    CommandArgument::new(
+                        "part".to_string(),
+                        CommandArgumentValue::Id(
+                            Identifier::parse("extrastorage:storagepart_1024k").unwrap(),
+                        ),
+                    ),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut event = RunModCommandEvent {
+                cancelled: false,
+                source: &source,
+                command: &cmd,
+            };
+            assert_eq!(mod_inst.run_mod_command(&mut host, &mut event), Flow::Cancel);
+        });
     }
 }

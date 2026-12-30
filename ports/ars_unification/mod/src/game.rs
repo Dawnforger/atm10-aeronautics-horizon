@@ -40,40 +40,80 @@ impl Default for ModState {
 /// Command usages registered under `/ars_unification`.
 pub const COMMANDS: &[&str] = &[
     "ars_unification status",
+    "ars_unification config",
     "ars_unification processors",
     "ars_unification processor <key:word> <priority:integer>",
     "ars_unification tier <tier:integer>",
+    "ars_unification mechanical <enabled:boolean>",
     "ars_unification exclude <pattern:text>",
     "ars_unification exceptions",
+    "ars_unification exceptions clear",
     "ars_unification cache",
     "ars_unification cache clear",
     "ars_unification preview <kind:word> <aoe:number> <pierce:integer>",
     "ars_unification unify",
     "ars_unification recipes",
     "ars_unification lookup <kind:word> <item:id>",
+    "ars_unification simulate <kind:word> <item:id> <count:integer>",
 ];
 
-/// Run a real cross-mod unification pass against Horizon's live `Host::recipes_of_type` table.
+/// Extract a command argument that may arrive as either `String`, `Id`, or non-tag `ResourceOrTag`.
+fn arg_id_or_string(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name)? {
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
+        CommandArgumentValue::ResourceOrTag { tag: false, id } => Some(id.to_string()),
+        _ => None,
+    }
+}
+
+/// Run a real cross-mod unification pass against Horizon's live `Host::recipes_of_type`
+/// and `Host::tags` tables.
 pub fn run_unification(host: &dyn ServerHost, state: &Mutex<ModState>) -> String {
     let loaded_mods: BTreeSet<String> = host.loaded_mod_ids().into_iter().collect();
     let available_types: BTreeSet<String> = host.recipe_types().iter().cloned().collect();
-    run_unification_from_source(state, &loaded_mods, &available_types, |rtype| {
-        host.recipes_of_type(rtype)
-            .iter()
-            .map(|r| (r.id.clone(), (*r.json).clone()))
-            .collect()
-    })
+    run_unification_from_source(
+        state,
+        &loaded_mods,
+        &available_types,
+        |rtype| {
+            host.recipes_of_type(rtype)
+                .iter()
+                .map(|r| (r.id.clone(), (*r.json).clone()))
+                .collect()
+        },
+        |tag_id| {
+            let normalized = tag_id.strip_prefix('#').unwrap_or(tag_id);
+            let Ok(id) = Identifier::parse(normalized) else {
+                return Vec::new();
+            };
+            let Some(tag_key) = host.tags().key(&id) else {
+                return Vec::new();
+            };
+            host.tags()
+                .items(tag_key)
+                .unwrap_or_default()
+                .into_iter()
+                .filter_map(|k| {
+                    let name = k.id(host);
+                    (!name.is_empty()).then_some(name)
+                })
+                .collect()
+        },
+    )
 }
 
-/// Pure testable core of `run_unification`, generic over any recipe-type reader.
-pub fn run_unification_from_source<F>(
+/// Pure testable core of `run_unification`, generic over any recipe-type reader and tag expander.
+pub fn run_unification_from_source<F, T>(
     state: &Mutex<ModState>,
     loaded_mods: &BTreeSet<String>,
     available_types: &BTreeSet<String>,
     mut read_recipes: F,
+    mut expand_tag: T,
 ) -> String
 where
     F: FnMut(&str) -> Vec<(String, mod_api::serde_json::Value)>,
+    T: FnMut(&str) -> Vec<String>,
 {
     let (config, active_procs) = {
         let Ok(guard) = state.lock() else {
@@ -95,7 +135,7 @@ where
     ] {
         if available_types.contains(recipe_type) {
             for (_id, json) in read_recipes(recipe_type) {
-                for item in parser::extract_existing_inputs(&json) {
+                for item in parser::extract_existing_inputs_with_tags(&json, &mut expand_tag) {
                     target_set.insert(item);
                 }
             }
@@ -112,7 +152,9 @@ where
         }
         matched_types += 1;
         for (id, json) in read_recipes(rtype) {
-            if let Some(parsed) = parser::parse_source_recipe(*proc_kind, &id, &json) {
+            if let Some(parsed) =
+                parser::parse_source_recipe_with_tags(*proc_kind, &id, &json, &mut expand_tag)
+            {
                 source_recipes.push(parsed);
             }
         }
@@ -212,6 +254,19 @@ pub fn handle_command(
                 guard.crush_cache.capacity(),
             ))
         }
+        "config" => {
+            Some(format!(
+                "ars_unification config: exceptions={}, id_mechanical={}, occultism_tier={}, cut_double_amt={}, cut_double_chance={}, press_double_amt={}, press_double_chance={}, ae2_presses={}",
+                guard.config.exceptions.len(),
+                guard.config.integrateddynamics_use_mechanical,
+                guard.config.occultism_crusher_tier,
+                guard.config.cut_double_processing_amount,
+                guard.config.cut_double_chance_outputs,
+                guard.config.press_double_processing_amount,
+                guard.config.press_double_chance_outputs,
+                guard.config.ae2_presses.len(),
+            ))
+        }
         "processors" => {
             let mut lines = Vec::with_capacity(ProcessorKind::ALL.len());
             for &p in ProcessorKind::ALL {
@@ -229,15 +284,14 @@ pub fn handle_command(
             Some(format!("ars_unification processors: {}", lines.join("; ")))
         }
         "processor" => {
-            let key = match command.argument("key") {
-                Some(CommandArgumentValue::String(s)) => s.as_str(),
-                _ => return Some("ars_unification: missing processor key".to_owned()),
+            let Some(key) = arg_id_or_string(command, "key") else {
+                return Some("ars_unification: missing processor key".to_owned());
             };
             let priority = match command.argument("priority") {
                 Some(CommandArgumentValue::Integer(v)) => *v,
                 _ => return Some("ars_unification: missing priority integer".to_owned()),
             };
-            let Some(proc_kind) = ProcessorKind::from_key(key) else {
+            let Some(proc_kind) = ProcessorKind::from_key(&key) else {
                 return Some(format!("ars_unification: unknown processor '{key}'"));
             };
             if priority < -1 {
@@ -265,15 +319,26 @@ pub fn handle_command(
                 rules::occultism_tier_multiplier(clamped)
             ))
         }
+        "mechanical" => {
+            let enabled = match command.argument("enabled") {
+                Some(CommandArgumentValue::Boolean(b)) => *b,
+                _ => return Some("ars_unification: missing boolean (true|false)".to_owned()),
+            };
+            guard.config.integrateddynamics_use_mechanical = enabled;
+            let rtype = ProcessorKind::IntegratedDynamicsSqueezer.source_recipe_type(enabled);
+            Some(format!(
+                "ars_unification: integrateddynamics mechanical={} (recipe_type={rtype})",
+                enabled
+            ))
+        }
         "exclude" => {
-            let pattern = match command.argument("pattern") {
-                Some(CommandArgumentValue::String(s)) => s.as_str(),
-                _ => return Some("ars_unification: missing exception pattern".to_owned()),
+            let Some(pattern) = arg_id_or_string(command, "pattern") else {
+                return Some("ars_unification: missing exception pattern".to_owned());
             };
             if pattern.is_empty() {
                 return Some("ars_unification: empty exception pattern ignored".to_owned());
             }
-            guard.config.exceptions.push(pattern.to_owned());
+            guard.config.exceptions.push(pattern.clone());
             Some(format!(
                 "ars_unification: added exception '{}' (total={})",
                 pattern,
@@ -281,6 +346,12 @@ pub fn handle_command(
             ))
         }
         "exceptions" => {
+            let action = command.literals.get(2).map(|s| s.as_str());
+            if action == Some("clear") {
+                let removed = guard.config.exceptions.len();
+                guard.config.exceptions.clear();
+                return Some(format!("ars_unification: cleared {removed} exceptions"));
+            }
             if guard.config.exceptions.is_empty() {
                 Some("ars_unification exceptions: none".to_owned())
             } else {
@@ -366,18 +437,16 @@ pub fn handle_command(
             }
         }
         "lookup" => {
-            let kind_str = match command.argument("kind") {
-                Some(CommandArgumentValue::String(s)) => s.as_str(),
-                _ => return Some("ars_unification: missing kind (cut|press|crush)".to_owned()),
+            let Some(kind_str) = arg_id_or_string(command, "kind") else {
+                return Some("ars_unification: missing kind (cut|press|crush)".to_owned());
             };
-            let Some(kind) = UnificationKind::parse(kind_str) else {
+            let Some(kind) = UnificationKind::parse(&kind_str) else {
                 return Some(format!(
                     "ars_unification: invalid kind '{kind_str}' (expected cut, press, or crush)"
                 ));
             };
-            let item = match command.argument("item") {
-                Some(CommandArgumentValue::String(s)) => s.as_str(),
-                _ => return Some("ars_unification: missing item id".to_owned()),
+            let Some(item) = arg_id_or_string(command, "item") else {
+                return Some("ars_unification: missing item id".to_owned());
             };
             let subset: Vec<UnifiedRecipe> = guard
                 .unified_recipes
@@ -390,7 +459,7 @@ pub fn handle_command(
                 UnificationKind::Press => &mut guard.press_cache,
                 UnificationKind::Crush => &mut guard.crush_cache,
             };
-            match cache.lookup(item, &subset) {
+            match cache.lookup(&item, &subset) {
                 Some(idx) => Some(format!(
                     "ars_unification lookup [{}] {}: hit -> {} (hits={}, misses={})",
                     kind.as_str(),
@@ -407,6 +476,62 @@ pub fn handle_command(
                     cache.misses()
                 )),
             }
+        }
+        "simulate" => {
+            let Some(kind_str) = arg_id_or_string(command, "kind") else {
+                return Some("ars_unification: missing kind (cut|press|crush)".to_owned());
+            };
+            let Some(kind) = UnificationKind::parse(&kind_str) else {
+                return Some(format!(
+                    "ars_unification: invalid kind '{kind_str}' (expected cut, press, or crush)"
+                ));
+            };
+            let Some(item) = arg_id_or_string(command, "item") else {
+                return Some("ars_unification: missing item id".to_owned());
+            };
+            let count = match command.argument("count") {
+                Some(CommandArgumentValue::Integer(v)) => (*v).max(1),
+                _ => return Some("ars_unification: missing count integer".to_owned()),
+            };
+            let subset: Vec<UnifiedRecipe> = guard
+                .unified_recipes
+                .iter()
+                .filter(|r| r.kind == kind)
+                .cloned()
+                .collect();
+            let max_items = count;
+            let cache = match kind {
+                UnificationKind::Cut => &mut guard.cut_cache,
+                UnificationKind::Press => &mut guard.press_cache,
+                UnificationKind::Crush => &mut guard.crush_cache,
+            };
+            let mut rng = rules::DeterministicRng::new(0xA510_5EED);
+            let res = rules::process_batch(
+                &[(item.as_str(), count)],
+                max_items,
+                cache,
+                &subset,
+                false,
+                &mut rng,
+            );
+            let outs: Vec<String> = res
+                .outputs
+                .iter()
+                .map(|(id, c)| format!("{id}x{c}"))
+                .collect();
+            let out_str = if outs.is_empty() {
+                "none".to_owned()
+            } else {
+                outs.join(", ")
+            };
+            Some(format!(
+                "ars_unification simulate [{}] {}x{}: consumed={}, outputs=[{}]",
+                kind.as_str(),
+                item,
+                count,
+                res.consumed_items,
+                out_str
+            ))
         }
         _ => Some(format!("ars_unification: unknown subcommand '{sub}'")),
     }

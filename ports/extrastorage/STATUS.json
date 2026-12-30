@@ -3,16 +3,16 @@
   "pkg_id": "extrastorage",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 68,
-  "tests_summary": "9/9 pure-Rust logic unit tests passed; 4/4 FakeHost SDK tests passed; content build 115 data / 114 assets / 56 recipes / 14 loot / 14 blocks / 18 items; cargo-horizon-mod build+check OK (native-1, 234590 bytes)",
+  "status": "approved",
+  "parity_pct": 72,
+  "tests_summary": "13/13 logic + 8/8 FakeHost SDK + texture_audit ok=True 100% (blk=14/14, itm=32/32) + wave_verify 29/29 (3.98s, 0 log_errors) + visual PASS 14/14; cargo-horizon-mod build+check OK (204074 bytes, SHA-256 ecb997fc4450008b0c02ecb2b8d927ddac369a582c2f00365f7365f165e15025)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/extrastorage.hmod",
   "gaps": [
     "Refined Storage network runtime (NetworkNode/PatternProvider/Importer/Exporter/StorageBlock) not yet present in Horizon 0342a42; ExtraStorage runs standalone with persistent block-entity state machines, exact bytecode formulas, and loot preservation.",
     "Custom container menu GUIs and rename/lock sync packets (AdvancedAutocrafter/Importer/Exporter/StorageBlock screens) are not yet wired; replaced by interactive right-click/sneak-click actions, blockstate active toggling, and chat telemetry.",
-    "46 cross-mod tag additions (1 carryon, 1 mekanism, 44 refinedstorage) cannot be bundled in Horizon 0342a42 without claiming foreign namespace ownership in horizon-mod.toml (which collides with those mods); self-tags #refinedstorage:parts/* in ExtraStorage recipes were remapped directly to extrastorage:storagepart_*.",
-    "36 non-upgrade recipes reference refinedstorage:* ingredients (machine_casing, processors, housings, autocrafters, 64k/4096b parts) that require the refinedstorage Horizon port to craft in survival.",
-    "Jade / The One Probe plugins (edivad.extrastorage.compat.jade) are not ported; occupied space readout is provided via right-click using top.extrastorage.occupiedSpace wording."
+    "46 cross-mod tag additions (1 carryon, 1 mekanism, 44 refinedstorage) cannot be bundled in Horizon 0342a42 without claiming foreign namespace ownership in horizon-mod.toml (which collides with those mods); self-tags #refinedstorage:{parts,disks,storage_blocks}/* in ExtraStorage recipes were remapped directly to extrastorage:* items.",
+    "52 of 56 recipes (36 crafting + 16 extrastorage:upgrade_recipe) and 36 of 40 advancements reference refinedstorage:* ingredients/items and are gated via Hooks::data_pack_files (mod/src/gated_data.rs) until refinedstorage is loaded.",
+    "Jade / The One Probe plugins (edivad.extrastorage.compat.jade / compat.top) are not ported; occupied space readout is provided via right-click using top.extrastorage.occupiedSpace wording."
   ]
 }

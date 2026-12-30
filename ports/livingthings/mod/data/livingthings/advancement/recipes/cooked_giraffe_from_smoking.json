@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_giraffe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "livingthings:giraffe"
+          }
+        ]
+      }
+    },
+    "has_cooked_giraffe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "livingthings:cooked_giraffe"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "livingthings:cooked_giraffe_from_smoking"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_giraffe",
+      "has_cooked_giraffe",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "livingthings:cooked_giraffe_from_smoking"
+    ]
+  }
+}

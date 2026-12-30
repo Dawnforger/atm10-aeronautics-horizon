@@ -19,6 +19,7 @@ mod tests {
             CERAMIC_SAP_COLLECTOR_ID,
             TAP_BE_TYPE,
             COLLECTOR_BE_TYPE,
+            COLORED_DRIP_PARTICLE_ID,
             TAPPABLE_TAG,
             TAPS_TAG,
             METAL_BUCKETS_TAG,
@@ -257,5 +258,51 @@ mod tests {
         let status = format_collector_status(SAP_COLLECTOR_ID, Some(&r), &r.id, 600);
         assert!(status.contains("500 mB"));
         assert!(status.contains("50%"));
+    }
+
+    #[test]
+    fn progress_fluid_tank_drain_matches_upstream() {
+        // 1200-tick recipe: 500 mB costs 600 ticks.
+        assert_eq!(drain_progress_cost(1200, 500), 600);
+        assert_eq!(drain_progress_cost(1200, 0), 0);
+        assert_eq!(drain_progress_cost(0, 500), 0);
+
+        // Partial drain succeeds when progress > cost.
+        assert_eq!(try_drain_fluid(800, 1200, 250), (250, 500));
+        // Full drain of 500 mB from a 100% collector leaves 600 progress ticks.
+        assert_eq!(try_drain_fluid(1200, 1200, 500), (500, 600));
+        // Exact upstream quirk: strict `progress > cost` blocks draining when progress == cost.
+        assert_eq!(try_drain_fluid(600, 1200, 1000), (0, 600));
+        assert_eq!(try_drain_fluid(601, 1200, 1000), (500, 1));
+        assert_eq!(try_drain_fluid(0, 1200, 100), (0, 0));
+        assert_eq!(try_drain_fluid(500, 1200, 0), (0, 500));
+    }
+
+    #[test]
+    fn colored_drip_particle_step_tints_and_falls() {
+        let mut pos = [0.5, 100.1875, 0.59];
+        let mut vel = [0.0, 0.0, 0.0];
+        let mut rgba = [1.0, 1.0, 1.0, 1.0];
+        let state = [0.4, 0.8, 0.9, 0.75];
+
+        let removed = step_drip_particle(&mut pos, &mut vel, &mut rgba, state, 1);
+        assert!(!removed);
+        assert_eq!(rgba, [0.4, 0.8, 0.9, 1.0]);
+        assert!((vel[1] + DRIP_GRAVITY).abs() < 1e-9);
+        assert!(pos[1] < 100.1875);
+
+        // Falls past max_drop eventually -> removed.
+        let mut age = 2;
+        let mut done = false;
+        while age < 30 && !done {
+            done = step_drip_particle(&mut pos, &mut vel, &mut rgba, state, age);
+            age += 1;
+        }
+        assert!(done, "expected drip particle to expire after falling past max_drop");
+
+        // Zero RGB falls back to DEFAULT_DRIP_RGB.
+        let mut rgba2 = [1.0, 1.0, 1.0, 1.0];
+        step_drip_particle(&mut [0.0; 3], &mut [0.0; 3], &mut rgba2, [0.0, 0.0, 0.0, 0.75], 1);
+        assert_eq!(rgba2, [DEFAULT_DRIP_RGB[0], DEFAULT_DRIP_RGB[1], DEFAULT_DRIP_RGB[2], 1.0]);
     }
 }

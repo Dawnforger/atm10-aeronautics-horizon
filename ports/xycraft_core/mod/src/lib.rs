@@ -26,10 +26,27 @@ pub const COMMANDS: &[&str] = &[
     "xycraft systems <system:id> frequency",
     "xycraft systems <system:id> frequency <frequency:integer>",
     "xycraft color get <target:player>",
-    "xycraft color set <target:player> <color:word>",
+    "xycraft color set <target:player> <color:string>",
     "xycraft config paradigm",
     "xycraft config paradigm <paradigm:word>",
 ];
+
+/// Read an `<name:id>` argument, accepting both `CommandArgumentValue::Id` and
+/// `CommandArgumentValue::String`. Bare names (parsed by the dispatcher into the
+/// default `minecraft` namespace) are re-homed to `xycraft_core`.
+pub fn id_argument(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name) {
+        Some(CommandArgumentValue::Id(ident)) => {
+            if ident.namespace() == "minecraft" {
+                Some(format!("{}:{}", rules::MOD_ID, ident.path()))
+            } else {
+                Some(ident.to_string())
+            }
+        }
+        Some(CommandArgumentValue::String(s)) => Some(s.clone()),
+        _ => None,
+    }
+}
 
 /// Mutable runtime state owned by `xycraft_core`.
 #[derive(Clone, Debug, Default)]
@@ -166,15 +183,15 @@ impl XycraftCore {
             }
 
             ["xycraft", "stage", "unlock"] => {
-                let (Some(CommandArgumentValue::String(stage)), Some(CommandArgumentValue::Players(targets))) =
-                    (command.argument("stage"), command.argument("targets"))
+                let (Some(stage), Some(CommandArgumentValue::Players(targets))) =
+                    (id_argument(command, "stage"), command.argument("targets"))
                 else {
                     return Some("[xycraft_core] Missing stage id or targets.".into());
                 };
-                if !rules::is_valid_id(stage) {
+                if !rules::is_valid_id(&stage) {
                     return Some(format!("[xycraft_core] Invalid stage id: {stage}"));
                 }
-                let canonical = rules::canonicalize_id(rules::MOD_ID, stage);
+                let canonical = rules::canonicalize_id(rules::MOD_ID, &stage);
                 let mut changed = 0usize;
                 for p in targets {
                     if st.stages.unlock(p.uuid(), &canonical) {
@@ -188,12 +205,15 @@ impl XycraftCore {
             }
 
             ["xycraft", "stage", "lock"] => {
-                let (Some(CommandArgumentValue::String(stage)), Some(CommandArgumentValue::Players(targets))) =
-                    (command.argument("stage"), command.argument("targets"))
+                let (Some(stage), Some(CommandArgumentValue::Players(targets))) =
+                    (id_argument(command, "stage"), command.argument("targets"))
                 else {
                     return Some("[xycraft_core] Missing stage id or targets.".into());
                 };
-                let canonical = rules::canonicalize_id(rules::MOD_ID, stage);
+                if !rules::is_valid_id(&stage) {
+                    return Some(format!("[xycraft_core] Invalid stage id: {stage}"));
+                }
+                let canonical = rules::canonicalize_id(rules::MOD_ID, &stage);
                 let mut changed = 0usize;
                 for p in targets {
                     if st.stages.lock(p.uuid(), &canonical) {
@@ -219,10 +239,10 @@ impl XycraftCore {
             }
 
             ["xycraft", "systems", "enabled"] => {
-                let Some(CommandArgumentValue::String(system)) = command.argument("system") else {
+                let Some(system) = id_argument(command, "system") else {
                     return Some("[xycraft_core] Missing system id.".into());
                 };
-                let canonical = rules::canonicalize_id(rules::MOD_ID, system);
+                let canonical = rules::canonicalize_id(rules::MOD_ID, &system);
                 if let Some(CommandArgumentValue::Boolean(enabled)) = command.argument("enabled") {
                     match st.systems.set_enabled(&canonical, *enabled) {
                         Some(state) => Some(format!(
@@ -243,10 +263,10 @@ impl XycraftCore {
             }
 
             ["xycraft", "systems", "frequency"] => {
-                let Some(CommandArgumentValue::String(system)) = command.argument("system") else {
+                let Some(system) = id_argument(command, "system") else {
                     return Some("[xycraft_core] Missing system id.".into());
                 };
-                let canonical = rules::canonicalize_id(rules::MOD_ID, system);
+                let canonical = rules::canonicalize_id(rules::MOD_ID, &system);
                 if let Some(CommandArgumentValue::Integer(freq)) = command.argument("frequency") {
                     if *freq <= 0 {
                         return Some("[xycraft_core] Frequency must be >= 1 tick.".into());
@@ -478,5 +498,138 @@ mod tests {
         let get_cmd = mk_cmd(&["xycraft", "config", "paradigm"], vec![]);
         let out = core.dispatch_command(&get_cmd).expect("handled");
         assert!(out.contains("Neo"));
+    }
+
+    #[test]
+    fn id_argument_accepts_id_and_string_variants() {
+        let by_string = mk_cmd(
+            &["xycraft", "systems", "enabled"],
+            vec![CommandArgument::new(
+                "system".into(),
+                CommandArgumentValue::String("xycraft_core:janitor".into()),
+            )],
+        );
+        assert_eq!(
+            id_argument(&by_string, "system").as_deref(),
+            Some("xycraft_core:janitor")
+        );
+        let by_id = mk_cmd(
+            &["xycraft", "systems", "enabled"],
+            vec![CommandArgument::new(
+                "system".into(),
+                CommandArgumentValue::Id(Identifier::parse("xycraft_core:janitor").unwrap()),
+            )],
+        );
+        assert_eq!(
+            id_argument(&by_id, "system").as_deref(),
+            Some("xycraft_core:janitor")
+        );
+        // Bare names parse into the `minecraft` namespace and are re-homed to this mod.
+        let bare = mk_cmd(
+            &["xycraft", "systems", "enabled"],
+            vec![CommandArgument::new(
+                "system".into(),
+                CommandArgumentValue::Id(Identifier::parse("janitor").unwrap()),
+            )],
+        );
+        assert_eq!(
+            id_argument(&bare, "system").as_deref(),
+            Some("xycraft_core:janitor")
+        );
+        assert!(id_argument(&bare, "missing").is_none());
+    }
+
+    #[test]
+    fn systems_commands_accept_id_variant_and_report_unknown() {
+        let core = XycraftCore::default();
+        let q = mk_cmd(
+            &["xycraft", "systems", "enabled"],
+            vec![CommandArgument::new(
+                "system".into(),
+                CommandArgumentValue::Id(Identifier::parse("xycraft_core:cleanup_capability").unwrap()),
+            )],
+        );
+        let out = core.dispatch_command(&q).expect("handled");
+        assert!(out.contains("xycraft_core:cleanup_capability is enabled"), "{out}");
+
+        let bogus = mk_cmd(
+            &["xycraft", "systems", "frequency"],
+            vec![CommandArgument::new(
+                "system".into(),
+                CommandArgumentValue::Id(Identifier::parse("xycraft_core:bogus").unwrap()),
+            )],
+        );
+        let out = core.dispatch_command(&bogus).expect("handled");
+        assert!(out.contains("Unknown system: xycraft_core:bogus"), "{out}");
+
+        let bad_freq = mk_cmd(
+            &["xycraft", "systems", "frequency"],
+            vec![
+                CommandArgument::new(
+                    "system".into(),
+                    CommandArgumentValue::Id(Identifier::parse("xycraft_core:janitor").unwrap()),
+                ),
+                CommandArgument::new("frequency".into(), CommandArgumentValue::Integer(0)),
+            ],
+        );
+        let out = core.dispatch_command(&bad_freq).expect("handled");
+        assert!(out.contains(">= 1 tick"), "{out}");
+    }
+
+    #[test]
+    fn config_rejects_unknown_paradigm_and_missing_args_are_reported() {
+        let core = XycraftCore::default();
+        let bad = mk_cmd(
+            &["xycraft", "config", "paradigm"],
+            vec![CommandArgument::new(
+                "paradigm".into(),
+                CommandArgumentValue::String("Fusion".into()),
+            )],
+        );
+        let out = core.dispatch_command(&bad).expect("handled");
+        assert!(out.contains("Unknown energy paradigm"), "{out}");
+        let missing = mk_cmd(&["xycraft", "stage", "unlock"], vec![]);
+        let out = core.dispatch_command(&missing).expect("handled");
+        assert!(out.contains("Missing stage id"), "{out}");
+        let missing_sys = mk_cmd(&["xycraft", "systems", "enabled"], vec![]);
+        assert!(core
+            .dispatch_command(&missing_sys)
+            .expect("handled")
+            .contains("Missing system id"));
+    }
+
+    #[test]
+    fn favored_color_defaults_blue_and_persists() {
+        let mut st = CoreState::default();
+        let p = 0xABCDu128;
+        assert_eq!(st.favored_color(p), rules::XyCraftColor::Blue.argb());
+        st.set_favored_color(p, 0xFFFF00FF);
+        st.on_player_login(p);
+        assert_eq!(st.favored_color(p), 0xFFFF00FF);
+        assert!(st.format_info().contains("block_changes=0"));
+    }
+
+    #[test]
+    fn disabled_cleanup_system_does_not_queue_block_changes() {
+        let mut st = CoreState::default();
+        st.systems.set_enabled(rules::SYSTEM_CLEANUP, false);
+        st.on_block_changed([1, 100, 1]);
+        assert_eq!(st.block_changes, 1);
+        assert!(st.systems.get(rules::SYSTEM_CLEANUP).unwrap().queue.is_empty());
+    }
+
+    #[test]
+    fn command_usages_are_unique_and_placeholders_typed() {
+        let mut seen = std::collections::BTreeSet::new();
+        for usage in COMMANDS {
+            assert!(seen.insert(*usage), "duplicate usage {usage}");
+            for tok in usage.split_whitespace() {
+                if tok.starts_with('<') {
+                    assert!(tok.ends_with('>') && tok.contains(':'), "untyped {tok} in {usage}");
+                }
+            }
+        }
+        assert!(COMMANDS.iter().any(|u| u.contains("<system:id>")));
+        assert!(COMMANDS.iter().any(|u| u.contains("<stage:id>")));
     }
 }

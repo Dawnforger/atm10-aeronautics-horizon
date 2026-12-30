@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:sapphire_block",
-      "required": false
-    }
+    "alltheores:sapphire_block"
   ]
 }

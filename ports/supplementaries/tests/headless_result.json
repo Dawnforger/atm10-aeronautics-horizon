@@ -1,6 +1,6 @@
 {
   "mod_id": "supplementaries",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-89230620e59f/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Supplementaries' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+      "detail": "needle='Supplementaries' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
     },
     {
       "step": "2:command",
@@ -28,7 +28,7 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='190 ticks' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+      "detail": "needle='190 ticks' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
     },
     {
       "step": "4:command",
@@ -38,70 +38,275 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Globe seed updated' matched=True seen=['Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+      "detail": "needle='Globe seed updated' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Globe seed reset to 0x5eedc0de50991e47\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='36 songs' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+      "detail": "needle='Globe seed reset' matched=True seen=['Globe seed reset to 0x5eedc0de50991e47', 'Globe seed reset to 0x5eedc0de50991e47', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Clock: 06:01 (day tick 22, comparator 0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Clock:' matched=True seen=['Clock: 06:01 (day tick 22, comparator 0)', 'Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+      "detail": "needle='36 songs' matched=True seen=['Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat', 'Globe seed reset to 0x5eedc0de50991e47', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.supplementaries.hourglass] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Clock: 06:01 (day tick 17, comparator 0)\"],\"ok\":true}"
     },
     {
-      "step": "11:command",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.supplementaries.wrench] to Player93151\"],\"ok\":true}"
+      "detail": "needle='Clock:' matched=True seen=['Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat', 'Globe seed reset to 0x5eedc0de50991e47', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Speaker at 2,100,2 set to: HelloHisora\"],\"ok\":true}"
     },
     {
-      "step": "13:command",
+      "step": "13:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+      "detail": "needle='Speaker at 2,100,2 set to: HelloHisora' matched=True seen=['Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat', 'Globe seed reset to 0x5eedc0de50991e47', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
     },
     {
       "step": "15:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 3, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 105 block(s)\"],\"ok\":true}"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 4, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "17:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 5, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:hourglass\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"supplementaries:hourglass[facing=up]\"}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:blackboard\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"supplementaries:blackboard[facing=north]\"}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:flower_box\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"supplementaries:flower_box[face=wall,facing=north]\"}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:jar\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"supplementaries:jar\"}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:timber_frame\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"supplementaries:timber_frame[has_block=false]\"}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:rope\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"supplementaries:rope[down=true,east=false,knot=false,north=false,south=false,up=true,west=false]\"}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:crank\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"supplementaries:crank[facing=up,power=0]\"}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:redstone_illuminator\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"supplementaries:redstone_illuminator[power=0]\"}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:sconce\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"supplementaries:sconce[lit=true]\"}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:sconce_lever\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"supplementaries:sconce_lever[facing=north,lit=true,powered=false]\"}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:bubble_block\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"supplementaries:bubble_block\"}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"supplementaries:fodder\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"supplementaries:fodder[layers=8]\"}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.supplementaries.hourglass] from loot table supplementaries:blocks/hourglass\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "supplementaries:hourglass count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"supple"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.supplementaries.jar] from loot table supplementaries:blocks/jar\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_inventory",
+      "ok": true,
+      "detail": "supplementaries:jar count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"supple"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.supplementaries.speedometer] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_inventory",
+      "ok": true,
+      "detail": "supplementaries:speedometer count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"supple"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.supplementaries.flint_shard] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "54:assert_inventory",
+      "ok": true,
+      "detail": "supplementaries:flint_shard count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"supple"
+    },
+    {
+      "step": "55:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.supplementaries.flute] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.supplementaries.quiver] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "57:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.supplementaries.confetti_popper] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.supplementaries.altimeter] to Player93151\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.05s\nload pack tables: 3.16s\nload items: 3.37s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 3.5s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-supplementaries-1239044-61524.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 727.721707ms\nHorizon: live features ready in 793.21619ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 7.39
+  "log_tail": "Horizon: missing block model railcraft:block/disembarking_track_left_raised_ne: assets/railcraft/models/block/disembarking_track_left_raised_ne.json\nHorizon: missing block model railcraft:block/disembarking_track_left_on_raised_sw: assets/railcraft/models/block/disembarking_track_left_on_raised_sw.json\nHorizon: missing block model railcraft:block/disembarking_track_left_on_raised_ne: assets/railcraft/models/block/disembarking_track_left_on_raised_ne.json\nHorizon: missing block model railcraft:block/disembarking_track_left_on: assets/railcraft/models/block/disembarking_track_left_on.json\nHorizon: missing block model railcraft:block/disembarking_track_left: assets/railcraft/models/block/disembarking_track_left.json\nHorizon: missing block model railcraft:block/detector_track_raised_sw: assets/railcraft/models/block/detector_track_raised_sw.json\nHorizon: missing block model railcraft:block/detector_track_raised_ne: assets/railcraft/models/block/detector_track_raised_ne.json\nHorizon: missing block model railcraft:block/detector_track_on_raised_sw: assets/railcraft/models/block/detector_track_on_raised_sw.json\nHorizon: missing block model railcraft:block/detector_track_on_raised_ne: assets/railcraft/models/block/detector_track_on_raised_ne.json\nHorizon: missing block model railcraft:block/detector_track_on: assets/railcraft/models/block/detector_track_on.json\nHorizon: missing block model railcraft:block/detector_track: assets/railcraft/models/block/detector_track.json\nHorizon: missing block model railcraft:block/coupler_track_coupler_raised_sw: assets/railcraft/models/block/coupler_track_coupler_raised_sw.json\nHorizon: missing block model railcraft:block/coupler_track_coupler_raised_ne: assets/railcraft/models/block/coupler_track_coupler_raised_ne.json\nHorizon: missing block model railcraft:block/coupler_track_coupler_on_raised_sw: assets/railcraft/models/block/coupler_track_coupler_on_raised_sw.json\nHorizon: missing block model railcraft:block/coupler_track_coupler_on_raised_ne: assets/railcraft/models/block/coupler_track_coupler_on_raised_ne.json\nHorizon: missing block model railcraft:block/coupler_track_coupler_on: assets/railcraft/models/block/coupler_track_coupler_on.json\nHorizon: missing block model railcraft:block/coupler_track_coupler: assets/railcraft/models/block/coupler_track_coupler.json\nHorizon: missing block model railcraft:block/control_track_raised_sw: assets/railcraft/models/block/control_track_raised_sw.json\nHorizon: missing block model railcraft:block/control_track_raised_ne: assets/railcraft/models/block/control_track_raised_ne.json\nHorizon: missing block model railcraft:block/control_track: assets/railcraft/models/block/control_track.json\nHorizon: missing block model railcraft:block/coke_oven_bricks: assets/railcraft/models/block/coke_oven_bricks.json\nHorizon: using the missing texture for railcraft:block/crusher_side: assets/railcraft/textures/block/crusher_side.png\nHorizon: using the missing texture for railcraft:block/crusher_top: assets/railcraft/textures/block/crusher_top.png\nHorizon: using the missing texture for supplementaries:block/bubble_block: assets/supplementaries/textures/block/bubble_block.png\nHorizon: block sprites: 1326 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.40s\nload pack tables: 2.49s\nload items: 2.63s\nHorizon: resources loaded in 2.7s; 39465 block states, 1932 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-supplementaries-606618-27077.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=97d6c2 features=41c217 packs=bd58d1 resources=51e42e defaults=cbe924 recipes=3eaa5d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 729.604032ms\nHorizon: live features ready in 790.357154ms\nHorizon: network recipes key: mods=1a32a0 features=d3a536 packs=481ff4 resources=a90e2c defaults=75a449 recipes=16023f\nHorizon: the network recipes are built (261 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 12.6
 }

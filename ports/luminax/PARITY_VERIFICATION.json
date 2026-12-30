@@ -1,0 +1,15 @@
+{
+  "port_id": "luminax",
+  "verdict": "APPROVED",
+  "parity_pct": 98,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "FakeHost leaves Host::block_state_id unimplemented (unit tests inject a closure; live runtime uses Host::block_state_id).",
+    "Source jar ships no LICENSE/NOTICE file (LGPL-3.0-only attribution to Satherov recorded in NOTICE and horizon-mod.toml).",
+    "Upstream LuminaxLootTableProvider uses dropSelf on slabs (drops 1 even when double; preserved verbatim)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (310aa50a96c3...1203) and dist/luminax.hmod (635,237 B, PERMISSIVE_EXTRACT LGPL-3.0-only, portable native library). texture_audit.py passed (100%, blk=192/192, itm=192/192, 0 furnace/fallback/missing textures, 0 raw tab titles, 0 ARR leaks). visual_block_check.py passed with 12/12 crisp black & blue shapes (block, button, pressure_plate, slab, stairs, wall), zero missing/fallback textures. Critical systemic fix applied: normalized all 192 loot tables (conditions:[{condition}] + float rolls -> condition:{type} + int rolls) and 224 advancements (recipe -> recipes). wave_verify.py passed 46/46 steps (10.4s, 0 log errors): commands, give, all 6 shapes at y=100, light block=e bright / block=0 dim, and all 4/4 loot give mine checks dropping real translated items."
+}

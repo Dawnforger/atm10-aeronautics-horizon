@@ -1,9 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "  S",
-    " I ",
-    "I  "
+    "S  ",
+    " II"
   ],
   "key": {
     "S": "minecraft:stick",

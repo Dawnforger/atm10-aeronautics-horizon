@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "appmek:part/p2p_tunnel_chemical"
+  }
+}

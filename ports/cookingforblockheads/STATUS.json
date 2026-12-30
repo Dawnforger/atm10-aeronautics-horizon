@@ -3,9 +3,9 @@
   "pkg_id": "cookingforblockheads",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "14 logic + 5 FakeHost SDK tests passed; 140 blocks, 6 items, 154 recipes, 140 loot tables, 32 tags, 146 item defs; cargo-horizon-mod check passed (Modrinth SHA-512 bec8bb71b954 verified)",
+  "status": "approved",
+  "parity_pct": 76,
+  "tests_summary": "19/19 logic + 7/7 FakeHost SDK tests; 58/58 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[]); tex=100% ok=True mtex=0 arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cookingforblockheads.hmod",
   "gaps": [
@@ -13,8 +13,9 @@
     "Recipe book currently matches a clean-room catalog of 18 core vanilla food recipes (plus oven/toaster rules) instead of dynamically enumerating all loaded RecipeManager recipes across third-party mods.",
     "Upstream jar only defines cookingforblockheads:toaster recipes for Croptopia and Pam's HarvestCraft 2 toast items; in standalone Horizon the toaster falls back to returning minecraft:bread after 1200 ticks.",
     "Third-party mod compat layers (JEI, Create brittle tag, Inspirations book tag, FarmersDelight stove/cutting board, ExCompressum compressed cow conversion, BuildersAddition counters) are omitted to avoid foreign namespace collisions and missing dependencies.",
-    "Advancements (154 upstream) are not yet regenerated into data/cookingforblockheads/advancement/.",
+    "Advancements (154 upstream recipe-unlock advancements) are not yet regenerated into data/cookingforblockheads/advancement/.",
     "Container automation slots are declared via Registrar::block_container for ovens (20), fridges (27), counters/cabinets (27), fruit basket (27), spice rack (9), tool rack (2), and toaster (2), while full hopper-to-oven processing sync and full item-array NBT serialization remain partial (scalar machine NBT persisted).",
-    "ATM10A local jar SHA-512 (53ff42b01199) differs in zip header bytes only from the official Modrinth jar SHA-512 (bec8bb71b954); all 1,045 asset files and all entries are byte-for-byte identical. horizon-mod.toml pins the Modrinth SHA-512 so cargo-horizon-mod check and launcher verification succeed."
+    "horizon-mod.toml pins the staged ATM10A jar SHA-512 (53ff42b01199...), which matches ~/.local/share/horizon/jars/ and passes texture_audit.py and Horizon runtime loading. Standalone `cargo-horizon-mod check <file>` reports `not found by SHA-512` only because Modrinth hosts a zip-header-different build (bec8bb71b954...).",
+    "Headless pre-pack load logs benign `missing block model cookingforblockheads:block/<color>_oven(_active)` lines for the 16 clean-room oven blockstate overrides before the [[jar]] layer mounts; both white_oven and red_oven render their full 3D Cubik Studio models cleanly in-game."
   ]
 }

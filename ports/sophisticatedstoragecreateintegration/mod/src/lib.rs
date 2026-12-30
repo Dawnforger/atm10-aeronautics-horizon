@@ -34,8 +34,9 @@ mod game;
 
 use mod_api::*;
 use rules::{
-    Axis, ChestState, ChestType, Direction, Mirror, MountedKey, MountedStorageRegistry,
-    OpenMountedStoragePayload, Rotation, StorageOpennessPayload, StructureTransform,
+    Axis, ChestState, ChestType, Direction, HeldItemAction, InteractionContext, LinkedEndpointData,
+    Mirror, MountedKey, MountedStorageRegistry, OpenMountedStoragePayload, Rotation,
+    StorageOpennessPayload, StructureTransform,
 };
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
@@ -160,12 +161,16 @@ pub struct Sophisticatedstoragecreateintegration {
 }
 
 /// Registered server commands for live diagnostics and rule exercising.
-pub const COMMANDS: [&str; 7] = [
+pub const COMMANDS: [&str; 11] = [
     "ssci status",
+    "ssci list",
     "ssci check <block:id>",
     "ssci transform <facing:word> <chest_type:word> <mirror:word> <rotation:word>",
+    "ssci interact <block:id> <held:word> <packed:boolean> <linked:boolean> <drop_packed:boolean> <chest_type:word> <facing:word>",
     "ssci mount <entity_id:integer> <x:integer> <y:integer> <z:integer> <block:id>",
     "ssci openness <entity_id:integer> <x:integer> <y:integer> <z:integer> <open:boolean>",
+    "ssci link <entity_id:integer> <x:integer> <y:integer> <z:integer> <group_id:word> <endpoint_id:word> <primary:boolean>",
+    "ssci destroy <entity_id:integer> <x:integer> <y:integer> <z:integer>",
     "ssci unmount <entity_id:integer> <x:integer> <y:integer> <z:integer>",
     "ssci safenbt <entity_id:integer> <x:integer> <y:integer> <z:integer>",
 ];
@@ -216,13 +221,42 @@ pub fn run_command(state: &State, command: &CommandInvocation) -> Option<String>
     }
     let line = match words.as_slice() {
         ["ssci", "status"] => format!(
-            "ssci v{} | mounted={} | client_openness={} | mappers={} | chest_transformers={} | payloads=2",
+            "ssci v{} | mounted={} | client_openness={} | storage_blocks={} | mappers={} | chest_transformers={} | payloads=2",
             rules::NETWORK_PROTOCOL_VERSION,
             state.mounted_count(),
             state.client_openness_count(),
+            rules::KNOWN_STORAGE_BLOCKS.len(),
             rules::NBT_COMPONENT_MAPPERS.len(),
             rules::CHEST_TRANSFORMER_BLOCKS.len(),
         ),
+        ["ssci", "list"] => {
+            let Ok(reg) = state.mounted.lock() else {
+                return Some("ssci list: state lock error".to_owned());
+            };
+            if reg.is_empty() {
+                "ssci list: mounted=0".to_owned()
+            } else {
+                let items: Vec<String> = reg
+                    .entries()
+                    .map(|(k, v)| {
+                        format!(
+                            "{}@{},{},{}={}({},slots={},open={},linked={},ext={})",
+                            k.contraption_entity_id,
+                            k.local_pos[0],
+                            k.local_pos[1],
+                            k.local_pos[2],
+                            v.block_id,
+                            v.kind.as_str(),
+                            v.slot_count,
+                            v.should_be_open,
+                            v.linked_endpoint.is_some(),
+                            v.has_external_item_handler()
+                        )
+                    })
+                    .collect();
+                format!("ssci list: mounted={} [{}]", reg.len(), items.join("; "))
+            }
+        }
         ["ssci", "check"] => {
             let block_id = arg_id(command, "block")?;
             let allowed = rules::check_movement_allowed(&block_id);
@@ -263,6 +297,40 @@ pub fn run_command(state: &State, command: &CommandInvocation) -> Option<String>
                 out.chest_type.as_str()
             )
         }
+        ["ssci", "interact"] => {
+            let block_id = arg_id(command, "block")?;
+            let held_s = arg_string(command, "held")?;
+            let packed = arg_bool(command, "packed")?;
+            let linked = arg_bool(command, "linked")?;
+            let drop_packed = arg_bool(command, "drop_packed")?;
+            let chest_type_s = arg_string(command, "chest_type")?;
+            let facing_s = arg_string(command, "facing")?;
+            let Some(storage_kind) = rules::StorageKind::from_block_id(&block_id) else {
+                return Some(format!("ssci interact: unrecognized storage block {block_id}"));
+            };
+            let (Some(held), Some(chest_type), Some(facing)) = (
+                HeldItemAction::parse(&held_s),
+                ChestType::parse(&chest_type_s),
+                Direction::parse(&facing_s),
+            ) else {
+                return Some("ssci interact: invalid held/chest_type/facing".to_owned());
+            };
+            let chest_state = if storage_kind == rules::StorageKind::Chest {
+                Some(ChestState { facing, chest_type })
+            } else {
+                None
+            };
+            let outcome = rules::resolve_interaction(InteractionContext {
+                storage_kind,
+                is_packed: packed,
+                is_linked: linked,
+                drop_packed_config: drop_packed,
+                local_pos: [0, 0, 0],
+                chest_state,
+                held,
+            });
+            format!("ssci interact {block_id}: {}", outcome.as_summary())
+        }
         ["ssci", "mount"] => {
             let key = arg_key(command)?;
             let block_id = arg_id(command, "block")?;
@@ -283,13 +351,13 @@ pub fn run_command(state: &State, command: &CommandInvocation) -> Option<String>
         }
         ["ssci", "openness"] => {
             let key = arg_key(command)?;
-            let Some(CommandArgumentValue::Boolean(open)) = command.argument("open") else {
+            let Some(open) = arg_bool(command, "open") else {
                 return Some("ssci openness: missing boolean argument".to_owned());
             };
             let Ok(mut reg) = state.mounted.lock() else {
                 return Some("ssci openness: state lock error".to_owned());
             };
-            if reg.set_openness(key, *open) {
+            if reg.set_openness(key, open) {
                 format!(
                     "ssci openness entity={} pos={:?} open={}",
                     key.contraption_entity_id, key.local_pos, open
@@ -300,6 +368,62 @@ pub fn run_command(state: &State, command: &CommandInvocation) -> Option<String>
                     key.contraption_entity_id, key.local_pos
                 )
             }
+        }
+        ["ssci", "link"] => {
+            let key = arg_key(command)?;
+            let group_id = arg_string(command, "group_id")?;
+            let endpoint_id = arg_string(command, "endpoint_id")?;
+            let primary = arg_bool(command, "primary")?;
+            let Ok(mut reg) = state.mounted.lock() else {
+                return Some("ssci link: state lock error".to_owned());
+            };
+            let Some(entry) = reg.get_mut(key) else {
+                return Some(format!(
+                    "ssci link: not mounted at entity={} pos={:?}",
+                    key.contraption_entity_id, key.local_pos
+                ));
+            };
+            if !entry.is_linked_link_candidate(true) {
+                return Some(format!(
+                    "ssci link: entity={} pos={:?} not a link candidate (packed={})",
+                    key.contraption_entity_id, key.local_pos, entry.is_packed
+                ));
+            }
+            let evicted = entry.bind_endpoint(
+                LinkedEndpointData {
+                    group_id: group_id.clone(),
+                    endpoint_id: endpoint_id.clone(),
+                },
+                primary,
+            );
+            format!(
+                "ssci linked entity={} pos={:?} group={group_id} endpoint={endpoint_id} primary={primary} evicted_uuid={}",
+                key.contraption_entity_id,
+                key.local_pos,
+                evicted.as_deref().unwrap_or("none")
+            )
+        }
+        ["ssci", "destroy"] => {
+            let key = arg_key(command)?;
+            let Ok(mut reg) = state.mounted.lock() else {
+                return Some("ssci destroy: state lock error".to_owned());
+            };
+            let Some(mut entry) = reg.unmount(key) else {
+                return Some(format!(
+                    "ssci destroy: not mounted at entity={} pos={:?}",
+                    key.contraption_entity_id, key.local_pos
+                ));
+            };
+            let (detached, removed_uuid) = entry.on_contraption_destroyed();
+            let detached_s = detached
+                .map(|d| format!("{}:{}", d.group_id, d.endpoint_id))
+                .unwrap_or_else(|| "none".to_owned());
+            format!(
+                "ssci destroyed entity={} pos={:?} detached={detached_s} removed_uuid={}",
+                key.contraption_entity_id,
+                key.local_pos,
+                removed_uuid.as_deref().unwrap_or("none")
+            )
         }
         ["ssci", "unmount"] => {
             let key = arg_key(command)?;
@@ -357,6 +481,13 @@ fn arg_int(command: &CommandInvocation, name: &str) -> Option<i32> {
 fn arg_string(command: &CommandInvocation, name: &str) -> Option<String> {
     match command.argument(name)? {
         CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    }
+}
+
+fn arg_bool(command: &CommandInvocation, name: &str) -> Option<bool> {
+    match command.argument(name)? {
+        CommandArgumentValue::Boolean(v) => Some(*v),
         _ => None,
     }
 }
@@ -547,8 +678,193 @@ mod tests {
         assert!(unmount.contains("unmounted"));
         assert_eq!(state.mounted_count(), 0);
 
+        // Tiered limited barrel uses real upstream order: limited_<tier>_barrel_<n>.
+        let check_lb = run_command(
+            &state,
+            &cmd(
+                &["ssci", "check"],
+                vec![(
+                    "block",
+                    CommandArgumentValue::String(
+                        "sophisticatedstorage:limited_netherite_barrel_4".into(),
+                    ),
+                )],
+            ),
+        )
+        .unwrap();
+        assert!(check_lb.contains("movement=Success"));
+        assert!(check_lb.contains("kind=limited_barrel"));
+
+        // Non-StorageBlockBase block returns Pass.
+        let check_ctrl = run_command(
+            &state,
+            &cmd(
+                &["ssci", "check"],
+                vec![(
+                    "block",
+                    CommandArgumentValue::String("sophisticatedstorage:controller".into()),
+                )],
+            ),
+        )
+        .unwrap();
+        assert!(check_ctrl.contains("movement=Pass"));
+
+        // Interact command covers packing tape refusal on linked double chest LEFT half.
+        let interact = run_command(
+            &state,
+            &cmd(
+                &["ssci", "interact"],
+                vec![
+                    (
+                        "block",
+                        CommandArgumentValue::Id(
+                            Identifier::parse("sophisticatedstorage:chest").unwrap(),
+                        ),
+                    ),
+                    ("held", CommandArgumentValue::String("packing_tape".into())),
+                    ("packed", CommandArgumentValue::Boolean(false)),
+                    ("linked", CommandArgumentValue::Boolean(true)),
+                    ("drop_packed", CommandArgumentValue::Boolean(false)),
+                    ("chest_type", CommandArgumentValue::String("left".into())),
+                    ("facing", CommandArgumentValue::String("north".into())),
+                ],
+            ),
+        )
+        .unwrap();
+        assert!(interact.contains("DenyPackingLinked"));
+        assert!(interact.contains("target=[1, 0, 0]"));
+        assert!(interact.contains("play_bass_sound=true"));
+
+        // Mount -> list -> link -> destroy end-to-end.
+        let _ = run_command(
+            &state,
+            &cmd(
+                &["ssci", "mount"],
+                vec![
+                    ("entity_id", CommandArgumentValue::Integer(12)),
+                    ("x", CommandArgumentValue::Integer(0)),
+                    ("y", CommandArgumentValue::Integer(1)),
+                    ("z", CommandArgumentValue::Integer(2)),
+                    (
+                        "block",
+                        CommandArgumentValue::String("sophisticatedstorage:limited_iron_barrel_3".into()),
+                    ),
+                ],
+            ),
+        )
+        .unwrap();
+        let list = run_command(&state, &cmd(&["ssci", "list"], vec![])).unwrap();
+        assert!(list.contains("mounted=1"));
+        assert!(list.contains("slots=3"));
+
+        let link = run_command(
+            &state,
+            &cmd(
+                &["ssci", "link"],
+                vec![
+                    ("entity_id", CommandArgumentValue::Integer(12)),
+                    ("x", CommandArgumentValue::Integer(0)),
+                    ("y", CommandArgumentValue::Integer(1)),
+                    ("z", CommandArgumentValue::Integer(2)),
+                    ("group_id", CommandArgumentValue::String("grp1".into())),
+                    ("endpoint_id", CommandArgumentValue::String("ep1".into())),
+                    ("primary", CommandArgumentValue::Boolean(true)),
+                ],
+            ),
+        )
+        .unwrap();
+        assert!(link.contains("ssci linked"));
+        assert!(link.contains("group=grp1"));
+
+        let destroy = run_command(
+            &state,
+            &cmd(
+                &["ssci", "destroy"],
+                vec![
+                    ("entity_id", CommandArgumentValue::Integer(12)),
+                    ("x", CommandArgumentValue::Integer(0)),
+                    ("y", CommandArgumentValue::Integer(1)),
+                    ("z", CommandArgumentValue::Integer(2)),
+                ],
+            ),
+        )
+        .unwrap();
+        assert!(destroy.contains("detached=grp1:ep1"));
+        assert_eq!(state.mounted_count(), 0);
+
         // Unrelated command returns None -> Flow::Continue.
         assert!(run_command(&state, &cmd(&["other", "cmd"], vec![])).is_none());
+    }
+
+    #[test]
+    fn register_commands_no_duplicate_literals_and_server_stop_clears() {
+        let mut host = FakeHost::new();
+        let plugin = Sophisticatedstoragecreateintegration::default();
+        let mut cmds = Vec::new();
+        let mut ev = RegisterCommandsEvent { commands: &mut cmds };
+        plugin.register_commands(&mut host, &mut ev);
+        assert_eq!(cmds.len(), COMMANDS.len());
+
+        let key = MountedKey {
+            contraption_entity_id: 1,
+            local_pos: [0, 0, 0],
+        };
+        plugin
+            .state
+            .mounted
+            .lock()
+            .unwrap()
+            .mount(key, "sophisticatedstorage:chest")
+            .unwrap();
+        plugin.state.client_openness.lock().unwrap().insert(key, true);
+        let mut stopped = ServerStoppedEvent { dedicated: false };
+        plugin.server_stopped(&mut host, &mut stopped);
+        assert_eq!(plugin.state.mounted_count(), 0);
+        assert_eq!(plugin.state.client_openness_count(), 0);
+    }
+
+    #[test]
+    fn packed_and_missing_storage_payloads_handled_safely() {
+        let state = Arc::new(State::default());
+        let key = MountedKey {
+            contraption_entity_id: 5,
+            local_pos: [1, 1, 1],
+        };
+        state
+            .mounted
+            .lock()
+            .unwrap()
+            .mount(key, "sophisticatedstorage:barrel")
+            .unwrap();
+        state.mounted.lock().unwrap().get_mut(key).unwrap().is_packed = true;
+
+        let server_handler = OpenMountedStorageHandler(state.clone());
+        let mut ctx = StubPayloadCtx { replies: vec![] };
+
+        // Packed storage refuses menu open with no reply.
+        let req_packed = OpenMountedStoragePayload {
+            contraption_entity_id: 5,
+            local_pos: [1, 1, 1],
+        };
+        server_handler
+            .handle(PayloadBytes(req_packed.encode()), &mut ctx)
+            .unwrap();
+        assert!(ctx.replies.is_empty());
+        assert!(!state.mounted.lock().unwrap().get(key).unwrap().should_be_open);
+
+        // Missing entity returns Ok with no reply.
+        let req_missing = OpenMountedStoragePayload {
+            contraption_entity_id: 99,
+            local_pos: [0, 0, 0],
+        };
+        server_handler
+            .handle(PayloadBytes(req_missing.encode()), &mut ctx)
+            .unwrap();
+        assert!(ctx.replies.is_empty());
+
+        // Client openness handler rejects malformed byte buffer.
+        let client_handler = StorageOpennessHandler(state);
+        assert!(client_handler.handle(PayloadBytes(vec![0; 5]), &mut ctx).is_err());
     }
 
     #[test]

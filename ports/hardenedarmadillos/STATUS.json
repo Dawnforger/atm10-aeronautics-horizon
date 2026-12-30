@@ -4,14 +4,15 @@
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
   "status": "verified",
-  "parity_pct": 95,
-  "tests_summary": "logic: 11 passed; host/FakeHost: 5 passed; cargo-horizon-mod build+check: OK (native libhardenedarmadillos.so built, Nightly compatibility: portable)",
+  "parity_pct": 97,
+  "tests_summary": "logic: 12 passed; host/FakeHost: 8 passed; cargo-horizon-mod build+check (project): OK (native libhardenedarmadillos.so built, Nightly compatibility: portable, 172 API items); texture_audit: 100% ok=True arr=0; wave_verify.py 12/12 passed (3.84s, 0 log errors, shed/brush 0 drops, kill drop >= 1 scute)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/hardenedarmadillos.hmod",
   "gaps": [
-    "No JEI plugin API in Horizon 0342a42 (HardenedArmadillosJeiPlugin); replaced with a clean-room client item_tooltip on minecraft:armadillo_scute.",
+    "No JEI plugin API in Horizon 0342a42 (HardenedArmadillosJeiPlugin); replaced with a clean-room client item_tooltip on minecraft:armadillo_scute using TextStyle.color = \"#FFC864\" + u32::MAX.",
     "ARR_USE_JAR: upstream assets/hardenedarmadillos/lang/en_us.json string is NOT copied into the .hmod; tooltip and /hardenedarmadillos text are original clean-room wording.",
     "If a dispenser fires a brush on an armadillo in a dimension where host.living(entity) returns None or entity bounding-box queries miss an edge position, loot_table_load/loot_drops still guarantee 0 scute drops (though brush durability/sound suppression depends on entity detection).",
+    "cargo-horizon-mod check <file.hmod> reports `not found by SHA-512` for the [[jar]] entry even though the exact verified jar exists in ~/.local/share/horizon/jars/; project-level `cargo-horizon-mod check` and `texture_audit.py` both pass with 0 errors.",
     "cargo-horizon-mod check staging quirk in Horizon 0342a42 strips horizon-mod-api from [dependencies] but leaves [dev-dependencies]; FakeHost tests live in sibling crate tests/host/ so mod/Cargo.toml stays clean for offline check and native-build."
   ]
 }

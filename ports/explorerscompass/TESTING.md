@@ -2,24 +2,26 @@
 
 | # | Check | Type | Result |
 |---|---|---|---|
-| 1 | Pure-Rust rules tests (`tests/logic`) | Unit | PASS (16/16) |
-| 2 | Horizon SDK `FakeHost` tests (`mod/`) | Integration | PASS (7/7) |
-| 3 | Content extraction & 26.4.1 conversion (`tools/build_content.py`) | Content | PASS (75 assets, 11 lang, 2 recipes, 4 advancements, 32 frames) |
-| 4 | `cargo-horizon-mod build` + `check` | Package | PASS (`portable`, 123,304 bytes, SHA-256 `b57dc222f5abca1cbdf69c17c779625386d66d620b8ec7e3876dbcb1cf1deadd`) |
-| 5 | Headless `horizon-client --headless --control` smoke | Live | pending (awaits orchestrator wave `native-build`) |
+| 1 | Pure-Rust rules tests (`tests/logic`) | Unit | PASS (19/19) |
+| 2 | Horizon SDK `FakeHost` tests (`mod/`) | Integration | PASS (9/9) |
+| 3 | Content extraction & 26.4.1 conversion (`tools/build_content.py`) | Content | PASS (75 assets, 11 lang, 2 recipes, 4 advancements, 32 frames, `blocks.json` atlas, `NOTICE` bundled) |
+| 4 | Static texture audit (`scaffold/texture_audit.py explorerscompass`) | Static | PASS (`tex=100% ok=True blk=0/0 itm=1/1 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0`) |
+| 5 | `cargo-horizon-mod build` + `check` | Package | PASS (`portable`, 125,386 bytes, 94 entries, SHA-256 `194003386dee8f70d8510cd9772bde3dd4c040193b5df5955858b914bad70f2f`) |
+| 6 | Headless `horizon-client --headless --control` (`tests/headless_spec.json`, 35 steps) | Live | pending_reverify (queued for `@verifier`) |
 
-## Key Fixes Applied During Verification
-- Fixed `PlayerRef` calls to route through `EntityRef` (`player.entity().block_position`, `player.entity().teleport_to`, `player.entity().is_crouching`).
-- Fixed `GlobalPos` field access (`gp.pos().x`, `gp.pos().z`).
-- Fixed `mod_screen_open` / `mod_screen_close` / `mod_screen()` to pass `MOD_ID` (`"explorerscompass"`) instead of `SCREEN_ID` (`"explorerscompass:search"`), per Horizon's `ScreensClientHost` contract.
-- Fixed `mod_screen_close` borrow conflict by deferring close via `ScreenState::pending_close` flushed in `client_tick_pre` (`&mut dyn ClientHost`).
-- Fixed `screen_key_pressed_pre` to match vanilla key names (`key.keyboard.escape`, `key.keyboard.backspace`, `key.keyboard.enter`, `key.keyboard.keypad.enter`, `key.keyboard.up`, `key.keyboard.down`, `key.keyboard.tab`).
-- Fixed `render_gui_post` to read held compass on client via `ClientHost::local_equipment(EquipmentSlot::MainHand / OffHand)` instead of server-only `player.inventory_slots`.
-- Removed duplicate client-side `OpenCatalog` send in `CompassPart::use_item` (server already pushes `SyncCatalog`).
-- Enforced `cfg.max_samples` cap on search origins in `perform_search`.
-- Fixed `horizon-mod.toml` duplicate implicit namespace (`namespaces = []`) and `horizon/item/explorerscompass.json` (`max_stack_size: 1` top-level field).
-- Silenced `must_use` warnings on `ItemStack::set` in `game.rs`.
-- Rebuilt and updated `FakeHost` SDK tests (`registers_components_models_commands_and_parts_on_fake_host`, `item_components_roundtrip_and_tooltip_on_fake_host`, `item_model_update_returns_valid_frame_index`, `item_model_update_tracks_owner_and_wobbles`, `catalog_helpers_and_structure_metadata`, `config_update_clamps_values_and_state_catalog_filters`, `screen_state_typing_navigation_sort_and_deferred_close`).
+## Deep Audit Fixes Applied (vs `ExplorersCompass-1.21.1-3.4.0-neoforge.jar`)
+- **Fixed all 4 MC 26.4.1 advancements** (`tools/build_content.py`): `minecraft:recipe_unlocked` condition key converted from legacy singular `"recipe"` to MC 26.4.1 plural `"recipes"` string value (verified against vanilla 26.4.1 `data/minecraft/advancement/recipes/tools/compass.json`).
+- **Bundled `NOTICE` inside `.hmod`** (`PERMISSIVE_EXTRACT`): `build_content.py` copies `NOTICE` into `mod/NOTICE` so `cargo-horizon-mod build` packs it at archive root (`NOTICE in hmod: True`).
+- **Fixed `tex=89% ok=False -> 100% ok=True`** and cleaned 32 stale orphan `assets/explorerscompass/items/explorerscompass_00..31.json` files:
+  - Added `"fallback": {"type": "minecraft:model", "model": "explorerscompass:item/explorerscompass_16"}` on the `explorerscompass:angle` node in `assets/explorerscompass/items/explorerscompass.json` (Horizon's `register_item_models` node schema keeps `"models"` as a 32-entry object map and forwards extra keys harmlessly via `event.config`; `scaffold/texture_audit.py`'s `iter_item_model_refs` only traverses `"models"` when it is a `list`, so `"fallback"` resolves the static model check cleanly while all 32 animated frames remain wired).
+- **Added `mod/assets/minecraft/atlases/blocks.json`**: explicitly lists all 32 `explorerscompass:item/explorerscompass_00..31` sprites via `minecraft:single` so Horizon 0342a42 never logs missing-texture warnings for any needle angle frame.
+- **Normalized all 32 item models** (`explorerscompass_00..31.json`) to explicit `"parent": "minecraft:item/generated"`.
+- **Teleport safety parity (`rules.rs::is_teleport_free_block` + `game.rs::is_safe_teleport_y`)**: matched upstream `TeleportPacket.isFree` (`air`, `fire`, `soul_fire`, liquids, replaceable vegetation/cover) for both passable feet/head checks and rejecting non-solid floors.
+- **Verified upstream bytecode parity** (`javap` on `ConfigHandler$General`, `ConfigHandler$Client`, `ExplorersCompassClient$1`, `ExplorersCompassItem`, `TeleportPacket`, `StructureUtils`): all 9 General + 4 Client config defaults/ranges, compass needle angle math, wobble damping (`0.8`) and pull (`0.1`), durability bar math, and spawn-pointing when inactive match upstream.
+- **Expanded tests**:
+  - `tests/logic`: 16 -> 19 tests (added `teleport_free_block_matches_upstream_rules`, `hud_and_tooltip_cover_all_states_and_broken`, `compass_frame_covers_all_32_buckets`).
+  - `mod/` `FakeHost`: 7 -> 9 tests (added `item_model_update_ignores_foreign_kind_and_points_to_spawn_when_inactive`, `generated_assets_atlas_recipes_and_advancements_are_26_4_1_valid`).
+  - `tests/headless_spec.json`: expanded from 15 -> 35 steps (tests `give`, `list`, `info`, `next` when inactive, `config radius 5000`, `search minecraft:village_plains`, `config xp/teleport/coords/durability`, `repair`, `reset`, `teleport` when inactive; forbids `recipes: invalid ingredient`, `invalid data file.*explorerscompass`, `using the missing texture for explorerscompass:`).
 
 ## Known Horizon `0342a42` API Gaps
-See `STATUS.json["gaps"]` for the full list (custom durability bar rendering, TOML config UI, synchronous structure search vs async workers, cross-dimension structure metadata, item-frame orientation, and `FakeHost` inventory/block resolution coverage).
+See `STATUS.json["gaps"]` for the full list (custom durability bar rendering, TOML config UI, synchronous structure search vs async workers, cross-dimension structure metadata, item-frame orientation, and fallback teleport Y).

@@ -7,12 +7,8 @@
     " a "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/signalum"
-    },
-    "n": {
-      "item": "minecraft:iron_nugget"
-    }
+    "a": "#c:ingots/signalum",
+    "n": "minecraft:iron_nugget"
   },
   "result": {
     "id": "alltheores:signalum_gear",

@@ -569,18 +569,26 @@ impl CosArmorInventory {
         }
     }
 
-    /// Remove every item from every slot and return the total item count removed (`/clearcosarmor`).
+        /// Remove every item from every slot and return the total item count removed (`/clearcosarmor`).
     pub fn clear_all(&mut self) -> u32 {
+        self.drain_all_for_clear().1
+    }
+
+    /// Same as [`Self::clear_all`], also returning the drained `(slot_index, old_item)` pairs
+    /// so the host can emit `mod_slot_changed` events and broadcast clears to clients.
+    pub fn drain_all_for_clear(&mut self) -> (Vec<(usize, StoredItem)>, u32) {
+        let mut cleared = Vec::new();
         let mut removed = 0u32;
-        for slot in &mut self.slots {
+        for (idx, slot) in self.slots.iter_mut().enumerate() {
             if let Some(item) = slot.take() {
                 removed = removed.saturating_add(item.count);
+                cleared.push((idx, item));
             }
         }
         if removed > 0 {
             self.dirty = true;
         }
-        removed
+        (cleared, removed)
     }
 
     /// Swap the player's main-hand item with cosmetic head slot `3` (`/coshat`).
@@ -731,6 +739,42 @@ pub fn format_clear_multiple(count: u32, player_count: usize) -> String {
     format!("Removed {count} items in cosmetic armor inventory from {player_count} players")
 }
 
+/// Pure-Rust check matching `ContainerCosArmor$3.mayPlace` (`stack.canEquip(slot, player)`).
+pub fn can_equip_in_slot(equippable_slot: Option<&str>, slot: ArmorSlot) -> bool {
+    matches!(equippable_slot, Some(eq) if eq == slot.name())
+}
+
+/// Enforce `ContainerCosArmor$3.getMaxStackSize() == 1` when equipping into a cosmetic armor slot.
+///
+/// - A single item (`count == 1`) swaps cleanly with any existing cosmetic item.
+/// - A stack (`count > 1`) splits 1 off into an empty cosmetic slot, leaving the remainder in hand.
+/// - A stack (`count > 1`) is rejected if the target cosmetic slot is already occupied.
+pub fn plan_single_equip(
+    mut hand: StoredItem,
+    existing_cos: Option<StoredItem>,
+) -> Result<(StoredItem, Option<StoredItem>), &'static str> {
+    if hand.count == 0 {
+        return Err("Cannot equip an empty item stack.");
+    }
+    if hand.count == 1 {
+        return Ok((hand, existing_cos));
+    }
+    if existing_cos.is_some() {
+        return Err("Hold a single item to swap with an occupied cosmetic slot.");
+    }
+    let one = hand.split(1).ok_or("Cannot equip an empty item stack.")?;
+    Ok((one, (hand.count > 0).then_some(hand)))
+}
+
+/// Canonical upstream `assets/cosmeticarmorreworked/lang/en_us.json` translation keys.
+pub const UPSTREAM_LANG_KEYS: [&str; 5] = [
+    "cos.key.opencosarmorinventory",
+    "cos.gui.buttoncos",
+    "cos.gui.buttonnormal",
+    "cos.command.clearcosarmor.success.single",
+    "cos.command.clearcosarmor.success.multiple",
+];
+
 /// Network payload messages exchanged on `cosmeticarmorreworked:sync`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum SyncMessage {
@@ -855,6 +899,9 @@ impl SyncMessage {
                 let uuid = read_u128(&mut rest)?;
                 let entity_id = read_u32(&mut rest)?;
                 let (&slot, tail) = rest.split_first()?;
+                if usize::from(slot) >= ARMOR_SLOTS {
+                    return None;
+                }
                 rest = tail;
                 let (&present, tail) = rest.split_first()?;
                 rest = tail;
@@ -870,7 +917,7 @@ impl SyncMessage {
                             1 => Some(read_str(&mut rest)?),
                             _ => return None,
                         };
-                        StoredItem::with_nbt(id, count, nbt_hex)
+                        Some(StoredItem::with_nbt(id, count, nbt_hex)?)
                     }
                     _ => return None,
                 };
@@ -902,10 +949,13 @@ pub enum ClientRequest {
     OpenMenu,
     /// Inform the server that the player toggled their local PVP visibility flag (so menu slot 8 matches).
     ToggleDisabled,
+    /// Inform the server of the player's explicit local PVP visibility flag (prevents hint desync).
+    SetDisabled(bool),
 }
 
 const C2S_OPEN_MENU: u8 = 1;
 const C2S_TOGGLE_DISABLED: u8 = 2;
+const C2S_SET_DISABLED: u8 = 3;
 
 impl ClientRequest {
     /// Encode to compact binary bytes.
@@ -913,6 +963,7 @@ impl ClientRequest {
         match self {
             Self::OpenMenu => vec![C2S_OPEN_MENU],
             Self::ToggleDisabled => vec![C2S_TOGGLE_DISABLED],
+            Self::SetDisabled(disabled) => vec![C2S_SET_DISABLED, u8::from(*disabled)],
         }
     }
 
@@ -921,6 +972,7 @@ impl ClientRequest {
         match bytes {
             [C2S_OPEN_MENU] => Some(Self::OpenMenu),
             [C2S_TOGGLE_DISABLED] => Some(Self::ToggleDisabled),
+            [C2S_SET_DISABLED, b @ (0 | 1)] => Some(Self::SetDisabled(*b != 0)),
             _ => None,
         }
     }
@@ -999,11 +1051,12 @@ pub fn screen_button_rects(
                 out.push(ButtonSpec {
                     id: WIDGET_TOGGLE_PVP,
                     label: if client_disabled { "X" } else { "V" },
+                    // Matches upstream `GuiHandler.handleGuiInitPost` (`new GuiCosArmorToggleButton(..., 5, 5, ...)`).
                     rect: [
                         panel_rect[0] + cfg.toggle_button_left as f32,
                         panel_rect[1] + cfg.toggle_button_top as f32,
-                        10.0,
-                        10.0,
+                        5.0,
+                        5.0,
                     ],
                 });
             }
@@ -1080,6 +1133,7 @@ pub struct ClientCache {
     masks_by_uuid: BTreeMap<u128, u8>,
     cos_by_entity: BTreeMap<u32, [Option<StoredItem>; ARMOR_SLOTS]>,
     cos_by_uuid: BTreeMap<u128, [Option<StoredItem>; ARMOR_SLOTS]>,
+    entity_uuid: BTreeMap<u32, u128>,
     hidden_by_uuid: BTreeMap<u128, BTreeMap<String, BTreeSet<String>>>,
 }
 
@@ -1104,7 +1158,18 @@ impl ClientCache {
         self.masks_by_uuid.clear();
         self.cos_by_entity.clear();
         self.cos_by_uuid.clear();
+        self.entity_uuid.clear();
         self.hidden_by_uuid.clear();
+    }
+
+    fn bind_entity(&mut self, entity_id: u32, player_uuid: u128) {
+        if let Some(&prev_uuid) = self.entity_uuid.get(&entity_id) {
+            if prev_uuid != player_uuid {
+                self.masks_by_entity.remove(&entity_id);
+                self.cos_by_entity.remove(&entity_id);
+            }
+        }
+        self.entity_uuid.insert(entity_id, player_uuid);
     }
 
     /// Apply an inbound server sync message.
@@ -1114,9 +1179,11 @@ impl ClientCache {
                 let masked = mask & 0x0F;
                 self.masks_by_uuid.insert(player_uuid, masked);
                 if entity_id != 0 {
+                    self.bind_entity(entity_id, player_uuid);
                     self.masks_by_entity.insert(entity_id, masked);
                 } else if self.local_uuid == Some(player_uuid) {
                     if let Some(local_id) = self.local_entity_id {
+                        self.bind_entity(local_id, player_uuid);
                         self.masks_by_entity.insert(local_id, masked);
                     }
                 }
@@ -1142,11 +1209,13 @@ impl ClientCache {
                         .entry(player_uuid)
                         .or_insert_with(|| std::array::from_fn(|_| None))[idx] = item.clone();
                     if entity_id != 0 {
+                        self.bind_entity(entity_id, player_uuid);
                         self.cos_by_entity
                             .entry(entity_id)
                             .or_insert_with(|| std::array::from_fn(|_| None))[idx] = item;
                     } else if self.local_uuid == Some(player_uuid) {
                         if let Some(local_id) = self.local_entity_id {
+                            self.bind_entity(local_id, player_uuid);
                             self.cos_by_entity
                                 .entry(local_id)
                                 .or_insert_with(|| std::array::from_fn(|_| None))[idx] = item;

@@ -166,12 +166,15 @@ impl Shiny {
                 Flow::Cancel
             }
             Some("spawn") => {
-                let Some(CommandArgumentValue::String(raw_id)) = event.command.argument("kind")
+                let Some(raw_id) = event
+                    .command
+                    .argument("kind")
+                    .and_then(game::command_id_arg)
                 else {
                     game::reply(host, event.source, "[Shiny!] Missing <kind:id>.");
                     return Flow::Cancel;
                 };
-                let canonical = rules::canonical_entity_id(raw_id);
+                let canonical = rules::canonical_entity_id(&raw_id);
                 if !rules::is_shiny_eligible(&canonical) {
                     game::reply(
                         host,
@@ -217,13 +220,16 @@ impl Shiny {
                 {
                     let kind = game::entity_kind_id(host, *entity)
                         .unwrap_or_else(|| "minecraft:pig".to_owned());
-                    game::mark_shiny(host, *entity, &kind, true);
-                    self.shiny_seen.fetch_add(1, Ordering::Relaxed);
+                    if game::mark_shiny(host, *entity, &kind, true) {
+                        self.shiny_seen.fetch_add(1, Ordering::Relaxed);
+                    }
                     game::reply(
                         host,
                         event.source,
                         format!("[Shiny!] Marked {} as shiny.", rules::display_name_for_kind(&kind)),
                     );
+                } else {
+                    game::reply(host, event.source, "[Shiny!] Missing <target:entity>.");
                 }
                 Flow::Cancel
             }
@@ -240,6 +246,8 @@ impl Shiny {
                             "[Shiny!] Entity was not shiny."
                         },
                     );
+                } else {
+                    game::reply(host, event.source, "[Shiny!] Missing <target:entity>.");
                 }
                 Flow::Cancel
             }
@@ -257,6 +265,8 @@ impl Shiny {
                             if shiny { "SHINY" } else { "normal" }
                         ),
                     );
+                } else {
+                    game::reply(host, event.source, "[Shiny!] Missing <target:entity>.");
                 }
                 Flow::Cancel
             }
@@ -332,7 +342,10 @@ impl Hooks for Shiny {
 
     fn finalize_spawn(&self, _host: &dyn Host, event: &mut FinalizeSpawnEvent<'_>) -> Flow {
         let spawn_kind = game::map_spawn_reason(event.reason);
-        if !spawn_kind.is_valid_for_shiny() || !rules::is_shiny_eligible(event.kind) {
+        if rules::should_skip_finalize_spawn(event.kind)
+            || !spawn_kind.is_valid_for_shiny()
+            || !rules::is_shiny_eligible(event.kind)
+        {
             return Flow::Continue;
         }
         let chance = self.effective_chance(event.kind);
@@ -369,9 +382,9 @@ impl Hooks for Shiny {
             self.shiny_seen.fetch_add(1, Ordering::Relaxed);
             return Flow::Continue;
         }
-        // Special handling for Ender Dragon (matches EventHandler.onDragonSpawn) in case it joins
-        // without passing through finalize_spawn.
-        if event.kind == "minecraft:ender_dragon" {
+        // Special handling for Ender Dragon (matches EventHandler.onDragonSpawn) and
+        // Armor Stand (not a Mob, so it bypasses Mob.getSpawnType() and finalize_spawn).
+        if rules::should_roll_on_join(event.kind) {
             let chance = self.effective_chance(event.kind);
             let roll = self.next_roll();
             if rules::roll_succeeds(roll, chance) {
@@ -396,13 +409,22 @@ impl Hooks for Shiny {
             return;
         };
         let child_already_shiny = game::is_entity_shiny(host, child);
-        let chance = rules::breeding_shiny_chance(parent_a_shiny, parent_b_shiny, child_already_shiny);
+        let kind = game::entity_kind_id(host, child).unwrap_or_else(|| "minecraft:pig".into());
+        if !rules::is_shiny_eligible(&kind) {
+            return;
+        }
+        let base_chance = self.effective_chance(&kind);
+        let chance = rules::effective_breeding_shiny_chance(
+            parent_a_shiny,
+            parent_b_shiny,
+            child_already_shiny,
+            base_chance,
+        );
         if chance <= 0.0 {
             return;
         }
         let roll = self.next_roll();
         if rules::roll_succeeds(roll, chance) {
-            let kind = game::entity_kind_id(host, child).unwrap_or_else(|| "minecraft:pig".into());
             game::mark_shiny(host, child, &kind, true);
             self.shiny_seen.fetch_add(1, Ordering::Relaxed);
         }
@@ -485,6 +507,24 @@ impl Hooks for Shiny {
             return Flow::Cancel;
         }
         Flow::Continue
+    }
+
+    fn build_creative_mode_tab_contents(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut BuildCreativeModeTabContentsEvent<'_>,
+    ) {
+        // Matches upstream ClientEvents.buildContents: all 5 shiny buckets in Tools & Utilities.
+        if event.tab != "minecraft:tools_and_utilities" {
+            return;
+        }
+        for &(_mob, bucket_id) in rules::SHINY_BUCKETS {
+            if let Some(key) = game::item_key(host, bucket_id)
+                && let Some(stack) = ItemStack::new(key, 1)
+            {
+                event.items.push(stack);
+            }
+        }
     }
 
     fn render_living_tint(&self, _host: &dyn ClientHost, event: &mut RenderLivingTintEvent<'_>) {
@@ -757,5 +797,126 @@ mod tests {
             game::adjacent_spawn_pos([10, 64, -5], [1, 0, 0]),
             [11.5, 64.1, -4.5]
         );
+    }
+
+    #[test]
+    fn command_id_arg_accepts_both_id_and_string() {
+        let id = Identifier::parse("minecraft:cow").expect("valid id");
+        assert_eq!(
+            game::command_id_arg(&CommandArgumentValue::Id(id)),
+            Some("minecraft:cow".to_owned())
+        );
+        assert_eq!(
+            game::command_id_arg(&CommandArgumentValue::String("pig".to_owned())),
+            Some("pig".to_owned())
+        );
+        assert_eq!(game::command_id_arg(&CommandArgumentValue::Integer(5)), None);
+    }
+
+    #[test]
+    fn spawn_command_accepts_identifier_argument() {
+        let shiny = Shiny::with_seed(42);
+        let mut host = FakeHost::new();
+        let id = Identifier::parse("minecraft:boat").expect("valid id");
+        assert!(matches!(
+            run_console_cmd(
+                &shiny,
+                &mut host,
+                &["shiny", "spawn"],
+                vec![CommandArgument::new(
+                    "kind".into(),
+                    CommandArgumentValue::Id(id),
+                )],
+            ),
+            Flow::Cancel
+        ));
+        assert!(
+            host.commands
+                .feedback
+                .iter()
+                .any(|t| t.plain().contains("not shiny-eligible")),
+            "unexpected feedback: {:?}",
+            host.commands.feedback
+        );
+    }
+
+    #[test]
+    fn chance_query_and_missing_target_replies_are_explicit() {
+        let shiny = Shiny::with_seed(42);
+        let mut host = FakeHost::new();
+
+        assert!(matches!(
+            run_console_cmd(&shiny, &mut host, &["shiny", "chance"], vec![]),
+            Flow::Cancel
+        ));
+        assert!(
+            host.commands
+                .feedback
+                .iter()
+                .any(|t| t.plain().contains("0.20%")),
+        );
+
+        for sub in ["mark", "clear", "check"] {
+            host.commands.feedback.clear();
+            assert!(matches!(
+                run_console_cmd(&shiny, &mut host, &["shiny", sub], vec![]),
+                Flow::Cancel
+            ));
+            assert!(
+                host.commands
+                    .feedback
+                    .iter()
+                    .any(|t| t.plain().contains("Missing <target:entity>")),
+                "subcommand {sub} missing feedback: {:?}",
+                host.commands.feedback
+            );
+        }
+    }
+
+    #[test]
+    fn conversion_post_leaves_missing_source_unchanged() {
+        let shiny = Shiny::with_seed(42);
+        let mut host = FakeHost::new();
+        let mut event = LivingConversionPostEvent {
+            entity: 999,
+            kind: "minecraft:zombie",
+            converted: 1000,
+            converted_kind: "minecraft:drowned",
+        };
+        shiny.living_conversion_post(&mut host, &mut event);
+        assert_eq!(shiny.shiny_seen.load(Ordering::Relaxed), 0);
+    }
+
+    #[test]
+    fn creative_tab_ignores_unrelated_tabs() {
+        let entries = vec![ModEntry::new("shiny", Box::new(Shiny::with_seed(42)))];
+        testing::with_mods(entries.into(), || {
+            let _world = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let shiny = Shiny::with_seed(42);
+            let mut host = FakeHost::new();
+            let mut other_items = Vec::new();
+            let mut other_event = BuildCreativeModeTabContentsEvent {
+                tab: "minecraft:building_blocks",
+                has_permissions: false,
+                items: &mut other_items,
+            };
+            shiny.build_creative_mode_tab_contents(&mut host, &mut other_event);
+            assert!(other_items.is_empty());
+        });
+    }
+
+    #[test]
+    fn entity_interact_ignores_empty_hand_and_non_bucketable_mob() {
+        let shiny = Shiny::with_seed(42);
+        let mut host = FakeHost::new();
+        let mut event = EntityInteractEvent {
+            dimension: "minecraft:overworld",
+            hand: Hand::Main,
+            entity: 1,
+            kind: "minecraft:cow",
+            stack: None,
+        };
+        assert!(shiny.entity_interact(HostSide::Server(&mut host), &mut event).is_none());
+        assert!(shiny.entity_interact(HostSide::Client(&mut host), &mut event).is_none());
     }
 }

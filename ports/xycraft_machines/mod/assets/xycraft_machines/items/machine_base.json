@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/machine_base"
+    "model": "xycraft_machines:block/machine_base"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "direction=up,xl=false": {
+      "model": "xycraft_world:block/lamp_lantern_purple_hanging"
+    },
+    "direction=up,xl=true": {
+      "model": "xycraft_world:block/lamp_lantern_purple_hanging"
+    },
+    "direction=down,xl=false": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=down,xl=true": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=north,xl=false": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=north,xl=true": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=south,xl=false": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=south,xl=true": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=west,xl=false": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=west,xl=true": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=east,xl=false": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    },
+    "direction=east,xl=true": {
+      "model": "xycraft_world:block/lamp_lantern_purple"
+    }
+  }
+}

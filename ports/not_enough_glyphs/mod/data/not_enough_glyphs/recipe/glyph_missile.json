@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:firework_rocket",
+    "minecraft:blaze_powder"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_missile",
+    "count": 1
+  }
+}

@@ -3,7 +3,10 @@
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
 
 mod game;
+mod optional_data;
 pub mod rules;
+
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use mod_api::*;
 
@@ -34,11 +37,24 @@ impl BlockPart for MiniPortalPlacement {
 
 /// Native mod entry point for AllTheTweaks.
 #[derive(Default)]
-pub struct Allthetweaks;
+pub struct Allthetweaks {
+    /// `mekanism` was loaded when this mod registered.
+    mekanism: AtomicBool,
+    /// `silentgear` was loaded when this mod registered.
+    silentgear: AtomicBool,
+}
 
 #[mod_api::horizon_mod]
 impl Hooks for Allthetweaks {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.mekanism.store(
+            ctx.mods().get(optional_data::MEKANISM_MOD).is_some(),
+            Ordering::Relaxed,
+        );
+        self.silentgear.store(
+            ctx.mods().get(optional_data::SILENTGEAR_MOD).is_some(),
+            Ordering::Relaxed,
+        );
         // Ensure vanilla Wither effect key is resolved for Wither's Compass.
         let _ = r.effect_key(rules::WITHER_EFFECT_ID);
         // Attach horizontal facing placement behavior matching MiniPortalBlock.
@@ -54,6 +70,13 @@ impl Hooks for Allthetweaks {
         if rules::should_apply_wither_compass(held.as_deref()) {
             let _ = game::apply_wither_compass_effect(host, event.player);
         }
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        event.files.extend(optional_data::files_for(
+            self.mekanism.load(Ordering::Relaxed),
+            self.silentgear.load(Ordering::Relaxed),
+        ));
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -186,6 +209,55 @@ mod tests {
         assert!(rules::should_apply_wither_compass(Some(
             rules::WITHER_COMPASS_ID
         )));
+    }
+
+    #[test]
+    fn data_pack_files_gated_on_mekanism_and_silentgear() {
+        let mod_impl = Allthetweaks::default();
+        let mut host = FakeHost::new();
+
+        // Standalone: nothing is emitted.
+        let mut files = Vec::new();
+        mod_impl.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert!(files.is_empty());
+
+        mod_impl.mekanism.store(true, Ordering::Relaxed);
+        mod_impl.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].0, "recipe/mekanism:atmstarshard/atm_star_shard");
+        let text = std::str::from_utf8(&files[0].1).unwrap();
+        assert!(text.contains("\"mekanism:crushing\""));
+        assert!(text.contains("allthetweaks:atm_star_shard"));
+        assert!(!text.contains("neoforge:"));
+
+        mod_impl.silentgear.store(true, Ordering::Relaxed);
+        files.clear();
+        mod_impl.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert_eq!(files.len(), 2);
+        assert_eq!(files[1].0, "tags/silentgear:item/grader_catalysts/tier5");
+        for (_, bytes) in &files {
+            serde_json_valid(bytes);
+        }
+    }
+
+    /// Cheap structural JSON sanity (no serde dependency): balanced braces, starts/ends as object.
+    fn serde_json_valid(bytes: &[u8]) {
+        let t = std::str::from_utf8(bytes).unwrap().trim();
+        assert!(t.starts_with('{') && t.ends_with('}'));
+        assert_eq!(t.matches('{').count(), t.matches('}').count());
+        assert_eq!(t.matches('[').count(), t.matches(']').count());
+    }
+
+    #[test]
+    fn command_usages_use_typed_placeholders() {
+        for usage in COMMANDS {
+            for tok in usage.split_whitespace().skip(1) {
+                if tok.starts_with('<') {
+                    assert!(tok.ends_with('>') && tok.contains(':'), "bad placeholder {tok}");
+                    assert!(!tok.contains("greedy"));
+                }
+            }
+        }
     }
 
     #[test]

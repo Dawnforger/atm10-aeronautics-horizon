@@ -124,6 +124,50 @@ pub fn nbt_int(nbt: &Compound, key: &str) -> Option<i32> {
     }
 }
 
+/// Read a `String` tag from a compound.
+pub fn nbt_string(nbt: &Compound, key: &str) -> Option<String> {
+    match nbt.get(&key.into()) {
+        Some(Tag::String(v)) => Some(v.to_string_lossy()),
+        _ => None,
+    }
+}
+
+/// Extract `(mob_effect_id, amplifier)` pairs from a `minecraft:potion_contents` compound NBT
+/// (supports both named `potion` IDs and `custom_effects`).
+pub fn extract_potion_effects_from_nbt(contents: &Compound) -> Vec<(String, i32)> {
+    let mut out = Vec::new();
+    if let Some(potion_id) = nbt_string(contents, "potion") {
+        for (eff, amp) in rules::potion_id_to_effects(&potion_id) {
+            out.push(((*eff).to_string(), *amp));
+        }
+    }
+    if let Some(Tag::List(list)) = contents.get(&"custom_effects".into()) {
+        for entry in list {
+            let Tag::Compound(c) = entry else {
+                continue;
+            };
+            if let Some(id) = nbt_string(c, "id") {
+                let amp = nbt_int(c, "amplifier").unwrap_or(0).max(0);
+                out.push((id, amp));
+            }
+        }
+    }
+    out
+}
+
+/// Extract `(mob_effect_id, amplifier)` pairs from a vanilla `minecraft:potion` item stack's
+/// `minecraft:potion_contents` component.
+pub fn extract_potion_effects(stack: &ItemStack) -> Vec<(String, i32)> {
+    let Some(comps) = stack.components() else {
+        return Vec::new();
+    };
+    let Some(Tag::Compound(contents)) = comps.as_nbt().get(&"minecraft:potion_contents".into())
+    else {
+        return Vec::new();
+    };
+    extract_potion_effects_from_nbt(contents)
+}
+
 /// Read a `MechanicalConduitState` out of a block entity's `Compound` NBT.
 pub fn read_conduit_state(nbt: &Compound) -> MechanicalConduitState {
     let mut state = MechanicalConduitState::default();

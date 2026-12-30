@@ -46,14 +46,6 @@ pub fn item_name(host: &dyn Host, item: ItemKey) -> &'static str {
     names(host).items.get(&item).copied().unwrap_or("")
 }
 
-/// Resolve an `ItemKey` without a `Host` (for `MenuPart::menu_slot_rules`), once cached.
-pub fn known_item(item: ItemKey) -> &'static str {
-    NAMES
-        .get()
-        .and_then(|n| n.items.get(&item).copied())
-        .unwrap_or("")
-}
-
 /// Item id of a stack.
 pub fn stack_id(host: &dyn Host, stack: &ItemStack) -> &'static str {
     item_name(host, stack.item())
@@ -137,14 +129,33 @@ pub fn is_fertilizer(host: &dyn Host, stack: &ItemStack) -> bool {
     rules::is_known_fertilizer(id) || item_in_tag(host, stack.item(), "mysticalautomation:fertilizers")
 }
 
-/// Read an integer tag from a compound.
-pub fn nbt_int(nbt: &Compound, key: &str) -> i32 {
+/// Read an integer tag from a compound, returning `default` if absent.
+pub fn nbt_int_or(nbt: &Compound, key: &str, default: i32) -> i32 {
     match nbt.get(&key.into()) {
         Some(Tag::Int(v)) => *v,
         Some(Tag::Short(v)) => i32::from(*v),
         Some(Tag::Byte(v)) => i32::from(*v),
-        _ => 0,
+        _ => default,
     }
+}
+
+/// Read an integer tag from a compound (`0` if absent).
+pub fn nbt_int(nbt: &Compound, key: &str) -> i32 {
+    nbt_int_or(nbt, key, 0)
+}
+
+/// Read stored FE matching upstream `"Energy"` (with legacy fallback to `"energy"`).
+pub fn read_energy_nbt(nbt: &Compound) -> i32 {
+    if nbt.get(&"Energy".into()).is_some() {
+        nbt_int(nbt, "Energy")
+    } else {
+        nbt_int(nbt, "energy")
+    }
+}
+
+/// Write stored FE using upstream `"Energy"` NBT key.
+pub fn write_energy_nbt(nbt: &mut Compound, value: i32) {
+    set_nbt_int(nbt, "Energy", value);
 }
 
 /// Read a boolean tag from a compound.
@@ -266,5 +277,25 @@ pub fn shrink_slot(items: &mut [Option<ItemStack>], slot: usize, amount: u32) {
         *entry = None;
     } else {
         let _ = stack.set_count(stack.count() - amount);
+    }
+}
+
+/// Shrink `slot` by 1 and replace it with `remainder` if the slot becomes empty
+/// (preserves crafting container items such as empty buckets).
+pub fn shrink_slot_with_remainder(
+    items: &mut [Option<ItemStack>],
+    slot: usize,
+    remainder: Option<ItemStack>,
+) {
+    let Some(entry) = items.get_mut(slot) else {
+        return;
+    };
+    let Some(stack) = entry else {
+        return;
+    };
+    if stack.count() <= 1 {
+        *entry = remainder;
+    } else {
+        let _ = stack.set_count(stack.count() - 1);
     }
 }

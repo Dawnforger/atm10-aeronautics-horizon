@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/altar_of_void"
+    "model": "cataclysm:block/altar_of_void"
   }
 }

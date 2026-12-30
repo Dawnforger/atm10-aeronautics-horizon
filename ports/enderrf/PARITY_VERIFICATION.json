@@ -1,0 +1,16 @@
+{
+  "port_id": "enderrf",
+  "verdict": "APPROVED",
+  "parity_pct": 85,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom CodeChickenLib/OBJ dynamic renderers (animated dial angle, live colored wool pads, energy/chemical level fill) replaced with static 12-element MC 26.4.1 tank models derived from authentic upstream MIT texture crops.",
+    "Mekanism Capabilities.CHEMICAL absent in Horizon 0342a42; Ender Flask exposes clean-room enderrf:chemical capability, and ender_flask.json recipe skipped due to missing c:ingots/osmium tag.",
+    "No world SavedData hook for cross-restart global frequency buffers (encode_text/decode_text codec ready in rules.rs); per-block state persists in block-entity NBT.",
+    "enderstorage:create_recipe normalized to minecraft:crafting_shaped with #minecraft:wool for ender_battery."
+  ],
+  "notes": "Verified dist/enderrf.hmod (68,468 B, 40 entries, MIT NOTICE preserved), texture_audit 100% ok=True, 2/2 MC 26.4.1 self-drop loot tables, 1/1 clean recipe, zero foreign namespaces, wave_verify.py 42/42 (5.51s, 0 log errors; all battery/flask/at commands verified live), and explicit visual_block_check.py --blocks enderrf:ender_battery enderrf:ender_flask PASS (2/2 crisp 12-element tanks with red/green rods, orange/green cores, white wool pads, 0 texture warnings). Adjusted parity 88%->85% for missing SavedData, dynamic OBJ animations, and ender_flask recipe."
+}

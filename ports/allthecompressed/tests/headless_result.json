@@ -1,6 +1,6 @@
 {
   "mod_id": "allthecompressed",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-da3f1d9c2c37/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":15,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,50 +23,165 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Block of Coal 5x] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 3, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 4, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"allthecompressed:cobblestone_9x: tier 9x (387,420,489 base blocks)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "8:assert_message",
+      "step": "8:command",
       "ok": true,
-      "detail": "needle='387,420,489' matched=True seen=['Changed the block at 2, 69, 2', 'Changed the block at 1, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "9:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Cobblestone 1x] from loot table allthecompressed:blocks/cobblestone_1x\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Cobblestone 1x' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Log 1x] from loot table allthecompressed:blocks/oak_log_1x\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Oak Log 1x' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Sand 1x] from loot table allthecompressed:blocks/sand_1x\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Sand 1x' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Flint Block] from loot table allthecompressed:blocks/flint_block\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Flint Block' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Allthemodium Block 1x] from loot table allthecompressed:blocks/allthemodium_block_1x\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Allthemodium Block 1x' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Blue Xychorium Gem Storage 3x] from loot table allthecompressed:blocks/xychorium_storage_blue_3x\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Blue Xychorium Gem Storage 3x' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Ancient Log 2x] from loot table allthecompressed:blocks/ancient_log_0_2x\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Ancient Log 2x' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"allthecompressed:cobblestone_9x: tier 9x (387,420,489 base blocks)\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='387,420,489' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
       "detail": "{\"chat\":[\"allthecompressed:blaze_rod_block_5x: tier 5x (59,049 base blocks), burn time 1,417,176,000 ticks, next: allthecompressed:blaze_rod_block_6x\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "29:assert_message",
       "ok": true,
-      "detail": "needle='1,417,176,000' matched=True seen=['Changed the block at 2, 69, 2', 'Changed the block at 1, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [Blaze Rod Block 1x] to Player93151', 'Gave 1 [Cobblestone 9x] to Player93151']"
+      "detail": "needle='1,417,176,000' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151', 'Gave 1 [Blaze Rod Block 1x] to Player93151']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"allthecompressed:flint_block: base block (1x storage), next: allthecompressed:flint_block_1x\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='base block' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Block of Coal 5x] to Player93151']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"allthecompressed:coal_block_3x: tier 3x (729 base blocks), burn time 11,664,000 ticks, next: allthecompressed:coal_block_4x\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='11,664,000' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 6.76
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/3a4c829cb857396c\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4839 images in 4648 places (191 repeats share one)\nHorizon: block sprites: 1446 layers at 64 px (largest 64 px, budget 256 MiB)\nHorizon: item definition camol:camo_item not loaded: unknown data component type\nHorizon: item definition camol:solid_camo_item not loaded: unknown data component type\nload core tables: 2.60s\nload pack tables: 2.71s\nload items: 2.96s\nHorizon: resources loaded in 3.1s; 39635 block states, 3483 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-allthecompressed-454952-25613.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=a7f1c1 features=af844b packs=8cc351 resources=64313e defaults=da5553 recipes=04b1a6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 702.169396ms\nHorizon: live features ready in 770.576678ms\nHorizon: network recipes key: mods=f4122a features=a05a27 packs=8be112 resources=4e7f56 defaults=b250f8 recipes=02abcb\nHorizon: the network recipes are built (5253 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.42
 }

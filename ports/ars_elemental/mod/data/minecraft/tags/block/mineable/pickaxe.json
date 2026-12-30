@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "ars_elemental:advanced_prism",
+    "ars_elemental:arc_prism",
+    "ars_elemental:homing_prism",
+    "ars_elemental:air_relay",
+    "ars_elemental:earth_relay",
+    "ars_elemental:fire_relay",
+    "ars_elemental:water_relay",
+    "ars_elemental:air_turret",
+    "ars_elemental:earth_turret",
+    "ars_elemental:fire_turret",
+    "ars_elemental:manipulation_turret",
+    "ars_elemental:water_turret",
+    "ars_elemental:air_upstream",
+    "ars_elemental:magma_upstream",
+    "ars_elemental:water_upstream",
+    "ars_elemental:everfull_urn",
+    "ars_elemental:mermaid_rock",
+    "ars_elemental:spell_mirror"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "port_id": "ftbchunks",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No client minimap, large world-map screen, region tile renderer, or entity/waypoint map icon GUI (upstream uses 54 GUI classes + 28 map classes + 31 ARR textures; ARR_USE_JAR forbids bundling upstream assets).",
+    "No FTB Teams / FTB Library dependency: uses built-in per-player team records with /ftbchunks ally add|remove, /ftbchunks team info, and /ftbchunks team property <key> <value> instead of FTB Teams GUI/sync.",
+    "No client<->server custom networking packets for map tile syncing, long-range player tracking, or map teleportation (LongRangePlayerTracker / SyncTX / SyncRX / TeleportFromMapPacket).",
+    "No game stage integration (require_game_stage / ftbchunks_mapping) or FTB Backups 3 integration.",
+    "No dynamic data-pack tag loading for foreign optional mod tags (e.g. gravestone, waystones, create:table_cloths, corpse); clean-room vanilla defaults from FTB Chunks 2101.1.22 are built into rules.rs.",
+    "FarmlandTrampleEvent (LoopContext), VehicleDamageEvent (no entity/pos/player), and LivingIncomingDamageEvent (LevelRandomHost lacks dimension) do not expose enough context in Horizon SDK 0342a42 for dimension-qualified claim checks (projectile PvP and farmland/vehicle trampling/damage remain unprotected).",
+    "WorldConfig defaults match upstream bytecode (protect_unknown_explosions=true, max_idle_days_before_unclaim=0.0, max_idle_days_before_unforce=0.0) but are not yet loaded from a ftbchunks-world config file.",
+    "Horizon SDK 0342a42 FakeHost leaves Host::data_files, Host::dimension, Backend::entity_position, Backend::dimension_key_id, and BackendMut::player_tell unimplemented; unit tests use clean #[cfg(test)] shims and an in-memory ConfigFiles persistence test."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #665 idempotent waypoint spec fix: 33/33 headless steps pass (log_errors=[]), covering claim/info (Force-loaded: No -> Yes)/load/team info/team properties (allow_explosions, block_edit_mode)/waypoint add+list+remove (persistent world already removed #1 on run 1, returned 'Waypoint #1 not found' on run 2)/unload/unclaim/Wilderness/claim 16 (6 chunks)/unclaim_all. 22/22 logic + 7/7 FakeHost SDK tests, bytecode-aligned WorldConfig defaults, cross-claim piston/mob-griefing/PvP rules, force-load ticket releases. texture_audit ok=True (0 declared blocks, 0 assets, 0 data, arr=0); visual check n/a (0 declared blocks). Honest parity 74% reflects missing client GUI/minimap/world-map, FTB Teams sync, custom map packets, game stages/backups, and Horizon 0342a42 event context gaps."
+}

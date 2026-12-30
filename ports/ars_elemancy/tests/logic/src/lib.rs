@@ -42,6 +42,31 @@ mod tests {
         assert_eq!(ArmorTier::Medium.knockback_resistance(true), 0.05);
         assert_eq!(ArmorTier::Heavy.knockback_resistance(false), 0.05);
         assert_eq!(ArmorTier::Heavy.knockback_resistance(true), 0.10);
+        // Upstream AAMaterials.java explicitly sets heavy_elemancer KB res to 0.05f.
+        assert_eq!(
+            ArmorTier::Heavy.knockback_resistance_for(ElemancySchool::Elemancer),
+            0.05
+        );
+        assert_eq!(
+            ArmorTier::Heavy.knockback_resistance_for(ElemancySchool::Lava),
+            0.10
+        );
+        assert_eq!(
+            ArmorTier::Heavy.knockback_resistance_for(ElemancySchool::Tempest),
+            0.05
+        );
+        assert_eq!(
+            ArmorTier::Medium.knockback_resistance_for(ElemancySchool::Elemancer),
+            0.05
+        );
+        assert_eq!(
+            ElemancySchool::Elemancer.equip_sound(),
+            "minecraft:block.amethyst_block.resonate"
+        );
+        assert_eq!(
+            ElemancySchool::Tempest.equip_sound(),
+            "minecraft:entity.lightning_bolt.thunder"
+        );
 
         assert_eq!(ArmorTier::Light.toughness(), 1.0);
         assert_eq!(ArmorTier::Medium.toughness(), 2.0);
@@ -173,6 +198,47 @@ mod tests {
         assert!((quad.attack_knockback - 1.2).abs() < 1e-6);
         assert!((quad.knockback_resistance - 0.3).abs() < 1e-6);
         assert!((quad.swim_speed - 0.5).abs() < 1e-6);
+
+        let wet_tempest = bangle_modifiers_with_env(ElemancySchool::Tempest, 0.8, true);
+        assert!((wet_tempest.movement_speed - 0.095).abs() < 1e-6);
+        assert!((wet_tempest.swim_speed - 0.5).abs() < 1e-6);
+
+        let quad_hot_wet = bangle_modifiers_with_env(ElemancySchool::Elemancer, 2.0, true);
+        assert!((quad_hot_wet.movement_speed - 0.13).abs() < 1e-6);
+    }
+
+    #[test]
+    fn damage_edge_cases_and_quad_focus_combined_env() {
+        let cfg = Config::default();
+        let full_def = ElementalStats { defense: [100.0; 4], power: [0.0; 4] };
+        assert_eq!(mitigate_elemental_damage(0.0, BaseElement::Fire, full_def), 0.0);
+        assert_eq!(mitigate_elemental_damage(-5.0, BaseElement::Fire, full_def), 0.0);
+        assert_eq!(mitigate_elemental_damage(f32::NAN, BaseElement::Fire, full_def), 0.0);
+        assert!(mitigate_elemental_damage(f32::INFINITY, BaseElement::Fire, full_def).is_infinite());
+        assert_eq!(classify_damage_type("ars_nouveau:spell_frost"), Some(BaseElement::Water));
+        assert_eq!(classify_damage_type("sauce:shock_burst"), Some(BaseElement::Air));
+        assert_eq!(classify_damage_type("ars_elemancy:crush_stone"), Some(BaseElement::Earth));
+        assert_eq!(classify_damage_type("ars_elemancy:flame_wave"), Some(BaseElement::Fire));
+
+        let shocked = EnvironmentalState { is_shocked: true, ..Default::default() };
+        assert_eq!(
+            focus_environmental_effects(ElemancySchool::Cinder, shocked, &cfg),
+            vec![
+                EnvEffect::ManaRegen { duration_ticks: 60, amplifier: 1 },
+                EnvEffect::SpellDamage { duration_ticks: 60, amplifier: 1 },
+            ]
+        );
+
+        let extreme = EnvironmentalState {
+            on_fire: true,
+            in_water_or_rain: true,
+            is_swimming: true,
+            is_shocked: true,
+            pos_y: -10.0,
+            ..Default::default()
+        };
+        let fx = focus_environmental_effects(ElemancySchool::Elemancer, extreme, &cfg);
+        assert_eq!(fx.len(), 6);
     }
 
     #[test]

@@ -1,6 +1,6 @@
 {
   "mod_id": "treetap",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-c235f0f68e63/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -69,9 +69,69 @@
       "step": "11:assert_message",
       "ok": true,
       "detail": "needle='treetap:sap_collector' matched=True seen=['Changed the block at 0, 100, -1', 'Changed the block at 0, 100, 0', 'Gave 1 [Tree Tap] to Player93151', 'Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 99, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"treetap:wooden_sap_collector: idle (no recipe)\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='treetap:wooden_sap_collector' matched=True seen=['Changed the block at 0, 100, -1', 'Changed the block at 0, 100, 0', 'Gave 1 [Tree Tap] to Player93151', 'Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 99, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"treetap:ceramic_sap_collector: idle (no recipe)\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='treetap:ceramic_sap_collector' matched=True seen=['Changed the block at 0, 100, -1', 'Changed the block at 0, 100, 0', 'Gave 1 [Tree Tap] to Player93151', 'Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Tree Tap] from loot table treetap:blocks/tap\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Bucket] from loot table treetap:blocks/sap_collector\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.63s\nload items: 0.80s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-treetap-1239044-19381.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 380.474533ms\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 448.302613ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.97
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/09a629de79ad7159\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4756 images in 4561 places (195 repeats share one)\nHorizon: block sprites: 1333 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.61s\nload items: 0.77s\nHorizon: resources loaded in 0.8s; 37860 block states, 1688 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-treetap-211313-798.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=73bc91 features=a55522 packs=5eab58 resources=0c1f71 defaults=65f8c1 recipes=7114dc\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 363.381623ms\nHorizon: live features ready in 422.383635ms\nHorizon: network recipes key: mods=3fde18 features=4b2888 packs=c6ad2d resources=3fe6af defaults=a51894 recipes=429406\nHorizon: the network recipes are built (19 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.31
 }

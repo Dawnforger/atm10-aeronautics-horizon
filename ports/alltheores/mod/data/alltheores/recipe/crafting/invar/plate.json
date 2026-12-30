@@ -7,12 +7,8 @@
     "a  "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/invar"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/invar",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:invar_plate",

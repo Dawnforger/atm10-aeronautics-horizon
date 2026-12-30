@@ -54,10 +54,28 @@ pub const SHRINK_AGE_RATIO: f32 = 0.7;
 pub const SHRINK_FACTOR: f32 = 0.9;
 /// Rain turbulence application probability per tick (`0.1f`).
 pub const RAIN_TURBULENCE_CHANCE: f32 = 0.1;
-/// Rain horizontal turbulence multiplier (`1.05`).
-pub const RAIN_TURBULENCE_XZ: f64 = 1.05;
+/// Rain horizontal X turbulence multiplier (`1.05d`).
+pub const RAIN_TURBULENCE_X: f64 = 1.05;
+/// Rain horizontal Z turbulence multiplier (`1.05f` cast to f64, matching upstream bytecode).
+pub const RAIN_TURBULENCE_Z: f64 = 1.049_999_952_316_284_2;
 /// Rain vertical turbulence multiplier (`0.95f` cast to f64).
 pub const RAIN_TURBULENCE_Y: f64 = 0.949_999_988_079_071;
+/// Base ambient rain sound volume (vanilla `WeatherEffectRenderer.tickRain`).
+pub const RAIN_SOUND_VOLUME: f32 = 0.2;
+/// Muffled rain sound volume when under a roof/cover (`minecraft:weather.rain.above`).
+pub const RAIN_ABOVE_SOUND_VOLUME: f32 = 0.1;
+/// Ambient rain sound pitch when exposed to sky.
+pub const RAIN_SOUND_PITCH: f32 = 1.0;
+/// Muffled rain sound pitch when under a roof/cover.
+pub const RAIN_ABOVE_SOUND_PITCH: f32 = 0.5;
+/// Sound event id for exposed ambient rain.
+pub const RAIN_SOUND_EVENT: &str = "minecraft:weather.rain";
+/// Sound event id for muffled rain heard from under cover.
+pub const RAIN_ABOVE_SOUND_EVENT: &str = "minecraft:weather.rain.above";
+/// Horizontal search radius for ambient rain sound emission.
+pub const RAIN_SOUND_RANGE: i32 = 10;
+/// Unit-box tolerance used when matching `isCollisionShapeFullBlock`.
+const FULL_BLOCK_EPS: f64 = 1e-6;
 /// Base quad size conversion from config scale (`scale * 0.1`).
 pub const BASE_QUAD_SIZE: f32 = 0.1;
 /// Vertical offset added to rain collision splashes (`0.25`).
@@ -711,8 +729,8 @@ pub fn step_rain_particle(
     }
 
     if cfg.rain_random && rng.next_f32() < RAIN_TURBULENCE_CHANCE {
-        p.vel[0] *= RAIN_TURBULENCE_XZ;
-        p.vel[2] *= RAIN_TURBULENCE_XZ;
+        p.vel[0] *= RAIN_TURBULENCE_X;
+        p.vel[2] *= RAIN_TURBULENCE_Z;
         p.vel[1] *= RAIN_TURBULENCE_Y;
     }
 
@@ -820,6 +838,97 @@ pub fn format_status(cfg: &WeatherConfig, is_fools: bool) -> String {
         cfg.snow_outer_range,
         is_fools,
     )
+}
+
+/// Returns `true` if any collision box in `boxes` covers the entire unit cube at `pos`.
+pub fn is_full_unit_collision_box(pos: [i32; 3], boxes: &[[f64; 6]]) -> bool {
+    let min_x = pos[0] as f64;
+    let min_y = pos[1] as f64;
+    let min_z = pos[2] as f64;
+    let max_x = min_x + 1.0;
+    let max_y = min_y + 1.0;
+    let max_z = min_z + 1.0;
+    boxes.iter().any(|b| {
+        b[0] <= min_x + FULL_BLOCK_EPS
+            && b[1] <= min_y + FULL_BLOCK_EPS
+            && b[2] <= min_z + FULL_BLOCK_EPS
+            && b[3] >= max_x - FULL_BLOCK_EPS
+            && b[4] >= max_y - FULL_BLOCK_EPS
+            && b[5] >= max_z - FULL_BLOCK_EPS
+    })
+}
+
+/// Vanilla-style ambient rain sound timer state (restores audio when `tick_weather_effects` cancels).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct RainSoundTimer {
+    pub elapsed: i32,
+}
+
+impl RainSoundTimer {
+    /// Reset timer when weather stops or is disabled.
+    pub fn reset(&mut self) {
+        self.elapsed = 0;
+    }
+
+    /// Advance the timer by one tick and return `true` when an ambient rain sound should play.
+    ///
+    /// Mirrors vanilla's `rainSoundTime++ > random.nextInt(3)` cadence, scaled softly by `rain_level`
+    /// (`rain_level <= MIN_RAIN_LEVEL` resets the timer and returns `false`).
+    pub fn should_play(&mut self, rain_level: f32, rng: &mut Xorshift64) -> bool {
+        if rain_level <= MIN_RAIN_LEVEL {
+            self.elapsed = 0;
+            return false;
+        }
+        let threshold = rng.next_int(3);
+        let next = self.elapsed.saturating_add(1);
+        if next > threshold {
+            self.elapsed = 0;
+            true
+        } else {
+            self.elapsed = next;
+            false
+        }
+    }
+}
+
+/// Resolved ambient rain sound parameters for a sampled surface position.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct RainSoundSpec {
+    pub event: &'static str,
+    pub position: [f64; 3],
+    pub volume: f32,
+    pub pitch: f32,
+}
+
+/// Pick the vanilla ambient rain sound (`weather.rain` or muffled `weather.rain.above`).
+pub fn select_rain_sound(
+    camera_y: i32,
+    sample_x: i32,
+    surface_y: i32,
+    sample_z: i32,
+    rain_level: f32,
+    can_see_sky_at_camera: bool,
+) -> Option<RainSoundSpec> {
+    if rain_level <= MIN_RAIN_LEVEL {
+        return None;
+    }
+    let scale = rain_level.clamp(0.0, 1.0);
+    let muffled = surface_y > camera_y + 1 && !can_see_sky_at_camera;
+    if muffled {
+        Some(RainSoundSpec {
+            event: RAIN_ABOVE_SOUND_EVENT,
+            position: [sample_x as f64 + 0.5, surface_y as f64 + 0.5, sample_z as f64 + 0.5],
+            volume: RAIN_ABOVE_SOUND_VOLUME * scale,
+            pitch: RAIN_ABOVE_SOUND_PITCH,
+        })
+    } else {
+        Some(RainSoundSpec {
+            event: RAIN_SOUND_EVENT,
+            position: [sample_x as f64 + 0.5, surface_y as f64 + 0.5, sample_z as f64 + 0.5],
+            volume: RAIN_SOUND_VOLUME * scale,
+            pitch: RAIN_SOUND_PITCH,
+        })
+    }
 }
 
 /// Format all 17 keys and values for `/simpleweather list`.

@@ -947,6 +947,69 @@ impl CriterionGrid {
     }
 }
 
+/// Computed pagination slice for advancement tabs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TabPagination {
+    pub page: usize,
+    pub max_page: usize,
+    pub per_page: usize,
+    pub start: usize,
+    pub end: usize,
+}
+
+/// Compute active tab page and visible tab index range `[start..end]`,
+/// matching `BetterAdvancementsScreen`'s `tabPage` / `maxPages` logic.
+pub fn compute_tab_pages(
+    total_tabs: usize,
+    window_w: i32,
+    window_h: i32,
+    only_use_above: bool,
+    requested_page: usize,
+) -> TabPagination {
+    let per_page = TabType::max_tabs(window_w, window_h, only_use_above).max(1) as usize;
+    if total_tabs == 0 {
+        return TabPagination {
+            page: 0,
+            max_page: 0,
+            per_page,
+            start: 0,
+            end: 0,
+        };
+    }
+    let max_page = (total_tabs - 1) / per_page;
+    let page = requested_page.min(max_page);
+    let start = page * per_page;
+    let end = (start + per_page).min(total_tabs);
+    TabPagination {
+        page,
+        max_page,
+        per_page,
+        start,
+        end,
+    }
+}
+
+/// Direct line thickness matching `BetterAdvancementWidget.drawConnection`'s `tableswitch(screenScale)`.
+pub const fn direct_line_thickness(screen_scale: i32, is_border: bool) -> f32 {
+    match screen_scale {
+        1 => {
+            if is_border { 1.5 } else { 0.5 }
+        }
+        2 => {
+            if is_border { 2.25 } else { 0.75 }
+        }
+        3 => {
+            if is_border { 2.0 } else { 0.666_666_7 }
+        }
+        4 => {
+            if is_border { 2.125 } else { 0.625 }
+        }
+        _ => {
+            if is_border { 3.0 } else { 1.0 }
+        }
+    }
+}
+
 /// Screen layout and zoom/scroll state matching `BetterAdvancementsScreen.java` & `BetterAdvancementTab.java`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ScreenLayout {
@@ -963,15 +1026,22 @@ pub struct ScreenLayout {
 
 impl ScreenLayout {
     /// Compute window geometry for a viewport size, UI scaling percentage (1..=100), and zoom.
+    ///
+    /// Matches upstream `BetterAdvancementsScreen.render`:
+    /// `internalWidth = width * uiScaling / 100`, centered in the viewport with
+    /// `SIDE = 30`, `TOP = 40`, and `BOTTOM = 30` margins so side tabs remain on-screen.
     pub fn compute(screen_width: i32, screen_height: i32, ui_scaling: i32, zoom: f32) -> Self {
         let scale = ui_scaling.clamp(1, 100);
         let internal_width = (screen_width * scale / 100).max(WINDOW_WIDTH / 2);
         let internal_height = (screen_height * scale / 100).max(WINDOW_HEIGHT / 2);
 
-        let window_w = (internal_width - PADDING * 2).max(160);
-        let window_h = (internal_height - TOP - BOTTOM).max(100);
-        let window_x = (internal_width - window_w) / 2;
-        let window_y = TOP.min((internal_height - window_h) / 2).max(0);
+        let offset_x = (screen_width - internal_width) / 2;
+        let offset_y = (screen_height - internal_height) / 2;
+
+        let window_w = (internal_width - SIDE * 2).max(64);
+        let window_h = (internal_height - TOP - BOTTOM).max(56);
+        let window_x = offset_x + SIDE;
+        let window_y = offset_y + TOP;
 
         Self {
             screen_width,
@@ -1180,6 +1250,13 @@ impl ProgressSnapshot {
         self.entries.values().filter(|e| e.done).count()
     }
 
+    pub fn recipe_count(&self) -> usize {
+        self.entries
+            .values()
+            .filter(|e| e.id.contains(":recipes/"))
+            .count()
+    }
+
     pub fn in_progress_count(&self) -> usize {
         self.entries
             .values()
@@ -1192,6 +1269,26 @@ impl ProgressSnapshot {
             .values()
             .map(|e| e.obtained_criteria.len())
             .sum()
+    }
+
+    /// Merge a parsed save-JSON snapshot without discarding live `unobtained_criteria`.
+    pub fn merge_json_snapshot(&mut self, parsed: ProgressSnapshot) {
+        for (id, entry) in parsed.entries {
+            match self.entries.get_mut(&id) {
+                Some(existing) => {
+                    existing.done |= entry.done;
+                    for c in entry.obtained_criteria {
+                        if !existing.obtained_criteria.contains(&c) {
+                            existing.obtained_criteria.push(c.clone());
+                        }
+                        existing.unobtained_criteria.retain(|u| u != &c);
+                    }
+                }
+                None => {
+                    self.entries.insert(id, entry);
+                }
+            }
+        }
     }
 
     /// Filter entries by optional substring match on id (excluding recipe unlocks by default).
@@ -1222,28 +1319,52 @@ impl ProgressSnapshot {
 }
 
 /// Format a player progress summary honoring `CriteriaDetail`.
+///
+/// Recipe unlock advancements (`:recipes/`) are hidden by default unless `filter` mentions `"recipe"`.
 pub fn format_progress_report(
     snapshot: &ProgressSnapshot,
     detail: CriteriaDetail,
     filter: Option<&str>,
 ) -> Vec<String> {
-    let entries = snapshot.filtered(filter, false);
+    let include_recipes = filter.is_some_and(|f| f.to_ascii_lowercase().contains("recipe"));
+    let entries = snapshot.filtered(filter, include_recipes);
+    let hidden_recipes = if include_recipes {
+        0
+    } else {
+        snapshot.recipe_count()
+    };
     if entries.is_empty() {
-        return vec![format!(
-            "[Better Advancements] 0 matching advancements (completed={}, in_progress={}, detail={})",
-            snapshot.completed_count(),
-            snapshot.in_progress_count(),
-            detail.as_str()
-        )];
+        return if hidden_recipes > 0 {
+            vec![format!(
+                "[Better Advancements] 0 matching advancements (completed={}, in_progress={}, recipes_hidden={}, detail={})",
+                snapshot.completed_count(),
+                snapshot.in_progress_count(),
+                hidden_recipes,
+                detail.as_str()
+            )]
+        } else {
+            vec![format!(
+                "[Better Advancements] 0 matching advancements (completed={}, in_progress={}, detail={})",
+                snapshot.completed_count(),
+                snapshot.in_progress_count(),
+                detail.as_str()
+            )]
+        };
     }
 
     let mut lines = Vec::new();
+    let recipe_note = if hidden_recipes > 0 {
+        format!(", recipes_hidden={hidden_recipes}")
+    } else {
+        String::new()
+    };
     lines.push(format!(
-        "[Better Advancements] {} matched (completed={}, in_progress={}, criteria_obtained={}, detail={})",
+        "[Better Advancements] {} matched (completed={}, in_progress={}, criteria_obtained={}{}, detail={})",
         entries.len(),
         snapshot.completed_count(),
         snapshot.in_progress_count(),
         snapshot.total_criteria_obtained(),
+        recipe_note,
         detail.as_str()
     ));
 

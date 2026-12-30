@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:navigation_table"
+    },
+    "title": {
+      "translate": "advancement.simulated.thataway"
+    },
+    "description": {
+      "translate": "advancement.simulated.thataway.desc"
+    }
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "simulated:navigation_table"
+        }
+      }
+    }
+  },
+  "parent": "simulated:no_pressure",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

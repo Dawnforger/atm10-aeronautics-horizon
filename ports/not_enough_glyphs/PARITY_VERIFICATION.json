@@ -1,0 +1,20 @@
+{
+  "port_id": "not_enough_glyphs",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Ars Nouveau parent spell runtime (SpellResolver/SpellContext), so glyphs cannot be chained inside an Ars Nouveau spell book directly; all 45 glyphs and 13 threads are represented as Horizon items with exact upstream rule formulas and /neg inspection/simulation commands.",
+    "Upstream recipe serializers (ars_nouveau:glyph, ars_nouveau:enchanting_apparatus, ars_nouveau:dye) are unregistered in Horizon; replaced with 58 vanilla-compatible crafting recipes under not_enough_glyphs: (all craftable items except disabled-by-default glyph_momentum).",
+    "GeckoLib animated 3D SpellBinderModel/BinderThreadsLayer and 25-slot SpellBinderScreen container GUI replaced with generated 2D spell_binder model, right-click slot cycling, and /neg binder commands.",
+    "Custom networking packets (OpenSpellBinderPacket, PacketSetBinderSlot) and parent-mod Mixins (ScribesBlockMixin, SummoningFocusMixin) target Ars Nouveau Java internals and are not applicable without that mod.",
+    "stuffed mob effect omits ars_nouveau:whirlisprig (+0.05) attribute because that attribute is owned by Ars Nouveau; minecraft:scale (+0.025) is applied accurately.",
+    "stuffed food-explosion (<25% HP on crush) and HeroicsContingency HP-fraction gating are modeled in rules.rs but cannot inspect live entity HP/explode in LivingDamagePreEvent under Horizon SDK 0342a42.",
+    "BlinkContingency has no teleport hook in Horizon SDK 0342a42, and homing/arc projectile steering and chaining block edits are modeled in pure-Rust rules.rs.",
+    "Some upstream glyph models reference textures inside Ars Nouveau's external jar rather than the NEG jar; build_content.py falls back to bundled NEG base glyph textures and re-indexes layers from layer0."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 0 declared blocks, 59 items, 3 mob effects, 2 entities, 58 recipes). Verified dist/not_enough_glyphs.hmod (185,234 B, 324 entries, SHA-256 74a40754..., texture_audit 100% ok=True, STATIC_OK #439). Live wave_verify.py passed 36/36 steps in 10.45s with 0 log_errors. Visual check n/a (0 declared blocks)."
+}

@@ -11,7 +11,7 @@
           "name": "extendedae:ingredient_buffer"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "extendedae:blocks/ingredient_buffer"

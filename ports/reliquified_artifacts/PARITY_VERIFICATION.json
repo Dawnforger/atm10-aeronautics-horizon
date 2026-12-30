@@ -1,0 +1,18 @@
+{
+  "port_id": "reliquified_artifacts",
+  "verdict": "APPROVED",
+  "parity_pct": 52,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Parent mod artifacts is not yet ported in this workspace: 48 artifacts:* items and artifacts:mimic entity are absent (Mimi-Dust falls back honestly to minecraft:evoker and reports rolled loot on defeat).",
+    "Curios wearable slot API and Relics leveling GUI/XP/stat-roll screens are unavailable in Horizon 0342a42.",
+    "Mixin-injected vanilla behaviors (AbstractFurnaceBlockEntityMixin, CampfireBlockEntityMixin, CreeperMixin, VillagerMixin, AbstractVillagerMixin, RollLootTableModifierMixin, ModItemsMixin, client render mixins) are not ported.",
+    "Custom entities (SparkEntity, WhoopeeCloudEntity) and client movement packets (double jump, bunny jump, flamingo swim, power jump, umbrella bounce, steadfast spikes) are not yet wired into live hooks.",
+    "Foreign-namespace data (data/artifacts/*, data/curios/*, data/reliquified_artifacts/curios/*) is intentionally omitted to avoid namespace collisions with parent/sibling ports.",
+    "ARR_USE_JAR policy: upstream textures/models/sounds/lang files are never copied; mimi_dust uses a clean-room procedural 16x16 PNG, clean-room lang, and atlas entry."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 1 item reliquified_artifacts:mimi_dust). Verified dist/reliquified_artifacts.hmod (36,664 B, 18 entries, SHA-256 6529505d..., texture_audit 100% ok=True, STATIC_OK #396). Live wave_verify.py passed 25/25 steps in 3.88s with 0 log_errors. Visual check n/a (0 declared blocks)."
+}

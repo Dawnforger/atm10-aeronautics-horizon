@@ -843,7 +843,7 @@ impl NodeSettings {
             NodeType::Output => Self::Output(IoSettings::default()),
             NodeType::If => Self::If {
                 condition: String::new(),
-                rows: Vec::new(),
+                rows: vec![ConditionRow::default_redstone()],
                 join_or: false,
                 use_text: false,
             },
@@ -1228,11 +1228,13 @@ pub mod connect_error {
     pub const CYCLE: &str = "error.retrofactorymanager.cycle";
 }
 
-/// Full visual blueprint graph. Uses `BTreeMap` for deterministic iteration order.
+/// Full visual blueprint graph. Stores nodes in insertion order (matching upstream `LinkedHashMap`)
+/// using a `BTreeMap` + `Vec` so iteration order is strictly deterministic.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct BlueprintGraph {
     pub name: String,
     nodes: BTreeMap<String, BlueprintNode>,
+    order: Vec<String>,
     edges: Vec<BlueprintEdge>,
     next_id: u64,
 }
@@ -1242,6 +1244,7 @@ impl BlueprintGraph {
         Self {
             name: name.into(),
             nodes: BTreeMap::new(),
+            order: Vec::new(),
             edges: Vec::new(),
             next_id: 1,
         }
@@ -1265,12 +1268,20 @@ impl BlueprintGraph {
     ) -> Self {
         let mut g = Self::new(name);
         for node in nodes {
-            g.nodes.insert(node.id.clone(), node);
+            g.add_node(node);
         }
-        // Only retain edges whose endpoints exist in the node map (mirrors upstream).
+        // Only retain edges whose endpoints exist and define the referenced pins (mirrors upstream).
         g.edges = edges
             .into_iter()
-            .filter(|e| g.nodes.contains_key(&e.from_node) && g.nodes.contains_key(&e.to_node))
+            .filter(|e| {
+                let Some(src) = g.nodes.get(&e.from_node) else {
+                    return false;
+                };
+                let Some(dst) = g.nodes.get(&e.to_node) else {
+                    return false;
+                };
+                src.node_type().has_pin(e.from_pin) && dst.node_type().has_pin(e.to_pin)
+            })
             .collect();
         g.next_id = (g.nodes.len() as u64).saturating_add(1);
         g
@@ -1283,6 +1294,7 @@ impl BlueprintGraph {
     pub fn restore_from(&mut self, other: &Self) {
         self.name = other.name.clone();
         self.nodes = other.nodes.clone();
+        self.order = other.order.clone();
         self.edges = other.edges.clone();
         self.next_id = other.next_id;
     }
@@ -1308,19 +1320,24 @@ impl BlueprintGraph {
     }
 
     pub fn nodes(&self) -> impl Iterator<Item = &BlueprintNode> {
-        self.nodes.values()
+        self.order.iter().filter_map(|id| self.nodes.get(id))
     }
 
     pub fn nodes_vec(&self) -> Vec<&BlueprintNode> {
-        self.nodes.values().collect()
+        self.nodes().collect()
     }
 
-    /// Returns the 1-based node id for human-friendly CLI indexing.
+    /// Returns the 1-based node id in insertion order for human-friendly CLI indexing.
     pub fn node_id_at_index(&self, one_based: usize) -> Option<String> {
         if one_based == 0 {
             return None;
         }
-        self.nodes.keys().nth(one_based - 1).cloned()
+        self.order.get(one_based - 1).cloned()
+    }
+
+    /// Returns the 1-based insertion-order index for `id`, if present.
+    pub fn index_of(&self, id: &str) -> Option<usize> {
+        self.order.iter().position(|k| k == id).map(|i| i + 1)
     }
 
     pub fn edges(&self) -> &[BlueprintEdge] {
@@ -1328,7 +1345,10 @@ impl BlueprintGraph {
     }
 
     pub fn add_node(&mut self, node: BlueprintNode) {
-        self.nodes.insert(node.id.clone(), node);
+        let id = node.id.clone();
+        if self.nodes.insert(id.clone(), node).is_none() {
+            self.order.push(id);
+        }
     }
 
     pub fn add_new_node(&mut self, kind: NodeType, x: f64, y: f64) -> String {
@@ -1340,6 +1360,7 @@ impl BlueprintGraph {
     pub fn remove_nodes(&mut self, ids: &[String]) {
         let set: BTreeSet<&str> = ids.iter().map(String::as_str).collect();
         self.nodes.retain(|id, _| !set.contains(id.as_str()));
+        self.order.retain(|id| !set.contains(id.as_str()));
         self.edges
             .retain(|e| !set.contains(e.from_node.as_str()) && !set.contains(e.to_node.as_str()));
     }
@@ -1427,10 +1448,9 @@ impl BlueprintGraph {
         false
     }
 
-    /// Trigger nodes (`TIMER_TRIGGER` / `REDSTONE_TRIGGER`) in deterministic order.
+    /// Trigger nodes (`TIMER_TRIGGER` / `REDSTONE_TRIGGER`) in deterministic insertion order.
     pub fn triggers(&self) -> Vec<&BlueprintNode> {
-        self.nodes
-            .values()
+        self.nodes()
             .filter(|n| n.node_type().is_trigger())
             .collect()
     }
@@ -1448,7 +1468,7 @@ struct GraphWire {
 
 impl Serialize for BlueprintGraph {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let nodes: Vec<BlueprintNode> = self.nodes.values().cloned().collect();
+        let nodes: Vec<BlueprintNode> = self.nodes().cloned().collect();
         GraphWire {
             name: self.name.clone(),
             nodes,
@@ -2246,34 +2266,44 @@ pub mod sfml_import {
                     p.consume_kw("WITH");
                     TagMode::With
                 };
-                let _ = p.consume_sym('(');
+                let has_paren = p.consume_sym('(');
                 let mut tags = Vec::new();
                 let mut saw_and = false;
                 let mut saw_or = false;
                 let mut complex = false;
-                while let Some(tok) = p.peek().cloned() {
-                    if matches!(tok, Token::Symbol(')')) {
-                        p.next();
-                        break;
+                if has_paren {
+                    let mut depth = 1usize;
+                    while let Some(tok) = p.peek().cloned() {
+                        if matches!(tok, Token::Symbol(')')) {
+                            p.next();
+                            depth -= 1;
+                            if depth == 0 {
+                                break;
+                            }
+                            continue;
+                        }
+                        if matches!(tok, Token::Symbol('(')) {
+                            complex = true;
+                            depth += 1;
+                            p.next();
+                            continue;
+                        }
+                        if p.consume_kw("AND") {
+                            saw_and = true;
+                            continue;
+                        }
+                        if p.consume_kw("OR") {
+                            saw_or = true;
+                            continue;
+                        }
+                        if let Some(tag) = p.next_string() {
+                            tags.push(tag.trim_start_matches('#').to_string());
+                        } else {
+                            break;
+                        }
                     }
-                    if p.consume_kw("AND") {
-                        saw_and = true;
-                        continue;
-                    }
-                    if p.consume_kw("OR") {
-                        saw_or = true;
-                        continue;
-                    }
-                    if matches!(tok, Token::Symbol('(')) {
-                        complex = true;
-                        p.next();
-                        continue;
-                    }
-                    if let Some(tag) = p.next_string() {
-                        tags.push(tag.trim_start_matches('#').to_string());
-                    } else {
-                        break;
-                    }
+                } else if let Some(tag) = p.next_string() {
+                    tags.push(tag.trim_start_matches('#').to_string());
                 }
                 if complex || (saw_and && saw_or) {
                     p.notes
@@ -2571,7 +2601,7 @@ pub fn summary_lines(settings: &NodeSettings) -> Vec<String> {
             if *use_text && condition.trim().is_empty() {
                 vec!["(no condition)".to_string()]
             } else if !*use_text && rows.is_empty() {
-                vec!["(no condition)".to_string()]
+                vec!["TRUE".to_string()]
             } else {
                 vec![NodeSettings::if_condition_sfml(
                     condition, rows, *join_or, *use_text,
@@ -2612,18 +2642,25 @@ fn io_summary_lines(io: &IoSettings, is_output: bool) -> Vec<String> {
     if is_output && io.empty_slots_only {
         lines.push("Empty slots only".to_string());
     }
-    let active = io.active_limits();
-    if !active.is_empty() {
-        lines.push(
-            active
-                .into_iter()
-                .map(LimitEntry::to_sfml)
-                .collect::<Vec<_>>()
-                .join(" OR "),
-        );
+    for lim in io.active_limits() {
+        let mut s = lim.summary();
+        if lim.resources.len() > 2 {
+            let full = lim.resources.join(" OR ");
+            let abbrev = format!("{} +{} more", lim.resources[0], lim.resources.len() - 1);
+            s = s.replace(&full, &abbrev);
+        }
+        lines.push(s);
     }
     if !io.except.is_empty() {
         lines.push(format!("Except {}", io.except.join(", ")));
+    }
+    if io.round_robin != RoundRobinMode::None {
+        let rr_label = match io.round_robin {
+            RoundRobinMode::None => "Off",
+            RoundRobinMode::ByLabel => "By label",
+            RoundRobinMode::ByBlock => "By block",
+        };
+        lines.push(format!("Round robin: {rr_label}"));
     }
     if io.each_side {
         lines.push("Each side".to_string());

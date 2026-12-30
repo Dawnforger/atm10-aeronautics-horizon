@@ -126,24 +126,32 @@ pub fn is_gravitite_tool(item_id: &str) -> bool {
 /// Holystone tool Ambrosium Shard drop denominator (`1 / 25` = 4%).
 pub const HOLYSTONE_AMBROSIUM_CHANCE_DENOM: u32 = 25;
 
-/// Whether a block is eligible for Skyroot double-drops (basic natural Aether blocks).
+/// Whether a block is eligible for Skyroot double-drops (exact 21 blocks carrying
+/// `aether:double_drops` in `aether-1.21.1-1.5.10-neoforge.jar`).
 pub fn is_double_drop_block(block_id: &str) -> bool {
     matches!(
         block_id,
         "aether:aether_dirt"
             | "aether:aether_grass_block"
-            | "aether:quicksoil"
+            | "aether:ambrosium_ore"
+            | "aether:berry_bush"
+            | "aether:berry_bush_stem"
+            | "aether:blue_aercloud"
+            | "aether:cold_aercloud"
+            | "aether:crystal_fruit_leaves"
+            | "aether:crystal_leaves"
+            | "aether:decorated_holiday_leaves"
+            | "aether:golden_aercloud"
+            | "aether:golden_oak_leaves"
+            | "aether:golden_oak_log"
+            | "aether:golden_oak_wood"
+            | "aether:holiday_leaves"
             | "aether:holystone"
             | "aether:mossy_holystone"
-            | "aether:ambrosium_ore"
-            | "aether:zanite_ore"
-            | "aether:gravitite_ore"
-            | "aether:icestone"
+            | "aether:quicksoil"
+            | "aether:skyroot_leaves"
             | "aether:skyroot_log"
-            | "aether:golden_oak_log"
-            | "aether:cold_aercloud"
-            | "aether:blue_aercloud"
-            | "aether:golden_aercloud"
+            | "aether:skyroot_wood"
     )
 }
 
@@ -224,6 +232,15 @@ pub fn icestone_freeze_block(block_id: &str) -> Option<&'static str> {
     match block_id {
         "minecraft:water" => Some("minecraft:ice"),
         "minecraft:lava" => Some("minecraft:obsidian"),
+        _ => None,
+    }
+}
+
+/// Ultracold `aether:placement_conversion` rule in The Aether dimension
+/// (`data/aether/recipe/aerogel_conversion.json`: placing lava forms Aerogel).
+pub fn ultracold_placement_conversion(block_id: &str) -> Option<&'static str> {
+    match block_id {
+        "minecraft:lava" => Some("aether:aerogel"),
         _ => None,
     }
 }

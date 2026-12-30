@@ -13,12 +13,19 @@
       "contains": "There's no structures at your location."
     },
     {
-      "action": "command",
-      "cmd": "witsop minecraft:overworld 0 64 0"
+      "action": "raw",
+      "args": ["command", "witsop minecraft:overworld 0 64 0"],
+      "contains": "There's no structures at the location."
     },
     {
-      "action": "assert_message",
+      "action": "raw",
+      "args": ["command", "witsop minecraft:overworld ~ ~ ~"],
       "contains": "There's no structures at the location."
+    },
+    {
+      "action": "raw",
+      "args": ["command", "execute in minecraft:overworld run wits"],
+      "contains": "There's no structures at your location."
     }
   ],
   "forbidden_log_patterns": [

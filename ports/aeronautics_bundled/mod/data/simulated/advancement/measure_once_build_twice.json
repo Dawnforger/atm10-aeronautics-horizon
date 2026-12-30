@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:contraption_diagram"
+    },
+    "title": {
+      "translate": "advancement.simulated.measure_once_build_twice"
+    },
+    "description": {
+      "translate": "advancement.simulated.measure_once_build_twice.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:not_gonna_sugarcoat_it",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

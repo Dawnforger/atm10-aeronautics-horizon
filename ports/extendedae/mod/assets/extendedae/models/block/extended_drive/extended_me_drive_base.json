@@ -1,7 +1,7 @@
 {
   "format_version": "1.21.6",
   "credit": "Made with Blockbench",
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "6": "extendedae:block/generics/front",
     "9": "extendedae:block/extended_drive/ex_drive_bottom",

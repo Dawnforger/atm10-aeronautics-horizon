@@ -1,0 +1,17 @@
+{
+  "port_id": "mysticalcustomization",
+  "verdict": "APPROVED",
+  "parity_pct": 80,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No mysticalagriculture / cucumber Horizon port exists yet, so there is no cross-mod IMysticalAgriculturePlugin registry to mutate; engine seeds Mystical Agriculture 8.0.29 built-in 6 CropTiers and 2 CropTypes for validation and command parity.",
+    "Horizon ConfigFiles is WorldOnly, so config/mysticalcustomization/ loads in server_started instead of pre-freeze register(); config-defined crops cannot dynamically register block/seed/essence entries at startup.",
+    "Horizon 0342a42 lacks Java Block instanceof FarmBlock inspection; HostProbe::is_farmland approximates via non-air existence plus farmland / *_farmland path matching.",
+    "LazyIngredient item components validated as JSON objects with valid ResourceId keys (allowing '!' prefix) rather than full DataComponentMap.CODEC typed validation.",
+    "CropTier textColor omitted (no Mystical Agriculture tooltip consumer yet)."
+  ],
+  "notes": "Verified SHA-512 of MysticalCustomization-1.21.1-6.0.2.jar, dist/mysticalcustomization.hmod (28,787 B, 7 entries, MIT NOTICE preserved), texture_audit 100% ok=True blk=0/0 itm=0/0 arr=0, features=['testing'] dev-only, zero foreign namespaces, and wave_verify.py 15/15 (5.47s, 0 log errors; all 7 OP-4 commands verified live: 6 tiers, 2 types, 0 crops, 0 mob soul types, 0 errors, reload). Adjusted parity 85%->80% to reflect unported mysticalagriculture/cucumber consumer and WorldOnly ConfigFiles limit."
+}

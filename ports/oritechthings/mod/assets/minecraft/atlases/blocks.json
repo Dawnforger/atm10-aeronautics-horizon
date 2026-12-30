@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/accelerator_magnetic_field_clean"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/particle_accelerator_speed_sensor_clean"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/addon_block_acceptor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/addon_block_capacitor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/addon_block_cross_dimensional"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/addon_block_efficiency"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/addon_block_efficient_speed"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/addon_block_processing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "oritechthings:block/addon_block_speed"
+    }
+  ]
+}

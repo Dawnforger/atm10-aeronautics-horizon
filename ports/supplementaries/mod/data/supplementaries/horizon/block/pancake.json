@@ -7,5 +7,34 @@
     "sounds": "minecraft:white_wool",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "pancakes": {
+      "type": "enum",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    "topping": {
+      "type": "enum",
+      "values": [
+        "chocolate",
+        "honey",
+        "jam",
+        "none",
+        "syrup"
+      ]
+    }
+  },
+  "default_state": {
+    "pancakes": "1",
+    "topping": "none"
   }
 }

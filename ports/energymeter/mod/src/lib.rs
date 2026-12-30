@@ -9,7 +9,7 @@ mod game;
 use mod_api::*;
 use rules::{
     Direction, EnergyMeterConfig, IoSetting, IoSettingWithPriority, MeasureMode, MeterCommand,
-    MeterState, TransferMode,
+    MeterState, MonitorNbt, TransferMode,
 };
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -54,13 +54,17 @@ impl State {
         game::lock(&self.meters).get(&(dim.to_string(), pos)).cloned()
     }
 
+    pub fn remove_meter(&self, dim: &str, pos: [i32; 3]) -> Option<MeterState> {
+        game::lock(&self.meters).remove(&(dim.to_string(), pos))
+    }
+
     pub fn config(&self) -> EnergyMeterConfig {
         self.config
     }
 }
 
 /// Commands exposed by `/energymeter` for inspecting, configuring, and testing meters & monitors.
-const COMMANDS: [&str; 8] = [
+const COMMANDS: [&str; 9] = [
     "energymeter status <x:integer> <y:integer> <z:integer>",
     "energymeter reset <x:integer> <y:integer> <z:integer>",
     "energymeter monitor <x:integer> <y:integer> <z:integer>",
@@ -69,6 +73,7 @@ const COMMANDS: [&str; 8] = [
     "energymeter io <x:integer> <y:integer> <z:integer> <dir:word> <setting:word>",
     "energymeter io <x:integer> <y:integer> <z:integer> <dir:word> <setting:word> <priority:integer>",
     "energymeter calc <expr:text>",
+    "energymeter format <value:text>",
 ];
 
 #[derive(Default)]
@@ -105,11 +110,9 @@ impl BlockPart for MeterPart {
             let level_nbt = host
                 .level(host.dimension())
                 .and_then(|lvl| host.block_entity(lvl, pos))
-                .and_then(|be| be.data(host));
-            let m = match level_nbt {
-                Some(ref c) if !c.is_empty() => MeterState::from_nbt(&game::decode_meter_nbt(c)),
-                _ => MeterState::new(self.0.config()),
-            };
+                .and_then(|be| be.data(host))
+                .unwrap_or_default();
+            let m = self.0.meter_or_load(&dim, pos, &level_nbt);
             format!("[Energy Meter] {}", m.format_status_line())
         };
         game::tell(host, event.click.player, line);
@@ -121,6 +124,17 @@ impl BlockPart for MeterPart {
         let pos = [event.pos.x, event.pos.y, event.pos.z];
         if let Some(m) = self.0.get_meter(&dim, pos) {
             event.output = m.analog_signal();
+        }
+    }
+
+    fn affect_neighbors_after_removal(
+        &self,
+        _level: &dyn LevelHost,
+        event: &mut AffectNeighborsAfterRemovalEvent<'_>,
+    ) {
+        if !event.moved {
+            let dim = game::dim_key(event.dimension);
+            self.0.remove_meter(&dim, [event.pos.x, event.pos.y, event.pos.z]);
         }
     }
 }
@@ -188,6 +202,14 @@ impl BlockPart for MonitorPart {
     ) -> Option<InteractionResult> {
         let dim = host.dimension().to_string();
         let pos = event.click.pos;
+        let size_label = host
+            .level(host.dimension())
+            .and_then(|lvl| host.block_entity(lvl, pos))
+            .and_then(|be| be.data(host))
+            .map(|c| game::decode_monitor_nbt(&c))
+            .filter(|m| m.width > 0 && m.height > 0)
+            .map(|m| format!(" ({}x{})", m.width, m.height))
+            .unwrap_or_default();
         // Find any adjacent Energy Meter to display its live rate.
         let mut found = None;
         for dir in Direction::ALL {
@@ -199,16 +221,86 @@ impl BlockPart for MonitorPart {
         }
         let msg = match found {
             Some((mp, m)) => format!(
-                "[External Monitor] Meter ({},{},{}): {}",
+                "[External Monitor{size_label}] Meter ({},{},{}): {}",
                 mp[0],
                 mp[1],
                 mp[2],
                 m.format_status_line()
             ),
-            None => "[External Monitor] No Energy Meter adjacent. Place next to a meter or run /energymeter monitor <x> <y> <z>.".to_string(),
+            None => format!(
+                "[External Monitor{size_label}] No Energy Meter adjacent. Place next to a meter or run /energymeter monitor <x> <y> <z>."
+            ),
         };
         game::tell(host, event.click.player, msg);
         Some(InteractionResult::SuccessServer)
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        let Some(level) = host.level(host.dimension()) else {
+            return None;
+        };
+        let is_ctrl = game::read_prop(host, event.state, "controller").as_deref() == Some("true");
+        let mtype = game::read_prop(host, event.state, "multiblock_type");
+        let formed = is_ctrl || mtype.as_deref().is_some_and(|t| t != "normal" && t != "none");
+        if !formed {
+            return None;
+        }
+        let facing = game::read_prop(host, event.state, "facing")
+            .as_deref()
+            .and_then(Direction::parse)
+            .unwrap_or(Direction::North);
+        let bottom = game::read_prop(host, event.state, "bottom")
+            .as_deref()
+            .and_then(Direction::parse)
+            .unwrap_or(Direction::Down);
+
+        // Locate all coplanar monitor cells sharing facing & bottom and reset them to unbound.
+        let rect = rules::find_monitor_rectangle(event.pos, facing, bottom, self.0.config(), |p| {
+            level.block_state(host, p).is_some_and(|st| {
+                game::block_id(host, st) == rules::MONITOR_ID
+                    && game::read_prop(host, st, "facing").as_deref() == Some(facing.as_str())
+                    && game::read_prop(host, st, "bottom").as_deref() == Some(bottom.as_str())
+            })
+        });
+        let stored_size = host
+            .block_entity(level, rect.controller)
+            .and_then(|be| be.data(host))
+            .map(|c| game::decode_monitor_nbt(&c))
+            .unwrap_or_default();
+        let cells = if stored_size.width > 0 && stored_size.height > 0 {
+            rules::monitor_cells_in_rect(
+                rect.controller,
+                stored_size.width,
+                stored_size.height,
+                facing,
+                bottom,
+            )
+        } else {
+            rect.cells.into_iter().map(|(p, _, _)| p).collect()
+        };
+        for cell_pos in cells {
+            if cell_pos == event.pos {
+                continue;
+            }
+            if let Some(st) = level.block_state(host, cell_pos)
+                && game::block_id(host, st) == rules::MONITOR_ID
+            {
+                let s1 = game::with_prop(host, st, "multiblock_type", "normal").unwrap_or(st);
+                let s2 = game::with_prop(host, s1, "controller", "false").unwrap_or(s1);
+                let _ = level.set_block(
+                    host,
+                    cell_pos,
+                    s2,
+                    BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+                );
+            }
+            sync_monitor_nbt(host, cell_pos, MonitorNbt::default());
+        }
+        None
     }
 }
 
@@ -270,9 +362,10 @@ fn int_arg(cmd: &CommandInvocation, name: &str) -> Option<i32> {
     }
 }
 
-fn str_arg<'a>(cmd: &'a CommandInvocation, name: &str) -> Option<&'a str> {
+fn str_arg(cmd: &CommandInvocation, name: &str) -> Option<String> {
     match cmd.argument(name)? {
-        CommandArgumentValue::String(s) => Some(s.as_str()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        CommandArgumentValue::Id(s) => Some(s.to_string()),
         _ => None,
     }
 }
@@ -287,6 +380,15 @@ fn sync_meter_nbt(host: &mut dyn ServerHost, pos: [i32; 3], meter: &MeterState) 
     let Some(be) = host.block_entity(level, pos) else { return };
     let mut nbt = be.data(host).unwrap_or_default();
     game::encode_meter_nbt(&mut nbt, &meter.to_nbt());
+    let _ = be.replace_data(host, nbt);
+}
+
+/// Persists a monitor's multiblock size into its block entity NBT (removing keys when zero).
+fn sync_monitor_nbt(host: &mut dyn ServerHost, pos: [i32; 3], data: MonitorNbt) {
+    let Some(level) = host.level(host.dimension()) else { return };
+    let Some(be) = host.block_entity(level, pos) else { return };
+    let mut nbt = be.data(host).unwrap_or_default();
+    game::encode_monitor_nbt(&mut nbt, data);
     let _ = be.replace_data(host, nbt);
 }
 
@@ -337,7 +439,9 @@ fn execute_in_dim(
         MeterCommand::Inject { pos, amount } => {
             // In standalone Horizon (without external FE storage mods), route injected energy
             // using the meter's own mode, limit, and configured output count as test sinks.
-            let (accepted, rate_now, snap) = s.update_meter(dim, pos, None, |m| {
+            // `total_energy` and `energy_rate` are committed once per interval by `MeterState::tick`
+            // (matching upstream `MeterBlockEntity.refreshEnergyValues`), preventing double counting.
+            let (accepted, est_rate, snap) = s.update_meter(dim, pos, None, |m| {
                 let outputs = m.io_config.outputs_by_priority_desc();
                 let caps: Vec<i32> = if outputs.is_empty() && m.transfer_mode != TransferMode::Consume {
                     vec![amount.max(0)]
@@ -350,18 +454,17 @@ fn execute_in_dim(
                     .wrapping_mul(17)
                     .wrapping_add(pos[2] as u64);
                 let (acc, _alloc) = m.inject(amount, false, &caps, seed);
-                let rate = m.energy_handler.energy_per_interval as f64 / m.measure_interval.max(rules::MIN_INTERVAL) as f64;
-                m.energy_rate = rate;
-                m.total_energy = m.total_energy.saturating_add(acc as i64);
+                let est = m.energy_handler.energy_per_interval as f64
+                    / m.measure_interval.max(rules::MIN_INTERVAL) as f64;
                 m.update_connection_status();
-                (acc, rate, m.clone())
+                (acc, est, m.clone())
             });
             if sync_host {
                 sync_meter_nbt(host, pos, &snap);
             }
             format!(
                 "[Energy Meter] Injected {accepted} FE (est. {}) at ({},{},{})",
-                rules::format_energy(rate_now).energy_with_unit(),
+                rules::format_energy(est_rate).energy_with_unit(),
                 pos[0],
                 pos[1],
                 pos[2]
@@ -413,24 +516,50 @@ fn execute_in_dim(
             }
         }
         MeterCommand::Io { pos, dir, setting, priority } => {
+            let live_facing = if sync_host {
+                host.level(host.dimension())
+                    .and_then(|l| l.block_state(host, pos))
+                    .filter(|st| game::block_id(host, *st) == rules::METER_ID)
+                    .and_then(|st| game::read_prop(host, st, "facing"))
+                    .as_deref()
+                    .and_then(Direction::parse)
+            } else {
+                None
+            };
             let val = IoSettingWithPriority::new(setting, priority);
-            let snap = s.update_meter(dim, pos, None, |m| {
-                m.io_config.set(dir, val);
-                m.update_connection_status();
-                m.clone()
+            let outcome = s.update_meter(dim, pos, None, |m| {
+                let res = match live_facing {
+                    Some(facing) => m.io_config.set_respecting_front(facing, dir, m.transfer_mode, val),
+                    None if m.transfer_mode == TransferMode::Consume && val.setting == IoSetting::Out => {
+                        Err("outputs are disallowed in consume mode")
+                    }
+                    None => Ok(m.io_config.set(dir, val)),
+                };
+                match res {
+                    Ok(_) => {
+                        m.update_connection_status();
+                        Ok(m.clone())
+                    }
+                    Err(err) => Err(err),
+                }
             });
-            if sync_host {
-                sync_meter_nbt(host, pos, &snap);
+            match outcome {
+                Ok(snap) => {
+                    if sync_host {
+                        sync_meter_nbt(host, pos, &snap);
+                    }
+                    format!(
+                        "[Energy Meter] Set {} = {} (prio {}) at ({},{},{})",
+                        dir.as_str(),
+                        setting.upper_str(),
+                        val.priority,
+                        pos[0],
+                        pos[1],
+                        pos[2]
+                    )
+                }
+                Err(err) => format!("[Energy Meter] Error: {err}"),
             }
-            format!(
-                "[Energy Meter] Set {} = {} (prio {}) at ({},{},{})",
-                dir.as_str(),
-                setting.upper_str(),
-                val.priority,
-                pos[0],
-                pos[1],
-                pos[2]
-            )
         }
         MeterCommand::Calc { expr } => match rules::eval_math_expression(&expr) {
             Ok(v) => format!(
@@ -465,10 +594,13 @@ fn execute_in_dim(
                 .and_then(Direction::parse)
                 .unwrap_or(Direction::Down);
 
+            // Match upstream `MonitorBlock.isBindableMonitorBlock`: require matching facing & bottom.
             let rect = rules::find_monitor_rectangle(pos, facing, bottom, s.config(), |p| {
-                level
-                    .block_state(host, p)
-                    .is_some_and(|st| game::block_id(host, st) == rules::MONITOR_ID)
+                level.block_state(host, p).is_some_and(|st| {
+                    game::block_id(host, st) == rules::MONITOR_ID
+                        && game::read_prop(host, st, "facing").as_deref() == Some(facing.as_str())
+                        && game::read_prop(host, st, "bottom").as_deref() == Some(bottom.as_str())
+                })
             });
 
             for (cell_pos, mtype, is_ctrl) in &rect.cells {
@@ -482,6 +614,12 @@ fn execute_in_dim(
                         BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
                     );
                 }
+                let nbt_size = if *is_ctrl {
+                    MonitorNbt { width: rect.width, height: rect.height }
+                } else {
+                    MonitorNbt::default()
+                };
+                sync_monitor_nbt(host, *cell_pos, nbt_size);
             }
             format!(
                 "[External Monitor] Formed {}x{} monitor (controller at {},{},{})",
@@ -511,18 +649,21 @@ fn handle_command(
         ["energymeter", "set"] => MeterCommand::Set {
             pos: pos_args(cmd)?,
             key: str_arg(cmd, "key")?.to_ascii_lowercase(),
-            value: str_arg(cmd, "value")?.to_string(),
+            value: str_arg(cmd, "value")?,
         },
         ["energymeter", "io"] => MeterCommand::Io {
             pos: pos_args(cmd)?,
-            dir: Direction::parse(str_arg(cmd, "dir")?)?,
-            setting: IoSetting::parse(str_arg(cmd, "setting")?)?,
+            dir: Direction::parse(&str_arg(cmd, "dir")?)?,
+            setting: IoSetting::parse(&str_arg(cmd, "setting")?)?,
             priority: int_arg(cmd, "priority")
                 .unwrap_or(rules::MIN_PRIORITY as i32)
                 .clamp(rules::MIN_PRIORITY as i32, rules::MAX_PRIORITY as i32) as u8,
         },
         ["energymeter", "calc"] => MeterCommand::Calc {
-            expr: str_arg(cmd, "expr")?.to_string(),
+            expr: str_arg(cmd, "expr")?,
+        },
+        ["energymeter", "format"] => MeterCommand::Format {
+            value: str_arg(cmd, "value")?,
         },
         _ => return None,
     };
@@ -591,9 +732,20 @@ mod tests {
                 false,
             );
             assert!(out.contains("Injected 2000 FE"), "got: {out}");
+            assert!(out.contains("est. 400.0 FE/t"), "got: {out}");
+
+            // Before the interval tick fires, energy is pending and NOT double-counted in total_energy.
+            let pending_status = execute_in_dim(&state, &mut host, OVERWORLD, MeterCommand::Status { pos }, false);
+            assert!(pending_status.contains("Pending: 2.0 kFE"), "got: {pending_status}");
+            assert!(pending_status.contains("Total: 0.0 FE"), "got: {pending_status}");
+
+            // Advance one measurement interval tick (matches live server `block_entity_tick`).
+            assert!(state.update_meter(OVERWORLD, pos, None, |m| m.tick(5)));
 
             let out = execute_in_dim(&state, &mut host, OVERWORLD, MeterCommand::Status { pos }, false);
             assert!(out.contains("400.0 FE/t"), "got: {out}");
+            assert!(out.contains("Total: 2.0 kFE"), "double-count bug if not 2.0 kFE! got: {out}");
+            assert!(!out.contains("Pending:"), "got: {out}");
             assert!(out.contains("SPLITTING"), "got: {out}");
 
             let out = execute_in_dim(&state, &mut host, OVERWORLD, MeterCommand::Reset { pos }, false);
@@ -601,6 +753,78 @@ mod tests {
             let m = state.get_meter(OVERWORLD, pos).unwrap();
             assert_eq!(m.total_energy, 0);
         });
+    }
+
+    #[test]
+    fn format_command_and_io_guards_and_cache_eviction_work() {
+        let entries = vec![ModEntry::new("energymeter", Box::new(Energymeter::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = State::default();
+            let pos = [3, 100, -2];
+
+            // Format command.
+            let out = execute_in_dim(
+                &state,
+                &mut host,
+                OVERWORLD,
+                MeterCommand::Format { value: "2500000".into() },
+                false,
+            );
+            assert!(out.contains("2.5 MFE/t"), "got: {out}");
+            let bad = execute_in_dim(
+                &state,
+                &mut host,
+                OVERWORLD,
+                MeterCommand::Format { value: "nope".into() },
+                false,
+            );
+            assert!(bad.contains("Invalid number"), "got: {bad}");
+
+            // Consume mode rejects OUT side.
+            let _ = execute_in_dim(
+                &state,
+                &mut host,
+                OVERWORLD,
+                MeterCommand::Set { pos, key: "mode".into(), value: "consume".into() },
+                false,
+            );
+            let err = execute_in_dim(
+                &state,
+                &mut host,
+                OVERWORLD,
+                MeterCommand::Io { pos, dir: Direction::East, setting: IoSetting::Out, priority: 2 },
+                false,
+            );
+            assert!(err.contains("disallowed in consume mode"), "got: {err}");
+
+            // Evicting cache removes stale state.
+            assert!(state.get_meter(OVERWORLD, pos).is_some());
+            state.remove_meter(OVERWORLD, pos);
+            assert!(state.get_meter(OVERWORLD, pos).is_none());
+        });
+    }
+
+    #[test]
+    fn command_specs_use_typed_placeholders() {
+        for usage in COMMANDS {
+            for tok in usage.split_whitespace() {
+                if tok.starts_with('<') {
+                    assert!(tok.ends_with('>') && tok.contains(':'), "bad placeholder in {usage}: {tok}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn monitor_nbt_round_trip_and_clear() {
+        let mut c = Compound::new();
+        game::encode_monitor_nbt(&mut c, MonitorNbt { width: 3, height: 2 });
+        assert_eq!(game::decode_monitor_nbt(&c), MonitorNbt { width: 3, height: 2 });
+        game::encode_monitor_nbt(&mut c, MonitorNbt::default());
+        assert_eq!(game::decode_monitor_nbt(&c), MonitorNbt { width: 0, height: 0 });
+        assert!(c.get(&rules::NBT_MULTIBLOCK_WIDTH.into()).is_none());
+        assert!(c.get(&rules::NBT_MULTIBLOCK_HEIGHT.into()).is_none());
     }
 
     #[test]

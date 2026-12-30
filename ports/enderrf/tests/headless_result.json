@@ -1,6 +1,6 @@
 {
   "mod_id": "enderrf",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-85c806496db8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-45f1599a5653/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -13,90 +13,210 @@
     {
       "step": "0:command",
       "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
       "detail": "{\"chat\":[\"enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "2:assert_message",
       "ok": true,
-      "detail": "needle='enderrf:' matched=True seen=['enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+      "detail": "needle='0 energy ch (0 FE), 0 chemical ch (0 mB)' matched=True seen=['No blocks were filled', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
     },
     {
-      "step": "2:command",
+      "step": "3:command",
       "ok": true,
       "detail": "{\"chat\":[\"red/green/blue energy set to 50000/100000 FE\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='50000/100000 FE' matched=True seen=['enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'red/green/blue energy set to 50000/100000 FE', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+      "detail": "needle='red/green/blue energy set to 50000/100000 FE' matched=True seen=['No blocks were filled', 'red/green/blue energy set to 50000/100000 FE', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
     },
     {
-      "step": "4:command",
+      "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"red/green/blue energy: 50000/100000 FE (cmp=8)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"red/green/blue energy +5000 FE (now 55000/100000 FE)\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='cmp=8' matched=True seen=['enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+      "detail": "needle='now 55000/100000 FE' matched=True seen=['red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
     },
     {
-      "step": "6:command",
+      "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"red/green/blue energy: 55000/100000 FE (cmp=8)\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='16000/64000 mB' matched=True seen=['cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
-    },
-    {
-      "step": "8:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Ender Battery] to Player93151\"],\"ok\":true}"
+      "detail": "needle='55000/100000 FE (cmp=8)' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Ender Flask] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB\"],\"ok\":true}"
     },
     {
-      "step": "10:command",
+      "step": "10:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "needle='mekanism:steam 16000/64000 mB' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Ender Battery [white/white/white] mode=Input rot=0 0/100000 FE (cmp=0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"cyan/cyan/cyan chemical: mekanism:steam 16000/64000 mB (cmp=4)\"],\"ok\":true}"
     },
     {
       "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='Ender Battery' matched=True seen=['Gave 1 [Ender Battery] to Player93151', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+      "detail": "needle='mekanism:steam 16000/64000 mB (cmp=4)' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Ender Battery: Mode set to: Output\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Ender Battery] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "14:assert_message",
+      "step": "14:command",
       "ok": true,
-      "detail": "needle='Output' matched=True seen=['Gave 1 [Ender Battery] to Player93151', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+      "detail": "{\"chat\":[\"Gave 1 [Ender Flask] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "15:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery [white/white/white] mode=Input rot=0 0/100000 FE (cmp=0)\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Battery [white/white/white] mode=Input rot=0' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery: Mode set to: Output\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Battery: Mode set to: Output' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Ender Battery: Frequency set to: red/green/blue\"],\"ok\":true}"
     },
     {
-      "step": "16:assert_message",
+      "step": "22:assert_message",
       "ok": true,
-      "detail": "needle='red/green/blue' matched=True seen=['Gave 1 [Ender Battery] to Player93151', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+      "detail": "needle='Ender Battery: Frequency set to: red/green/blue' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery: Rotation set to: 1\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Battery: Rotation set to: 1' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery: Frequency locked: red/green/blue [private]\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Battery: Frequency locked: red/green/blue [private]' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery: Frequency unlocked: red/green/blue\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Battery: Frequency unlocked: red/green/blue' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Flask [white/white/white] mode=Input rot=0 0/64000 mB (cmp=0)\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Flask [white/white/white] mode=Input rot=0' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Flask: Frequency set to: cyan/cyan/cyan\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Flask: Frequency set to: cyan/cyan/cyan' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Flask: Mode set to: Output\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Flask: Mode set to: Output' matched=True seen=['red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'No blocks were filled']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"enderrf: no Ender Battery/Flask at 4 100 4\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='no Ender Battery/Flask at 4 100 4' matched=True seen=['cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"red/green/blue energy cleared\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='red/green/blue energy cleared' matched=True seen=['cyan/cyan/cyan chemical: mekanism:steam 16000/64000 mB (cmp=4)', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)', 'red/green/blue energy set to 50000/100000 FE']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"cyan/cyan/cyan chemical cleared\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='cyan/cyan/cyan chemical cleared' matched=True seen=['Gave 1 [Ender Battery] to Player93151', 'cyan/cyan/cyan chemical: mekanism:steam 16000/64000 mB (cmp=4)', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 55000/100000 FE (cmp=8)', 'red/green/blue energy +5000 FE (now 55000/100000 FE)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c9bf5acb2595f166\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4717 images in 4526 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.46s\nload pack tables: 0.55s\nload items: 0.70s\nHorizon: resources loaded in 0.7s; 37880 block states, 1842 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-enderrf-794198-51770.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 341.903812ms\nHorizon: network recipes key: mods=bb2953 features=56d864 packs=11fd20 resources=9809af defaults=5bf3d9 recipes=24d260\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 401.213644ms\nHorizon: network recipes key: mods=fdc9cf features=21a526 packs=917c3e resources=a6e490 defaults=c7114c recipes=3517cc\nHorizon: the network recipes are built (33 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.89
+  "log_tail": "Horizon: using the missing texture for rechiseledcreate:block/dripstone_cut_polished: assets/rechiseledcreate/textures/block/dripstone_cut_polished.png\nHorizon: using the missing texture for rechiseledcreate:block/dripstone_cut_small_brick: assets/rechiseledcreate/textures/block/dripstone_cut_small_brick.png\nHorizon: using the missing texture for rechiseledcreate:block/granite_cut_polished: assets/rechiseledcreate/textures/block/granite_cut_polished.png\nHorizon: using the missing texture for rechiseledcreate:block/granite_cut_small_brick: assets/rechiseledcreate/textures/block/granite_cut_small_brick.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_bars_side: assets/rechiseledcreate/textures/block/jungle_window_bars_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_bars_end: assets/rechiseledcreate/textures/block/jungle_window_bars_end.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_covered_side: assets/rechiseledcreate/textures/block/jungle_window_covered_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_covered_end: assets/rechiseledcreate/textures/block/jungle_window_covered_end.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_diagonal_side: assets/rechiseledcreate/textures/block/jungle_window_diagonal_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_diagonal_end: assets/rechiseledcreate/textures/block/jungle_window_diagonal_end.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_large_side: assets/rechiseledcreate/textures/block/jungle_window_large_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_large_end: assets/rechiseledcreate/textures/block/jungle_window_large_end.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_panes_side: assets/rechiseledcreate/textures/block/jungle_window_panes_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_panes_end: assets/rechiseledcreate/textures/block/jungle_window_panes_end.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_rounded_side: assets/rechiseledcreate/textures/block/jungle_window_rounded_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_rounded_end: assets/rechiseledcreate/textures/block/jungle_window_rounded_end.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_swirling_side: assets/rechiseledcreate/textures/block/jungle_window_swirling_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_swirling_end: assets/rechiseledcreate/textures/block/jungle_window_swirling_end.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_tiles_side: assets/rechiseledcreate/textures/block/jungle_window_tiles_side.png\nHorizon: using the missing texture for rechiseledcreate:block/jungle_window_tiles_end: assets/rechiseledcreate/textures/block/jungle_window_tiles_end.png\nHorizon: using the missing texture for rechiseledcreate:block/limestone_cut_polished: assets/rechiseledcreate/textures/block/limestone_cut_polished.png\nHorizon: using the missing texture for rechiseledcreate:block/limestone_cut_small_brick: assets/rechiseledcreate/textures/block/limestone_cut_small_brick.png\nHorizon: using the missing texture for rechiseledcreate:block/mangrove_window_bars_side: assets/rechiseledcreate/textures/block/mangrove_window_bars_side.png\nHorizon: using the missing texture for rechiseledcreate:block/mangrove_window_bars_end: assets/rechiseledcreate/textures/block/mangrove_window_bars_end.png\nHorizon: block sprites: 1515 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.55s\nload pack tables: 0.65s\nload items: 0.81s\nHorizon: resources loaded in 0.9s; 40755 block states, 1930 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-enderrf-175085-45348.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 321.582527ms\nHorizon: live features ready in 386.894138ms\nHorizon: network recipes key: mods=9e01af features=861308 packs=4eebf0 resources=286a0d defaults=d73205 recipes=9810c7\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=dfb9f0 features=b7063e packs=96fd83 resources=4e3415 defaults=9aa3a6 recipes=384356\nHorizon: the network recipes are built (248 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.51
 }

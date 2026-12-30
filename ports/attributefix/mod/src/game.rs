@@ -48,7 +48,10 @@ pub fn load_config_overrides(game_dir: &Path) -> (BTreeMap<String, RangeConfig>,
         .filter_map(|e| e.ok())
         .filter_map(|e| {
             let name = e.file_name().into_string().ok()?;
-            if name.is_empty() || name.contains(['/', '\\', ':', '.']) {
+            if name.is_empty()
+                || matches!(name.as_str(), "." | "..")
+                || name.contains(['/', '\\', ':'])
+            {
                 return None;
             }
             let ft = e.file_type().ok()?;

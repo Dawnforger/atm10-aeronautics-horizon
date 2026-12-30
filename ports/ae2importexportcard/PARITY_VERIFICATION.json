@@ -1,0 +1,19 @@
+{
+  "port_id": "ae2importexportcard",
+  "verdict": "APPROVED",
+  "parity_pct": 64,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No JVM bytecode mixins in Horizon 0342a42: upstream MEStorageMenuMixin, MEStorageScreenMixin, WirelessTerminalItemMixin, AbstractContainerScreenAccessor, SlotAccessor, and MinecraftMixin cannot patch AE2/ae2wtlib classes; live transfers use a strictly item-conserving per-player NetworkBuffer instead of an AE2 IGrid.",
+    "No AE2 AEBaseScreen style engine: UpgradeScreen, BlockPickerAmountScreen, and CuriosSlotPanel are replaced by /ae2iec commands and right-click ItemPart status summaries.",
+    "No AE2 crafting CPU grid: crafting_card upgrade state is tracked and validated, but automatic ICraftingPlan job dispatch is not wired.",
+    "Optional compat not present on Horizon 0342a42: curios (selected_curio_slots component, pruning, and rules are ported, no Curios slot host), appflux (FE energy export), mekanism (chemical handlers), and IFluidHandlerItem fluid container draining.",
+    "All 3 shaped recipes and matching recipe-unlock advancements are converted to MC 26.4.1 flat-string format and gated via Hooks::data_pack_files on ctx.mods().get(\"ae2\") (also staged in optional_data/ae2/) so standalone worlds log zero invalid data file errors; survival crafting requires an AE2 Horizon port.",
+    "Upstream jar bundles META-INF/jarjar/GrandPower-3.0.2.jar (MIT, 8 classes) solely for appflux energy compat; omitted.",
+    "4 custom item components (block_picker_amount, filter_config, selected_curio_slots, selected_inventory_slots) log 'has no network encoder: clients see the item's default' in Horizon 0342a42."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT). Verified dist/ae2importexportcard.hmod (48,570 B, 0 declared blocks, 3 items, texture_audit 100% ok=True arr=0, STATIC_OK #189 after #184 <word>-><id> fix). Live wave_verify.py passed 38/38 steps in 4.28s with 0 log errors: give all 3 cards, status, import slot 0 true, import filter add minecraft:cobblestone, import mode blacklist/whitelist, export slot 1 32, export filter add minecraft:stone, picker amount 16, upgrade capacity 2 (filter slots=36), fuzzy percent_75, buffer, run, config allow_energy false/true, block_item/unblock_item minecraft:tnt, config show. Visual check n/a (0 declared blocks)."
+}

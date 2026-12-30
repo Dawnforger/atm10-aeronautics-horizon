@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate mod/assets and mod/data for Advanced AE from its ATM10A jar.
+"""Generate mod/assets, mod/data, and mod/src/optional_data.rs for Advanced AE
+from its ATM10A jar, normalized for Horizon 0342a42 (MC 26.4.1).
 
 Asset policy: PERMISSIVE_EXTRACT (LGPL-3.0)
 """
@@ -17,7 +18,7 @@ import content_converter as cc
 JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/AdvancedAE-1.6.12-1.21.1.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
-NAMESPACES = ["advanced_ae", "ae2", "curios"]
+NAMESPACES = ["advanced_ae"]
 AVAILABLE_NAMESPACES = {"minecraft", "advanced_ae", "c"}
 ALLOWED_RECIPE_TYPES = {
     "minecraft:crafting_shaped",
@@ -331,7 +332,238 @@ def write_creative_tab() -> None:
     )
 
 
-def patch_lang_and_models() -> None:
+def extract_minecraft_tags() -> int:
+    """Extract only `advanced_ae:*` entries from upstream `data/minecraft/tags/`."""
+    count = 0
+    with zipfile.ZipFile(JAR_PATH) as z:
+        for name in sorted(z.namelist()):
+            if not name.startswith("data/minecraft/tags/") or not name.endswith(".json"):
+                continue
+            d = json.loads(z.read(name).decode("utf-8"))
+            vals = [v for v in (d.get("values") or []) if isinstance(v, str) and v.startswith("advanced_ae:")]
+            if not vals:
+                continue
+            cc.write_json(MOD_DIR / name, {"replace": False, "values": vals})
+            count += 1
+    return count
+
+
+def write_loot_tables_26() -> int:
+    """Write all 16 block loot tables in Horizon 26.4.1 schema."""
+    lt_dir = MOD_DIR / "data" / "advanced_ae" / "loot_table" / "blocks"
+    clean_dir(lt_dir)
+    count = 0
+    for b in BLOCKS:
+        if b == "quantum_infusion_block":
+            continue
+        if b == "quantum_alloy_slab":
+            table = {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "modifier": [
+                                    {
+                                        "type": "minecraft:set_count",
+                                        "condition": {
+                                            "type": "minecraft:match_block",
+                                            "blocks": "advanced_ae:quantum_alloy_slab",
+                                            "state": {"type": "double"},
+                                        },
+                                        "count": 2,
+                                    },
+                                    {
+                                        "type": "minecraft:explosion_decay",
+                                    },
+                                ],
+                                "name": "advanced_ae:quantum_alloy_slab",
+                            }
+                        ],
+                        "rolls": 1,
+                    }
+                ],
+                "random_sequence": f"advanced_ae:blocks/{b}",
+            }
+        else:
+            table = {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "condition": {"type": "minecraft:survives_explosion"},
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "name": f"advanced_ae:{b}",
+                            }
+                        ],
+                        "rolls": 1,
+                    }
+                ],
+                "random_sequence": f"advanced_ae:blocks/{b}",
+            }
+        cc.write_json(lt_dir / f"{b}.json", table)
+        count += 1
+    return count
+
+
+def flatten_ingredient(ing: object) -> object:
+    """Convert MC 1.21.1 ingredient object(s) to MC 26.4.1 flat string(s)."""
+    if isinstance(ing, str):
+        return ing
+    if isinstance(ing, list):
+        return [flatten_ingredient(x) for x in ing]
+    if isinstance(ing, dict):
+        if "item" in ing and isinstance(ing["item"], str):
+            return ing["item"]
+        if "tag" in ing and isinstance(ing["tag"], str):
+            return "#" + ing["tag"].lstrip("#")
+    return ing
+
+
+def normalize_recipe_26(obj: dict) -> dict:
+    """Normalize a vanilla recipe dict from MC 1.21.1 to MC 26.4.1 flat-string format."""
+    out = dict(obj)
+    rtype = out.get("type")
+    if rtype == "minecraft:crafting_shaped" and isinstance(out.get("key"), dict):
+        out["key"] = {k: flatten_ingredient(v) for k, v in out["key"].items()}
+    elif rtype == "minecraft:crafting_shapeless" and isinstance(out.get("ingredients"), list):
+        out["ingredients"] = [flatten_ingredient(v) for v in out["ingredients"]]
+    elif rtype == "minecraft:stonecutting" and "ingredient" in out:
+        out["ingredient"] = flatten_ingredient(out["ingredient"])
+    return out
+
+
+def normalize_advancement_26(obj: dict) -> dict:
+    """Normalize an advancement dict from MC 1.21.1 to MC 26.4.1 schema."""
+    out = dict(obj)
+    if isinstance(out.get("criteria"), dict):
+        new_criteria = {}
+        for cname, cobj in out["criteria"].items():
+            if not isinstance(cobj, dict):
+                new_criteria[cname] = cobj
+                continue
+            c = dict(cobj)
+            conds = c.get("conditions")
+            if isinstance(conds, dict):
+                nc = dict(conds)
+                if c.get("trigger") == "minecraft:recipe_unlocked" and "recipe" in nc and "recipes" not in nc:
+                    nc["recipes"] = nc.pop("recipe")
+                c["conditions"] = nc
+            new_criteria[cname] = c
+        out["criteria"] = new_criteria
+    return out
+
+
+def collect_foreign_namespaces(obj: object) -> set[str]:
+    """Return all non-vanilla/non-self namespaces referenced in a recipe or advancement."""
+    found: set[str] = set()
+
+    def walk(node: object) -> None:
+        if isinstance(node, str):
+            s = node.lstrip("#")
+            if ":" in s:
+                ns = s.split(":", 1)[0]
+                if ns not in AVAILABLE_NAMESPACES:
+                    found.add(ns)
+        elif isinstance(node, dict):
+            for k, v in node.items():
+                if k in ("type", "category", "group", "#t"):
+                    continue
+                walk(v)
+        elif isinstance(node, list):
+            for x in node:
+                walk(x)
+
+    walk(obj)
+    return found
+
+
+def partition_and_write_optional_data() -> tuple[int, int, int, int]:
+    """Normalize recipes & advancements to 26.4.1; move cross-mod entries to inline optional_data.rs."""
+    optional_entries: list[tuple[str, list[str], str]] = []
+    kept_recipes = 0
+    gated_recipes = 0
+    kept_adv = 0
+    gated_adv = 0
+
+    rec_dir = MOD_DIR / "data" / "advanced_ae" / "recipe"
+    if rec_dir.exists():
+        for p in sorted(rec_dir.rglob("*.json")):
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if not isinstance(d, dict) or d.get("type") not in ALLOWED_RECIPE_TYPES:
+                p.unlink(missing_ok=True)
+                continue
+            d = normalize_recipe_26(d)
+            foreign = sorted(collect_foreign_namespaces(d))
+            if foreign:
+                rel = p.relative_to(rec_dir).with_suffix("").as_posix()
+                key = f"recipe/advanced_ae:{rel}"
+                optional_entries.append((key, foreign, json.dumps(d, indent=2, ensure_ascii=False)))
+                p.unlink(missing_ok=True)
+                gated_recipes += 1
+            else:
+                cc.write_json(p, d)
+                kept_recipes += 1
+
+    adv_dir = MOD_DIR / "data" / "advanced_ae" / "advancement"
+    if adv_dir.exists():
+        for p in sorted(adv_dir.rglob("*.json")):
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if not isinstance(d, dict):
+                p.unlink(missing_ok=True)
+                continue
+            d = normalize_advancement_26(d)
+            # Gate advancements that reference foreign mods OR recipes that are gated.
+            foreign = collect_foreign_namespaces(d)
+            for rec_id in (d.get("rewards") or {}).get("recipes") or []:
+                if isinstance(rec_id, str) and rec_id.startswith("advanced_ae:"):
+                    rpath = rec_id.split(":", 1)[1]
+                    if not (rec_dir / f"{rpath}.json").exists():
+                        # If the recipe was gated, find its required mods; otherwise drop orphan advancement.
+                        hit = next((req for k, req, _ in optional_entries if k == f"recipe/advanced_ae:{rpath}"), None)
+                        if hit is not None:
+                            foreign.update(hit)
+                        else:
+                            foreign.add("__missing_recipe__")
+            if "__missing_recipe__" in foreign:
+                p.unlink(missing_ok=True)
+                continue
+            if foreign:
+                rel = p.relative_to(adv_dir).with_suffix("").as_posix()
+                key = f"advancement/advanced_ae:{rel}"
+                optional_entries.append((key, sorted(foreign), json.dumps(d, indent=2, ensure_ascii=False)))
+                p.unlink(missing_ok=True)
+                gated_adv += 1
+            else:
+                cc.write_json(p, d)
+                kept_adv += 1
+
+    # Generate inline mod/src/optional_data.rs (never uses include_bytes!).
+    lines = [
+        "//! Generated by `tools/build_content.py` — do not edit by hand.",
+        "//! Cross-mod recipes and advancements gated at runtime by `Hooks::data_pack_files`.",
+        "",
+        "/// `(pack_key, required_mods, json_bytes)`.",
+        "///",
+        "/// `pack_key` uses Horizon's `<kind>/<namespace>:<path>` format without `.json`.",
+        "pub const OPTIONAL_DATA_FILES: &[(&str, &[&str], &[u8])] = &[",
+    ]
+    for key, reqs, body in optional_entries:
+        req_list = ", ".join(f'"{r}"' for r in reqs)
+        # Escape raw string safely using r##"..."## if needed.
+        hashes = "#"
+        while f'"{hashes}' in body:
+            hashes += "#"
+        lines.append(f'    ("{key}", &[{req_list}], r{hashes}"{body}"{hashes}.as_bytes()),')
+    lines.append("];")
+    lines.append("")
+    (MOD_DIR / "src" / "optional_data.rs").write_text("\n".join(lines), encoding="utf-8")
+    return kept_recipes, gated_recipes, kept_adv, gated_adv
+
+
+def patch_lang_and_models() -> int:
     # Ensure creative tab title exists in en_us.json.
     en_us = MOD_DIR / "assets" / "advanced_ae" / "lang" / "en_us.json"
     if en_us.exists():
@@ -351,8 +583,7 @@ def patch_lang_and_models() -> None:
     qc_bs = MOD_DIR / "assets" / "advanced_ae" / "blockstates" / "quantum_crafter.json"
     if qc_bs.exists():
         d = json.loads(qc_bs.read_text(encoding="utf-8"))
-        variants = d.get("variants", {})
-        for v in variants.values():
+        for v in d.get("variants", {}).values():
             if isinstance(v, dict):
                 v.pop("ae2:z", None)
         cc.write_json(qc_bs, d)
@@ -365,6 +596,57 @@ def patch_lang_and_models() -> None:
             if isinstance(v, dict) and v.get("model") == "advanced_ae:block/crafting/quantum_core_formed":
                 v["model"] = "advanced_ae:block/quantum_core"
         cc.write_json(qcore_bs, d)
+
+    # Qualify `parent: "block/block"` -> `"minecraft:block/block"` so auditors & Horizon resolve cleanly.
+    for rel in [
+        "assets/advanced_ae/models/block/quantum_core.json",
+        "assets/advanced_ae/models/block/quantum_core_formed_on.json",
+        "assets/advanced_ae/models/block/reaction_chamber.json",
+        "assets/advanced_ae/models/block/reaction_chamber_on.json",
+    ]:
+        p = MOD_DIR / rel
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if d.get("parent") == "block/block":
+                d["parent"] = "minecraft:block/block"
+            cc.write_json(p, d)
+
+    # Fix missing `ae2addonlib:block/water_still` texture on quantum_infusion_block.
+    cc.write_json(
+        MOD_DIR / "assets" / "advanced_ae" / "models" / "block" / "quantum_infusion_block.json",
+        {"textures": {"particle": "minecraft:block/water_still"}},
+    )
+
+    # Replace empty `{}` built-in AE2 formed models with valid parents/geometry.
+    formed_fallbacks = {
+        "assets/advanced_ae/models/block/crafting/data_entangler_formed.json": {
+            "parent": "advanced_ae:block/crafting/data_entangler"
+        },
+        "assets/advanced_ae/models/block/crafting/quantum_accelerator_formed.json": {
+            "parent": "advanced_ae:block/crafting/quantum_accelerator"
+        },
+        "assets/advanced_ae/models/block/crafting/quantum_multi_threader_formed.json": {
+            "parent": "advanced_ae:block/crafting/quantum_multi_threader"
+        },
+        "assets/advanced_ae/models/block/crafting/quantum_storage_128_formed.json": {
+            "parent": "advanced_ae:block/crafting/quantum_storage_128"
+        },
+        "assets/advanced_ae/models/block/crafting/quantum_storage_256_formed.json": {
+            "parent": "advanced_ae:block/crafting/quantum_storage_256"
+        },
+        "assets/advanced_ae/models/block/crafting/quantum_structure_formed.json": {
+            "parent": "minecraft:block/cube_all",
+            "textures": {"all": "advanced_ae:block/crafting/quantum_structure"},
+        },
+        "assets/advanced_ae/models/block/crafting/quantum_unit_formed.json": {
+            "parent": "advanced_ae:block/crafting/quantum_unit"
+        },
+        "assets/advanced_ae/models/block/quantum_core_formed.json": {
+            "parent": "advanced_ae:block/quantum_core"
+        },
+    }
+    for rel, model_json in formed_fallbacks.items():
+        cc.write_json(MOD_DIR / rel, model_json)
 
     # Replace NeoForge fluid_container loader on quantum_infusion_bucket with vanilla bucket model.
     bucket_model = MOD_DIR / "assets" / "advanced_ae" / "models" / "item" / "quantum_infusion_bucket.json"
@@ -388,12 +670,6 @@ def patch_lang_and_models() -> None:
     if part_dir.exists():
         shutil.rmtree(part_dir)
 
-    # Provide empty fallback for `#ae2:glass_cable` referenced by `largeappupgrade.json` when AE2 is absent.
-    cc.write_json(
-        MOD_DIR / "data" / "ae2" / "tags" / "item" / "glass_cable.json",
-        {"replace": False, "values": []},
-    )
-
     # Write Horizon 26.4.1 item model definitions for all 67 items (16 block items + 51 standalone).
     for b in BLOCKS:
         if b == "quantum_infusion_block":
@@ -402,24 +678,30 @@ def patch_lang_and_models() -> None:
     for item in STANDALONE_ITEMS:
         cc.write_item_definition(MOD_DIR, "advanced_ae", item, f"advanced_ae:item/{item}")
 
+    # Collect all referenced `advanced_ae:*` textures and stitch them into assets/minecraft/atlases/blocks.json.
+    atlas_textures: set[str] = set()
+    models_root = MOD_DIR / "assets" / "advanced_ae" / "models"
+    for p in sorted(models_root.rglob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        for v in (d.get("textures") or {}).values():
+            if isinstance(v, str) and v.startswith("advanced_ae:"):
+                atlas_textures.add(v)
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": res}
+                for res in sorted(atlas_textures)
+            ]
+        },
+    )
 
-def filter_recipes() -> int:
-    """Keep only recipe types supported natively (vanilla + advanced_ae:reaction)."""
-    rec_dir = MOD_DIR / "data" / "advanced_ae" / "recipe"
-    if not rec_dir.exists():
-        return 0
-    removed = 0
-    for p in list(rec_dir.rglob("*.json")):
-        try:
-            d = json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
-            p.unlink(missing_ok=True)
-            removed += 1
-            continue
-        if isinstance(d, dict) and d.get("type") not in ALLOWED_RECIPE_TYPES:
-            p.unlink(missing_ok=True)
-            removed += 1
-    return removed
+    # Ship LGPL-3.0 attribution NOTICE in mod/ (and assets must only hold plain resource paths).
+    notice = PORT_DIR / "NOTICE"
+    if notice.is_file():
+        (MOD_DIR / "NOTICE").write_bytes(notice.read_bytes())
+
+    return len(atlas_textures)
 
 
 def main() -> None:
@@ -431,19 +713,23 @@ def main() -> None:
         MOD_DIR,
         NAMESPACES,
         available_namespaces=AVAILABLE_NAMESPACES,
-        convert_loot=True,
+        convert_loot=False,
     )
-    removed_recipes = filter_recipes()
-    assets = cc.extract_assets(JAR_PATH, MOD_DIR, ["advanced_ae", "ae2"])
+    n_loot = write_loot_tables_26()
+    n_mctags = extract_minecraft_tags()
+    kept_r, gated_r, kept_a, gated_a = partition_and_write_optional_data()
+    assets = cc.extract_assets(JAR_PATH, MOD_DIR, ["advanced_ae"])
     n_blocks = write_horizon_blocks()
     n_items = write_horizon_items()
     write_creative_tab()
-    patch_lang_and_models()
+    n_atlas = patch_lang_and_models()
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
 
     print(
-        f"[PERMISSIVE_EXTRACT] data={counts} removed_unsupported_recipes={removed_recipes} "
-        f"assets={assets} horizon_blocks={n_blocks} horizon_items={n_items} licenses={licenses}"
+        f"[PERMISSIVE_EXTRACT] data={counts} loot_26={n_loot} mc_tags={n_mctags} "
+        f"recipes={kept_r}+{gated_r}gated adv={kept_a}+{gated_a}gated "
+        f"assets={assets} atlas_tex={n_atlas} horizon_blocks={n_blocks} horizon_items={n_items} "
+        f"licenses={licenses}"
     )
 
 

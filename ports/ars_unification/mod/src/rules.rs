@@ -515,38 +515,36 @@ pub fn integrated_dynamics_squeezer_allowed(has_output_fluid: bool, empty: bool)
     !has_output_fluid && !empty
 }
 
-/// Mirrors `AE2InscriberProcesser.getIngredient` (crush): must be INSCRIBE with empty top & bottom.
+/// Mirrors `AE2InscriberProcesser.getIngredient` (crush): top & bottom must be empty, middle non-empty.
+/// Note: upstream bytecode does NOT check `InscriberProcessType`.
 pub fn ae2_inscriber_crush_allowed(
-    is_inscribe: bool,
     top_empty: bool,
     bottom_empty: bool,
     middle_empty: bool,
 ) -> bool {
-    is_inscribe && top_empty && bottom_empty && !middle_empty
+    top_empty && bottom_empty && !middle_empty
 }
 
 /// Mirrors `AE2CircuitPrintingProcesser.getIngredient` (press):
-/// must be INSCRIBE, top or bottom contains an allowed press, middle non-empty, result != press.
+/// must be INSCRIBE, top contains exactly one allowed press item, bottom must be empty,
+/// middle non-empty, and result != top press item.
 pub fn ae2_inscriber_press_allowed(
     is_inscribe: bool,
     top_items: &[&str],
-    bottom_items: &[&str],
+    bottom_empty: bool,
     middle_empty: bool,
     result_item: &str,
     allowed_presses: &[String],
 ) -> bool {
-    if !is_inscribe || middle_empty {
+    if !is_inscribe || !bottom_empty || middle_empty || top_items.len() != 1 {
         return false;
     }
-    let has_allowed_press = top_items
-        .iter()
-        .chain(bottom_items.iter())
-        .any(|item| allowed_presses.iter().any(|p| p == item));
-    if !has_allowed_press {
+    let press_item = top_items[0];
+    if !allowed_presses.iter().any(|p| p == press_item) {
         return false;
     }
-    // Skip press-duplication recipes where the output is itself a press from top/bottom.
-    !top_items.contains(&result_item) && !bottom_items.contains(&result_item)
+    // Skip press-duplication recipes where the output is itself the press in top.
+    result_item != press_item
 }
 
 // ---------------------------------------------------------------------------
@@ -802,7 +800,6 @@ pub fn source_recipe_allowed(config: &Config, recipe: &SourceRecipe) -> bool {
             oritech_recipe_allowed(!recipe.meta.has_fluid_output, &fluid_refs, &[], 1)
         }
         ProcessorKind::Ae2InscriberCrush => ae2_inscriber_crush_allowed(
-            recipe.meta.ae2_is_inscribe,
             recipe.meta.ae2_top_items.is_empty(),
             recipe.meta.ae2_bottom_items.is_empty(),
             false,
@@ -810,17 +807,11 @@ pub fn source_recipe_allowed(config: &Config, recipe: &SourceRecipe) -> bool {
         ProcessorKind::Ae2InscriberCircuitPrinting => {
             let top_refs: Vec<&str> =
                 recipe.meta.ae2_top_items.iter().map(|s| s.as_str()).collect();
-            let bot_refs: Vec<&str> = recipe
-                .meta
-                .ae2_bottom_items
-                .iter()
-                .map(|s| s.as_str())
-                .collect();
             let result = recipe.outputs.first().map(|o| o.item_id.as_str()).unwrap_or("");
             ae2_inscriber_press_allowed(
                 recipe.meta.ae2_is_inscribe,
                 &top_refs,
-                &bot_refs,
+                recipe.meta.ae2_bottom_items.is_empty(),
                 false,
                 result,
                 &config.ae2_presses,
@@ -896,7 +887,8 @@ pub fn unify_recipes(
                 let mult = occultism_tier_multiplier(config.occultism_crusher_tier);
                 if (mult - 1.0).abs() > f32::EPSILON {
                     for out in &mut outputs {
-                        out.count = ((out.count as f32) * mult).round().max(1.0) as i32;
+                        // Upstream `OccultismCrusherProcessor.processCommon` truncates via `(int)(count * mult)`.
+                        out.count = (((out.count as f32) * mult) as i32).max(1);
                     }
                 }
             }
@@ -1038,12 +1030,12 @@ struct CacheEntry {
     recipe_index: Option<usize>,
 }
 
-/// Adaptive FIFO recipe cache matching `GenericRecipeCache` (initial size 8, 16-bit growth window).
+/// Adaptive FIFO recipe cache matching `GenericRecipeCache` (initial size 8, 32-bit growth window).
 #[derive(Clone, Debug)]
 pub struct RecipeCache {
     capacity: usize,
     entries: VecDeque<CacheEntry>,
-    ticks_above_size: u16,
+    ticks_above_size: u32,
     additions_this_tick: usize,
     hits: u64,
     misses: u64,
@@ -1088,7 +1080,7 @@ impl RecipeCache {
         self.misses
     }
 
-    pub fn ticks_above_size(&self) -> u16 {
+    pub fn ticks_above_size(&self) -> u32 {
         self.ticks_above_size
     }
 

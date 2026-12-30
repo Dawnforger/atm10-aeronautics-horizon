@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "xycraft_world:block/geyser_side",
+    "top": "xycraft_world:block/geyser_top",
+    "chunks": "xycraft_world:block/geyser_chunks",
+    "particle": "xycraft_world:block/geyser_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#chunks"
+        },
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        10,
+        2
+      ],
+      "to": [
+        14,
+        13,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#chunks"
+        },
+        "south": {
+          "texture": "#chunks"
+        },
+        "west": {
+          "texture": "#chunks"
+        },
+        "east": {
+          "texture": "#chunks"
+        }
+      }
+    }
+  ]
+}

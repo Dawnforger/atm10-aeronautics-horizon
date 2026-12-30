@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/salmon_pan"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/dinner/salmon/salmon_8"
+      }
     }
-  }
+  ]
 }

@@ -45,6 +45,41 @@ pub const DEFAULT_JUMP_COOLDOWN_TICKS: u64 = 4;
 /// Maximum number of per-boat jump state entries retained before pruning stale ones.
 pub const MAX_TRACKED_BOATS: usize = 512;
 
+/// Lowercase Horizon Options > Mods setting key for `jumpHeightInWater`.
+pub const SETTING_WATER_KEY: &str = "jump_height_in_water";
+
+/// Lowercase Horizon Options > Mods setting key for `jumpHeightOnLand`.
+pub const SETTING_LAND_KEY: &str = "jump_height_on_land";
+
+/// Practical upper bound for the Options > Mods UI slider (commands/TOML accept full `MAX_JUMP_HEIGHT`).
+pub const SETTING_MAX_JUMP_HEIGHT: f64 = 2.0;
+
+/// Step size for the Options > Mods UI sliders.
+pub const SETTING_STEP_JUMP_HEIGHT: f64 = 0.05;
+
+/// HUD element ID for the clean-room riding jump-charge bar.
+pub const HUD_BAR_ELEMENT_ID: &str = "jumpboat:jump_bar";
+
+/// Parent vanilla HUD layer for the riding jump-charge bar (hidden by F1).
+pub const HUD_BAR_PARENT_LAYER: &str = "minecraft:hotbar";
+
+/// Layer above which the riding jump-charge bar is ordered.
+pub const HUD_BAR_ABOVE_LAYER: &str = "minecraft:contextual_info_bar";
+
+/// Clean-room English labels and tooltips registered via `ClientHost::set_translations`.
+pub const EN_US_TRANSLATIONS: [(&str, &str); 4] = [
+    ("jumpboat.config.jump_height_in_water", "Jump Height in Water"),
+    (
+        "jumpboat.config.jump_height_in_water.tooltip",
+        "Upward velocity modifier when jumping a boat from water (default 0.4).",
+    ),
+    ("jumpboat.config.jump_height_on_land", "Jump Height on Land"),
+    (
+        "jumpboat.config.jump_height_on_land.tooltip",
+        "Upward velocity modifier when jumping a boat on land (default 0.3).",
+    ),
+];
+
 /// Validate a Horizon-style mod/channel identifier.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -228,8 +263,22 @@ impl BoatStatus {
 
 /// Infer boat status from fluid overlap and ground contact.
 pub fn infer_boat_status(has_water_at_body: bool, has_water_above: bool, on_ground: bool) -> BoatStatus {
+    infer_boat_status_detailed(has_water_at_body, has_water_above, false, on_ground)
+}
+
+/// Infer boat status from fluid overlap, flowing-above flag, and ground contact.
+pub fn infer_boat_status_detailed(
+    has_water_at_body: bool,
+    has_water_above: bool,
+    above_is_flowing: bool,
+    on_ground: bool,
+) -> BoatStatus {
     if has_water_above {
-        BoatStatus::UnderWater
+        if above_is_flowing {
+            BoatStatus::UnderFlowingWater
+        } else {
+            BoatStatus::UnderWater
+        }
     } else if has_water_at_body {
         BoatStatus::InWater
     } else if on_ground {
@@ -237,6 +286,33 @@ pub fn infer_boat_status(has_water_at_body: bool, has_water_above: bool, on_grou
     } else {
         BoatStatus::InAir
     }
+}
+
+/// Compute vanilla fluid surface height inside a block (`[0.0, 1.0]`).
+///
+/// Mirrors `FlowingFluid.getOwnHeight`: empty = `0.0`, falling = `1.0`, else `amount / 9.0`
+/// (so a full source block with `amount = 8` has surface height `8/9 ≈ 0.8889`).
+pub fn fluid_surface_height(amount: u8, falling: bool) -> f64 {
+    if amount == 0 {
+        0.0
+    } else if falling {
+        1.0
+    } else {
+        (amount.min(8) as f64) / 9.0
+    }
+}
+
+/// True if a fluid block at `block_y` overlaps the boat body starting at `min_y`.
+pub fn fluid_overlaps_body(block_y: i32, amount: u8, falling: bool, min_y: f64) -> bool {
+    amount > 0 && (block_y as f64) + fluid_surface_height(amount, falling) > min_y
+}
+
+/// True if a fluid block at `block_y` covers the boat's top face (`max_y + 0.001`).
+///
+/// Prevents surface-floating boats whose `max_y` is inside the water block (e.g. `62.9625`
+/// floating above source surface `62.8889`) from being misclassified as `UNDER_WATER`.
+pub fn fluid_covers_top(block_y: i32, amount: u8, falling: bool, max_y: f64) -> bool {
+    amount > 0 && (block_y as f64) + fluid_surface_height(amount, falling) > max_y + 0.001
 }
 
 /// Return true if `entity_kind` identifies a vanilla or modded boat/raft vehicle.
@@ -279,17 +355,23 @@ pub fn sample_points_for_boat(min: [f64; 3], max: [f64; 3]) -> Vec<[i32; 3]> {
     out
 }
 
-/// Deterministically sample unique block positions immediately above a boat AABB.
+/// Deterministically sample unique block positions that could cover a boat's top face.
+///
+/// Covers `floor(max[1])..=floor(max[1] + 0.001)` so callers can compare each block's
+/// actual fluid surface height via [`fluid_covers_top`] without missing boundary blocks.
 pub fn sample_above_points_for_boat(min: [f64; 3], max: [f64; 3]) -> Vec<[i32; 3]> {
     let x0 = (min[0] + 0.001).floor() as i32;
     let x1 = (max[0] - 0.001).floor() as i32;
-    let y = (max[1] + 0.001).floor() as i32;
+    let y0 = max[1].floor() as i32;
+    let y1 = (max[1] + 0.001).floor() as i32;
     let z0 = (min[2] + 0.001).floor() as i32;
     let z1 = (max[2] - 0.001).floor() as i32;
     let mut out = Vec::new();
     for x in x0..=x1.max(x0) {
-        for z in z0..=z1.max(z0) {
-            out.push([x, y, z]);
+        for y in y0..=y1.max(y0) {
+            for z in z0..=z1.max(z0) {
+                out.push([x, y, z]);
+            }
         }
     }
     out
@@ -437,10 +519,26 @@ pub struct JumpChargeState {
 }
 
 impl JumpChargeState {
-    /// Begin charging a boat jump.
+    /// Begin charging a boat jump, resetting elapsed ticks to zero.
     pub fn begin(&mut self) {
         self.charging = true;
         self.ticks = 0;
+    }
+
+    /// Begin charging only if not already charging (ignores OS key-repeat events).
+    pub fn begin_if_idle(&mut self) {
+        if !self.charging {
+            self.begin();
+        }
+    }
+
+    /// Current riding-jump scale (`0.0..=1.0`) for HUD meter rendering.
+    pub fn scale(&self) -> f32 {
+        if !self.charging {
+            0.0
+        } else {
+            vanilla_jump_scale(self.ticks)
+        }
     }
 
     /// Advance the charge counter by one client tick while held.
@@ -467,4 +565,21 @@ impl JumpChargeState {
         self.cancel();
         Some(boost_level_from_scale(vanilla_jump_scale(ticks)))
     }
+}
+
+/// Compute `(border, track, fill)` rectangles `[x, y, w, h]` for the clean-room jump bar.
+///
+/// Positioned directly above the hotbar (`182x5` inner track at `gui_height - 29`), matching
+/// vanilla's horse/camel jump meter dimensions.
+pub fn jump_bar_rects(gui_width: f32, gui_height: f32, scale: f32) -> ([f32; 4], [f32; 4], [f32; 4]) {
+    let bar_w = 182.0_f32;
+    let bar_h = 5.0_f32;
+    let x = ((gui_width - bar_w) * 0.5).floor();
+    let y = (gui_height - 29.0).floor();
+    let fill_w = (scale.clamp(0.0, 1.0) * 182.0).floor().clamp(0.0, bar_w);
+    (
+        [x - 1.0, y - 1.0, bar_w + 2.0, bar_h + 2.0],
+        [x, y, bar_w, bar_h],
+        [x, y, fill_w, bar_h],
+    )
 }

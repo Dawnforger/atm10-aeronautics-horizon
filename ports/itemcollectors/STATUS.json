@@ -3,17 +3,16 @@
   "pkg_id": "itemcollectors",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 85,
-  "tests_summary": "14 logic + 7 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (portable native-1 .hmod, 39993 bytes)",
+  "status": "approved",
+  "parity_pct": 88,
+  "tests_summary": "16/16 logic, 11/11 FakeHost, 39/39 headless (5.57s, 0 log errors; filters=1/9 -> 0/9 via replace_data, 2/2 loot give mine dropped 1), visual_block_check PASS (2/2 crisp collectors, 0 warnings), texture_audit 100% (2/2 blks/itms, 0 ARR leaks), dist/itemcollectors.hmod 44,045 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/itemcollectors.hmod",
   "gaps": [
-    "ARR_USE_JAR: upstream textures/models/lang/atlases were NOT copied; clean-room procedural 16x16 textures, pedestal models, blockstates, 26.4.1 item definitions, and en_us.json are generated instead.",
     "ItemEntityRef does not expose NeoForge getPersistentData(), so PreventRemoteMovement / AllowMachineRemoteMovement NBT marker filtering exists only as pure helper rules::allows_remote_movement (unit-tested) and is not enforced on live item entities.",
     "Advanced collector 9-slot filter uses real single-item ModContainer slots (max_stack = 1) rather than virtual ghost DummySlots; /itemcollectors filter also supports NBT-only filter entries.",
     "ItemCollectorsConfig defaults (basic max=5 no-filter, advanced max=7 filter) are compiled in; per-instance TOML config file reload is not yet wired.",
-    "Block definitions use template minecraft:stone with occludes=false (full-block collision/outline rather than the 13-box rotated pedestal VoxelShape).",
-    "Wave-level horizon-launcher native-build and live headless verification are deferred to the orchestrator."
+    "Recipes and basic advancement substitute vanilla minecraft:ender_pearl / minecraft:obsidian for upstream #c:ender_pearls / #c:obsidians tags so they remain craftable standalone in Horizon without an external c: tag pack.",
+    "tooltip color uses packed ARGB tuple field (0xFF55_FFFF aqua / 0xFFAA_AAAA gray) rather than per-span gold coloring on the range integer because TextStyle is not re-exported at the mod_api root."
   ]
 }

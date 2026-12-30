@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:torsion_spring"
+    },
+    "title": {
+      "translate": "advancement.simulated.rewind_time"
+    },
+    "description": {
+      "translate": "advancement.simulated.rewind_time.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:what_goes_down",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

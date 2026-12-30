@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/osmium"
-  },
+  "ingredient": "#c:ores/osmium",
   "result": {
     "id": "alltheores:osmium_ingot",
     "count": 1

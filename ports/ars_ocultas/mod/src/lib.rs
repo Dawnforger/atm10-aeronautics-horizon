@@ -431,11 +431,12 @@ fn execute_action(state: &State, dim: &str, action: CommandAction) -> Vec<String
         }
         CommandAction::Recipes => rules::format_recipes(),
         CommandAction::InspectAltar => {
-            let snapshots: Vec<([i32; 3], AltarSnapshot)> = lock(&state.altars)
+            let mut snapshots: Vec<([i32; 3], AltarSnapshot)> = lock(&state.altars)
                 .iter()
                 .filter(|((d, _), _)| d == dim)
                 .map(|((_, pos), snap)| (*pos, *snap))
                 .collect();
+            snapshots.sort_by_key(|(pos, _)| *pos);
             if snapshots.is_empty() {
                 vec!["No ticking Sacrificial Altars recorded in this dimension.".to_owned()]
             } else {
@@ -576,26 +577,18 @@ impl Hooks for ArsOcultas {
                 shatter_gem,
                 ..
             } => {
-                if shatter_gem {
-                    let pitch = rules::fragile_shatter_pitch(0.5);
-                    let _ = level.play_sound(
-                        server,
-                        "minecraft:block.glass.break",
-                        [
-                            f64::from(pos[0]) + 0.5,
-                            f64::from(pos[1]) + 0.5,
-                            f64::from(pos[2]) + 0.5,
-                        ],
-                        SoundSource::Players,
-                        1.0,
-                        pitch,
-                    );
-                }
+                // Do not play the fragile shatter sound while placement is rejected
+                // awaiting Ars Nouveau's MobJarTile API.
+                let suffix = if shatter_gem {
+                    " (gem would shatter on success)"
+                } else {
+                    ""
+                };
                 game::tell(
                     server,
                     event.click.player,
                     format!(
-                        "Ars Ocultas: Soul Gem placement of {entity_id} requires Ars Nouveau MobJarTile API."
+                        "Ars Ocultas: Soul Gem placement of {entity_id} requires Ars Nouveau MobJarTile API{suffix}."
                     ),
                 );
                 *event.cancellation_result = InteractionResult::Fail;
@@ -823,6 +816,125 @@ mod tests {
             state.spirit_filter("minecraft:overworld", [1, 64, 2]),
             Some(true)
         );
+        // Same position in another dimension is tracked independently
+        assert_eq!(state.spirit_filter("minecraft:the_nether", [1, 64, 2]), None);
+        state.set_spirit_filter("minecraft:the_nether".into(), [1, 64, 2], false);
+        assert_eq!(
+            state.spirit_filter("minecraft:the_nether", [1, 64, 2]),
+            Some(false)
+        );
+        assert_eq!(
+            state.spirit_filter("minecraft:overworld", [1, 64, 2]),
+            Some(true)
+        );
         assert_eq!(ALTAR_TICK_INTERVAL, 300);
+    }
+
+    #[test]
+    fn inspect_altar_sorts_deterministically_and_filters_dimension() {
+        let state = State::default();
+        lock(&state.altars).insert(
+            ("minecraft:overworld".to_owned(), [10, 100, 0]),
+            AltarSnapshot {
+                occupied_slots: 1,
+                has_bowl_above: false,
+                status_code: 0,
+                nearby_source: 0,
+                last_tick: 10,
+            },
+        );
+        lock(&state.altars).insert(
+            ("minecraft:overworld".to_owned(), [-2, 100, 5]),
+            AltarSnapshot {
+                occupied_slots: 4,
+                has_bowl_above: true,
+                status_code: 3,
+                nearby_source: 5000,
+                last_tick: 300,
+            },
+        );
+        lock(&state.altars).insert(
+            ("minecraft:the_end".to_owned(), [0, 64, 0]),
+            AltarSnapshot {
+                occupied_slots: 0,
+                has_bowl_above: false,
+                status_code: 0,
+                nearby_source: 0,
+                last_tick: 20,
+            },
+        );
+        let lines = execute_action(&state, "minecraft:overworld", CommandAction::InspectAltar);
+        assert_eq!(lines.len(), 2);
+        assert!(lines[0].contains("[-2, 100, 5]"), "expected sorted first: {}", lines[0]);
+        assert!(lines[1].contains("[10, 100, 0]"), "expected sorted second: {}", lines[1]);
+        let end_lines = execute_action(&state, "minecraft:the_end", CommandAction::InspectAltar);
+        assert_eq!(end_lines.len(), 1);
+        assert!(end_lines[0].contains("[0, 64, 0]"));
+    }
+
+    #[test]
+    fn run_mod_command_dispatches_place_recipes_and_ignores_other_mods() {
+        let mod_impl = ArsOcultas::default();
+        let state = mod_impl.s.clone();
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(mod_impl))];
+        testing::with_mods(entries.into(), || {
+            let _world =
+                mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = FakeHost::new();
+            let hooks = ArsOcultas { s: state.clone() };
+
+            // `config place false` mutates config and emits feedback
+            let place_inv = CommandInvocation::new(
+                vec!["ars_ocultas".into(), "config".into(), "place".into()],
+                vec![CommandArgument::new(
+                    "enabled".to_string(),
+                    CommandArgumentValue::Boolean(false),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ev = RunModCommandEvent {
+                command: &place_inv,
+                source: &CommandSource::Console {
+                    permission: PermissionLevel::Owners,
+                },
+                cancelled: false,
+            };
+            assert_eq!(hooks.run_mod_command(&mut host, &mut ev), Flow::Cancel);
+            assert!(!state.config().containment_jar_soul_gem_place);
+
+            // `recipes` outputs header + 5 recipes
+            let recipes_inv = CommandInvocation::new(
+                vec!["ars_ocultas".into(), "recipes".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ev2 = RunModCommandEvent {
+                command: &recipes_inv,
+                source: &CommandSource::Console {
+                    permission: PermissionLevel::Owners,
+                },
+                cancelled: false,
+            };
+            assert_eq!(hooks.run_mod_command(&mut host, &mut ev2), Flow::Cancel);
+            assert_eq!(host.commands.feedback.len(), 7);
+
+            // Unknown mod command passes through
+            let other_inv = CommandInvocation::new(
+                vec!["other_mod".into(), "status".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ev3 = RunModCommandEvent {
+                command: &other_inv,
+                source: &CommandSource::Console {
+                    permission: PermissionLevel::Owners,
+                },
+                cancelled: false,
+            };
+            assert_eq!(hooks.run_mod_command(&mut host, &mut ev3), Flow::Continue);
+        });
     }
 }

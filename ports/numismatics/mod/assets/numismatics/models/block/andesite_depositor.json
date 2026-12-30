@@ -1,1 +1,9 @@
-{"parent":"minecraft:block/orientable","textures":{"front":"numismatics:block/depositor/andesite_depositor_slot","particle":"create:block/andesite_casing","side":"create:block/andesite_casing","top":"numismatics:block/depositor/andesite_depositor_select"}}
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "numismatics:block/depositor/andesite_depositor_slot",
+    "particle": "numismatics:block/compat/andesite_casing",
+    "side": "numismatics:block/compat/andesite_casing",
+    "top": "numismatics:block/depositor/andesite_depositor_select"
+  }
+}

@@ -3,18 +3,20 @@
   "pkg_id": "excessive_utilities",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 42,
-  "tests_summary": "13 logic tests passed, 4 FakeHost SDK tests passed; build_content.py (125 blocks, 81 items, client-only [[jar]] assets/excessive_utilities); cargo-horizon-mod build + check passed (94369 bytes, portable)",
+  "status": "approved",
+  "parity_pct": 55,
+  "tests_summary": "13 logic tests passed, 4 FakeHost SDK tests passed; build_content.py (125 blocks, 81 items, 125 MC 26.4.1 block loot tables, 1 creative tab, 9 blockstate aliases, 14 clean-room block models + transfer_pipe item fix, 572 item defs, 207 clean-room lang keys); texture_audit: tex=100% ok=True blk=125/125 itm=206/206 furn=0 fb=0 ldr=0(up:14) mtex=0 arr=0; validation: 0 errors; .hmod 327389 bytes (portable)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/excessive_utilities.hmod",
+  "hmod_size_bytes": 327389,
+  "hmod_sha256": "76e9349a4f86ea4f9237d8219ae2c00facd0ee706f606d4357ad61998d6bcd51",
   "gaps": [
     "No PlayerAbilities.mayfly setter in Horizon 0342a42 mod API: Angel Ring tracks 64.0 GP draw and Chicken Wing / Flying Squid rings clamp velocity, but true creative-style Angel Ring flight is not wired.",
-    "No Curios/Trinkets accessory slot API: rings activate from inventory/hotbar rather than a Curios ring slot.",
+    "No Curios/Trinkets accessory slot API and InventoryTickEvent has no player ref: rings/unstable ingot tick against the first server player rather than a per-player Curios slot.",
     "FE energy / fluid transfer networks (Transfer Nodes/Pipes, Drums fluid I/O, Generator fuel burning, Crusher/Resonator/QED/Enchanter recipe GUIs, Ender/Quantum Quarry mining, Filing Cabinets, Bag of Holding) are not yet wired to Horizon container menus or capability providers.",
     "Custom entities (MagicalBoomerangEntity, FlatTransferNodeEntity) and dimensions (The Depths, Last Millennium) are not yet ported.",
-    "Remaining ~340 colored/carved/decorative block variants, 719 recipes, 475 loot tables, and 738 advancements are not yet converted/emitted (client-only [[jar]] layer omits data/ to avoid 1.21.1 vs 26.4.1 schema mismatches).",
-    "Source jar neoforge.mods.toml declares license='LGPL-3.0-only', while port policy is ARR_USE_JAR; strictly obeyed ARR_USE_JAR (0 asset bytes in .hmod).",
-    "MC 1.21.1 jar lacks assets/excessive_utilities/items/*.json definitions introduced in 1.21.4; client rendering of item models may require clean-room pointer JSONs in a follow-up wave."
+    "Remaining ~340 colored/carved/decorative block variants, 719 recipes, and 738 advancements are not yet converted/emitted; all 125 declared blocks use clean-room self-drop loot tables (night-only moon_stone_ore, silk-touch cursed_earth, crop age-7 drops not yet modeled).",
+    "Redstone clock updates neighbors on pulse toggle without yet updating the visual powered blockstate property; red_coal furnace burn GP consumer registers under UUID 0 rather than furnace owner.",
+    "Upstream META-INF/neoforge.mods.toml declares license='LGPL-3.0-only'; port strictly enforces ARR_USE_JAR (0 upstream PNG/OGG/OBJ/MTL/asset bytes in .hmod, clean-room JSON overrides + [[jar]] SHA-512 layer)."
   ]
 }

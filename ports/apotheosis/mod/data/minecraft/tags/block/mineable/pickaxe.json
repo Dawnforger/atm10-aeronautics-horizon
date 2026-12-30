@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "apotheosis:boss_spawner",
+    "apotheosis:reforging_table",
+    "apotheosis:simple_reforging_table",
+    "apotheosis:augmenting_table",
+    "apotheosis:gem_case",
+    "apotheosis:ender_gem_case"
+  ]
+}

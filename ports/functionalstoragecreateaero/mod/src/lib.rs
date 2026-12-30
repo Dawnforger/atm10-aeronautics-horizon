@@ -230,6 +230,66 @@ mod tests {
         );
         let out = game::run_command(&state, &miss).unwrap();
         assert!(out.contains("slot=-1"), "got: {out}");
+
+        // Integer args passed to number parameters (e.g. `fsca hit 0 0 0`) also work
+        let int_hit = make_invocation(
+            &["fsca", "hit"],
+            vec![
+                CommandArgument::new("x".into(), CommandArgumentValue::Integer(0)),
+                CommandArgument::new("y".into(), CommandArgumentValue::Integer(0)),
+                CommandArgument::new("z".into(), CommandArgumentValue::Integer(0)),
+            ],
+        );
+        let out = game::run_command(&state, &int_hit).unwrap();
+        assert!(out.contains("slot=3"), "got: {out}");
+
+        // Fluid sim confirms upstream two-pass single-tank fill
+        let fluid_sim = make_invocation(
+            &["fsca", "sim_fluid"],
+            vec![
+                CommandArgument::new("capacity".into(), CommandArgumentValue::Integer(4000)),
+                CommandArgument::new("fill".into(), CommandArgumentValue::Integer(6000)),
+            ],
+        );
+        let out = game::run_command(&state, &fluid_sim).unwrap();
+        assert_eq!(
+            out,
+            "[fsca] fluid_sim cap=4000 req=6000 accepted=4000 tank0=4000 tank1=0"
+        );
+    }
+
+    #[test]
+    fn command_check_accepts_string_id_and_rejects_non_drawer() {
+        let state = game::RuntimeState::default();
+        let str_arg = make_invocation(
+            &["fsca", "check"],
+            vec![CommandArgument::new(
+                "block".into(),
+                CommandArgumentValue::String("functionalstorage:compacting_drawer".into()),
+            )],
+        );
+        let out = game::run_command(&state, &str_arg).unwrap();
+        assert_eq!(
+            out,
+            "[fsca] block=functionalstorage:compacting_drawer relocatable=true item_mounted=true fluid_mounted=false"
+        );
+
+        let chest = make_invocation(
+            &["fsca", "check"],
+            vec![CommandArgument::new(
+                "block".into(),
+                CommandArgumentValue::Id(Identifier::parse("minecraft:chest").unwrap()),
+            )],
+        );
+        let out = game::run_command(&state, &chest).unwrap();
+        assert_eq!(
+            out,
+            "[fsca] block=minecraft:chest relocatable=false item_mounted=false fluid_mounted=false"
+        );
+
+        // Unknown subcommand under fsca is not swallowed
+        let unknown = make_invocation(&["fsca", "nope"], vec![]);
+        assert!(game::run_command(&state, &unknown).is_none());
     }
 
     #[test]

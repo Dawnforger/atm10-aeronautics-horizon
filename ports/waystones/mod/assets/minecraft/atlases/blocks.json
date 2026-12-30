@@ -1,0 +1,144 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/andesite_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/blackstone_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/chiseled_sandstone_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/deepslate_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/end_stone_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/fleeting_memorial"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/moss_template"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/mossy_andesite_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/mud_bricks_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/portstone_runes"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/prismarine_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/purpur_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/red_nether_bricks_waystone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/sharestone_runes"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/warp_plate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/warp_plate_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/warp_plate_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/warp_plate_lock"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/warp_plate_runes"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/warp_portal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/warp_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:block/waystone_runes"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/attuned_shard"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/blank_scroll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/bound_scroll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/crumbling_attuned_shard"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/deepslate_shard"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/dormant_shard"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/epitaph"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/portal_scroll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/return_scroll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/twinbound_feather"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/warp_dust"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/warp_scroll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "waystones:item/warp_stone"
+    }
+  ]
+}

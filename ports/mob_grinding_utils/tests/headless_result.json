@@ -1,6 +1,6 @@
 {
   "mod_id": "mob_grinding_utils",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-a836d2c2d73a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -59,9 +59,179 @@
       "step": "9:assert_message",
       "ok": true,
       "detail": "needle='100 XP' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 0, 100, 0' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.mob_grinding_utils.saw] from loot table mob_grinding_utils:blocks/saw\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 1, 100, 0' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.mob_grinding_utils.tank] from loot table mob_grinding_utils:blocks/tank\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 2, 100, 0' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.mob_grinding_utils.ender_inhibitor_on] from loot table mob_grinding_utils:blocks/ender_inhibitor_off\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 3, 100, 0' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Dirt] from loot table mob_grinding_utils:blocks/dreadful_dirt\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 4, 100, 0' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Filled tank at (4, 100, 0) with 50000 mB -> 50000/1024000 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='50000/1024000 mB' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 5, 100, 0' matched=True seen=['Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)', 'Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items, 1 fluid (fluid_xp), 0 tracked machines']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 6, 100, 0' matched=True seen=['Changed the block at 0, 100, 0', 'Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)', '500 XP = 10000 mB Fluid XP (lvl 19, 10 jelly babies, 50 XP bottles)']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 7, 100, 0' matched=True seen=['Dropped 1 [block.mob_grinding_utils.saw] from loot table mob_grinding_utils:blocks/saw', 'Changed the block at 0, 100, 0', 'Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB', 'Beheading minecraft:wither_skeleton -> minecraft:wither_skeleton_skull (10% per upgrade, up to 100%)']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 8, 100, 0' matched=True seen=['Found 1 matching item(s) on player Player93151', 'Dropped 1 [block.mob_grinding_utils.saw] from loot table mob_grinding_utils:blocks/saw', 'Changed the block at 0, 100, 0', 'Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)', 'Filled tank at (10, 64, 10) with 2000 mB -> 2000/32000 mB']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"MGU stats: tanks=3 fans=1 saws=1 hoppers=0 taps=0 solidifiers=1 spawners=0 inhibitors=1 mufflers=0 dirt=2 saw_kills=0 inhibited=0 muffled=0\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='dirt=' matched=True seen=['Changed the block at 1, 100, 0', 'Found 1 matching item(s) on player Player93151', 'Dropped 1 [block.mob_grinding_utils.saw] from loot table mob_grinding_utils:blocks/saw', 'Changed the block at 0, 100, 0', 'Tank at (10, 64, 10): 2000/32000 mB (6%, 100 XP)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.63s\nload items: 0.80s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 0.9s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mob_grinding_utils-796622-26441.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 359.028196ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 420.489782ms\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.8
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c1734b593b9fd871\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4728 images in 4537 places (191 repeats share one)\nHorizon: block models incomplete (assets/mob_grinding_utils/models/block/xp_tap.json); using the missing model\nHorizon: missing block model mob_grinding_utils:block/xp_tap: assets/mob_grinding_utils/models/block/xp_tap.json\nHorizon: missing block model mob_grinding_utils:block/wither_muffler: assets/mob_grinding_utils/models/block/wither_muffler.json\nHorizon: missing block model mob_grinding_utils:block/tinted_glass_c0: assets/mob_grinding_utils/models/block/tinted_glass_c0.json\nHorizon: missing block model mob_grinding_utils:block/fan_on: assets/mob_grinding_utils/models/block/fan_on.json\nHorizon: missing block model mob_grinding_utils:block/fan: assets/mob_grinding_utils/models/block/fan.json\nHorizon: missing block model mob_grinding_utils:block/entity_spawner: assets/mob_grinding_utils/models/block/entity_spawner.json\nHorizon: missing block model mob_grinding_utils:block/entity_conveyor: assets/mob_grinding_utils/models/block/entity_conveyor.json\nHorizon: missing block model mob_grinding_utils:block/ender_inhibitor_on: assets/mob_grinding_utils/models/block/ender_inhibitor_on.json\nHorizon: missing block model mob_grinding_utils:block/ender_inhibitor_off: assets/mob_grinding_utils/models/block/ender_inhibitor_off.json\nHorizon: missing block model mob_grinding_utils:block/dragon_muffler: assets/mob_grinding_utils/models/block/dragon_muffler.json\nHorizon: block sprites: 1335 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.57s\nload pack tables: 2.67s\nload items: 2.84s\nHorizon: resources loaded in 2.9s; 37896 block states, 1732 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mob_grinding_utils-341478-34513.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=cbfa41 features=68367f packs=bc6dee resources=59cfdf defaults=aa5573 recipes=17335d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 294.090662ms\nHorizon: live features ready in 333.990941ms\nHorizon: network recipes key: mods=61f747 features=791e5d packs=ed8aad resources=bb44dc defaults=c0b986 recipes=ee8938\nHorizon: the network recipes are built (75 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.92
 }

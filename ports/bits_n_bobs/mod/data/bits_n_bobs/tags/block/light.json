@@ -1,4 +1,10 @@
 {
+  "remove": [
+    {
+      "id": "create:industrial_iron_block",
+      "required": false
+    }
+  ],
   "values": [
     {
       "id": "#create:brittle",

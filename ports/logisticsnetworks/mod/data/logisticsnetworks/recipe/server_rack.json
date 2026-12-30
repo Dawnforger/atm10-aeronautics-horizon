@@ -7,24 +7,12 @@
     "NSN"
   ],
   "key": {
-    "E": {
-      "item": "minecraft:echo_shard"
-    },
-    "C": {
-      "item": "minecraft:crafter"
-    },
-    "O": {
-      "item": "minecraft:crying_obsidian"
-    },
-    "P": {
-      "item": "logisticsnetworks:computer"
-    },
-    "N": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "S": {
-      "item": "minecraft:nether_star"
-    }
+    "E": "minecraft:echo_shard",
+    "C": "minecraft:crafter",
+    "O": "minecraft:crying_obsidian",
+    "P": "logisticsnetworks:computer",
+    "N": "minecraft:netherite_ingot",
+    "S": "minecraft:nether_star"
   },
   "result": {
     "id": "logisticsnetworks:server_rack",

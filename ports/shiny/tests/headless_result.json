@@ -1,6 +1,6 @@
 {
   "mod_id": "shiny",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-065217adfc49/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-d57b44731eab/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -43,25 +43,110 @@
     {
       "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='100.00%' matched=True seen=['[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+      "detail": "needle='0.20%' matched=True seen=['[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Shiny Bucket of Axolotl] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='100.00%' matched=True seen=['[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "9:command",
       "ok": true,
       "detail": "{\"chat\":[],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='Shiny Pig' matched=True seen=['[Shiny!] Spawned Shiny Pig at (0.5, 69.0, 0.5).', 'Gave 1 [Shiny Bucket of Axolotl] to Player93151', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+      "detail": "needle='between 0 and 10000' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='0.20%' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Bucket of Shiny Pufferfish] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Bucket of Shiny Pufferfish' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Bucket of Shiny Salmon] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Bucket of Shiny Salmon' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Bucket of Shiny Cod] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Bucket of Shiny Cod' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Bucket of Shiny Tropical Fish] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Bucket of Shiny Tropical Fish' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Bucket of Shiny Axolotl] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Bucket of Shiny Axolotl' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Shiny Pig' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='not shiny-eligible' matched=True seen=['[Shiny!] basis_points must be between 0 and 10000.', '[Shiny!] Set spawn chance to 100.00% (1.0000, 10000 bp)', '[Shiny!] Current spawn chance: 0.20% (0.0020)', '[Shiny!] 82 eligible mobs (incl. ender_dragon); 5 buckets: shiny_pufferfish_bucket, shiny_salmon_bucket, shiny_cod_bucket, shiny_tropical_fish_bucket, shiny_axolotl_bucket', '[Shiny!] chance=0.20% (0.0020), ender_dragon=5.00%, eligible_mobs=82, buckets=5, conversions=5, shiny_seen=0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: worldgen data loaded in 836.417948ms\nHorizon: live features ready in 913.56494ms\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=20e1dd features=77cfa2 packs=31b6c5 resources=0a3130 defaults=e710c9 recipes=286560\nHorizon: the network recipes are built (1328 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 7.81
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/379c7d7b509d71d1\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4718 images in 4527 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.65s\nload pack tables: 2.74s\nload items: 2.90s\nHorizon: resources loaded in 3.0s; 37858 block states, 1729 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-shiny-107173-43631.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=008c1d features=c9d47f packs=476940 resources=4dad1a defaults=fb37e0 recipes=f7dffc\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 738.918504ms\nHorizon: live features ready in 799.501955ms\nHorizon: network recipes key: mods=8e17d4 features=8c51d3 packs=c7b9f3 resources=1a1032 defaults=b10a4d recipes=21784d\nHorizon: the network recipes are built (114 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.58
 }

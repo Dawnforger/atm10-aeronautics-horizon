@@ -44,10 +44,110 @@
     {
       "action": "assert_message",
       "contains": "Energy paradigm set to Neo"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p xycraft_core:errored_bucket 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft systems xycraft_core:cleanup_capability frequency"
+    },
+    {
+      "action": "assert_message",
+      "contains": "frequency is"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft systems xycraft_core:cleanup_capability enabled false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "is now disabled"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft systems xycraft_core:bogus enabled"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown system"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft config paradigm"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Energy paradigm is Neo"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft color set @p 0xFF00FF"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Favored color set to"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft color get @p"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Favored color:"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft stage unlock xycraft_core:test_stage @p"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unlocked stage xycraft_core:test_stage for 1/1"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft stage list @p"
+    },
+    {
+      "action": "assert_message",
+      "contains": "xycraft_core:test_stage"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft stage lock xycraft_core:test_stage @p"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Locked stage xycraft_core:test_stage for 1/1"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft stage unlock all @a"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unlocked all stages"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft stage lock all @a"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Locked all stages"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*xycraft_core",
-    "panicked at.*xycraft_core"
+    "panicked at.*xycraft_core",
+    "recipes: invalid ingredient",
+    "invalid data file data/xycraft",
+    "invalid data file data/c/",
+    "Unknown atlas source"
   ]
 }

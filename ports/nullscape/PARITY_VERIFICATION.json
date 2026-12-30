@@ -1,0 +1,17 @@
+{
+  "port_id": "nullscape",
+  "verdict": "APPROVED",
+  "parity_pct": 15,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon mod_content.rs:3079,3091 refuses vanilla dimension/terrain overrides from mods (data/minecraft/{dimension,dimension_type,worldgen/biome,worldgen/noise_settings,worldgen/density_function}).",
+    "Horizon [[jar]] layers ignore pack.mcmeta version overlays (1-21-2/4/9-overlay) and do not run horizon-port-pack::upgrade at load time.",
+    "data/minecraft/loot_table/blocks/amethyst_block.json excluded due to MC 1.21 conditions/condition schema mismatch in Horizon loot.rs (preventing double-drop regression).",
+    "3 nullscape biomes, 60 noises, 91 density functions, 98 configured_feature, 9 configured_carver, 93 placed_feature, 2 configured_surface_builder, and 1 advancement are excluded due to 1.21 vs 26.4.1 schema mismatches.",
+    "All 5 processor_list files use 1.21 output_state.Name (rejected by BlockStateJsonCodec::decode expecting id/string), blocking /place structure nullscape:rift and dragon_skeleton; natural gen also depends on excluded shadowlands biome."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (b35a9dfdc718...c8b44) and dist/nullscape.hmod (641 B, 1 entry, 0 assets, 0 data; strict ARR_USE_JAR / Stardust Labs License). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). wave_verify.py passed 39/39 steps (6.58s, 0 log errors): 9 templates loaded with 3 exact assert_block checks, nullscape:nullscape ran, amethyst_block dropped 1 (no double-drop regression), minecraft:the_end opened, and locate structure minecraft:end_city returned [896, ~, 2096] proving end_cities.json override is active. Parity 15% is honestly capped by Horizon 0342a42 worldgen/overlay limits. visual: n/a (0 declared blocks)."
+}

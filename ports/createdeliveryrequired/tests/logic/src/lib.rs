@@ -248,6 +248,22 @@ mod tests {
         assert_eq!(cleared.zones, 1);
         assert_eq!(cleared.offers, 10);
         assert!(w.zones.is_empty());
+
+        // Breaking a P2P link cancels requests/listings referencing it.
+        let p3 = 3u128;
+        w.register_p2p_link(p3, "minecraft:overworld", [2, 64, 2], "Depot");
+        assert_eq!(w.p2p_link_at("minecraft:overworld", [2, 64, 2]).unwrap().owner, p3);
+        w.create_p2p_request(p3, "minecraft:overworld", "minecraft:diamond", 4, 100)
+            .unwrap();
+        w.create_p2p_listing(p3, "minecraft:overworld", "minecraft:emerald", 2, 80)
+            .unwrap();
+        assert_eq!(w.remove_p2p_link_at("minecraft:overworld", [2, 64, 2]), (true, 1, 1));
+        assert!(w.p2p_link_at("minecraft:overworld", [2, 64, 2]).is_none());
+        assert!(w.p2p_requests.is_empty());
+        assert!(w.p2p_listings.is_empty());
+        w.register_p2p_terminal(p3, "minecraft:overworld", [3, 64, 2]);
+        assert_eq!(w.p2p_terminal_owner("minecraft:overworld", [3, 64, 2]), Some(p3));
+        assert!(w.remove_p2p_terminal_at("minecraft:overworld", [3, 64, 2]));
     }
 
     #[test]

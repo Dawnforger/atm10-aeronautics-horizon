@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:sandstone",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:sandstone_lower_roof"
+  }
+}

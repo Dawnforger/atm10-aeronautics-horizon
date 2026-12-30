@@ -1,0 +1,18 @@
+{
+  "port_id": "energymeter",
+  "verdict": "APPROVED",
+  "parity_pct": 76,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No standardized cross-mod FE/RF IEnergyStorage capability ecosystem on Horizon 0342a42 yet; full forwarding/split/transfer/consume engine is implemented in rules.rs and exercised via /energymeter inject",
+    "Custom 3-tab animated GUI screens (MeterScreen / MonitorScreen) and front digital display BlockEntityRenderer are deferred; right-click displays live status and /energymeter configures all settings",
+    "Optional ComputerCraft peripheral (MeterPeripheral) and GuideME book are absent (no Horizon ports yet); all 11 MeterPeripheral.getData() fields are exposed via rules::MeterSnapshot and /energymeter status",
+    "Upstream WidgetTooltipMixin is not applicable without vanilla widget screens",
+    "Monitor blockstate omits upstream horizontal/vertical controller-offset properties (using controller bool + multiblock_type + BE width/height NBT instead); blockstate variants match assets/energymeter/blockstates/monitor.json (bottom,facing,multiblock_type)",
+    "ARR_USE_JAR: upstream textures/models/blockstates/lang are wired via [[jar]] (take = [\"assets/energymeter\"], client-only layer) plus clean-room assets/minecraft/atlases/blocks.json (32 block textures); zero upstream ARR bytes bundled in .hmod"
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/energymeter.hmod (40,358 B, 22 entries, SHA-256 9848a6097d76478253ae163f21e60ec14f962d9adf9bb0de23b39631c8b4d77e, 2 declared blocks, 2 items, 2 BEs, texture_audit 100% ok=True arr=0, STATIC_OK #246). Live wave_verify.py passed 37/37 steps in 8.68s with 0 log_errors: gives, setblock meter, front-face IO guard error, set south IN / east OUT / limit 2000, inject 2000 FE -> wait 0.4s -> single-counted Total: 2.0 kFE, calc 1500, format 2.5 MFE/t, loot give mine (meter count=3, monitor count=5), mismatched-facing monitor exclusion (Formed 2x1 monitor), and reset. Visual check PASS 2/2 (energymeter_fronts.png, facing=south): crisp dark-steel meter and monitor screens, 0 texture warnings."
+}

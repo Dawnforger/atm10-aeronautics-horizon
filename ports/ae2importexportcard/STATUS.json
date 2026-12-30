@@ -3,16 +3,22 @@
   "pkg_id": "ae2importexportcard",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 58,
-  "tests_summary": "10/10 logic + 5/5 FakeHost + check OK (0 warnings, portable)",
+  "status": "approved",
+  "parity_pct": 64,
+  "declared_blocks": 0,
+  "declared_items": 3,
+  "texture_score_pct": 100,
+  "texture_ok": true,
+  "tests_summary": "16/16 logic + 11/11 FakeHost + texture_audit 100% ok=True + wave_verify 38/38 (4.28s, 0 log errors) + check.sh OK (0 warnings, portable)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ae2importexportcard.hmod",
+  "hmod_sha256": "877e1de3f4d84634045279392a6b72f8994030d20b2dadf9393d4f9676f6e025",
   "gaps": [
     "No JVM bytecode mixins in Horizon 0342a42: upstream MEStorageMenuMixin, MEStorageScreenMixin, WirelessTerminalItemMixin, AbstractContainerScreenAccessor, SlotAccessor, and MinecraftMixin cannot patch AE2/ae2wtlib classes; live transfers use a strictly item-conserving per-player NetworkBuffer instead of an AE2 IGrid.",
     "No AE2 AEBaseScreen style engine: UpgradeScreen, BlockPickerAmountScreen, and CuriosSlotPanel are replaced by /ae2iec commands and right-click ItemPart status summaries.",
     "No AE2 crafting CPU grid: crafting_card upgrade state is tracked and validated, but automatic ICraftingPlan job dispatch is not wired.",
-    "Optional compat not present on Horizon 0342a42: curios (selected_curio_slots component and rules are ported, no Curios slot host), appflux (FE energy export), mekanism (chemical handlers), and IFluidHandlerItem fluid container draining.",
-    "All 3 shaped recipes are extracted cleanly under data/ae2importexportcard/recipe/, but reference ae2:* ingredients that require an AE2 Horizon port to craft in survival."
+    "Optional compat not present on Horizon 0342a42: curios (selected_curio_slots component, pruning, and rules are ported, no Curios slot host), appflux (FE energy export), mekanism (chemical handlers), and IFluidHandlerItem fluid container draining.",
+    "All 3 shaped recipes and matching recipe-unlock advancements are converted to MC 26.4.1 flat-string format and gated via Hooks::data_pack_files on ctx.mods().get(\"ae2\") (also staged in optional_data/ae2/) so standalone worlds log zero invalid data file errors; survival crafting requires an AE2 Horizon port.",
+    "Upstream jar bundles META-INF/jarjar/GrandPower-3.0.2.jar (MIT, 8 classes) solely for appflux energy compat; omitted."
   ]
 }

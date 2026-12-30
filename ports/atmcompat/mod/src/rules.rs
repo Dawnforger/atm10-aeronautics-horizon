@@ -176,7 +176,7 @@ pub const CAPACITORS: [CapacitorSpec; 3] = [
     CapacitorSpec {
         id: "atmcompat:allthemodium_capacitor",
         legacy_id: "allthemodium:allthemodium_capacitor",
-        display_name: "Allthemodium Capacitor",
+        display_name: "Modial Capacitor",
         tier: Tier::Allthemodium,
         base_modifier: 4.0,
         rarity: Rarity::Rare,
@@ -185,7 +185,7 @@ pub const CAPACITORS: [CapacitorSpec; 3] = [
     CapacitorSpec {
         id: "atmcompat:vibranium_capacitor",
         legacy_id: "allthemodium:vibranium_capacitor",
-        display_name: "Vibranium Capacitor",
+        display_name: "Vibranic Capacitor",
         tier: Tier::Vibranium,
         base_modifier: 5.0,
         rarity: Rarity::Epic,
@@ -194,7 +194,7 @@ pub const CAPACITORS: [CapacitorSpec; 3] = [
     CapacitorSpec {
         id: "atmcompat:unobtainium_capacitor",
         legacy_id: "allthemodium:unobtainium_capacitor",
-        display_name: "Unobtainium Capacitor",
+        display_name: "Unobtained Capacitor",
         tier: Tier::Unobtainium,
         base_modifier: 6.0,
         rarity: Rarity::Epic,
@@ -241,7 +241,7 @@ pub const GRINDING_BALLS: [GrindingBallSpec; 3] = [
     GrindingBallSpec {
         id: "atmcompat:allthemodium_grinding_ball",
         legacy_id: "allthemodium:allthemodium_grinding_ball",
-        display_name: "Allthemodium Grinding Ball",
+        display_name: "Modium Grinding Ball",
         tier: Tier::Allthemodium,
         output_multiplier: 1.85,
         bonus_multiplier: 1.75,

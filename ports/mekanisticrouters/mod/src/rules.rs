@@ -199,12 +199,13 @@ impl RefillSection {
         }
     }
 
+    /// Cycle through sections in upstream `ChemicalRefillModule.Section` enum ordinal order.
     pub const fn cycle(self) -> Self {
         match self {
-            Self::Armor => Self::Main,
             Self::Main => Self::MainNoHotbar,
-            Self::MainNoHotbar => Self::Offhand,
-            Self::Offhand => Self::Armor,
+            Self::MainNoHotbar => Self::Armor,
+            Self::Armor => Self::Offhand,
+            Self::Offhand => Self::Main,
         }
     }
 
@@ -432,6 +433,11 @@ impl ChemicalHandler {
         self.tanks.iter().map(|t| t.capacity).sum()
     }
 
+    /// Exact port of `MekRouters.getStoredChemical(ItemStack)`: returns tank 0 if at least one tank exists.
+    pub fn get_stored_chemical(&self) -> Option<&ChemicalStack> {
+        self.tanks.first().map(|t| &t.contents)
+    }
+
     /// Extract up to `amount` from the first non-empty tank (matching `extractChemical(long, Action)`).
     pub fn extract_any(&mut self, amount: u64, execute: bool) -> ChemicalStack {
         if amount == 0 {
@@ -594,7 +600,26 @@ impl ChemicalFilter {
         }
     }
 
+    /// Mirror of `new ChemicalFilter(ItemStack)` using tank 0 of the item's chemical handler.
+    pub fn from_handler(handler: Option<&ChemicalHandler>) -> Self {
+        match handler.and_then(ChemicalHandler::get_stored_chemical) {
+            Some(stack) if !stack.is_empty() => Self::from_stack(stack),
+            _ => Self::from_stack(&ChemicalStack::empty()),
+        }
+    }
+
+    /// Mirror of `ChemicalFilter.matchItem(ItemStack, IModuleFlags)`.
+    pub fn match_item(&self, handler: Option<&ChemicalHandler>, flags: FilterFlags) -> bool {
+        let Some(stack) = handler.and_then(ChemicalHandler::get_stored_chemical) else {
+            return false;
+        };
+        self.match_chemical(stack, flags)
+    }
+
     pub fn match_chemical(&self, stack: &ChemicalStack, flags: FilterFlags) -> bool {
+        if stack.is_empty() || self.chemical_id.is_empty() {
+            return false;
+        }
         if stack.id == self.chemical_id {
             return true;
         }
@@ -605,6 +630,58 @@ impl ChemicalFilter {
                 .any(|t| self.chemical_tags.iter().any(|ft| ft == t));
         }
         false
+    }
+}
+
+/// Exact port of `ChemicalModule1.isItemValidForFilter(ItemStack)`.
+///
+/// Empty slots and Modular Routers smart filters are always accepted; otherwise the stack
+/// must have count `<= 1` and hold a non-empty chemical in tank 0.
+pub fn is_item_valid_for_filter(
+    stack_count: u32,
+    is_smart_filter: bool,
+    handler: Option<&ChemicalHandler>,
+) -> bool {
+    if stack_count == 0 || is_smart_filter {
+        return true;
+    }
+    if stack_count > 1 {
+        return false;
+    }
+    handler
+        .and_then(ChemicalHandler::get_stored_chemical)
+        .is_some_and(|s| !s.is_empty())
+}
+
+/// Result of `ChemicalRefillModule.doModuleValidation`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RefillValidation {
+    Ok,
+    BadDimension,
+}
+
+impl RefillValidation {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Ok => "ok",
+            Self::BadDimension => "bad_dimension",
+        }
+    }
+
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Ok => "OK",
+            Self::BadDimension => "Dimension blacklisted",
+        }
+    }
+}
+
+/// Validate a player's current dimension against Modular Routers' dimension blacklist.
+pub fn validate_refill_dimension(player_dim: &str, dim_blacklist: &[&str]) -> RefillValidation {
+    if dim_blacklist.contains(&player_dim) {
+        RefillValidation::BadDimension
+    } else {
+        RefillValidation::Ok
     }
 }
 
@@ -719,6 +796,11 @@ pub struct RefillOutcome {
 ///
 /// Shares one transfer budget (`get_router_max_transfer`) across matching slots
 /// in the selected `RefillSection`, respecting dimension blacklists and radiation config.
+///
+/// Note on upstream 1.2.0 parity: the Java bytecode subtracts `(sim - transferred)` from
+/// the remaining budget (always 0 when the full simulated amount transfers) and always
+/// returns `false` from `execute()`. This port intentionally subtracts `moved.amount`
+/// to enforce the shared per-operation budget and reports exact `RefillOutcome` counts.
 #[allow(clippy::too_many_arguments)]
 pub fn execute_refill_module(
     config: MrConfig,

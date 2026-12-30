@@ -1,0 +1,17 @@
+{
+  "port_id": "ars_technica",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Ars Nouveau is not ported: no live spell execution for the 11 glyphs, no Source Jar network for Source Motor / Transmutation Turret, no ManaCap/MANA_REGEN_EFFECT integration (full-set mana restore is tracked in mod state only), and no ars_nouveau:glyph / enchanting_apparatus / dye / sauce:armor_upgrade recipes (58/61 upstream recipes depend on Ars Nouveau / Create / Sauce).",
+    "Create is not ported: no rotational kinetic SU network for Source Motor, no create:mixing / create_enchantment_industry:grinding recipes, no Schematicannon speed boost mixin, and runic_spanner is a standalone item instead of a data component on create:wrench.",
+    "Curios slot API is not available on Horizon 0342a42 (spy_monocle zoom and transmutation_focus Fortune slot effects are pending).",
+    "GeckoLib animated models/renderers (processing entities, turret, relay), custom config GUIs (SourceMotorScreen, RelayTileScreen, RuneTileScreen, CooldownScreen), Ponder scenes, and upstream pocket_factory .ogg audio are not bundled (jukebox_song uses vanilla minecraft:music_disc.cat fallback unless layered from user's local jar).",
+    "3 un-overridden jar fallback model/blockstate files still reference unported create:block/creative_casing, create:block/flap_display_front, and ars_nouveau:block/relay_deposit (non-blocking: all 3 placed blocks render cleanly with zero checkerboards)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, NOTICE bundled, 3 declared blocks: source_motor, precise_relay, transmutation_turret; 36 items). Verified dist/ars_technica.hmod (85,570 B, 190 entries, SHA-256 13b0dcff..., texture_audit 100% ok=True, STATIC_OK #449). Live wave_verify.py passed 33/33 steps in 5.47s with 0 log_errors. Visual check PASS 3/3 (every declared block) in ars_technica_blocks.png, 0 checkerboards."
+}

@@ -6,6 +6,22 @@
     "explosion_resistance": 6.0,
     "sounds": "minecraft:stone",
     "requires_tool": true,
-    "occludes": true
+    "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west",
+        "up",
+        "down"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "up"
   }
 }

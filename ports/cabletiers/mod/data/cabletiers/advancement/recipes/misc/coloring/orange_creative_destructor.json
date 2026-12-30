@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/orange_creative_destructor"
+        "recipes": "cabletiers:coloring/orange_creative_destructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:storage_blocks/nickel"
-    }
+    "#c:storage_blocks/nickel"
   ],
   "result": {
     "id": "alltheores:nickel_ingot",

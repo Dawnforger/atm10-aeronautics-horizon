@@ -10,11 +10,11 @@ mod game;
 use mod_api::*;
 use rules::{
     AbsorptionHopperState, BlockCoord, EntitySpawnerState, Facing, FanState, FluidTank, Rng,
-    WorldState, XpMath, XpSolidifierState, XpTapState, ALL_BLOCKS, ALL_ITEMS,
-    BOTTLE_XP_MB, CONVEYOR_SPEED, FAN_MAX_UPGRADES, HOPPER_TANK_CAPACITY_MB,
+    WorldState, XpMath, XpSolidifierState, XpTapState, ALL_BLOCKS, ALL_ITEMS, BOTTLE_XP_MB,
+    CONVEYOR_SPEED, DIRT_TICK_INTERVAL, FAN_MAX_UPGRADES, HOPPER_TANK_CAPACITY_MB,
     JUMBO_TANK_CAPACITY_MB, MASHER_MAX_UPGRADES, MOD_ID, SAW_TICK_INTERVAL,
     SINK_TANK_CAPACITY_MB, SOLIDIFIER_TANK_CAPACITY_MB, SOLID_XP_BABY_VALUE, SPIKES_DAMAGE,
-    TANK_CAPACITY_MB,
+    TANK_CAPACITY_MB, XP_ORB_DEFAULT_MB,
 };
 use std::sync::{Arc, Mutex};
 
@@ -68,10 +68,9 @@ struct ConveyorPart;
 #[mod_api::horizon_part]
 impl BlockPart for ConveyorPart {
     fn entity_inside(&self, _level: &mut dyn LevelRandomHost, event: &mut EntityInsideEvent<'_>) {
-        event.effects.run_after(
-            InsideEffect::Freeze,
-            EntityWrite::Push([0.0, 0.0, -CONVEYOR_SPEED]),
-        );
+        let push = rules::conveyor_push_vector(Facing::North);
+        debug_assert!((push[2] + CONVEYOR_SPEED).abs() < 1e-9);
+        event.effects.run_after(InsideEffect::Freeze, EntityWrite::Push(push));
     }
 
     fn can_entity_destroy(&self, _host: &dyn Host, _event: &mut CanEntityDestroyEvent) -> Option<bool> {
@@ -79,7 +78,7 @@ impl BlockPart for ConveyorPart {
     }
 }
 
-/// Block part attached to Dreadful / Delightful Dirt (`random_tick` + wither/dragon immune).
+/// Block part attached to Dreadful / Delightful Dirt (tracks coords for `server_tick` spawning).
 struct DirtPart {
     state: Arc<ModState>,
     hostile: bool,
@@ -87,16 +86,35 @@ struct DirtPart {
 
 #[mod_api::horizon_part]
 impl BlockPart for DirtPart {
-    fn random_tick(&self, _level: &mut dyn LevelWriteHost, _event: &mut RandomTickEvent) -> Flow {
-        let _chosen = self.state.next_rng(|r| {
-            if self.hostile {
-                rules::dreadful_dirt_spawn(0, 0, r)
-            } else {
-                rules::delightful_dirt_spawn(15, 0, r)
-            }
-        });
-        // Note: LevelWriteHost in random_tick does not expose entity spawning directly;
-        // actual mob spawning is executed via `server_tick` when dirt coordinates are tracked.
+    fn on_place(&self, _level: &mut dyn LevelWriteHost, event: &mut OnPlaceEvent) -> Flow {
+        let key = (
+            event.dimension.key().id().to_owned(),
+            [event.pos.x, event.pos.y, event.pos.z],
+        );
+        game::lock(&self.state.world)
+            .dirt_blocks
+            .insert(key, self.hostile);
+        Flow::Continue
+    }
+
+    fn remove_block(&self, _level: &dyn LevelHost, event: &mut RemoveBlockEvent) -> Option<BlockState> {
+        let key = (
+            event.dimension.key().id().to_owned(),
+            [event.pos.x, event.pos.y, event.pos.z],
+        );
+        game::lock(&self.state.world).dirt_blocks.remove(&key);
+        None
+    }
+
+    fn random_tick(&self, _level: &mut dyn LevelWriteHost, event: &mut RandomTickEvent) -> Flow {
+        let key = (
+            event.dimension.key().id().to_owned(),
+            [event.pos.x, event.pos.y, event.pos.z],
+        );
+        game::lock(&self.state.world)
+            .dirt_blocks
+            .entry(key)
+            .or_insert(self.hostile);
         Flow::Continue
     }
 
@@ -105,7 +123,38 @@ impl BlockPart for DirtPart {
     }
 }
 
-/// Block part making all other MGU blocks wither/dragon immune.
+/// Block part for MGU machines & utilities (auto-registers/cleans state on place/remove).
+struct MachinePart {
+    state: Arc<ModState>,
+    path: &'static str,
+}
+
+#[mod_api::horizon_part]
+impl BlockPart for MachinePart {
+    fn on_place(&self, _level: &mut dyn LevelWriteHost, event: &mut OnPlaceEvent) -> Flow {
+        let key = (
+            event.dimension.key().id().to_owned(),
+            [event.pos.x, event.pos.y, event.pos.z],
+        );
+        game::lock(&self.state.world).register_placed_block(self.path, key);
+        Flow::Continue
+    }
+
+    fn remove_block(&self, _level: &dyn LevelHost, event: &mut RemoveBlockEvent) -> Option<BlockState> {
+        let key = (
+            event.dimension.key().id().to_owned(),
+            [event.pos.x, event.pos.y, event.pos.z],
+        );
+        game::lock(&self.state.world).remove_placed_block(&key);
+        None
+    }
+
+    fn can_entity_destroy(&self, _host: &dyn Host, _event: &mut CanEntityDestroyEvent) -> Option<bool> {
+        Some(false)
+    }
+}
+
+/// Block part making decorative MGU blocks wither/dragon immune.
 struct ImmunePart;
 
 #[mod_api::horizon_part]
@@ -132,10 +181,31 @@ impl MobGrindingUtils {
         } else {
             String::new()
         };
-        self.execute_command_in(&dim, command)
+        let block_cap = if command.starts_with("mgu fill_tank ") {
+            let parts: Vec<&str> = command.split_whitespace().collect();
+            if let (Ok(x), Ok(y), Ok(z)) = (
+                parts.get(2).unwrap_or(&"").parse::<i32>(),
+                parts.get(3).unwrap_or(&"").parse::<i32>(),
+                parts.get(4).unwrap_or(&"").parse::<i32>(),
+            ) {
+                host.level(&dim)
+                    .and_then(|lvl| lvl.block(host, [x, y, z]))
+                    .and_then(|b| Self::tank_capacity_for(game::block_id(host, b)))
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        self.execute_command_in(&dim, command, block_cap)
     }
 
-    fn execute_command_in(&self, dim: &str, command: &str) -> Option<String> {
+    fn execute_command_in(
+        &self,
+        dim: &str,
+        command: &str,
+        default_tank_cap: Option<u32>,
+    ) -> Option<String> {
         let parts: Vec<&str> = command.split_whitespace().collect();
         if parts.first().copied() != Some("mgu") {
             return None;
@@ -150,7 +220,7 @@ impl MobGrindingUtils {
             Some("stats") => {
                 let w = game::lock(&self.state.world);
                 Some(format!(
-                    "MGU stats: tanks={} fans={} saws={} hoppers={} taps={} solidifiers={} spawners={} inhibitors={} mufflers={} saw_kills={} inhibited={} muffled={}",
+                    "MGU stats: tanks={} fans={} saws={} hoppers={} taps={} solidifiers={} spawners={} inhibitors={} mufflers={} dirt={} saw_kills={} inhibited={} muffled={}",
                     w.tanks.len(),
                     w.fans.len(),
                     w.saws.len(),
@@ -160,6 +230,7 @@ impl MobGrindingUtils {
                     w.spawners.len(),
                     w.ender_inhibitors.len(),
                     w.wither_mufflers.len() + w.dragon_mufflers.len(),
+                    w.dirt_blocks.len(),
                     w.saw_kills,
                     w.teleports_inhibited,
                     w.sounds_muffled
@@ -201,9 +272,10 @@ impl MobGrindingUtils {
                 let y: i32 = parts.get(3)?.parse().ok()?;
                 let z: i32 = parts.get(4)?.parse().ok()?;
                 let mb: u32 = parts.get(5)?.parse().ok()?;
+                let cap = default_tank_cap.unwrap_or(TANK_CAPACITY_MB);
                 let mut w = game::lock(&self.state.world);
                 let key = (dim.to_owned(), [x, y, z]);
-                let tank = w.tanks.entry(key).or_insert_with(|| FluidTank::new(TANK_CAPACITY_MB));
+                let tank = w.tanks.entry(key).or_insert_with(|| FluidTank::new(cap));
                 let added = tank.fill(mb);
                 Some(format!(
                     "Filled tank at ({x}, {y}, {z}) with {added} mB -> {}/{} mB",
@@ -233,13 +305,39 @@ impl MobGrindingUtils {
         }
     }
 
+    fn is_tracked_machine(path: &str) -> bool {
+        matches!(
+            path,
+            "fan"
+                | "saw"
+                | "absorption_hopper"
+                | "tank"
+                | "tank_sink"
+                | "jumbo_tank"
+                | "xp_tap"
+                | "wither_muffler"
+                | "dragon_muffler"
+                | "ender_inhibitor_on"
+                | "ender_inhibitor_off"
+                | "xpsolidifier"
+                | "entity_spawner"
+        )
+    }
+
     fn tick_fan(&self, host: &mut dyn ServerHost, dim: &str, pos: [i32; 3], level: LevelRef) {
+        let block_facing = level
+            .block_property(host, pos, "facing")
+            .and_then(|s| Facing::from_name(&s));
         let fan = {
             let mut w = game::lock(&self.state.world);
-            w.fans
+            let entry = w
+                .fans
                 .entry(Self::coord(dim, pos))
-                .or_insert_with(|| FanState::new(Facing::North))
-                .clone()
+                .or_insert_with(|| FanState::new(block_facing.unwrap_or(Facing::North)));
+            if let Some(f) = block_facing {
+                entry.facing = f;
+            }
+            entry.clone()
         };
         if !fan.active {
             return;
@@ -286,6 +384,7 @@ impl MobGrindingUtils {
             return;
         };
         let burn_ticks = (saw.burn_seconds() * 20) as i32;
+        let saw_coord = Self::coord(dim, pos);
         for entity in entities {
             let Some(kind_key) = entity.kind(host) else {
                 continue;
@@ -298,11 +397,70 @@ impl MobGrindingUtils {
             if burn_ticks > 0 {
                 let _ = entity.set_remaining_fire_ticks(host, burn_ticks);
             }
-            let hurt_ok = entity
-                .hurt(host, "mob_grinding_utils:spikes", dmg, None, None)
-                .unwrap_or(false);
-            if hurt_ok {
-                game::lock(&self.state.world).saw_kills += 1;
+            game::lock(&self.state.world)
+                .recent_saw_hits
+                .insert(entity.id(), saw_coord.clone());
+            let _ = entity.hurt(host, "mob_grinding_utils:spikes", dmg, None, None);
+        }
+    }
+
+    fn tick_hopper(&self, host: &mut dyn ServerHost, dim: &str, pos: [i32; 3], level: LevelRef) {
+        let radius = {
+            let mut w = game::lock(&self.state.world);
+            let h = w.hoppers.entry(Self::coord(dim, pos)).or_default();
+            // Push buffered Fluid XP into any adjacent tracked MGU tank.
+            if h.tank.amount_mb > 0 {
+                let mut buffered = h.tank.amount_mb;
+                for f in [
+                    Facing::Down,
+                    Facing::Up,
+                    Facing::North,
+                    Facing::South,
+                    Facing::West,
+                    Facing::East,
+                ] {
+                    let d = f.offset();
+                    let npos = [pos[0] + d[0], pos[1] + d[1], pos[2] + d[2]];
+                    if let Some(tank) = w.tanks.get_mut(&Self::coord(dim, npos)) {
+                        let moved = tank.fill(buffered);
+                        buffered = buffered.saturating_sub(moved);
+                        if buffered == 0 {
+                            break;
+                        }
+                    }
+                }
+                if let Some(h_mut) = w.hoppers.get_mut(&Self::coord(dim, pos)) {
+                    h_mut.tank.amount_mb = buffered;
+                }
+            }
+            w.hoppers
+                .get(&Self::coord(dim, pos))
+                .map(AbsorptionHopperState::radius)
+                .unwrap_or(rules::HOPPER_BASE_RADIUS)
+        };
+        let cx = f64::from(pos[0]) + 0.5;
+        let cy = f64::from(pos[1]) + 0.5;
+        let cz = f64::from(pos[2]) + 0.5;
+        let min = [cx - radius, cy - radius, cz - radius];
+        let max = [cx + radius, cy + radius, cz + radius];
+        let Some(entities) = level.entities_in(host, min, max) else {
+            return;
+        };
+        for entity in entities {
+            let Some(kind_key) = entity.kind(host) else {
+                continue;
+            };
+            if kind_key.id(host) != "minecraft:experience_orb" {
+                continue;
+            }
+            let can_fit = game::lock(&self.state.world)
+                .hoppers
+                .get(&Self::coord(dim, pos))
+                .is_some_and(|h| h.tank.space_mb() >= XP_ORB_DEFAULT_MB);
+            if can_fit && entity.remove(host, RemovalReason::Discarded) {
+                if let Some(h) = game::lock(&self.state.world).hoppers.get_mut(&Self::coord(dim, pos)) {
+                    let _ = h.tank.fill(XP_ORB_DEFAULT_MB);
+                }
             }
         }
     }
@@ -372,6 +530,38 @@ impl MobGrindingUtils {
         }
     }
 
+    fn tick_dirt(&self, host: &mut dyn ServerHost, _dim: &str, pos: [i32; 3], hostile: bool, level: LevelRef) {
+        let above = [pos[0], pos[1] + 1, pos[2]];
+        let block_light = level.brightness(host, LightLayer::Block, above).unwrap_or(0).clamp(0, 15) as u8;
+        let sky_light = level.brightness(host, LightLayer::Sky, above).unwrap_or(0).clamp(0, 15) as u8;
+        let light = block_light.max(sky_light);
+        let min = [
+            f64::from(pos[0]) - 2.0,
+            f64::from(pos[1]),
+            f64::from(pos[2]) - 2.0,
+        ];
+        let max = [
+            f64::from(pos[0]) + 3.0,
+            f64::from(pos[1]) + 3.0,
+            f64::from(pos[2]) + 3.0,
+        ];
+        let nearby = level
+            .entities_in(host, min, max)
+            .map(|list| list.len())
+            .unwrap_or(0);
+        let chosen = self.state.next_rng(|r| {
+            if hostile {
+                rules::dreadful_dirt_spawn(light, nearby, r)
+            } else {
+                rules::delightful_dirt_spawn(light, nearby, r)
+            }
+        });
+        if let Some(mob_id) = chosen {
+            let at = [f64::from(pos[0]) + 0.5, f64::from(pos[1] + 1), f64::from(pos[2]) + 0.5];
+            let _ = game::spawn_mob(host, level, mob_id, at);
+        }
+    }
+
     #[allow(clippy::too_many_arguments)]
     fn handle_block_click(
         &self,
@@ -383,20 +573,34 @@ impl MobGrindingUtils {
         block_name: &str,
         level: LevelRef,
     ) -> bool {
+        let drop_pos = [
+            f64::from(pos[0]) + 0.5,
+            f64::from(pos[1]) + 1.0,
+            f64::from(pos[2]) + 0.5,
+        ];
+
         // Rotten / Golden Egg -> convert 5x5 patch into Dreadful / Delightful Dirt.
         if held_id == "mob_grinding_utils:rotten_egg"
             || held_id == "mob_grinding_utils:golden_egg"
         {
-            let target = if held_id.ends_with("rotten_egg") {
+            let is_cursed = held_id.ends_with("rotten_egg");
+            let target = if is_cursed {
                 "mob_grinding_utils:dreadful_dirt"
             } else {
                 "mob_grinding_utils:delightful_dirt"
             };
             let mut placed = 0u32;
             for [dx, dy, dz] in rules::egg_patch_offsets() {
-                if game::set_block(host, level, [pos[0] + dx, pos[1] + dy, pos[2] + dz], target) {
+                let np = [pos[0] + dx, pos[1] + dy, pos[2] + dz];
+                if game::set_block(host, level, np, target) {
+                    game::lock(&self.state.world)
+                        .dirt_blocks
+                        .insert(Self::coord(dim, np), is_cursed);
                     placed += 1;
                 }
+            }
+            if placed > 0 {
+                game::consume_selected_item(host, level, player, held_id, None, drop_pos);
             }
             game::tell(host, player, format!("Converted {placed} blocks to {target}."));
             return true;
@@ -405,32 +609,34 @@ impl MobGrindingUtils {
         // Tanks: deposit XP bucket / jelly baby, fill glass bottle (200 mB), or inspect.
         if let Some(cap) = Self::tank_capacity_for(block_name) {
             let key = Self::coord(dim, pos);
+            let mut consume: Option<(&str, Option<&str>)> = None;
+            let mut give_bottle = false;
             let msg = {
                 let mut w = game::lock(&self.state.world);
                 let tank = w.tanks.entry(key).or_insert_with(|| FluidTank::new(cap));
                 match held_id {
                     "mob_grinding_utils:fluid_xp_bucket" => {
                         let added = tank.fill(1_000);
+                        if added > 0 {
+                            consume = Some(("mob_grinding_utils:fluid_xp_bucket", Some("minecraft:bucket")));
+                        }
                         format!("Added {added} mB Fluid XP -> {}/{} mB.", tank.amount_mb, tank.capacity_mb)
                     }
                     "mob_grinding_utils:solid_xp_baby" => {
                         let added = tank.fill(rules::SOLID_XP_BABY_FLUID_MB);
+                        if added > 0 {
+                            consume = Some(("mob_grinding_utils:solid_xp_baby", None));
+                        }
                         format!("Dissolved Jelly Baby (+{added} mB) -> {}/{} mB.", tank.amount_mb, tank.capacity_mb)
                     }
                     "minecraft:glass_bottle" => {
                         if tank.fill_xp_bottle() {
-                            drop(w);
-                            game::drop_item(
-                                host,
-                                level,
-                                [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 1.0, f64::from(pos[2]) + 0.5],
-                                "minecraft:experience_bottle",
-                                1,
-                            );
-                            game::tell(host, player, "Filled Experience Bottle (-200 mB Fluid XP).");
-                            return true;
+                            consume = Some(("minecraft:glass_bottle", None));
+                            give_bottle = true;
+                            "Filled Experience Bottle (-200 mB Fluid XP).".to_owned()
+                        } else {
+                            format!("Need {BOTTLE_XP_MB} mB Fluid XP (have {} mB).", tank.amount_mb)
                         }
-                        format!("Need {BOTTLE_XP_MB} mB Fluid XP (have {} mB).", tank.amount_mb)
                     }
                     _ => format!(
                         "Fluid XP Tank: {}/{} mB ({}%, {} XP).",
@@ -441,16 +647,24 @@ impl MobGrindingUtils {
                     ),
                 }
             };
+            if let Some((exp, repl)) = consume {
+                game::consume_selected_item(host, level, player, exp, repl, drop_pos);
+            }
+            if give_bottle {
+                game::drop_item(host, level, drop_pos, "minecraft:experience_bottle", 1);
+            }
             game::tell(host, player, msg);
             return true;
         }
 
         // Fan: install upgrade or toggle.
         if block_name == "mob_grinding_utils:fan" {
+            let mut installed = false;
             let msg = {
                 let mut w = game::lock(&self.state.world);
                 let fan = w.fans.entry(Self::coord(dim, pos)).or_insert_with(|| FanState::new(Facing::North));
                 if fan.add_upgrade(held_id) {
+                    installed = true;
                     format!(
                         "Installed fan upgrade (width={}, height={}, speed={}, max={FAN_MAX_UPGRADES}).",
                         fan.width_upgrades, fan.height_upgrades, fan.speed_upgrades
@@ -460,16 +674,21 @@ impl MobGrindingUtils {
                     format!("Fan {}.", if fan.active { "enabled" } else { "disabled" })
                 }
             };
+            if installed {
+                game::consume_selected_item(host, level, player, held_id, None, drop_pos);
+            }
             game::tell(host, player, msg);
             return true;
         }
 
         // Saw: install upgrade or toggle.
         if block_name == "mob_grinding_utils:saw" {
+            let mut installed = false;
             let msg = {
                 let mut w = game::lock(&self.state.world);
                 let saw = w.saws.entry(Self::coord(dim, pos)).or_default();
                 if saw.add_upgrade(held_id) {
+                    installed = true;
                     format!(
                         "Installed saw upgrade (sharp={} smite={} arth={} fire={} loot={} behead={}).",
                         saw.upgrades.sharpness,
@@ -484,12 +703,16 @@ impl MobGrindingUtils {
                     format!("Mob Masher {}.", if saw.active { "enabled" } else { "disabled" })
                 }
             };
+            if installed {
+                game::consume_selected_item(host, level, player, held_id, None, drop_pos);
+            }
             game::tell(host, player, msg);
             return true;
         }
 
         // Absorption Hopper: upgrade or report.
         if block_name == "mob_grinding_utils:absorption_hopper" {
+            let mut installed = false;
             let msg = {
                 let mut w = game::lock(&self.state.world);
                 let h = w
@@ -497,6 +720,7 @@ impl MobGrindingUtils {
                     .entry(Self::coord(dim, pos))
                     .or_insert_with(AbsorptionHopperState::default);
                 if held_id == "mob_grinding_utils:absorption_upgrade" && h.add_upgrade() {
+                    installed = true;
                     format!("Absorption Hopper radius upgraded to {:.1} blocks.", h.radius())
                 } else {
                     format!(
@@ -507,6 +731,9 @@ impl MobGrindingUtils {
                     )
                 }
             };
+            if installed {
+                game::consume_selected_item(host, level, player, held_id, None, drop_pos);
+            }
             game::tell(host, player, msg);
             return true;
         }
@@ -525,6 +752,7 @@ impl MobGrindingUtils {
 
         // XP Solidifier: mould, speed upgrade, bucket deposit, or toggle.
         if block_name == "mob_grinding_utils:xpsolidifier" {
+            let mut consume: Option<(&str, Option<&str>)> = None;
             let msg = {
                 let mut w = game::lock(&self.state.world);
                 let s = w
@@ -533,11 +761,16 @@ impl MobGrindingUtils {
                     .or_insert_with(XpSolidifierState::default);
                 if held_id == "mob_grinding_utils:solid_xp_mould_baby" {
                     s.has_baby_mould = true;
+                    consume = Some(("mob_grinding_utils:solid_xp_mould_baby", None));
                     "Installed Jelly Baby Mould in XP Solidifier.".to_owned()
                 } else if held_id == "mob_grinding_utils:xp_solidifier_upgrade" && s.add_upgrade() {
+                    consume = Some(("mob_grinding_utils:xp_solidifier_upgrade", None));
                     format!("XP Solidifier speed upgraded ({}x).", s.speed_per_tick())
                 } else if held_id == "mob_grinding_utils:fluid_xp_bucket" {
                     let added = s.tank.fill(1_000);
+                    if added > 0 {
+                        consume = Some(("mob_grinding_utils:fluid_xp_bucket", Some("minecraft:bucket")));
+                    }
                     format!("Added {added} mB to XP Solidifier ({}/{} mB).", s.tank.amount_mb, SOLIDIFIER_TANK_CAPACITY_MB)
                 } else {
                     s.active = !s.active;
@@ -551,12 +784,16 @@ impl MobGrindingUtils {
                     )
                 }
             };
+            if let Some((exp, repl)) = consume {
+                game::consume_selected_item(host, level, player, exp, repl, drop_pos);
+            }
             game::tell(host, player, msg);
             return true;
         }
 
         // Entity Spawner: swab binding, upgrade, or toggle.
         if block_name == "mob_grinding_utils:entity_spawner" {
+            let mut consumed = false;
             let msg = {
                 let mut w = game::lock(&self.state.world);
                 let swab = w.swabbed_by_player.get(&player).cloned();
@@ -567,11 +804,13 @@ impl MobGrindingUtils {
                 if held_id == "mob_grinding_utils:mob_swab_used" {
                     if let Some(target) = swab {
                         sp.entity_id = Some(target.clone());
+                        consumed = true;
                         format!("Bound Entity Spawner to {target}.")
                     } else {
                         "Swab a mob first with a Mob Swab.".to_owned()
                     }
                 } else if sp.add_upgrade(held_id) {
+                    consumed = true;
                     let (rx, ry) = sp.spawn_radius();
                     format!("Entity Spawner range upgraded (xz={rx}, y={ry}).")
                 } else {
@@ -583,6 +822,9 @@ impl MobGrindingUtils {
                     )
                 }
             };
+            if consumed {
+                game::consume_selected_item(host, level, player, held_id, None, drop_pos);
+            }
             game::tell(host, player, msg);
             return true;
         }
@@ -648,6 +890,9 @@ impl Hooks for MobGrindingUtils {
                 "delightful_dirt" => {
                     r.block_part(key, DirtPart { state: self.state.clone(), hostile: false });
                 }
+                p if Self::is_tracked_machine(p) => {
+                    r.block_part(key, MachinePart { state: self.state.clone(), path: p });
+                }
                 _ => {
                     r.block_part(key, ImmunePart);
                 }
@@ -696,14 +941,24 @@ impl Hooks for MobGrindingUtils {
             return;
         };
         let dim = host.dimension().to_owned();
-        let (fans, saws, taps, solidifiers, spawners) = {
+        let (fans, saws, hoppers, taps, solidifiers, spawners, dirt) = {
             let w = game::lock(&self.state.world);
             (
                 w.fans.keys().filter(|(d, _)| d == &dim).map(|(_, p)| *p).collect::<Vec<_>>(),
                 w.saws.keys().filter(|(d, _)| d == &dim).map(|(_, p)| *p).collect::<Vec<_>>(),
+                w.hoppers.keys().filter(|(d, _)| d == &dim).map(|(_, p)| *p).collect::<Vec<_>>(),
                 w.taps.keys().filter(|(d, _)| d == &dim).map(|(_, p)| *p).collect::<Vec<_>>(),
                 w.solidifiers.keys().filter(|(d, _)| d == &dim).map(|(_, p)| *p).collect::<Vec<_>>(),
                 w.spawners.keys().filter(|(d, _)| d == &dim).map(|(_, p)| *p).collect::<Vec<_>>(),
+                if now.is_multiple_of(DIRT_TICK_INTERVAL) {
+                    w.dirt_blocks
+                        .iter()
+                        .filter(|((d, _), _)| d == &dim)
+                        .map(|((_, p), &h)| (*p, h))
+                        .collect::<Vec<_>>()
+                } else {
+                    Vec::new()
+                },
             )
         };
         for pos in fans {
@@ -711,6 +966,9 @@ impl Hooks for MobGrindingUtils {
         }
         for pos in saws {
             self.tick_saw(host, &dim, pos, level, now);
+        }
+        for pos in hoppers {
+            self.tick_hopper(host, &dim, pos, level);
         }
         for pos in taps {
             self.tick_xp_tap(host, &dim, pos, level);
@@ -720,6 +978,9 @@ impl Hooks for MobGrindingUtils {
         }
         for pos in spawners {
             self.tick_spawner(host, &dim, pos, level);
+        }
+        for (pos, hostile) in dirt {
+            self.tick_dirt(host, &dim, pos, hostile, level);
         }
     }
 
@@ -748,11 +1009,30 @@ impl Hooks for MobGrindingUtils {
         }
     }
 
+    fn living_death_post(&self, _host: &mut dyn ServerHost, event: &mut LivingDeathPostEvent<'_>) {
+        let mut w = game::lock(&self.state.world);
+        let saw_hit = w.recent_saw_hits.contains_key(&event.entity);
+        if saw_hit && event.damage_type == "mob_grinding_utils:spikes" {
+            w.saw_kills += 1;
+        }
+    }
+
     fn living_drops(&self, host: &mut dyn ServerHost, event: &mut LivingDropsEvent<'_>) -> Flow {
+        let saw_opt = {
+            let mut w = game::lock(&self.state.world);
+            w.recent_saw_hits
+                .remove(&event.entity)
+                .and_then(|coord| w.saws.get(&coord).cloned())
+        };
         if event.source.damage_type == "mob_grinding_utils:spikes" {
-            if let Some(head) = rules::beheading_drop(event.kind) {
-                if let Some(stack) = game::stack(host, head, 1) {
-                    event.drops.push(ItemDrop::new(stack, [0.0, 0.0, 0.0], [0.0, 0.2, 0.0], 10));
+            if let Some(saw) = saw_opt {
+                let head_opt = self
+                    .state
+                    .next_rng(|r| rules::roll_beheading(&saw, event.kind, r));
+                if let Some(head) = head_opt {
+                    if let Some(stack) = game::stack(host, head, 1) {
+                        event.drops.push(ItemDrop::new(stack, [0.0, 0.0, 0.0], [0.0, 0.2, 0.0], 10));
+                    }
                 }
             }
         }
@@ -770,27 +1050,63 @@ impl Hooks for MobGrindingUtils {
                 return Some(InteractionResult::Fail);
             }
             if let Some(player) = server.players().server_players().into_iter().next() {
+                let pid = player.uuid();
                 game::lock(&self.state.world)
                     .swabbed_by_player
-                    .insert(player.uuid(), event.kind.to_owned());
+                    .insert(pid, event.kind.to_owned());
+                if let Some(level) = server.level(event.dimension) {
+                    let pos = u32::try_from(event.entity)
+                        .ok()
+                        .and_then(|eid| server.entity(eid).and_then(|e| e.position(server)))
+                        .unwrap_or([0.0, 64.0, 0.0]);
+                    game::consume_selected_item(server, level, pid, held, None, pos);
+                    let label = format!("Used Mob Swab ({})", event.kind);
+                    game::give_or_drop_item(
+                        server,
+                        level,
+                        player,
+                        pos,
+                        "mob_grinding_utils:mob_swab_used",
+                        1,
+                        Some(&label),
+                    );
+                }
                 let _ = player.tell(server, Text::literal(format!("Swabbed {}.", event.kind)));
             }
             return Some(InteractionResult::Success);
         }
         if event.kind == "minecraft:chicken" {
             if let Some(level) = server.level(event.dimension) {
+                let pos = u32::try_from(event.entity)
+                    .ok()
+                    .and_then(|eid| server.entity(eid).and_then(|e| e.position(server)))?;
                 let drop = match held {
-                    "mob_grinding_utils:gm_chicken_feed_cursed" => Some("mob_grinding_utils:rotten_egg"),
-                    "mob_grinding_utils:nutritious_chicken_feed" => Some("mob_grinding_utils:golden_egg"),
+                    "mob_grinding_utils:gm_chicken_feed_cursed" => {
+                        Some("mob_grinding_utils:rotten_egg")
+                    }
+                    "mob_grinding_utils:nutritious_chicken_feed" => {
+                        Some("mob_grinding_utils:golden_egg")
+                    }
+                    "mob_grinding_utils:gm_chicken_feed" => server
+                        .players()
+                        .server_players()
+                        .into_iter()
+                        .next()
+                        .and_then(|p| {
+                            game::lock(&self.state.world)
+                                .swabbed_by_player
+                                .get(&p.uuid())
+                                .cloned()
+                        })
+                        .and_then(|mob| rules::spawn_egg_for(&mob)),
                     _ => None,
                 };
                 if let Some(item_id) = drop {
-                    if let Some(eid) = u32::try_from(event.entity).ok() {
-                        if let Some(pos) = server.entity(eid).and_then(|e| e.position(server)) {
-                            game::drop_item(server, level, pos, item_id, 1);
-                            return Some(InteractionResult::Success);
-                        }
+                    if let Some(p) = server.players().server_players().into_iter().next() {
+                        game::consume_selected_item(server, level, p.uuid(), held, None, pos);
                     }
+                    game::drop_item(server, level, pos, item_id, 1);
+                    return Some(InteractionResult::Success);
                 }
             }
         }
@@ -842,8 +1158,14 @@ impl Hooks for MobGrindingUtils {
         if game::item_id(server, event.stack.item()) != "mob_grinding_utils:solid_xp_baby" {
             return;
         }
-        let (_eaten, xp) = XpMath::solid_xp_total(event.stack.count(), false);
-        if let Some(p) = server.players().server_players().into_iter().next() {
+        let target_id = event.entity.and_then(|id| u32::try_from(id).ok());
+        let player = server
+            .players()
+            .server_players()
+            .into_iter()
+            .find(|p| target_id.is_none_or(|eid| p.entity().id() == eid));
+        if let Some(p) = player {
+            let (_eaten, xp) = XpMath::solid_xp_total(event.stack.count(), false);
             let _ = game::give_xp(server, p.uuid(), xp);
         }
     }
@@ -898,18 +1220,34 @@ mod tests {
 
             let stats = mgu.execute_command(&mut host, "mgu stats").unwrap();
             assert!(stats.contains("tanks=0"));
+            assert!(stats.contains("dirt=0"));
 
             let xp = mgu.execute_command(&mut host, "mgu xp 500").unwrap();
             assert!(xp.contains("10000 mB"));
             assert!(xp.contains("10 jelly babies"));
 
-            let fill = mgu.execute_command_in("minecraft:overworld", "mgu fill_tank 1 64 2 2000").unwrap();
+            let fill = mgu
+                .execute_command_in("minecraft:overworld", "mgu fill_tank 1 64 2 2000", None)
+                .unwrap();
             assert!(fill.contains("2000/32000 mB"));
 
-            let tank = mgu.execute_command_in("minecraft:overworld", "mgu tank 1 64 2").unwrap();
+            let fill_jumbo = mgu
+                .execute_command_in(
+                    "minecraft:overworld",
+                    "mgu fill_tank 5 64 5 50000",
+                    Some(JUMBO_TANK_CAPACITY_MB),
+                )
+                .unwrap();
+            assert!(fill_jumbo.contains("50000/1024000 mB"));
+
+            let tank = mgu
+                .execute_command_in("minecraft:overworld", "mgu tank 1 64 2", None)
+                .unwrap();
             assert!(tank.contains("100 XP"));
 
-            let behead = mgu.execute_command(&mut host, "mgu behead minecraft:wither_skeleton").unwrap();
+            let behead = mgu
+                .execute_command(&mut host, "mgu behead minecraft:wither_skeleton")
+                .unwrap();
             assert!(behead.contains("minecraft:wither_skeleton_skull"));
         });
     }
@@ -923,8 +1261,58 @@ mod tests {
         assert!(!w.is_ender_inhibited("minecraft:overworld", [20.0, 64.0, 0.0]));
 
         w.wither_mufflers.insert(("minecraft:overworld".to_owned(), [0, 64, 0]), true);
-        assert!(w.should_muffle_sound("minecraft:overworld", [5.0, 64.0, 0.0], "minecraft:entity.wither.spawn"));
-        assert!(!w.should_muffle_sound("minecraft:overworld", [5.0, 64.0, 0.0], "minecraft:entity.cow.ambient"));
+        assert!(w.should_muffle_sound(
+            "minecraft:overworld",
+            [5.0, 64.0, 0.0],
+            "minecraft:entity.wither.spawn"
+        ));
+        assert!(!w.should_muffle_sound(
+            "minecraft:overworld",
+            [5.0, 64.0, 0.0],
+            "minecraft:entity.cow.ambient"
+        ));
+    }
+
+    #[test]
+    fn living_death_post_counts_only_saw_kills() {
+        let mgu = MobGrindingUtils::default();
+        let mut host = FakeHost::new();
+        {
+            let mut w = game::lock(&mgu.state.world);
+            w.register_placed_block("saw", ("minecraft:overworld".to_owned(), [10, 100, 10]));
+            w.recent_saw_hits
+                .insert(42, ("minecraft:overworld".to_owned(), [10, 100, 10]));
+        }
+        let mut non_saw = LivingDeathPostEvent {
+            entity: 99,
+            damage_type: "minecraft:fall",
+            attacker: 0,
+        };
+        mgu.living_death_post(&mut host, &mut non_saw);
+        assert_eq!(game::lock(&mgu.state.world).saw_kills, 0);
+
+        let mut saw_death = LivingDeathPostEvent {
+            entity: 42,
+            damage_type: "mob_grinding_utils:spikes",
+            attacker: 0,
+        };
+        mgu.living_death_post(&mut host, &mut saw_death);
+        assert_eq!(game::lock(&mgu.state.world).saw_kills, 1);
+    }
+
+    #[test]
+    fn machine_registration_and_removal_lifecycle() {
+        let mgu = MobGrindingUtils::default();
+        let c = ("minecraft:overworld".to_owned(), [0, 100, 0]);
+        {
+            let mut w = game::lock(&mgu.state.world);
+            w.register_placed_block("jumbo_tank", c.clone());
+            assert_eq!(w.tanks.get(&c).unwrap().capacity_mb, JUMBO_TANK_CAPACITY_MB);
+            w.register_placed_block("dreadful_dirt", ("minecraft:overworld".to_owned(), [1, 100, 0]));
+            assert_eq!(w.dirt_blocks.len(), 1);
+            w.remove_placed_block(&c);
+            assert!(w.tanks.is_empty());
+        }
     }
 
     #[test]
@@ -932,6 +1320,7 @@ mod tests {
         for usage in COMMANDS {
             assert!(!usage.contains("<name>"));
             assert!(!usage.contains(":int>"));
+            assert!(!usage.contains("<mob>"));
         }
     }
 }

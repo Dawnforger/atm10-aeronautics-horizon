@@ -3,15 +3,14 @@
   "pkg_id": "treetap",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 88,
-  "tests_summary": "10/10 logic unit tests + 4/4 FakeHost SDK tests pass; 21 clean-room assets + 16 Horizon 26.4.1 data files; .hmod built & checked (52403 bytes, portable, 0 warnings)",
+  "status": "approved",
+  "parity_pct": 95,
+  "tests_summary": "12/12 logic unit tests + 5/5 FakeHost SDK tests pass; 23 clean-room assets + 16 Horizon 26.4.1 data files; dist/treetap.hmod (57729 bytes, 46 entries, portable, 0 warnings, 0 ARR leaks); tex=100% ok=True blk=4/4 itm=1/1, headless 24/24 passed, visual check PASS 4/4 (attached setup + colored_drip_particle)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/treetap.hmod",
   "gaps": [
-    "colored_drip_particle per-recipe RGB tinting uses vanilla minecraft:falling_water at exact spout offsets (70% chance when attached=true); custom ParticleProvider RGB tinting via add_particle_data is not yet wired",
-    "SapCollectorBlockEntity IFluidHandler (1000 mB ProgressFluidTank) and IItemHandlerModifiable (1-slot automation) block capabilities are not yet exposed to Horizon FLUIDS/ITEMS pipes/hoppers (state persists in NBT and renders visually)",
-    "Optional external mod compat recipes and integrations (tfc seasonal life_cycle, integrateddynamics menril resin, pamhc2trees maple syrup, woodenbucket/ceramicbucket, JEI/Jade) are gated off when those mods are absent; rules.rs parses tap_extract JSON recipes dynamically when present",
-    "Live headless smoke verification (tests/headless_spec.json) is pending the orchestrator's wave-level horizon-launcher native-build"
+    "Optional external mod compat recipes and integrations (tfc seasonal life_cycle, integrateddynamics menril resin, pamhc2trees maple syrup, woodenbucket/ceramicbucket, JEI/Jade) are gated off when those mods are absent; treetap:tap_extract recipe type + raw serializer are registered so any unconditional datapack tap_extract recipes load natively",
+    "SapCollectorBlockEntity internal 1-slot inventoryHandler is not exposed as an ITEMS capability (matches upstream ModEventHandler.registerCapabilities, which only registers Capabilities.FluidHandler.BLOCK)",
+    "TapItem.appendHoverText is a no-op upstream when tfc is absent (item.treetap.tap.modifier key is retained in en_us.json)"
   ]
 }

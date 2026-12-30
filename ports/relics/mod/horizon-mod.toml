@@ -17,4 +17,4 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 id = "relics"
 version = "0.12.11"
 sha512 = "79be8b34655ae5590494120641dfcc48ecee886c210214348d0895725d1a634109e2440da72d6e04e478e657d0e6a47a7286856643205c79cc6bf446ca65474f"
-take = ["assets/relics"]
+take = ["assets/relics/textures/item", "assets/relics/models/item", "assets/relics/lang", "assets/relics/sounds", "assets/relics/sounds.json"]

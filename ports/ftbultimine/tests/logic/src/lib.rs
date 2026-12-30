@@ -338,4 +338,109 @@ mod tests {
             vec![("a", 64), ("b", 10), ("a", 16)]
         );
     }
+
+    #[test]
+    fn shape_id_accepts_brigadier_minecraft_prefix() {
+        assert_eq!(
+            ShapeKind::from_id("minecraft:small_tunnel"),
+            Some(ShapeKind::SmallTunnel)
+        );
+        assert_eq!(
+            ShapeKind::from_id("ftbultimine:large_tunnel"),
+            Some(ShapeKind::LargeTunnel)
+        );
+        assert_eq!(
+            ShapeKind::from_id("minecraft:escape_tunnel"),
+            Some(ShapeKind::EscapeTunnel)
+        );
+        assert_eq!(ShapeKind::from_id("other:small_tunnel"), None);
+    }
+
+    #[test]
+    fn food_gate_tool_break_and_tag_pattern_matching() {
+        assert!(can_start_with_food(true, 0, 0.0, 999.0));
+        assert!(!can_start_with_food(false, 0, 0.0, 0.0));
+        assert!(!can_start_with_food(false, 0, 5.0, 0.0));
+        assert!(!can_start_with_food(false, 1, 0.0, 4.1));
+        assert!(can_start_with_food(false, 1, 0.0, 0.0));
+
+        // Mid-loop tool break stops immediately even when prevent_tool_break == 0
+        assert!(should_stop_on_tool_change(true, false, true, 0, 0, 0));
+        // Unbreakable tool with max_damage component does not stop
+        assert!(!should_stop_on_tool_change(true, true, false, 5, 99, 100));
+        // Damageable tool stops at threshold
+        assert!(should_stop_on_tool_change(true, true, true, 5, 95, 100));
+        assert!(!should_stop_on_tool_change(true, true, true, 5, 94, 100));
+        // Bare hand never triggers tool-break stop
+        assert!(!should_stop_on_tool_change(false, false, false, 5, 0, 0));
+
+        // Tag glob matcher
+        assert!(tag_pattern_matches("*", "minecraft:stone"));
+        assert!(tag_pattern_matches("c:ores/*", "c:ores/iron"));
+        assert!(!tag_pattern_matches("c:ores/*", "minecraft:stone"));
+        assert!(tag_pattern_matches(
+            "minecraft:base_stone_overworld",
+            "minecraft:base_stone_overworld"
+        ));
+        assert!(!tag_pattern_matches(
+            "minecraft:base_stone_overworld",
+            "minecraft:base_stone_nether"
+        ));
+    }
+
+    #[test]
+    fn extended_copper_transforms_and_shape_edge_cases() {
+        assert_eq!(
+            axe_transform_target("minecraft:waxed_cut_copper_stairs"),
+            Some("minecraft:cut_copper_stairs")
+        );
+        assert_eq!(
+            axe_transform_target("minecraft:oxidized_copper_bulb"),
+            Some("minecraft:weathered_copper_bulb")
+        );
+        assert_eq!(
+            axe_transform_target("minecraft:weathered_copper_grate"),
+            Some("minecraft:exposed_copper_grate")
+        );
+        assert_eq!(
+            axe_transform_target("minecraft:exposed_copper_door"),
+            Some("minecraft:copper_door")
+        );
+        assert_eq!(
+            axe_transform_target("minecraft:waxed_oxidized_copper_trapdoor"),
+            Some("minecraft:oxidized_copper_trapdoor")
+        );
+        assert!(PRESERVED_TRANSFORM_PROPERTIES.contains(&"axis"));
+        assert!(PRESERVED_TRANSFORM_PROPERTIES.contains(&"facing"));
+        assert!(PRESERVED_TRANSFORM_PROPERTIES.contains(&"half"));
+
+        // max_blocks == 0 always returns empty
+        for shape in ShapeKind::ALL {
+            assert!(compute_shape(shape, [0, 0, 0], Face::North, Face::South, 0, false, |_| true)
+                .is_empty());
+        }
+        // Shapeless returns empty when origin fails matcher
+        assert!(compute_shape(
+            ShapeKind::Shapeless,
+            [0, 0, 0],
+            Face::Up,
+            Face::North,
+            10,
+            false,
+            |p| p != [0, 0, 0]
+        )
+        .is_empty());
+        // Plant neighbor offsets bridge 2-block gap horizontally
+        let crops: BTreeSet<Pos3> = [[0, 0, 0], [2, 0, 0], [4, 0, 2]].into_iter().collect();
+        let got = compute_shape(
+            ShapeKind::Shapeless,
+            [0, 0, 0],
+            Face::Up,
+            Face::North,
+            16,
+            true,
+            |p| crops.contains(&p),
+        );
+        assert_eq!(got.len(), 3);
+    }
 }

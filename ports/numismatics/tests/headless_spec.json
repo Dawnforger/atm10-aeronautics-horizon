@@ -6,12 +6,16 @@
   "steps": [
     {
       "action": "command",
-      "cmd": "give @s numismatics:cog 2"
+      "cmd": "fill -1 99 1 8 103 4 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s numismatics:cog 4"
     },
     {
       "action": "assert_inventory",
       "item": "numismatics:cog",
-      "min": 2
+      "min": 4
     },
     {
       "action": "command",
@@ -24,25 +28,143 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 2 numismatics:bank_terminal[facing=north]"
+      "cmd": "setblock 0 100 2 numismatics:bank_terminal[facing=north]"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 64,
+      "y": 100,
       "z": 2,
       "contains": "numismatics:bank_terminal"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 64 2 numismatics:andesite_depositor[facing=north,locked=false]"
+      "cmd": "setblock 1 100 2 numismatics:andesite_depositor[facing=north,locked=false]"
     },
     {
       "action": "assert_block",
       "x": 1,
-      "y": 64,
+      "y": 100,
       "z": 2,
       "contains": "numismatics:andesite_depositor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 numismatics:brass_depositor[facing=east,locked=true]"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 2,
+      "contains": "numismatics:brass_depositor[facing=east,locked=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 numismatics:blaze_banker"
+    },
+    {
+      "action": "assert_block",
+      "x": 3,
+      "y": 100,
+      "z": 2,
+      "contains": "numismatics:blaze_banker"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 numismatics:vendor[facing=south]"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 2,
+      "contains": "numismatics:vendor[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 numismatics:creative_vendor[facing=west]"
+    },
+    {
+      "action": "assert_block",
+      "x": 5,
+      "y": 100,
+      "z": 2,
+      "contains": "numismatics:creative_vendor[facing=west]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 numismatics:salepoint[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 2,
+      "contains": "numismatics:salepoint[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:bank_terminal",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 1 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:andesite_depositor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:brass_depositor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 3 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:banking_guide",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 4 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:vendor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 5 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:creative_vendor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 6 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:salepoint",
+      "min": 1
     },
     {
       "action": "command",
@@ -70,6 +192,62 @@
     },
     {
       "action": "command",
+      "cmd": "numismatics bank withdraw 1 cog"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Withdrew 1 Cog"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics bank subaccount add fuel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fuel"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics bank subaccount list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fuel"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics bank subaccount limit fuel 256"
+    },
+    {
+      "action": "assert_message",
+      "contains": "256"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics depositor price 1 100 2 3 cog"
+    },
+    {
+      "action": "assert_message",
+      "contains": "192"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics vendor mode 4 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "buy mode"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics salepoint price 6 100 2 1 crown"
+    },
+    {
+      "action": "assert_message",
+      "contains": "512"
+    },
+    {
+      "action": "command",
       "cmd": "numismatics toggle_admin_mode"
     },
     {
@@ -79,6 +257,7 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*numismatics",
-    "panicked at.*numismatics"
+    "panicked at.*numismatics",
+    "invalid data file data/numismatics/"
   ]
 }

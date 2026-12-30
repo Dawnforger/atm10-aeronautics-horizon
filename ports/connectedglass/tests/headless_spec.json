@@ -24,6 +24,15 @@
     },
     {
       "action": "command",
+      "cmd": "give @s connectedglass:scratched_glass_cyan 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "connectedglass:scratched_glass_cyan",
+      "min": 2
+    },
+    {
+      "action": "command",
       "cmd": "give @s connectedglass:tinted_borderless_glass_blue 1"
     },
     {
@@ -33,36 +42,119 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 connectedglass:borderless_glass"
+      "cmd": "setblock 0 100 0 connectedglass:borderless_glass"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 70,
+      "y": 100,
       "z": 0,
       "contains": "connectedglass:borderless_glass"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 70 0 connectedglass:clear_glass_red_pane"
+      "cmd": "setblock 1 100 0 connectedglass:borderless_glass"
     },
     {
       "action": "assert_block",
       "x": 1,
-      "y": 70,
+      "y": 100,
       "z": 0,
-      "contains": "connectedglass:clear_glass_red_pane"
+      "contains": "connectedglass:borderless_glass"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 70 0 connectedglass:tinted_borderless_glass_blue"
+      "cmd": "setblock 0 100 1 connectedglass:scratched_glass_cyan"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 1,
+      "contains": "connectedglass:scratched_glass_cyan"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 1 connectedglass:scratched_glass_cyan_pane"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 1 connectedglass:clear_glass_red_pane"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 100,
+      "z": 1,
+      "contains": "east=true"
     },
     {
       "action": "assert_block",
       "x": 2,
-      "y": 70,
+      "y": 100,
+      "z": 1,
+      "contains": "west=true"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 connectedglass:tinted_borderless_glass_blue"
+    },
+    {
+      "action": "assert_block",
+      "x": 3,
+      "y": 100,
       "z": 0,
       "contains": "connectedglass:tinted_borderless_glass_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 99 0 minecraft:beacon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 connectedglass:borderless_glass_red"
+    },
+    {
+      "action": "assert_block",
+      "x": 5,
+      "y": 100,
+      "z": 0,
+      "contains": "connectedglass:borderless_glass_red"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 99 0 minecraft:beacon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 connectedglass:tinted_borderless_glass_blue"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "connectedglass:tinted_borderless_glass_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 connectedglass:tinted_borderless_glass"
+    },
+    {
+      "action": "assert_block",
+      "x": 10,
+      "y": 100,
+      "z": 0,
+      "contains": "connectedglass:tinted_borderless_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "connectedglass:tinted_borderless_glass",
+      "min": 1
     },
     {
       "action": "command",
@@ -90,23 +182,29 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 4 69 0 minecraft:beacon"
+      "cmd": "connectedglass inspect connectedglass:tinted_borderless_glass_blue"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light_block=15"
     },
     {
       "action": "command",
-      "cmd": "setblock 4 70 0 connectedglass:borderless_glass_red"
+      "cmd": "connectedglass inspect connectedglass:nope"
     },
     {
-      "action": "assert_block",
-      "x": 4,
-      "y": 70,
-      "z": 0,
-      "contains": "connectedglass:borderless_glass_red"
+      "action": "assert_message",
+      "contains": "unknown block"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*connectedglass",
     "panicked at.*connectedglass",
-    "skipped:.*connectedglass"
+    "skipped:.*connectedglass",
+    "recipes: invalid ingredient.*connectedglass",
+    "mod connectedglass: invalid data file",
+    "using the missing texture for connectedglass:",
+    "unknown block.*connectedglass",
+    "unknown item.*connectedglass"
   ]
 }

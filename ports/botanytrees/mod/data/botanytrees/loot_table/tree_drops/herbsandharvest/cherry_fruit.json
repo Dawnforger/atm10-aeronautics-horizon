@@ -8,7 +8,6 @@
           "name": "herbsandharvest:cherries",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,

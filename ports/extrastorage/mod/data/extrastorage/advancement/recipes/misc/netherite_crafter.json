@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extrastorage:netherite_crafter"
+        "recipes": "extrastorage:netherite_crafter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

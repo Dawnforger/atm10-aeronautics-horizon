@@ -1,6 +1,6 @@
 {
   "mod_id": "integratedterminals",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-d993da50b799/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -53,40 +53,205 @@
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Network #1 sort set to id (ascending).\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Queued crafting job #1' matched=True seen=['[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+      "detail": "needle='sort set to id (ascending)' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 69, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Network #1 filter set to storage.\"],\"ok\":true}"
     },
     {
-      "step": "11:command",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 3, 69, 0\"],\"ok\":true}"
+      "detail": "needle='filter set to storage' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 4, 69, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Deposited 1000 mB minecraft:water into network #1 (total: 1000 mB).\"],\"ok\":true}"
     },
     {
-      "step": "13:command",
+      "step": "13:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 5, 69, 0\"],\"ok\":true}"
+      "detail": "needle='Deposited 1000 mB minecraft:water' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
     },
     {
       "step": "14:command",
       "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Network #1 (1 fluids): minecraft:water 1000 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:water 1000 mB' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Queued crafting job #1' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Network #1 jobs (1): #1 integratedterminals:menril_glass x2 [unstarted 0%]\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='integratedterminals:menril_glass x2' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Cancelled job #1 on network #1.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Cancelled job #1' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Extracted 4x minecraft:iron_ingot from network #1.\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Extracted 4x minecraft:iron_ingot' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 2, 100, 0' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Chorus Glass] from loot table integratedterminals:blocks/chorus_glass\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 3, 100, 0' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Menril Glass] from loot table integratedterminals:blocks/menril_glass\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 4, 100, 0' matched=True seen=['[IntegratedTerminals] Network #1 filter set to storage.', '[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Storage Terminal] from loot table integratedterminals:blocks/part_terminal_storage\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['[IntegratedTerminals] Network #1 (1 fluids): minecraft:water 1000 mB', '[IntegratedTerminals] Deposited 1000 mB minecraft:water into network #1 (total: 1000 mB).', '[IntegratedTerminals] Network #1 filter set to storage.', '[IntegratedTerminals] Network #1 sort set to id (ascending).', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 5, 100, 0' matched=True seen=['[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.', '[IntegratedTerminals] Network #1 (1 fluids): minecraft:water 1000 mB', '[IntegratedTerminals] Deposited 1000 mB minecraft:water into network #1 (total: 1000 mB).', '[IntegratedTerminals] Network #1 filter set to storage.', '[IntegratedTerminals] Network #1 sort set to id (ascending).']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Crafting Job Terminal] from loot table integratedterminals:blocks/part_terminal_crafting_job\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['[IntegratedTerminals] Cancelled job #1 on network #1.', '[IntegratedTerminals] Network #1 jobs (1): #1 integratedterminals:menril_glass x2 [unstarted 0%]', '[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.', '[IntegratedTerminals] Network #1 (1 fluids): minecraft:water 1000 mB', '[IntegratedTerminals] Deposited 1000 mB minecraft:water into network #1 (total: 1000 mB).']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [Portable Storage Terminal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Portable Storage Terminal]' matched=True seen=['Player93151 has made the advancement [Acquire Hardware]', '[IntegratedTerminals] Cancelled job #1 on network #1.', '[IntegratedTerminals] Network #1 jobs (1): #1 integratedterminals:menril_glass x2 [unstarted 0%]', '[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.', '[IntegratedTerminals] Network #1 (1 fluids): minecraft:water 1000 mB']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Hold a Portable Storage Terminal or right-click a placed Storage Terminal with an Eye of Ender.\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_message",
+      "ok": true,
+      "detail": "needle='IntegratedTerminals' matched=True seen=['[IntegratedTerminals] Extracted 4x minecraft:iron_ingot from network #1.', 'Player93151 has made the advancement [Acquire Hardware]', '[IntegratedTerminals] Cancelled job #1 on network #1.', '[IntegratedTerminals] Network #1 jobs (1): #1 integratedterminals:menril_glass x2 [unstarted 0%]', '[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.62s\nload pack tables: 2.73s\nload items: 2.91s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 3.0s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-integratedterminals-796622-92245.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 706.51296ms\nHorizon: live features ready in 769.007977ms\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 6.65
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5f4fec66d87b79e6\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4725 images in 4534 places (191 repeats share one)\nHorizon: block sprites: 1328 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.16s\nload pack tables: 4.31s\nload items: 4.50s\nHorizon: resources loaded in 4.6s; 37854 block states, 1691 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-integratedterminals-371973-96482.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=2a9046 features=6a9e25 packs=8ada2f resources=5bf7d2 defaults=bdfc44 recipes=62bc91\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 687.254942ms\nHorizon: live features ready in 746.069896ms\nHorizon: network recipes key: mods=b60681 features=8ffc71 packs=3ba738 resources=31b661 defaults=898101 recipes=2c4703\nHorizon: the network recipes are built (9 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[19:28:24] [Server thread/INFO]: System chat: Player93151 has made the advancement [Acquire Hardware]\n[19:28:25] [Server thread/INFO]: System chat: Player93151 has made the advancement [The Glass of Illumination]",
+  "elapsed_s": 9.96
 }

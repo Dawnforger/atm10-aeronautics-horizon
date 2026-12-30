@@ -1,0 +1,19 @@
+{
+  "port_id": "mcwwindows",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Blinds dynamic light blocking (15 when closed vs 0 when open/raised) is static because Horizon 0.2 block properties/occlusion do not vary per state property",
+    "OneWayGlass / OneWayPane directional back-face culling is not expressible via symmetric Horizon 0.2 occludes/skip_same_block_faces flags",
+    "Parapet flower pot detection checks vanilla minecraft:flower_pot / minecraft:potted_* IDs because LevelHost lacks a &str -> BlockKey helper for block_in_tag in 0342a42",
+    "Interaction sound pitch uses fixed midpoint 0.85 (interaction_pitch(0.5)) because ServerHost does not expose a world RandomSource inside BlockPart::use_item_on",
+    "Single combined creative tab (mcwwindows:mcwwindows) lists all 315 items (upstream splits a secondary windows2 additions tab)",
+    "GothicWindow hitbox clamped from upstream [-1..17]px to valid [0..16]px block bounds (10px thick frame)",
+    "ARR_USE_JAR requires the player's local mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar (SHA-512 verified) in <game home>/jars/ for textures, models, blockstates, sounds, lang, and tags"
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 310 declared blocks, 315 items [170 fuel], 317 flat MC 26.4.1 recipes, 310 loot tables incl. 34 converted minecraft:tool/can_silk_touch, 32 advancements). Verified dist/mcwwindows.hmod (516,557 B, 1,298 entries, SHA-256 8327a9b1..., texture_audit 100% ok=True, STATIC_OK #535). Live wave_verify.py passed 44/44 steps in 14.29s (0 log_errors, 46,008 block states, 675 pack files), incl. mcwwindows info, 5 standalone items assert_inventory, 13 families assert_block, and 3 loot give assert_inventory (incl. silk-touch white_mosaic_glass). Visual check PASS 12/12 sampled blocks in mcwwindows_blocks.png, 0 checkerboards, 0 texture warnings."
+}

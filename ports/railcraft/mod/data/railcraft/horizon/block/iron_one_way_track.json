@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:rail",
+  "template": "minecraft:powered_rail",
   "item": true,
   "properties": {
     "hardness": 0.7,

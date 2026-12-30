@@ -9,7 +9,11 @@
     "description": {
       "translate": "advancements.interdimensionalwirelesstransmitter.interdimensional_wireless_transmitter.description"
     },
-    "frame": "challenge"
+    "frame": "challenge",
+    "background": "minecraft:textures/block/light_blue_concrete.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
   },
   "criteria": {
     "interdimensional_wireless_transmitter_in_inventory": {

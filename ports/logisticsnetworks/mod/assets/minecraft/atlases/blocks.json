@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "logisticsnetworks:block/casing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "logisticsnetworks:block/computer_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "logisticsnetworks:block/server_rack_front"
+    }
+  ]
+}

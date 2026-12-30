@@ -30,15 +30,74 @@
     },
     {
       "action": "command",
+      "cmd": "polymorph status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 persisted block(s)"
+    },
+    {
+      "action": "command",
       "cmd": "polymorph block clear 0 64 0"
     },
     {
       "action": "assert_message",
       "contains": "Cleared Polymorph recipe selection"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph block clear 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No Polymorph selection set"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "conflicts"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph select minecraft:oak_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Selected recipe minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 player selection(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared 1 Polymorph selection(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0 player selection(s)"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*polymorph",
-    "panicked at.*polymorph"
+    "panicked at.*polymorph",
+    "mod polymorph:.*invalid data file",
+    "mod polymorph:.*recipes: invalid ingredient",
+    "using the missing texture for polymorph:"
   ]
 }

@@ -104,7 +104,11 @@ impl GeneAttribute {
     }
 
     pub fn parse(s: &str) -> Option<Self> {
-        match s.strip_prefix("productivebees:").unwrap_or(s) {
+        let key = s
+            .strip_prefix("productivebees:")
+            .or_else(|| s.strip_prefix("minecraft:"))
+            .unwrap_or(s);
+        match key {
             "productivity" => Some(Self::Productivity),
             "endurance" => Some(Self::Endurance),
             "temper" => Some(Self::Temper),

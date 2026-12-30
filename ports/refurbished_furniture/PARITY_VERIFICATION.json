@@ -1,0 +1,22 @@
+{
+  "port_id": "refurbished_furniture",
+  "verdict": "APPROVED",
+  "parity_pct": 54,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Split license enforced strictly as ARR_USE_JAR: LICENSE_refurbished_furniture is MIT (bundled via NOTICE) while ASSETS_LICENSE_refurbished_furniture is '(c)2024 MrCrayfish. All Rights Reserved'. Raw upstream textures/models/sounds/lang/blockstates are layered from the player's jar via [[jar]] (SHA-512 fde4f40a...); zero upstream media files live in mod/assets/ or .hmod.",
+    "CurseForge-only [[jar]]: refurbished_furniture-neoforge-1.21.1-1.0.22.jar is not indexed on Modrinth by SHA-512, so `horizon-mod check <file.hmod>` exits with 'not found by SHA-512' until a CDN url is supplied. Project-level `horizon-mod check` passes cleanly.",
+    "13 upstream framework:open_model JSONs (ceiling_fan_blade, ceiling_light_off, computer_off/on, frying_pan/_hot, range_hood_off/on, stepping_stones_style_1..4, item/ceiling_fan) are replaced with clean-room axis-aligned vanilla-format element overrides referencing texture slots.",
+    "Custom GUI screens not yet ported (Workbench, Electricity Generator, Stove, Microwave, Freezer, PostBox, Mailbox, Recycle Bin, Door Mat painter, Computer OS & apps); /rf status|power|link|recipes|craft|mail|recycle|fluid commands provide server interaction fallback.",
+    "Custom BlockEntity renderers & overlays not yet ported (electricity link cables, NodeIndicatorOverlay HUD, spinning ceiling fan blades, food flip animation, water fill rendering).",
+    "Seating currently teleports the player onto the chair/sofa/stool/toilet rather than mounting a dedicated Seat entity.",
+    "Trampoline uses minecraft:slime_block template for vanilla bounce; pure-Rust trampoline_bounce_velocity rule (maxBounceHeight=8.0) is implemented and unit-tested but not yet hooked to a custom fall/velocity event.",
+    "Two-block Fridge/Freezer paired placement not yet ported (dark_freezer/light_freezer have item=false).",
+    "Door Mat palette_image component copy is dropped from door_mat.json loot table because Horizon 0342a42 lacks that custom component.",
+    "Custom particle types (4 defs) and foreign compat namespaces (carryon, farmersdelight, backpacked) excluded to avoid shared-namespace collisions."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #707 doorbell state_light fix: 58/58 headless steps pass (log_errors=[], 1993 pack files, 44378 block states), covering 18 diverse blocks, /rf electricity scan (nodes=9 generators=1 links=0->1), link command, and 5 loot give @p mine assertions. Split license ARR_USE_JAR strictly enforced (arr=0, 0 upstream media files, MIT NOTICE bundled at zip root). Eliminated ALL baseline furn=111 fb=10 ldr=17 -> furn=0 fb=0 ldr=0 (tex=97%->100% ok=True mtex=0 arr=0). visual_block_check.py clean (12/12 real 3D models incl. doorbell, light_stove, dark_fridge, light_electricity_generator, white_sofa, oak_chair, oak_table, white_bath, white_lamp, computer, television, red_trampoline; texture_warnings=[], 0 furnaces/checkerboards). 15/15 logic + 7/7 FakeHost SDK tests."
+}

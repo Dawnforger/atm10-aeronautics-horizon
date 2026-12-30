@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/aquamarine_banner"
+    "model": "dyenamics:block/aquamarine_banner_icon"
   }
 }

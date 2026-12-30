@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:storage_blocks/invar"
-    }
+    "#c:storage_blocks/invar"
   ],
   "result": {
     "id": "alltheores:invar_ingot",

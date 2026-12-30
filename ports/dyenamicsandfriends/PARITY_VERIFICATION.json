@@ -1,0 +1,20 @@
+{
+  "port_id": "dyenamicsandfriends",
+  "verdict": "APPROVED",
+  "parity_pct": 85,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ARR_USE_JAR: dyenamicsandfriends-1.21.1-2.2.2.jar (SHA-512 0b215893...) is staged locally in ~/.local/share/horizon/jars/ for [[jar]] layering (lang/en_us.json + top-level textures for elevatorid, productivebees, regions_unexplored, create, handcrafted, comforts icons); cargo-horizon-mod check reports 'not found by SHA-512' because the jar is not indexed on Modrinth by SHA-512. Server-side `give` prints raw translation keys (e.g. `[block.dyenamicsandfriends.luminax_amber_luminax_block]`) for [[jar]]-layered lang entries.",
+    "Benign pre-pack early-pass log warnings: 72 headless warnings (`18 create/sail/canvas_*`, `18 create/seat/top_*`, `18 create/seat/side_*`, `18 handcrafted/cushion/*_cushion`) plus 18 GUI warnings (`productivemetalworks/*_fire_bricks`), and 8 unused foreign-parent `missing block model {productivemetalworks,handcrafted,create}:...` lines from top-level jar models. Visually verified PASS 12/12 in `dyenamicsandfriends_blocks.png` with real textures and 0 checkerboards.",
+    "Horizon [[jar]] cannot strip compat_packs/<mod>/ prefixes inside the jar, so the 666 compat_packs-only blocks (botanypots, connectedglass, cookingforblockheads, luminax, productivemetalworks) plus comforts wool pads use clean-room procedural 16x16 RGBA PNG textures tinted to DyenamicColor RGB values alongside clean-room blockstates/models (0 ARR leaks).",
+    "Parent-mod block entity/contraption/CTM integrations (BotanyPots growth BE, CookingForBlockheads kitchen network BE, ProductiveMetalworks foundry multiblock BE, ConnectedGlass CTM textures, Comforts sleep/hammock renderer, Create sail contraption torque) require those parent mods' Horizon ports to expose shared BE types and client renderers.",
+    "~810 upstream cross-mod crafting recipes referencing foreign mods (dyenamics, cookingforblockheads, create, productivemetalworks, #c:dyes/*) are omitted so all 451 active recipes remain 100% self-contained with zero unresolved #c: tags or foreign ingredient errors.",
+    "Foreign compat tag namespaces (botanypots, cookingforblockheads, luminax, productivemetalworks) omitted from horizon-mod.toml and data/ to prevent namespace ownership collisions across addons.",
+    "SophisticatedBackpacks dynamic BackpackDyeRecipe crafting serializer requires Sophisticated Backpacks item component schema; the exact ARGB color-blending formula is implemented and unit-tested in rules.rs and exposed via /dyenamicsandfriends blend.",
+    "6 upstream compat modules absent from ATM10 Aeronautics (another_furniture, the_bumblezone, chromacarvings, clayworks, furnish, just_blahaj) are excluded."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 936 Rust-declared blocks, 18 items, 451 self-contained recipes, 936 loot tables, 540 clean-room 16x16 RGBA PNGs). Verified dist/dyenamicsandfriends.hmod (1,985,592 B, 5,194 entries, SHA-256 a78c5cd6..., texture_audit 100% ok=True, STATIC_OK #584). After #600 spec fixes, live wave_verify.py passed 19/19 steps in 4.62s (0 log_errors). Visual check PASS 12/12 in dyenamicsandfriends_blocks.png (elevatorid, botanypots, connectedglass, cookingforblockheads, create_amber_sail, create_amber_seat, handcrafted_amber_cushion, luminax_stairs, foundry_capacitor, fire_bricks, foundry_tank, foundry_window), 0 checkerboards."
+}

@@ -1133,7 +1133,66 @@ pub fn resolve_upgrade_recipe(base_id: &str, part_id: &str) -> Option<&'static s
     }
 }
 
+/// Resolve an ExtraStorage self-tag under `refinedstorage:` to its concrete item id.
+pub fn resolve_self_storage_tag(tag: &str) -> Option<&'static str> {
+    let key = tag.strip_prefix('#').unwrap_or(tag);
+    match key {
+        "refinedstorage:parts/items/256k" => Some("extrastorage:storagepart_256k"),
+        "refinedstorage:parts/items/1024k" => Some("extrastorage:storagepart_1024k"),
+        "refinedstorage:parts/items/4096k" => Some("extrastorage:storagepart_4096k"),
+        "refinedstorage:parts/items/16384k" => Some("extrastorage:storagepart_16384k"),
+        "refinedstorage:parts/fluids/16384b" => Some("extrastorage:storagepart_16384b_fluid"),
+        "refinedstorage:parts/fluids/65536b" => Some("extrastorage:storagepart_65536b_fluid"),
+        "refinedstorage:parts/fluids/262144b" => Some("extrastorage:storagepart_262144b_fluid"),
+        "refinedstorage:parts/fluids/1048576b" => Some("extrastorage:storagepart_1048576b_fluid"),
+        "refinedstorage:disks/items/256k" => Some("extrastorage:disk_256k"),
+        "refinedstorage:disks/items/1024k" => Some("extrastorage:disk_1024k"),
+        "refinedstorage:disks/items/4096k" => Some("extrastorage:disk_4096k"),
+        "refinedstorage:disks/items/16384k" => Some("extrastorage:disk_16384k"),
+        "refinedstorage:disks/fluids/16384b" => Some("extrastorage:disk_16384b_fluid"),
+        "refinedstorage:disks/fluids/65536b" => Some("extrastorage:disk_65536b_fluid"),
+        "refinedstorage:disks/fluids/262144b" => Some("extrastorage:disk_262144b_fluid"),
+        "refinedstorage:disks/fluids/1048576b" => Some("extrastorage:disk_1048576b_fluid"),
+        "refinedstorage:storage_blocks/items/256k" => Some("extrastorage:block_256k"),
+        "refinedstorage:storage_blocks/items/1024k" => Some("extrastorage:block_1024k"),
+        "refinedstorage:storage_blocks/items/4096k" => Some("extrastorage:block_4096k"),
+        "refinedstorage:storage_blocks/items/16384k" => Some("extrastorage:block_16384k"),
+        "refinedstorage:storage_blocks/fluids/16384b" => Some("extrastorage:block_16384b_fluid"),
+        "refinedstorage:storage_blocks/fluids/65536b" => Some("extrastorage:block_65536b_fluid"),
+        "refinedstorage:storage_blocks/fluids/262144b" => Some("extrastorage:block_262144b_fluid"),
+        "refinedstorage:storage_blocks/fluids/1048576b" => Some("extrastorage:block_1048576b_fluid"),
+        _ => None,
+    }
+}
+
+/// Return the reclaimed storage part left behind in the crafting grid when upgrading a
+/// storage disk or storage block (`ESStorageContainerUpgradeRecipe.getRemainingItems`).
+pub fn base_storage_part(item_id: &str) -> Option<&'static str> {
+    match item_id {
+        "extrastorage:disk_256k" | "extrastorage:block_256k" => Some("extrastorage:storagepart_256k"),
+        "extrastorage:disk_1024k" | "extrastorage:block_1024k" => Some("extrastorage:storagepart_1024k"),
+        "extrastorage:disk_4096k" | "extrastorage:block_4096k" => Some("extrastorage:storagepart_4096k"),
+        "extrastorage:disk_16384k" | "extrastorage:block_16384k" => Some("extrastorage:storagepart_16384k"),
+        "extrastorage:disk_16384b_fluid" | "extrastorage:block_16384b_fluid" => Some("extrastorage:storagepart_16384b_fluid"),
+        "extrastorage:disk_65536b_fluid" | "extrastorage:block_65536b_fluid" => Some("extrastorage:storagepart_65536b_fluid"),
+        "extrastorage:disk_262144b_fluid" | "extrastorage:block_262144b_fluid" => Some("extrastorage:storagepart_262144b_fluid"),
+        "extrastorage:disk_1048576b_fluid" | "extrastorage:block_1048576b_fluid" => Some("extrastorage:storagepart_1048576b_fluid"),
+        "refinedstorage:1k_storage_disk" | "refinedstorage:1k_storage_block" => Some("refinedstorage:1k_storage_part"),
+        "refinedstorage:4k_storage_disk" | "refinedstorage:4k_storage_block" => Some("refinedstorage:4k_storage_part"),
+        "refinedstorage:16k_storage_disk" | "refinedstorage:16k_storage_block" => Some("refinedstorage:16k_storage_part"),
+        "refinedstorage:64k_storage_disk" | "refinedstorage:64k_storage_block" => Some("refinedstorage:64k_storage_part"),
+        "refinedstorage:64b_fluid_storage_disk" | "refinedstorage:64b_fluid_storage_block" => Some("refinedstorage:64b_fluid_storage_part"),
+        "refinedstorage:256b_fluid_storage_disk" | "refinedstorage:256b_fluid_storage_block" => Some("refinedstorage:256b_fluid_storage_part"),
+        "refinedstorage:1024b_fluid_storage_disk" | "refinedstorage:1024b_fluid_storage_block" => Some("refinedstorage:1024b_fluid_storage_part"),
+        "refinedstorage:4096b_fluid_storage_disk" | "refinedstorage:4096b_fluid_storage_block" => Some("refinedstorage:4096b_fluid_storage_part"),
+        _ => None,
+    }
+}
+
 /// Minimal dependency-free parser for `extrastorage:upgrade_recipe` JSON payloads.
+///
+/// Parses both `{"item": "..."}` and `{"tag": "..."}` entries inside `base_disk`,
+/// expanding ExtraStorage self-tags (`refinedstorage:disks/*`, `storage_blocks/*`, `parts/*`).
 pub fn parse_upgrade_recipe_json(json: &str) -> Result<UpgradeRecipeDef, String> {
     let extract_str = |haystack: &str, key: &str| -> Option<String> {
         let needle = format!("\"{key}\"");
@@ -1175,19 +1234,32 @@ pub fn parse_upgrade_recipe_json(json: &str) -> Result<UpgradeRecipeDef, String>
     let arr_slice = &base_after[..arr_end];
     let mut base_candidates = Vec::new();
     let mut cursor = arr_slice;
-    while let Some(pos) = cursor.find("\"item\"") {
-        let sub = &cursor[pos..];
-        if let Some(id) = extract_str(sub, "item") {
+    while let Some(start) = cursor.find('{') {
+        let sub = &cursor[start..];
+        let Some(end) = sub.find('}') else { break };
+        let obj = &sub[..=end];
+        if let Some(id) = extract_str(obj, "item") {
             base_candidates.push(id);
+        } else if let Some(tag) = extract_str(obj, "tag") {
+            if let Some(resolved) = resolve_self_storage_tag(&tag) {
+                base_candidates.push(resolved.to_string());
+            } else {
+                base_candidates.push(format!("#{tag}"));
+            }
         }
-        cursor = &sub[6..];
+        cursor = &sub[end + 1..];
     }
     if base_candidates.is_empty() {
         return Err("base_disk contains no items".into());
     }
 
     let part_obj = extract_obj_after(json, "storage_part").ok_or("missing storage_part")?;
-    let storage_part = extract_str(part_obj, "item").ok_or("storage_part missing item")?;
+    let storage_part = extract_str(part_obj, "item")
+        .or_else(|| {
+            extract_str(part_obj, "tag")
+                .and_then(|t| resolve_self_storage_tag(&t).map(str::to_string))
+        })
+        .ok_or("storage_part missing item")?;
 
     let result_obj = extract_obj_after(json, "result").ok_or("missing result")?;
     let result_id = extract_str(result_obj, "id").ok_or("result missing id")?;

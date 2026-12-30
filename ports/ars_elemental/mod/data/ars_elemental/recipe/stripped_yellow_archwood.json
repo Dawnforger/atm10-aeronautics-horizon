@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "ars_elemental:stripped_yellow_archwood_log"
+  },
+  "result": {
+    "id": "ars_elemental:stripped_yellow_archwood",
+    "count": 3
+  }
+}

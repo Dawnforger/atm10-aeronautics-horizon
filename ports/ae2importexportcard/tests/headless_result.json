@@ -1,6 +1,6 @@
 {
   "mod_id": "ae2importexportcard",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-bfe06a53aa06/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -48,35 +48,155 @@
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[ae2iec] export slot 1 target = 32\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[ae2iec] import filter added: minecraft:cobblestone (1/18)\"],\"ok\":true}"
     },
     {
       "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='export slot 1 target = 32' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+      "detail": "needle='import filter added: minecraft:cobblestone' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[ae2iec] Block Picker amount: 16\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[ae2iec] import mode = Blacklist\"],\"ok\":true}"
     },
     {
       "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='Block Picker amount: 16' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+      "detail": "needle='import mode = Blacklist' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[ae2iec] config: allow_energy_export=true, blocked_items=[], blocked_fluids=[]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[ae2iec] import mode = Whitelist\"],\"ok\":true}"
     },
     {
       "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='allow_energy_export=true' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+      "detail": "needle='import mode = Whitelist' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] export slot 1 target = 32\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='export slot 1 target = 32' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] export filter added: minecraft:stone (1/18)\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='export filter added: minecraft:stone' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] Block Picker amount: 16\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Block Picker amount: 16' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] Import Card upgrade capacity = 2 (filter slots=36)\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='filter slots=36' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] Import Card fuzzy mode = percent_75\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='fuzzy mode = percent_75' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] network buffer empty (0 items)\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='network buffer' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] sweep complete: imported=0, exported=0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='sweep complete' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] config allow_energy_export = false\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='allow_energy_export = false' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] blocked export item: minecraft:tnt\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='blocked export item: minecraft:tnt' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] config: allow_energy_export=false, blocked_items=[\\\"minecraft:tnt\\\"], blocked_fluids=[], ae2_loaded=false, warnings=0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='allow_energy_export=false' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] unblocked export item: minecraft:tnt\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='unblocked export item: minecraft:tnt' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[ae2iec] config allow_energy_export = true\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='allow_energy_export = true' matched=True seen=['[ae2iec] import slot 0 = on', '[ae2iec] [slot 0] Import Card | mode=Whitelist | slots=0/40 | filters=0/18 | fuzzy=off ; [slot 1] Export Card | rate=1/tick | slots=0/40 | filters=0/18 | fuzzy=off | crafting=off ; [slot 2] Block Picker Card | amount=1 (1..=64)', 'Gave 1 [Block Picker Card] to Player93151', 'Gave 1 [Export Card] to Player93151', 'Gave 1 [Import Card] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=799579 defaults=3a0022 recipes=a8c45a\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nItem component ae2importexportcard:block_picker_amount has no network encoder: clients see the item's default\nItem component ae2importexportcard:filter_config has no network encoder: clients see the item's default\nItem component ae2importexportcard:selected_inventory_slots has no network encoder: clients see the item's default\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.55
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/b0ddc2ca408a7894\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4731 images in 4540 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.46s\nload pack tables: 0.58s\nload items: 0.76s\nHorizon: resources loaded in 0.8s; 37840 block states, 1691 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ae2importexportcard-253179-6933.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 331.034952ms\nHorizon: live features ready in 394.6536ms\nHorizon: network recipes key: mods=460fea features=586282 packs=d4761e resources=749e2f defaults=9c672b recipes=fc05f3\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nSelecting global world spawn...\nController reader started: 0 connected\nItem component ae2importexportcard:block_picker_amount has no network encoder: clients see the item's default\nItem component ae2importexportcard:filter_config has no network encoder: clients see the item's default\nItem component ae2importexportcard:selected_curio_slots has no network encoder: clients see the item's default\nItem component ae2importexportcard:selected_inventory_slots has no network encoder: clients see the item's default\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.28
 }

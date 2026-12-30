@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:gyroscopic_mechanism"
+    },
+    "title": {
+      "translate": "advancement.simulated.convoluted_circumvolutions"
+    },
+    "description": {
+      "translate": "advancement.simulated.convoluted_circumvolutions.desc"
+    }
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simulated:gyroscopic_mechanism"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "simulated:no_pressure",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

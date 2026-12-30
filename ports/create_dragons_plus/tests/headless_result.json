@@ -1,6 +1,6 @@
 {
   "mod_id": "create_dragons_plus",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6fbe5dbb2d6a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,60 +23,155 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"freezing: minecraft:blaze_rod -> minecraft:breeze_rod\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:breeze_rod' matched=True seen=['Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+      "detail": "needle='tank_capacity=1000mB' matched=True seen=['Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"ending: minecraft:apple -> minecraft:chorus_fruit\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:chorus_fruit' matched=True seen=['Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350', 'ending: minecraft:apple -> minecraft:chorus_fruit', 'ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+      "detail": "needle='minecraft:blaze_rod -> minecraft:breeze_rod' matched=True seen=['Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"coloring(red): minecraft:white_wool -> minecraft:red_wool\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"freezing: minecraft:blaze_rod -> minecraft:breeze_rod\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:red_wool' matched=True seen=['coloring(red): minecraft:white_wool -> minecraft:red_wool', 'coloring(red): minecraft:white_wool -> minecraft:red_wool', 'ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+      "detail": "needle='minecraft:breeze_rod' matched=True seen=['freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"CDP dye fluids (16): white=#F9FFFE, orange=#F9801D, magenta=#C74EBD, light_blue=#3AB3DA, yellow=#FED83D, lime=#80C71F, pink=#F38BAA, gray=#474F52, light_gray=#9D9D97, cyan=#169C9C, purple=#8932B8, blue=#3C44AA, brown=#835432, green=#5E7C16, red=#B02E26, black=#1D1D21\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"ending: minecraft:apple -> minecraft:chorus_fruit\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='red=#B02E26' matched=True seen=['CDP dye fluids (16): white=#F9FFFE, orange=#F9801D, magenta=#C74EBD, light_blue=#3AB3DA, yellow=#FED83D, lime=#80C71F, pink=#F38BAA, gray=#474F52, light_gray=#9D9D97, cyan=#169C9C, purple=#8932B8, blue=#3C44AA, brown=#835432, green=#5E7C16, red=#B02E26, black=#1D1D21', 'coloring(red): minecraft:white_wool -> minecraft:red_wool', 'ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+      "detail": "needle='minecraft:chorus_fruit' matched=True seen=['ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Smithing Template] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"coloring(red): minecraft:white_wool -> minecraft:red_wool\"],\"ok\":true}"
     },
     {
-      "step": "11:command",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Dragon's Breath Bucket] to Player93151\"],\"ok\":true}"
+      "detail": "needle='minecraft:red_wool' matched=True seen=['ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Fluid Hatch] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"CDP dye fluids (16): white=#F9FFFE, orange=#F9801D, magenta=#C74EBD, light_blue=#3AB3DA, yellow=#FED83D, lime=#80C71F, pink=#F38BAA, gray=#474F52, light_gray=#9D9D97, cyan=#169C9C, purple=#8932B8, blue=#3C44AA, brown=#835432, green=#5E7C16, red=#B02E26, black=#1D1D21\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='red=#B02E26' matched=True seen=['ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Fluid Hatch] from loot table create_dragons_plus:blocks/fluid_hatch\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Fluid Hatch' matched=True seen=['ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Cauldron] from loot table create_dragons_plus:blocks/dragon_breath_cauldron\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Cauldron' matched=True seen=['ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Fragile Fluid Tank] from loot table create_dragons_plus:blocks/fragile_fluid_tank\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Fragile Fluid Tank' matched=True seen=['ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Levitite Fragile Fluid Tank] from loot table create_dragons_plus:blocks/levitite_fragile_fluid_tank\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Levitite Fragile Fluid Tank' matched=True seen=['ending: minecraft:apple -> minecraft:chorus_fruit', 'freezing: minecraft:blaze_rod -> minecraft:breeze_rod', 'Bulk Freezing (prio 600): minecraft:ice -> minecraft:packed_ice; minecraft:packed_ice -> minecraft:blue_ice; minecraft:blaze_rod -> minecraft:breeze_rod; minecraft:magma_cream -> minecraft:slime_ball', 'CDP config: bulk_freezing=true bulk_coloring=true bulk_ending=true bulk_sanding=true lava_concrete=true tank_capacity=1000mB amplified_unit=250mB mob_jar=50mB/s', 'Create: Dragons Plus v1.11.9 (Horizon port) | blocks=4 items=3 world_fluids=17 (dragon_breath + 16 dyes) | fan priorities: freezing=600 coloring=500 ending=350']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Smithing Template] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Rare Blaze Package] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Rare Marble Gate Package] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Dragon's Breath Bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Red Dye Bucket] to Player93151\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 6.15
+  "log_tail": "Horizon: using the missing texture for xycraft_machines:block/illumination_field: assets/xycraft_machines/textures/block/illumination_field.png\nHorizon: using the missing texture for xycraft_machines:block/isolator: assets/xycraft_machines/textures/block/isolator.png\nHorizon: using the missing texture for xycraft_machines:block/valve_side: assets/xycraft_machines/textures/block/valve_side.png\nHorizon: using the missing texture for xycraft_machines:block/item_io_port: assets/xycraft_machines/textures/block/item_io_port.png\nHorizon: using the missing texture for xycraft_machines:block/light_field: assets/xycraft_machines/textures/block/light_field.png\nHorizon: using the missing texture for xycraft_machines:block/mekanical_condenser: assets/xycraft_machines/textures/block/mekanical_condenser.png\nHorizon: using the missing texture for xycraft_machines:block/io_port_chemical: assets/xycraft_machines/textures/block/io_port_chemical.png\nHorizon: using the missing texture for xycraft_machines:block/mekanical_evaporator: assets/xycraft_machines/textures/block/mekanical_evaporator.png\nHorizon: using the missing texture for xycraft_machines:block/nitrogen_extractor: assets/xycraft_machines/textures/block/nitrogen_extractor.png\nHorizon: using the missing texture for xycraft_machines:block/energy_pipe: assets/xycraft_machines/textures/block/energy_pipe.png\nHorizon: using the missing texture for xycraft_machines:block/energy_pipe_encased: assets/xycraft_machines/textures/block/energy_pipe_encased.png\nHorizon: using the missing texture for xycraft_machines:block/fluid_pipe_solid: assets/xycraft_machines/textures/block/fluid_pipe_solid.png\nHorizon: using the missing texture for xycraft_machines:block/fluid_pipe: assets/xycraft_machines/textures/block/fluid_pipe.png\nHorizon: using the missing texture for xycraft_machines:block/planter_side: assets/xycraft_machines/textures/block/planter_side.png\nHorizon: using the missing texture for xycraft_machines:block/planter_top: assets/xycraft_machines/textures/block/planter_top.png\nHorizon: using the missing texture for xycraft_machines:block/xynergy_core: assets/xycraft_machines/textures/block/xynergy_core.png\nHorizon: using the missing texture for xycraft_machines:block/simple: assets/xycraft_machines/textures/block/simple.png\nHorizon: using the missing texture for xycraft_machines:block/proto: assets/xycraft_machines/textures/block/proto.png\nHorizon: using the missing texture for xycraft_machines:block/resin_block: assets/xycraft_machines/textures/block/resin_block.png\nHorizon: using the missing texture for xycraft_machines:block/soaryn_box_io: assets/xycraft_machines/textures/block/soaryn_box_io.png\nHorizon: using the missing texture for xycraft_machines:block/stake/stake: assets/xycraft_machines/textures/block/stake/stake.png\nHorizon: using the missing texture for xycraft_machines:block/stake/rope: assets/xycraft_machines/textures/block/stake/rope.png\nHorizon: using the missing texture for xycraft_machines:block/balloon: assets/xycraft_machines/textures/block/balloon.png\nHorizon: using the missing texture for xycraft_machines:block/valve_port: assets/xycraft_machines/textures/block/valve_port.png\nHorizon: using the missing texture for xycraft_machines:block/water_block_side: assets/xycraft_machines/textures/block/water_block_side.png\nHorizon: block sprites: 1394 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.60s\nload pack tables: 3.70s\nload items: 3.86s\nHorizon: resources loaded in 3.9s; 38163 block states, 1812 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-create_dragons_plus-391097-70206.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=693a6d features=f18eb3 packs=88a230 resources=55378f defaults=92f8eb recipes=cc1a78\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 312.932272ms\nHorizon: live features ready in 353.171477ms\nHorizon: network recipes key: mods=e08e21 features=a45097 packs=503e62 resources=e38850 defaults=93dfbb recipes=31b43e\nHorizon: the network recipes are built (269 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 8.99
 }

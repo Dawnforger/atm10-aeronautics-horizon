@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:raw_materials/iridium"
-  },
+  "ingredient": "#c:raw_materials/iridium",
   "result": {
     "id": "alltheores:iridium_ingot",
     "count": 1

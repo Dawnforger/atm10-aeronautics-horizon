@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,honey_level=0": {
+      "model": "productivebees:block/tinted_hive/oak/small"
+    },
+    "facing=north,honey_level=1": {
+      "model": "productivebees:block/tinted_hive/oak/small"
+    },
+    "facing=north,honey_level=2": {
+      "model": "productivebees:block/tinted_hive/oak/small"
+    },
+    "facing=north,honey_level=3": {
+      "model": "productivebees:block/tinted_hive/oak/small"
+    },
+    "facing=north,honey_level=4": {
+      "model": "productivebees:block/tinted_hive/oak/small"
+    },
+    "facing=north,honey_level=5": {
+      "model": "productivebees:block/tinted_hive/oak/small"
+    },
+    "facing=east,honey_level=0": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 90
+    },
+    "facing=east,honey_level=1": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 90
+    },
+    "facing=east,honey_level=2": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 90
+    },
+    "facing=east,honey_level=3": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 90
+    },
+    "facing=east,honey_level=4": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 90
+    },
+    "facing=east,honey_level=5": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 90
+    },
+    "facing=south,honey_level=0": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 180
+    },
+    "facing=south,honey_level=1": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 180
+    },
+    "facing=south,honey_level=2": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 180
+    },
+    "facing=south,honey_level=3": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 180
+    },
+    "facing=south,honey_level=4": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 180
+    },
+    "facing=south,honey_level=5": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 180
+    },
+    "facing=west,honey_level=0": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 270
+    },
+    "facing=west,honey_level=1": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 270
+    },
+    "facing=west,honey_level=2": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 270
+    },
+    "facing=west,honey_level=3": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 270
+    },
+    "facing=west,honey_level=4": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 270
+    },
+    "facing=west,honey_level=5": {
+      "model": "productivebees:block/tinted_hive/oak/small",
+      "y": 270
+    }
+  }
+}

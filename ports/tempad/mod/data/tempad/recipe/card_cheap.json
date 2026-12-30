@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "minecraft:iron_ingot",
-    "minecraft:paper"
+    "#minecraft:dyes"
   ],
   "result": {
     "id": "tempad:location_card",

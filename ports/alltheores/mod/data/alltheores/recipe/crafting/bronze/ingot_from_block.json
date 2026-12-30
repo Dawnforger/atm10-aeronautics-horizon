@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:storage_blocks/bronze"
-    }
+    "#c:storage_blocks/bronze"
   ],
   "result": {
     "id": "alltheores:bronze_ingot",

@@ -123,8 +123,9 @@ impl ItemPart for MagnetPart {
         };
         let cfg = &self.0.config;
         let settings = game::read_magnet_settings(stack, cfg);
-        let dimension = host.dimension().to_string();
-        let Some(level) = host.level(&dimension) else {
+        let raw_dim = host.dimension();
+        let dimension = rules::normalize_dimension(raw_dim);
+        let Some(level) = host.level(raw_dim).or_else(|| host.level(&dimension)) else {
             return;
         };
 
@@ -242,7 +243,7 @@ impl BlockPart for CoilBlockPart {
         event: &mut UseItemOnEvent<'_>,
     ) -> Option<InteractionResult> {
         let pos = event.click.pos;
-        let dimension = host.dimension().to_string();
+        let dimension = rules::normalize_dimension(host.dimension());
         let settings = self
             .state
             .lock_coils()
@@ -258,6 +259,35 @@ impl BlockPart for CoilBlockPart {
             ),
         );
         Some(InteractionResult::Success)
+    }
+
+    fn on_place(&self, _level: &mut dyn LevelWriteHost, event: &mut OnPlaceEvent) -> Flow {
+        // Register immediately on placement / `setblock` (before any block entity tick runs).
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        let dim = rules::normalize_dimension(event.dimension.key().id());
+        let mut guard = self.state.lock_coils();
+        if guard.get(&dim, pos).is_none() {
+            guard.insert(dim, pos, CoilSettings::new(self.tier, &self.state.config));
+        }
+        Flow::Continue
+    }
+
+    fn remove_block(
+        &self,
+        _level: &dyn LevelHost,
+        event: &mut RemoveBlockEvent,
+    ) -> Option<BlockState> {
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        remove_coil_at(&self.state, &rules::normalize_dimension(event.dimension.key().id()), pos);
+        None
+    }
+
+    fn on_block_exploded(&self, host: &mut dyn ServerHost, event: &mut OnBlockExplodedEvent<'_>) {
+        remove_coil_at(
+            &self.state,
+            &rules::normalize_dimension(host.dimension()),
+            [event.pos.x, event.pos.y, event.pos.z],
+        );
     }
 }
 
@@ -281,7 +311,7 @@ impl BlockEntityPart for CoilBlockEntityPart {
 
     fn block_entity_on_load(&self, host: HostSide<'_>, event: &mut BlockEntityOnLoadEvent) {
         if let HostSide::Server(server) = host {
-            let dim = event.level.dimension_id().to_string();
+            let dim = rules::normalize_dimension(event.level.dimension_id());
             let settings = match event.entity.data(&*server) {
                 Some(nbt) => game::read_coil_settings(self.tier, &nbt, &self.state.config),
                 None => CoilSettings::new(self.tier, &self.state.config),
@@ -296,7 +326,8 @@ impl BlockEntityPart for CoilBlockEntityPart {
 
     fn block_entity_tick(&self, host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
         let pos = event.pos;
-        let dim = host.dimension().to_string();
+        let raw_dim = host.dimension();
+        let dim = rules::normalize_dimension(raw_dim);
         let settings = {
             let mut guard = self.state.lock_coils();
             let loaded = guard
@@ -309,7 +340,7 @@ impl BlockEntityPart for CoilBlockEntityPart {
         game::write_coil_settings(&settings, &mut event.entity.nbt);
 
         let area = settings.area(pos);
-        let Some(level) = host.level(&dim) else {
+        let Some(level) = host.level(raw_dim).or_else(|| host.level(&dim)) else {
             return;
         };
         if let Some(entities) = level.entities_in(&*host, area.min, area.max) {
@@ -328,34 +359,36 @@ impl BlockEntityPart for CoilBlockEntityPart {
     }
 }
 
-/// Command usages registered under `/simplemagnets`.
+/// Command usages registered under `/simplemagnets` (Horizon `<name:kind>` syntax).
 const COMMANDS: &[&str] = &[
     "simplemagnets",
     "simplemagnets status",
     "simplemagnets toggle",
-    "simplemagnets range <integer>",
-    "simplemagnets range items <integer>",
-    "simplemagnets range xp <integer>",
-    "simplemagnets items <word>",
-    "simplemagnets xp <word>",
-    "simplemagnets mode <word>",
-    "simplemagnets durability <word>",
+    "simplemagnets range <range:integer>",
+    "simplemagnets range items <range:integer>",
+    "simplemagnets range xp <range:integer>",
+    "simplemagnets items <mode:word>",
+    "simplemagnets xp <mode:word>",
+    "simplemagnets mode <mode:word>",
+    "simplemagnets durability <mode:word>",
     "simplemagnets filter",
     "simplemagnets filter list",
     "simplemagnets filter add",
-    "simplemagnets filter add <item>",
-    "simplemagnets filter set <integer> <item>",
+    "simplemagnets filter add <item:item>",
+    "simplemagnets filter set <slot:integer> <item:item>",
     "simplemagnets filter clear",
-    "simplemagnets filter clear <integer>",
+    "simplemagnets filter clear <slot:integer>",
     "simplemagnets coil",
     "simplemagnets coil info",
-    "simplemagnets coil range <integer> <integer> <integer>",
-    "simplemagnets coil mode <word>",
-    "simplemagnets coil durability <word>",
-    "simplemagnets coil show_range <word>",
-    "simplemagnets coil filter set <integer> <item>",
+    "simplemagnets coil range <x:integer> <y:integer> <z:integer>",
+    "simplemagnets coil mode <mode:word>",
+    "simplemagnets coil durability <mode:word>",
+    "simplemagnets coil show_range <mode:word>",
+    "simplemagnets coil filter",
+    "simplemagnets coil filter list",
+    "simplemagnets coil filter set <slot:integer> <item:item>",
     "simplemagnets coil filter clear",
-    "simplemagnets coil filter clear <integer>",
+    "simplemagnets coil filter clear <slot:integer>",
 ];
 
 /// Reconstruct the flat token list from a Horizon `CommandInvocation` (`literals` + `arguments`).
@@ -458,21 +491,7 @@ fn execute_command(
                 return Some("Hold or carry an Advanced Magnet to inspect its filter.".into());
             };
             let s = game::read_magnet_settings(&stack, &state.config);
-            let entries: Vec<String> = s
-                .item_filter
-                .iter()
-                .enumerate()
-                .filter_map(|(i, e)| e.as_ref().map(|x| format!("{i}:{}", x.encode())))
-                .collect();
-            if entries.is_empty() {
-                Some(format!("Filter ({}): empty", if s.is_whitelist { "whitelist" } else { "blacklist" }))
-            } else {
-                Some(format!(
-                    "Filter ({}): {}",
-                    if s.is_whitelist { "whitelist" } else { "blacklist" },
-                    entries.join(", ")
-                ))
-            }
+            Some(rules::format_filter_list("Filter", &s.item_filter, s.is_whitelist))
         }
         MagnetCommand::FilterAdd { item_id, slot } => {
             let entry = if let Some(id) = item_id {
@@ -508,71 +527,104 @@ fn execute_command(
                 }
             }))
         }
-        MagnetCommand::CoilInfo => {
-            let Some((_dim, pos, s)) = find_nearby_coil(state, host, player_uuid) else {
-                return Some("No Demagnetization Coil found within 16 blocks.".into());
+        MagnetCommand::CoilInfo
+        | MagnetCommand::CoilRange { .. }
+        | MagnetCommand::CoilMode(_)
+        | MagnetCommand::CoilDurability(_)
+        | MagnetCommand::CoilShowRange(_)
+        | MagnetCommand::CoilFilterList
+        | MagnetCommand::CoilFilterSet { .. }
+        | MagnetCommand::CoilFilterClear { .. } => {
+            let (dim, pos, _) = match find_nearby_coil(state, host, player_uuid) {
+                Ok(found) => found,
+                Err(msg) => return Some(msg),
             };
-            Some(rules::format_coil_status(pos, &s, &state.config))
+            let (msg, changed) = apply_coil_command(state, &dim, pos, &cmd);
+            if changed {
+                let _ = host.block_entity_sync(pos);
+            }
+            Some(msg)
         }
+    }
+}
+
+/// Apply a coil subcommand directly to the coil at `(dim, pos)`.
+/// Returns `(message, modified)`.
+fn apply_coil_command(
+    state: &State,
+    dim: &str,
+    pos: [i32; 3],
+    cmd: &MagnetCommand,
+) -> (String, bool) {
+    let mut guard = state.lock_coils();
+    let Some(s) = guard.get_mut(dim, pos) else {
+        return ("No Demagnetization Coil found within 16 blocks.".into(), false);
+    };
+    match cmd {
+        MagnetCommand::CoilInfo => (rules::format_coil_status(pos, s, &state.config), false),
         MagnetCommand::CoilRange { x, y, z } => {
-            Some(update_nearby_coil(state, host, player_uuid, |s, cfg| {
-                let rx = s.set_range_x(x, cfg);
-                let ry = s.set_range_y(y, cfg);
-                let rz = s.set_range_z(z, cfg);
-                format!("Coil range set to ({rx},{ry},{rz}).")
-            }))
+            let rx = s.set_range_x(*x, &state.config);
+            let ry = s.set_range_y(*y, &state.config);
+            let rz = s.set_range_z(*z, &state.config);
+            (format!("Coil range set to ({rx},{ry},{rz})."), true)
         }
         MagnetCommand::CoilMode(arg) => {
-            Some(update_nearby_coil(state, host, player_uuid, |s, cfg| {
-                if !s.tier.has_filter(cfg) {
-                    return "Basic Demagnetization Coil does not support filtering.".into();
-                }
-                s.filter_whitelist = arg.apply(s.filter_whitelist);
-                format!("Coil mode: {}.", if s.filter_whitelist { "whitelist" } else { "blacklist" })
-            }))
+            if !s.tier.has_filter(&state.config) {
+                return ("Basic Demagnetization Coil does not support filtering.".into(), false);
+            }
+            s.filter_whitelist = arg.apply(s.filter_whitelist);
+            (
+                format!("Coil mode: {}.", if s.filter_whitelist { "whitelist" } else { "blacklist" }),
+                true,
+            )
         }
         MagnetCommand::CoilDurability(arg) => {
-            Some(update_nearby_coil(state, host, player_uuid, |s, cfg| {
-                if !s.tier.has_filter(cfg) {
-                    return "Basic Demagnetization Coil does not support filtering.".into();
-                }
-                s.filter_durability = arg.apply(s.filter_durability);
-                format!("Coil durability filter: {}.", if s.filter_durability { "ON" } else { "OFF" })
-            }))
+            if !s.tier.has_filter(&state.config) {
+                return ("Basic Demagnetization Coil does not support filtering.".into(), false);
+            }
+            s.filter_durability = arg.apply(s.filter_durability);
+            (
+                format!(
+                    "Coil durability filter: {}.",
+                    if s.filter_durability { "ON" } else { "OFF" }
+                ),
+                true,
+            )
         }
         MagnetCommand::CoilShowRange(arg) => {
-            Some(update_nearby_coil(state, host, player_uuid, |s, _| {
-                s.show_range = arg.apply(s.show_range);
-                format!("Coil show_range: {}.", if s.show_range { "ON" } else { "OFF" })
-            }))
+            s.show_range = arg.apply(s.show_range);
+            (format!("Coil show_range: {}.", if s.show_range { "ON" } else { "OFF" }), true)
+        }
+        MagnetCommand::CoilFilterList => {
+            if !s.tier.has_filter(&state.config) {
+                return ("Basic Demagnetization Coil does not support filtering.".into(), false);
+            }
+            (rules::format_filter_list("Coil filter", &s.filter, s.filter_whitelist), false)
         }
         MagnetCommand::CoilFilterSet { slot, item_id } => {
-            Some(update_nearby_coil(state, host, player_uuid, |s, cfg| {
-                if !s.tier.has_filter(cfg) {
-                    return "Basic Demagnetization Coil does not support filtering.".into();
-                }
-                let entry = rules::FilterEntry::simple(item_id);
-                s.set_filter_slot(slot, Some(entry.clone()));
-                format!("Set coil filter slot {slot} to {}.", entry.encode())
-            }))
+            if !s.tier.has_filter(&state.config) {
+                return ("Basic Demagnetization Coil does not support filtering.".into(), false);
+            }
+            let entry = rules::FilterEntry::simple(item_id.as_str());
+            s.set_filter_slot(*slot, Some(entry.clone()));
+            (format!("Set coil filter slot {slot} to {}.", entry.encode()), true)
         }
         MagnetCommand::CoilFilterClear { slot } => {
-            Some(update_nearby_coil(state, host, player_uuid, |s, cfg| {
-                if !s.tier.has_filter(cfg) {
-                    return "Basic Demagnetization Coil does not support filtering.".into();
+            if !s.tier.has_filter(&state.config) {
+                return ("Basic Demagnetization Coil does not support filtering.".into(), false);
+            }
+            match slot {
+                Some(idx) => {
+                    s.set_filter_slot(*idx, None);
+                    (format!("Cleared coil filter slot {idx}."), true)
                 }
-                match slot {
-                    Some(idx) => {
-                        s.set_filter_slot(idx, None);
-                        format!("Cleared coil filter slot {idx}.")
-                    }
-                    None => {
-                        s.clear_filter();
-                        "Cleared all coil filter slots.".into()
-                    }
+                None => {
+                    s.clear_filter();
+                    ("Cleared all coil filter slots.".into(), true)
                 }
-            }))
+            }
         }
+        _ => (String::new(), false),
     }
 }
 
@@ -596,33 +648,103 @@ fn update_advanced_magnet(
     msg
 }
 
+fn remove_coil_at(state: &State, dimension: &str, pos: [i32; 3]) {
+    state.lock_coils().remove(dimension, pos);
+}
+
 fn find_nearby_coil(
     state: &State,
     host: &dyn ServerHost,
     player_uuid: u128,
-) -> Option<(String, [i32; 3], CoilSettings)> {
-    let p = host.player(player_uuid)?;
-    let origin = p.entity().position(host)?;
-    let dim = host.dimension().to_string();
-    let guard = state.lock_coils();
-    let pos = guard.nearest(&dim, origin, 16.0 * 16.0)?;
-    let settings = guard.get(&dim, pos)?.clone();
-    Some((dim, pos, settings))
-}
+) -> Result<(String, [i32; 3], CoilSettings), String> {
+    let p = host
+        .player(player_uuid)
+        .ok_or_else(|| "Player handle unavailable.".to_string())?;
+    let origin = p
+        .entity()
+        .position(host)
+        .ok_or_else(|| "Player position unavailable.".to_string())?;
+    let raw_dim = host.dimension();
+    let dim = rules::normalize_dimension(raw_dim);
 
-fn update_nearby_coil(
-    state: &State,
-    host: &mut dyn ServerHost,
-    player_uuid: u128,
-    edit: impl FnOnce(&mut CoilSettings, &Config) -> String,
-) -> String {
-    let Some((dim, pos, mut settings)) = find_nearby_coil(state, host, player_uuid) else {
-        return "No Demagnetization Coil found within 16 blocks.".into();
-    };
-    let msg = edit(&mut settings, &state.config);
-    state.lock_coils().insert(dim, pos, settings);
-    let _ = host.block_entity_sync(pos);
-    msg
+    // Direct world-block scan around the player so coils placed via `/setblock`, structure gen,
+    // or before any block-entity tick are discovered immediately (and stale entries are pruned).
+    if let Some(level) = host.level(raw_dim).or_else(|| host.level(&dim)) {
+        let basic_key = host.block_key(BASIC_COIL_ID);
+        let adv_key = host.block_key(ADVANCED_COIL_ID);
+        if basic_key.is_some() || adv_key.is_some() {
+            let cx = origin[0].floor() as i32;
+            let cy = origin[1].floor() as i32;
+            let cz = origin[2].floor() as i32;
+            let rx = 8;
+            let ry = 4;
+            let rz = 8;
+            let mut found: Vec<([i32; 3], CoilTier)> = Vec::new();
+            for dy in -ry..=ry {
+                let y = cy + dy;
+                for dz in -rz..=rz {
+                    let z = cz + dz;
+                    for dx in -rx..=rx {
+                        let x = cx + dx;
+                        let pos = [x, y, z];
+                        let Some(bk) = level.block(host, pos) else {
+                            continue;
+                        };
+                        let tier = if Some(bk) == adv_key {
+                            CoilTier::Advanced
+                        } else if Some(bk) == basic_key {
+                            CoilTier::Basic
+                        } else {
+                            continue;
+                        };
+                        found.push((pos, tier));
+                    }
+                }
+            }
+            let mut guard = state.lock_coils();
+            // Prune cached entries inside the scanned box that are no longer coil blocks.
+            let stale: Vec<[i32; 3]> = guard
+                .in_dimension(&dim)
+                .into_iter()
+                .map(|(pos, _)| pos)
+                .filter(|pos| {
+                    (pos[0] - cx).abs() <= rx
+                        && (pos[1] - cy).abs() <= ry
+                        && (pos[2] - cz).abs() <= rz
+                        && !found.iter().any(|(fp, _)| fp == pos)
+                })
+                .collect();
+            for pos in stale {
+                guard.remove(&dim, pos);
+            }
+            for (pos, tier) in found {
+                if guard.get(&dim, pos).is_none() {
+                    let settings = match host
+                        .block_entity(level, pos)
+                        .and_then(|be| be.data(host))
+                    {
+                        Some(nbt) => game::read_coil_settings(tier, &nbt, &state.config),
+                        None => CoilSettings::new(tier, &state.config),
+                    };
+                    guard.insert(dim.clone(), pos, settings);
+                }
+            }
+        }
+    }
+
+    let guard = state.lock_coils();
+    if let Some(pos) = guard.nearest(&dim, origin, 16.0 * 16.0)
+        && let Some(settings) = guard.get(&dim, pos).cloned()
+    {
+        return Ok((dim, pos, settings));
+    }
+    Err(format!(
+        "No Demagnetization Coil found within 16 blocks (dim={dim}, origin=({:.1},{:.1},{:.1}), tracked={}).",
+        origin[0],
+        origin[1],
+        origin[2],
+        guard.len()
+    ))
 }
 
 #[mod_api::horizon_mod]
@@ -707,8 +829,9 @@ impl Hooks for Simplemagnets {
             .item_entity(entity)
             .and_then(|ie| ie.stack(&*host))
             .map(|st| game::filter_entry_from_stack(&*host, &st));
+        let dim = rules::normalize_dimension(event.dimension);
         let demag = self.state.lock_coils().is_demagnetized(
-            event.dimension,
+            &dim,
             pos,
             candidate.as_ref(),
             &self.state.config,
@@ -719,24 +842,44 @@ impl Hooks for Simplemagnets {
         Flow::Continue
     }
 
+    fn player_destroyed_block(&self, host: &mut dyn ServerHost, event: &mut PlayerDestroyedBlockEvent) {
+        // Keep CoilRegistry free of ghost demagnetization zones when a coil is broken.
+        remove_coil_at(&self.state, &rules::normalize_dimension(host.dimension()), event.pos);
+    }
+
     fn item_tooltip(&self, host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
         let stack = &event.stack;
-        let Some(kind) = game::magnet_kind(host, stack) else {
-            return;
-        };
-        let active = game::is_magnet_active(stack);
-        let settings = game::read_magnet_settings(stack, &self.state.config);
-        let summary = rules::format_magnet_status(kind, active, &settings, &self.state.config);
-        let color = if active { 0xFF55FF55 } else { 0xFFFF5555 };
-        event.lines.push((Text::literal(summary), color));
-        event.lines.push((
-            Text::literal("Right-click or press H to toggle"),
-            0xFFAAAAAA,
-        ));
-        if kind == MagnetKind::Advanced {
+        let item_id = game::stack_item_id(host, stack);
+        if let Some(kind) = MagnetKind::from_item_id(&item_id) {
+            let active = game::is_magnet_active(stack);
+            let settings = game::read_magnet_settings(stack, &self.state.config);
+            let summary = rules::format_magnet_status(kind, active, &settings, &self.state.config);
+            let color = if active { 0xFF55FF55 } else { 0xFFFF5555 };
+            event.lines.push((Text::literal(summary), color));
             event.lines.push((
-                Text::literal("Shift+Right-click or /simplemagnets to configure"),
+                Text::literal(rules::format_magnet_tooltip(kind, &self.state.config)),
                 0xFFAAAAAA,
+            ));
+            event.lines.push((
+                Text::literal("Right-click or press H to toggle"),
+                0xFFAAAAAA,
+            ));
+            if kind == MagnetKind::Advanced {
+                event.lines.push((
+                    Text::literal("Shift+Right-click or /simplemagnets to configure"),
+                    0xFFAAAAAA,
+                ));
+            }
+            return;
+        }
+        if let Some(tier) = CoilTier::from_block_id(&item_id) {
+            event.lines.push((
+                Text::literal(rules::format_coil_tooltip(tier, &self.state.config)),
+                0xFFAAAAAA,
+            ));
+            event.lines.push((
+                Text::literal("Configure with /simplemagnets coil"),
+                0xFF888888,
             ));
         }
     }
@@ -957,6 +1100,120 @@ mod tests {
             let msg = execute_command(&state, &mut host, &src, &["simplemagnets", "toggle"]).unwrap();
             assert!(msg.contains("player"));
             assert!(execute_command(&state, &mut host, &src, &["other"]).is_none());
+        });
+    }
+
+    #[test]
+    fn all_registered_command_placeholders_use_name_kind_syntax() {
+        for usage in COMMANDS {
+            let mut rest = *usage;
+            while let Some(open) = rest.find('<') {
+                let after = &rest[open + 1..];
+                let close = after.find('>').unwrap_or_else(|| panic!("unclosed < in `{usage}`"));
+                let token = &after[..close];
+                let mut parts = token.splitn(2, ':');
+                let name = parts.next().unwrap_or("");
+                let kind = parts.next().unwrap_or("");
+                assert!(
+                    !name.is_empty() && !kind.is_empty(),
+                    "command `{usage}` placeholder `<{token}>` must use `<name:kind>` syntax"
+                );
+                rest = &after[close + 1..];
+            }
+        }
+    }
+
+    #[test]
+    fn magnet_filter_and_toggle_commands_round_trip() {
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Simplemagnets::default()))];
+        testing::with_mods(entries.into(), || {
+            let _world =
+                mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = make_host_with_items();
+            let adv_key = item_key(&host, ADVANCED_MAGNET_ID);
+            let p = host.join(3, 3);
+            p.selected_slot = 0;
+            p.slots.insert(0, ItemStack::new(adv_key, 1).unwrap());
+
+            let mut state = State::default();
+            state.config.play_toggle_sound = false;
+            let player_ref = mod_api::prelude::PlayersHost::player(&host, 3).unwrap();
+            let src = CommandSource::Player {
+                player: player_ref,
+                permission: PermissionLevel::All,
+            };
+
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "filter", "list"]).unwrap().contains("empty"));
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "filter", "set", "4", "minecraft:cobblestone"]).unwrap().contains("slot 4"));
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "filter", "list"]).unwrap().contains("4:minecraft:cobblestone"));
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "items", "off"]).unwrap().contains("OFF"));
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "xp", "off"]).unwrap().contains("OFF"));
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "durability", "on"]).unwrap().contains("ON"));
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "range", "xp", "2"]).unwrap().contains("3")); // clamped to min 3
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "filter", "clear", "4"]).unwrap().contains("slot 4"));
+            assert!(execute_command(&state, &mut host, &src, &["simplemagnets", "filter", "list"]).unwrap().contains("empty"));
+        });
+    }
+
+    #[test]
+    fn coil_commands_and_registry_cleanup_on_destroy() {
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Simplemagnets::default()))];
+        testing::with_mods(entries.into(), || {
+            let _world =
+                mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = make_host_with_items();
+            host.join(4, 4);
+
+            let mod_impl = Simplemagnets::default();
+            let dim = "minecraft:overworld".to_string();
+            let adv_pos = [2, 100, 0];
+            mod_impl.state.lock_coils().insert(
+                dim.clone(),
+                adv_pos,
+                CoilSettings::new(CoilTier::Advanced, &mod_impl.state.config),
+            );
+
+            // Exercise all coil subcommands directly through apply_coil_command
+            // (FakeHost leaves Backend::entity_position unimplemented, so live
+            // proximity lookup is exercised by tests/headless_spec.json).
+            let (info, changed) = apply_coil_command(&mod_impl.state, &dim, adv_pos, &MagnetCommand::CoilInfo);
+            assert!(!changed);
+            assert!(info.contains("Advanced Demagnetization Coil"));
+            assert!(info.contains("range=(3,3,3)"));
+
+            let (ranged, changed) = apply_coil_command(
+                &mod_impl.state,
+                &dim,
+                adv_pos,
+                &rules::parse_command(&["coil", "range", "9", "0", "4"]).unwrap(),
+            );
+            assert!(changed);
+            assert!(ranged.contains("(5,1,4)")); // clamped to [1,5]
+
+            assert!(apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "mode", "whitelist"]).unwrap()).0.contains("whitelist"));
+            assert!(apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "durability", "off"]).unwrap()).0.contains("OFF"));
+            assert!(apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "show_range", "on"]).unwrap()).0.contains("ON"));
+            assert!(apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "filter", "set", "0", "minecraft:diamond"]).unwrap()).0.contains("minecraft:diamond"));
+            assert!(apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "filter", "list"]).unwrap()).0.contains("0:minecraft:diamond"));
+            assert!(apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "filter", "clear"]).unwrap()).0.contains("Cleared all"));
+            assert!(apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "filter", "list"]).unwrap()).0.contains("empty"));
+
+            // Breaking/exploding the coil removes it from CoilRegistry (no ghost zone left behind).
+            remove_coil_at(&mod_impl.state, &dim, adv_pos);
+            assert!(mod_impl.state.lock_coils().is_empty());
+
+            // Basic coil rejects filter editing commands.
+            mod_impl.state.lock_coils().insert(
+                dim.clone(),
+                adv_pos,
+                CoilSettings::new(CoilTier::Basic, &mod_impl.state.config),
+            );
+            let (rej, ch1) = apply_coil_command(&mod_impl.state, &dim, adv_pos, &MagnetCommand::CoilFilterList);
+            assert!(!ch1);
+            assert!(rej.contains("does not support filtering"));
+            let (rej2, ch2) = apply_coil_command(&mod_impl.state, &dim, adv_pos, &rules::parse_command(&["coil", "mode", "whitelist"]).unwrap());
+            assert!(!ch2);
+            assert!(rej2.contains("does not support filtering"));
         });
     }
 }

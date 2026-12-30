@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:stone",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:stone_upper_steep_roof"
+  }
+}

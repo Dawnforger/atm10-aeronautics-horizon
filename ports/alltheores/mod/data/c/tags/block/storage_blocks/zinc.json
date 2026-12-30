@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:zinc_block",
-      "required": false
-    }
+    "alltheores:zinc_block"
   ]
 }

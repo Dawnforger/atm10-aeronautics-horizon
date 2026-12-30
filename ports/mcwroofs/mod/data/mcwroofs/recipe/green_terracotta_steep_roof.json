@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:green_terracotta",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:green_terracotta_steep_roof"
+  }
+}

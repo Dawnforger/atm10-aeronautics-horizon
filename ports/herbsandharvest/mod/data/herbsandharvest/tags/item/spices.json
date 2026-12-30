@@ -11,7 +11,6 @@
     "herbsandharvest:chopped_mustard",
     "herbsandharvest:chopped_oregano",
     "herbsandharvest:chopped_parsley",
-    "herbsandharvest:chopped_peppercorn",
     "herbsandharvest:chopped_rosemary",
     "herbsandharvest:chopped_sage",
     "herbsandharvest:chopped_thyme",
@@ -19,8 +18,8 @@
     "herbsandharvest:ground_ginger",
     "herbsandharvest:ground_peppercorn",
     "herbsandharvest:ground_turmeric",
-    "herbsandharvest:salt",
     "herbsandharvest:minced_garlic",
-    "herbsandharvest:minced_onion"
+    "herbsandharvest:minced_onion",
+    "herbsandharvest:salt"
   ]
 }

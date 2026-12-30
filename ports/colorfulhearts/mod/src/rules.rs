@@ -632,22 +632,44 @@ pub struct HeartStack {
 }
 
 impl HeartStack {
-    fn single(paint: HeartPaint, half: bool) -> Self {
+    fn container_only(paint: HeartPaint) -> Self {
         Self {
             layers: vec![HeartLayer {
                 paint,
-                half,
+                half: false,
                 force_no_blink: false,
             }],
         }
     }
 
-    fn half_over(top: HeartPaint, bottom: HeartPaint, bottom_half: bool) -> Self {
+    fn single_over(container: HeartPaint, paint: HeartPaint, half: bool) -> Self {
         Self {
             layers: vec![
                 HeartLayer {
+                    paint: container,
+                    half: false,
+                    force_no_blink: false,
+                },
+                HeartLayer {
+                    paint,
+                    half,
+                    force_no_blink: false,
+                },
+            ],
+        }
+    }
+
+    fn half_over(top: HeartPaint, bottom: HeartPaint) -> Self {
+        Self {
+            layers: vec![
+                HeartLayer {
+                    paint: HeartPaint::Container,
+                    half: false,
+                    force_no_blink: false,
+                },
+                HeartLayer {
                     paint: bottom,
-                    half: bottom_half,
+                    half: false,
                     force_no_blink: false,
                 },
                 HeartLayer {
@@ -814,35 +836,42 @@ pub fn calculate_hearts(
         if idx < 20 {
             if hp < health_over_20 {
                 if hp + 1 == health_over_20 {
-                    // Half heart of next tier on top of full heart of current tier
-                    slots[idx] = Some(HeartStack::half_over(h_top, h_bottom, false));
+                    // Heart.full(h_top, Heart.full(h_bottom)) -> [Container, h_bottom (full), h_top (half)]
+                    slots[idx] = Some(HeartStack::half_over(h_top, h_bottom));
                 } else {
-                    slots[idx] = Some(HeartStack::single(h_top, false));
+                    slots[idx] = Some(HeartStack::single_over(HeartPaint::Container, h_top, false));
                 }
             } else if hp < health {
                 let is_half_container = hp + 1 == capped_max_health;
                 let is_half_health = hp + 1 == health;
                 if is_half_container {
-                    slots[idx] = Some(HeartStack::single(h_bottom, true));
-                } else if is_half_health {
-                    slots[idx] = Some(HeartStack::half_over(
+                    // Heart.half(h_bottom) -> [ContainerHalf, h_bottom (half)]
+                    slots[idx] = Some(HeartStack::single_over(
+                        HeartPaint::ContainerHalf,
                         h_bottom,
+                        true,
+                    ));
+                } else if is_half_health {
+                    // Heart.full(h_bottom, Heart.CONTAINER_FULL) -> [Container, h_bottom (half)]
+                    slots[idx] = Some(HeartStack::single_over(
                         HeartPaint::Container,
-                        false,
+                        h_bottom,
+                        true,
                     ));
                 } else {
-                    slots[idx] = Some(HeartStack::single(h_bottom, false));
+                    slots[idx] = Some(HeartStack::single_over(
+                        HeartPaint::Container,
+                        h_bottom,
+                        false,
+                    ));
                 }
             } else if hp < capped_max_health {
                 let is_half_container = hp + 1 == capped_max_health;
-                slots[idx] = Some(HeartStack::single(
-                    if is_half_container {
-                        HeartPaint::ContainerHalf
-                    } else {
-                        HeartPaint::Container
-                    },
-                    false,
-                ));
+                slots[idx] = Some(HeartStack::container_only(if is_half_container {
+                    HeartPaint::ContainerHalf
+                } else {
+                    HeartPaint::Container
+                }));
             }
         }
 
@@ -851,13 +880,26 @@ pub fn calculate_hearts(
         if a_slot < 20 {
             if hp < absorb_over {
                 if hp + 1 == absorb_over {
-                    slots[a_slot] = Some(HeartStack::half_over(a_top, a_bottom, false));
+                    slots[a_slot] = Some(HeartStack::half_over(a_top, a_bottom));
                 } else {
-                    slots[a_slot] = Some(HeartStack::single(a_top, false));
+                    slots[a_slot] = Some(HeartStack::single_over(HeartPaint::Container, a_top, false));
                 }
             } else if hp < capped_absorption {
                 let is_half_absorb = hp + 1 == capped_absorption;
-                slots[a_slot] = Some(HeartStack::single(a_bottom, is_half_absorb));
+                if is_half_absorb {
+                    // Heart.half(a_bottom) -> [ContainerHalf, a_bottom (half)]
+                    slots[a_slot] = Some(HeartStack::single_over(
+                        HeartPaint::ContainerHalf,
+                        a_bottom,
+                        true,
+                    ));
+                } else {
+                    slots[a_slot] = Some(HeartStack::single_over(
+                        HeartPaint::Container,
+                        a_bottom,
+                        false,
+                    ));
+                }
             }
         }
     }
@@ -1018,7 +1060,6 @@ impl HealthHudState {
         let (x_left, x_right, y_base) = (w / 2 - 91, w / 2 + 91, h - 39);
         let rows = Self::compact_rows(max_health, absorption);
         let row_height = 10;
-        let mut y_air = y_base - 10;
 
         let mut out = Vec::with_capacity(64);
 
@@ -1082,7 +1123,7 @@ impl HealthHudState {
         }
 
         // Vanilla food row (right side).
-        if i.vehicle_hearts == 0 {
+        if i.vehicle_hearts <= 0 {
             let (empty, half, full) = if i.hunger {
                 (
                     "hud/food_empty_hunger",
@@ -1106,15 +1147,18 @@ impl HealthHudState {
                     out.push(vanilla_sprite(half, x, y));
                 }
             }
-            y_air -= 10;
         }
 
         // Vanilla air bubbles row (right side, above food / vehicle health).
         let max_air = i.max_air.max(1);
         let air = i.air.clamp(0, max_air);
         if i.under_water || air < max_air {
-            let v_rows = ((i.vehicle_hearts.max(0) as f64) / 10.0).ceil() as i32;
-            let y = y_air.saturating_sub((v_rows - 1).saturating_mul(10));
+            let y = if i.vehicle_hearts <= 0 {
+                y_base - 10
+            } else {
+                let v_rows = ((i.vehicle_hearts as f64) / 10.0).ceil() as i32;
+                y_base.saturating_sub(v_rows.max(1).saturating_mul(10))
+            };
             let bubble = |offset: i32| ceil_f32(((air + offset) * 10) as f32 / max_air as f32);
             let full = bubble(-2);
             let popping = bubble(0);

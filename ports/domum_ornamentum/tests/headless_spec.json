@@ -22,6 +22,30 @@
     },
     {
       "action": "command",
+      "cmd": "do list post"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Posts (6)"
+    },
+    {
+      "action": "command",
+      "cmd": "do list light"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Lights (7)"
+    },
+    {
+      "action": "command",
+      "cmd": "do list nonexistent_group"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown group"
+    },
+    {
+      "action": "command",
       "cmd": "do variants domum_ornamentum:fancy_door"
     },
     {
@@ -38,6 +62,14 @@
     },
     {
       "action": "command",
+      "cmd": "do recipe shingle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "domum_ornamentum:shingle"
+    },
+    {
+      "action": "command",
       "cmd": "give @s domum_ornamentum:architectscutter 1"
     },
     {
@@ -50,9 +82,37 @@
       "cmd": "give @s domum_ornamentum:framed_light 1"
     },
     {
+      "action": "assert_message",
+      "contains": "Framed Light"
+    },
+    {
       "action": "assert_inventory",
       "item": "domum_ornamentum:framed_light",
       "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s domum_ornamentum:fancy_door 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fancy Door"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s domum_ornamentum:dark_brick_stair 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dark Brick Stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s domum_ornamentum:black_brick_extra 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Black Brick Extra"
     },
     {
       "action": "command",
@@ -78,6 +138,200 @@
     },
     {
       "action": "command",
+      "cmd": "setblock 2 100 0 domum_ornamentum:framed_light"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:framed_light"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 domum_ornamentum:shingle"
+    },
+    {
+      "action": "assert_block",
+      "x": 3,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:shingle"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 domum_ornamentum:double_crossed"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:double_crossed"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 domum_ornamentum:blockpillar"
+    },
+    {
+      "action": "assert_block",
+      "x": 5,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:blockpillar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 domum_ornamentum:dark_brick"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:dark_brick"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 domum_ornamentum:dark_brick_stair"
+    },
+    {
+      "action": "assert_block",
+      "x": 7,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:dark_brick_stair"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 domum_ornamentum:beige_bricks"
+    },
+    {
+      "action": "assert_block",
+      "x": 8,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:beige_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 domum_ornamentum:black_brick_extra"
+    },
+    {
+      "action": "assert_block",
+      "x": 9,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:black_brick_extra"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 domum_ornamentum:blockpaperwall"
+    },
+    {
+      "action": "assert_block",
+      "x": 10,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:blockpaperwall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 domum_ornamentum:panel"
+    },
+    {
+      "action": "assert_block",
+      "x": 11,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:panel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 domum_ornamentum:post"
+    },
+    {
+      "action": "assert_block",
+      "x": 12,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:post"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 domum_ornamentum:shingle_slab"
+    },
+    {
+      "action": "assert_block",
+      "x": 13,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:shingle_slab"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 domum_ornamentum:vanilla_wall_compat"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:vanilla_wall_compat"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 0 domum_ornamentum:vanilla_fence_compat"
+    },
+    {
+      "action": "assert_block",
+      "x": 15,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:vanilla_fence_compat"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Architect's Cutter"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Framed Light"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dark Brick"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Beige Bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 11 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Panel"
+    },
+    {
+      "action": "command",
       "cmd": "give @s minecraft:spruce_planks 2"
     },
     {
@@ -90,16 +344,60 @@
     },
     {
       "action": "command",
+      "cmd": "do cutter"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slot0=minecraft:spruce_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "do set 5 minecraft:stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Invalid material slot"
+    },
+    {
+      "action": "command",
       "cmd": "do cut domum_ornamentum:panel_boss 1"
     },
     {
       "action": "assert_inventory",
       "item": "domum_ornamentum:panel",
       "min": 4
+    },
+    {
+      "action": "command",
+      "cmd": "do clear 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared cutter slot 0"
+    },
+    {
+      "action": "command",
+      "cmd": "do set 0 minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "do set 1 minecraft:stone_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "do cut domum_ornamentum:framed 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "domum_ornamentum:framed",
+      "min": 4
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*domum_ornamentum",
-    "panicked at.*domum_ornamentum"
+    "panicked at.*domum_ornamentum",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for domum_ornamentum:"
   ]
 }

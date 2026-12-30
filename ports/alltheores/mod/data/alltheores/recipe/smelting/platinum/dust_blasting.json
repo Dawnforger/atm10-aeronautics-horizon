@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/platinum"
-  },
+  "ingredient": "#c:dusts/platinum",
   "result": {
     "id": "alltheores:platinum_ingot",
     "count": 1

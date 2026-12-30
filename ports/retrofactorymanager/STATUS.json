@@ -3,15 +3,15 @@
   "pkg_id": "retrofactorymanager",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 65,
-  "tests_summary": "10/10 logic unit tests + 4/4 FakeHost SDK tests + cargo-horizon-mod build/check PASS (39,780 bytes, libretrofactorymanager.so built cleanly against 0342a42)",
+  "status": "approved",
+  "parity_pct": 72,
+  "tests_summary": "14/14 logic, 7/7 FakeHost, 33/33 headless (5.98s, 0 log errors; exact INPUT->OUTPUT order, loop guard, rename/disconnect/undo/remove/validate/editor live), texture_audit 100% (0 blocks/items, 0 ARR leaks), MIT NOTICE bundled, dist/retrofactorymanager.hmod 40,636 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/retrofactorymanager.hmod",
   "gaps": [
     "Upstream depends on Super Factory Manager (`sfm`) client registry `SFMTextEditors.REGISTRY_ID`, `ISFMTextEditorRegistration`, and `SFMConfig.CLIENT_TEXT_EDITOR_CONFIG`, none of which exist in Horizon 0342a42.",
     "Horizon 0342a42 only exposes `screen` / `menu_screen` hooks tied to a mod block or content menu, not arbitrary standalone client Screen classes (`RFMBlueprintEditorScreen`, `RFMEditorSwitcher.PickerScreen`).",
-    "Visual mouse drag-and-drop canvas rendering, item-index autocomplete popup, and SFM config screen button tweaks (`RFMEditorConfigScreenTweaks`) are therefore replaced with the full `/rfm` command workflow until `sfm` and standalone screen hooks exist.",
+    "Visual mouse drag-and-drop canvas rendering, item-index autocomplete popup, and SFM config screen button tweaks (`RFMEditorConfigScreenTweaks`) are therefore replaced with the full `/rfm` command workflow (23 subcommands) until `sfm` and standalone screen hooks exist.",
     "`SfmlImporter` uses a clean-room Rust tokenizer/parser instead of `ca.teamdman.sfml.program_builder.ProgramBuilder`; complex nested parenthesized boolean expressions stay in `use_text` mode and complex WITH/WITHOUT tag trees are noted & dropped matching upstream behavior.",
     "`horizon-mod check` stages `Cargo.toml` without stripping `[dev-dependencies]` SDK path deps (cargo-horizon-mod `dev.rs:800`), so FakeHost SDK tests live in `tests/fake_host/` rather than `mod/Cargo.toml`."
   ]

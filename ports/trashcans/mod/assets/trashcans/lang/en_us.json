@@ -1,0 +1,15 @@
+{
+  "itemGroup.trashcans": "Trash Cans",
+  "block.trashcans.item_trash_can": "Item Trash Can",
+  "block.trashcans.liquid_trash_can": "Fluid Trash Can",
+  "block.trashcans.energy_trash_can": "Energy Trash Can",
+  "block.trashcans.ultimate_trash_can": "Ultimate Trash Can",
+  "trashcans.block.item_trash_can": "Item Trash Can",
+  "trashcans.block.liquid_trash_can": "Fluid Trash Can",
+  "trashcans.block.energy_trash_can": "Energy Trash Can",
+  "trashcans.block.ultimate_trash_can": "Ultimate Trash Can",
+  "trashcans.advancement.trash_can.title": "Clean Disposal",
+  "trashcans.advancement.trash_can.description": "Craft your first trash can",
+  "trashcans.advancement.ultimate_trash_can.title": "All-in-One Void",
+  "trashcans.advancement.ultimate_trash_can.description": "Craft an ultimate trash can"
+}

@@ -19,6 +19,7 @@ const SLOT_HOVER: u32 = 0xEE3C_5A82;
 #[derive(Clone)]
 struct PickerEntry {
     defined_mod: String,
+    display_mod: String,
     label: String,
     stack: ItemStack,
 }
@@ -53,9 +54,11 @@ impl Picker {
             .into_iter()
             .map(|stack| {
                 let defined_mod = game::effective_mod(host, cfg, &stack);
+                let display_mod = game::mod_from_stack(host, cfg, &stack);
                 let label = game::stack_display_name(host, &stack);
                 PickerEntry {
                     defined_mod,
+                    display_mod,
                     label,
                     stack,
                 }
@@ -166,7 +169,7 @@ impl Picker {
 
         if let Some((idx, pos)) = hovered {
             if let Some(entry) = st.entries.get(idx) {
-                let sub = rules::format_mod_display_name(&entry.defined_mod);
+                let sub = rules::format_mod_display_name(&entry.display_mod);
                 let w = draw.text_width(&entry.label).max(draw.text_width(&sub)) + 10.0;
                 draw.fill([pos[0] - 4.0, pos[1] - 3.0, w, 22.0], 0xF010_1018);
                 draw.text(&entry.label, pos, COLOR_GREEN, true);

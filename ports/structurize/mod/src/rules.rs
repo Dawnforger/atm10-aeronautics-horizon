@@ -540,7 +540,11 @@ impl BlueprintData {
                         return Err(format!("line {}: BLK expects x y z palette_idx", line_no + 1));
                     }
                     let pos = [parse_i32(parts[1])?, parse_i32(parts[2])?, parse_i32(parts[3])?];
-                    let idx = parse_i32(parts[4])? as usize;
+                    let idx_i = parse_i32(parts[4])?;
+                    if idx_i < 0 {
+                        return Err(format!("line {}: negative palette index {idx_i}", line_no + 1));
+                    }
+                    let idx = idx_i as usize;
                     let block = palette
                         .get(idx)
                         .ok_or_else(|| format!("line {}: palette index {} out of range", line_no + 1, idx))?;
@@ -1011,6 +1015,7 @@ pub struct ChangeRecord {
     pub description: String,
     pub entries: Vec<BlockEdit>,
     pub done: bool,
+    pub undone: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -1088,11 +1093,18 @@ impl OperationQueue {
                     description: desc,
                     entries: Vec::new(),
                     done: false,
+                    undone: false,
                 },
             );
             list.truncate(self.max_cached_changes);
         }
         id
+    }
+
+    fn is_queued(&self, player: u128, op_id: i32) -> bool {
+        self.queue
+            .iter()
+            .any(|op| op.player == player && op.record_id == op_id)
     }
 
     /// Record the previous world state of an applied edit into the matching change record.
@@ -1140,16 +1152,27 @@ impl OperationQueue {
         }
     }
 
-    /// Schedule an undo for `op_id` (or latest completed op if `op_id` is `None`).
+    /// Schedule an undo for `op_id` (or latest completed non-undone op if `op_id` is `None`).
     pub fn undo(&mut self, player: u128, op_id: Option<i32>) -> Result<i32, UndoRedoError> {
-        let list = self.history.get(&player).ok_or(UndoRedoError::NotFound)?;
-        let rec = match op_id {
-            Some(id) => list.iter().find(|r| r.id == id).ok_or(UndoRedoError::NotFound)?,
-            None => list.iter().find(|r| r.done).ok_or(UndoRedoError::NotFound)?,
+        let target_id = {
+            let list = self.history.get(&player).ok_or(UndoRedoError::NotFound)?;
+            let rec = match op_id {
+                Some(id) => list.iter().find(|r| r.id == id).ok_or(UndoRedoError::NotFound)?,
+                None => list
+                    .iter()
+                    .find(|r| r.done && !r.undone)
+                    .ok_or(UndoRedoError::NotFound)?,
+            };
+            if !rec.done || self.is_queued(player, rec.id) {
+                return Err(UndoRedoError::InProgress);
+            }
+            rec.id
         };
-        if !rec.done {
-            return Err(UndoRedoError::InProgress);
-        }
+        let list = self.history.get_mut(&player).ok_or(UndoRedoError::NotFound)?;
+        let rec = list
+            .iter_mut()
+            .find(|r| r.id == target_id)
+            .ok_or(UndoRedoError::NotFound)?;
         let edits: VecDeque<BlockEdit> = rec
             .entries
             .iter()
@@ -1162,6 +1185,7 @@ impl OperationQueue {
                 })
             })
             .collect();
+        rec.undone = true;
         let id = rec.id;
         let dim = rec.dimension.clone();
         self.queue.push_back(QueuedOp {
@@ -1174,16 +1198,27 @@ impl OperationQueue {
         Ok(id)
     }
 
-    /// Schedule a redo for `op_id` (or latest completed op if `op_id` is `None`).
+    /// Schedule a redo for `op_id` (or latest undone op if `op_id` is `None`).
     pub fn redo(&mut self, player: u128, op_id: Option<i32>) -> Result<i32, UndoRedoError> {
-        let list = self.history.get(&player).ok_or(UndoRedoError::NotFound)?;
-        let rec = match op_id {
-            Some(id) => list.iter().find(|r| r.id == id).ok_or(UndoRedoError::NotFound)?,
-            None => list.iter().find(|r| r.done).ok_or(UndoRedoError::NotFound)?,
+        let target_id = {
+            let list = self.history.get(&player).ok_or(UndoRedoError::NotFound)?;
+            let rec = match op_id {
+                Some(id) => list.iter().find(|r| r.id == id).ok_or(UndoRedoError::NotFound)?,
+                None => list
+                    .iter()
+                    .find(|r| r.done && r.undone)
+                    .ok_or(UndoRedoError::NotFound)?,
+            };
+            if !rec.done || self.is_queued(player, rec.id) {
+                return Err(UndoRedoError::InProgress);
+            }
+            rec.id
         };
-        if !rec.done {
-            return Err(UndoRedoError::InProgress);
-        }
+        let list = self.history.get_mut(&player).ok_or(UndoRedoError::NotFound)?;
+        let rec = list
+            .iter_mut()
+            .find(|r| r.id == target_id)
+            .ok_or(UndoRedoError::NotFound)?;
         let edits: VecDeque<BlockEdit> = rec
             .entries
             .iter()
@@ -1193,6 +1228,7 @@ impl OperationQueue {
                 old_block: e.old_block.clone(),
             })
             .collect();
+        rec.undone = false;
         let id = rec.id;
         let dim = rec.dimension.clone();
         self.queue.push_back(QueuedOp {
@@ -1205,13 +1241,13 @@ impl OperationQueue {
         Ok(id)
     }
 
-    /// Summary list of a player's history: `(id, description, done, block_count)`.
-    pub fn history(&self, player: u128) -> Vec<(i32, &str, bool, usize)> {
+    /// Summary list of a player's history: `(id, description, done, undone, block_count)`.
+    pub fn history(&self, player: u128) -> Vec<(i32, &str, bool, bool, usize)> {
         self.history
             .get(&player)
             .map(|list| {
                 list.iter()
-                    .map(|r| (r.id, r.description.as_str(), r.done, r.entries.len()))
+                    .map(|r| (r.id, r.description.as_str(), r.done, r.undone, r.entries.len()))
                     .collect()
             })
             .unwrap_or_default()

@@ -265,8 +265,25 @@ def generate_assets() -> dict[str, int]:
     write_json(
         assets / "models" / "block" / "chicken_nest.json",
         {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"{NS}:block/chicken_nest"},
+            "parent": "minecraft:block/block",
+            "textures": {
+                "particle": f"{NS}:block/chicken_nest",
+                "all": f"{NS}:block/chicken_nest",
+            },
+            "elements": [
+                {
+                    "from": [1, 0, 1],
+                    "to": [15, 4, 15],
+                    "faces": {
+                        "down": {"uv": [1, 1, 15, 15], "texture": "#all", "cullface": "down"},
+                        "up": {"uv": [1, 1, 15, 15], "texture": "#all"},
+                        "north": {"uv": [1, 12, 15, 16], "texture": "#all"},
+                        "south": {"uv": [1, 12, 15, 16], "texture": "#all"},
+                        "west": {"uv": [1, 12, 15, 16], "texture": "#all"},
+                        "east": {"uv": [1, 12, 15, 16], "texture": "#all"},
+                    },
+                }
+            ],
         },
     )
     write_json(
@@ -277,8 +294,26 @@ def generate_assets() -> dict[str, int]:
     write_json(
         assets / "models" / "block" / "feeding_trough.json",
         {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"{NS}:block/feeding_trough"},
+            "parent": "minecraft:block/block",
+            "textures": {
+                "particle": f"{NS}:block/feeding_trough",
+                "all": f"{NS}:block/feeding_trough",
+                "wood": f"{NS}:block/market_bottom",
+            },
+            "elements": [
+                {
+                    "from": [1, 0, 1],
+                    "to": [15, 8, 15],
+                    "faces": {
+                        "down": {"uv": [1, 1, 15, 15], "texture": "#wood", "cullface": "down"},
+                        "up": {"uv": [1, 1, 15, 15], "texture": "#all"},
+                        "north": {"uv": [1, 8, 15, 16], "texture": "#wood"},
+                        "south": {"uv": [1, 8, 15, 16], "texture": "#wood"},
+                        "west": {"uv": [1, 8, 15, 16], "texture": "#wood"},
+                        "east": {"uv": [1, 8, 15, 16], "texture": "#wood"},
+                    },
+                }
+            ],
         },
     )
     write_json(
@@ -290,9 +325,10 @@ def generate_assets() -> dict[str, int]:
         write_json(
             assets / "models" / "block" / f"{name}.json",
             {
-                "parent": "minecraft:block/template_farmland",
+                "parent": "minecraft:block/template_cube_bottom_top_indented",
                 "textures": {
-                    "dirt": "minecraft:block/dirt",
+                    "bottom": "minecraft:block/dirt",
+                    "side": "minecraft:block/dirt",
                     "top": f"{NS}:block/{name}",
                 },
             },
@@ -300,9 +336,10 @@ def generate_assets() -> dict[str, int]:
         write_json(
             assets / "models" / "block" / f"{name}_moist.json",
             {
-                "parent": "minecraft:block/template_farmland",
+                "parent": "minecraft:block/template_cube_bottom_top_indented",
                 "textures": {
-                    "dirt": "minecraft:block/dirt",
+                    "bottom": "minecraft:block/dirt",
+                    "side": "minecraft:block/dirt",
                     "top": f"{NS}:block/{name}_moist",
                 },
             },
@@ -355,6 +392,9 @@ def generate_assets() -> dict[str, int]:
             f"tooltip.{NS}.yellow_fertilizer": "Prevents trampling and drying back into dirt",
             f"tooltip.{NS}.chicken_nest": "Collects dropped eggs within 8 blocks",
             f"tooltip.{NS}.feeding_trough": "Automatically feeds nearby animals to breed",
+            f"container.{NS}.market": "Market",
+            f"entity.{NS}.merchant": "Merchant",
+            f"{NS}.subtitle.falling": "Merchant arriving from above",
             f"category.{NS}.seeds": "Seeds",
             f"category.{NS}.saplings": "Saplings",
             f"category.{NS}.flowers": "Flowers",
@@ -365,17 +405,37 @@ def generate_assets() -> dict[str, int]:
     return {"textures": 16, "blockstates": len(BLOCKS), "items": len(BLOCKS) + len(FERTILIZER_ITEMS)}
 
 
-def _self_drop_loot(block_id: str) -> dict:
+def _block_loot(block_id: str, drop_item: str) -> dict:
+    """MC 26.4.1 block loot table (singular pool condition, integer rolls, no bonus_rolls)."""
     return {
         "type": "minecraft:block",
         "pools": [
             {
-                "bonus_rolls": 0.0,
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
-                "entries": [{"type": "minecraft:item", "name": f"{NS}:{block_id}"}],
-                "rolls": 1.0,
+                "condition": {"type": "minecraft:survives_explosion"},
+                "entries": [{"type": "minecraft:item", "name": drop_item}],
+                "rolls": 1,
             }
         ],
+        "random_sequence": f"{NS}:blocks/{block_id}",
+    }
+
+
+def _recipe_advancement(recipe_name: str, criterion_name: str, item_or_tag: str) -> dict:
+    """MC 26.4.1 recipe unlock advancement (plural 'recipes' in recipe_unlocked)."""
+    return {
+        "parent": "minecraft:recipes/root",
+        "criteria": {
+            criterion_name: {
+                "conditions": {"items": [{"items": item_or_tag}]},
+                "trigger": "minecraft:inventory_changed",
+            },
+            "has_the_recipe": {
+                "conditions": {"recipes": f"{NS}:{recipe_name}"},
+                "trigger": "minecraft:recipe_unlocked",
+            },
+        },
+        "requirements": [["has_the_recipe", criterion_name]],
+        "rewards": {"recipes": [f"{NS}:{recipe_name}"]},
     }
 
 
@@ -404,7 +464,7 @@ def generate_data() -> dict[str, int]:
     write_json(
         ns_data / "horizon" / "block" / "chicken_nest.json",
         {
-            "template": "minecraft:hay_block",
+            "template": "minecraft:oak_planks",
             "item": True,
             "properties": {
                 "hardness": 1.0,
@@ -537,9 +597,25 @@ def generate_data() -> dict[str, int]:
     for name, rec in recipes.items():
         write_json(ns_data / "recipe" / f"{name}.json", rec)
 
-    # Self-drop loot tables (26.4.1 format)
+    # Loot tables (MC 26.4.1 format; farmland drops minecraft:dirt matching upstream)
     for b in BLOCKS:
-        write_json(ns_data / "loot_table" / "blocks" / f"{b}.json", _self_drop_loot(b))
+        drop = "minecraft:dirt" if b in FARMLAND_BLOCKS else f"{NS}:{b}"
+        write_json(ns_data / "loot_table" / "blocks" / f"{b}.json", _block_loot(b, drop))
+
+    # Recipe unlock advancements (MC 26.4.1 format)
+    advancements = {
+        "decorations/chicken_nest": ("chicken_nest", "has_wheat", "minecraft:wheat"),
+        "decorations/feeding_trough": ("feeding_trough", "has_gold_ingot", "minecraft:gold_ingot"),
+        "decorations/market": ("market", "has_wool", "#minecraft:wool"),
+        "misc/green_fertilizer": ("green_fertilizer", "has_wheat_seeds", "minecraft:wheat_seeds"),
+        "misc/red_fertilizer": ("red_fertilizer", "has_wheat_seeds", "minecraft:wheat_seeds"),
+        "misc/yellow_fertilizer": ("yellow_fertilizer", "has_wheat_seeds", "minecraft:wheat_seeds"),
+    }
+    for rel_path, (rec, crit, item) in advancements.items():
+        write_json(
+            ns_data / "advancement" / "recipes" / f"{rel_path}.json",
+            _recipe_advancement(rec, crit, item),
+        )
 
     # Block & item tags
     tag_sets = {
@@ -557,25 +633,32 @@ def generate_data() -> dict[str, int]:
         write_json(ns_data / "tags" / "block" / f"{tag_name}.json", payload)
         write_json(ns_data / "tags" / "item" / f"{tag_name}.json", payload)
 
-    # Standard minecraft & c tags
-    write_json(
-        data_root / "minecraft" / "tags" / "block" / "dirt.json",
-        {"values": [f"{NS}:{v}" for v in FARMLAND_BLOCKS]},
-    )
+    # Standard minecraft & c tags (grows_crops + supports_crops required by Horizon 26.4.1!)
+    farmland_ids = {"values": [f"{NS}:{v}" for v in FARMLAND_BLOCKS]}
+    write_json(data_root / "minecraft" / "tags" / "block" / "dirt.json", farmland_ids)
+    write_json(data_root / "minecraft" / "tags" / "block" / "grows_crops.json", farmland_ids)
+    write_json(data_root / "minecraft" / "tags" / "block" / "supports_crops.json", farmland_ids)
+    write_json(data_root / "minecraft" / "tags" / "block" / "supports_vegetation.json", farmland_ids)
     write_json(
         data_root / "minecraft" / "tags" / "block" / "mineable" / "axe.json",
         {"values": [f"{NS}:market", f"{NS}:chicken_nest", f"{NS}:feeding_trough"]},
     )
     write_json(
         data_root / "minecraft" / "tags" / "block" / "mineable" / "shovel.json",
-        {"values": [f"{NS}:{v}" for v in FARMLAND_BLOCKS]},
+        farmland_ids,
     )
     write_json(
         data_root / "c" / "tags" / "block" / "relocation_not_supported.json",
         {"values": [f"{NS}:market"]},
     )
 
-    return {"blocks": len(BLOCKS), "items": len(FERTILIZER_ITEMS), "recipes": len(recipes), "loot_tables": len(BLOCKS)}
+    return {
+        "blocks": len(BLOCKS),
+        "items": len(FERTILIZER_ITEMS),
+        "recipes": len(recipes),
+        "advancements": len(advancements),
+        "loot_tables": len(BLOCKS),
+    }
 
 
 def main() -> None:

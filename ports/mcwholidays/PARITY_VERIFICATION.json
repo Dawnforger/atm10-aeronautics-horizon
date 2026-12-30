@@ -1,0 +1,14 @@
+{
+  "port_id": "mcwholidays",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom per-block Java VoxelShape selection/collision boxes from individual block classes are not transcribed; non-colliding blocks declare empty collision_shapes and decorative blocks set occludes: false.",
+    "Upstream FuelItemBlock (burn time 120 ticks) is unused in ItemInit and documented only as a constant in rules.rs."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #618 fix (stone support floor under unmeltable_snow[layers=3] + mcwholidays:blocks/unmeltable_snow random_sequence): 43/43 headless steps pass, log_errors=[], 754 pack files built cleanly, Dropped 3 unmeltable_snow from layers=3 confirmed live, ghost 3-cycle/bat/red_stocking/blue_string_lights twinkle=true verified live. texture_audit ok=True (blk=334/334 itm=335/335 mtex=0 arr=0) with clean-room synthesized ornaments.png placeholder satisfying dead parent keys. visual_block_check.py clean (12 diverse blocks incl. orn_red_garland, white_orn_blue_wavy_garland, snowman_with_santa_hat, witch_cauldron, yellow_decorated_christmas_tree_bottom, big_red_present, lit_friendly_pumpkin, ghost, bat_sleeping, blue_candy_cane_slim; texture_warnings=[], 0 checkerboards/fallbacks). 15/15 logic tests + 11/11 FakeHost SDK tests."
+}

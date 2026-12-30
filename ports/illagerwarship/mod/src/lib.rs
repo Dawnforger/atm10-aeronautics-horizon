@@ -121,6 +121,12 @@ mod tests {
             mod_impl.dispatch_command(&mut host, &["illagerwarship", "info"]),
             Flow::Cancel
         ));
+        assert_eq!(host.commands.feedback.len(), 1);
+        assert_eq!(
+            host.commands.feedback[0],
+            Text::literal(rules::structure_summary())
+        );
+
         assert!(matches!(
             mod_impl.dispatch_command(&mut host, &["other", "info"]),
             Flow::Continue
@@ -129,6 +135,18 @@ mod tests {
             mod_impl.dispatch_command(&mut host, &["illagerwarship", "unknown"]),
             Flow::Continue
         ));
+        assert_eq!(
+            host.commands.feedback.len(),
+            1,
+            "unmatched commands must not emit feedback"
+        );
+    }
+
+    #[test]
+    fn queue_server_work_rejects_zero_delay() {
+        let mod_impl = Illagerwarship::default();
+        assert_eq!(mod_impl.queue_server_work(0, "invalid"), None);
+        assert_eq!(mod_impl.pending_work(), 0);
     }
 
     #[test]

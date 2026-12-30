@@ -24,13 +24,14 @@ const COMMANDS: &[&str] = &[
     "trophymanager info",
     "trophymanager list",
     "trophymanager config",
-    "trophymanager config set <key:word> <value:word>",
+    "trophymanager config set <key:word> <value:text>",
     "trophymanager droprate <entity:id>",
     "trophymanager give entity <entity:id>",
     "trophymanager give item <item:id>",
     "trophymanager give player <name:word>",
-    "trophymanager set <field:word> <value:word>",
-    "trophymanager setblock <pos:block_pos> <field:word> <value:word>",
+    "trophymanager inspect <pos:block_pos>",
+    "trophymanager set <field:word> <value:text>",
+    "trophymanager setblock <pos:block_pos> <field:word> <value:text>",
 ];
 
 /// Shared mod state held across hooks and parts.
@@ -213,7 +214,8 @@ impl Hooks for Trophymanager {
         if !cfg.drop_from_mobs {
             return Flow::Continue;
         }
-        let is_boss = host.entity_type_in_tag(event.kind, "c:bosses");
+        let is_boss = rules::is_vanilla_boss(event.kind)
+            || host.entity_type_in_tag(event.kind, "c:bosses");
         let rate = rules::drop_chance_for_entity(event.kind, is_boss, &cfg);
         let looting = if cfg.apply_looting {
             game::looting_level(event.weapon)
@@ -431,6 +433,15 @@ impl BlockPart for TrophyBlockPart {
                 player_uuid,
                 format!("[Trophy] Pose -> {}", data.pose.display_name()),
             );
+        } else if sneaking && data.trophy_type == TrophyType::Item {
+            // Clean-room replacement for TrophyScreen's spin toggle on item trophies.
+            data.spin = !data.spin;
+            write_trophy_be(host, &self.0, &dimension, level, pos, &data);
+            game::tell(
+                host,
+                player_uuid,
+                format!("[Trophy] Spin -> {}", data.spin),
+            );
         } else {
             let mut lines = data.summary_lines();
             lines.push(format!(
@@ -464,7 +475,11 @@ impl BlockPart for TrophyBlockPart {
                 f64::from(pos[1]) + 0.5,
                 f64::from(pos[2]) + 0.5,
             ];
-            let _ = level.play_sound(sound, at, SoundSource::Blocks as usize, 1.0, 1.0);
+            let source = match rules::redstone_sound_source_for_entity(et) {
+                rules::RedstoneSoundSource::Neutral => SoundSource::Neutral,
+                rules::RedstoneSoundSource::Hostile => SoundSource::Hostile,
+            };
+            let _ = level.play_sound(sound, at, source as usize, 1.0, 1.0);
         }
     }
 
@@ -555,30 +570,11 @@ impl ItemTrophyRecipeKind {
         let trophy_item = r.item_key(TROPHY_BLOCK_ID);
         let iron_nugget = r.item_key("minecraft:iron_nugget");
         let redstone = r.item_key("minecraft:redstone");
-        // Common vanilla slabs supported directly in clean-room matching.
-        let slabs = [
-            "minecraft:smooth_stone_slab",
-            "minecraft:stone_slab",
-            "minecraft:cobblestone_slab",
-            "minecraft:oak_slab",
-            "minecraft:spruce_slab",
-            "minecraft:birch_slab",
-            "minecraft:jungle_slab",
-            "minecraft:acacia_slab",
-            "minecraft:dark_oak_slab",
-            "minecraft:mangrove_slab",
-            "minecraft:cherry_slab",
-            "minecraft:bamboo_slab",
-            "minecraft:crimson_slab",
-            "minecraft:warped_slab",
-            "minecraft:stone_brick_slab",
-            "minecraft:deepslate_brick_slab",
-            "minecraft:polished_blackstone_slab",
-            "minecraft:quartz_slab",
-            "minecraft:sandstone_slab",
-            "minecraft:prismarine_slab",
-        ];
-        let slab_items = slabs.iter().map(|id| (r.item_key(id), (*id).to_owned())).collect();
+        // All vanilla 1.21.1 slabs accepted directly in clean-room matching.
+        let slab_items = rules::VANILLA_SLAB_IDS
+            .iter()
+            .map(|id| (r.item_key(id), (*id).to_owned()))
+            .collect();
         Self {
             trophy_item,
             iron_nugget,
@@ -599,16 +595,17 @@ impl ItemTrophyRecipeKind {
     fn match_grid(&self, val: &ItemTrophyRecipeValueData, grid: &CraftingGrid) -> Option<(ItemStack, String, bool)> {
         let w = grid.width as usize;
         let h = grid.height as usize;
+        let (min_x, min_y, trim_w, trim_h) = rules::trim_grid_bounds(w, h, &grid.cells)?;
         let expected_w = if val.has_side { 3 } else { 1 };
-        if w != expected_w || !(h == 2 || (h == 3 && val.has_spin)) {
+        if trim_w != expected_w || !(trim_h == 2 || (trim_h == 3 && val.has_spin)) {
             return None;
         }
-        let spin = h == 3;
+        let spin = trim_h == 3;
         let expected_non_empty = if expected_w == 3 { 4 } else { 2 } + usize::from(spin);
         if grid.cells.iter().filter(|c| c.is_some()).count() != expected_non_empty {
             return None;
         }
-        let at = |x: usize, y: usize| grid.cells.get(y * w + x).and_then(Option::as_ref);
+        let at = |x: usize, y: usize| grid.cells.get((min_y + y) * w + (min_x + x)).and_then(Option::as_ref);
         let center = expected_w / 2;
         if expected_w == 3 && (at(0, 0).is_some() || at(2, 0).is_some()) {
             return None;
@@ -633,6 +630,24 @@ impl ItemTrophyRecipeKind {
     }
 }
 
+fn decode_item_trophy_recipe(json: &str) -> ItemTrophyRecipeValueData {
+    ItemTrophyRecipeValueData {
+        has_side: rules::json_has_non_null_key(json, "side"),
+        has_spin: rules::json_has_non_null_key(json, "spin"),
+    }
+}
+
+fn write_item_trophy_recipe(value: &ItemTrophyRecipeValueData) -> String {
+    let mut fields = vec!["\"base\":{\"tag\":\"trophymanager:trophy_base\"}".to_owned()];
+    if value.has_side {
+        fields.push("\"side\":{\"item\":\"minecraft:iron_nugget\"}".to_owned());
+    }
+    if value.has_spin {
+        fields.push("\"spin\":{\"item\":\"minecraft:redstone\"}".to_owned());
+    }
+    format!("{{{}}}", fields.join(","))
+}
+
 impl CraftingRecipeKind for ItemTrophyRecipeKind {
     type Value = ItemTrophyRecipeValueData;
 
@@ -641,21 +656,11 @@ impl CraftingRecipeKind for ItemTrophyRecipeKind {
     }
 
     fn decode(&self, json: &str) -> Result<Self::Value, String> {
-        Ok(ItemTrophyRecipeValueData {
-            has_side: json.contains("\"side\""),
-            has_spin: json.contains("\"spin\""),
-        })
+        Ok(decode_item_trophy_recipe(json))
     }
 
     fn write(&self, value: &Self::Value) -> Result<String, String> {
-        let mut fields = vec!["\"base\":{\"tag\":\"trophymanager:trophy_base\"}".to_owned()];
-        if value.has_side {
-            fields.push("\"side\":{\"tag\":\"c:nuggets/iron\"}".to_owned());
-        }
-        if value.has_spin {
-            fields.push("\"spin\":{\"tag\":\"c:dusts/redstone\"}".to_owned());
-        }
-        Ok(format!("{{{}}}", fields.join(",")))
+        Ok(write_item_trophy_recipe(value))
     }
 
     fn matches(&self, value: &Self::Value, grid: CraftingGrid) -> bool {
@@ -663,17 +668,19 @@ impl CraftingRecipeKind for ItemTrophyRecipeKind {
     }
 
     fn assemble(&self, value: &Self::Value, grid: CraftingGrid) -> Option<ItemStack> {
-        let (subject, base_id, spin) = self.match_grid(value, &grid)?;
+        let (_subject, base_id, spin) = self.match_grid(value, &grid)?;
         let cfg = self.state.config_snapshot();
-        // Use a stable subject label since CraftingRecipeKind::assemble has no Host handle.
+        // CraftingRecipeKind::assemble has no Host handle to resolve ItemKey -> registry ID,
+        // so keep item_id unset rather than storing a bogus debug string like "ItemKey(123)".
         let mut out = ItemStack::new(self.trophy_item, 1)?;
-        let data = TrophyData::for_item(
-            &format!("{:?}", subject.item()),
+        let mut data = TrophyData::for_item(
+            "",
             Some("Item"),
             Some(&base_id),
             spin,
             &cfg,
         );
+        data.item_id = None;
         game::write_trophy_to_stack(&mut out, &data);
         Some(out)
     }
@@ -714,6 +721,7 @@ fn run_command(
     let arg_str = |name: &str| -> Option<String> {
         match command.argument(name)? {
             CommandArgumentValue::String(v) => Some(v.clone()),
+            CommandArgumentValue::Id(id) => Some(id.to_string()),
             CommandArgumentValue::Integer(v) => Some(v.to_string()),
             CommandArgumentValue::Long(v) => Some(v.to_string()),
             CommandArgumentValue::Number(v) => Some(v.to_string()),
@@ -761,7 +769,7 @@ fn run_command(
             let norm = rules::normalize_id(&entity);
             let cfg = s.config_snapshot();
             let is_boss = rules::entity_drop_rate_override(&norm).is_none()
-                && host.entity_type_in_tag(&norm, "c:bosses");
+                && (rules::is_vanilla_boss(&norm) || host.entity_type_in_tag(&norm, "c:bosses"));
             let base = rules::drop_chance_for_entity(&norm, is_boss, &cfg);
             let p0 = rules::effective_drop_probability(base, cfg.apply_looting, 0) * 100.0;
             let p1 = rules::effective_drop_probability(base, cfg.apply_looting, 1) * 100.0;
@@ -874,6 +882,26 @@ fn run_command(
                 Err(err) => vec![format!("[Trophy] Error: {err}")],
             }
         }
+        ["trophymanager", "inspect"] => {
+            let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
+                return Some(vec!["Missing block position.".into()]);
+            };
+            let dim = host.dimension().to_owned();
+            let Some(level) = host.level(&dim) else {
+                return Some(vec!["Level unavailable.".into()]);
+            };
+            if let Some(st) = level.block_state(host, *pos) {
+                let actual = st.block().id(host);
+                if actual != TROPHY_BLOCK_ID {
+                    return Some(vec![format!(
+                        "No {TROPHY_BLOCK_ID} block at {},{},{} (found {actual}).",
+                        pos[0], pos[1], pos[2]
+                    )]);
+                }
+            }
+            let data = read_trophy_be(host, s, &dim, level, *pos);
+            data.summary_lines()
+        }
         ["trophymanager", "setblock"] => {
             let cfg = s.config_snapshot();
             if !TrophyData::can_edit(&cfg, perm_level) {
@@ -889,6 +917,15 @@ fn run_command(
             let Some(level) = host.level(&dim) else {
                 return Some(vec!["Level unavailable.".into()]);
             };
+            if let Some(st) = level.block_state(host, *pos) {
+                let actual = st.block().id(host);
+                if actual != TROPHY_BLOCK_ID {
+                    return Some(vec![format!(
+                        "No {TROPHY_BLOCK_ID} block at {},{},{} (found {actual}).",
+                        pos[0], pos[1], pos[2]
+                    )]);
+                }
+            }
             let mut data = read_trophy_be(host, s, &dim, level, *pos);
             match data.apply_edit(&field, &value, &cfg) {
                 Ok(msg) => {
@@ -965,7 +1002,7 @@ mod tests {
             tm.register_commands(&mut host, &mut reg_ev);
             assert!(cmds.len() >= 10);
             assert!(cmds.iter().any(|c| c.usage == "trophymanager give entity <entity:id>"));
-            assert!(cmds.iter().any(|c| c.usage == "trophymanager config set <key:word> <value:word>" && c.level == 2));
+            assert!(cmds.iter().any(|c| c.usage == "trophymanager config set <key:word> <value:text>" && c.level == 2));
 
             let console = CommandSource::Console {
                 permission: PermissionLevel::Owners,
@@ -1019,7 +1056,71 @@ mod tests {
             };
             let res = run_command(&tm.s, &mut host, &denied, &cfg_set_inv).unwrap();
             assert!(res[0].contains("Permission denied"));
+
+            // `<entity:id>` delivered as CommandArgumentValue::Id must also work.
+            let id_drop_inv = CommandInvocation::new(
+                vec!["trophymanager".into(), "droprate".into()],
+                vec![CommandArgument::new(
+                    "entity".into(),
+                    CommandArgumentValue::Id(Identifier::parse("minecraft:wither").unwrap()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            let res = run_command(&tm.s, &mut host, &console, &id_drop_inv).unwrap();
+            assert!(res[0].contains("base=20.00%"));
+
+            // Command placeholders use <name:kind> only and include inspect.
+            assert!(cmds.iter().any(|c| c.usage == "trophymanager inspect <pos:block_pos>"));
+            for c in &cmds {
+                assert!(!c.usage.contains(":greedy"), "unsupported greedy arg in {}", c.usage);
+            }
+
+            // Invalid config key returns error cleanly.
+            let bad_cfg_inv = CommandInvocation::new(
+                vec!["trophymanager".into(), "config".into(), "set".into()],
+                vec![
+                    CommandArgument::new("key".into(), CommandArgumentValue::String("bogusKey".into())),
+                    CommandArgument::new("value".into(), CommandArgumentValue::String("1".into())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            let res = run_command(&tm.s, &mut host, &console, &bad_cfg_inv).unwrap();
+            assert!(res[0].contains("Error:"));
+
+            // `trophymanager config` reports updated value.
+            let cfg_show_inv = CommandInvocation::new(
+                vec!["trophymanager".into(), "config".into()],
+                Vec::new(),
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            let res = run_command(&tm.s, &mut host, &console, &cfg_show_inv).unwrap();
+            assert!(res[0].contains("50.0%"));
         });
+    }
+
+    #[test]
+    fn recipe_decode_write_avoids_c_tags_and_handles_null() {
+        assert!(rules::json_has_non_null_key(r#"{"base":{},"side":{"item":"minecraft:iron_nugget"}}"#, "side"));
+        assert!(!rules::json_has_non_null_key(r#"{"base":{},"side":null}"#, "side"));
+        assert!(!rules::json_has_non_null_key(r#"{"base":{"item":"side"}}"#, "side"));
+        assert!(rules::json_has_non_null_key("{\n  \"spin\" : { \"item\": \"minecraft:redstone\" }\n}", "spin"));
+
+        let parsed = decode_item_trophy_recipe(
+            r#"{"category":"misc","base":{"tag":"trophymanager:trophy_base"},"side":{"item":"minecraft:iron_nugget"},"spin":{"item":"minecraft:redstone"}}"#,
+        );
+        assert!(parsed.has_side && parsed.has_spin);
+        let written = write_item_trophy_recipe(&parsed);
+        assert!(!written.contains("c:"), "write() must not emit unresolved #c: tags: {written}");
+        assert!(written.contains("minecraft:iron_nugget"));
+        assert!(written.contains("minecraft:redstone"));
+
+        let no_spin = decode_item_trophy_recipe(
+            r#"{"base":{"tag":"trophymanager:trophy_base"},"side":{"item":"minecraft:iron_nugget"},"spin":null}"#,
+        );
+        assert!(no_spin.has_side && !no_spin.has_spin);
     }
 
     #[test]
@@ -1035,5 +1136,17 @@ mod tests {
             let r = state.next_unit_f64();
             assert!((0.0..1.0).contains(&r));
         }
+    }
+
+    #[test]
+    fn block_entity_defaults_to_item_trophy_nbt() {
+        let data = TrophyData::default_item();
+        let wrapped = game::encode_block_entity_nbt(&data);
+        let decoded = game::decode_block_entity_nbt(&wrapped);
+        assert_eq!(decoded.trophy_type, TrophyType::Item);
+        assert_eq!(decoded.base_block, rules::DEFAULT_BASE_BLOCK);
+        assert_eq!(decoded.scale, 1.0);
+        let patch = game::trophy_component_patch(&data);
+        assert!(patch.get(&"minecraft:custom_data".into()).is_some());
     }
 }

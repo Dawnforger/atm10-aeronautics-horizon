@@ -4,7 +4,7 @@
   "properties": {
     "hardness": 3.0,
     "explosion_resistance": 6.0,
-    "sounds": "minecraft:stone",
+    "sounds": "minecraft:copper_block",
     "requires_tool": true,
     "occludes": false
   }

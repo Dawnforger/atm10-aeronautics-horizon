@@ -3,7 +3,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "casing": "minecraft:block/andesite",
-    "1": "block/stripped_spruce_log_top",
+    "1": "minecraft:block/stripped_spruce_log_top",
     "side": "minecraft:block/polished_andesite",
     "4": "minecraft:block/spruce_planks",
     "particle": "#casing"

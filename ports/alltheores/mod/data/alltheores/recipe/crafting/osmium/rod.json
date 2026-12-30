@@ -7,12 +7,8 @@
     "ha "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/osmium"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/osmium",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:osmium_rod",

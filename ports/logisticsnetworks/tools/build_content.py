@@ -30,10 +30,10 @@ BLOCKS = {
         "template": "minecraft:iron_block",
         "item": True,
         "properties": {
-            "hardness": 3.0,
-            "explosion_resistance": 6.0,
+            "hardness": 0.5,
+            "explosion_resistance": 0.5,
             "sounds": "minecraft:iron_block",
-            "requires_tool": True,
+            "push_reaction": "IMMOVEABLE",
         },
         "state_properties": {
             "facing": {
@@ -53,10 +53,10 @@ BLOCKS = {
         "template": "minecraft:iron_block",
         "item": True,
         "properties": {
-            "hardness": 4.0,
-            "explosion_resistance": 8.0,
+            "hardness": 0.5,
+            "explosion_resistance": 0.5,
             "sounds": "minecraft:iron_block",
-            "requires_tool": True,
+            "push_reaction": "IMMOVEABLE",
         },
         "state_properties": {
             "facing": {
@@ -93,7 +93,7 @@ ITEMS = {
     # Upgrades (8)
     "iron_upgrade": "minecraft:iron_ingot",
     "gold_upgrade": "minecraft:gold_ingot",
-    "diamond_upgrade": "minecraft:diamond_block",
+    "diamond_upgrade": "minecraft:diamond",
     "netherite_upgrade": "minecraft:netherite_ingot",
     "dimensional_upgrade": "minecraft:nether_star",
     "mekanism_chemical_upgrade": "minecraft:emerald_block",
@@ -101,9 +101,16 @@ ITEMS = {
     "network_upgrade": "minecraft:redstone",
 }
 
+# Per-item property overrides matching upstream Item.Properties
+ITEM_PROPS = {
+    "wrench": {"max_stack_size": 1},
+}
+
 # Clean-room English display names
 LANG_EN_US = {
     "itemGroup.logisticsnetworks": "Logistics Networks",
+    "advancement.logisticsnetworks.root.title": "Logistics Networks",
+    "advancement.logisticsnetworks.root.description": "Build a logistics computer, wrench, or node to begin.",
     "block.logisticsnetworks.computer": "Logistics Computer",
     "block.logisticsnetworks.server_rack": "Logistics Server",
     "item.logisticsnetworks.logistics_node": "Logistics Node",
@@ -160,9 +167,9 @@ RECIPES = {
         "category": "misc",
         "pattern": ["III", "IGI", "ICI"],
         "key": {
-            "I": {"item": "minecraft:iron_ingot"},
-            "G": {"item": "minecraft:glass"},
-            "C": {"item": "minecraft:comparator"},
+            "I": "minecraft:iron_ingot",
+            "G": "minecraft:glass",
+            "C": "minecraft:comparator",
         },
         "result": {"id": "logisticsnetworks:computer", "count": 1},
     },
@@ -171,12 +178,12 @@ RECIPES = {
         "category": "misc",
         "pattern": ["ECE", "OPO", "NSN"],
         "key": {
-            "E": {"item": "minecraft:echo_shard"},
-            "C": {"item": "minecraft:crafter"},
-            "O": {"item": "minecraft:crying_obsidian"},
-            "P": {"item": "logisticsnetworks:computer"},
-            "N": {"item": "minecraft:netherite_ingot"},
-            "S": {"item": "minecraft:nether_star"},
+            "E": "minecraft:echo_shard",
+            "C": "minecraft:crafter",
+            "O": "minecraft:crying_obsidian",
+            "P": "logisticsnetworks:computer",
+            "N": "minecraft:netherite_ingot",
+            "S": "minecraft:nether_star",
         },
         "result": {"id": "logisticsnetworks:server_rack", "count": 1},
     },
@@ -185,11 +192,11 @@ RECIPES = {
         "category": "misc",
         "pattern": ["ORO", "HEH", "OTO"],
         "key": {
-            "O": {"item": "minecraft:obsidian"},
-            "R": {"item": "minecraft:redstone_block"},
-            "H": {"item": "minecraft:hopper"},
-            "E": {"item": "minecraft:ender_eye"},
-            "T": {"item": "minecraft:redstone_torch"},
+            "O": "minecraft:obsidian",
+            "R": "minecraft:redstone_block",
+            "H": "minecraft:hopper",
+            "E": "minecraft:ender_eye",
+            "T": "minecraft:redstone_torch",
         },
         "result": {"id": "logisticsnetworks:logistics_node", "count": 1},
     },
@@ -198,10 +205,10 @@ RECIPES = {
         "category": "misc",
         "pattern": ["T T", "BGB", "PPP"],
         "key": {
-            "T": {"item": "minecraft:redstone_torch"},
-            "B": {"item": "minecraft:stone_button"},
-            "G": {"item": "minecraft:glass_pane"},
-            "P": {"item": "minecraft:polished_blackstone"},
+            "T": "minecraft:redstone_torch",
+            "B": "minecraft:stone_button",
+            "G": "minecraft:glass_pane",
+            "P": "minecraft:polished_blackstone",
         },
         "result": {"id": "logisticsnetworks:wrench", "count": 1},
     },
@@ -210,10 +217,10 @@ RECIPES = {
         "category": "misc",
         "pattern": ["IHI", "CSC", "IHI"],
         "key": {
-            "I": {"item": "minecraft:iron_ingot"},
-            "H": {"item": "minecraft:hopper"},
-            "C": {"item": "minecraft:chest"},
-            "S": {"item": "minecraft:smooth_stone"},
+            "I": "minecraft:iron_ingot",
+            "H": "minecraft:hopper",
+            "C": "minecraft:chest",
+            "S": "minecraft:smooth_stone",
         },
         "result": {"id": "logisticsnetworks:iron_upgrade", "count": 1},
     },
@@ -222,10 +229,10 @@ RECIPES = {
         "category": "misc",
         "pattern": ["GHG", "CSC", "GHG"],
         "key": {
-            "G": {"item": "minecraft:gold_ingot"},
-            "H": {"item": "minecraft:hopper"},
-            "C": {"item": "minecraft:chest"},
-            "S": {"item": "minecraft:smooth_stone"},
+            "G": "minecraft:gold_ingot",
+            "H": "minecraft:hopper",
+            "C": "minecraft:chest",
+            "S": "minecraft:smooth_stone",
         },
         "result": {"id": "logisticsnetworks:gold_upgrade", "count": 1},
     },
@@ -234,10 +241,10 @@ RECIPES = {
         "category": "misc",
         "pattern": ["DHD", "CSC", "DHD"],
         "key": {
-            "D": {"item": "minecraft:diamond_block"},
-            "H": {"item": "minecraft:hopper"},
-            "C": {"item": "minecraft:chest"},
-            "S": {"item": "minecraft:smooth_stone"},
+            "D": "minecraft:diamond",
+            "H": "minecraft:hopper",
+            "C": "minecraft:chest",
+            "S": "minecraft:smooth_stone",
         },
         "result": {"id": "logisticsnetworks:diamond_upgrade", "count": 1},
     },
@@ -246,10 +253,10 @@ RECIPES = {
         "category": "misc",
         "pattern": ["NHN", "CSC", "NHN"],
         "key": {
-            "N": {"item": "minecraft:netherite_ingot"},
-            "H": {"item": "minecraft:hopper"},
-            "C": {"item": "minecraft:chest"},
-            "S": {"item": "minecraft:smooth_stone"},
+            "N": "minecraft:netherite_ingot",
+            "H": "minecraft:hopper",
+            "C": "minecraft:chest",
+            "S": "minecraft:smooth_stone",
         },
         "result": {"id": "logisticsnetworks:netherite_upgrade", "count": 1},
     },
@@ -258,14 +265,23 @@ RECIPES = {
         "category": "misc",
         "pattern": ["CEC", "BSB", "CEC"],
         "key": {
-            "C": {"item": "minecraft:crying_obsidian"},
-            "E": {"item": "minecraft:end_crystal"},
-            "B": {"item": "minecraft:dragon_breath"},
-            "S": {"item": "minecraft:nether_star"},
+            "C": "minecraft:crying_obsidian",
+            "E": "minecraft:end_crystal",
+            "B": "minecraft:dragon_breath",
+            "S": "minecraft:nether_star",
         },
         "result": {"id": "logisticsnetworks:dimensional_upgrade", "count": 1},
     },
 }
+
+# Upstream `data/logisticsnetworks/tags/item/filters.json` exact member list
+ITEM_FILTER_TAG_IDS = [
+    "small_filter",
+    "medium_filter",
+    "big_filter",
+    "mod_filter",
+    "name_filter",
+]
 
 UPGRADE_LIMITS = {
     "none": {"minTicks": 20, "itemBatch": 8, "fluidBatch": 500, "energyBatch": 2000, "chemicalBatch": 500, "sourceBatch": 500},
@@ -389,11 +405,12 @@ def write_block_loot_table(block_id: str) -> None:
             "type": "minecraft:block",
             "pools": [
                 {
-                    "rolls": 1,
+                    "condition": {"type": "minecraft:survives_explosion"},
                     "entries": [{"type": "minecraft:item", "name": f"{NS}:{block_id}"}],
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                    "rolls": 1,
                 }
             ],
+            "random_sequence": f"{NS}:blocks/{block_id}",
         },
     )
 
@@ -441,43 +458,105 @@ def main() -> None:
             },
         )
 
+    # Item models provided verbatim by `[[jar]]` (do not emit byte-identical copies into mod/assets/).
+    JAR_PROVIDED_ITEM_MODELS = {
+        "amount_filter",
+        "big_filter",
+        "dimensional_upgrade",
+        "durability_filter",
+        "iron_upgrade",
+        "medium_filter",
+        "mod_filter",
+        "name_filter",
+        "nbt_filter",
+        "network_upgrade",
+        "slot_filter",
+        "small_filter",
+        "tag_filter",
+    }
+
     # 2. Items + clean-room procedural textures & item models
     for iid, template in ITEMS.items():
+        item_spec = {"template": template}
+        item_spec.update(ITEM_PROPS.get(iid, {}))
         cc.write_json(
             MOD_DIR / "data" / NS / "horizon" / "item" / f"{iid}.json",
-            {"template": template},
+            item_spec,
         )
         shape, base, accent, trim = ITEM_PALETTES[iid]
         write_png(
             MOD_DIR / "assets" / NS / "textures" / "item" / f"{iid}.png",
             make_item_texture(shape, base, accent, trim),
         )
-        cc.write_json(
-            MOD_DIR / "assets" / NS / "models" / "item" / f"{iid}.json",
-            {
-                "parent": "minecraft:item/generated",
-                "textures": {"layer0": f"{NS}:item/{iid}"},
-            },
-        )
+        if iid not in JAR_PROVIDED_ITEM_MODELS:
+            cc.write_json(
+                MOD_DIR / "assets" / NS / "models" / "item" / f"{iid}.json",
+                {
+                    "parent": "minecraft:item/generated",
+                    "textures": {"layer0": f"{NS}:item/{iid}"},
+                },
+            )
 
     # 3. 26.4.1 item model definitions (all 23 items)
     all_item_ids = list(BLOCKS.keys()) + list(ITEMS.keys())
     for iid in all_item_ids:
         cc.write_item_definition(MOD_DIR, NS, iid)
 
+    # 3b. Block atlas entries so every clean-room block texture stitches cleanly
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": f"{NS}:block/casing"},
+                {"type": "minecraft:single", "resource": f"{NS}:block/computer_front"},
+                {"type": "minecraft:single", "resource": f"{NS}:block/server_rack_front"},
+            ]
+        },
+    )
+
     # 4. Clean-room lang file
     cc.write_json(MOD_DIR / "assets" / NS / "lang" / "en_us.json", LANG_EN_US)
 
-    # 5. Recipes (9 self-contained vanilla+mod shaped recipes)
+    # 5. Recipes (9 self-contained vanilla+mod shaped recipes, MC 26.4.1 flat string keys)
     for rid, recipe in RECIPES.items():
         cc.write_json(MOD_DIR / "data" / NS / "recipe" / f"{rid}.json", recipe)
+
+    # 5b. Clean-room MC 26.4.1 root advancement
+    cc.write_json(
+        MOD_DIR / "data" / NS / "advancement" / "root.json",
+        {
+            "display": {
+                "icon": {"id": f"{NS}:wrench"},
+                "title": {"translate": "advancement.logisticsnetworks.root.title"},
+                "description": {"translate": "advancement.logisticsnetworks.root.description"},
+                "background": "minecraft:gui/advancements/backgrounds/stone",
+                "show_toast": True,
+                "announce_to_chat": False,
+            },
+            "criteria": {
+                "has_wrench": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": f"{NS}:wrench"}]},
+                },
+                "has_node": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": f"{NS}:logistics_node"}]},
+                },
+                "has_computer": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": f"{NS}:computer"}]},
+                },
+            },
+            "requirements": [["has_wrench", "has_node", "has_computer"]],
+        },
+    )
 
     # 6. Tags (strictly inside logisticsnetworks namespace; no foreign sable/mekanism)
     cc.write_json(
         MOD_DIR / "data" / NS / "tags" / "item" / "filters.json",
         {
             "replace": False,
-            "values": [f"{NS}:{k}" for k in ITEMS if k.endswith("_filter")],
+            "values": [f"{NS}:{k}" for k in ITEM_FILTER_TAG_IDS],
         },
     )
     cc.write_json(
@@ -496,7 +575,8 @@ def main() -> None:
 
     print(
         f"[OK] Clean-room generated {len(BLOCKS)} blocks, {len(ITEMS)} items, "
-        f"{len(all_item_ids)} item defs, 24 procedural PNGs, {len(RECIPES)} recipes, 5 tags, 2 loot tables"
+        f"{len(all_item_ids)} item defs, 24 procedural PNGs, blocks atlas (3), "
+        f"{len(RECIPES)} recipes, 1 advancement, 5 tags, 2 loot tables"
     )
 
 

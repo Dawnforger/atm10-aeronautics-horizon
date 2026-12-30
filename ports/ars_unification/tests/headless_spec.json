@@ -14,11 +14,75 @@
     },
     {
       "action": "command",
+      "cmd": "ars_unification config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "id_mechanical=true"
+    },
+    {
+      "action": "command",
       "cmd": "ars_unification processors"
     },
     {
       "action": "assert_message",
       "contains": "integrateddynamics.squeezer"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification processor mekanism.crusher -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "priority set to -1 (disabled)"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification processor mekanism.crusher 100"
+    },
+    {
+      "action": "assert_message",
+      "contains": "priority set to 100 (enabled)"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification mechanical false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "integrateddynamics:squeezer"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification mechanical true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "integrateddynamics:mechanical_squeezer"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification exclude mekanism:crushing/diamond.*"
+    },
+    {
+      "action": "assert_message",
+      "contains": "total=1"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification exceptions"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mekanism:crushing/diamond.*"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification exceptions clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared 1 exceptions"
     },
     {
       "action": "command",
@@ -46,11 +110,27 @@
     },
     {
       "action": "command",
+      "cmd": "ars_unification recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ars_unification recipes"
+    },
+    {
+      "action": "command",
       "cmd": "ars_unification lookup cut minecraft:oak_log"
     },
     {
       "action": "assert_message",
       "contains": "ars_unification lookup [cut] minecraft:oak_log:"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification simulate cut minecraft:oak_log 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ars_unification simulate [cut] minecraft:oak_logx4:"
     },
     {
       "action": "command",
@@ -71,6 +151,10 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_unification",
-    "panicked at.*ars_unification"
+    "panicked at.*ars_unification",
+    "both use the namespace",
+    "recipes: invalid ingredient",
+    "invalid data file.*ars_unification",
+    "a native mod's command was left out.*ars_unification"
   ]
 }

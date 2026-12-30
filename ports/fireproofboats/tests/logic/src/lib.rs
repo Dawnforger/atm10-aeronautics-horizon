@@ -211,6 +211,34 @@ mod tests {
             })
         );
         assert_eq!(
+            rules::parse_command_args(&["spawn".into(), "warped".into(), "chest_boat".into()]),
+            Ok(ModCommand::Spawn {
+                variant: BoatVariant::WARPED_CHEST
+            })
+        );
+        assert_eq!(
+            rules::parse_command_args(&["spawn".into(), "crimson".into(), "boat".into()]),
+            Ok(ModCommand::Spawn {
+                variant: BoatVariant::CRIMSON
+            })
+        );
+        assert_eq!(
+            rules::parse_command_args(&["config".into()]),
+            Ok(ModCommand::ConfigShow)
+        );
+        assert_eq!(
+            rules::parse_command_args(&["config".into(), "change_lava_render_type".into()]),
+            Ok(ModCommand::ConfigShow)
+        );
+        assert_eq!(
+            rules::parse_command_args(&[
+                "config".into(),
+                "changeLavaRenderType".into(),
+                "true".into()
+            ]),
+            Ok(ModCommand::ConfigSetLavaRenderType(true))
+        );
+        assert_eq!(
             rules::parse_command_args(&[
                 "config".into(),
                 "change_lava_render_type".into(),
@@ -219,6 +247,9 @@ mod tests {
             Ok(ModCommand::ConfigSetLavaRenderType(false))
         );
         assert!(rules::parse_command_args(&["spawn".into(), "oak".into()]).is_err());
+        assert!(rules::parse_command_args(&["spawn".into(), "crimson".into(), "raft".into()]).is_err());
+        assert!(rules::parse_command_args(&["config".into(), "bad_key".into(), "true".into()]).is_err());
+        assert!(rules::parse_command_args(&["config".into(), "changeLavaRenderType".into(), "maybe".into()]).is_err());
         assert!(rules::parse_command_args(&["bogus".into()]).is_err());
     }
 
@@ -234,11 +265,106 @@ mod tests {
     }
 
     #[test]
+    fn client_config_toml_roundtrip_and_comments() {
+        assert_eq!(rules::CONFIG_FILE, "fireproofboats-client.toml");
+        let default_cfg = rules::parse_client_config_toml(rules::DEFAULT_CLIENT_CONFIG_TOML);
+        assert!(default_cfg.change_lava_render_type);
+
+        let parsed_false = rules::parse_client_config_toml(
+            "# top comment\n[Other]\nchangeLavaRenderType = true\n[Client]\n# disable\nchangeLavaRenderType = false # inline\n",
+        );
+        assert!(!parsed_false.change_lava_render_type);
+
+        let serialized = rules::format_client_config_toml(parsed_false);
+        assert_eq!(rules::parse_client_config_toml(&serialized), parsed_false);
+
+        let snake = rules::parse_client_config_toml("change_lava_render_type = false\n");
+        assert!(!snake.change_lava_render_type);
+
+        let malformed = rules::parse_client_config_toml("[Client]\nchangeLavaRenderType = nonsense\n");
+        assert!(malformed.change_lava_render_type);
+    }
+
+    #[test]
+    fn lava_buoyancy_converges_over_200_ticks_with_gravity() {
+        let surface_y = rules::lava_surface_y_from_fluid_level(100, 0);
+        let rest_y = surface_y - rules::LAVA_SURFACE_REST_OFFSET;
+
+        // Case 1: Deeply submerged boat rises cleanly to the surface and never sinks back down.
+        let mut y = 95.0;
+        let mut vel = [0.25, -0.08, 0.0];
+        for _ in 0..200 {
+            // Simulate vanilla boat gravity before entity_tick_post runs.
+            vel[1] -= rules::BOAT_GRAVITY;
+            y += vel[1];
+            let step = rules::compute_lava_tick(y, vel, surface_y, true);
+            vel = step.velocity;
+            if step.lift_dy > 0.001 {
+                y += step.lift_dy;
+            }
+        }
+        assert!(
+            (y - rest_y).abs() < 0.15,
+            "deep boat failed to settle near rest_y={rest_y:.3}, got y={y:.3}"
+        );
+        assert!(vel[0].abs() < 1e-3, "horizontal velocity should damp smoothly");
+
+        // Case 2: Flowing lava (level=5, height=3/9) stabilizes at the flowing surface.
+        let flow_surface = rules::lava_surface_y_from_fluid_level(100, 5);
+        let flow_rest = flow_surface - rules::LAVA_SURFACE_REST_OFFSET;
+        let mut fy = flow_surface;
+        let mut fvel = [0.0, 0.0, 0.0];
+        for _ in 0..100 {
+            fvel[1] -= rules::BOAT_GRAVITY;
+            fy += fvel[1];
+            let step = rules::compute_lava_tick(fy, fvel, flow_surface, false);
+            fvel = step.velocity;
+            if step.lift_dy > 0.001 {
+                fy += step.lift_dy;
+            }
+        }
+        assert!(
+            (fy - flow_rest).abs() < 0.15,
+            "flowing lava boat failed to settle near {flow_rest:.3}, got {fy:.3}"
+        );
+    }
+
+    #[test]
+    fn boat_spawn_pos_and_drop_boundary_checks() {
+        let on_lava = rules::boat_spawn_pos([10.5, 100.8889, 10.5], true);
+        let on_solid = rules::boat_spawn_pos([10.5, 101.0, 10.5], false);
+        assert!((on_lava[1] - 100.9389).abs() < 1e-6);
+        assert!((on_solid[1] - 101.1).abs() < 1e-6);
+
+        let mut matcher = rules::DropReplacementMatcher::new();
+        matcher.record_destroy([0.0, 64.0, 0.0], BoatVariant::CRIMSON, 50);
+        assert_eq!(matcher.len(), 1);
+        // Outside radius (2.6 > 2.5) does not match.
+        assert_eq!(matcher.match_spawn("minecraft:oak_boat", [2.6, 64.0, 0.0], 51), None);
+        assert_eq!(matcher.len(), 1);
+        // Exactly at TTL boundary still matches.
+        assert_eq!(
+            matcher.match_spawn(
+                "minecraft:oak_boat",
+                [2.5, 64.0, 0.0],
+                50 + rules::DROP_MATCH_MAX_AGE_TICKS
+            ),
+            Some(rules::CRIMSON_BOAT_ID)
+        );
+        assert!(matcher.is_empty());
+    }
+
+    #[test]
     fn check_formatting_and_boat_entity_detection() {
         let c = rules::format_check_result("minecraft:crimson_planks");
         assert!(c.contains("fireproof=true") && c.contains("burn_odds=0"));
+        let w = rules::format_check_result("fireproofboats:warped_chest_boat");
+        assert!(w.contains("Warped Chest Boat") && w.contains("can_boat_in_lava=true"));
         let o = rules::format_check_result("oak_planks");
         assert!(o.contains("fireproof=false") && o.contains("burn_odds=20"));
+        assert!(rules::is_boat_entity_kind("boat"));
+        assert!(rules::is_boat_entity_kind("chest_boat"));
+        assert!(rules::is_boat_entity_kind("raft"));
         assert!(rules::is_boat_entity_kind("minecraft:oak_boat"));
         assert!(rules::is_boat_entity_kind("minecraft:oak_chest_boat"));
         assert!(rules::is_boat_entity_kind("minecraft:bamboo_raft"));

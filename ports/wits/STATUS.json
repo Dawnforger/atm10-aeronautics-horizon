@@ -3,13 +3,14 @@
   "pkg_id": "wits",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
+  "status": "ready_for_verification",
   "parity_pct": 98,
-  "tests_summary": "7/7 logic tests, 8/8 SDK FakeHost tests, cargo-horizon-mod build+check OK (portable, 17580 B)",
+  "tests_summary": "13/13 logic tests, 16/16 SDK FakeHost tests, cargo-horizon-mod build+check OK (portable, 19581 B, SHA-256 7bc595431d8ab0f681ba51e1b14a6245cede3aa902e4e2deaaf547f5dc7a9e4d), texture_audit tex=100% ok=True, wave_verify.py 6/6 passed (2.41s, 0 log errors)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/wits.hmod",
   "gaps": [
     "LevelRef::structures_at does not load unloaded chunks or build missing structure starts on demand (returns None); Wits reports an honest mod_command_fail message instead of stalling or returning a false empty result.",
-    "Live headless test (tests/headless_spec.json) is ready and pending the orchestrator wave-level native-build."
+    "Jar-root banner wits_logo_wide.png (referenced by neoforge.mods.toml logoFile) is not bundled under mod/assets/wits/ (no in-game asset lookup).",
+    "Expanded tests/headless_spec.json (wits, witsop overworld 0 64 0, witsop overworld ~ ~ ~, execute in minecraft:overworld run wits) awaits @verifier wave_verify.py run against the rebuilt dist/wits.hmod."
   ]
 }

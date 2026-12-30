@@ -6,7 +6,27 @@
     "explosion_resistance": 0.0,
     "sounds": "minecraft:copper_block",
     "requires_tool": false,
-    "occludes": false,
-    "light": 12
+    "occludes": false
+  },
+  "state_light": {
+    "properties": [
+      "lit"
+    ],
+    "values": {
+      "false": 0,
+      "true": 12
+    }
+  },
+  "state_properties": {
+    "lit": {
+      "type": "enum",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  },
+  "default_state": {
+    "lit": "true"
   }
 }

@@ -66,7 +66,52 @@
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~ refinedstorage_mekanism_integration:256b_chemical_storage_block"
+      "cmd": "setblock 2 100 0 refinedstorage_mekanism_integration:256b_chemical_storage_block"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "refinedstorage_mekanism_integration:256b_chemical_storage_block"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek block insert 2 100 0 mekanism:hydrogen 8000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Inserted 8000 mB of mekanism:hydrogen"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek block inspect 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "8000 / 256000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek block extract 2 100 0 mekanism:hydrogen 3000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Extracted 3000 mB of mekanism:hydrogen"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek block clear 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared 5000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek block inspect 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "empty (disassemblable)"
     },
     {
       "action": "command",
@@ -74,11 +119,23 @@
     },
     {
       "action": "assert_message",
-      "contains": "Tracked chemical storage blocks:"
+      "contains": "Tracked chemical storage blocks: 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "refinedstorage_mekanism_integration:256b_chemical_storage_block",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*refinedstorage_mekanism_integration",
-    "panicked at.*refinedstorage_mekanism_integration"
+    "panicked at.*refinedstorage_mekanism_integration",
+    "invalid data file.*refinedstorage_mekanism_integration",
+    "Visible advancement roots must have background",
+    "invalid ingredient.*#c:(ingots/osmium|silicon)"
   ]
 }

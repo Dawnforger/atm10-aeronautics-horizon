@@ -22,6 +22,62 @@
     },
     {
       "action": "command",
+      "cmd": "arseng config ae_per_source 20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "20.00"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng convert 10"
+    },
+    {
+      "action": "assert_message",
+      "contains": "200.0 AE"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng config ae_per_source 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "16.00"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng p2p source 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0/1,000 Source"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng config output_p2p_buffer 2500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2500"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng p2p source 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0/2,500 Source"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng config output_p2p_buffer 1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1000"
+    },
+    {
+      "action": "command",
       "cmd": "arseng p2p spell 2 0"
     },
     {
@@ -38,15 +94,126 @@
     },
     {
       "action": "command",
+      "cmd": "give @p arseng:portable_source_cell_1k 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1k Portable Source Cell"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p arseng:source_cell_housing 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ME Source Cell Housing"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p arseng:cable_source_acceptor 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ME Source Converter"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p arseng:source_p2p_tunnel 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ME Source P2P Tunnel"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p arseng:spell_p2p_tunnel 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ME Spell P2P Tunnel"
+    },
+    {
+      "action": "command",
       "cmd": "give @p arseng:me_source_jar 1"
     },
     {
       "action": "assert_message",
       "contains": "ME Source Jar"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p arseng:source_acceptor 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ME Source Converter"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 2 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p arseng:me_source_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p arseng:source_acceptor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 arseng:me_source_jar[facing=north,waterlogged=false]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 0, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p arseng:me_source_jar 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 arseng:source_acceptor"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 1, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p arseng:source_acceptor 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 jars"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*arseng",
-    "panicked at.*arseng"
+    "panicked at.*arseng",
+    "invalid data file.*arseng",
+    "Couldn't parse data file.*arseng",
+    "command was left out.*arseng"
   ]
 }

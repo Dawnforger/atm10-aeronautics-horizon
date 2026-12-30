@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_skyline_stairs",
+  "pattern": [
+    "W  ",
+    "ZW "
+  ],
+  "key": {
+    "W": "minecraft:stripped_crimson_stem",
+    "Z": "minecraft:crimson_stem"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwstairs:crimson_skyline_stairs"
+  }
+}

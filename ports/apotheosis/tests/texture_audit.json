@@ -1,0 +1,110 @@
+{
+  "port_id": "apotheosis",
+  "pkg_id": "apotheosis",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "apotheosis"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 66,
+  "blocks": {
+    "total": 8,
+    "blockstates_present": 8,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 5,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 50,
+    "item_defs_present": 50,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 12,
+    "samples": [
+      {
+        "path": "assets/apotheosis/models/block/ender_gem_case.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/apotheosis/models/block/gem_case.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/apotheosis/models/item/gem_dust.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/god_fused_pearl.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/godforged_pearl.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/sigil_of_enhancement.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/sigil_of_malice.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/sigil_of_rebirth.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/sigil_of_socketing.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/sigil_of_supremacy.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/sigil_of_unnaming.json",
+        "loader": "neoforge:item_layers"
+      },
+      {
+        "path": "assets/apotheosis/models/item/sigil_of_withdrawal.json",
+        "loader": "neoforge:item_layers"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/apotheosis/lang/en_us.json"
+    ],
+    "creative_tabs_total": 0,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 1
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

@@ -3,9 +3,9 @@
   "category": "misc",
   "group": "stevescarts",
   "key": {
-    "#": "#c:ingots/iron",
+    "#": "minecraft:iron_ingot",
     "P": "minecraft:stone_pressure_plate",
-    "X": "#c:dusts/redstone"
+    "X": "minecraft:redstone"
   },
   "pattern": [
     "#P#",

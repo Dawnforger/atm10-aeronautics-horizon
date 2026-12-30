@@ -1,10 +1,7 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "#aeronautics:envelope",
-      "required": false
-    },
+    "#aeronautics:envelope",
     "#minecraft:wool"
   ]
 }

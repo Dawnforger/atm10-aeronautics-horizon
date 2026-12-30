@@ -1930,7 +1930,7 @@ pub fn vanilla_salvage_outputs(item_id: &str) -> Option<&'static [SalvageOutput]
         return Some(&[SalvageOutput { item_id: "minecraft:netherite_scrap", min: 0, max: 2 }]);
     }
     if path == "diamond_horse_armor" {
-        return Some(&[SalvageOutput { item_id: "minecraft:diamond_block", min: 3, max: 8 }]);
+        return Some(&[SalvageOutput { item_id: "minecraft:diamond", min: 3, max: 8 }]);
     }
     if path == "golden_horse_armor" {
         return Some(&[SalvageOutput { item_id: "minecraft:gold_ingot", min: 3, max: 8 }]);
@@ -1950,9 +1950,9 @@ pub fn vanilla_salvage_outputs(item_id: &str) -> Option<&'static [SalvageOutput]
         || path.ends_with("_boots");
     if path.starts_with("diamond_") {
         return Some(if is_armor {
-            &[SalvageOutput { item_id: "minecraft:diamond_block", min: 1, max: 3 }]
+            &[SalvageOutput { item_id: "minecraft:diamond", min: 1, max: 3 }]
         } else {
-            &[SalvageOutput { item_id: "minecraft:diamond_block", min: 0, max: 1 }]
+            &[SalvageOutput { item_id: "minecraft:diamond", min: 0, max: 1 }]
         });
     }
     if path.starts_with("golden_") {

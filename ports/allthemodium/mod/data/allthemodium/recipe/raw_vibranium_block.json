@@ -1,13 +1,18 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "###",
-    "###",
-    "###"
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "allthemodium",
+  "ingredients": [
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium",
+    "allthemodium:raw_vibranium"
   ],
-  "key": {
-    "#": "allthemodium:raw_vibranium"
-  },
   "result": {
     "id": "allthemodium:raw_vibranium_block",
     "count": 1

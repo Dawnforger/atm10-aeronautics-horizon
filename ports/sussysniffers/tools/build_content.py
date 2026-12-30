@@ -5,9 +5,11 @@ Asset policy: ARR_USE_JAR
 - NEVER extracts or copies upstream textures, models, sounds, or lang files into
   `mod/assets/` or `.hmod`.
 - Writes only the two clean-room tag JSON files referencing vanilla/optional ids.
-- Does NOT declare `[[jar]]` in `horizon-mod.toml` because `sussysniffers-1.21.1-0.1.3.jar`
-  is absent from Modrinth's SHA-512 index (causing `horizon-mod check` to fail) and
-  Horizon 0342a42 does not yet expose a hook to swap a vanilla `SnifferRenderer`'s base texture.
+- `mod/horizon-mod.toml` declares `[[jar]]` with the exact SHA-512 of
+  `sussysniffers-1.21.1-0.1.3.jar` (`take = ["assets/sussysniffers"]`) per ARR_USE_JAR.
+  Note: `cargo-horizon-mod check` currently reports "not found by SHA-512" because
+  this CurseForge jar is absent from Modrinth's SHA-512 index, and Horizon 0342a42
+  does not expose a hook to swap a vanilla `SnifferRenderer`'s base texture.
 """
 import sys
 from pathlib import Path

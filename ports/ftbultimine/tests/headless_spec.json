@@ -22,6 +22,54 @@
     },
     {
       "action": "command",
+      "cmd": "ftbultimine serverconfig"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cancel_on_fail=false"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine clientconfig"
+    },
+    {
+      "action": "assert_message",
+      "contains": "render_outline=true"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine shape small_tunnel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Small Tunnel"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine next"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Small Square"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine prev"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Small Tunnel"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine shape ftbultimine:shapeless"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Shapeless"
+    },
+    {
+      "action": "command",
       "cmd": "ftbultimine set_max_blocks 32"
     },
     {
@@ -35,10 +83,20 @@
     {
       "action": "assert_message",
       "contains": "max_blocks=32"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine set_max_blocks 64"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_blocks set to 64"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ftbultimine",
-    "panicked at.*ftbultimine"
+    "panicked at.*ftbultimine",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

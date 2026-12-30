@@ -1,10 +1,10 @@
 {
   "format_version": "1.21.6",
   "credit": "Made with Blockbench",
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "1": "minecraft:block/iron_block",
-    "2": "block/chain",
+    "2": "minecraft:block/iron_chain",
     "6": "bits_n_bobs:block/chain_pulley_magnet",
     "particle": "bits_n_bobs:block/chain_pulley_magnet"
   },

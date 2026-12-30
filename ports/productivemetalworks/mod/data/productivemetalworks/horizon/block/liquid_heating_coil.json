@@ -6,5 +6,13 @@
     "explosion_resistance": 6.0,
     "sounds": "minecraft:copper_block",
     "requires_tool": true
+  },
+  "state_properties": {
+    "attached": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "attached": "false"
   }
 }

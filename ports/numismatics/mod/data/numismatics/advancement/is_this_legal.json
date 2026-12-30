@@ -2,7 +2,7 @@
   "parent": "numismatics:money_laundering",
   "criteria": {
     "0": {
-      "trigger": "numismatics:is_this_legal_builtin"
+      "trigger": "minecraft:impossible"
     }
   },
   "display": {

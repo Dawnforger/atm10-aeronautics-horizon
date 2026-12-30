@@ -7,6 +7,8 @@ use crate::rules::{
 };
 use mod_api::*;
 
+use std::collections::BTreeMap;
+
 /// Identifier of our server/client command root.
 pub const CMD_ROOT: &str = "betteradvancements";
 /// Short command alias.
@@ -24,6 +26,8 @@ pub mod widgets {
     pub const MOD_ZOOM_OUT: &str = "ba_mod_zoom_out";
     pub const MOD_ZOOM_IN: &str = "ba_mod_zoom_in";
     pub const MOD_RESET_VIEW: &str = "ba_mod_reset_view";
+    pub const MOD_PAGE_PREV: &str = "ba_mod_page_prev";
+    pub const MOD_PAGE_NEXT: &str = "ba_mod_page_next";
 }
 
 /// Interactive state for the client overlay and clean-room Better Advancements screen.
@@ -33,9 +37,13 @@ pub struct UiState {
     pub scroll_x: f64,
     pub scroll_y: f64,
     pub selected_tab: usize,
+    pub tab_page: usize,
+    pub max_pages: usize,
+    pub page_offset: usize,
     pub shift_down: bool,
     pub last_mouse: [f32; 2],
     pub cached_tabs: Vec<String>,
+    pub scroll_history: BTreeMap<String, (f64, f64)>,
     pub node_rects: Vec<(String, [f32; 4])>,
 }
 
@@ -46,11 +54,51 @@ impl Default for UiState {
             scroll_x: 0.0,
             scroll_y: 0.0,
             selected_tab: 0,
+            tab_page: 0,
+            max_pages: 0,
+            page_offset: 0,
             shift_down: false,
             last_mouse: [0.0, 0.0],
             cached_tabs: Vec::new(),
+            scroll_history: BTreeMap::new(),
             node_rects: Vec::new(),
         }
+    }
+}
+
+impl UiState {
+    /// Save the active tab's scroll coordinates (matching `BetterAdvancementTab.storeScroll`).
+    pub fn store_scroll(&mut self) {
+        if let Some(ns) = self.cached_tabs.get(self.selected_tab) {
+            self.scroll_history
+                .insert(ns.clone(), (self.scroll_x, self.scroll_y));
+        }
+    }
+
+    /// Switch to `new_tab`, storing the previous tab's scroll and restoring the target's scroll.
+    pub fn switch_tab(&mut self, new_tab: usize) {
+        if new_tab >= self.cached_tabs.len() {
+            return;
+        }
+        self.store_scroll();
+        self.selected_tab = new_tab;
+        if let Some(ns) = self.cached_tabs.get(new_tab) {
+            if let Some(&(sx, sy)) = self.scroll_history.get(ns) {
+                self.scroll_x = sx;
+                self.scroll_y = sy;
+                return;
+            }
+        }
+        self.scroll_x = 0.0;
+        self.scroll_y = 0.0;
+    }
+
+    /// Reset zoom and active tab scroll position.
+    pub fn reset_active_view(&mut self) {
+        self.zoom = rules::MIN_ZOOM;
+        self.scroll_x = 0.0;
+        self.scroll_y = 0.0;
+        self.store_scroll();
     }
 }
 
@@ -243,6 +291,7 @@ pub fn build_commands() -> Vec<Command> {
         Command::new(&format!("{CMD_ROOT} progress [filter:word]")),
         Command::new(&format!("{CMD_ROOT} info <advancement:id>")),
         Command::new(&format!("{CMD_ROOT} cycle <mode:word>")),
+        Command::new(&format!("{CMD_ROOT} reset")),
     ]
 }
 
@@ -266,9 +315,7 @@ pub fn handle_command(
         if let Some(json) = player.advancements(host) {
             let parsed = rules::parse_advancements_json(&json);
             if !parsed.entries.is_empty() {
-                for (id, entry) in parsed.entries {
-                    snapshot.entries.entry(id).or_insert(entry);
-                }
+                snapshot.merge_json_snapshot(parsed);
             }
         }
     }
@@ -283,10 +330,16 @@ pub fn handle_command(
                     cfg.summary_line()
                 ),
             );
+            let recipes = snapshot.recipe_count();
+            let recipe_suffix = if recipes > 0 {
+                format!(" ({recipes} recipe unlocks)")
+            } else {
+                String::new()
+            };
             reply(
                 host,
                 format!(
-                    "[Better Advancements] Tracked: {} completed, {} in progress, {} criteria obtained",
+                    "[Better Advancements] Tracked: {} completed, {} in progress, {} criteria obtained{recipe_suffix}",
                     snapshot.completed_count(),
                     snapshot.in_progress_count(),
                     snapshot.total_criteria_obtained()
@@ -298,6 +351,16 @@ pub fn handle_command(
             for line in cfg.config_lines() {
                 reply(host, format!("  {line}"));
             }
+        }
+        "reset" => {
+            *cfg = BetterAdvancementsConfig::default();
+            reply(
+                host,
+                format!(
+                    "[Better Advancements] Reset all 16 options to defaults | {}",
+                    cfg.summary_line()
+                ),
+            );
         }
         "set" => {
             let key = find_string_arg(inv, "key");
@@ -362,8 +425,7 @@ pub fn handle_command(
                                 .iter()
                                 .map(|c| (c.name.clone(), c.obtained_at.is_some()))
                                 .collect();
-                            let done = prog.criteria.iter().all(|c| c.obtained_at.is_some())
-                                && !prog.criteria.is_empty();
+                            let done = prog.done;
                             let obtained = pairs.iter().filter(|(_, o)| *o).count();
                             reply(
                                 host,
@@ -439,7 +501,7 @@ pub fn handle_command(
         _ => {
             reply(
                 host,
-                "[Better Advancements] Subcommands: status, config, set <key> <value>, progress [filter], info <id>, cycle <criteria|lines|debug>",
+                "[Better Advancements] Subcommands: status, config, set <key> <value>, progress [filter], info <id>, cycle <criteria|lines|debug>, reset",
             );
         }
     }
@@ -478,15 +540,17 @@ pub fn populate_screen_widgets(
     screen: &ScreenView<'_>,
     is_own_mod_screen: bool,
     cfg: &BetterAdvancementsConfig,
+    ui: &UiState,
     out: &mut Vec<ScreenWidget>,
 ) {
     match screen.id {
         "inventory" if cfg.add_to_inventory => {
+            // Exact upstream BetterAdvancementsScreenButton placement & tab dimensions (28x32).
             let [x, y, w, _h] = screen.rect;
             out.push(ScreenWidget::button(
                 widgets::INV_OPEN_BA,
                 Text::literal("BA"),
-                [x + w + 2.0, y, 26.0, 20.0],
+                [x + w, y, 28.0, 32.0],
             ));
         }
         "advancements" => {
@@ -525,6 +589,18 @@ pub fn populate_screen_widgets(
         "mod" if is_own_mod_screen => {
             let [x, y, w, _h] = screen.rect;
             let top_y = y + 6.0;
+            if ui.max_pages > 0 {
+                out.push(ScreenWidget::button(
+                    widgets::MOD_PAGE_PREV,
+                    Text::literal("<"),
+                    [x + 8.0, top_y, 18.0, 16.0],
+                ));
+                out.push(ScreenWidget::button(
+                    widgets::MOD_PAGE_NEXT,
+                    Text::literal(">"),
+                    [x + 62.0, top_y, 18.0, 16.0],
+                ));
+            }
             out.push(ScreenWidget::button(
                 widgets::MOD_ZOOM_OUT,
                 Text::literal("-"),
@@ -565,7 +641,10 @@ pub fn handle_widget_click(
         widgets::INV_OPEN_BA | widgets::ADV_OPEN_VIEW => {
             (Some(true), Some(PendingClientAction::OpenModScreen))
         }
-        widgets::MOD_CLOSE => (Some(true), Some(PendingClientAction::CloseModScreen)),
+        widgets::MOD_CLOSE => {
+            ui.store_scroll();
+            (Some(true), Some(PendingClientAction::CloseModScreen))
+        }
         widgets::ADV_OPEN_SETTINGS => (Some(true), Some(PendingClientAction::OpenModSettings)),
         widgets::ADV_CYCLE_LINES => {
             let next = cfg.line_mode().next();
@@ -589,13 +668,152 @@ pub fn handle_widget_click(
             (Some(true), None)
         }
         widgets::MOD_RESET_VIEW => {
-            ui.zoom = rules::MIN_ZOOM;
-            ui.scroll_x = 0.0;
-            ui.scroll_y = 0.0;
+            ui.reset_active_view();
+            (Some(true), None)
+        }
+        widgets::MOD_PAGE_PREV => {
+            ui.tab_page = ui.tab_page.saturating_sub(1);
+            (Some(true), None)
+        }
+        widgets::MOD_PAGE_NEXT => {
+            ui.tab_page = (ui.tab_page + 1).min(ui.max_pages);
             (Some(true), None)
         }
         _ => (None, None),
     }
+}
+
+/// Handle scroll wheel input on either our `mod` screen or vanilla `"advancements"`.
+pub fn handle_screen_scroll(
+    screen_id: &str,
+    is_own_mod_screen: bool,
+    scroll: [f64; 2],
+    modifiers: u32,
+    ui: &mut UiState,
+) -> runtime::Flow {
+    let ctrl_held = (modifiers & 0x2) != 0;
+    let dy = scroll[1];
+    if screen_id == "mod" && is_own_mod_screen {
+        if ctrl_held {
+            let step = if dy > 0.0 { 1 } else if dy < 0.0 { -1 } else { 0 };
+            ui.zoom = rules::step_zoom(ui.zoom, step);
+        } else {
+            ui.scroll_x += scroll[0] * rules::SCROLL_WHEEL_STEP;
+            ui.scroll_y += dy * rules::SCROLL_WHEEL_STEP;
+        }
+        return runtime::Flow::Cancel;
+    }
+    if screen_id == "advancements" && ctrl_held {
+        let step = if dy > 0.0 { 1 } else if dy < 0.0 { -1 } else { 0 };
+        ui.zoom = rules::step_zoom(ui.zoom, step);
+    }
+    runtime::Flow::Continue
+}
+
+/// Handle left-button drag panning on our `mod` screen.
+pub fn handle_screen_drag(
+    screen_id: &str,
+    is_own_mod_screen: bool,
+    button: i32,
+    delta: [f32; 2],
+    ui: &mut UiState,
+) -> runtime::Flow {
+    if screen_id == "mod" && is_own_mod_screen && button == 0 {
+        ui.scroll_x += delta[0] as f64;
+        ui.scroll_y += delta[1] as f64;
+        return runtime::Flow::Cancel;
+    }
+    runtime::Flow::Continue
+}
+
+/// Handle key press on our `mod` screen (plus global Shift tracking).
+pub fn handle_screen_key_pressed(
+    screen_id: &str,
+    is_own_mod_screen: bool,
+    key: &str,
+    modifiers: u32,
+    ui: &mut UiState,
+) -> (runtime::Flow, Option<PendingClientAction>) {
+    if is_shift_key(key) || (modifiers & 0x1) != 0 {
+        ui.shift_down = true;
+    }
+    if screen_id == "mod" && is_own_mod_screen {
+        match key {
+            "key.keyboard.escape" | "escape" => {
+                ui.store_scroll();
+                return (runtime::Flow::Cancel, Some(PendingClientAction::CloseModScreen));
+            }
+            "key.keyboard.equal" | "equal" => {
+                ui.zoom = rules::step_zoom(ui.zoom, 1);
+                return (runtime::Flow::Cancel, None);
+            }
+            "key.keyboard.minus" | "minus" => {
+                ui.zoom = rules::step_zoom(ui.zoom, -1);
+                return (runtime::Flow::Cancel, None);
+            }
+            "key.keyboard.page.up" | "page_up" if ui.max_pages > 0 => {
+                ui.tab_page = ui.tab_page.saturating_sub(1);
+                return (runtime::Flow::Cancel, None);
+            }
+            "key.keyboard.page.down" | "page_down" if ui.max_pages > 0 => {
+                ui.tab_page = (ui.tab_page + 1).min(ui.max_pages);
+                return (runtime::Flow::Cancel, None);
+            }
+            _ => {}
+        }
+    }
+    (runtime::Flow::Continue, None)
+}
+
+/// Handle left-click on paginated namespace tabs on our `mod` screen.
+pub fn handle_mod_tab_click(
+    screen_rect: [f32; 4],
+    mouse: [f32; 2],
+    cfg: &BetterAdvancementsConfig,
+    ui: &mut UiState,
+) -> runtime::Flow {
+    let [mx, my] = mouse;
+    let [sw, sh] = [
+        screen_rect[2].max(320.0) as i32,
+        screen_rect[3].max(240.0) as i32,
+    ];
+    let layout = rules::ScreenLayout::compute(sw, sh, cfg.ui_scaling, ui.zoom);
+    let pagination = rules::compute_tab_pages(
+        ui.cached_tabs.len(),
+        layout.window_w,
+        layout.window_h,
+        cfg.only_use_above_tabs,
+        ui.tab_page,
+    );
+    for local_idx in 0..(pagination.end - pagination.start) {
+        let (tab_type, slot) = TabType::tab_type_for_index(
+            layout.window_w,
+            layout.window_h,
+            local_idx as i32,
+            cfg.only_use_above_tabs,
+        );
+        if tab_type.is_mouse_over(
+            layout.window_x,
+            layout.window_y,
+            slot,
+            layout.window_w,
+            layout.window_h,
+            mx as f64,
+            my as f64,
+        ) {
+            ui.switch_tab(pagination.start + local_idx);
+            return runtime::Flow::Cancel;
+        }
+    }
+    runtime::Flow::Continue
+}
+
+/// Returns true if `key` refers to a Shift key.
+pub fn is_shift_key(key: &str) -> bool {
+    matches!(
+        key,
+        "key.keyboard.left.shift" | "key.keyboard.right.shift" | "left_shift" | "right_shift" | "shift"
+    )
 }
 
 /// Draw the subtle Better Advancements status overlay & optional debug coords over vanilla `"advancements"`.
@@ -673,7 +891,7 @@ pub fn draw_ba_mod_screen(
     );
     draw.text(&title, [wx + 10.0, wy + 6.0], color::rgb(0xFF, 0xFF, 0xFF), true);
 
-    // Namespace tabs using exact TabType placement math (Above/Right/Left or Above-only).
+    // Namespace tabs using exact TabType placement & pagination math (Above/Right/Left or Above-only).
     let mut tabs = snapshot.namespaces(false);
     if tabs.is_empty() {
         tabs.push("minecraft".to_string());
@@ -685,15 +903,54 @@ pub fn draw_ba_mod_screen(
         ui.selected_tab = 0;
     }
     ui.cached_tabs = tabs.clone();
+    let pagination = rules::compute_tab_pages(
+        tabs.len(),
+        layout.window_w,
+        layout.window_h,
+        cfg.only_use_above_tabs,
+        ui.tab_page,
+    );
+    ui.tab_page = pagination.page;
+    ui.max_pages = pagination.max_page;
+    ui.page_offset = pagination.start;
 
-    for (idx, ns) in tabs.iter().enumerate() {
-        let (tab_type, slot) =
-            TabType::tab_type_for_index(layout.window_w, layout.window_h, idx as i32, cfg.only_use_above_tabs);
+    if pagination.max_page > 0 {
+        let page_text = format!("{} / {}", pagination.page + 1, pagination.max_page + 1);
+        let pw = draw.text_width(&page_text);
+        draw.text(
+            &page_text,
+            [wx + ww * 0.5 - pw * 0.5, wy + 2.0 - 14.0],
+            color::rgb(0xFF, 0xFF, 0xFF),
+            true,
+        );
+    }
+
+    let [mx, my] = screen.mouse;
+    let mut hovered_tab: Option<&str> = None;
+    for (local_idx, ns) in tabs[pagination.start..pagination.end].iter().enumerate() {
+        let global_idx = pagination.start + local_idx;
+        let (tab_type, slot) = TabType::tab_type_for_index(
+            layout.window_w,
+            layout.window_h,
+            local_idx as i32,
+            cfg.only_use_above_tabs,
+        );
         let tx = (layout.window_x + tab_type.get_x(slot, layout.window_w, layout.window_h)) as f32;
         let ty = (layout.window_y + tab_type.get_y(slot, layout.window_w, layout.window_h)) as f32;
         let tw = tab_type.width() as f32;
         let th = tab_type.height() as f32;
-        let selected = idx == ui.selected_tab;
+        let selected = global_idx == ui.selected_tab;
+        if tab_type.is_mouse_over(
+            layout.window_x,
+            layout.window_y,
+            slot,
+            layout.window_w,
+            layout.window_h,
+            mx as f64,
+            my as f64,
+        ) {
+            hovered_tab = Some(ns.as_str());
+        }
         let bg = if selected {
             color::rgb(0x36, 0x41, 0x56)
         } else {
@@ -752,6 +1009,12 @@ pub fn draw_ba_mod_screen(
         let gap_x = 18.0 * scale;
         let gap_y = 14.0 * scale;
         let cols = ((iw - 16.0) / (card_w + gap_x)).floor().max(1.0) as usize;
+        let rows = entries.len().div_ceil(cols);
+        let content_w = (cols.min(entries.len()) as f32 * (card_w + gap_x) - gap_x + 24.0).ceil() as i32;
+        let content_h = (rows as f32 * (card_h + gap_y) - gap_y + 24.0).ceil() as i32;
+        ui.scroll_x = rules::clamp_scroll(ui.scroll_x.round() as i32, 0, content_w, iw.round() as i32) as f64;
+        ui.scroll_y = rules::clamp_scroll(ui.scroll_y.round() as i32, 0, content_h, ih.round() as i32) as f64;
+        ui.store_scroll();
 
         let line_mode = cfg.line_mode();
         let mut centers = Vec::with_capacity(entries.len());
@@ -764,21 +1027,39 @@ pub fn draw_ba_mod_screen(
             centers.push((nx + card_w * 0.5, ny + card_h * 0.5, entry.done));
         }
 
-        // Connection lines between adjacent entries matching configured LineMode & colors.
+        // Connection lines between adjacent entries matching configured LineMode & colors,
+        // with black border pass behind the inner colored pass (matching BetterAdvancementWidget.drawConnection).
         if line_mode != LineMode::Hidden {
-            for i in 1..centers.len() {
-                let (px, py, _) = centers[i - 1];
-                let (cx, cy, done) = centers[i];
-                let bdi = BetterDisplayInfo::from_config(entries[i].id.clone(), cfg);
-                let line_col = bdi.line_color(done);
-                for seg in rules::compute_connection_segments(px, py, cx, cy, line_mode, line_col) {
-                    draw_segment(draw, seg, 2.0);
+            let screen_scale = scale.round().clamp(1.0, 4.0) as i32;
+            let border_w = if line_mode == LineMode::Direct {
+                rules::direct_line_thickness(screen_scale, true)
+            } else {
+                3.0
+            };
+            let inner_w = if line_mode == LineMode::Direct {
+                rules::direct_line_thickness(screen_scale, false)
+            } else {
+                1.5
+            };
+            for pass in [true, false] {
+                for i in 1..centers.len() {
+                    let (px, py, _) = centers[i - 1];
+                    let (cx, cy, done) = centers[i];
+                    let bdi = BetterDisplayInfo::from_config(entries[i].id.clone(), cfg);
+                    let line_col = if pass {
+                        color::rgb(0, 0, 0)
+                    } else {
+                        bdi.line_color(done)
+                    };
+                    let width = if pass { border_w } else { inner_w };
+                    for seg in rules::compute_connection_segments(px, py, cx, cy, line_mode, line_col) {
+                        draw_segment(draw, seg, width);
+                    }
                 }
             }
         }
 
         // Cards tinted with BetterDisplayInfo completed/uncompleted colors.
-        let [mx, my] = screen.mouse;
         for (i, entry) in entries.iter().enumerate() {
             let col = i % cols;
             let row = i / cols;
@@ -864,6 +1145,15 @@ pub fn draw_ba_mod_screen(
         } else if cfg.detail_level != CriteriaDetail::Off && cfg.requires_shift {
             lines.push(Text::literal("(Hold Shift for criteria details)"));
         }
+        let _ = draw.gui_tooltip(&lines, screen.mouse);
+    } else if let Some(ns) = hovered_tab {
+        let count = snapshot
+            .entries
+            .values()
+            .filter(|e| !e.id.contains(":recipes/"))
+            .filter(|e| e.id.split_once(':').map(|(n, _)| n).unwrap_or("minecraft") == ns)
+            .count();
+        let lines = vec![Text::literal(format!("{ns} ({count} advancements)"))];
         let _ = draw.gui_tooltip(&lines, screen.mouse);
     }
 

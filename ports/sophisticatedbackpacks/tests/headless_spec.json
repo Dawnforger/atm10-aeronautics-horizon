@@ -21,17 +21,158 @@
       "contains": "Gave 1x sophisticatedbackpacks:iron_backpack"
     },
     {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:iron_backpack",
+      "min": 1
+    },
+    {
       "action": "command",
       "cmd": "sbp install sophisticatedbackpacks:magnet_upgrade"
     },
     {
+      "action": "assert_message",
+      "contains": "Installed magnet_upgrade in upgrade slot 0"
+    },
+    {
+      "action": "command",
+      "cmd": "sbp filter minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added minecraft:cobblestone in magnet_upgrade filter"
+    },
+    {
+      "action": "command",
+      "cmd": "sbp mode"
+    },
+    {
+      "action": "assert_message",
+      "contains": "BLOCK-LIST"
+    },
+    {
+      "action": "command",
+      "cmd": "sbp toggle 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "OFF"
+    },
+    {
       "action": "command",
       "cmd": "sbp info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Iron Backpack | 54 slots"
+    },
+    {
+      "action": "command",
+      "cmd": "sbp remove 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed magnet_upgrade"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:magnet_upgrade",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "sbp give sophisticatedbackpacks:stack_upgrade_omega_tier"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:stack_upgrade_omega_tier",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 sophisticatedbackpacks:backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:backpack",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 sophisticatedbackpacks:copper_backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:copper_backpack",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 sophisticatedbackpacks:iron_backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:iron_backpack",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 sophisticatedbackpacks:gold_backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:gold_backpack",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 sophisticatedbackpacks:diamond_backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:diamond_backpack",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 sophisticatedbackpacks:netherite_backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sophisticatedbackpacks:netherite_backpack",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*sophisticatedbackpacks",
     "panicked at.*sophisticatedbackpacks",
-    "Part is attached twice"
+    "Part is attached twice",
+    "recipes: invalid ingredient",
+    "sophisticatedbackpacks.*invalid data file",
+    "invalid data file.*sophisticatedbackpacks",
+    "using the missing texture for sophisticatedbackpacks:"
   ]
 }

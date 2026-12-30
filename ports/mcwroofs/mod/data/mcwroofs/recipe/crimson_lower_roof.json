@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "lower",
+  "pattern": [
+    " WW",
+    "WWS"
+  ],
+  "key": {
+    "W": "minecraft:crimson_stem",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 4,
+    "id": "mcwroofs:crimson_lower_roof"
+  }
+}

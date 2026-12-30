@@ -235,4 +235,45 @@ mod tests {
         assert!(s.contains("145"));
         assert!(s.contains("69"));
     }
+
+    #[test]
+    fn light_update_and_bridge_placement_rules() {
+        // Light breaks when block below becomes air
+        assert_eq!(light_update_down(true, None), LightUpdateAction::Break);
+        assert_eq!(
+            light_update_down(true, Some(BlockKind::Stair)),
+            LightUpdateAction::Break
+        );
+        // Light switches state between stair and bridge
+        assert_eq!(
+            light_update_down(false, Some(BlockKind::Stair)),
+            LightUpdateAction::SetLightState(LightState::Stair)
+        );
+        assert_eq!(
+            light_update_down(false, Some(BlockKind::Bridge)),
+            LightUpdateAction::SetLightState(LightState::Bridge)
+        );
+        assert_eq!(
+            light_update_down(false, None),
+            LightUpdateAction::SetLightState(LightState::Bridge)
+        );
+
+        // Bridge update_shape only reacts to horizontal bridge-family neighbors
+        assert!(bridge_should_update(true, Some(BlockKind::Bridge)));
+        assert!(bridge_should_update(true, Some(BlockKind::LogBridge)));
+        assert!(bridge_should_update(true, Some(BlockKind::IronBridge)));
+        assert!(!bridge_should_update(false, Some(BlockKind::Bridge)));
+        assert!(!bridge_should_update(true, Some(BlockKind::Pier)));
+        assert!(!bridge_should_update(true, None));
+
+        // Upstream refuses stacking bridge/rope/stair directly on same family
+        assert!(placement_blocked_by_below(BlockKind::Bridge, Some(BlockKind::IronBridge)));
+        assert!(placement_blocked_by_below(BlockKind::LogBridge, Some(BlockKind::Bridge)));
+        assert!(placement_blocked_by_below(BlockKind::RopeBridge, Some(BlockKind::BambooBridge)));
+        assert!(placement_blocked_by_below(BlockKind::Stair, Some(BlockKind::Stair)));
+        assert!(!placement_blocked_by_below(BlockKind::Bridge, Some(BlockKind::Pier)));
+        assert!(!placement_blocked_by_below(BlockKind::Bridge, Some(BlockKind::RopeBridge)));
+        assert!(!placement_blocked_by_below(BlockKind::Pier, Some(BlockKind::Pier)));
+        assert!(!placement_blocked_by_below(BlockKind::Light, Some(BlockKind::Bridge)));
+    }
 }

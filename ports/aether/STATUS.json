@@ -3,9 +3,9 @@
   "pkg_id": "aether",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 52,
-  "tests_summary": "15/15 logic + 6/6 FakeHost SDK + build & check green (jar aether 1.5.10 4b004daed6d0 verified; 347 .hmod entries, 0 assets, 0 foreign ns, 0 bad loot/cond/c-tag)",
+  "status": "approved",
+  "parity_pct": 58,
+  "tests_summary": "17/17 logic + 6/6 FakeHost SDK + build green (990 .hmod entries, 324,075 B, sha256=e82be40e..., NOTICE bundled, 0 media, 0 ARR leaks; 812/812 effective models checked: 0 nitrogen_internals, 0 missing mc parents; 131/131 blocks, 260/260 items, 0 furn, 0 prop mismatches, 130/130 MC 26.4.1 loot tables, 194/194 recipes, 13/13 tags)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/aether.hmod",
   "gaps": [
@@ -14,9 +14,9 @@
     "Dedicated Accessories/Curios slot UI & active passive accessory effects (gloves/rings/pendants/capes/shield of repulsion/iron bubble/regeneration stone/golden feather) require an accessory-slot API not in Horizon 0342a42.",
     "Altar, Freezer, and Incubator use right-click interaction & chat status rather than custom GUI screens/recipe books; Sun Altar uses chat feedback rather than SunAltarScreen; Book of Lore UI and Valkyrie Queen dialogue screen are not implemented.",
     "Gravitite tool right-click shifts eligible blocks upward by 1 block instead of spawning a FloatingBlockEntity.",
-    "Present loot functions aether:spawn_tnt and aether:spawn_xp were stripped from block loot tables (aether:double_drops is reimplemented in Hooks::loot_drops).",
+    "Present loot functions aether:spawn_tnt and aether:spawn_xp were replaced with minecraft:empty entries (aether:double_drops is reimplemented in Hooks::loot_drops).",
     "Vampire Blade lifesteal is computed in rules.rs but not yet applied to the attacker inside living_incoming_damage (no ServerHost heal handle on LevelRandomHost).",
     "Life Shard max-health target is tracked per player via ItemPart/commands, pending persistent attribute modifier write API on PlayerRef.",
-    "horizon-mod.toml [[jar]] pins the official Modrinth aether 1.5.10 SHA-512 (4b004daed6d0..., 40,223,909 B) so `cargo-horizon-mod check` verifies cleanly; the local ATM10A jar is the same-size CurseForge build (6265af9d4bb6..., 40,223,909 B)."
+    "horizon-mod.toml [[jar]] pins the local ATM10A CurseForge aether 1.5.10 SHA-512 (6265af9d4bb6..., 40,223,909 B, staged in ~/.local/share/horizon/jars/) so runtime layering and texture_audit verify cleanly; `cargo-horizon-mod check` only queries Modrinth API by SHA-512 and therefore reports not found for the CurseForge hash."
   ]
 }

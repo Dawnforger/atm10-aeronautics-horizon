@@ -1,58 +1,31 @@
 //! Thin helpers bridging pure rules and Horizon 0342a42 host traits.
 
 use mod_api::*;
-use std::collections::HashMap;
-use std::sync::{Mutex, MutexGuard, OnceLock};
+use std::sync::{Mutex, MutexGuard};
 
 pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Cached bidirectional item/block registry ID tables (immutable after startup).
-struct Names {
-    items: HashMap<ItemKey, &'static str>,
-    item_keys: HashMap<&'static str, ItemKey>,
-    blocks: HashMap<BlockKey, &'static str>,
-}
-
-static NAMES: OnceLock<Names> = OnceLock::new();
-
-fn names(host: &dyn Host) -> &'static Names {
-    NAMES.get_or_init(|| {
-        let leak = |s: String| -> &'static str { Box::leak(s.into_boxed_str()) };
-        let items: HashMap<ItemKey, &'static str> = host
-            .item_keys()
-            .into_iter()
-            .map(|k| (k, leak(k.id(host))))
-            .collect();
-        let item_keys = items.iter().map(|(k, n)| (*n, *k)).collect();
-        let blocks = host
-            .block_keys()
-            .into_iter()
-            .map(|k| (k, leak(k.id(host))))
-            .collect();
-        Names { items, item_keys, blocks }
-    })
-}
-
 /// Resolve an item key to its namespaced ID (e.g. `"forbidden_arcanus:eternal_stella"`).
-pub fn item_name(host: &dyn Host, item: ItemKey) -> &'static str {
-    names(host).items.get(&item).copied().unwrap_or("")
+pub fn item_name(host: &dyn Host, item: ItemKey) -> String {
+    item.id(host)
 }
 
 /// Resolve an item ID string to its `ItemKey`.
 pub fn item_key(host: &dyn Host, id: &str) -> Option<ItemKey> {
-    names(host).item_keys.get(id).copied()
+    let ident = Identifier::parse(id).ok()?;
+    host.item_key(&ident)
 }
 
 /// Resolve a stack's item ID string.
-pub fn id(host: &dyn Host, stack: &ItemStack) -> &'static str {
+pub fn id(host: &dyn Host, stack: &ItemStack) -> String {
     item_name(host, stack.item())
 }
 
 /// Resolve a block key to its namespaced ID.
-pub fn block_name(host: &dyn Host, block: Option<BlockKey>) -> &'static str {
-    block.and_then(|b| names(host).blocks.get(&b).copied()).unwrap_or("")
+pub fn block_name(host: &dyn Host, block: Option<BlockKey>) -> String {
+    block.map(|b| b.id(host)).unwrap_or_default()
 }
 
 /// Construct a plain `ItemStack` by ID and count.
@@ -117,7 +90,7 @@ pub fn set_block(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], name
 
 /// Read a block ID at `pos`.
 pub fn block_id_at(host: &dyn Host, level: LevelRef, pos: [i32; 3]) -> String {
-    block_name(host, level.block(host, pos)).to_string()
+    block_name(host, level.block(host, pos))
 }
 
 /// Spawn an item entity cleanly at `pos`.

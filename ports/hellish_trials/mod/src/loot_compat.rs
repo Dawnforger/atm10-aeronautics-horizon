@@ -15,6 +15,8 @@ pub struct LootUpgradeStats {
     pub conditions_converted: usize,
     pub components_upgraded: usize,
     pub empty_arrays_removed: usize,
+    pub providers_typed: usize,
+    pub names_normalized: usize,
 }
 
 impl LootUpgradeStats {
@@ -25,6 +27,8 @@ impl LootUpgradeStats {
             || self.conditions_converted > 0
             || self.components_upgraded > 0
             || self.empty_arrays_removed > 0
+            || self.providers_typed > 0
+            || self.names_normalized > 0
     }
 }
 
@@ -50,12 +54,24 @@ fn upgrade_pool(pool: &mut Value, stats: &mut LootUpgradeStats) {
         return;
     };
     obj.remove("neoforge:conditions");
+    ensure_uniform_provider(obj.get_mut("rolls"), stats);
+    ensure_uniform_provider(obj.get_mut("bonus_rolls"), stats);
     convert_conditions_field(obj, stats);
     convert_functions_field(obj, stats);
     if let Some(Value::Array(entries)) = obj.get_mut("entries") {
         for entry in entries {
             upgrade_entry(entry, stats);
         }
+    }
+}
+
+fn ensure_uniform_provider(val: Option<&mut Value>, stats: &mut LootUpgradeStats) {
+    let Some(Value::Object(map)) = val else {
+        return;
+    };
+    if !map.contains_key("type") && map.contains_key("min") && map.contains_key("max") {
+        map.insert("type".to_owned(), Value::String("minecraft:uniform".to_owned()));
+        stats.providers_typed += 1;
     }
 }
 
@@ -214,7 +230,32 @@ fn normalize_modifier(modifier: &mut Value, stats: &mut LootUpgradeStats) {
     convert_conditions_field(obj, stats);
 
     let kind = obj.get("type").and_then(Value::as_str).unwrap_or("");
-    if kind == "minecraft:set_components"
+    if kind == "minecraft:set_count" {
+        ensure_uniform_provider(obj.get_mut("count"), stats);
+    } else if kind == "minecraft:set_damage" {
+        ensure_uniform_provider(obj.get_mut("damage"), stats);
+    } else if kind == "minecraft:set_name" {
+        if let Some(name_val) = obj.get_mut("name") {
+            match name_val {
+                Value::Array(arr) if arr.len() == 1 => {
+                    if let Some(only) = arr.pop() {
+                        *name_val = only;
+                        stats.names_normalized += 1;
+                    }
+                }
+                Value::Array(arr) if !arr.is_empty() => {
+                    let extra = std::mem::take(arr);
+                    *name_val = json!({ "text": "", "extra": extra });
+                    stats.names_normalized += 1;
+                }
+                _ => {}
+            }
+        }
+        if !obj.contains_key("target") {
+            obj.insert("target".to_owned(), Value::String("custom_name".to_owned()));
+            stats.names_normalized += 1;
+        }
+    } else if kind == "minecraft:set_components"
         && let Some(Value::Object(components)) = obj.get_mut("components")
         && components.remove("minecraft:fire_resistant").is_some()
     {

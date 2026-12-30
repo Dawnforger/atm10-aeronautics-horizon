@@ -1,0 +1,111 @@
+{
+  "port_id": "refurbished_furniture",
+  "pkg_id": "refurbished_furniture",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "c",
+    "refurbished_furniture"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 484,
+  "blocks": {
+    "total": 449,
+    "blockstates_present": 449,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 470,
+    "item_defs_present": 470,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 13,
+    "samples": [
+      {
+        "path": "assets/refurbished_furniture/models/block/ceiling_fan_blade.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/ceiling_light_off.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/computer_off.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/computer_on.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/frying_pan.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/frying_pan_hot.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/range_hood_off.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/range_hood_on.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/stepping_stones_style_1.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/stepping_stones_style_2.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/stepping_stones_style_3.json",
+        "loader": "framework:open_model"
+      },
+      {
+        "path": "assets/refurbished_furniture/models/block/stepping_stones_style_4.json",
+        "loader": "framework:open_model"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/refurbished_furniture/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

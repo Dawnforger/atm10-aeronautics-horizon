@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_elephant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "livingthings:elephant"
+          }
+        ]
+      }
+    },
+    "has_cooked_elephant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "livingthings:cooked_elephant"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "livingthings:cooked_elephant"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_elephant",
+      "has_cooked_elephant",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "livingthings:cooked_elephant"
+    ]
+  }
+}

@@ -269,7 +269,7 @@ impl ItemPart for ToggleInfoItemPart {
         event.lines.push((
             Text::translate_with_fallback(
                 rules::TOGGLE_DESC_KEY,
-                "Right-click to toggle",
+                "Right click to toggle between variations",
                 Vec::new(),
             ),
             rules::TOGGLE_DESC_COLOR,
@@ -644,5 +644,80 @@ mod tests {
         let (a, f) = rules::compute_placement(PlacementOrient::FaceAttached, 0.0, rules::ClickedFace::East);
         assert_eq!(a, Some(rules::AttachFace::Wall));
         assert_eq!(f, rules::Facing::East);
+    }
+
+    #[test]
+    fn commands_handle_id_argument_and_unknown_subcommand() {
+        let entries = vec![ModEntry::new("mcwholidays", Box::new(Mcwholidays::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let id_val = Identifier::parse("mcwholidays:bat_sleeping").expect("valid id");
+            let bat = run_command(
+                &mut host,
+                &cmd(
+                    &["mcwholidays", "lookup"],
+                    vec![CommandArgument::new(
+                        "id".to_string(),
+                        CommandArgumentValue::Id(id_val),
+                    )],
+                ),
+            )
+            .expect("lookup handled");
+            assert!(bat.contains("toggle->mcwholidays:bat_awake"));
+            assert!(bat.contains("tooltip(toggle.desc)"));
+
+            let unknown = run_command(&mut host, &cmd(&["mcwholidays", "nope"], vec![]))
+                .expect("fallback handled");
+            assert!(unknown.contains("usage:"));
+
+            let missing_id = run_command(&mut host, &cmd(&["mcwholidays", "lookup"], vec![]))
+                .expect("missing arg handled");
+            assert!(missing_id.contains("usage:"));
+        });
+    }
+
+    #[test]
+    fn lookup_covers_all_special_families_and_decorative_default() {
+        for id in catalog::TOGGLE_SWAP_BLOCKS {
+            let desc = lookup_description(id);
+            assert!(desc.contains("toggle->"), "{desc}");
+            assert!(desc.contains("tooltip(toggle.desc)"), "{desc}");
+        }
+        for id in catalog::STRING_LIGHTS {
+            assert!(lookup_description(id).contains("string_lights(twinkle)"));
+        }
+        for id in catalog::GARLANDS {
+            assert!(lookup_description(id).contains("garland(auto-shape)"));
+        }
+        for id in catalog::SLIM_CANES {
+            assert!(lookup_description(id).contains("slim_cane(vertical-part)"));
+        }
+        for id in catalog::FLAMMABLE_LEAVES_FULL
+            .iter()
+            .chain(catalog::FLAMMABLE_LEAVES_CARPETS.iter())
+        {
+            assert!(lookup_description(id).contains("flammable_leaves(ignite=60,burn=30)"));
+        }
+        assert!(lookup_description(catalog::SIX_DIRECTIONAL_WEB).contains("slowdown"));
+        assert!(lookup_description(catalog::UNMELTABLE_SNOW).contains("no-melt"));
+        assert!(lookup_description("mcwholidays:big_red_present").ends_with(": decorative"));
+    }
+
+    #[test]
+    fn toggle_info_tooltip_uses_upstream_english_fallback() {
+        let entries = vec![ModEntry::new("mcwholidays", Box::new(Mcwholidays::default()))];
+        testing::with_mods(entries.into(), || {
+            let host = FakeHost::new();
+            let stack = ItemStack::of(mod_api::__private::parts_installation::item_key(0));
+            let mut lines = Vec::new();
+            let mut event = TooltipEvent {
+                stack: &stack,
+                lines: &mut lines,
+            };
+            ToggleInfoItemPart.tooltip(&host, &mut event);
+            let rendered = format!("{:?}", lines[0].0);
+            assert!(rendered.contains("mcwholidays.toggle.desc"));
+            assert!(rendered.contains("Right click to toggle between variations"));
+        });
     }
 }

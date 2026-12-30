@@ -37,6 +37,7 @@ MOD_DIR = PORT_DIR / "mod"
 TAKE_PREFIXES = [
     "data/mvs/structure",
     "data/mvs/tags",
+    "assets/mvs",
 ]
 
 # From Horizon's crates/horizon-port-pack/src/worldgen.rs:92

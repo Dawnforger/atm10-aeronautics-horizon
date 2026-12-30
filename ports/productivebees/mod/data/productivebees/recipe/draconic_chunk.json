@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "DOD",
+    "DDD"
+  ],
+  "key": {
+    "D": "productivebees:draconic_dust",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "productivebees:draconic_chunk"
+  }
+}

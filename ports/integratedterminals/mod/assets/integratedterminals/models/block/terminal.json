@@ -140,5 +140,8 @@
         }
       }
     }
-  ]
+  ],
+  "textures": {
+    "particle": "#front"
+  }
 }

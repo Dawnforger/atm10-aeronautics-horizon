@@ -16,4 +16,4 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 id = "mcwstairs"
 version = "1.0.2"
 sha512 = "51533899b5e64610a642ee9e9d89eb9f193d0877a8cba16d3bfa262789334c864128b01757bff9d3db2718bd3df1fc177f9b2d45b84f06fc0a6ee15474af2fac"
-take = ["assets/mcwstairs", "data/mcwstairs/recipe", "data/mcwstairs/loot_table", "data/mcwstairs/tags", "data/mcwstairs/advancement", "data/minecraft/tags"]
+take = ["assets/mcwstairs", "data/mcwstairs/loot_table", "data/mcwstairs/tags", "data/minecraft/tags"]

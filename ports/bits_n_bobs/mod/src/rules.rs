@@ -764,3 +764,50 @@ pub fn is_light_block(id: &str) -> bool {
 pub fn parse_power_prop(raw: &str) -> u8 {
     raw.parse::<u8>().unwrap_or(0).min(15)
 }
+
+/// Extract a property value from a serialized block state string like `mod:block[a=1,b=true]`.
+pub fn parse_block_state_prop<'a>(state_str: &'a str, prop: &str) -> Option<&'a str> {
+    let inner = state_str.split_once('[')?.1.strip_suffix(']')?;
+    for pair in inner.split(',') {
+        let (k, v) = pair.split_once('=')?;
+        if k == prop {
+            return Some(v);
+        }
+    }
+    None
+}
+
+/// Replace (or insert) a single property inside a serialized block state string while preserving all others.
+pub fn replace_block_state_prop(state_str: &str, prop: &str, value: &str) -> Option<String> {
+    if state_str.is_empty() {
+        return None;
+    }
+    let Some((block, rest)) = state_str.split_once('[') else {
+        return Some(format!("{state_str}[{prop}={value}]"));
+    };
+    let inner = rest.strip_suffix(']')?;
+    let mut parts: Vec<String> = Vec::new();
+    let mut replaced = false;
+    for pair in inner.split(',').filter(|p| !p.is_empty()) {
+        if let Some((k, _)) = pair.split_once('=') {
+            if k == prop {
+                parts.push(format!("{prop}={value}"));
+                replaced = true;
+                continue;
+            }
+        }
+        parts.push(pair.to_string());
+    }
+    if !replaced {
+        parts.push(format!("{prop}={value}"));
+    }
+    Some(format!("{block}[{}]", parts.join(",")))
+}
+
+/// Compute effective light emission (`0..=15`) directly from a serialized lamp/lightbulb block state.
+pub fn effective_light_from_state_str(state_str: &str) -> Option<u8> {
+    if parse_block_state_prop(state_str, "forced_on") == Some("true") {
+        return Some(15);
+    }
+    parse_block_state_prop(state_str, "power").map(parse_power_prop)
+}

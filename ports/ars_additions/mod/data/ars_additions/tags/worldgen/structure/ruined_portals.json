@@ -1,6 +1,12 @@
 {
   "values": [
-    "ars_additions:ruined_portal",
-    "ars_additions:ruined_portal_large"
+    {
+      "id": "ars_additions:ruined_portal",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ruined_portal_large",
+      "required": false
+    }
   ]
 }

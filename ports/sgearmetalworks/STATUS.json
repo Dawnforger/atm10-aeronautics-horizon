@@ -3,9 +3,9 @@
   "pkg_id": "sgearmetalworks",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "13 logic tests passed, 7 FakeHost/SDK unit tests passed, clean-room content build passed (265 entries), .hmod check passed (portable, 98845 bytes, 0 warnings)",
+  "status": "approved",
+  "parity_pct": 66,
+  "tests_summary": "13/13 logic, 8/8 FakeHost, 32/32 headless (7.32s, 0 log errors; loot give mine dropped 1 Uru Metal Block, ring_cast uru_override=true live), visual_block_check PASS (1/1 crisp 139-frame animated Uru Metal Block), texture_audit 100% (1/1 blk, 37/37 itms, 0 ARR leaks), dist/sgearmetalworks.hmod 85,895 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sgearmetalworks.hmod",
   "gaps": [
@@ -13,8 +13,7 @@
     "Silent Gear runtime integration (compound_part crafting override, PartMaterialIngredient, GearComponentIngredient, 62 silentgear_materials, silentgear:sting_resist trait JSON) awaits silentgear/silentgems ports; no data/silentgear/ or data/silentgems/ files emitted",
     "Productive Bees uru_metal bee entity, comb melting, and bee spawn egg casting recipes await productivebees port; no data/productivebees/ files emitted",
     "JEI SilentGearCastingRecipeCategory plugin not applicable; casting/alloy/material recipes are inspectable via /sgmw command",
-    "HotLiquidBlock contact burn damage and 0.7f speed factor on custom molten fluids are not built into Horizon 0342a42 water-copy world fluids",
-    "Single-player host player armor tracking via on_equip lacks an entity id in OnEquipEvent; living_equipment_change covers mobs and connected players for sgearmetalworks:sting_resist_level / sgearmetalworks:fireproof custom_data tags",
-    "ARR asset policy: 100% clean-room procedural PNG textures, models, blockstates, item definitions, and lang file generated instead of bundling upstream ARR assets (no [[jar]] dependency required to launch)"
+    "HotLiquidBlock contact burn damage and 0.7f speed factor on custom molten fluids are not supported by Horizon 0342a42 water-copy world fluids (living_fluid_travel only fires for water/lava)",
+    "Single-player host player armor tracking via on_equip lacks an entity id in OnEquipEvent; living_equipment_change covers mobs and connected players for sgearmetalworks:sting_resist_level / sgearmetalworks:fireproof custom_data tags"
   ]
 }

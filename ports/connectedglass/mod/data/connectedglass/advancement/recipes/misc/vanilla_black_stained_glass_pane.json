@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "connectedglass:vanilla_black_stained_glass_pane"
+      }
+    },
+    "has_scratched_glass_black_pane": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "connectedglass:scratched_glass_black_pane"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scratched_glass_black_pane"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "connectedglass:vanilla_black_stained_glass_pane"
+    ]
+  }
+}

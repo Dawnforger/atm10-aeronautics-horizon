@@ -340,4 +340,166 @@ mod tests {
         assert_eq!(format_stack(&ItemSnapshot::new("minecraft:dirt", 1).unwrap()), "dirt");
         assert_eq!(format_stack(&ItemSnapshot::new("minecraft:dirt", 8).unwrap()), "8x dirt");
     }
+
+    #[test]
+    fn slot_render_style_matches_upstream_exact_geometry() {
+        assert_eq!(
+            (
+                SlotRenderStyle::Lone.render_width(),
+                SlotRenderStyle::Lone.render_height(),
+                SlotRenderStyle::Lone.slot_offset(),
+                SlotRenderStyle::Lone.render_offset(),
+            ),
+            (28, 28, (6, 6), (0, 0))
+        );
+        assert_eq!(
+            (
+                SlotRenderStyle::AttachLeftCenter.render_width(),
+                SlotRenderStyle::AttachLeftCenter.render_height(),
+                SlotRenderStyle::AttachLeftCenter.slot_offset(),
+                SlotRenderStyle::AttachLeftCenter.render_offset(),
+            ),
+            (25, 31, (13, 7), (7, 0))
+        );
+        assert_eq!(
+            (
+                SlotRenderStyle::AttachLeftBottom.render_width(),
+                SlotRenderStyle::AttachLeftBottom.render_height(),
+                SlotRenderStyle::AttachLeftBottom.slot_offset(),
+                SlotRenderStyle::AttachLeftBottom.render_offset(),
+            ),
+            (25, 31, (13, 4), (7, -3))
+        );
+        assert_eq!(
+            (
+                SlotRenderStyle::AttachRightCenter.render_width(),
+                SlotRenderStyle::AttachRightCenter.render_height(),
+                SlotRenderStyle::AttachRightCenter.slot_offset(),
+                SlotRenderStyle::AttachRightCenter.render_offset(),
+            ),
+            (25, 31, (-1, 7), (-4, 0))
+        );
+        assert_eq!(
+            (
+                SlotRenderStyle::AttachRightBottom.render_width(),
+                SlotRenderStyle::AttachRightBottom.render_height(),
+                SlotRenderStyle::AttachRightBottom.slot_offset(),
+                SlotRenderStyle::AttachRightBottom.render_offset(),
+            ),
+            (25, 31, (-1, 4), (-4, -3))
+        );
+
+        // ChestContainerLayout$1 applies -1 Y offset only on these 5 styles.
+        let offset_styles = [
+            SlotRenderStyle::AttachBottomCenter,
+            SlotRenderStyle::AttachBottomLeft,
+            SlotRenderStyle::AttachBottomRight,
+            SlotRenderStyle::AttachLeftBottom,
+            SlotRenderStyle::AttachRightBottom,
+        ];
+        for s in offset_styles {
+            assert_eq!(s.chest_slot_offset_y(), -1, "expected -1 for {s:?}");
+        }
+        let zero_styles = [
+            SlotRenderStyle::Lone,
+            SlotRenderStyle::AttachTopCenter,
+            SlotRenderStyle::AttachTopLeft,
+            SlotRenderStyle::AttachTopRight,
+            SlotRenderStyle::AttachLeftCenter,
+            SlotRenderStyle::AttachLeftTop,
+            SlotRenderStyle::AttachRightCenter,
+            SlotRenderStyle::AttachRightTop,
+        ];
+        for s in zero_styles {
+            assert_eq!(s.chest_slot_offset_y(), 0, "expected 0 for {s:?}");
+        }
+    }
+
+    #[test]
+    fn expected_item_matches_is_strict_outside_creative_fallback() {
+        assert!(expected_item_matches(None, None, false));
+        assert!(expected_item_matches(
+            Some("minecraft:dirt"),
+            Some("minecraft:dirt"),
+            false
+        ));
+        assert!(expected_item_matches(
+            Some("dirt"),
+            Some("minecraft:dirt"),
+            false
+        ));
+        // Stale empty click must NOT delete a server-side carried item.
+        assert!(!expected_item_matches(None, Some("minecraft:diamond"), false));
+        // Stale non-empty click must NOT untrash onto an empty server cursor.
+        assert!(!expected_item_matches(Some("minecraft:dirt"), None, false));
+        // Mismatched item ids must fail.
+        assert!(!expected_item_matches(
+            Some("minecraft:dirt"),
+            Some("minecraft:diamond"),
+            false
+        ));
+        // Creative fallback (expected == None) permits clearing cursor.
+        assert!(expected_item_matches(None, Some("minecraft:stone"), true));
+        // Creative with explicit mismatch still fails.
+        assert!(!expected_item_matches(
+            Some("minecraft:dirt"),
+            Some("minecraft:stone"),
+            true
+        ));
+    }
+
+    #[test]
+    fn hint_texts_and_durations_match_upstream() {
+        assert_eq!(HintKind::DeletedWhileHidden.duration_ms(), 800);
+        assert_eq!(HintKind::DeletionDenied.duration_ms(), 1_000);
+        assert_eq!(HintKind::ToggleOn.duration_ms(), 5_000);
+        assert_eq!(HintKind::ToggledOff.duration_ms(), 5_000);
+        assert_eq!(HintKind::Locked.duration_ms(), 5_000);
+        assert_eq!(HintKind::Unlocked.duration_ms(), 5_000);
+
+        assert_eq!(
+            HintKind::ToggleOn.message("T", "L"),
+            "Press T to enable the trash slot for this screen!"
+        );
+        assert_eq!(
+            HintKind::ToggledOff.message("T", "L"),
+            "You've toggled off the trash slot! Press T to re-enable it."
+        );
+        assert_eq!(HintKind::DeletedWhileHidden.message("T", "L"), "Item trashed!");
+        assert_eq!(
+            HintKind::DeletionDenied.message("T", "L"),
+            "Item cannot be trashed!"
+        );
+        assert_eq!(
+            HintKind::Locked.message("T", "L"),
+            "Trash slot locked. Press L to unlock it."
+        );
+        assert_eq!(
+            HintKind::Unlocked.message("T", "L"),
+            "Trash slot unlocked. Press L to lock it."
+        );
+    }
+
+    #[test]
+    fn save_state_persists_per_container_toggle_lock_and_position() {
+        let mut save = SaveState::default();
+        let panel = Rect::new(100.0, 50.0, 176.0, 166.0);
+        {
+            let inv = save.settings_mut("screen:inventory", panel, true);
+            assert!(inv.enabled);
+            assert!(!inv.locked);
+            inv.enabled = false;
+            inv.locked = true;
+            inv.set_from_gui_pos(panel, 72.0, 50.0);
+        }
+        {
+            let chest = save.settings_mut("minecraft:generic_9x3", panel, true);
+            assert!(chest.enabled);
+            assert!(!chest.locked);
+        }
+        let inv = save.get("screen:inventory").unwrap();
+        assert!(!inv.enabled);
+        assert!(inv.locked);
+        assert_eq!(inv.anchored_origin(panel), (72.0, 50.0));
+    }
 }

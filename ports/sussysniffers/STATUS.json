@@ -4,14 +4,15 @@
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
   "status": "verified",
-  "parity_pct": 78,
-  "tests_summary": "7 logic tests passed, 6 FakeHost SDK tests passed; content build + horizon-mod build + check passed (portable)",
+  "parity_pct": 72,
+  "tests_summary": "13 logic tests passed, 9 FakeHost SDK tests passed; content build + horizon-mod build (portable) passed; texture_audit 100% (arr_leaks=0); wave_verify.py 24/24 passed (5.22s, 0 log errors, live bedrock variant tag + tracked=1); horizon-mod check fails solely on Modrinth SHA-512 lookup for CurseForge jar",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sussysniffers.hmod",
   "gaps": [
-    "Horizon 0342a42 lacks a hook to swap vanilla SnifferRenderer's base texture (getTextureLocation) or draw a UV-mapped overlay using the vanilla SnifferModel (SnifferSaddleLayer), so the 9 variant skins and saddle overlay do not render yet.",
-    "ARR_USE_JAR: sussysniffers-1.21.1-0.1.3.jar (sha512 a57445288a19f585...) is absent from Modrinth's SHA-512 index, so [[jar]] is omitted from horizon-mod.toml to keep horizon-mod check passing; zero upstream ARR assets are copied into mod/assets/ or .hmod.",
-    "Horizon 0342a42 does not expose Sniffer.DATA_DROP_SEED_AT_TICK or MemoryModuleType.SNIFFER_SNIFFING_TARGET on MobRef and does not make MobEvent::GiftLoot cancellable; suspicious block excavation triggers on digging pose over head_block.below() and may coexist with a vanilla sniffer seed drop.",
-    "Horizon 0342a42 does not expose server-side Player.xxa/zza steering input on PlayerRef; riding supports mounting (start_riding), AI pause, and yaw/pitch sync, and ridden_input/ridden_speed math is unit-tested, but directional WASD steering while mounted requires a host steering hook."
+    "Horizon 0342a42 lacks a hook to swap vanilla SnifferRenderer's base texture (getTextureLocation) or draw a UV-mapped overlay onto the non-humanoid SnifferModel (PosedParts is humanoid-only), so the 9 variant skins and saddle.png overlay do not render yet.",
+    "ARR_USE_JAR: mod/horizon-mod.toml declares [[jar]] with exact SHA-512 a57445288a19...8763c (take = [\"assets/sussysniffers\"], zero upstream assets copied into mod/assets/ or .hmod), but sussysniffers-1.21.1-0.1.3.jar is CurseForge-only and absent from Modrinth's SHA-512 index, so `cargo-horizon-mod horizon-mod check` exits 1 with \"not found by SHA-512\".",
+    "Horizon 0342a42 does not expose Sniffer.DATA_DROP_SEED_AT_TICK or MemoryModuleType.SNIFFER_SNIFFING_TARGET on MobRef and does not make sniffer gift loot cancellable; excavation checks digging pose over head_block.below() (with brush_block fallback) and may coexist with a vanilla seed drop.",
+    "Horizon 0342a42 does not expose server-side Player.xxa/zza steering input on PlayerRef; riding supports mounting, AI pause, and yaw/pitch sync, and ridden_input/ridden_speed math is unit-tested, but directional WASD steering while mounted requires a host steering hook.",
+    "Mods cannot fire NeoForge EventHooks.onAnimalTame for other mods when taming succeeds, and shears damage uses fixed vanilla durability 238 without Unbreaking/break-sound handling or ItemAbilities.SHEARS_REMOVE_ARMOR."
   ]
 }

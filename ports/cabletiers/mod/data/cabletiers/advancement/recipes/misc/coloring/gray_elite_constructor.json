@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/gray_elite_constructor"
+        "recipes": "cabletiers:coloring/gray_elite_constructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

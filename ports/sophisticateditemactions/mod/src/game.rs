@@ -33,6 +33,9 @@ pub struct State {
     pub nudges: Mutex<BTreeMap<u128, NudgeTracker>>,
     pub tick_count: Mutex<u64>,
     pub client_highlights: Mutex<Option<ClientHighlights>>,
+    pub last_game_time: Mutex<i64>,
+    pub last_partial_tick: Mutex<f32>,
+    pub pending_container_close: Mutex<bool>,
 }
 
 /// Active client-side highlights drawn by `submit_custom_geometry`.
@@ -266,6 +269,81 @@ fn record_use(state: &State, player_uuid: u128, hint: NudgeHintType) {
         .record_successful_use(hint, &cfg);
 }
 
+/// Flush any open container session for `player_uuid` into discovery nudge counters.
+pub fn close_nudge_session(state: &State, player_uuid: u128) {
+    if let Some(tracker) = lock(&state.nudges).get_mut(&player_uuid) {
+        tracker.close_active_session();
+    }
+}
+
+/// Flush any open session and reset per-session nudge counter on player disconnect.
+pub fn on_player_logged_out(state: &State, player_uuid: u128) {
+    if let Some(tracker) = lock(&state.nudges).get_mut(&player_uuid) {
+        tracker.close_active_session();
+        tracker.session_nudges_shown = 0;
+    }
+}
+
+/// Draw the clean-room 2D `HighlightDirectionOverlay` compass bar when highlights are active.
+pub fn draw_highlight_direction_overlay(
+    state: &State,
+    host: &dyn ClientHost,
+    draw: &mut dyn DrawContext,
+) {
+    let (entries, remaining) = {
+        let mut guard = lock(&state.client_highlights);
+        let Some(active) = guard.as_mut() else {
+            return;
+        };
+        let game_time = *lock(&state.last_game_time);
+        let partial = *lock(&state.last_partial_tick);
+        if active.expires_game_time < 0 {
+            return;
+        }
+        let rem = (active.expires_game_time - game_time) as f32 - partial;
+        if rem <= 0.0 {
+            *guard = None;
+            return;
+        }
+        (active.entries.clone(), rem)
+    };
+    if entries.is_empty() {
+        return;
+    }
+    let alpha = rules::overlay_alpha(remaining);
+    if alpha <= 0.0 {
+        return;
+    }
+    let Some(cam) = host.camera() else {
+        return;
+    };
+    let targets: Vec<([i32; 3], u32)> = entries.iter().map(|e| (e.pos, e.color)).collect();
+    let dots = rules::compute_direction_dots(cam.position, cam.yaw, &targets);
+    if dots.is_empty() {
+        return;
+    }
+
+    let bar = rules::overlay_bar_rect(draw.size());
+    let track_bg = rules::argb_with_alpha(0x101418, 0.55 * alpha);
+    let track_border = rules::argb_with_alpha(0xFFFFFF, 0.30 * alpha);
+    let center_tick = rules::argb_with_alpha(0xFFFFFF, 0.55 * alpha);
+
+    // Subtle compass rail with 1px outer trim and center notch.
+    draw.fill([bar[0] - 1.0, bar[1] - 1.0, bar[2] + 2.0, bar[3] + 2.0], track_border);
+    draw.fill(bar, track_bg);
+    draw.fill(
+        [bar[0] + bar[2] * 0.5 - 0.5, bar[1] - 1.0, 1.0, bar[3] + 2.0],
+        center_tick,
+    );
+
+    let dot_border = rules::argb_with_alpha(0x000000, 0.85 * alpha);
+    for dot in dots {
+        let r = rules::overlay_dot_rect(bar, dot.x_offset);
+        draw.fill([r[0] - 1.0, r[1] - 1.0, r[2] + 2.0, r[3] + 2.0], dot_border);
+        draw.fill(r, rules::argb_with_alpha(dot.color, alpha));
+    }
+}
+
 /// Execute the **Highlight** action for `player` targeting `explicit_item` (or the held item).
 pub fn perform_highlight(
     state: &State,
@@ -404,40 +482,76 @@ pub fn perform_deposit(
             let mut rem = initial_count;
             let mut acc_total = 0u32;
             let mut touched_here = Vec::new();
-            for &(_, _, pos) in &ranked {
+            // Follow upstream ItemTransferHandler + StandardStorageActionHandler:
+            // process MatchingStack tier before MatchingItem tier, and within each tier
+            // run Pass 1 (merge into existing matching stacks) across ALL containers before
+            // Pass 2 (place into empty slots) across those containers.
+            for tier in [ItemMatchResult::MatchingStack, ItemMatchResult::MatchingItem] {
                 if rem == 0 {
                     break;
                 }
-                let Some(cap) = acquire_items_cap(host, level, pos) else {
+                let tier_positions: Vec<[i32; 3]> = ranked
+                    .iter()
+                    .filter_map(|&(m, _, pos)| (m == tier).then_some(pos))
+                    .collect();
+                if tier_positions.is_empty() {
                     continue;
-                };
-                let size = cap.size(host);
-                let mut acc = 0u32;
-                for ci in 0..size {
+                }
+                // Pass 1: top up existing compatible stacks across all containers in tier.
+                for &pos in &tier_positions {
                     if rem == 0 {
                         break;
                     }
-                    if cap.amount(host, ci) == 0 {
+                    let Some(cap) = acquire_items_cap(host, level, pos) else {
                         continue;
+                    };
+                    let size = cap.size(host);
+                    let mut acc = 0u32;
+                    for ci in 0..size {
+                        if rem == 0 {
+                            break;
+                        }
+                        if cap.amount(host, ci) == 0 {
+                            continue;
+                        }
+                        let moved = cap.insert(host, tx, ci, &resource, rem);
+                        acc += moved;
+                        rem -= moved;
                     }
-                    let moved = cap.insert(host, tx, ci, &resource, rem);
-                    acc += moved;
-                    rem -= moved;
+                    if acc > 0 {
+                        acc_total += acc;
+                        if !touched_here.contains(&pos) {
+                            touched_here.push(pos);
+                        }
+                    }
                 }
-                for ci in 0..size {
+                // Pass 2: place remainder into empty slots across all containers in tier.
+                for &pos in &tier_positions {
                     if rem == 0 {
                         break;
                     }
-                    if cap.amount(host, ci) > 0 {
+                    let Some(cap) = acquire_items_cap(host, level, pos) else {
                         continue;
+                    };
+                    let size = cap.size(host);
+                    let mut acc = 0u32;
+                    for ci in 0..size {
+                        if rem == 0 {
+                            break;
+                        }
+                        if cap.amount(host, ci) > 0 {
+                            continue;
+                        }
+                        let moved = cap.insert(host, tx, ci, &resource, rem);
+                        acc += moved;
+                        rem -= moved;
                     }
-                    let moved = cap.insert(host, tx, ci, &resource, rem);
-                    acc += moved;
-                    rem -= moved;
-                }
-                if acc > 0 {
-                    acc_total += acc;
-                    touched_here.push(pos);
+                    if acc > 0 {
+                        acc_total += acc;
+                        if !touched_here.contains(&pos) {
+                            touched_here.push(pos);
+                        }
+                    }
                 }
             }
             if acc_total > 0 {
@@ -743,6 +857,280 @@ pub fn perform_restock_item(
     format!(
         "[SIA] Restocked {moved_total}x {} from {} storage(s).",
         item_label(host, &target),
+        touched_containers.len()
+    )
+}
+
+/// Helper: pull up to `requested` of `target` into `player_slots[0..MAIN_INV_END]` atomically.
+#[allow(clippy::too_many_arguments)]
+fn pull_item_into_player(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    origin: [f64; 3],
+    player: PlayerRef,
+    storages: &[[i32; 3]],
+    player_slots: &mut [Option<ItemStack>],
+    target: &ItemStack,
+    requested: u32,
+    touched: &mut BTreeSet<[i32; 3]>,
+) -> u32 {
+    let max_stack = max_stack_of(host, target);
+    let mut remaining = requested;
+    let mut moved_total = 0u32;
+
+    // Pass 1: top up existing compatible stacks.
+    for slot_idx in 0..MAIN_INV_END.min(player_slots.len()) {
+        if remaining == 0 {
+            break;
+        }
+        let Some(existing) = player_slots[slot_idx].clone() else {
+            continue;
+        };
+        if !existing.same_item(target) || !existing.same_components(target) {
+            continue;
+        }
+        let slot_max = max_stack_of(host, &existing);
+        if existing.count() >= slot_max {
+            continue;
+        }
+        let space = (slot_max - existing.count()).min(remaining);
+        let took = restock_slot_atomic(
+            host,
+            level,
+            origin,
+            player,
+            storages,
+            slot_idx as u32,
+            &existing,
+            existing.count(),
+            space,
+            touched,
+        );
+        if took > 0 {
+            let mut updated = existing.clone();
+            let _ = updated.set_count(existing.count() + took);
+            player_slots[slot_idx] = Some(updated);
+            moved_total += took;
+            remaining -= took;
+        }
+    }
+
+    // Pass 2: occupy empty slots.
+    for slot_idx in 0..MAIN_INV_END.min(player_slots.len()) {
+        if remaining == 0 {
+            break;
+        }
+        if player_slots[slot_idx].is_some() {
+            continue;
+        }
+        let space = max_stack.min(remaining);
+        let took = restock_slot_atomic(
+            host,
+            level,
+            origin,
+            player,
+            storages,
+            slot_idx as u32,
+            target,
+            0,
+            space,
+            touched,
+        );
+        if took > 0 {
+            let mut placed = target.clone();
+            let _ = placed.set_count(took);
+            player_slots[slot_idx] = Some(placed);
+            moved_total += took;
+            remaining -= took;
+        }
+    }
+
+    moved_total
+}
+
+/// Execute **Restock Recipe** pulling missing crafting ingredients for `target_item` from nearby
+/// storages, respecting `ServerConfig.recipe_restock_enabled`.
+pub fn perform_restock_recipe(
+    state: &State,
+    host: &mut dyn ServerHost,
+    player: PlayerRef,
+    target_item: &ItemStack,
+    sets: u32,
+) -> String {
+    if !lock(&state.server_cfg).recipe_restock_enabled {
+        play_err(host, player);
+        return "[SIA] Recipe restocking is disabled by the server.".into();
+    }
+    let (Some(level), Some(origin)) = (player.level(host), player.entity().position(host)) else {
+        return "[SIA] Could not resolve player position.".into();
+    };
+    let target_id = item_label(host, target_item);
+    let sets = sets.max(1);
+
+    // Find crafting recipes producing `target_id`.
+    let recipes = host.recipes_of_type("minecraft:crafting");
+    let matching: Vec<_> = recipes
+        .iter()
+        .filter(|r| {
+            r.results
+                .first()
+                .is_some_and(|res| res.item().id(host) == target_id)
+        })
+        .collect();
+    if matching.is_empty() {
+        play_err(host, player);
+        return format!("[SIA] No crafting recipe found for {target_id}.");
+    }
+
+    // Resolve alternative item keys for every crafting recipe producing `target_id`.
+    let mut candidate_recipes: Vec<Vec<(Vec<ItemKey>, Vec<String>, u32)>> = Vec::new();
+    for recipe in &matching {
+        let mut slots = Vec::new();
+        let mut valid = true;
+        for ing in &recipe.ingredients {
+            if let Ok(keys) = ing.item_keys(host) {
+                if !keys.is_empty() {
+                    let ids: Vec<String> = keys.iter().map(|k| k.id(host)).collect();
+                    slots.push((keys.to_vec(), ids, sets));
+                }
+            } else {
+                valid = false;
+                break;
+            }
+        }
+        if valid && !slots.is_empty() {
+            candidate_recipes.push(slots);
+        }
+    }
+    if candidate_recipes.is_empty() {
+        play_err(host, player);
+        return format!("[SIA] Could not resolve ingredients for {target_id}.");
+    }
+
+    // Build player inventory count map and check if any recipe is already fully satisfied.
+    let mut player_slots = read_player_slots(host, player);
+    let mut inv_counts: BTreeMap<String, u32> = BTreeMap::new();
+    for s in player_slots.iter().take(MAIN_INV_END).flatten() {
+        *inv_counts.entry(item_label(host, s)).or_insert(0) += s.count();
+    }
+    let mut resolved_with_shortfalls = Vec::new();
+    for ingredients in candidate_recipes {
+        let id_reqs: Vec<(Vec<String>, u32)> = ingredients
+            .iter()
+            .map(|(_, ids, count)| (ids.clone(), *count))
+            .collect();
+        let shortfalls = rules::compute_recipe_shortfalls(&inv_counts, &id_reqs);
+        if shortfalls.is_empty() {
+            play_ok(host, player, "minecraft:block.note_block.pling");
+            return format!("[SIA] Recipe ingredients for {target_id} are already available.");
+        }
+        resolved_with_shortfalls.push((ingredients, shortfalls));
+    }
+
+    let storages = nearby_storage_positions(host, level, origin, INTERACTION_RANGE);
+    if storages.is_empty() {
+        play_err(host, player);
+        return format!("[SIA] No storage containers found within {INTERACTION_RANGE} blocks.");
+    }
+
+    // Try candidate recipes in deterministic order, picking the first with items available
+    // (or, if multiple recipes exist like stick from planks vs bamboo, preferring one that
+    // actually has matching stock in nearby containers).
+    let mut key_by_id: BTreeMap<String, ItemKey> = BTreeMap::new();
+    for (ingredients, _) in &resolved_with_shortfalls {
+        for (keys, ids, _) in ingredients {
+            for (k, id) in keys.iter().zip(ids.iter()) {
+                key_by_id.entry(id.clone()).or_insert(*k);
+            }
+        }
+    }
+
+    // Score each candidate recipe by how many missing ingredient items exist in nearby storages.
+    let mut storage_counts: BTreeMap<String, u32> = BTreeMap::new();
+    for &pos in &storages {
+        if let Some(cap) = acquire_items_cap(host, level, pos) {
+            let size = cap.size(host);
+            for i in 0..size {
+                let amt = cap.amount(host, i);
+                if amt == 0 {
+                    continue;
+                }
+                if let Some(res) = cap.resource(host, i) {
+                    let id = res.as_stack().item().id(host);
+                    *storage_counts.entry(id).or_insert(0) += amt;
+                }
+            }
+        }
+    }
+    let best_idx = resolved_with_shortfalls
+        .iter()
+        .enumerate()
+        .max_by_key(|(_, (_, shortfalls))| {
+            let mut avail_map = storage_counts.clone();
+            let mut satisfied = 0u32;
+            for (alt_ids, need) in shortfalls {
+                let mut rem = *need;
+                for id in alt_ids {
+                    if rem == 0 {
+                        break;
+                    }
+                    if let Some(a) = avail_map.get_mut(id)
+                        && *a > 0
+                    {
+                        let use_amt = (*a).min(rem);
+                        *a -= use_amt;
+                        rem -= use_amt;
+                        satisfied += use_amt;
+                    }
+                }
+            }
+            satisfied
+        })
+        .map(|(idx, _)| idx)
+        .unwrap_or(0);
+    let (_, shortfalls) = resolved_with_shortfalls.swap_remove(best_idx);
+
+    let mut moved_total = 0u32;
+    let mut touched_containers = BTreeSet::new();
+    for (alt_ids, need) in shortfalls {
+        let mut rem = need;
+        for id in alt_ids {
+            if rem == 0 {
+                break;
+            }
+            let Some(&key) = key_by_id.get(&id) else {
+                continue;
+            };
+            let Some(probe) = ItemStack::new(key, 1) else {
+                continue;
+            };
+            let took = pull_item_into_player(
+                host,
+                level,
+                origin,
+                player,
+                &storages,
+                &mut player_slots,
+                &probe,
+                rem,
+                &mut touched_containers,
+            );
+            moved_total += took;
+            rem -= took;
+        }
+    }
+
+    if moved_total == 0 {
+        play_err(host, player);
+        return format!(
+            "[SIA] Could not restock any recipe items for {target_id} from nearby storages."
+        );
+    }
+
+    play_ok(host, player, "minecraft:entity.item.pickup");
+    record_use(state, player.uuid(), NudgeHintType::Restock);
+    format!(
+        "[SIA] Restocked {moved_total} recipe item(s) for {target_id} from {} storage(s).",
         touched_containers.len()
     )
 }

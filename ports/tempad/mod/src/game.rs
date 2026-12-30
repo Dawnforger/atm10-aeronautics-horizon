@@ -1,54 +1,21 @@
 //! Thin helpers bridging Tempad rules and Horizon host traits.
 
 use mod_api::*;
-use std::collections::HashMap;
-use std::sync::{Mutex, MutexGuard, OnceLock};
+use std::sync::{Mutex, MutexGuard};
 
 /// Acquire a mutex guard even if a previous holder panicked.
 pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Cached mapping between Horizon keys and string ids.
-struct Names {
-    items: HashMap<ItemKey, String>,
-    blocks: HashMap<BlockKey, String>,
-}
-
-static NAMES: OnceLock<Names> = OnceLock::new();
-
-fn names(host: &dyn Host) -> &Names {
-    NAMES.get_or_init(|| {
-        let items: HashMap<ItemKey, String> = host
-            .item_keys()
-            .into_iter()
-            .map(|k| (k, k.id(host)))
-            .collect();
-        let blocks: HashMap<BlockKey, String> = host
-            .block_keys()
-            .into_iter()
-            .map(|k| (k, k.id(host)))
-            .collect();
-        Names { items, blocks }
-    })
-}
-
 /// Item id string for `key` (`tempad:tempad`), or empty string if unknown.
 pub fn item_name(host: &dyn Host, key: ItemKey) -> String {
-    names(host)
-        .items
-        .get(&key)
-        .cloned()
-        .unwrap_or_else(|| key.id(host))
+    key.id(host)
 }
 
 /// Block id string for `key`, or empty string if unknown.
 pub fn block_name(host: &dyn Host, key: BlockKey) -> String {
-    names(host)
-        .blocks
-        .get(&key)
-        .cloned()
-        .unwrap_or_else(|| key.id(host))
+    key.id(host)
 }
 
 /// Send a plain chat message to a player.

@@ -18,7 +18,7 @@ pub const SOURCE_AMOUNT_PER_BYTE: i64 = 1_000;
 /// `SourceKeyType.getAmountPerOperation()` — 1,000 source per transfer operation.
 pub const SOURCE_AMOUNT_PER_OPERATION: i64 = 1_000;
 
-/// `SourceCellInventory` clamps single insert/extract requests to `Integer.MAX_VALUE`.
+/// `SourceCellInventory` clamps single extract requests to `Integer.MAX_VALUE`.
 pub const MAX_TRANSFER: i64 = i32::MAX as i64;
 
 /// `MESourceJarBlockEntity.clampedFill()` caps client-synced visual fill at 10,000.
@@ -39,11 +39,17 @@ pub const STORAGE_CELL_BASE_BYTES: i64 = 100;
 /// `PortableSourceCellItem.getTotalBytes()` multiplier: `50 * 4^(tier.index - 1)`.
 pub const PORTABLE_CELL_BASE_BYTES: i64 = 50;
 
-/// `SourceCellItem.getUpgrades()` slot count.
+/// `SourceCellItem.getUpgrades()` slot count (1 Void Card max).
 pub const STORAGE_CELL_UPGRADE_SLOTS: usize = 1;
 
-/// `PortableSourceCellItem.getUpgrades()` slot count.
+/// `PortableSourceCellItem.getUpgrades()` slot count (max 2 Energy Cards + 1 Void Card).
 pub const PORTABLE_CELL_UPGRADE_SLOTS: usize = 3;
+
+/// `ArsEngItems.initCellUpgrades()` registers at most 2 Energy Cards on portable source cells.
+pub const PORTABLE_CELL_MAX_ENERGY_CARDS: u32 = 2;
+
+/// `SpellP2PTunnelPart.getPowerDrainPerTick()` idle AE/t drain (`0.5f`).
+pub const SPELL_P2P_POWER_DRAIN_PER_TICK: f32 = 0.5;
 
 /// `ArsEngConfig.AE_PER_SOURCE` default (`16.0`).
 pub const DEFAULT_AE_PER_SOURCE: f64 = 16.0;
@@ -128,7 +134,8 @@ pub const ALL_ITEMS: [&str; 16] = [
 ];
 
 /// Data component IDs stored on cell stacks.
-pub const COMP_CELL_AMOUNT: &str = "arseng:source_cell_amount";
+/// `ArsEngComponents.SOURCE_CELL_AMOUNT` is registered as `arseng:source_amount`.
+pub const COMP_CELL_AMOUNT: &str = "arseng:source_amount";
 pub const COMP_CELL_VOID: &str = "arseng:source_cell_void";
 pub const COMP_CELL_ENERGY_CARDS: &str = "arseng:source_cell_energy_cards";
 
@@ -338,17 +345,18 @@ pub fn parse_cell_item(item_id: &str) -> Option<(CellKind, StorageTier)> {
     }
 }
 
-/// `PortableSourceCellItem.getChargeRate()`: `80.0 * (energy_cards + 1)`.
+/// `PortableSourceCellItem.getChargeRate()`: `80.0 * (energy_cards + 1)`, clamped to 2 cards.
 pub fn portable_charge_rate(energy_cards: u32) -> f64 {
-    let cards = energy_cards.min(PORTABLE_CELL_UPGRADE_SLOTS as u32);
+    let cards = energy_cards.min(PORTABLE_CELL_MAX_ENERGY_CARDS);
     PORTABLE_CELL_BASE_CHARGE_RATE * f64::from(cards + 1)
 }
 
-/// AE2 `CellState` indicator for LED / tooltip status.
+/// AE2 `CellState` indicator for LED / tooltip status matching `SourceCellInventory.getStatus()`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CellStatus {
     Empty,
     NotEmpty,
+    TypesFull,
     Full,
 }
 
@@ -357,6 +365,7 @@ impl CellStatus {
         match self {
             CellStatus::Empty => "Empty",
             CellStatus::NotEmpty => "In Use",
+            CellStatus::TypesFull => "Over Half",
             CellStatus::Full => "Full",
         }
     }
@@ -365,7 +374,8 @@ impl CellStatus {
         match self {
             CellStatus::Empty => 0xFF55FF55,
             CellStatus::NotEmpty => 0xFF55FFFF,
-            CellStatus::Full => 0xFFFFAA00,
+            CellStatus::TypesFull => 0xFFFFAA00,
+            CellStatus::Full => 0xFFFF5555,
         }
     }
 }
@@ -400,7 +410,7 @@ impl SourceCell {
         let (kind, tier) = parse_cell_item(item_id)?;
         let cap = kind.capacity(tier);
         let max_energy = if kind == CellKind::Portable {
-            PORTABLE_CELL_UPGRADE_SLOTS as u32
+            PORTABLE_CELL_MAX_ENERGY_CARDS
         } else {
             0
         };
@@ -451,6 +461,8 @@ impl SourceCell {
             CellStatus::Empty
         } else if self.amount >= self.capacity() {
             CellStatus::Full
+        } else if self.amount > self.capacity() / 2 {
+            CellStatus::TypesFull
         } else {
             CellStatus::NotEmpty
         }
@@ -462,20 +474,23 @@ impl SourceCell {
 
     /// Mirror of `SourceCellInventory.insert(SourceKey, requested, action)`.
     ///
-    /// - Clamps `requested` to `0..=MAX_TRANSFER`.
+    /// - Bytecode does NOT clamp `insert` to `MAX_TRANSFER` (only `extract` clamps).
     /// - Stores at most `capacity - amount`.
-    /// - When a Void Card is installed, reports the full clamped `requested` as accepted
+    /// - When a Void Card is installed, reports the full `requested` as accepted
     ///   while capping the stored source at `capacity`.
     pub fn insert(&mut self, requested: i64, simulate: bool) -> i64 {
         if requested <= 0 {
             return 0;
         }
-        let req = requested.min(MAX_TRANSFER);
-        let inserted = req.min(self.free_space());
+        let inserted = requested.min(self.free_space());
         if !simulate && inserted > 0 {
             self.amount = (self.amount + inserted).min(self.capacity());
         }
-        if self.has_void_card { req } else { inserted }
+        if self.has_void_card {
+            requested
+        } else {
+            inserted
+        }
     }
 
     /// Mirror of `SourceCellInventory.extract(SourceKey, requested, action)`.
@@ -683,6 +698,13 @@ pub fn jar_connectable_sides(facing: Facing) -> [Direction; 3] {
 /// Mirror of `MESourceJarBlockEntity.clampedFill()`.
 pub fn jar_clamped_fill(source: i64) -> i32 {
     source.clamp(0, i64::from(JAR_VISUAL_MAX_FILL)) as i32
+}
+
+/// Mirror of `MESourceJarBlock.getAnalogOutputSignal()`:
+/// `floor(clampedFill() / 10000.0 * 15.0)`.
+pub fn jar_comparator_output(source: i64) -> i32 {
+    let fill = f64::from(jar_clamped_fill(source));
+    ((fill / f64::from(JAR_VISUAL_MAX_FILL)) * 15.0).floor() as i32
 }
 
 /// Pure mirror of `SourceP2PTunnelPart` buffer behavior.

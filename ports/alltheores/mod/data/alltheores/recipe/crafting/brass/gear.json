@@ -7,12 +7,8 @@
     " a "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/brass"
-    },
-    "n": {
-      "item": "minecraft:iron_nugget"
-    }
+    "a": "#c:ingots/brass",
+    "n": "minecraft:iron_nugget"
   },
   "result": {
     "id": "alltheores:brass_gear",

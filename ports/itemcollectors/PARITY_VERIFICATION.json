@@ -1,0 +1,17 @@
+{
+  "port_id": "itemcollectors",
+  "verdict": "APPROVED",
+  "parity_pct": 88,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ItemEntityRef lacks NeoForge getPersistentData() (PreventRemoteMovement rule unit-tested only).",
+    "Advanced collector 9-slot filter uses real max_stack=1 ModContainer slots instead of virtual ghost DummySlots.",
+    "Config defaults compiled in without TOML file reload.",
+    "Recipes substitute vanilla ender_pearl/obsidian for #c: tags.",
+    "Tooltip color uses packed ARGB tuple field instead of per-span gold coloring (TextStyle not re-exported at mod_api root)."
+  ],
+  "notes": "Verified SHA-512 of itemcollectors-1.1.10-neoforge-mc1.21.jar, dist/itemcollectors.hmod (44,045 B, 22 entries, 0 ARR leaks), texture_audit 100% ok=True blk=2/2 itm=2/2 arr=0 (with clean-room models/block/block.json redirect), 2/2 MC 26.4.1 loot tables, wave_verify.py 39/39 (5.57s, 0 log errors; #154 replace_data fixed clearfilter filters=1/9->0/9, both loot give mine dropped 1 Basic/Advanced Item Collector), and visual_block_check.py PASS (2/2 crisp collectors, 0 texture warnings)."
+}

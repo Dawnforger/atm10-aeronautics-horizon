@@ -1,6 +1,6 @@
 //! Thin helpers bridging `rules.rs` and Horizon host traits.
 
-use crate::rules::{offset_pos_vec, BossColor, DummySlot, DUMMY_ITEM_ID};
+use crate::rules::{dispense_yaw, is_replaceable_block_id, offset_pos_vec, BossColor, DummySlot, DUMMY_ITEM_ID};
 use mod_api::*;
 use std::sync::OnceLock;
 
@@ -81,25 +81,18 @@ pub fn offset_pos(pos: [i32; 3], face: [i32; 3]) -> [i32; 3] {
     offset_pos_vec(pos, face)
 }
 
+/// Yaw rotation matching vanilla `Direction.toYRot()` for dispenser placement.
+pub fn dispense_target_yaw(facing: Direction) -> f32 {
+    let [dx, _dy, dz] = facing.normal();
+    dispense_yaw(dx, dz)
+}
+
 /// Return true if a block id at `pos` is air / replaceable for dummy placement.
 pub fn is_replaceable_block(host: &dyn Host, level: LevelRef, pos: [i32; 3]) -> bool {
     let Some(block_key) = level.block(host, pos) else {
         return false;
     };
-    let id = block_key.id(host);
-    matches!(
-        id.as_str(),
-        "minecraft:air"
-            | "minecraft:cave_air"
-            | "minecraft:void_air"
-            | "minecraft:short_grass"
-            | "minecraft:tall_grass"
-            | "minecraft:fern"
-            | "minecraft:large_fern"
-            | "minecraft:snow"
-            | "minecraft:water"
-            | "minecraft:lava"
-    )
+    is_replaceable_block_id(&block_key.id(host))
 }
 
 /// Return true if the block at `pos` is air (empty).
@@ -148,6 +141,18 @@ pub fn play_sound(
     }
 }
 
+/// Build a `dummmmmmy:target_dummy` item stack, optionally carrying a custom name.
+pub fn make_dummy_stack(host: &dyn Host, custom_name: Option<&str>) -> Option<ItemStack> {
+    let item_key = dummy_item_key(host)?;
+    let mut stack = ItemStack::new(item_key, 1)?;
+    if let Some(name) = custom_name {
+        let mut patch = Compound::new();
+        patch.insert("minecraft:custom_name".into(), Tag::String(name.into()));
+        let _ = stack.set_components(patch);
+    }
+    Some(stack)
+}
+
 /// Spawn a `dummmmmmy:target_dummy` item stack at `pos`.
 pub fn drop_dummy_item(
     host: &mut dyn ServerHost,
@@ -158,17 +163,9 @@ pub fn drop_dummy_item(
     let Some(level) = host.level(dimension) else {
         return;
     };
-    let Some(item_key) = dummy_item_key(host) else {
+    let Some(stack) = make_dummy_stack(host, custom_name) else {
         return;
     };
-    let Some(mut stack) = ItemStack::new(item_key, 1) else {
-        return;
-    };
-    if let Some(name) = custom_name {
-        let mut patch = Compound::new();
-        patch.insert("minecraft:custom_name".into(), Tag::String(name.into()));
-        let _ = stack.set_components(patch);
-    }
     let _ = level.spawn_item(host, pos[0], pos[1] + 0.5, pos[2], stack, 10);
 }
 

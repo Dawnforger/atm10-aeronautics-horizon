@@ -7,5 +7,28 @@
     "sounds": "minecraft:oak_planks",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    },
+    "face": {
+      "type": "enum",
+      "values": [
+        "ceiling",
+        "floor",
+        "wall"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "face": "wall"
   }
 }

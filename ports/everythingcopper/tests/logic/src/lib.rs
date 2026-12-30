@@ -207,8 +207,11 @@ mod tests {
 
     #[test]
     fn item_weathering_and_slots() {
-        assert!(should_slot_weather("everythingcopper:copper_helmet", 36, false));
-        assert!(should_slot_weather("everythingcopper:copper_boots", 39, false));
+        assert!(should_slot_weather("everythingcopper:copper_helmet", 103, false));
+        assert!(should_slot_weather("everythingcopper:copper_boots", 100, false));
+        assert!(should_slot_weather("everythingcopper:copper_leggings", 101, false));
+        assert!(should_slot_weather("everythingcopper:copper_chestplate", 102, false));
+        assert!(!should_slot_weather("everythingcopper:copper_helmet", 36, false));
         assert!(!should_slot_weather("everythingcopper:copper_helmet", 5, true));
         assert!(should_slot_weather("everythingcopper:copper_pickaxe", 0, false));
         assert!(should_slot_weather("everythingcopper:copper_sword", 4, true));
@@ -281,10 +284,11 @@ mod tests {
         assert_eq!(copper_poisoning_damage(1), 4.0);
         assert_eq!(copper_poisoning_damage(2), 8.0);
         assert_eq!(copper_poisoning_damage(3), 16.0);
-        assert_eq!(copper_poisoning_damage_type(0), "everythingcopper:copper_poisoning");
-        assert_eq!(copper_poisoning_damage_type(1), "everythingcopper:copper_poisoning1");
-        assert_eq!(copper_poisoning_damage_type(2), "everythingcopper:copper_poisoning2");
-        assert_eq!(copper_poisoning_damage_type(5), "everythingcopper:copper_poisoning3");
+        assert_eq!(copper_poisoning_damage_type(0), "everythingcopper:copper_poisoning1");
+        assert_eq!(copper_poisoning_damage_type(1), "everythingcopper:copper_poisoning2");
+        assert_eq!(copper_poisoning_damage_type(2), "everythingcopper:copper_poisoning3");
+        assert_eq!(copper_poisoning_damage_type(3), "everythingcopper:copper_poisoning");
+        assert_eq!(copper_poisoning_damage_type(7), "everythingcopper:copper_poisoning");
 
         let all_waxed = match_golem_pattern([
             "minecraft:waxed_copper_block",
@@ -389,5 +393,41 @@ mod tests {
         assert_eq!(WeatherState::Oxidized.as_float(), 3.0);
         assert_eq!(BlockFamily::WeatheringStation.hardness(), Some(2.5));
         assert_eq!(BlockFamily::WeatheringStation.requires_tool(), Some(false));
+    }
+
+    #[test]
+    fn anvil_damage_chain_and_state_name_replace() {
+        assert_eq!(
+            damage_copper_anvil("everythingcopper:copper_anvil").as_deref(),
+            Some("everythingcopper:chipped_copper_anvil")
+        );
+        assert_eq!(
+            damage_copper_anvil("everythingcopper:chipped_exposed_copper_anvil").as_deref(),
+            Some("everythingcopper:damaged_exposed_copper_anvil")
+        );
+        assert_eq!(
+            damage_copper_anvil("everythingcopper:waxed_weathered_copper_anvil").as_deref(),
+            Some("everythingcopper:waxed_chipped_weathered_copper_anvil")
+        );
+        assert_eq!(
+            damage_copper_anvil("everythingcopper:damaged_oxidized_copper_anvil"),
+            None
+        );
+        assert_eq!(damage_copper_anvil("everythingcopper:copper_lantern"), None);
+
+        assert_eq!(
+            replace_block_state_name(
+                "everythingcopper:copper_lantern[hanging=true,waterlogged=false]",
+                "everythingcopper:exposed_copper_lantern"
+            ),
+            "everythingcopper:exposed_copper_lantern[hanging=true,waterlogged=false]"
+        );
+        assert_eq!(
+            replace_block_state_name(
+                "everythingcopper:copper_chain",
+                "everythingcopper:waxed_copper_chain"
+            ),
+            "everythingcopper:waxed_copper_chain"
+        );
     }
 }

@@ -1,6 +1,5 @@
 {
-  "parent": "block/orientable",
-  "render_type": "cutout",
+  "parent": "minecraft:block/orientable",
   "texture_size": [
     32,
     32

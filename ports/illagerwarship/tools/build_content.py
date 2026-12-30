@@ -8,9 +8,14 @@ Horizon 26.4.1 normalizations applied:
 - `worldgen/template_pool/warship.json`: convert `minecraft:block_ignore`
   block-state entries from `{"Name": ...}` (1.21.1) to `{"id": ...}` (26.4.1,
   required by `horizon-world/src/registry/json.rs`).
-- `structure/*.nbt`: copied verbatim; Horizon's `read_template_data` upgrades
-  `DataVersion: 3465` templates automatically (including `minecraft:chain` ->
-  `minecraft:iron_chain`).
+- `structure/*.nbt`: copied verbatim from the upstream jar. Horizon's
+  `read_template_data` upgrades `DataVersion: 3465` templates automatically
+  (including `minecraft:chain` -> `minecraft:iron_chain`, `minecraft:scute` ->
+  `minecraft:turtle_scute`, banner patterns, enchanted books, and entity
+  equipment). Note: Horizon `0342a42`'s `place template` currently drops
+  `decorated_pot` block entity fields (`sherds`, `item`, `components`) in both
+  list and compound formats even at higher DataVersions; keeping upstream NBT
+  verbatim avoids introducing non-vanilla formats.
 """
 import json
 import sys

@@ -33,7 +33,11 @@ const COMMANDS: &[&str] = &[
 
 #[derive(Debug, Clone)]
 enum PendingOp {
-    Feed { fluid: String, amount_mb: i32 },
+    Feed {
+        fluid: String,
+        amount_mb: i32,
+        potion_effects: Vec<(String, i32)>,
+    },
     SetMode(EntitySelectionMode),
 }
 
@@ -171,6 +175,7 @@ impl MechanicalConduitPart {
                     PendingOp::Feed {
                         fluid: fluid.to_string(),
                         amount_mb: rules::BUCKET_MB,
+                        potion_effects: Vec::new(),
                     },
                 );
                 let is_creative = host
@@ -197,6 +202,62 @@ impl MechanicalConduitPart {
                     host,
                     player,
                     format!("Conduit Cage fed 1000mB {fluid} (+{secs}s)."),
+                );
+                return Some(InteractionResult::Success);
+            }
+
+            // Vanilla potion bottle feeding (250mB = 1/4 bucket -> potion_conversion_sec / 4 = 75s)
+            if item == "minecraft:potion" {
+                let potion_effects = game::extract_potion_effects(stack);
+                let refs: Vec<(&str, i32)> = potion_effects
+                    .iter()
+                    .map(|(s, a)| (s.as_str(), *a))
+                    .collect();
+                let mut preview = self.0.get_snapshot(pos).unwrap_or_default();
+                let matched = preview.feed_fluid(
+                    "minecraft:potion",
+                    rules::POTION_BOTTLE_MB,
+                    &refs,
+                    self.0.cfg,
+                );
+                if matched == 0 {
+                    game::tell(
+                        host,
+                        player,
+                        "This potion has no compatible Conduit Cage effect.",
+                    );
+                    return Some(InteractionResult::Success);
+                }
+                self.0.queue_op(
+                    pos,
+                    PendingOp::Feed {
+                        fluid: "minecraft:potion".to_string(),
+                        amount_mb: rules::POTION_BOTTLE_MB,
+                        potion_effects,
+                    },
+                );
+                self.0.set_snapshot(pos, preview);
+                let is_creative = host
+                    .player(player)
+                    .and_then(|p| p.is_creative(host))
+                    .unwrap_or(false);
+                if !is_creative
+                    && let Some(living) = host.player(player).and_then(|p| host.living(p.entity()))
+                    && let Some(bottle) = game::make_stack(host, "minecraft:glass_bottle", 1)
+                {
+                    if stack.count() <= 1 {
+                        let _ = living.set_hand_item(host, hand, Some(bottle));
+                    } else {
+                        let _ = living.set_hand_item(host, hand, stack.clone().shrink(1));
+                        let _ = game::give(host, player, bottle);
+                    }
+                }
+                let secs = (self.0.cfg.potion_conversion_sec * rules::POTION_BOTTLE_MB)
+                    / rules::BUCKET_MB;
+                game::tell(
+                    host,
+                    player,
+                    format!("Conduit Cage fed 250mB potion ({matched} effect(s), +{secs}s)."),
                 );
                 return Some(InteractionResult::Success);
             }
@@ -249,8 +310,16 @@ impl BlockEntityPart for MechanicalConduitPart {
         // Apply queued interactions / commands
         for op in self.0.take_ops(pos) {
             match op {
-                PendingOp::Feed { fluid, amount_mb } => {
-                    state.feed_fluid(&fluid, amount_mb, &[], self.0.cfg);
+                PendingOp::Feed {
+                    fluid,
+                    amount_mb,
+                    potion_effects,
+                } => {
+                    let refs: Vec<(&str, i32)> = potion_effects
+                        .iter()
+                        .map(|(s, a)| (s.as_str(), *a))
+                        .collect();
+                    state.feed_fluid(&fluid, amount_mb, &refs, self.0.cfg);
                 }
                 PendingOp::SetMode(mode) => {
                     state.selection_mode = mode;
@@ -405,6 +474,7 @@ fn run_command(
                 PendingOp::Feed {
                     fluid: fluid.to_string(),
                     amount_mb,
+                    potion_effects: Vec::new(),
                 },
             );
             state.set_snapshot(*pos, preview);
@@ -699,5 +769,90 @@ mod tests {
             .unwrap();
             assert!(err3.contains("No channeling recipe"));
         });
+    }
+
+    #[test]
+    fn command_recipes_and_effect_feed_and_awakened_nbt() {
+        let entries = vec![ModEntry::new(
+            "create_aquatic_ambitions",
+            Box::new(CreateAquaticAmbitions::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let state = State::default();
+
+            let recipes = run_command(&state, &mut host, &make_cmd(&["caa", "recipes"], vec![]))
+                .unwrap();
+            assert!(recipes.contains("Channeling Recipes (47)"));
+
+            // Feed directly by effect short id + verify clamping to capacity
+            let msg = run_command(
+                &state,
+                &mut host,
+                &make_cmd(
+                    &["caa", "feed"],
+                    vec![
+                        CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([1, 100, 1])),
+                        CommandArgument::new("fluid".into(), CommandArgumentValue::String("night_vision".into())),
+                        CommandArgument::new("amount".into(), CommandArgumentValue::Integer(500)),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(msg.contains("Fed 500mB 'night_vision'"));
+            let snap = state.get_snapshot([1, 100, 1]).unwrap();
+            assert_eq!(snap.awakened_ticks, 600);
+            assert_eq!(snap.power_level(), rules::ConduitPowerLevel::Awakened);
+
+            // Unknown subcommand reports clean help text
+            let help = run_command(&state, &mut host, &make_cmd(&["caa", "bogus"], vec![])).unwrap();
+            assert!(help.contains("Unknown /caa subcommand"));
+
+            // NBT with only awakenedTimeRemaining preserves awakened timer on read
+            let mut nbt = Compound::new();
+            nbt.insert(rules::NBT_AWAKENED_TIME.into(), Tag::Int(320));
+            nbt.insert(rules::NBT_SELECTION_MODE.into(), Tag::Int(2));
+            let loaded = game::read_conduit_state(&nbt);
+            assert_eq!(loaded.awakened_ticks, 320);
+            assert_eq!(loaded.selection_mode, EntitySelectionMode::FriendlyMobs);
+        });
+    }
+
+    #[test]
+    fn extract_potion_effects_reads_named_and_custom_effects() {
+        let mut contents = Compound::new();
+        contents.insert("potion".into(), Tag::String("minecraft:strong_strength".into()));
+        let mut custom = Compound::new();
+        custom.insert("id".into(), Tag::String("minecraft:haste".into()));
+        custom.insert("amplifier".into(), Tag::Int(2));
+        contents.insert("custom_effects".into(), Tag::List(vec![Tag::Compound(custom)]));
+
+        let effs = game::extract_potion_effects_from_nbt(&contents);
+        assert_eq!(
+            effs,
+            vec![
+                ("minecraft:strength".to_string(), 1),
+                ("minecraft:haste".to_string(), 2),
+            ]
+        );
+    }
+
+    #[test]
+    fn all_commands_use_typed_placeholders() {
+        assert!(!COMMANDS.is_empty());
+        for cmd in COMMANDS {
+            assert!(!cmd.starts_with('/'), "leading slash in command: {cmd}");
+            let mut rest = *cmd;
+            while let Some(open) = rest.find('<') {
+                let after = &rest[open + 1..];
+                let close = after.find('>').expect("unclosed placeholder");
+                let inner = &after[..close];
+                assert!(
+                    inner.contains(':'),
+                    "untyped placeholder <{inner}> in command: {cmd}"
+                );
+                rest = &after[close + 1..];
+            }
+        }
     }
 }

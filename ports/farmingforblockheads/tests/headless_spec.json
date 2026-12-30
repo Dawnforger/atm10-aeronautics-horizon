@@ -30,16 +30,150 @@
     },
     {
       "action": "command",
+      "cmd": "ffb market flowers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(12)"
+    },
+    {
+      "action": "command",
+      "cmd": "ffb search sapling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "oak_sapling"
+    },
+    {
+      "action": "command",
+      "cmd": "ffb search minecraft:wheat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "wheat_seeds"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s minecraft:emerald 4"
+    },
+    {
+      "action": "command",
+      "cmd": "ffb buy minecraft:oak_sapling 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bought 2x minecraft:oak_sapling for 2x minecraft:emerald"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:oak_sapling",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "ffb optional"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Optional market presets now: true"
+    },
+    {
+      "action": "command",
+      "cmd": "ffb optional"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Optional market presets now: false"
+    },
+    {
+      "action": "command",
       "cmd": "give @s farmingforblockheads:green_fertilizer 4"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 farmingforblockheads:market"
+      "cmd": "give @s farmingforblockheads:red_fertilizer 4"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s farmingforblockheads:yellow_fertilizer 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 farmingforblockheads:market"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 farmingforblockheads:chicken_nest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 farmingforblockheads:feeding_trough"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 farmingforblockheads:fertilized_farmland_rich"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 farmingforblockheads:fertilized_farmland_healthy"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 farmingforblockheads:fertilized_farmland_stable"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 farmingforblockheads:fertilized_farmland_rich_stable"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 farmingforblockheads:fertilized_farmland_healthy_stable"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "farmingforblockheads:market",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "farmingforblockheads:chicken_nest",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "farmingforblockheads:feeding_trough",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:dirt",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*farmingforblockheads",
     "panicked at.*farmingforblockheads",
-    "Part is attached twice"
+    "Part is attached twice",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for farmingforblockheads:",
+    "missing block model.*farmingforblockheads",
+    "template_farmland"
   ]
 }

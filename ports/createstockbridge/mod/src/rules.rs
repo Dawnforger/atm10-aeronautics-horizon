@@ -12,12 +12,21 @@ use std::collections::BTreeMap;
 
 /// Mod identifier used in Horizon namespaces.
 pub const MOD_ID: &str = "createstockbridge";
+/// Optional cross-mod dependency id for Applied Energistics 2.
+pub const AE2_MOD_ID: &str = "ae2";
+/// Optional cross-mod dependency id for Create.
+pub const CREATE_MOD_ID: &str = "create";
 /// Block id for the AE Stock Bridge.
 pub const AE_BRIDGE_BLOCK: &str = "createstockbridge:ae_bridge";
 /// Block entity type id for the AE Stock Bridge.
 pub const AE_BRIDGE_BE: &str = "createstockbridge:ae_bridge";
 /// Item id for virtual AE request patterns.
 pub const REQUEST_PATTERN_ITEM: &str = "createstockbridge:request_pattern";
+/// Data-pack overlay key for the conditional `ae_bridge` shaped recipe.
+pub const AE_BRIDGE_RECIPE_KEY: &str = "recipe/createstockbridge:ae_bridge";
+/// Data-pack overlay key for the conditional `ae_bridge` unlock advancement.
+pub const AE_BRIDGE_ADVANCEMENT_KEY: &str =
+    "advancement/createstockbridge:recipes/misc/ae_bridge";
 
 /// Default AE2 storage/pattern priority (`AbstractAEStockBridgeBlockEntity`: `bipush 100`).
 pub const DEFAULT_PRIORITY: i32 = 100;
@@ -538,6 +547,36 @@ impl BridgeNetwork {
         self.bridges.remove(pos)
     }
 
+    /// Removes a bridge by coordinate matching `freq_id`, or removes the unique entry at `pos`.
+    /// Used by lifecycle callbacks (`pre_remove_side_effects`, `on_chunk_unloaded`) that do not
+    /// receive a dimension key. Returns how many entries were removed.
+    pub fn remove_at_pos_matching(&mut self, pos: [i32; 3], freq_id: u128) -> usize {
+        let exact: Vec<BridgePos> = self
+            .bridges
+            .iter()
+            .filter(|(k, v)| k.pos == pos && v.freq_id == freq_id)
+            .map(|(k, _)| k.clone())
+            .collect();
+        if !exact.is_empty() {
+            let n = exact.len();
+            for k in exact {
+                self.bridges.remove(&k);
+            }
+            return n;
+        }
+        let at_pos: Vec<BridgePos> = self
+            .bridges
+            .keys()
+            .filter(|k| k.pos == pos)
+            .cloned()
+            .collect();
+        if at_pos.len() == 1 {
+            self.bridges.remove(&at_pos[0]);
+            return 1;
+        }
+        0
+    }
+
     /// Looks up a bridge state immutably.
     pub fn get(&self, pos: &BridgePos) -> Option<&BridgeState> {
         self.bridges.get(pos)
@@ -633,4 +672,93 @@ impl BridgeNetwork {
         }
         fulfilled
     }
+}
+
+/// Horizon 26.4.1 JSON for `data/createstockbridge/recipe/ae_bridge.json` (flattened keys).
+/// Matches upstream `SBRecipes` shaped recipe: `bsb` / `eIe` / `iti`.
+pub fn ae_bridge_recipe_json() -> String {
+    r##"{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "create",
+  "key": {
+    "I": "ae2:interface",
+    "b": "#c:plates/brass",
+    "e": "ae2:engineering_processor",
+    "i": "#c:plates/iron",
+    "s": "create:stock_link",
+    "t": "create:stock_ticker"
+  },
+  "pattern": [
+    "bsb",
+    "eIe",
+    "iti"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createstockbridge:ae_bridge"
+  }
+}
+"##
+    .to_owned()
+}
+
+/// Horizon 26.4.1 JSON for `data/createstockbridge/advancement/recipes/misc/ae_bridge.json`.
+pub fn ae_bridge_advancement_json() -> String {
+    r#"{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "createstockbridge:ae_bridge"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "stuff": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:stock_link",
+              "ae2:interface"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "stuff"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "createstockbridge:ae_bridge"
+    ]
+  }
+}
+"#
+    .to_owned()
+}
+
+/// Builds conditional data-pack overlays for `Hooks::data_pack_files`.
+/// Emits the cross-mod `ae_bridge` recipe and advancement ONLY when both `ae2` and `create`
+/// are loaded so standalone Horizon launches have zero invalid data file errors.
+pub fn conditional_data_pack_files(ae2_loaded: bool, create_loaded: bool) -> Vec<(String, Vec<u8>)> {
+    if !(ae2_loaded && create_loaded) {
+        return Vec::new();
+    }
+    vec![
+        (
+            AE_BRIDGE_RECIPE_KEY.to_owned(),
+            ae_bridge_recipe_json().into_bytes(),
+        ),
+        (
+            AE_BRIDGE_ADVANCEMENT_KEY.to_owned(),
+            ae_bridge_advancement_json().into_bytes(),
+        ),
+    ]
 }

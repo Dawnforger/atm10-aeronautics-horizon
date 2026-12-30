@@ -1,0 +1,30 @@
+{
+  "port_id": "itemcollectors",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-287ecfa44bf8/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "itemcollectors:advanced_collector",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "itemcollectors:basic_collector",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/itemcollectors_blocks.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

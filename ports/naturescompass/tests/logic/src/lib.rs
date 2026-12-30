@@ -386,6 +386,37 @@ mod tests {
         assert!(!cfg.fix_biome_names);
         assert_eq!(cfg.overlay_line_offset, 50);
         assert_eq!(cfg.overlay_side, OverlaySide::Right);
+
+        // Upstream defineInRange(0, 0, 10000) upper bound for compassDurability.
+        cfg.apply_toml("[General]\ncompassDurability = 99999\n");
+        assert_eq!(cfg.compass_durability, 10_000);
+    }
+
+    #[test]
+    fn should_draw_overlay_respects_hud_f3_chat_and_other_screens() {
+        let mut cfg = CompassConfig::default();
+        assert!(should_draw_overlay(&cfg, true, false, None));
+        assert!(!should_draw_overlay(&cfg, false, false, None));
+        assert!(!should_draw_overlay(&cfg, true, true, None));
+        assert!(should_draw_overlay(&cfg, true, false, Some("chat")));
+        assert!(!should_draw_overlay(&cfg, true, false, Some("inventory")));
+        assert!(!should_draw_overlay(&cfg, true, false, Some("pause")));
+
+        cfg.display_with_chat_open = false;
+        assert!(!should_draw_overlay(&cfg, true, false, Some("chat")));
+
+        cfg.display_with_f3 = true;
+        assert!(should_draw_overlay(&cfg, true, true, None));
+        assert!(!should_draw_overlay(&cfg, false, true, None));
+    }
+
+    #[test]
+    fn inactive_tooltip_references_registered_command() {
+        let cfg = CompassConfig::default();
+        let data = CompassData::default();
+        let lines = tooltip_lines(&data, &cfg);
+        assert!(lines.iter().any(|l| l.contains("/naturescompass search")));
+        assert!(!lines.iter().any(|l| l.contains("/nc ")));
     }
 
     #[test]

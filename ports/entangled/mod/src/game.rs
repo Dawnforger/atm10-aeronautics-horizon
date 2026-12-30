@@ -276,20 +276,45 @@ pub fn set_visual_state(
         .unwrap_or(false)
 }
 
-/// Read the block entity's `BindingState` at `pos` in `level`.
+/// Read the block entity's `BindingState` at `pos` in `level`, only if the block is `entangled:block`.
 pub fn read_binding_at(host: &dyn ServerHost, level: LevelRef, pos: [i32; 3]) -> Option<BindingState> {
+    if !is_entangled_block_at(host, level, pos) {
+        return None;
+    }
     let entity = host.block_entity(level, pos)?;
     let data = entity.data(host)?;
     Some(read_binding(&data))
 }
 
-/// Write `state` to the block entity at `pos` in `level`, updating the block's visual state if needed.
+/// Notify neighbors of `pos` that redstone and/or comparator output changed without changing blockstate.
+pub fn notify_neighbors(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    update_redstone: bool,
+    update_analog: bool,
+) {
+    let Some(state) = level.block_state(host, pos) else {
+        return;
+    };
+    if update_analog {
+        let _ = level.update_neighbors(host, pos, state, NeighbourUpdate::OutputSignal);
+    }
+    if update_redstone {
+        let _ = level.update_neighbors(host, pos, state, NeighbourUpdate::Neighbours);
+    }
+}
+
+/// Write `state` to the block entity at `pos` in `level`, updating visual state and/or neighbors.
 pub fn write_binding_at(
     host: &mut dyn ServerHost,
     level: LevelRef,
     pos: [i32; 3],
     state: &BindingState,
 ) -> bool {
+    if !is_entangled_block_at(host, level, pos) {
+        return false;
+    }
     let Some(entity) = host.block_entity(level, pos) else {
         return false;
     };
@@ -299,6 +324,8 @@ pub fn write_binding_at(
     let current_val = level.block_property(host, pos, "state");
     if current_val.as_deref() != Some(desired.as_str()) {
         set_visual_state(host, level, pos, desired);
+    } else {
+        notify_neighbors(host, level, pos, true, true);
     }
     host.block_entity_sync(pos);
     true
@@ -316,7 +343,7 @@ pub fn check_target_valid(
     rules::is_valid_target(config.use_whitelist, in_tag)
 }
 
-/// Compute comparator analog output for a target block via its `ITEMS`, `FLUIDS`, or `ENERGY_LONG` capabilities.
+/// Compute comparator analog output for a target block via `ITEMS`, `FLUIDS`, `ENERGY_LONG`, or `ENERGY`.
 pub fn compute_target_analog(
     host: &mut dyn ServerHost,
     target_level: LevelRef,
@@ -354,6 +381,12 @@ pub fn compute_target_analog(
     }
     if let Some(energy) = target_level.capability(host, &ENERGY_LONG, target_pos, None) {
         return rules::ratio_comparator_signal(energy.amount(host), energy.capacity(host));
+    }
+    if let Some(energy) = target_level.capability(host, &ENERGY, target_pos, None) {
+        return rules::ratio_comparator_signal(
+            u64::from(energy.amount(host)),
+            u64::from(energy.capacity(host)),
+        );
     }
     0
 }

@@ -2,39 +2,33 @@
 
 | # | Check | Type | Result |
 |---|---|---|---|
-| 1 | Pure-Rust rules tests (`tests/logic`) | Unit | PASS (13 passed, 0 failed) |
-| 2 | Horizon SDK `FakeHost` tests (`mod/`) | Integration | PASS (5 passed, 0 failed) |
-| 3 | Content build (`tools/build_content.py`) | Content | PASS (15 blocks, 95 items, 265 assets, 15 loot tables, 15 tags, 27 recipes kept / 182 foreign skipped, `UPSTREAM-LICENSE_megacells` kept) |
-| 4 | `cargo-horizon-mod build` + `check` | Package | PASS (`dist/megacells.hmod`, 216,782 bytes, SHA-256 `3d7da81339bc43c2bf65388a0b14dacc59f3d4cf67917e876cd7823e8d826b2c`, native `libmegacells.so`, portable) |
-| 5 | Headless `horizon-client --headless --control` smoke | Live | Pending wave-level `horizon-launcher native-build` (spec ready at `tests/headless_spec.json`) |
+| 1 | Pure-Rust rules tests (`tests/logic`) | Unit | PASS (18 passed, 0 failed) |
+| 2 | Horizon SDK `FakeHost` tests (`mod/`) | Integration | PASS (8 passed, 0 failed) |
+| 3 | Content build (`tools/build_content.py`) | Content | PASS (15 blocks, 95 standalone items, 110 item forms, 265 assets, 71 atlas textures, 15 loot tables, 15 tags, 27 active recipes / 101 gated via `data_pack_files` / 81 custom-serializer skipped, `LICENSE` + `NOTICE` bundled) |
+| 4 | Texture audit (`scaffold/texture_audit.py megacells`) | Assets | PASS (`tex=100% ok=True blk=15/15 itm=110/110 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0`) |
+| 5 | `cargo-horizon-mod build` + `check` | Package | PASS (`dist/megacells.hmod`, 225,492 bytes, SHA-256 `2e935daa94c9005749719eca02df35d4431bb7f38231753c17b0b203d2452204`, native `libmegacells.so`, portable) |
+| 6 | Headless `horizon-client --headless --control` smoke | Live | Pending `@verifier` `wave_verify.py` (spec ready at `tests/headless_spec.json`, open-air `y=100`, `loot give @p mine`, 9 block placements, 6 commands) |
 
-## Pure-Rust Rules Coverage (`tests/logic/src/lib.rs`)
-- `mod_id_validation`
-- `storage_tiers_match_megaitems_bytecode` (1M–256M indices 6..=10, KB, bytes, bytes/type, idle drain, portable slots)
-- `tier_parsing_from_item_and_block_ids`
-- `energy_cell_exact_limits_and_fullness` (`12,800,000 AE`, `3,200 AE/t`, `25,600,000 FE`, `6,400 FE/t`, fullness 0..=4)
-- `crafting_unit_specs_and_threads` (4 co-processing threads/accelerator, 1M..256M crafting storage bytes)
-- `compression_registry_and_overrides` (vanilla chains + exact `compression_overrides.json` overrides + `#c:seeds -> NONE`)
-- `compression_decompose_and_trace_units`
-- `bulk_cell_insert_extract_filter_and_codec` (`u128` arithmetic beyond `u64::MAX`, filter compatibility, encode/decode round-trip)
-- `radioactive_cell_config_gating_and_capacity` (`256,000 mB`, `spentNuclearWasteAllowed = false` default)
-- `standard_cell_byte_and_type_accounting` (63 types, `bytes_per_type + ceil(count / 8)`, overflow refusal, codec round-trip)
-- `push_direction_cycles_all_seven_states`
-- `lava_transforms_and_commands`
-- `formatting_helper`
-
-## Horizon SDK `FakeHost` Coverage (`mod/src/lib.rs`)
-- `registers_all_blocks_and_parts_on_fake_host`
-- `commands_report_real_specs` (`/megacells info`, `energy`, `cells`, `compress`, unknown command passthrough)
-- `bulk_and_standard_cell_nbt_round_trip` (real `megacells:bulk_item_cell` & `megacells:item_storage_cell_1m` `ItemStack` `minecraft:custom_data` round-trip)
-- `energy_buffer_and_push_direction_rules`
-- `container_layout_has_18_slots_all_faces`
+## Audit Fixes Applied (Wave 3)
+1. **Diamond & emerald compression chain bug (`mod/src/rules.rs`):** Fixed `diamond_block -> diamond_block` and `emerald_block -> emerald_block` typos to `minecraft:diamond -> minecraft:diamond_block` (9x) and `minecraft:emerald -> minecraft:emerald_block` (9x).
+2. **Horizon 26.4.1 loot table schema (`tools/build_content.py`):** Converted all 15 block loot tables from 1.21.1 `rolls: 1.0` / `bonus_rolls: 0.0` / `conditions: [{"condition": ...}]` to integer `rolls: 1` and `condition: {"type": "minecraft:survives_explosion"}`.
+3. **Block atlas registration (`assets/minecraft/atlases/blocks.json`):** Generated atlas registering all 71 unique referenced `megacells:*` textures including all 5 `megacells:part/*` textures (`cell_dock`, `decompression_module`, `mega_emc_interface`, `mega_interface`, `mega_pattern_provider`).
+4. **Upstream LGPLv3.0 attribution inside `.hmod`:** Copied `UPSTREAM-LICENSE_megacells` -> `mod/LICENSE` and `NOTICE` -> `mod/NOTICE` so both are packaged inside `dist/megacells.hmod`.
+5. **Conditional cross-mod recipes (`mod/src/optional_data.rs` + `Hooks::data_pack_files`):** Normalized 101 cross-mod vanilla crafting recipes (`minecraft:crafting_shaped` / `minecraft:crafting_shapeless`) to Horizon 26.4.1 flat string ingredients and gated them on `host.mods()` so standalone Horizon loads 0 invalid data file errors.
+6. **Fluid cells, addon cells, and EMC Interface interactions (`mod/src/lib.rs`, `game.rs`, `rules.rs`):**
+   - Wired `FLUID_STORAGE_CELLS` (5) and `PORTABLE_FLUID_CELLS` (5) to `StandardCellPart` with exact `18`-type fluid accounting (`StandardCell::new_fluid`).
+   - Wired `ADDON_INFO_CELLS` (45 chemical/experience/mana/soul/source cells & portables) to `InfoItemPart` with honest tier/byte/idle-drain/required-addon messages.
+   - Wired `EmcInterfacePart` to `megacells:mega_emc_interface`.
+   - Aligned `mod/Cargo.toml` version to `0.2.0-alpha.1` matching `horizon-mod.toml` and `rules::MOD_VERSION`.
+7. **Bytecode verification (`javap`):** Verified `MEGABlocks` hardness/resistance/tool/map_color/sound, `MEGAConfig.spentNuclearWasteAllowed = false`, `MEGACraftingUnitType` (`4` threads, `1048576 * storageMb`), and `stacksTo(1)` on `BulkCellItem`, `RadioactiveCellItem`, and `PortableCellWorkbenchItem`.
 
 ## Artifact Audit
-- Total `.hmod` entries: 566
-- Foreign `data/` namespaces: none (`megacells`, `c`, `minecraft` only; `namespaces = []` in `horizon-mod.toml`)
-- Foreign `assets/` namespaces: none (`megacells` only)
-- Residual `neoforge:conditions` / `block_state_property` / `ae2:` refs in JSON: 0
+- Total `.hmod` entries: 570
+- License files inside `.hmod`: `LICENSE` (LGPLv3.0), `NOTICE`
+- Atlases inside `.hmod`: `assets/minecraft/atlases/blocks.json` (71 sources, incl. 5 `megacells:part/*`)
+- Data namespaces: `c`, `megacells`, `minecraft` (`namespaces = []` in `horizon-mod.toml`)
+- Asset namespaces: `megacells`, `minecraft`
+- Residual `neoforge:conditions` / `block_state_property` / `ae2:` / non-int `rolls` in active JSON: 0
 - `features = ["testing"]` strictly in `[dev-dependencies]`
-- All `data/megacells/horizon/block/*.json` use `"sounds": "minecraft:iron_block"`
+- All 15 `data/megacells/horizon/block/*.json` use `"sounds": "minecraft:iron_block"`
 - Command placeholders use typed `<item:id>`, `<step:integer>`, `<amount:integer>`

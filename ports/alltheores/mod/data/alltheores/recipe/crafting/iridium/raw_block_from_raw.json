@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:raw_materials/iridium"
-    }
+    "a": "#c:raw_materials/iridium"
   },
   "result": {
     "id": "alltheores:raw_iridium_block",

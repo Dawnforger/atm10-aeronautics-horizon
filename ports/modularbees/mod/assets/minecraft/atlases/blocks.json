@@ -1,0 +1,148 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/bee_extractor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_alveary"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_core_face"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_dragon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_export"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_feeder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_overclocker"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_stacker"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/beehive_treater"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_core_face"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_export"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_gearbox"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_heater"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_import"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_overclocker"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/centrifuge_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/dragon_breath_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/dragon_breath_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/dragon_breath_under"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/machine_end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/machine_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/me_beehive_export"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/me_centrifuge_export"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/me_centrifuge_import"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:block/scented_plank"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/electrode_copper"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/electrode_gold"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/electrode_iron"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/electrode_netherite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/ender_treat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/honey_jelly"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/royal_treat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "modularbees:item/soul_treat"
+    }
+  ]
+}

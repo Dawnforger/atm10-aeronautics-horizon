@@ -10,6 +10,14 @@
     },
     {
       "action": "command",
+      "cmd": "fill 0 99 0 7 99 0 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 7 100 0 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "give @s rechiseled:chisel 1"
     },
     {
@@ -19,30 +27,127 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 rechiseled:oak_planks_bricks"
+      "cmd": "setblock 0 100 0 rechiseled:oak_planks_bricks"
     },
     {
       "action": "assert_block",
-      "pos": [0, 70, 0],
+      "pos": [0, 100, 0],
       "contains": "rechiseled:oak_planks_bricks"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 70 0 rechiseled:oak_planks_bricks_slab[type=double]"
+      "cmd": "setblock 1 100 0 rechiseled:oak_planks_bricks_connecting"
     },
     {
       "action": "assert_block",
-      "pos": [1, 70, 0],
+      "pos": [1, 100, 0],
+      "contains": "rechiseled:oak_planks_bricks_connecting"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 rechiseled:oak_planks_bricks_slab[type=bottom]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
       "contains": "rechiseled:oak_planks_bricks_slab"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 70 0 rechiseled:glowstone_tiles"
+      "cmd": "setblock 3 100 0 rechiseled:oak_planks_bricks_slab[type=double]"
     },
     {
       "action": "assert_block",
-      "pos": [2, 70, 0],
+      "pos": [3, 100, 0],
+      "contains": "type=double"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 rechiseled:oak_planks_bricks_stairs[facing=north,half=bottom]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "contains": "rechiseled:oak_planks_bricks_stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 rechiseled:bone_block_connecting_connecting"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "contains": "rechiseled:bone_block_connecting_connecting"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 rechiseled:diamond_block_connecting_connecting"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "contains": "rechiseled:diamond_block_connecting_connecting"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 rechiseled:glowstone_tiles"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
       "contains": "rechiseled:glowstone_tiles"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "rechiseled:oak_planks_bricks",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "rechiseled:oak_planks_bricks_slab",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 3 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "rechiseled:oak_planks_bricks_slab",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "rechiseled:oak_planks_bricks_stairs",
+      "min": 1
     },
     {
       "action": "command",
@@ -59,6 +164,26 @@
     {
       "action": "assert_message",
       "contains": "oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "item replace entity @s weapon.mainhand with rechiseled:chisel 1"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled select stone_tiles"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Selected Stone Tiles."
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled select rechiseled:oak_planks_bricks_connecting"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Oak Planks Bricks (Connecting)"
     },
     {
       "action": "command",
@@ -80,12 +205,25 @@
     {
       "action": "assert_message",
       "contains": "Cycled to"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled convert oak_planks_bricks"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "rechiseled:oak_planks_bricks",
+      "min": 8
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*rechiseled",
     "panicked at.*rechiseled",
     "Part is attached twice",
-    "unknown sound"
+    "unknown sound",
+    "recipes: invalid ingredient.*rechiseled",
+    "rechiseled.*invalid data file",
+    "invalid data file.*rechiseled",
+    "using the missing texture for rechiseled:"
   ]
 }

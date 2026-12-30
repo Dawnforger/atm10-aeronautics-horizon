@@ -30,7 +30,15 @@
     },
     {
       "action": "command",
-      "cmd": "give @s extrastorage:iron_crafter 1"
+      "cmd": "extrastorage upgrade extrastorage:disk_256k extrastorage:storagepart_1024k"
+    },
+    {
+      "action": "assert_message",
+      "contains": "extrastorage:disk_1024k"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 6 102 2 minecraft:air"
     },
     {
       "action": "command",
@@ -46,6 +54,62 @@
     },
     {
       "action": "command",
+      "cmd": "setblock 3 100 0 extrastorage:advanced_exporter[direction=east]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 extrastorage:netherite_crafter[active=false,direction=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 extrastorage:block_1048576b_fluid"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Iron Autocrafter]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [256k Storage Block]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Advanced Importer]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [Advanced Exporter]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 5 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [1048576b Fluid Storage Block]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s extrastorage:iron_crafter 1"
+    },
+    {
+      "action": "command",
       "cmd": "give @s extrastorage:disk_16384k 1"
     },
     {
@@ -56,6 +120,7 @@
   "forbidden_log_patterns": [
     "failed to load mod.*extrastorage",
     "panicked at.*extrastorage",
-    "both use the namespace"
+    "both use the namespace",
+    "invalid data file.*extrastorage"
   ]
 }

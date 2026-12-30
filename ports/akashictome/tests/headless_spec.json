@@ -27,11 +27,53 @@
     {
       "action": "assert_message",
       "contains": "no stored books"
+    },
+    {
+      "action": "command",
+      "cmd": "akashictome attach minecraft:diamond_sword"
+    },
+    {
+      "action": "assert_message",
+      "contains": "not a valid Akashic Tome target"
+    },
+    {
+      "action": "command",
+      "cmd": "akashictome attach nonexistent:codex"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown item 'nonexistent:codex'"
+    },
+    {
+      "action": "command",
+      "cmd": "akashictome morph occultism"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No stored book matching 'occultism'"
+    },
+    {
+      "action": "command",
+      "cmd": "akashictome unmorph"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Hold a morphed Akashic Tome to unmorph"
+    },
+    {
+      "action": "command",
+      "cmd": "akashictome extract"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Hold a morphed Akashic Tome to extract"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*akashictome",
     "panicked at.*akashictome",
-    "unregistered.*akashictome:attachment"
+    "unregistered.*akashictome:attachment",
+    "invalid data file.*akashictome",
+    "a native mod's command was left out.*akashictome"
   ]
 }

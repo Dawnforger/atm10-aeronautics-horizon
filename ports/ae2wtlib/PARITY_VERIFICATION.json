@@ -1,0 +1,17 @@
+{
+  "port_id": "ae2wtlib",
+  "verdict": "APPROVED",
+  "parity_pct": 66,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Requires upstream ae2 mod port for live MEStorage/IGrid insertion (PICKUP_ME), quantum network bridge lookup (Locatables.quantumNetworkBridges), ae2:wireless_crafting_terminal, and the 8 AE2-dependent recipes/7 advancements (now cleanly gated in optional_data.rs via Hooks::data_pack_files).",
+    "Curios optional slot API is not present in Horizon 0342a42; terminals operate from player hotbar, offhand, and main inventory.",
+    "Mixin bytecode hooks (AEItemsMixin, ServerPlayerGameModeMixin, ServerPlayerMixin, GuiMixin, MinecraftMixin) are not available; pick-block-from-ME, restock packet sync, and radial WUT selector HUD are replaced by /ae2wtlib commands and sneak+right-click interactions (AngleHelper math is ported in rules.rs).",
+    "AE2-backed menu screens (WCTScreen, WETScreen, WATScreen, MagnetScreen, TrashScreen, WirelessTerminalSettingsScreen) depend on AE2 menus/storage services and are not yet rendered.",
+    "Creative tab items are added to minecraft:tools_and_utilities via build_creative_mode_tab_contents rather than a custom tab."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT, NOTICE bundled). Verified dist/ae2wtlib.hmod (62,087 B, 53 entries, SHA-256 40e065415313b625c476c5b520a712625201216dc9a895deec06a74cd7af4619, 0 declared blocks, 5 items, texture_audit 100% ok=True arr=0, STATIC_OK #250 after #246 advancement schema fix). Live wave_verify.py passed 24/24 steps in 6.20s with 0 log_errors: gives, status, upgrade quantum, link 123456, filter pickup add/list minecraft:diamond, restock On, pick_block On, config range 24.0, config selector true, config show. Visual check n/a (0 declared blocks)."
+}

@@ -422,9 +422,10 @@ impl State {
                     push(replies, "Item has no sockets. Use /apoth socket add first.".into());
                     return;
                 };
+                let clamped = purity.max(def.min_purity);
                 let gem = GemData {
                     id: def.id.to_string(),
-                    purity: purity.max(def.min_purity),
+                    purity: clamped,
                 };
                 if !data.insert_gem(gem) {
                     push(
@@ -435,7 +436,14 @@ impl State {
                 }
                 game::write_affix_data(&mut held, &data);
                 let _ = game::set_hand_item(host, player, Hand::Main, Some(held));
-                push(replies, format!("Socketed {} ({}).", def.display_name, purity.display_name()));
+                push(
+                    replies,
+                    format!(
+                        "Socketed {} ({}).",
+                        def.display_name,
+                        clamped.display_name()
+                    ),
+                );
             }
             ApothCommand::SocketWithdraw => {
                 let Some(mut held) = game::hand_item(host, player, Hand::Main) else {
@@ -782,19 +790,24 @@ impl Hooks for Apotheosis {
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         for usage in [
             "apoth",
+            "apoth help",
             "apoth info",
             "apoth tier",
             "apoth tier <name:word>",
             "apoth rarity <r:word>",
             "apoth affix list",
             "apoth affix apply <id:string>",
+            "apoth affix apply <id:string> <level:number>",
             "apoth gem list",
             "apoth gem cut",
+            "apoth gem give <id:string>",
             "apoth gem give <id:string> <purity:word>",
             "apoth reforge",
             "apoth reforge <rarity:word>",
             "apoth salvage",
             "apoth socket add",
+            "apoth socket insert <id:string>",
+            "apoth socket insert <id:string> <purity:word>",
             "apoth socket withdraw",
             "apoth boss",
             "apoth boss <tier:word>",
@@ -814,6 +827,7 @@ impl Hooks for Apotheosis {
                 CommandArgumentValue::String(s) => parts.push(s.clone()),
                 CommandArgumentValue::Integer(n) => parts.push(n.to_string()),
                 CommandArgumentValue::Long(n) => parts.push(n.to_string()),
+                CommandArgumentValue::Number(n) => parts.push(n.to_string()),
                 CommandArgumentValue::Boolean(b) => parts.push(b.to_string()),
                 _ => {}
             }
@@ -969,5 +983,70 @@ mod tests {
         mod_impl.state.advance_tick();
         mod_impl.state.advance_tick();
         assert_eq!(*game::lock(&mod_impl.state.ticks), 2);
+    }
+
+    #[test]
+    fn register_commands_includes_all_subcommands() {
+        let mod_impl = Apotheosis::default();
+        let mut host = FakeHost::new();
+        let mut commands = Vec::new();
+        let mut ev = RegisterCommandsEvent {
+            commands: &mut commands,
+        };
+        mod_impl.register_commands(&mut host, &mut ev);
+        let usages: Vec<String> = commands.iter().map(|c| c.usage.clone()).collect();
+        for expected in [
+            "apoth",
+            "apoth help",
+            "apoth info",
+            "apoth tier <name:word>",
+            "apoth affix list",
+            "apoth affix apply <id:string>",
+            "apoth affix apply <id:string> <level:number>",
+            "apoth gem list",
+            "apoth gem give <id:string>",
+            "apoth gem give <id:string> <purity:word>",
+            "apoth socket add",
+            "apoth socket insert <id:string>",
+            "apoth socket insert <id:string> <purity:word>",
+            "apoth socket withdraw",
+            "apoth boss <tier:word>",
+        ] {
+            assert!(
+                usages.iter().any(|u| u == expected),
+                "missing registered command usage: {expected}"
+            );
+        }
+    }
+
+    #[test]
+    fn player_command_help_affix_list_and_errors_on_fake_host() {
+        let mod_impl = Apotheosis::default();
+        let mut host = FakeHost::new();
+        let player = 2002u128;
+
+        for (cmd, expected_substr) in [
+            ("apoth help", "Apotheosis commands:"),
+            ("apoth affix list", "Affixes ("),
+            ("apoth tier bogus", "Unknown world tier"),
+            ("apoth gem give core/ballast bogus", "Unknown purity"),
+        ] {
+            let mut replies = Vec::new();
+            let mut ev = PlayerCommandEvent {
+                player,
+                name: "Tester",
+                command: cmd,
+                replies: &mut replies,
+                cancelled: false,
+            };
+            let flow = mod_impl.player_command(&mut host, &mut ev);
+            assert!(matches!(flow, Flow::Cancel), "expected cancel for {cmd}");
+            assert!(!replies.is_empty(), "expected reply for {cmd}");
+            let joined = format!("{:?}", replies);
+            assert!(
+                joined.contains(expected_substr),
+                "reply for '{cmd}' missing '{expected_substr}': {joined}"
+            );
+        }
     }
 }

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    }
+    "#alltheores:ore_hammers",
+    "minecraft:gold_ingot"
   ],
   "result": {
     "id": "alltheores:gold_dust",

@@ -188,6 +188,22 @@ mod tests {
     }
 
     #[test]
+    fn placement_facing_rules_match_bytecode() {
+        for look in [Facing::North, Facing::East, Facing::South, Facing::West] {
+            assert_eq!(rules::window_placement_facing(look), look);
+            assert_eq!(rules::one_way_pane_placement_facing(look), look);
+            assert_eq!(rules::blinds_placement_facing(look), look.opposite());
+            assert_eq!(rules::curtain_rod_placement_facing(look), look.opposite());
+            assert_eq!(rules::gothic_placement_facing(look), look.opposite());
+            assert_eq!(rules::shutter_placement_facing(look), look.clockwise());
+            assert_eq!(rules::curtain_placement_facing(look), look.clockwise());
+            assert_eq!(rules::parapet_placement_facing(look), look.clockwise());
+            assert_eq!(rules::arrow_slit_placement_facing(look), look.counter_clockwise());
+            assert_eq!(rules::one_way_glass_placement_facing(look), look.counter_clockwise());
+        }
+    }
+
+    #[test]
     fn blinds_shutter_curtain_parapet_rules() {
         assert_eq!(BlindsState::Closed.cycle(), BlindsState::Open);
         assert_eq!(BlindsState::Open.cycle(), BlindsState::Raised);
@@ -199,22 +215,15 @@ mod tests {
         assert_eq!(GaragePart::compute(true), GaragePart::Bottom);
         assert_eq!(GaragePart::compute(false), GaragePart::Top);
 
-        assert_eq!(
-            ShutterHinge::compute(Facing::North, 0.2, 0.5, true, false),
-            ShutterHinge::Left
-        );
-        assert_eq!(
-            ShutterHinge::compute(Facing::North, 0.2, 0.5, false, true),
-            ShutterHinge::Right
-        );
-        assert_eq!(
-            ShutterHinge::compute(Facing::North, 0.8, 0.5, false, false),
-            ShutterHinge::Right
-        );
-        assert_eq!(
-            ShutterHinge::compute(Facing::North, 0.2, 0.5, false, false),
-            ShutterHinge::Left
-        );
+        // Shutter.getHinge() checks player look direction + click (dx, dz) only
+        assert_eq!(ShutterHinge::compute(Facing::North, 0.8, 0.5), ShutterHinge::Right);
+        assert_eq!(ShutterHinge::compute(Facing::North, 0.2, 0.5), ShutterHinge::Left);
+        assert_eq!(ShutterHinge::compute(Facing::South, 0.2, 0.5), ShutterHinge::Right);
+        assert_eq!(ShutterHinge::compute(Facing::South, 0.8, 0.5), ShutterHinge::Left);
+        assert_eq!(ShutterHinge::compute(Facing::East, 0.5, 0.8), ShutterHinge::Right);
+        assert_eq!(ShutterHinge::compute(Facing::East, 0.5, 0.2), ShutterHinge::Left);
+        assert_eq!(ShutterHinge::compute(Facing::West, 0.5, 0.2), ShutterHinge::Right);
+        assert_eq!(ShutterHinge::compute(Facing::West, 0.5, 0.8), ShutterHinge::Left);
 
         // Curtain cycles forward standing, backward crouching, wrapping mod 13
         assert_eq!(TiedEnum::None.cycle(false), TiedEnum::Left);
@@ -222,6 +231,7 @@ mod tests {
         assert_eq!(TiedEnum::BaseHalfWave.cycle(false), TiedEnum::None);
         let mut c = TiedEnum::None;
         for _ in 0..13 {
+            assert_eq!(c.cycle(false).cycle(true), c);
             c = c.cycle(false);
         }
         assert_eq!(c, TiedEnum::None);
@@ -272,5 +282,34 @@ mod tests {
         assert_eq!(count_kind(BlockKind::StainedGlassPane), 16);
         assert_eq!(count_kind(BlockKind::WindowPane), 43);
         assert_eq!(count_kind(BlockKind::WindowBarred), 86);
+
+        // All IDs unique, namespaced with mcwwindows:, and valid
+        let mut seen = std::collections::BTreeSet::new();
+        for &(id, _, _) in catalog::BLOCKS {
+            assert!(id.starts_with("mcwwindows:"), "bad prefix: {id}");
+            assert!(rules::is_valid_id(id), "invalid block id: {id}");
+            assert!(seen.insert(id), "duplicate block id: {id}");
+        }
+        for &(id, _) in catalog::STANDALONE_ITEMS {
+            assert!(id.starts_with("mcwwindows:"), "bad prefix: {id}");
+            assert!(rules::is_valid_id(id), "invalid item id: {id}");
+            assert!(seen.insert(id), "duplicate item id: {id}");
+        }
+        assert_eq!(seen.len(), 315);
+
+        // Exhaustive ConnectedWindow 16-state bijection
+        let mut parts = std::collections::BTreeSet::new();
+        for up in [false, true] {
+            for down in [false, true] {
+                for left in [false, true] {
+                    for right in [false, true] {
+                        let st = ConnectionStatus::compute(Facing::North, up, down, false, right, false, left);
+                        assert_eq!(ConnectionStatus::parse(st.as_str()), Some(st));
+                        parts.insert(st.as_str());
+                    }
+                }
+            }
+        }
+        assert_eq!(parts.len(), 16);
     }
 }

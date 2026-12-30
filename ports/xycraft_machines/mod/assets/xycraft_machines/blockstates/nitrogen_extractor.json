@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "xycraft_machines:block/nitrogen_extractor"
+    }
+  }
+}

@@ -211,8 +211,9 @@ pub fn format_bridge_summary(pos: [i32; 3], state: &BridgeState) -> String {
     };
     let total_stock: i64 = state.local_stock.values().copied().sum();
     let total_req: i64 = state.item_requests.values().copied().sum();
+    let patterns = state.available_patterns().len();
     format!(
-        "[AE Stock Bridge @ {},{},{}] addr={} prio={} freq={} redstone={} packager={} online={} stock={} req={}",
+        "[AE Stock Bridge @ {},{},{}] addr={} prio={} freq={} redstone={} packager={} online={} stock={} req={} patterns={}",
         pos[0],
         pos[1],
         pos[2],
@@ -224,5 +225,32 @@ pub fn format_bridge_summary(pos: [i32; 3], state: &BridgeState) -> String {
         if state.online { "yes" } else { "no" },
         total_stock,
         total_req,
+        patterns,
+    )
+}
+
+/// Format the virtual AE patterns exposed from the remote stock summary.
+pub fn format_patterns_list(pos: [i32; 3], state: &BridgeState) -> String {
+    let patterns = state.available_patterns();
+    if patterns.is_empty() {
+        return format!(
+            "[AE Stock Bridge @ {},{},{}] no remote patterns available.",
+            pos[0], pos[1], pos[2]
+        );
+    }
+    let entries: Vec<String> = patterns
+        .iter()
+        .map(|id| {
+            let cnt = state.remote_summary.get(id).copied().unwrap_or(0);
+            format!("{id} x{cnt}")
+        })
+        .collect();
+    format!(
+        "[AE Stock Bridge @ {},{},{}] patterns ({}): {}",
+        pos[0],
+        pos[1],
+        pos[2],
+        entries.len(),
+        entries.join(", ")
     )
 }

@@ -239,6 +239,8 @@ pub struct GridSpec {
     pub width: usize,
     pub height: usize,
     pub align: ButtonAlignment,
+    pub button_offset_x: i32,
+    pub button_offset_y: i32,
     pub hide_buttons: bool,
     pub phantom_items: bool,
     pub rotate_enabled: bool,
@@ -284,6 +286,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 3,
             height: 3,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -299,6 +303,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 2,
             height: 2,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: true,
             phantom_items: false,
             rotate_enabled: true,
@@ -314,6 +320,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 3,
             height: 3,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -329,6 +337,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 3,
             height: 3,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -344,6 +354,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 3,
             height: 3,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -359,6 +371,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 3,
             height: 3,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -374,6 +388,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 5,
             height: 5,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -389,6 +405,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 5,
             height: 5,
             align: ButtonAlignment::Right,
+            button_offset_x: 0,
+            button_offset_y: 36,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -404,6 +422,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 7,
             height: 7,
             align: ButtonAlignment::Right,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -419,6 +439,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 7,
             height: 7,
             align: ButtonAlignment::Right,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -434,6 +456,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 9,
             height: 9,
             align: ButtonAlignment::Right,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -449,6 +473,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 9,
             height: 9,
             align: ButtonAlignment::Right,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -464,6 +490,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 3,
             height: 3,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -479,6 +507,8 @@ pub fn builtin_grids() -> &'static [GridSpec] {
             width: 3,
             height: 3,
             align: ButtonAlignment::Left,
+            button_offset_x: 0,
+            button_offset_y: 0,
             hide_buttons: false,
             phantom_items: false,
             rotate_enabled: true,
@@ -515,12 +545,34 @@ pub fn compute_button_rects(
     align: ButtonAlignment,
     buttons: &[TweakType],
 ) -> Vec<(TweakType, [f32; 4])> {
+    compute_button_rects_with_offset(
+        panel,
+        grid_origin,
+        grid_width,
+        grid_height,
+        align,
+        [0.0, 0.0],
+        buttons,
+    )
+}
+
+/// Compute GUI-pixel button rectangles with an explicit `(offset_x, offset_y)`
+/// shift matching upstream `buttonOffsetX` / `buttonOffsetY` grid definitions.
+pub fn compute_button_rects_with_offset(
+    panel: [f32; 4],
+    grid_origin: [f32; 2],
+    grid_width: usize,
+    grid_height: usize,
+    align: ButtonAlignment,
+    offset: [f32; 2],
+    buttons: &[TweakType],
+) -> Vec<(TweakType, [f32; 4])> {
     if buttons.is_empty() {
         return Vec::new();
     }
     let pitch = 18.0_f32;
-    let gx = panel[0] + grid_origin[0];
-    let gy = panel[1] + grid_origin[1];
+    let gx = panel[0] + grid_origin[0] + offset[0];
+    let gy = panel[1] + grid_origin[1] + offset[1];
     let gw = grid_width as f32 * pitch;
     let gh = grid_height as f32 * pitch;
 
@@ -535,7 +587,6 @@ pub fn compute_button_rects(
         };
         out.push((tweak, [x, y, BUTTON_SIZE, BUTTON_SIZE]));
     }
-    let _ = (gw, gh);
     out
 }
 
@@ -756,6 +807,14 @@ pub fn balance_grid(grid: &[Option<SlotItem>]) -> Vec<Option<SlotItem>> {
 
     for (key, slots) in groups {
         let total = totals[&key];
+        let max_room: u64 = slots
+            .iter()
+            .filter_map(|&idx| out[idx].as_ref().map(|s| u64::from(s.max_stack)))
+            .sum();
+        if u64::from(total) > max_room {
+            // Defensive: never lose items or spin infinitely on over-stacked synthetic inputs.
+            continue;
+        }
         let count = slots.len() as u32;
         let avg = total / count;
         let mut rem = total % count;
@@ -766,7 +825,9 @@ pub fn balance_grid(grid: &[Option<SlotItem>]) -> Vec<Option<SlotItem>> {
             }
         }
         let mut cursor = 0usize;
-        while rem > 0 {
+        let max_steps = slots.len().saturating_mul(rem as usize + 1);
+        let mut steps = 0usize;
+        while rem > 0 && steps < max_steps {
             let idx = slots[cursor];
             if let Some(stack) = out[idx].as_mut()
                 && stack.count < stack.max_stack
@@ -778,6 +839,7 @@ pub fn balance_grid(grid: &[Option<SlotItem>]) -> Vec<Option<SlotItem>> {
             if cursor >= slots.len() {
                 cursor = 0;
             }
+            steps += 1;
         }
         // Clean up any zero-count entries (defensive; shouldn't occur for non-empty inputs).
         for &idx in &slots {
@@ -1224,13 +1286,26 @@ pub fn plan_spread_clicks(
 }
 
 /// Plan clicks to clear a crafting grid into player inventory (or drop if `force`).
+///
+/// When `phantom` is true, no menu clicks are emitted for real inventory transfers.
 pub fn plan_clear_clicks(
     grid_start: usize,
     grid: &[Option<SlotItem>],
     inv: &[Option<SlotItem>],
     force: bool,
 ) -> Vec<ClickOp> {
-    let plan = plan_clear_grid(grid, inv, force, false);
+    plan_clear_clicks_with_phantom(grid_start, grid, inv, force, false)
+}
+
+/// Plan clicks to clear a crafting grid, respecting `phantom` grid declarations.
+pub fn plan_clear_clicks_with_phantom(
+    grid_start: usize,
+    grid: &[Option<SlotItem>],
+    inv: &[Option<SlotItem>],
+    force: bool,
+    phantom: bool,
+) -> Vec<ClickOp> {
+    let plan = plan_clear_grid(grid, inv, force, phantom);
     let mut ops = Vec::with_capacity(plan.slots_to_quick_move.len() + plan.slots_to_throw.len());
     for idx in plan.slots_to_quick_move {
         ops.push(ClickOp::QuickMove(grid_start + idx));
@@ -1419,6 +1494,28 @@ pub struct CompressPlan {
     pub total_output_produced: u32,
 }
 
+/// Select the best matching compression/decompression rule for `item_id`
+/// given available count and grid dimensions. Prefers 3x3 over 2x2 when both fit.
+pub fn select_compress_rule<'a>(
+    item_id: &str,
+    available_count: u32,
+    rules: &'a [CompressionRule],
+    compress_type: CompressType,
+    grid_width: usize,
+    grid_height: usize,
+) -> Option<&'a CompressionRule> {
+    let want_decompress = compress_type.is_decompress();
+    rules
+        .iter()
+        .filter(|r| {
+            r.is_decompress == want_decompress
+                && r.input_item == item_id
+                && r.fits_grid(grid_width, grid_height)
+                && available_count >= r.input_count
+        })
+        .max_by_key(|r| r.input_count)
+}
+
 /// Find the best matching compression/decompression rule for `item_id` and compute
 /// how many times to craft it for `compress_type`.
 pub fn plan_compress(
@@ -1430,17 +1527,14 @@ pub fn plan_compress(
     grid_width: usize,
     grid_height: usize,
 ) -> Option<CompressPlan> {
-    let want_decompress = compress_type.is_decompress();
-    // Prefer 3x3 over 2x2 for compression when both exist and fit the grid.
-    let rule = rules
-        .iter()
-        .filter(|r| {
-            r.is_decompress == want_decompress
-                && r.input_item == item_id
-                && r.fits_grid(grid_width, grid_height)
-                && available_count >= r.input_count
-        })
-        .max_by_key(|r| r.input_count)?;
+    let rule = select_compress_rule(
+        item_id,
+        available_count,
+        rules,
+        compress_type,
+        grid_width,
+        grid_height,
+    )?;
 
     let max_by_input = available_count / rule.input_count;
     let crafts = match compress_type {
@@ -1460,6 +1554,74 @@ pub fn plan_compress(
         crafts,
         total_input_consumed: crafts * rule.input_count,
         total_output_produced: crafts * rule.output_count,
+    })
+}
+
+/// Infer square crafting matrix dimensions from input slot count (2x2, 3x3, 5x5, 7x7, 9x9).
+pub fn infer_matrix_dims(len: usize) -> (usize, usize) {
+    match len {
+        4 => (2, 2),
+        9 => (3, 3),
+        25 => (5, 5),
+        49 => (7, 7),
+        81 => (9, 9),
+        n => (n, 1),
+    }
+}
+
+/// Remap a recorded `LastCrafted` recipe layout into a target `grid_width x grid_height` grid.
+///
+/// Shifts occupied cells to the top-left origin so 2x2 recipes refill cleanly on
+/// 3x3 tables (with proper row stride) and 2x2-sized recipes crafted on 3x3 tables
+/// can also refill into 2x2 player inventory grids. Returns `None` if the occupied
+/// bounding box does not fit the target grid.
+pub fn remap_last_crafted_for_grid(
+    last: &LastCrafted,
+    grid_width: usize,
+    grid_height: usize,
+) -> Option<LastCrafted> {
+    if grid_width == 0 || grid_height == 0 || last.width == 0 || last.height == 0 {
+        return None;
+    }
+    let mut min_r = usize::MAX;
+    let mut max_r = 0usize;
+    let mut min_c = usize::MAX;
+    let mut max_c = 0usize;
+    let mut any = false;
+
+    for (idx, cell) in last.cells.iter().enumerate() {
+        if cell.is_none() {
+            continue;
+        }
+        let r = idx / last.width;
+        let c = idx % last.width;
+        min_r = min_r.min(r);
+        max_r = max_r.max(r);
+        min_c = min_c.min(c);
+        max_c = max_c.max(c);
+        any = true;
+    }
+    if !any {
+        return None;
+    }
+    let box_h = max_r - min_r + 1;
+    let box_w = max_c - min_c + 1;
+    if box_w > grid_width || box_h > grid_height {
+        return None;
+    }
+
+    let mut cells = vec![None; grid_width * grid_height];
+    for (idx, cell) in last.cells.iter().enumerate() {
+        let Some(item) = cell else { continue };
+        let r = idx / last.width - min_r;
+        let c = idx % last.width - min_c;
+        cells[r * grid_width + c] = Some(item.clone());
+    }
+    Some(LastCrafted {
+        recipe_id: last.recipe_id.clone(),
+        width: grid_width,
+        height: grid_height,
+        cells,
     })
 }
 

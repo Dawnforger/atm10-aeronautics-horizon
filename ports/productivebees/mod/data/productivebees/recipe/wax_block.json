@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "key": {
+    "W": "productivebees:wax"
+  },
+  "result": {
+    "id": "productivebees:wax_block"
+  }
+}

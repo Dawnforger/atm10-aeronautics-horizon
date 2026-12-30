@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/iridium"
-    }
+    "a": "#c:nuggets/iridium"
   },
   "result": {
     "id": "alltheores:iridium_ingot",

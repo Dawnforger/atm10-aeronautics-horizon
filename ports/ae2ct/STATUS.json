@@ -3,16 +3,17 @@
   "pkg_id": "ae2ct",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 76,
-  "tests_summary": "16/16 logic, 7/7 FakeHost, check.sh OK (portable, 34932 bytes, SHA-256 c4a3d273b64142314fd23dff0b1c5e380bb6ccecf9f3ad4704dacde44ec65296)",
+  "status": "approved",
+  "parity_pct": 78,
+  "tests_summary": "21/21 logic, 13/13 FakeHost/UI, 23/23 headless (7.07s, 0 log errors; loose/compact tree, unique tooltips, PNG export 644,573 B), texture_audit 100% (0 blocks, 0 ARR leaks), dist/ae2ct.hmod 37,881 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ae2ct.hmod",
   "gaps": [
     "mixin/AE2CraftingPlanSummary: requires Applied Energistics 2 CraftingPlanSummary to be ported to Horizon 0342a42 (Java Mixin bytecode is unsupported); port provides pure-Rust CraftingPlan/RecipeHelper wire model and standalone sample plan instead",
-    "mixin/Ae2CraftConfirmScreen: requires AE2 CraftConfirmScreen integration; port exposes /ae2ct open, /ae2ct settings, and /ae2ct server commands instead",
-    "api/xei (Base, EmiItem, JeiItem): clicking a node cannot open EMI/JEI recipe/usage screens because neither EMI nor JEI is present/exposed in Horizon 0342a42",
-    "In-game item/fluid icon rendering inside tree nodes uses clean-room procedural 2-char badges instead of AEKeyRendering sprites (no AE2 runtime present, and ARR asset policy forbids copying upstream icon.png)",
-    "Live headless test deferred until wave-level horizon-launcher native-build embeds native mod libae2ct.so"
+    "mixin/Ae2CraftConfirmScreen: requires AE2 CraftConfirmScreen integration; port exposes /ae2ct server commands and /ae2ctgui open + /ae2ctgui settings client commands (non-colliding root literal)",
+    "api/xei (Base, EmiItem, JeiItem): clicking a node selects it and reports recipe/usage intent, but cannot open EMI/JEI screens because neither EMI nor JEI is present in Horizon 0342a42",
+    "Item/fluid node icons use live DrawContext::item / DrawContext::fluid with fallback to clean-room 2-char badges for unknown/unregistered items; PNG diagram export uses 2-char badges because it runs headlessly without GPU sprites",
+    "check.sh step 4 standalone `cargo-horizon-mod check <file>` does not locate ~/.local/share/horizon/jars/e3972c2eadbb...jar (exact SHA-512 confirmed present and read by texture_audit.py)",
+    "Live headless test pending wave verifier re-run with updated dist/ae2ct.hmod and expanded 22-step tests/headless_spec.json"
   ]
 }

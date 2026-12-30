@@ -264,4 +264,82 @@ mod tests {
         assert_eq!(JOB_ITEMS.len(), 11);
         assert_eq!(COSMETIC_ITEMS.len(), 7);
     }
+
+    #[test]
+    fn tank_simulate_restriction_and_dual_mixer_edges() {
+        let mut t = FluidTank::new(1_000);
+        assert_eq!(t.fill("minecraft:water", 0, false), 0);
+        assert_eq!(t.fill("minecraft:water", 250, true), 250);
+        assert!(t.is_empty());
+        assert_eq!(t.fill("minecraft:water", 250, false), 250);
+        assert!(t.qualifies_as_potion_jar());
+        assert!(!t.accepts("minecraft:lava"));
+        assert_eq!(t.fill("minecraft:lava", 500, false), 0);
+        assert_eq!(t.drain(100, true).map(|s| s.amount), Some(100));
+        assert_eq!(t.amount(), 250);
+        assert!((t.fill_fraction() - 0.25).abs() < 1e-6);
+
+        let mut mixer = DualFluidTank::new();
+        assert_eq!(mixer.fill("minecraft:lava", 500, false), 0);
+        assert_eq!(mixer.fill("water", 1_000, false), 1_000);
+        assert_eq!(mixer.fill("milk", 1_000, false), 1_000);
+        assert!(mixer.can_craft(true, true));
+        assert!(mixer.consume_for_craft(true, true));
+        assert!(!mixer.has_water());
+        assert!(!mixer.has_milk());
+        assert!(!mixer.consume_for_craft(true, false));
+    }
+
+    #[test]
+    fn rates_optional_fluids_and_non_adjacent_condenser() {
+        let rates = FluidSourceRates::with_defaults();
+        assert_eq!(rates.ratio("create:chocolate"), Some(0.5));
+        assert_eq!(rates.ratio("create:honey"), Some(0.3));
+        assert_eq!(rates.ratio("pneumaticcraft:ethanol"), Some(1.6));
+        assert_eq!(rates.ratio("sauce:source_fluid"), Some(0.9));
+        assert_eq!(rates.ratio("starbunclemania:source_fluid"), Some(0.9));
+        assert_eq!(rates.ratio("minecraft:water"), None);
+
+        // Condenser cannot draw from sourcelink farther than Manhattan distance 6
+        let mut w = MachineWorld::new();
+        assert!(w.ensure([0, 100, 0], BLOCK_FLUID_JAR));
+        assert!(w.ensure([0, 101, 0], BLOCK_FLUID_SOURCELINK));
+        assert!(w.ensure([10, 101, 0], BLOCK_SOURCE_CONDENSER));
+        w.fill_at([0, 100, 0], "minecraft:lava", 2_000);
+        assert_eq!(
+            w.tick_machine([0, 101, 0], 20, false).as_deref(),
+            Some("generated 3200 source")
+        );
+        assert!(w.tick_machine([10, 101, 0], 40, false).is_none());
+        // Within range (Manhattan 6) works
+        assert!(w.ensure([6, 101, 0], BLOCK_SOURCE_CONDENSER));
+        assert_eq!(
+            w.tick_machine([6, 101, 0], 40, false).as_deref(),
+            Some("condensed 1000 mB (1000 source spent)")
+        );
+        assert!(w.tick_machine([99, 100, 99], 0, true).is_none());
+    }
+
+    #[test]
+    fn direction_and_filter_invalid_edges() {
+        assert_eq!(Direction::from_index(6), None);
+        assert_eq!(Direction::parse("diagonal"), None);
+        let mut f = FluidScrollFilter::new(FluidFilterMode::Allow);
+        assert!(!f.add("INVALID ID"));
+        for i in 0..MAX_FLUID_FILTERS {
+            assert!(f.add(&format!("minecraft:fluid_{i}")));
+        }
+        assert!(!f.add("minecraft:overflow"));
+        assert_eq!(f.fluids().len(), MAX_FLUID_FILTERS);
+        assert!(!f.remove("minecraft:missing"));
+    }
+
+    #[test]
+    fn all_nine_blocks_map_to_machine_state() {
+        for bid in ALL_BLOCKS {
+            let m = Machine::for_block(bid).unwrap_or_else(|| panic!("no machine for {bid}"));
+            assert!(!m.summary().is_empty());
+        }
+        assert!(Machine::for_block("minecraft:stone").is_none());
+    }
 }

@@ -1,0 +1,30 @@
+{
+  "port_id": "extrastorage",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-b2d12d270d4e/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "extrastorage:iron_crafter",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "extrastorage:netherite_crafter",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/extrastorage_crafters.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "ENE",
-    "NBN",
-    "ENE"
+    "CSC",
+    "SBS",
+    "CSC"
   ],
   "key": {
-    "E": "minecraft:end_crystal",
-    "N": "minecraft:nether_star",
+    "C": "minecraft:end_crystal",
+    "S": "minecraft:nether_star",
     "B": "sophisticatedbackpacks:upgrade_base"
   },
   "result": {

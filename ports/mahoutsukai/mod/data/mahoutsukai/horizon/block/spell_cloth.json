@@ -5,6 +5,7 @@
     "hardness": 0.2,
     "explosion_resistance": 0.2,
     "sounds": "minecraft:white_wool",
-    "requires_tool": false
+    "requires_tool": false,
+    "occludes": false
   }
 }

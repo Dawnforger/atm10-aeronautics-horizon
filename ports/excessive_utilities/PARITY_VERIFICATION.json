@@ -1,0 +1,19 @@
+{
+  "port_id": "excessive_utilities",
+  "verdict": "APPROVED",
+  "parity_pct": 55,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No PlayerAbilities.mayfly setter in Horizon 0342a42 mod API: Angel Ring tracks 64.0 GP draw and Chicken Wing / Flying Squid rings clamp velocity, but true creative-style Angel Ring flight is not wired.",
+    "No Curios/Trinkets accessory slot API and InventoryTickEvent has no player ref: rings/unstable ingot tick against the first server player rather than a per-player Curios slot.",
+    "FE energy / fluid transfer networks (Transfer Nodes/Pipes, Drums fluid I/O, Generator fuel burning, Crusher/Resonator/QED/Enchanter recipe GUIs, Ender/Quantum Quarry mining, Filing Cabinets, Bag of Holding) are not yet wired to Horizon container menus or capability providers.",
+    "Custom entities (MagicalBoomerangEntity, FlatTransferNodeEntity) and dimensions (The Depths, Last Millennium) are not yet ported.",
+    "Remaining ~340 colored/carved/decorative block variants, 719 recipes, and 738 advancements are not yet converted/emitted; all 125 declared blocks use clean-room self-drop loot tables (night-only moon_stone_ore, silk-touch cursed_earth, crop age-7 drops not yet modeled).",
+    "Redstone clock updates neighbors on pulse toggle without yet updating the visual powered blockstate property; red_coal furnace burn GP consumer registers under UUID 0 rather than furnace owner.",
+    "Upstream META-INF/neoforge.mods.toml declares license='LGPL-3.0-only'; port strictly enforces ARR_USE_JAR (0 upstream PNG/OGG/OBJ/MTL/asset bytes in .hmod, clean-room JSON overrides + [[jar]] SHA-512 layer)."
+  ],
+  "notes": "Verified clean after #776/#785 cube_top follow-up (#790): added clean-room cube_bottom_top overrides for creative_mill, machine_block, and wireless_fe_battery (cube_top=0, chain=0 across all 1,115 effective models). wave_verify.py passed (42/42 steps ok, 0 log_errors, 7.84s), texture_audit.py (100%, ok=True, 125/125 blocks, 206/206 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), NOTICE bundled (LGPL-3.0-only + ARR_USE_JAR), visual_block_check.py excessive_utilities_v2.png CLEAN (all 6 blocks incl. creative_mill, machine_block, wireless_fe_battery, compressed_cobblestone, dark_glass, reinforced_glass crisp; 0 texture_warnings, 0 X-ray holes). dist/excessive_utilities.hmod (328,346 B, sha256=28c948fcb57447d3654d61f9ca1e64069107f19f6792faa3afbafe59ce26fa63). Parity 55% reflects missing PlayerAbilities.mayfly, Curios, container GUIs/FE/fluid/quarry, custom entities/dims, ~340 variants, 719 recipes, 738 advancements."
+}

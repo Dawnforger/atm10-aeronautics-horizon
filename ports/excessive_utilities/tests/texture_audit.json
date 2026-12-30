@@ -1,0 +1,111 @@
+{
+  "port_id": "excessive_utilities",
+  "pkg_id": "excessive_utilities",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "excessive_utilities"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 610,
+  "blocks": {
+    "total": 125,
+    "blockstates_present": 125,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 206,
+    "item_defs_present": 206,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 14,
+    "samples": [
+      {
+        "path": "assets/excessive_utilities/models/block/stone_drum.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/netherite_spike.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/iron_spike.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/creative_spike.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/bedrockium_drum.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/iron_drum.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/wooden_spike.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/reinforced_large_drum.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/golden_spike.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/diamond_spike.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/creative_drum.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/excessive_utilities/models/block/copper_spike.json",
+        "loader": "neoforge:obj"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/excessive_utilities/lang/en_us.json",
+      "mod:assets/excessive_utilities/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

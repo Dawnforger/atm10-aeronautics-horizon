@@ -13,8 +13,8 @@ use std::sync::{Arc, Mutex, RwLock};
 use game::ParticleKeys;
 use mod_api::*;
 use rules::{
-    CommandAction, RainParticleState, RainStepOutcome, SnowParticleState, WeatherConfig,
-    Xorshift64,
+    CommandAction, RainParticleState, RainSoundTimer, RainStepOutcome, SnowParticleState,
+    WeatherConfig, Xorshift64,
 };
 
 /// Server command usages registered for live config control and inspection.
@@ -41,6 +41,7 @@ struct SharedState {
     config: RwLock<WeatherConfig>,
     keys: RwLock<Option<ParticleKeys>>,
     rng: Mutex<Xorshift64>,
+    sound_timer: Mutex<RainSoundTimer>,
     prev_camera: Mutex<Option<[f64; 3]>>,
     config_loaded: AtomicBool,
     is_fools: AtomicBool,
@@ -53,6 +54,7 @@ impl Default for SharedState {
             config: RwLock::new(WeatherConfig::default()),
             keys: RwLock::new(None),
             rng: Mutex::new(Xorshift64::new(0x51A7_1E42_C0DE_0001)),
+            sound_timer: Mutex::new(RainSoundTimer::default()),
             prev_camera: Mutex::new(None),
             config_loaded: AtomicBool::new(false),
             is_fools: AtomicBool::new(rules::is_april_fools(month, day)),
@@ -354,17 +356,20 @@ impl Hooks for SimpleWeather {
             .shared
             .prev_camera
             .lock()
-            .map(|mut prev| game::compute_camera_velocity(&mut prev, event.camera))
+            .map(|mut prev| game::resolve_player_velocity(host, &mut prev, event.camera))
             .unwrap_or([0.0, 0.0, 0.0]);
 
         if let Some(keys) = self.shared.keys.read().ok().and_then(|k| *k) {
-            if let Ok(mut rng) = self.shared.rng.lock() {
+            if let (Ok(mut rng), Ok(mut sound_timer)) =
+                (self.shared.rng.lock(), self.shared.sound_timer.lock())
+            {
                 let is_fools = self.shared.is_fools.load(Ordering::Relaxed);
                 let _ = game::spawn_weather_particles(
                     host,
                     &cfg,
                     keys,
                     &mut rng,
+                    &mut sound_timer,
                     event.dimension,
                     event.camera,
                     event.rain,
@@ -561,5 +566,128 @@ mod tests {
             game::compute_camera_velocity(&mut prev, [100.0, 64.0, 100.0]),
             [0.0, 0.0, 0.0]
         );
+    }
+
+    #[test]
+    fn resolve_velocity_prefers_local_player_and_falls_back_cleanly() {
+        let mut prev = Some([10.0, 64.0, 20.0]);
+        // Direct finite local player velocity wins over camera delta while still advancing prev.
+        let vel = game::resolve_velocity_from_opt(
+            Some([0.75, -0.1, 0.25]),
+            &mut prev,
+            [10.25, 64.0, 19.5],
+        );
+        assert_eq!(vel, [0.75, -0.1, 0.25]);
+        assert_eq!(prev, Some([10.25, 64.0, 19.5]));
+
+        // None or non-finite local player velocity falls back to camera delta.
+        let fallback = game::resolve_velocity_from_opt(None, &mut prev, [10.5, 64.0, 19.0]);
+        assert_eq!(fallback, [0.25, 0.0, -0.5]);
+
+        let nan_fallback = game::resolve_velocity_from_opt(
+            Some([f64::NAN, 0.0, 0.0]),
+            &mut prev,
+            [11.0, 64.0, 19.0],
+        );
+        assert_eq!(nan_fallback, [0.5, 0.0, 0.0]);
+    }
+
+    #[test]
+    fn register_commands_exposes_all_simpleweather_and_sw_usages() {
+        let mod_impl = SimpleWeather::default();
+        let mut host = FakeHost::new();
+        let mut commands = Vec::new();
+        let mut event = RegisterCommandsEvent {
+            commands: &mut commands,
+        };
+        mod_impl.register_commands(&mut host, &mut event);
+        assert_eq!(commands.len(), 16);
+        assert_eq!(commands[0].usage, "simpleweather");
+        assert!(commands.iter().any(|c| c.usage == "simpleweather set <key:word> <value:word>"));
+        assert!(commands.iter().any(|c| c.usage == "sw set <key:word> <value:word>"));
+    }
+
+    #[test]
+    fn weather_override_toggles_cancel_and_continue_flow() {
+        let mod_impl = SimpleWeather::default();
+        assert!(mod_impl.shared.config_snapshot().override_weather);
+        let toggled = mod_impl.execute_command_inner(None, CommandAction::Toggle);
+        assert!(toggled.contains("override_weather=false"));
+        assert!(!mod_impl.shared.config_snapshot().override_weather);
+        let _ = mod_impl.execute_command_inner(None, CommandAction::Reset);
+        assert!(mod_impl.shared.config_snapshot().override_weather);
+    }
+
+    #[test]
+    fn particle_groups_switch_to_opaque_above_threshold() {
+        let mod_impl = SimpleWeather::default();
+        let _ = mod_impl.execute_command_inner(
+            None,
+            CommandAction::Set("rain_particle_alpha".into(), "0.96".into()),
+        );
+        let _ = mod_impl.execute_command_inner(
+            None,
+            CommandAction::Set("snow_particle_alpha".into(), "0.95".into()),
+        );
+        let mut groups = Vec::new();
+        mod_impl.collect_particle_groups(&mut groups);
+        assert_eq!(groups[0].blend, ParticleBlend::Opaque);
+        assert_eq!(groups[1].blend, ParticleBlend::Translucent);
+    }
+
+    #[test]
+    fn rain_provider_respects_zero_blend_frequency_and_expiration() {
+        let mod_impl = SimpleWeather::default();
+        let _ = mod_impl.execute_command_inner(
+            None,
+            CommandAction::Set("rain_color_blending_frequency".into(), "0".into()),
+        );
+        let _ = mod_impl.execute_command_inner(
+            None,
+            CommandAction::Set("rain_lifetime".into(), "10".into()),
+        );
+        let provider = RainParticleProvider {
+            shared: mod_impl.shared.clone(),
+        };
+        let mut p = ModParticle {
+            position: [0.0, 120.0, 0.0],
+            previous: [0.0, 120.0, 0.0],
+            velocity: [0.0, -0.7, 0.0],
+            age: 1,
+            lifetime: 10,
+            size: 0.1,
+            rgba: [1.0; 4],
+            frame: 0,
+            removed: false,
+            state: [rules::pack_rgb24_f32(0x112233) as f64, 64.0, 7.0, 0.0],
+        };
+        provider.tick(&mut p);
+        assert_eq!(p.age, 1, "blend freq 0 must not add random age offset");
+        assert!(!p.removed);
+
+        p.age = 11; // old_age = 10 >= lifetime (10) -> expired
+        provider.tick(&mut p);
+        assert!(p.removed);
+    }
+
+    #[test]
+    fn command_handles_list_help_unknown_key_and_aliases() {
+        let mod_impl = SimpleWeather::default();
+        let list = mod_impl.execute_command_inner(None, CommandAction::List);
+        for key in rules::CONFIG_KEYS {
+            assert!(list.contains(&format!("{key}=")), "missing key {key} in list");
+        }
+        assert!(mod_impl
+            .execute_command_inner(None, CommandAction::Help)
+            .contains("/simpleweather"));
+        assert!(mod_impl
+            .execute_command_inner(None, CommandAction::Get("nope".into()))
+            .contains("unknown key"));
+        assert!(mod_impl
+            .execute_command_inner(None, CommandAction::Set("rain_random".into(), "no".into()))
+            .contains("rain_random=false"));
+        assert!(mod_impl
+            .execute_command_inner(None, CommandAction::Set("rain_random".into(), "yes".into()))
+            .contains("rain_random=true"));
     }
 }

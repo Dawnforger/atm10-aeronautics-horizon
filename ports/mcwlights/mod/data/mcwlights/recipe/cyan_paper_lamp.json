@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "paper_lamp",
+  "ingredients": [
+    "mcwlights:white_paper_lamp",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "mcwlights:cyan_paper_lamp"
+  }
+}

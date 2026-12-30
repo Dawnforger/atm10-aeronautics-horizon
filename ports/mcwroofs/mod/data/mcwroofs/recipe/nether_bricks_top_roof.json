@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:nether_bricks",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:nether_bricks_top_roof"
+  }
+}

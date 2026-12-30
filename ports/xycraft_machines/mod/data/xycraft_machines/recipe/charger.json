@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IRI",
+    "P P",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "P": "xycraft_machines:port_energy"
+  },
+  "result": {
+    "id": "xycraft_machines:charger",
+    "count": 1
+  }
+}

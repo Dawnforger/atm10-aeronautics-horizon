@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "alltheores:block/lead_block",
+    "all": "allthecompressed:block/compat/lead_block",
     "overlay": "allthecompressed:block/layer_1",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/lead_block"
   }
 }

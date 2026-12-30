@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/zinc"
-  },
+  "ingredient": "#c:dusts/zinc",
   "result": {
     "id": "alltheores:zinc_ingot",
     "count": 1

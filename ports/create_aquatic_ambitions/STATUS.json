@@ -3,15 +3,16 @@
   "pkg_id": "create_aquatic_ambitions",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "logic: 12/12 passed; FakeHost SDK: 5/5 passed; cargo-horizon-mod check: OK (98940 B, portable)",
+  "status": "approved",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "tests_summary": "logic: 14/14 passed; FakeHost SDK: 8/8 passed; texture_audit: 100% ok=True (blk=3/3 itm=7/7); wave_verify 31/31 (6.64s, 0 log_errors); visual PASS (create_aquatic_ambitions_blocks.png); cargo-horizon-mod check: OK (103174 B, portable, NOTICE bundled)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/create_aquatic_ambitions.hmod",
   "gaps": [
     "Create Encased Fan channeling automation (ChannelingFanProcessingType) requires the Create mod, not yet ported to Horizon; all 47 vanilla/CAA channeling recipes are registered via raw serializer and queryable via /caa channel.",
-    "Create Fluid Pipe / SmartFluidTankBehaviour & ScrollOptionBehaviour UI slot require Create APIs; replaced with direct water/lava/milk bucket right-click feeding, sneak-right-click target mode cycling, standing-right-click Goggle-style status readout, and /caa feed + /caa mode commands.",
-    "Create Flywheel / Ponder scenes (MechanicalConduitVisual, MechanicalConduitRenderer, CAAPonderPlugin, 4 ponder .nbt scenes) have no Horizon equivalent; fake_active_conduit is declared with item: false for world/save parity.",
+    "Create Fluid Pipe / SmartFluidTankBehaviour & ScrollOptionBehaviour UI slot require Create APIs; replaced with direct water/lava/milk bucket right-click feeding, direct vanilla minecraft:potion bottle feeding (250mB = 75s with full named + custom_effects parsing), sneak-right-click target mode cycling, standing-right-click Goggle-style status readout, and /caa feed + /caa mode commands.",
+    "Create Flywheel / Ponder scenes (MechanicalConduitVisual, MechanicalConduitRenderer, CAAPonderPlugin, 4 ponder .nbt scenes) have no Horizon equivalent; replaced in-world with static multipart idle/awakened conduit cores using vanilla minecraft:entity/conduit/{base,cage,open_eye}, and fake_active_conduit is declared with item: false for world/save parity.",
     "Create-dependent recipes (compacting/calcite, 3 crushing, milling/limestone, mixing/prismarine_alloy, splashing/suspicious_rock, smelting/veridium, crafting/mechanical_conduit, crafting/prismarine_alloy) and 12 recipe advancements are omitted until Create is available.",
     "Optional compat skipped: 30 upgrade_aquatic channeling recipes, 40 upgrade_aquatic air loot modifiers, JEI plugin, and KubeJS plugin."
   ]

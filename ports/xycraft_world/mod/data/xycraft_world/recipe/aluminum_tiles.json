@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": "xycraft_world:aluminum_bricks"
+  },
+  "result": {
+    "id": "xycraft_world:aluminum_tiles",
+    "count": 4
+  }
+}

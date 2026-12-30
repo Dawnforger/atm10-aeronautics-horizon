@@ -1315,4 +1315,134 @@ mod tests {
         assert!(!lock(&m.state.screen).open);
         assert!(!lock(&m.state.screen).pending_close);
     }
+
+    #[test]
+    fn item_model_update_ignores_foreign_kind_and_points_to_spawn_when_inactive() {
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(make_mod()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let stack = setup_compass_stack(&mut host);
+            let m = make_mod();
+
+            let mut foreign_models = Vec::new();
+            let mut foreign_ev = ItemModelUpdateEvent {
+                kind: "other:model",
+                config: &Tag::End,
+                stack: &stack,
+                bundle_selected: -1,
+                display: ItemDisplayContext::Gui,
+                owner: None,
+                level: None,
+                seed: 0,
+                models: &mut foreign_models,
+            };
+            m.item_model_update(&host, &mut foreign_ev);
+            assert!(foreign_models.is_empty());
+
+            let owner = ItemModelOwner {
+                position: [0.0, 64.0, 0.0],
+                visual_rotation_y_degrees: 0.0,
+                entity_type: Identifier::parse("minecraft:player").expect("valid entity id"),
+                main_arm_left: false,
+                using_this_item: false,
+                use_item_remaining_ticks: 0,
+                use_duration: 0,
+                crossbow_charge_duration: 0,
+                fishing_cast_with_this_item: false,
+                is_selected: true,
+                is_carried: false,
+                is_view_entity: true,
+                team_color: None,
+                cooldown_percent: 0.0,
+                is_local_player: true,
+                last_death_location: None,
+            };
+            let level = ItemModelLevel {
+                dimension: Identifier::parse("minecraft:overworld").expect("valid dim"),
+                game_time: 40,
+                sun_angle: 0.0,
+                moon_phase: 0,
+                respawn: Some(GlobalPos::new(
+                    Identifier::parse("minecraft:overworld").expect("valid dim"),
+                    BlockPos::new(100, 64, -200),
+                )),
+                runs_normally: true,
+            };
+            let mut models = Vec::new();
+            let mut ev = ItemModelUpdateEvent {
+                kind: ANGLE_MODEL_ID,
+                config: &Tag::End,
+                stack: &stack,
+                bundle_selected: -1,
+                display: ItemDisplayContext::FirstPersonRightHand,
+                owner: Some(&owner),
+                level: Some(&level),
+                seed: 0,
+                models: &mut models,
+            };
+            m.item_model_update(&host, &mut ev);
+            assert_eq!(models.len(), 1);
+            let frame: usize = models[0].parse().expect("2-digit frame");
+            assert!(frame < 32);
+        });
+    }
+
+    #[test]
+    fn generated_assets_atlas_recipes_and_advancements_are_26_4_1_valid() {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+
+        // All 32 compass frames in item definition + models + textures + atlas
+        let item_def = std::fs::read_to_string(base.join("assets/explorerscompass/items/explorerscompass.json"))
+            .expect("items/explorerscompass.json");
+        assert!(item_def.contains("\"type\": \"explorerscompass:angle\""));
+        assert!(item_def.contains("\"fallback\""));
+
+        let atlas = std::fs::read_to_string(base.join("assets/minecraft/atlases/blocks.json"))
+            .expect("assets/minecraft/atlases/blocks.json");
+        for i in 0..32 {
+            let key = format!("explorerscompass_{i:02}");
+            assert!(item_def.contains(&format!("\"{i:02}\":")), "missing frame {i:02} in item def");
+            assert!(atlas.contains(&format!("explorerscompass:item/{key}")), "missing {key} in atlas");
+            let model_txt = std::fs::read_to_string(
+                base.join(format!("assets/explorerscompass/models/item/{key}.json")),
+            )
+            .expect("frame model");
+            assert!(model_txt.contains("\"parent\": \"minecraft:item/generated\""));
+            assert!(
+                base.join(format!("assets/explorerscompass/textures/item/{key}.png")).is_file(),
+                "missing texture {key}.png"
+            );
+        }
+
+        // Recipes: flat string ingredients, no #c:, no neoforge:
+        for rname in ["explorers_compass.json", "repair_explorers_compass.json"] {
+            let txt = std::fs::read_to_string(base.join(format!("data/explorerscompass/recipe/{rname}")))
+                .expect("recipe file");
+            assert!(!txt.contains("#c:"), "{rname} contains #c:");
+            assert!(!txt.contains("neoforge:"), "{rname} contains neoforge:");
+            assert!(!txt.contains("\"item\":"), "{rname} uses legacy object ingredient");
+        }
+
+        // Advancements: MC 26.4.1 plural "recipes" in recipe_unlocked
+        for aname in [
+            "explorers_compass.json",
+            "explorers_compass_cobweb.json",
+            "explorers_compass_cracked_stone_bricks.json",
+            "repair_explorers_compass.json",
+        ] {
+            let txt = std::fs::read_to_string(base.join(format!("data/explorerscompass/advancement/{aname}")))
+                .expect("advancement file");
+            assert!(txt.contains("\"recipes\": \""), "{aname} missing plural recipes string");
+            assert!(!txt.contains("\"recipe\": \""), "{aname} has legacy singular recipe key");
+            assert!(!txt.contains("#c:"), "{aname} contains #c:");
+        }
+
+        // Item tag in 26.4.1 singular `tags/item/`
+        let tag = std::fs::read_to_string(base.join("data/minecraft/tags/item/compasses.json"))
+            .expect("compasses tag");
+        assert!(tag.contains("explorerscompass:explorerscompass"));
+
+        // NOTICE bundled inside mod/ for PERMISSIVE_EXTRACT
+        assert!(base.join("NOTICE").is_file(), "mod/NOTICE missing");
+    }
 }

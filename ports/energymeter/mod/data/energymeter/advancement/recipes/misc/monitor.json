@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "energymeter:monitor"
+        "recipes": "energymeter:monitor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

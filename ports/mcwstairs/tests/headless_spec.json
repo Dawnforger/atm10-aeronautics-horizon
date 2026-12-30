@@ -22,39 +22,136 @@
     },
     {
       "action": "command",
+      "cmd": "mcwstairs block mcwstairs:quartz_platform"
+    },
+    {
+      "action": "assert_message",
+      "contains": "requires_tool=true"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwstairs block mcwstairs:nonexistent"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown mcwstairs block"
+    },
+    {
+      "action": "command",
       "cmd": "give @s mcwstairs:oak_balcony 4"
     },
     {
-      "action": "command",
-      "cmd": "setblock 0 65 0 mcwstairs:oak_terrace_stairs[facing=east]"
-    },
-    {
-      "action": "assert_block",
-      "pos": [0, 65, 0],
-      "is": "mcwstairs:oak_terrace_stairs"
+      "action": "assert_inventory",
+      "item": "mcwstairs:oak_balcony",
+      "min": 4
     },
     {
       "action": "command",
-      "cmd": "setblock 1 65 0 mcwstairs:stone_brick_railing[facing=north,toggle=true,style=harp]"
+      "cmd": "setblock 0 100 0 mcwstairs:oak_terrace_stairs[facing=east]"
     },
     {
       "action": "assert_block",
-      "pos": [1, 65, 0],
-      "is": "mcwstairs:stone_brick_railing"
+      "pos": [0, 100, 0],
+      "is": "mcwstairs:oak_terrace_stairs[facing=east]"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 65 0 mcwstairs:quartz_platform"
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwstairs:oak_terrace_stairs",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 mcwstairs:spruce_skyline_stairs[facing=south]"
     },
     {
       "action": "assert_block",
-      "pos": [2, 65, 0],
+      "pos": [1, 100, 0],
+      "is": "mcwstairs:spruce_skyline_stairs[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mcwstairs:birch_compact_stairs[facing=west]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "is": "mcwstairs:birch_compact_stairs[facing=west]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 mcwstairs:crimson_bulk_stairs[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "is": "mcwstairs:crimson_bulk_stairs[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mcwstairs:dark_oak_loft_stairs[facing=east]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "is": "mcwstairs:dark_oak_loft_stairs[facing=east]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 mcwstairs:oak_balcony[east=true,north=true,style=smooth]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "is": "mcwstairs:oak_balcony[east=true,north=true,south=false,style=smooth,west=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mcwstairs:stone_brick_railing[facing=north,toggle=true,style=harp]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "is": "mcwstairs:stone_brick_railing[facing=north,style=harp,toggle=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 mcwstairs:quartz_platform"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
       "is": "mcwstairs:quartz_platform"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 7 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwstairs:quartz_platform",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mcwstairs:cobbled_deepslate_terrace_stairs[facing=west]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "is": "mcwstairs:cobbled_deepslate_terrace_stairs[facing=west]"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mcwstairs",
     "panicked at.*mcwstairs",
-    "native blocks and items of mcwstairs:"
+    "native blocks and items of mcwstairs:",
+    "invalid data file.*mcwstairs",
+    "recipe data/mcwstairs/",
+    "recipes: invalid ingredient",
+    "using the missing texture for mcwstairs:"
   ]
 }

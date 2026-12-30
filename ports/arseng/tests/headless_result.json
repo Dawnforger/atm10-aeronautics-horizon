@@ -1,6 +1,6 @@
 {
   "mod_id": "arseng",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-9c590540291c/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -33,35 +33,240 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"arseng: set ae_per_source = 20.00\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='speed=0.70' matched=True seen=['arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated', 'arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])', 'arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+      "detail": "needle='20.00' matched=True seen=['arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated', 'arseng: set ae_per_source = 20.00', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [1k ME Source Storage Cell] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='1k ME Source Storage Cell' matched=True seen=['Gave 1 [1k ME Source Storage Cell] to Player93151', 'Gave 1 [1k ME Source Storage Cell] to Player93151', 'arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+      "detail": "needle='200.0 AE' matched=True seen=['arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [ME Source Jar] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"arseng: set ae_per_source = 16.00\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='ME Source Jar' matched=True seen=['Gave 1 [ME Source Jar] to Player93151', 'Gave 1 [1k ME Source Storage Cell] to Player93151', 'arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+      "detail": "needle='16.00' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"arseng: Source P2P freq 3: 0/1,000 Source\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='0/1,000 Source' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"arseng: set output_p2p_buffer = 2500\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='2500' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"arseng: Source P2P freq 3: 0/2,500 Source\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='0/2,500 Source' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"arseng: set output_p2p_buffer = 1000\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='1000' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='speed=0.70' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [1k ME Source Storage Cell] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='1k ME Source Storage Cell' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [1k Portable Source Cell] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='1k Portable Source Cell' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Source Cell Housing] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='ME Source Cell Housing' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Source Converter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='ME Source Converter' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Source P2P Tunnel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='ME Source P2P Tunnel' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Spell P2P Tunnel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='ME Spell P2P Tunnel' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Source Jar] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='ME Source Jar' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Source Converter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='ME Source Converter' matched=True seen=['arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00', 'arseng: 10 Source = 160.0 AE (ratio 16.0 AE/Source)', 'arseng: 0 jars, 0/0 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 0, 100, 0' matched=True seen=['arseng: set output_p2p_buffer = 2500', 'arseng: Source P2P freq 3: 0/1,000 Source', 'arseng: set ae_per_source = 16.00', 'arseng: 10 Source = 200.0 AE (ratio 20.0 AE/Source)', 'arseng: set ae_per_source = 20.00']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [ME Source Jar] from loot table arseng:blocks/me_source_jar\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['arseng: set output_p2p_buffer = 1000', 'arseng: Source P2P freq 3: 0/2,500 Source', 'arseng: set output_p2p_buffer = 2500', 'arseng: Source P2P freq 3: 0/1,000 Source', 'arseng: set ae_per_source = 16.00']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 1, 100, 0' matched=True seen=['arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])', 'arseng: set output_p2p_buffer = 1000', 'arseng: Source P2P freq 3: 0/2,500 Source', 'arseng: set output_p2p_buffer = 2500', 'arseng: Source P2P freq 3: 0/1,000 Source']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [ME Source Converter] from loot table arseng:blocks/source_acceptor\"],\"ok\":true}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 matching item(s) on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_message",
+      "ok": true,
+      "detail": "needle='Found 1' matched=True seen=['Gave 1 [1k Portable Source Cell] to Player93151', 'Gave 1 [1k ME Source Storage Cell] to Player93151', 'arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])', 'arseng: set output_p2p_buffer = 1000', 'arseng: Source P2P freq 3: 0/2,500 Source']"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"arseng: 1 jars, 0/10,000 Source, 16.0 AE/Source, P2P buffer 1,000, 0.0 AE generated\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_message",
+      "ok": true,
+      "detail": "needle='1 jars' matched=True seen=['Gave 1 [ME Source Cell Housing] to Player93151', 'Gave 1 [1k Portable Source Cell] to Player93151', 'Gave 1 [1k ME Source Storage Cell] to Player93151', 'arseng: Spell P2P accel=2 decel=0 -> speed=0.70 (north vel [0.00, 0.00, -0.70])', 'arseng: set output_p2p_buffer = 1000']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/block_picker_card.json skipped: recipe data/ae2importexportcard/recipe/block_picker_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/export_card.json skipped: recipe data/ae2importexportcard/recipe/export_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=d8f4f4 defaults=748656 recipes=e2a36c\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.52
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/3afbb40489dff4da\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4729 images in 4538 places (191 repeats share one)\nHorizon: block sprites: 1326 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.37s\nload pack tables: 2.46s\nload items: 2.63s\nHorizon: resources loaded in 2.7s; 37849 block states, 1702 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-arseng-215405-80609.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=7bc253 features=c6ae30 packs=a67b59 resources=b48ed8 defaults=c3a8c6 recipes=ee5260\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 797.550749ms\nHorizon: live features ready in 858.691347ms\nHorizon: network recipes key: mods=d9e606 features=d58ddc packs=76fa42 resources=ab2353 defaults=f1c3b7 recipes=4bc0e4\nHorizon: the network recipes are built (9 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.7
 }

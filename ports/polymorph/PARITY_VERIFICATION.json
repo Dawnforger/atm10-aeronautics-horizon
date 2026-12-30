@@ -1,0 +1,17 @@
+{
+  "port_id": "polymorph",
+  "verdict": "APPROVED",
+  "parity_pct": 89,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Java Mixin integrations for third-party recipe viewers/benches (JEI/EMI/REI/FastBench) or Java PolymorphApi plugin registry; Horizon's crafting_recipe_choice hook automatically covers vanilla and Horizon mod crafting menus.",
+    "CraftingRecipeChoiceEvent provides crafter: Option<[i32; 3]> without a dimension id, and ClientHost::screen_pos() returns Option<[i32; 3]> without a dimension id, so persistent block keys from those two hooks default to minecraft:overworld.",
+    "Furnace/smoker/blast furnace live output preview before burn completion has no dedicated Horizon hook; persistent block choices apply on cook finish via prepare_block_craft.",
+    "SmithingTrim substitution is not performed on the server (no trim-application helper exposed in Horizon SDK 0342a42), so server_matching_smithing substitutes SmithingTransform only while leaving trimmed results intact; client trim preview shows the base stack icon.",
+    "/polymorph conflicts runs synchronously on the server command thread rather than CompletableFuture.runAsync because ServerHost is borrowed for the hook call."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (LGPL-3.0-or-later; NOTICE bundled inside dist/polymorph.hmod; 0 declared blocks, 22 assets). Verified dist/polymorph.hmod (48,730 B, 30 entries, SHA-256 4923b29d..., texture_audit 100% ok=True, STATIC_OK #597). Live wave_verify.py passed 22/22 steps in 4.74s (0 log_errors), verifying status, conflicts (found 3), block select/clear persistence, list, select, and clear. Visual check n/a (0 declared blocks)."
+}

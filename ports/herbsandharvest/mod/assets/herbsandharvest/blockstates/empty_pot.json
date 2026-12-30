@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/empty_pot"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/pot/pot"
+      }
     }
-  }
+  ]
 }

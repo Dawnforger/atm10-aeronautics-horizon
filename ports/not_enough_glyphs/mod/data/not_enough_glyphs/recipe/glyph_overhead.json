@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:compass",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_overhead",
+    "count": 1
+  }
+}

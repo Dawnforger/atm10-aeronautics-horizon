@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:electrode_netherite"
+        "recipes": "modularbees:electrode_netherite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

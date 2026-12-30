@@ -396,14 +396,21 @@ pub const PMW_VARIANTS: [&str; 6] = [
 ];
 
 /// Connected Glass types matching `CGGlassType` (3 with panes, 1 tinted without pane).
-pub const CG_VARIANTS: [(&str, bool, bool); 7] = [
-    ("borderless_glass", false, false),
-    ("borderless_glass_pane", false, true),
-    ("clear_glass", false, false),
-    ("clear_glass_pane", false, true),
-    ("scratched_glass", false, false),
-    ("scratched_glass_pane", false, true),
-    ("tinted_borderless_glass", true, false),
+/// Tuples: `(variant_id, glass_type_prefix, is_tinted, is_pane)`.
+/// Upstream IDs are `connectedglass_<glass_type>_<color>[_pane]`.
+pub const CG_VARIANTS: [(&str, &str, bool, bool); 7] = [
+    ("borderless_glass", "borderless_glass", false, false),
+    ("borderless_glass_pane", "borderless_glass", false, true),
+    ("clear_glass", "clear_glass", false, false),
+    ("clear_glass_pane", "clear_glass", false, true),
+    ("scratched_glass", "scratched_glass", false, false),
+    ("scratched_glass_pane", "scratched_glass", false, true),
+    (
+        "tinted_borderless_glass",
+        "tinted_borderless_glass",
+        true,
+        false,
+    ),
 ];
 
 /// Luminax shape variants paired with their vanilla templates and sound block.
@@ -509,7 +516,8 @@ pub fn all_blocks() -> Vec<BlockSpec> {
         ));
 
         // 3. Connected Glass (7 per color: 3 normal + 3 panes + 1 tinted)
-        for (v, is_tinted, is_pane) in CG_VARIANTS {
+        // Upstream registry format: connectedglass_<glass_type>_<color>[_pane]
+        for (v, glass_type, is_tinted, is_pane) in CG_VARIANTS {
             let template = if is_tinted {
                 "minecraft:tinted_glass"
             } else if is_pane {
@@ -517,10 +525,15 @@ pub fn all_blocks() -> Vec<BlockSpec> {
             } else {
                 "minecraft:glass"
             };
+            let path = if is_pane {
+                format!("connectedglass_{glass_type}_{c}_pane")
+            } else {
+                format!("connectedglass_{glass_type}_{c}")
+            };
             out.push(make_block(
                 CompatModule::ConnectedGlass,
                 color,
-                format!("connectedglass_{c}_{v}"),
+                path,
                 v,
                 template,
                 0.3,
@@ -581,7 +594,7 @@ pub fn all_blocks() -> Vec<BlockSpec> {
             0.8,
             cl,
             false,
-            "minecraft:white_wool",
+            "minecraft:scaffolding",
             false,
             Some("axe"),
         ));
@@ -860,6 +873,9 @@ pub fn seat_dye_target(block_id: &str, dye_item_id: &str) -> Option<String> {
 }
 
 /// Determine the recolored Cooking for Blockheads block ID when right-clicking with a dye.
+///
+/// Matches upstream `CookingForBlockheadsCompat.recolorBlock`: `kitchen_floor` is not
+/// a `BaseKitchenBlock` appliance and is dyed via crafting only.
 pub fn kitchen_dye_target(block_id: &str, dye_item_id: &str) -> Option<String> {
     let target_color = DyenamicColor::from_dye_item_id(dye_item_id)?;
     let (ns, path) = block_id.split_once(':')?;
@@ -867,12 +883,14 @@ pub fn kitchen_dye_target(block_id: &str, dye_item_id: &str) -> Option<String> {
         "cookingforblockheads" => CFB_VARIANTS
             .iter()
             .copied()
+            .filter(|v| *v != "kitchen_floor")
             .find(|v| path == *v || path.ends_with(&format!("_{v}"))),
         MOD_ID => {
             let rest = path.strip_prefix("cookingforblockheads_")?;
             CFB_VARIANTS
                 .iter()
                 .copied()
+                .filter(|v| *v != "kitchen_floor")
                 .find(|v| rest.ends_with(&format!("_{v}")))
         }
         _ => None,
@@ -890,11 +908,15 @@ pub fn kitchen_dye_target(block_id: &str, dye_item_id: &str) -> Option<String> {
 
 /// Evaluate any right-click block dyeing interaction.
 ///
-/// Returns `(target_block_id, consume_dye, play_pitch_base)`.
-/// Mirrors upstream: Create sails do NOT consume dye; CookingForBlockheads appliances DO.
+/// Returns `(target_block_id, consume_dye)`.
+/// Mirrors upstream:
+/// - `CreateCompat.playerRightClick`: consumes 1 dye when recoloring parent `create:*_sail`.
+/// - `DyenamicsSailBlock.useItemOn`: does NOT consume dye when recoloring `dyenamicsandfriends:create_*_sail`.
+/// - `CookingForBlockheadsCompat.playerRightClick`: consumes 1 dye for kitchen appliances.
 pub fn dye_interaction(block_id: &str, item_id: &str) -> Option<(String, bool)> {
     if let Some(target) = sail_dye_target(block_id, item_id) {
-        return Some((target, false));
+        let consume = block_id.starts_with("create:");
+        return Some((target, consume));
     }
     if let Some(target) = seat_dye_target(block_id, item_id) {
         return Some((target, false));

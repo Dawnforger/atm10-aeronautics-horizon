@@ -1,6 +1,22 @@
 {
   "replace": false,
   "values": [
+    {
+      "id": "apothic_attributes:detonation",
+      "required": false
+    },
+    {
+      "id": "apothic_attributes:fire_damage",
+      "required": false
+    },
+    {
+      "id": "apothic_attributes:cold_damage",
+      "required": false
+    },
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "minecraft:wither",
+    "minecraft:wither_skull",
     "#minecraft:is_fire",
     "#minecraft:is_explosion",
     "#minecraft:is_lightning",

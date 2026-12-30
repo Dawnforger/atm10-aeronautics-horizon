@@ -1,0 +1,15 @@
+{
+  "port_id": "mcwroofs",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom creative tab grouping (itemGroup.mcwroofs / TabInit) not registered; Horizon 0342a42 supports editing existing tabs via edit_creative_mode_tab_contents rather than declaring new custom tabs.",
+    "Sloped RoofBlock/Steep/SteepRoof (312 blocks) inherit minecraft:oak_stairs outline/collision shapes rather than Steep's bespoke stair-box table (Lower 78, RoofTopNew 78, RoofGlass 78 outline+collision, Awning 15, RainGutter 17, and GutterTall 17 all declare exact extracted shapes).",
+    "RoofGlass toggle sound uses fixed pitch 1.0 instead of upstream 1.0 + rand*0.1."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 605 declared blocks, 607 items, 148 furnace-fuel blocks @ 300t, 607 flat MC 26.4.1 recipes, 42 advancements with upstream gutters.json typos fixed, 17x32 explicit gutter_middle blockstates, 30-sprite blocks.json atlas). Verified dist/mcwroofs.hmod (406,385 B, 1,282 entries, SHA-256 5a253fbe..., texture_audit 100% ok=True, STATIC_OK #497). Live wave_verify.py passed 40/40 steps in 13.21s (0 log_errors, 75,075 block states, 1,709 pack files), incl. mcwroofs info commands, 10 assert_block archetypes (incl. gutter_middle_red[above=true,below=true,facing=south,water=true]), and 4 loot give checks. Visual check PASS 11/11 placed blocks in mcwroofs_blocks.png (oak_roof, oak_attic_roof, oak_top_roof, gutter_base, gutter_middle, gutter_middle_red, red_striped_awning, oak_upper_lower_roof, base_roof_block, base_roof_slab, spruce_roof), 0 checkerboards, 0 texture warnings (12th ID mcwroofs:terracotta_roof guessed by verifier does not exist)."
+}

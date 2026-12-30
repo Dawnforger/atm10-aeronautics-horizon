@@ -1,6 +1,6 @@
 {
   "mod_id": "mcwstairs",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8aae5d1e798b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-010922ebaa54/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -33,40 +33,145 @@
     {
       "step": "4:command",
       "ok": true,
+      "detail": "{\"chat\":[\"mcwstairs:quartz_platform -> family=platform, material=quartz, wood=false, burn_time=None, requires_tool=true\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='requires_tool=true' matched=True seen=[\"Macaw's Stairs and Balconies (Horizon clean-room port): 224 blocks (8 families x 28 materials, wood fuel=300t)\", 'mcwstairs:quartz_platform -> family=platform, material=quartz, wood=false, burn_time=None, requires_tool=true', 'mcwstairs:quartz_platform -> family=platform, material=quartz, wood=false, burn_time=None, requires_tool=true', 'mcwstairs:oak_terrace_stairs -> family=terrace_stairs, material=oak, wood=true, burn_time=Some(300), requires_tool=false', \"Macaw's Stairs and Balconies (Horizon clean-room port): 224 blocks (8 families x 28 materials, wood fuel=300t)\"]"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unknown mcwstairs block: mcwstairs:nonexistent\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Unknown mcwstairs block' matched=True seen=['Unknown mcwstairs block: mcwstairs:nonexistent', 'Unknown mcwstairs block: mcwstairs:nonexistent', 'mcwstairs:quartz_platform -> family=platform, material=quartz, wood=false, burn_time=None, requires_tool=true', 'mcwstairs:oak_terrace_stairs -> family=terrace_stairs, material=oak, wood=true, burn_time=Some(300), requires_tool=false', \"Macaw's Stairs and Balconies (Horizon clean-room port): 224 blocks (8 families x 28 materials, wood fuel=300t)\"]"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 4 [Oak Balcony] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "9:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "mcwstairs:oak_balcony count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mcwsta"
     },
     {
-      "step": "6:assert_block",
+      "step": "10:command",
       "ok": true,
-      "detail": "{\"block\":\"mcwstairs:oak_terrace_stairs\",\"loaded\":true,\"pos\":[0,65,0],\"state\":\"mcwstairs:oak_terrace_stairs[facing=east]\"}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "11:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 65, 0\"],\"ok\":true}"
+      "detail": "{\"block\":\"mcwstairs:oak_terrace_stairs\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"mcwstairs:oak_terrace_stairs[facing=east]\"}"
     },
     {
-      "step": "8:assert_block",
+      "step": "12:command",
       "ok": true,
-      "detail": "{\"block\":\"mcwstairs:stone_brick_railing\",\"loaded\":true,\"pos\":[1,65,0],\"state\":\"mcwstairs:stone_brick_railing[facing=north,style=harp,toggle=true]\"}"
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Terrace Stairs] from loot table mcwstairs:blocks/oak_terrace_stairs\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "13:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 65, 0\"],\"ok\":true}"
+      "detail": "mcwstairs:oak_terrace_stairs count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mcwsta"
     },
     {
-      "step": "10:assert_block",
+      "step": "14:command",
       "ok": true,
-      "detail": "{\"block\":\"mcwstairs:quartz_platform\",\"loaded\":true,\"pos\":[2,65,0],\"state\":\"mcwstairs:quartz_platform\"}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:spruce_skyline_stairs\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"mcwstairs:spruce_skyline_stairs[facing=south]\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:birch_compact_stairs\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"mcwstairs:birch_compact_stairs[facing=west]\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:crimson_bulk_stairs\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"mcwstairs:crimson_bulk_stairs[facing=north]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:dark_oak_loft_stairs\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"mcwstairs:dark_oak_loft_stairs[facing=east]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:oak_balcony\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"mcwstairs:oak_balcony[east=true,north=true,south=false,style=smooth,west=false]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:stone_brick_railing\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"mcwstairs:stone_brick_railing[facing=north,style=harp,toggle=true]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:quartz_platform\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"mcwstairs:quartz_platform\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Quartz Platform] from loot table mcwstairs:blocks/quartz_platform\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "mcwstairs:quartz_platform count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mcwsta"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwstairs:cobbled_deepslate_terrace_stairs\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"mcwstairs:cobbled_deepslate_terrace_stairs[facing=west]\"}"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_pier.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:deepslate_tile_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge.json skipped: recipe data/mcwbridges/recipe/diorite_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_pier.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_pier.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge.json skipped: recipe data/mcwbridges/recipe/glass_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_pier.json skipped: recipe data/mcwbridges/recipe/glass_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_stair.json skipped: recipe data/mcwbridges/recipe/glass_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:glass_bridge\"}\nHorizon: resources loaded in 5.2s; 103164 block states, 3101 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwstairs-1162395-7420.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=9f12ae features=1f7d0d packs=a47598 resources=f52d1f defaults=02c301 recipes=8b8950\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 618.632655ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: live features ready in 728.627117ms\nHorizon: network recipes key: mods=9e52e6 features=d80165 packs=842f88 resources=a6cd67 defaults=3d8b83 recipes=1f4eab\nHorizon: the network recipes are built (2265 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 8.88
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6ad9559d4f895f3c\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4745 images in 4552 places (193 repeats share one)\nHorizon: block sprites: 1351 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.46s\nload pack tables: 5.61s\nload items: 5.82s\nHorizon: resources loaded in 5.9s; 75075 block states, 2517 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwstairs-199308-58689.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 175.426695ms\nHorizon: network recipes key: mods=3742e3 features=612c2f packs=26dde1 resources=aab850 defaults=9408d1 recipes=13435e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 227.71427ms\nHorizon: network recipes key: mods=d314ac features=bf63d7 packs=79016e resources=4b2bb0 defaults=7f7c6f recipes=b9232a\nHorizon: the network recipes are built (1709 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 10.59
 }

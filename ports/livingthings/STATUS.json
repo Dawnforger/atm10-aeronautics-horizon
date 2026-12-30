@@ -3,18 +3,22 @@
   "pkg_id": "livingthings",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "8/8 logic unit tests, 3/3 FakeHost SDK tests, content build (21 entities, 1 block, 37 items, 18 recipes, 11 tags, 25 biome/structure spawn modifiers, 21 loot tables), cargo-horizon-mod build+check PASS (79112 B, portable, ARR jar verified)",
+  "status": "approved",
+  "parity_pct": 84,
+  "tests_summary": "11/11 logic unit tests, 6/6 FakeHost SDK tests, content build (21 entities, 1 block, 37 items, 18 recipes, 18 recipe advancements, 54 tags, 23 MC 26.4.1 loot tables), texture_audit 100% ok=True arr=0, cargo-horizon-mod build+check PASS (99696 B, portable, ARR jar verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/livingthings.hmod",
+  "sha256": "758f12c10aa7eeef8792e28c94b753d65d33c74b34d2a7054390e2a85135858a",
+  "declared_blocks": 1,
   "gaps": [
     "Custom 3D entity models/animations/renderers (entities inherit Horizon vanilla living templates via data/<ns>/horizon/entity_type/*.json; ARR assets layered only via [[jar]]).",
-    "Custom Java AI goals (e.g., AncientBlazeChargeUpGoal fireball-deflection invulnerability counter, PeacockDestroyCropBlocks, ShroomiePlantMushroomGoal, OstrichEntity LayEggGoal, Flamingo LiftLegsGoal, aquatic steering).",
+    "Custom Java AI goals (PeacockDestroyCropBlocks, ShroomiePlantMushroomGoal, Ostrich LayEggGoal/riding, Flamingo LiftLegsGoal, Baby Ender Dragon collar/taming/fireball projectile, aquatic steering).",
     "Shark (1.05) and Mantaray (1.0) aquatic speed multipliers capped to 0.50 on minecraft:guardian template for playable land/water movement.",
-    "Entity variants, gender, and random scaling (IGenderedMob, IMobVariants, IScaleableMob) and Nether Knight named weapon equipment/drops.",
+    "Nether Knight fortress-structure-only natural spawn restriction (potential_spawns does not expose structure IDs, so Nether Knight is summon/spawn-egg only rather than flooding all Nether biomes).",
+    "Giraffe attackDamage (4.0) omitted on minecraft:wandering_trader template (template lacks minecraft:attack_damage).",
+    "Entity visual variants, gender, and random scaling (IGenderedMob, IMobVariants, IScaleableMob) and seahorse water-bucket catch/release interaction.",
     "OstrichNestBlock random_tick uses LevelWriteHost which lacks day_time, so incubation uses the exact 1/175 fallback roll from OstrichNestBlock.canGrow (dusk boost 0.6<tod<0.7 is modeled and unit-tested in rules.rs).",
     "Patchouli Lexicon GUI not ported (clean-room in-game chat guide implemented on Lexicon right-click and /livingthings info/list/ritual).",
-    "Ancient Blaze boss bar and Baby Ender Dragon collar/taming/custom dragon fireball projectile are not yet wired to custom Horizon entity parts."
+    "Ancient Blaze boss bar not wired to custom Horizon entity parts."
   ]
 }

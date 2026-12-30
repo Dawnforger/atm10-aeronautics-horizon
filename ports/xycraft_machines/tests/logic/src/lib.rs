@@ -240,4 +240,33 @@ mod tests {
         assert_eq!(rules::auto_smelt_drop("minecraft:sand"), Some("minecraft:glass"));
         assert_eq!(rules::auto_smelt_drop("minecraft:dirt"), None);
     }
+
+    #[test]
+    fn xynergy_buffer_fallback_and_brownout() {
+        let mut net = XynergyNetwork::default();
+        net.add_node(XynergyNode { pos: [0, 0, 0], role: NodeRole::Buffer, stored: 15, capacity: 100, rate: 0, powered: false });
+        net.add_node(XynergyNode { pos: [1, 0, 0], role: NodeRole::Consumer, stored: 0, capacity: 0, rate: 10, powered: false });
+
+        // First tick draws from buffer: 15 -> 5
+        assert_eq!(net.step(), 10);
+        assert!(net.nodes[&[1, 0, 0]].powered);
+        assert_eq!(net.nodes[&[0, 0, 0]].stored, 5);
+
+        // Second tick cannot satisfy 10 demand from 5 stored: brownout, energy conserved
+        assert_eq!(net.step(), 0);
+        assert!(!net.nodes[&[1, 0, 0]].powered);
+        assert_eq!(net.nodes[&[0, 0, 0]].stored, 5);
+    }
+
+    #[test]
+    fn extractor_non_matching_and_coagulated_lava_light() {
+        assert_eq!(rules::match_extractor_recipe("minecraft:bedrock"), None);
+        assert_eq!(rules::match_extractor_recipe("minecraft:spruce_log").unwrap().output_id, "xycraft_machines:resin");
+        assert_eq!(rules::block_light_emission("xycraft_machines:coagulated_lava", true), Some(12));
+        assert_eq!(rules::block_light_emission("xycraft_machines:coagulated_water", true), None);
+
+        let mut ext = ExtractorState::default();
+        assert_eq!(ext.tick("minecraft:bedrock", 100), None);
+        assert_eq!(ext.total_cycles, 0);
+    }
 }

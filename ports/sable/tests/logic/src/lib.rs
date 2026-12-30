@@ -118,6 +118,20 @@ mod tests {
         let fw_x = rules::lookup_block_props("create:flywheel", &[("axis", "x")]);
         assert_eq!(fw_x.mass, 4.0);
         assert_eq!(fw_x.inertia_override, Some([2.25, 1.125, 1.125]));
+
+        // Upstream explicitly removes minecraft:copper_block from #sable:super_heavy
+        let copper = rules::lookup_block_props("minecraft:copper_block", &[]);
+        assert_eq!(copper.mass, 1.0);
+
+        // Blocks containing "stone" that are not full stone blocks must not be heavy (2.0)
+        assert_eq!(rules::lookup_block_props("minecraft:end_stone", &[]).mass, 1.0);
+        assert_eq!(rules::lookup_block_props("minecraft:end_stone_brick_stairs", &[]).mass, 0.5);
+        assert_eq!(rules::lookup_block_props("minecraft:stone_stairs", &[]).mass, 0.5);
+        assert_eq!(rules::lookup_block_props("minecraft:glowstone", &[]).mass, 1.0);
+        assert_eq!(rules::lookup_block_props("minecraft:grindstone", &[]).mass, 1.0);
+        assert_eq!(rules::lookup_block_props("minecraft:grindstone", &[]).friction, 0.05);
+        assert_eq!(rules::lookup_block_props("minecraft:bamboo_block", &[]).mass, 0.5);
+        assert_eq!(rules::lookup_block_props("minecraft:cobblestone_wall", &[]).volume, 1.0);
     }
 
     #[test]
@@ -277,6 +291,17 @@ mod tests {
         let w_b = world.sub_levels[&b].angular_velocity;
         assert!(w_b.x.abs() < 1e-6 && w_b.z.abs() < 1e-6);
         assert!(w_b.y > 1.5);
+
+        // Two-body fixed joint where body1 is static must not overwrite body1's orientation
+        let mut w2 = SubLevelWorld::new();
+        let anchor = w2.insert_sub_level("minecraft:overworld", Vec3::new(0.0, 20.0, 0.0), single_block_map("minecraft:stone"));
+        let dyn_b = w2.insert_sub_level("minecraft:overworld", Vec3::new(1.0, 20.0, 0.0), single_block_map("minecraft:oak_planks"));
+        w2.sub_levels.get_mut(&anchor).unwrap().static_body = true;
+        w2.sub_levels.get_mut(&dyn_b).unwrap().orientation = Quat::from_axis_angle(Vec3::UNIT_Y, 1.0);
+        w2.add_joint(anchor, Some(dyn_b), Vec3::new(1.0, 0.5, 0.5), Vec3::new(0.0, 0.5, 0.5), JointKind::Fixed).unwrap();
+        w2.step(rules::TICK_DT_SECONDS);
+        assert_eq!(w2.sub_levels[&anchor].orientation, Quat::IDENTITY);
+        assert_eq!(w2.sub_levels[&dyn_b].orientation, Quat::IDENTITY);
     }
 
     #[test]
@@ -324,11 +349,13 @@ mod tests {
         world.paused = true;
         world.config.set_substeps(5);
         world.config.set_solver_iterations(9);
+        world.config.set_contact_spring_damping_ratio(2.5);
         let a = world.spawn_cube("minecraft:overworld", Vec3::new(1.5, 65.0, -3.25), 2, "minecraft:end_stone");
         let b = world.spawn_platform("minecraft:overworld", Vec3::new(4.0, 65.0, 0.0), 2, "minecraft:oak_planks");
         world.sub_levels.get_mut(&a).unwrap().name = Some("core\t1".into());
         world.sub_levels.get_mut(&a).unwrap().linear_velocity = Vec3::new(0.5, -1.2, 2.3);
         world.sub_levels.get_mut(&a).unwrap().forceloaded = true;
+        world.sub_levels.get_mut(&b).unwrap().static_body = true;
         world
             .add_joint(
                 a,
@@ -347,10 +374,13 @@ mod tests {
         assert_eq!(decoded.paused, world.paused);
         assert_eq!(decoded.config.substeps_per_tick, 5);
         assert_eq!(decoded.config.solver_iterations, 9);
+        assert!((decoded.config.contact_spring_damping_ratio - 2.5).abs() < 1e-12);
         assert_eq!(decoded.sub_levels.len(), 2);
         assert_eq!(decoded.joints.len(), 1);
         assert_eq!(decoded.sub_levels[&a].name.as_deref(), Some("core\t1"));
         assert!(decoded.sub_levels[&a].forceloaded);
+        assert!(!decoded.sub_levels[&a].static_body);
+        assert!(decoded.sub_levels[&b].static_body);
         assert_eq!(decoded.sub_levels[&a].blocks.len(), 8);
         assert!((decoded.sub_levels[&a].linear_velocity.z - 2.3).abs() < 1e-12);
         assert_eq!(decoded.sub_levels[&a].floating_material, Some("sable:end_stone"));

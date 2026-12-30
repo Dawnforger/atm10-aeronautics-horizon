@@ -120,16 +120,23 @@ mod tests {
         for mode in [BlockingMode::Default, BlockingMode::All, BlockingMode::Smart] {
             assert!(!should_block_push(mode, &[], &inputs));
         }
-        // Same pattern items in target: All/Default block, Smart allows
+        // Same pattern items in target: All & Default block, Smart allows
         assert!(should_block_push(BlockingMode::All, &["minecraft:iron_ingot"], &inputs));
         assert!(should_block_push(BlockingMode::Default, &["minecraft:iron_ingot"], &inputs));
         assert!(!should_block_push(BlockingMode::Smart, &["minecraft:iron_ingot"], &inputs));
-        // Unrelated item in target: Smart blocks too
+        // Unrelated item in target: All & Smart block, Default allows (matches MixinPatternProviderLogic!)
+        assert!(should_block_push(BlockingMode::All, &["minecraft:gold_ingot"], &inputs));
+        assert!(!should_block_push(BlockingMode::Default, &["minecraft:gold_ingot"], &inputs));
         assert!(should_block_push(BlockingMode::Smart, &["minecraft:gold_ingot"], &inputs));
+        // Mixed target (one matching, one unrelated): all three modes block
+        assert!(should_block_push(BlockingMode::All, &["minecraft:iron_ingot", "minecraft:gold_ingot"], &inputs));
+        assert!(should_block_push(BlockingMode::Default, &["minecraft:iron_ingot", "minecraft:gold_ingot"], &inputs));
+        assert!(should_block_push(BlockingMode::Smart, &["minecraft:iron_ingot", "minecraft:gold_ingot"], &inputs));
         // Cycle wraps
         assert_eq!(BlockingMode::Default.next(), BlockingMode::All);
         assert_eq!(BlockingMode::All.next(), BlockingMode::Smart);
         assert_eq!(BlockingMode::Smart.next(), BlockingMode::Default);
+        assert!(BlockingMode::Default.description().contains("pattern input"));
         assert!(BlockingMode::Smart.description().contains("same pattern"));
         assert_eq!(PushDirection::ALL_DIRS.len(), 7);
         assert_eq!(PushDirection::All.next(), PushDirection::Down);
@@ -232,5 +239,67 @@ mod tests {
         let pp_upgrades = upgrades_for_machine("exp_pattern_provider");
         assert_eq!(pp_upgrades.len(), 1);
         assert_eq!(pp_upgrades[0].card_id, "expandedae:auto_complete_card");
+    }
+
+    #[test]
+    fn catalog_ids_unique_and_prev_tier_chain_complete() {
+        use std::collections::BTreeSet;
+        let mut seen = BTreeSet::new();
+        for id in ALL_BLOCKS.iter().chain(ALL_ITEMS.iter()) {
+            assert!(seen.insert(*id), "duplicate catalog id: {id}");
+        }
+        assert_eq!(seen.len(), 31);
+
+        // Every CPU tier from 4x to 1M links back to the immediately preceding power-of-two tier
+        let mut chain = 0usize;
+        for pair in ExpTier::ALL.windows(2).skip(1) {
+            assert_eq!(pair[1].prev_tier(), Some(pair[0]));
+            assert_eq!(pair[1].threads(), pair[0].threads() * 2);
+            chain += 1;
+        }
+        assert_eq!(chain, 19);
+    }
+
+    #[test]
+    fn decode_resilience_and_scientific_format_edge_cases() {
+        let pp = PatternProviderState::decode("bm=invalid;pd=unknown;ac=bad;occ=250;rr=nope;pc=abc;comp=xyz");
+        assert_eq!(pp.blocking_mode, BlockingMode::Default);
+        assert_eq!(pp.push_direction, PushDirection::All);
+        assert!(!pp.auto_complete_card);
+        assert_eq!(pp.occupied_slots, EXP_PATTERN_PROVIDER_SLOTS as u8);
+
+        let port = IoPortState::decode("sc=99;gc=99;rc=true;fm=full;out=99;in=10,20,30,40,50,60,70");
+        assert_eq!(port.speed_cards, 5);
+        assert_eq!(port.greater_accel_cards, 5);
+        assert!(port.redstone_card);
+        assert_eq!(port.fullness_mode, FullnessMode::Full);
+        assert_eq!(port.output_ready, 6);
+        assert_eq!(port.input_bytes, [10, 20, 30, 40, 50, 60]);
+
+        let drive = ColorableDriveState::decode("c=fluix;cells=99");
+        assert_eq!(drive.color, AeColor::Transparent);
+        assert_eq!(drive.cells_installed, COLORABLE_DRIVE_SLOTS as u8);
+
+        // All 16 standard Minecraft dyes + grey/light_grey aliases resolve
+        for dye in [
+            "white_dye", "orange_dye", "magenta_dye", "light_blue_dye",
+            "yellow_dye", "lime_dye", "pink_dye", "gray_dye", "grey_dye",
+            "light_gray_dye", "light_grey_dye", "cyan_dye", "purple_dye",
+            "blue_dye", "brown_dye", "green_dye", "red_dye", "black_dye",
+        ] {
+            assert!(AeColor::from_dye_item_id(dye).is_some(), "missing dye {dye}");
+        }
+
+        // Numbers beyond Q (10^30) fall back to scientific notation
+        let huge = 1_000_000_000_000_000_000_000_000_000_000_000u128;
+        assert!(format_compact_number(huge).contains('e'), "{}", format_compact_number(huge));
+
+        // Controller edge cases
+        let mut cfg = ControllerConfig::default();
+        cfg.set_max_size(-5);
+        assert_eq!(cfg.max_controller_size, 1);
+        assert!(validate_controller_shape(&[], cfg).is_ok());
+        assert!(validate_controller_shape(&[[0, 0, 0]], cfg).is_ok());
+        assert!(validate_controller_shape(&[[0, 0, 0], [1, 0, 0]], cfg).is_err());
     }
 }

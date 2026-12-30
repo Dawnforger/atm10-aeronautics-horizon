@@ -7,12 +7,8 @@
     "s  "
   ],
   "key": {
-    "a": {
-      "tag": "c:storage_blocks/bronze"
-    },
-    "s": {
-      "item": "minecraft:stick"
-    }
+    "a": "#c:storage_blocks/bronze",
+    "s": "minecraft:stick"
   },
   "result": {
     "id": "alltheores:bronze_ore_hammer",

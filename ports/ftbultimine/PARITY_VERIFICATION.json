@@ -1,0 +1,18 @@
+{
+  "port_id": "ftbultimine",
+  "verdict": "APPROVED",
+  "parity_pct": 93,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "External mod integrations not ported: FTB Ranks overrides, FTB EZ Crystals right-click harvesting, Accelerated Decay leaf tracking, AgriCraft crops, Lost Trinkets plugin",
+    "FTBLibrary GUI config screen and ShapeScreen radial menu replaced by Options > Mods toggles, hot-reloadable ftbultimine-server.toml, and /ftbultimine commands",
+    "Custom entity attributes (max_blocks_modifier, cooldown_modifier, exhaustion_modifier, experience_modifier) not registered",
+    "merge_shape_edges emits unit-length outer silhouette edges instead of merging collinear runs (visually identical; capped by max_outline_blocks)",
+    "No upstream ARR textures/models/sounds/lang files bundled; all HUD/labels are clean-room text ([[jar]] passively layers assets/ftbultimine)",
+    "CurseForge-only upstream jar triggers 'not found by SHA-512' on cargo-horizon-mod check (local jar SHA-512 matches horizon-mod.toml)"
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 0 items, 8 clean-room tags, mod_asset_file_count=0). Verified dist/ftbultimine.hmod (45,073 B, 15 entries, SHA-256 6d158eed..., texture_audit 100% ok=True, STATIC_OK #599). Live wave_verify.py passed 22/22 steps in 4.46s (0 log_errors), verifying status, config, serverconfig, clientconfig, shape switching, next/prev, and set_max_blocks. Visual check n/a (0 declared blocks)."
+}

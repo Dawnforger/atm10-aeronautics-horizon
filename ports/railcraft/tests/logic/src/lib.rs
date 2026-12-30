@@ -226,6 +226,7 @@ mod tests {
         assert_eq!(multiblock_tank_capacity(3, 4, 3, true), 36 * 32_000);
 
         assert_eq!(furnace_burn_time("railcraft:coal_coke"), Some(3200));
+        assert_eq!(furnace_burn_time("minecraft:coal_coke"), Some(3200));
         assert_eq!(furnace_burn_time("railcraft:coal_coke_block"), Some(32_000));
         assert_eq!(furnace_burn_time("railcraft:creosote_bucket"), Some(800));
         assert_eq!(furnace_burn_time("minecraft:dirt"), None);
@@ -294,7 +295,13 @@ mod tests {
 
         assert_eq!(BLAST_RECIPES.len(), 25);
         assert_eq!(lookup_blast_recipe("minecraft:iron_chestplate").unwrap().output_count, 8);
-        assert_eq!(lookup_crusher_recipe("minecraft:obsidian").unwrap().output, "railcraft:obsidian_dust");
+        assert_eq!(CRUSHER_RECIPES.len(), 36);
+        let obs = lookup_crusher_recipe("minecraft:obsidian").unwrap();
+        assert_eq!(obs.output, "railcraft:crushed_obsidian");
+        assert_eq!(obs.count, 1);
+        assert_eq!(obs.bonus_output, Some(("railcraft:obsidian_dust", 1, 0.25)));
+        let cr_obs = lookup_crusher_recipe("railcraft:crushed_obsidian").unwrap();
+        assert_eq!(cr_obs.output, "railcraft:obsidian_dust");
         assert_eq!(lookup_crusher_recipe("minecraft:blaze_rod").unwrap().count, 2);
     }
 }

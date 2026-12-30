@@ -128,9 +128,9 @@ CREATIVE_ITEMS: list[str] = [f"{MOD_ID}:{b}" for b in BLOCKS] + [f"{MOD_ID}:{i}"
 # Storage block compression/decompression recipe definitions.
 STORAGE_RECIPES = [
     ("atm_star_block", "#allthetweaks:atm_star", "a", f"{MOD_ID}:atm_star_block", "atm_star_from_atmstar_block", "#c:storage_blocks/atm_star", f"{MOD_ID}:atm_star"),
-    ("ender_pearl_block", "#c:ender_pearls", "p", f"{MOD_ID}:ender_pearl_block", "ender_pearl_from_ender_pearl_block", "#c:storage_blocks/ender_pearl", "minecraft:ender_pearl"),
+    ("ender_pearl_block", "minecraft:ender_pearl", "p", f"{MOD_ID}:ender_pearl_block", "ender_pearl_from_ender_pearl_block", "#c:storage_blocks/ender_pearl", "minecraft:ender_pearl"),
     ("greg_star_block", "#allthetweaks:greg_star", "a", f"{MOD_ID}:greg_star_block", "greg_star_from_gregstar_block", "#c:storage_blocks/greg_star", f"{MOD_ID}:greg_star"),
-    ("nether_star_block", "#c:nether_stars", "s", f"{MOD_ID}:nether_star_block", "nether_star_from_nether_star_block", "#c:storage_blocks/nether_star", "minecraft:nether_star"),
+    ("nether_star_block", "minecraft:nether_star", "s", f"{MOD_ID}:nether_star_block", "nether_star_from_nether_star_block", "#c:storage_blocks/nether_star", "minecraft:nether_star"),
 ]
 
 
@@ -204,10 +204,9 @@ def write_loot_tables() -> int:
                 "type": "minecraft:block",
                 "pools": [
                     {
-                        "bonus_rolls": 0.0,
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
+                        "rolls": 1,
+                        "condition": {"type": "minecraft:survives_explosion"},
                         "entries": [{"type": "minecraft:item", "name": f"{MOD_ID}:{block_id}"}],
-                        "rolls": 1.0,
                     }
                 ],
                 "random_sequence": f"{MOD_ID}:blocks/{block_id}",
@@ -253,7 +252,7 @@ def write_recipes_and_advancements() -> int:
                             "trigger": "minecraft:inventory_changed",
                         },
                         "has_the_recipe": {
-                            "conditions": {"recipe": f"{MOD_ID}:{adv_id}"},
+                            "conditions": {"recipes": [f"{MOD_ID}:{adv_id}"]},
                             "trigger": "minecraft:recipe_unlocked",
                         },
                     },
@@ -289,8 +288,33 @@ def write_tags() -> int:
     return len(tags)
 
 
+# Block-atlas sources: the jar's custom block textures (atlas entries are clean-room;
+# the PNGs themselves stay in the player's jar layer).
+ATLAS_BLOCK_TEXTURES = [
+    "atm_star_block",
+    "ender_pearl_block",
+    "greg_star_block",
+    "nether_star_block",
+    "trophy_atm",
+]
+
+
+def write_block_atlas() -> int:
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "single", "resource": f"{MOD_ID}:block/{t}"}
+                for t in ATLAS_BLOCK_TEXTURES
+            ]
+        },
+    )
+    return len(ATLAS_BLOCK_TEXTURES)
+
+
 def main() -> None:
     clean_generated_dirs()
+    write_block_atlas()
     n_blocks = write_blocks()
     n_items = write_items()
     n_item_defs = write_item_definitions()

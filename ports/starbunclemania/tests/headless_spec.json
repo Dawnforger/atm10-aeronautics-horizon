@@ -22,6 +22,14 @@
     },
     {
       "action": "command",
+      "cmd": "starbunclemania rate create:chocolate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0.5"
+    },
+    {
+      "action": "command",
       "cmd": "starbunclemania direction north"
     },
     {
@@ -30,7 +38,27 @@
     },
     {
       "action": "command",
-      "cmd": "give @p starbunclemania:direction_scroll 1"
+      "cmd": "starbunclemania scroll_allow minecraft:water"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:water"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania scroll_deny minecraft:lava"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:lava"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania scroll_clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared"
     },
     {
       "action": "command",
@@ -38,15 +66,126 @@
     },
     {
       "action": "command",
-      "cmd": "starbunclemania scroll_allow minecraft:water"
+      "cmd": "setblock 2 100 0 starbunclemania:fluid_sourcelink"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 starbunclemania:source_condenser"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 starbunclemania:mixer_wixie_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 starbunclemania:smelting_wixie_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 starbunclemania:stonecutting_wixie_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 starbunclemania:cooking_pot_wixie_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 starbunclemania:cutting_wixie_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 starbunclemania:crucible_wixie_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 16 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:direction_scroll 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:wyrm_degree 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:alak_hat 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:glyph_pickup_fluid 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:glyph_place_fluid 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:star_balloon 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:star_sword 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:star_wand 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:star_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:star_battery 1"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania fill 2 100 0 minecraft:lava 2000"
     },
     {
       "action": "assert_message",
-      "contains": "minecraft:water"
+      "contains": "2000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania inspect 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fluid Sourcelink"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania tick 99 100 99 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No Starbunclemania machine tracked"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*starbunclemania",
-    "panicked at.*starbunclemania"
+    "panicked at.*starbunclemania",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for starbunclemania:"
   ]
 }

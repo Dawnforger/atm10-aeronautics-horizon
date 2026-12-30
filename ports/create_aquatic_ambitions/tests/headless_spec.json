@@ -6,11 +6,31 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill -2 99 -2 6 103 4 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "caa status"
     },
     {
       "action": "assert_message",
       "contains": "24 conduit effects"
+    },
+    {
+      "action": "command",
+      "cmd": "caa effects"
+    },
+    {
+      "action": "assert_message",
+      "contains": "conduit_power"
+    },
+    {
+      "action": "command",
+      "cmd": "caa recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Channeling Recipes (47)"
     },
     {
       "action": "command",
@@ -22,15 +42,47 @@
     },
     {
       "action": "command",
+      "cmd": "caa channel create_aquatic_ambitions:suspicious_rock"
+    },
+    {
+      "action": "assert_message",
+      "contains": "spiky_shell"
+    },
+    {
+      "action": "command",
       "cmd": "give @p create_aquatic_ambitions:prismarine_alloy 4"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 80 0 create_aquatic_ambitions:mechanical_conduit"
+      "cmd": "give @p create_aquatic_ambitions:prismarine_alloy_rod 2"
     },
     {
       "action": "command",
-      "cmd": "caa feed 0 80 0 minecraft:water 1000"
+      "cmd": "give @p create_aquatic_ambitions:calcium_rich_powder 2"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_aquatic_ambitions:spiky_shell 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_aquatic_ambitions:suspicious_rock 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 create_aquatic_ambitions:mechanical_conduit"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1"
+    },
+    {
+      "action": "command",
+      "cmd": "caa feed 0 100 0 minecraft:water 1000"
     },
     {
       "action": "assert_message",
@@ -38,7 +90,7 @@
     },
     {
       "action": "command",
-      "cmd": "caa mode 0 80 0 monsters"
+      "cmd": "caa mode 0 100 0 monsters"
     },
     {
       "action": "assert_message",
@@ -46,13 +98,38 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 1 80 0 create_aquatic_ambitions:prismarine_alloy_block"
+      "cmd": "caa status 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "awakened"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 create_aquatic_ambitions:prismarine_alloy_block"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 create_aquatic_ambitions:fake_active_conduit"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*create_aquatic_ambitions",
     "panicked at.*create_aquatic_ambitions",
     "unknown block.*create_aquatic_ambitions",
-    "unknown item.*create_aquatic_ambitions"
+    "unknown item.*create_aquatic_ambitions",
+    "invalid loot table.*create_aquatic_ambitions"
   ]
 }

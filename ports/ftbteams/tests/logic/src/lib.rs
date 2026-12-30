@@ -167,6 +167,12 @@ mod tests {
         mgr.join_party(BOB, "Bob", pid).unwrap();
         assert!(mgr.are_players_in_same_team(ALICE, BOB));
 
+        // Owner Alice cannot leave while Bob is still in the party (matches PartyTeam.leave)
+        assert!(matches!(
+            mgr.leave_party(ALICE),
+            Err(TeamError::OwnerCantLeave)
+        ));
+
         // Transfer ownership Alice -> Bob (Alice becomes Officer)
         mgr.transfer_ownership(Some(ALICE), pid, BOB).unwrap();
         let p = mgr.get_team(pid).unwrap();
@@ -268,8 +274,8 @@ mod tests {
         mgr.invite_to_party(ALICE, &[BOB, CAROL]).unwrap();
         mgr.join_party(BOB, "Bob", pid).unwrap();
         mgr.join_party(CAROL, "Carol", pid).unwrap();
-        // Promote Carol to Officer
-        mgr.get_team_mut(pid).unwrap().ranks.insert(CAROL, TeamRank::Officer);
+        // Promote Carol to Officer via API (not raw map mutation)
+        mgr.promote_members(ALICE, &[CAROL]).unwrap();
 
         // First death consumes the 1 remaining life -> 0
         let ev1 = mgr.on_player_death(BOB);
@@ -313,6 +319,8 @@ mod tests {
         let json = mgr.to_json();
         let loaded = TeamManager::from_json(&json).expect("JSON should parse cleanly");
 
+        assert_eq!(loaded.server_id, mgr.server_id);
+        assert_ne!(loaded.server_id, UUID_NIL);
         assert_eq!(loaded.config, mgr.config);
         assert_eq!(loaded.next_seed, mgr.next_seed);
         assert_eq!(loaded.chat_redirected, mgr.chat_redirected);
@@ -323,5 +331,55 @@ mod tests {
         assert_eq!(loaded.get_player_team_id(BOB), Some(pid));
         assert!(!loaded.dirty);
         let _ = rules::MOD_ID;
+    }
+
+    #[test]
+    fn promote_and_demote_enforce_owner_and_exact_rank_semantics() {
+        let mut mgr = TeamManager::new();
+        mgr.player_logged_in(ALICE, "Alice");
+        mgr.player_logged_in(BOB, "Bob");
+        mgr.player_logged_in(CAROL, "Carol");
+        let (pid, _) = mgr.create_party(ALICE, "Alice", "RankTest", None).unwrap();
+        mgr.invite_to_party(ALICE, &[BOB, CAROL]).unwrap();
+        mgr.join_party(BOB, "Bob", pid).unwrap();
+        mgr.join_party(CAROL, "Carol", pid).unwrap();
+
+        // Non-owner cannot promote or demote
+        assert!(matches!(
+            mgr.promote_members(BOB, &[CAROL]),
+            Err(TeamError::InvalidRank { required: TeamRank::Owner, actual: TeamRank::Member })
+        ));
+        // Demoting a Member fails with NotOfficer
+        assert!(matches!(
+            mgr.demote_members(ALICE, &[BOB]),
+            Err(TeamError::NotOfficer(_))
+        ));
+        // Promoting Bob -> Officer succeeds
+        let ev = mgr.promote_members(ALICE, &[BOB]).unwrap();
+        assert!(matches!(ev.as_slice(), [TeamEvent::MemberPromoted { party_id, player_id: BOB }] if *party_id == pid));
+        assert_eq!(mgr.get_team(pid).unwrap().rank_for_player(BOB), TeamRank::Officer);
+        // Promoting Bob again fails with NotMember
+        assert!(matches!(
+            mgr.promote_members(ALICE, &[BOB]),
+            Err(TeamError::NotMember(_))
+        ));
+        // Officer still cannot promote Carol
+        assert!(matches!(
+            mgr.promote_members(BOB, &[CAROL]),
+            Err(TeamError::InvalidRank { required: TeamRank::Owner, actual: TeamRank::Officer })
+        ));
+        // Demoting Bob -> Member succeeds
+        let ev = mgr.demote_members(ALICE, &[BOB]).unwrap();
+        assert!(matches!(ev.as_slice(), [TeamEvent::MemberDemoted { party_id, player_id: BOB }] if *party_id == pid));
+        assert_eq!(mgr.get_team(pid).unwrap().rank_for_player(BOB), TeamRank::Member);
+    }
+
+    #[test]
+    fn server_id_backward_compat_without_field_generates_non_nil() {
+        let legacy = r#"{"version": 1, "next_seed": 123, "config": {"limited_lives": 0}, "chat_redirected": [], "extra_data": {}, "known_players": {}, "teams": []}"#;
+        let mut loaded = TeamManager::from_json(legacy).expect("legacy JSON should load");
+        assert_ne!(loaded.server_id(), UUID_NIL);
+        let first = loaded.server_id();
+        assert_eq!(loaded.server_id(), first);
     }
 }

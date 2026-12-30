@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "aoa3:block/baobab_planks",
+    "all": "allthecompressed:block/compat/baobab_planks",
     "overlay": "allthecompressed:block/layer_9",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/baobab_planks"
   }
 }

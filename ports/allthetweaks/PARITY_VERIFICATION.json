@@ -1,0 +1,17 @@
+{
+  "port_id": "allthetweaks",
+  "verdict": "APPROVED",
+  "parity_pct": 64,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Cross-mod data is gated inline (src/optional_data.rs, Hooks::data_pack_files): mekanism:crushing (atm_star -> 5x atm_star_shard) only when mekanism is loaded, silentgear grader_catalysts/tier5 item tag only when silentgear is loaded. villagesandpillages:village_witch worldgen-structure tag is NOT emitted (data_pack_files has no worldgen tag kind).",
+    "Discord Rich Presence (DiscordRpcManager / shadow jdrpc) has no Horizon 0342a42 IPC hook; all 9 packmode profiles and fallback rules are ported in rules.rs and queryable via /allthetweaks packmode <mode>.",
+    "Window title & BrandingControl overrides (TitleWin, NameBrandsOnly) and custom window icons (pack.window.icon_16/icon_32) have no title-branding hook in Horizon 0342a42.",
+    "Bytecode mixins targeting external Java mods or Horizon internals have no mod-API hooks: PipezUpgradeMixin, MixinMeteoriteStructure (AE2), MixinBaseMachineBlock (JustDireThings), MixinSpawnInterdictionHandler (Immersive Engineering), YACLNuclearBombMixin (YACL), MixinContinuousOBBCollider (Create), MixinServerLevelPlot (Sable), MixinDonationPromptClient (Apokinetics), ShaderPackScreenMixin (Iris), CreativeModeInventoryScreenMixin, IdDispatchCodecMixin, TreeFeatureMixin (Villages & Pillages). Pure rules for reference are kept in rules.rs.",
+    "mini_end and mini_exit omit state_properties.facing because upstream blockstates/mini_{end,exit}.json only define the '' variant (mini_nether has full facing=north|east|south|west variants and BlockPart::state_for_placement)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 8 declared blocks, 13 standalone items). Verified dist/allthetweaks.hmod (43,367 B, 88 entries, SHA-256 2c47c242..., texture_audit 100% ok=True, STATIC_OK #390). Live wave_verify.py passed 86/86 steps in 19.72s with 0 log_errors (8/8 loot drops, 4 mini_nether facings, 13 items). Visual check PASS 8/8 (every declared block) in allthetweaks_blocks.png (3D mini_end, mini_exit, mini_nether dioramas, star/pearl blocks, trophy_atm), 0 checkerboards, 0 texture warnings."
+}

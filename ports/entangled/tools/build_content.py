@@ -22,13 +22,13 @@ PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 HORIZON_HOME = PORT_DIR / ".work" / "horizon-home"
 
-# Only layer passive assets and compatible data tags/loot from the player's local jar.
-# Recipes are written clean-room in 26.4.1 format (string ingredients instead of 1.21.1 objects).
+# Only layer passive textures/unbound/item models, atlas sources, and compatible tags from the jar.
+# Clean-room overrides supply fixed bound/bound_invalid models (minecraft:block/block parent),
+# vanilla en_us display-name keys, MC 26.4.1 loot_table, recipes, and recipe advancements.
 TAKE_PREFIXES = [
     "assets/entangled",
     "assets/minecraft/atlases",
     "data/entangled/tags",
-    "data/entangled/loot_table",
     "data/minecraft/tags/block/mineable/pickaxe.json",
 ]
 
@@ -77,37 +77,183 @@ def write_clean_room_declarations() -> None:
         },
     )
 
+def _hollow_frame_elements(tex_ref: str = "#all") -> list[dict]:
+    """Clean-room 3-pixel-thick hollow cubic frame elements (12 edge beams)."""
+    # 4 vertical pillars, 4 X-axis bars, 4 Z-axis bars.
+    boxes = [
+        # Vertical corner pillars
+        ([0, 0, 0], [3, 16, 3]),
+        ([13, 0, 0], [16, 16, 3]),
+        ([0, 0, 13], [3, 16, 16]),
+        ([13, 0, 13], [16, 16, 16]),
+        # X-axis rails
+        ([3, 0, 0], [13, 3, 3]),
+        ([3, 13, 0], [13, 16, 3]),
+        ([3, 0, 13], [13, 3, 16]),
+        ([3, 13, 13], [13, 16, 16]),
+        # Z-axis rails
+        ([0, 0, 3], [3, 3, 13]),
+        ([0, 13, 3], [3, 16, 13]),
+        ([13, 0, 3], [16, 3, 13]),
+        ([13, 13, 3], [16, 16, 13]),
+    ]
+    elements = []
+    for frm, to in boxes:
+        elements.append(
+            {
+                "from": frm,
+                "to": to,
+                "faces": {
+                    "down": {"uv": [frm[0], frm[2], to[0], to[2]], "texture": tex_ref},
+                    "up": {"uv": [frm[0], frm[2], to[0], to[2]], "texture": tex_ref},
+                    "north": {"uv": [frm[0], 16 - to[1], to[0], 16 - frm[1]], "texture": tex_ref},
+                    "south": {"uv": [frm[0], 16 - to[1], to[0], 16 - frm[1]], "texture": tex_ref},
+                    "west": {"uv": [frm[2], 16 - to[1], to[2], 16 - frm[1]], "texture": tex_ref},
+                    "east": {"uv": [frm[2], 16 - to[1], to[2], 16 - frm[1]], "texture": tex_ref},
+                },
+            }
+        )
+    return elements
+
+
+def write_clean_room_assets() -> None:
     # Horizon 26.4.1 item model definitions (tiny clean-room JSON pointers).
     cc.write_item_definition(MOD_DIR, "entangled", "block", "entangled:item/block")
     cc.write_item_definition(MOD_DIR, "entangled", "item", "entangled:item/item")
 
+    # Clean-room overrides for bound / bound_invalid block models.
+    # Fixes upstream's un-namespaced `"parent": "block/cube_all"` while reusing the
+    # textures layered from [[jar]] (`entangled:blocks/side` and `entangled:blocks/warning`).
+    cc.write_json(
+        MOD_DIR / "assets" / "entangled" / "models" / "block" / "bound.json",
+        {
+            "parent": "minecraft:block/block",
+            "textures": {
+                "all": "entangled:blocks/side",
+                "particle": "entangled:blocks/side",
+            },
+            "elements": _hollow_frame_elements("#all"),
+        },
+    )
+
+    invalid_elements = _hollow_frame_elements("#all")
+    invalid_elements.append(
+        {
+            "from": [0.01, 0.01, 0.01],
+            "to": [15.99, 15.99, 15.99],
+            "faces": {
+                face: {"uv": [0, 0, 16, 16], "texture": "#warning"}
+                for face in ("down", "up", "north", "south", "west", "east")
+            },
+        }
+    )
+    cc.write_json(
+        MOD_DIR / "assets" / "entangled" / "models" / "block" / "bound_invalid.json",
+        {
+            "parent": "minecraft:block/block",
+            "textures": {
+                "all": "entangled:blocks/side",
+                "warning": "entangled:blocks/warning",
+                "particle": "entangled:blocks/side",
+            },
+            "elements": invalid_elements,
+        },
+    )
+
+    # Clean-room standard vanilla translation keys (upstream only ships corelib's
+    # `entangled.block.block` / `entangled.item.item`, causing raw keys in Horizon).
+    cc.write_json(
+        MOD_DIR / "assets" / "entangled" / "lang" / "en_us.json",
+        {
+            "block.entangled.block": "Entangled Block",
+            "item.entangled.item": "Entangled Binder",
+        },
+    )
+
+
+def write_clean_room_loot_and_advancements() -> None:
+    # MC 26.4.1 block loot table (int rolls, singular condition:{type}).
+    cc.write_json(
+        MOD_DIR / "data" / "entangled" / "loot_table" / "blocks" / "block.json",
+        {
+            "type": "minecraft:block",
+            "pools": [
+                {
+                    "condition": {"type": "minecraft:survives_explosion"},
+                    "entries": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "entangled:block",
+                        }
+                    ],
+                    "rolls": 1,
+                }
+            ],
+            "random_sequence": "entangled:blocks/block",
+        },
+    )
+
+    # MC 26.4.1 recipe unlock advancements (`recipes` string field, vanilla item trigger).
+    for recipe_name in ("block", "item"):
+        cc.write_json(
+            MOD_DIR / "data" / "entangled" / "advancement" / "recipes" / "misc" / f"{recipe_name}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": {
+                    "has_ender_pearl": {
+                        "conditions": {
+                            "items": [
+                                {
+                                    "items": "minecraft:ender_pearl",
+                                }
+                            ]
+                        },
+                        "trigger": "minecraft:inventory_changed",
+                    },
+                    "has_the_recipe": {
+                        "conditions": {
+                            "recipes": f"entangled:{recipe_name}",
+                        },
+                        "trigger": "minecraft:recipe_unlocked",
+                    },
+                },
+                "requirements": [
+                    ["has_the_recipe", "has_ender_pearl"],
+                ],
+                "rewards": {
+                    "recipes": [f"entangled:{recipe_name}"],
+                },
+            },
+        )
+
 
 def write_clean_room_recipes() -> None:
-    # Entangled Block shaped recipe (26.4.1 format: string ingredients).
+    # Entangled Block shaped recipe (MC 26.4.1 format using vanilla item IDs;
+    # vanilla Horizon 26.4.1 does not ship NeoForge `c:` common item tags).
     cc.write_json(
         MOD_DIR / "data" / "entangled" / "recipe" / "block.json",
         {
             "type": "minecraft:crafting_shaped",
             "pattern": ["ABA", "BCB", "ABA"],
             "key": {
-                "A": "#c:ender_pearls",
-                "B": "#c:obsidians",
-                "C": "#c:chests/wooden",
+                "A": "minecraft:ender_pearl",
+                "B": "minecraft:obsidian",
+                "C": "minecraft:chest",
             },
             "result": {"id": "entangled:block"},
         },
     )
 
-    # Entangled Binder shaped recipe (26.4.1 format).
+    # Entangled Binder shaped recipe (MC 26.4.1 format using vanilla item IDs).
     cc.write_json(
         MOD_DIR / "data" / "entangled" / "recipe" / "item.json",
         {
             "type": "minecraft:crafting_shaped",
             "pattern": [" AB", " CA", "C  "],
             "key": {
-                "A": "#c:ender_pearls",
-                "B": "#c:gems/diamond",
-                "C": "#c:obsidians",
+                "A": "minecraft:ender_pearl",
+                "B": "minecraft:diamond",
+                "C": "minecraft:obsidian",
             },
             "result": {"id": "entangled:item"},
         },
@@ -150,9 +296,11 @@ def ensure_use_jar() -> None:
 def main() -> None:
     clean_generated()
     write_clean_room_declarations()
+    write_clean_room_assets()
+    write_clean_room_loot_and_advancements()
     write_clean_room_recipes()
     ensure_use_jar()
-    print("[ARR] Clean-room declarations, 26.4.1 recipes, and external [[jar]] layer ready.")
+    print("[ARR] Clean-room declarations, models/lang, 26.4.1 loot/advancements/recipes, and external [[jar]] layer ready.")
 
 
 if __name__ == "__main__":

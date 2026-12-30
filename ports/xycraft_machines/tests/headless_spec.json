@@ -14,7 +14,74 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 xycraft_machines:light_field"
+      "cmd": "give @s xycraft_machines:durable_cell 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 xycraft_machines:light_field"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 xycraft_machines:machine_base"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 xycraft_machines:extractor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 xycraft_machines:collector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 xycraft_machines:hover_pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 xycraft_machines:fabricator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 xycraft_machines:planter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 xycraft_machines:stake"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 xycraft_machines:valve"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 xycraft_machines:item_io"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "xycraft_machines:machine_base",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "xycraft_machines:extractor",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "xycraft_machines:fabricator",
+      "min_count": 1
     },
     {
       "action": "command",
@@ -22,7 +89,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "[xycraft_machines] light_fields="
+      "contains": "light_fields=1 hover_pylons=1 stakes=1 collectors=1 extractors=1"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_machines inspect 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[xycraft_machines] Extractor"
     },
     {
       "action": "command",
@@ -34,7 +109,7 @@
     },
     {
       "action": "command",
-      "cmd": "xycraft_machines tank form 0 64 0 4 4 4"
+      "cmd": "xycraft_machines tank form 16 100 0 4 4 4"
     },
     {
       "action": "assert_message",
@@ -47,10 +122,19 @@
     {
       "action": "assert_message",
       "contains": "stored=495/500"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_machines lightfield 20 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Light Field active at (20, 100, 0)"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*xycraft_machines",
-    "panicked at.*xycraft_machines"
+    "panicked at.*xycraft_machines",
+    "mod xycraft_machines: invalid data file"
   ]
 }

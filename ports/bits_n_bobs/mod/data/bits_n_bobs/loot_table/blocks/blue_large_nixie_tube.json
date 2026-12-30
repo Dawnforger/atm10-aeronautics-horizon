@@ -3,7 +3,7 @@
   "random_sequence": "bits_n_bobs:blocks/blue_large_nixie_tube",
   "pools": [
     {
-      "rolls": 1.0,
+      "rolls": 1,
       "condition": {
         "type": "minecraft:survives_explosion"
       },

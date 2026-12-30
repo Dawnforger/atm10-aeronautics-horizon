@@ -30,6 +30,38 @@
     },
     {
       "action": "command",
+      "cmd": "merrymaking config christmas_creeper_spawn false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set christmas_creeper_spawn = false"
+    },
+    {
+      "action": "command",
+      "cmd": "merrymaking config christmas_creeper_spawn true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set christmas_creeper_spawn = true"
+    },
+    {
+      "action": "command",
+      "cmd": "merrymaking christmas"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Christmas date override set to 12-25"
+    },
+    {
+      "action": "command",
+      "cmd": "merrymaking christmas"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Christmas date override cleared"
+    },
+    {
+      "action": "command",
       "cmd": "give @s merrymaking:present 1"
     },
     {
@@ -39,16 +71,159 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 merrymaking:christmas_tree_spruce"
+      "cmd": "give @s merrymaking:candy_cane 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "merrymaking:candy_cane",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @s merrymaking:hot_cocoa 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "merrymaking:hot_cocoa",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s merrymaking:red_santa_hat_leather 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "merrymaking:red_santa_hat_leather",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 merrymaking:christmas_tree_spruce"
     },
     {
       "action": "assert_block",
-      "pos": [0, 70, 0],
+      "pos": [0, 100, 0],
       "is": "merrymaking:christmas_tree_spruce"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 merrymaking:christmas_tree_snowy"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "is": "merrymaking:christmas_tree_snowy"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 merrymaking:present"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "is": "merrymaking:present"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 merrymaking:menorah"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "is": "merrymaking:menorah"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 merrymaking:kinara"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "is": "merrymaking:kinara"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 merrymaking:aged_pine_mantel"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "is": "merrymaking:aged_pine_mantel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 merrymaking:oak_mantel[facing=north,section=2,type=garland_bat]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [12, 100, 0],
+      "is": "merrymaking:oak_mantel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 merrymaking:roof_spruce_stairs"
+    },
+    {
+      "action": "assert_block",
+      "pos": [14, 100, 0],
+      "is": "merrymaking:roof_spruce_stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 99 0 minecraft:grass_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 merrymaking:holly_sapling"
+    },
+    {
+      "action": "assert_block",
+      "pos": [16, 100, 0],
+      "is": "merrymaking:holly_sapling"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 merrymaking:fruitcake"
+    },
+    {
+      "action": "assert_block",
+      "pos": [18, 100, 0],
+      "is": "merrymaking:fruitcake"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 14 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "merrymaking:roof_spruce_stairs",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 16 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "merrymaking:holly_sapling",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "merrymaking:aged_pine_mantel",
+      "min_count": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*merrymaking",
-    "panicked at.*merrymaking"
+    "panicked at.*merrymaking",
+    "recipes: invalid ingredient",
+    "invalid data file.*merrymaking",
+    "using the missing texture for merrymaking:",
+    "happyhallows:"
   ]
 }

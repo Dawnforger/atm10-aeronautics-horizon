@@ -665,3 +665,395 @@ impl DeterministicRng {
 pub fn dimension_has_ceiling(dimension_id: &str) -> bool {
     dimension_id == "minecraft:the_nether"
 }
+
+/// Natural biome spawn rule matching `com.tristankechlo.livingthings.config.entity.*Config`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BiomeSpawnRule {
+    pub entity_id: &'static str,
+    pub category: &'static str,
+    pub weight: u32,
+    pub min_count: u32,
+    pub max_count: u32,
+    pub biomes: &'static [&'static str],
+}
+
+/// All 24 biome spawn entries matching upstream Living Things config defaults.
+pub const BIOME_SPAWN_RULES: &[BiomeSpawnRule] = &[
+    BiomeSpawnRule {
+        entity_id: "livingthings:crab",
+        category: "creature",
+        weight: 60,
+        min_count: 5,
+        max_count: 8,
+        biomes: &["minecraft:river", "minecraft:beach", "minecraft:swamp", "minecraft:mangrove_swamp"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:elephant",
+        category: "creature",
+        weight: 15,
+        min_count: 3,
+        max_count: 5,
+        biomes: &["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:flamingo",
+        category: "creature",
+        weight: 26,
+        min_count: 3,
+        max_count: 6,
+        biomes: &["minecraft:river", "minecraft:swamp"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:giraffe",
+        category: "creature",
+        weight: 15,
+        min_count: 3,
+        max_count: 5,
+        biomes: &["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:koala",
+        category: "creature",
+        weight: 50,
+        min_count: 3,
+        max_count: 8,
+        biomes: &["minecraft:jungle", "minecraft:sparse_jungle"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:koala",
+        category: "creature",
+        weight: 25,
+        min_count: 3,
+        max_count: 8,
+        biomes: &["minecraft:bamboo_jungle"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:koala",
+        category: "creature",
+        weight: 10,
+        min_count: 3,
+        max_count: 8,
+        biomes: &["minecraft:savanna_plateau"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:lion",
+        category: "creature",
+        weight: 12,
+        min_count: 2,
+        max_count: 4,
+        biomes: &["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:mantaray",
+        category: "water_ambient",
+        weight: 12,
+        min_count: 2,
+        max_count: 5,
+        biomes: &[
+            "minecraft:ocean", "minecraft:deep_ocean", "minecraft:frozen_ocean",
+            "minecraft:deep_frozen_ocean", "minecraft:cold_ocean", "minecraft:deep_cold_ocean",
+            "minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
+            "minecraft:river",
+        ],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:monkey",
+        category: "creature",
+        weight: 50,
+        min_count: 4,
+        max_count: 7,
+        biomes: &["minecraft:jungle", "minecraft:windswept_savanna", "minecraft:sparse_jungle"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:monkey",
+        category: "creature",
+        weight: 25,
+        min_count: 4,
+        max_count: 7,
+        biomes: &["minecraft:bamboo_jungle"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:ostrich",
+        category: "creature",
+        weight: 15,
+        min_count: 3,
+        max_count: 5,
+        biomes: &["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:owl",
+        category: "creature",
+        weight: 22,
+        min_count: 3,
+        max_count: 6,
+        biomes: &[
+            "minecraft:forest", "minecraft:birch_forest", "minecraft:old_growth_birch_forest",
+            "minecraft:dark_forest", "minecraft:flower_forest", "minecraft:wooded_badlands",
+            "minecraft:taiga", "minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga",
+            "minecraft:cherry_grove",
+        ],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:peacock",
+        category: "creature",
+        weight: 15,
+        min_count: 3,
+        max_count: 5,
+        biomes: &["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:peacock",
+        category: "creature",
+        weight: 50,
+        min_count: 4,
+        max_count: 7,
+        biomes: &["minecraft:jungle", "minecraft:windswept_savanna", "minecraft:sparse_jungle"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:peacock",
+        category: "creature",
+        weight: 25,
+        min_count: 4,
+        max_count: 7,
+        biomes: &["minecraft:bamboo_jungle"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:penguin",
+        category: "creature",
+        weight: 12,
+        min_count: 3,
+        max_count: 6,
+        biomes: &["minecraft:snowy_plains", "minecraft:snowy_slopes", "minecraft:snowy_beach"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:penguin",
+        category: "creature",
+        weight: 15,
+        min_count: 3,
+        max_count: 6,
+        biomes: &["minecraft:snowy_taiga"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:raccoon",
+        category: "creature",
+        weight: 16,
+        min_count: 2,
+        max_count: 5,
+        biomes: &[
+            "minecraft:plains", "minecraft:forest", "minecraft:birch_forest",
+            "minecraft:old_growth_birch_forest", "minecraft:sunflower_plains",
+            "minecraft:dark_forest", "minecraft:flower_forest", "minecraft:cherry_grove",
+        ],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:seahorse",
+        category: "water_ambient",
+        weight: 19,
+        min_count: 4,
+        max_count: 7,
+        biomes: &[
+            "minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
+            "minecraft:ocean", "minecraft:deep_ocean",
+        ],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:shark",
+        category: "water_creature",
+        weight: 13,
+        min_count: 2,
+        max_count: 3,
+        biomes: &[
+            "minecraft:ocean", "minecraft:deep_ocean", "minecraft:frozen_ocean",
+            "minecraft:deep_frozen_ocean", "minecraft:cold_ocean", "minecraft:deep_cold_ocean",
+            "minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
+        ],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:shroomie",
+        category: "creature",
+        weight: 20,
+        min_count: 5,
+        max_count: 7,
+        biomes: &["minecraft:mushroom_fields"],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:snail",
+        category: "creature",
+        weight: 12,
+        min_count: 3,
+        max_count: 5,
+        biomes: &[
+            "minecraft:plains", "minecraft:sunflower_plains", "minecraft:swamp",
+            "minecraft:forest", "minecraft:birch_forest", "minecraft:flower_forest",
+            "minecraft:river", "minecraft:cherry_grove",
+        ],
+    },
+    BiomeSpawnRule {
+        entity_id: "livingthings:snail",
+        category: "creature",
+        weight: 10,
+        min_count: 4,
+        max_count: 6,
+        biomes: &["minecraft:mushroom_fields"],
+    },
+];
+
+/// Return matching natural spawn rules for `(category, biome)`.
+pub fn potential_spawns_for(category: &str, biome: &str) -> Vec<&'static BiomeSpawnRule> {
+    BIOME_SPAWN_RULES
+        .iter()
+        .filter(|r| r.category == category && r.biomes.contains(&biome))
+        .collect()
+}
+
+/// Ancient Blaze combat state (matches `AncientBlazeEntity` synched data).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct AncientBlazeState {
+    pub charging_ticks: i32,
+    pub fireball_hits: u8,
+}
+
+impl AncientBlazeState {
+    pub fn newly_summoned() -> Self {
+        Self {
+            charging_ticks: ANCIENT_BLAZE_CHARGING_TICKS,
+            fireball_hits: 0,
+        }
+    }
+
+    pub fn tick(&mut self) {
+        if self.charging_ticks > 0 {
+            self.charging_ticks -= 1;
+        }
+    }
+}
+
+/// Outcome of evaluating an incoming hit on an Ancient Blaze.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AncientBlazeHit {
+    Allow,
+    CancelCharging,
+    CancelFireballShield,
+    CancelRangedDeflect,
+}
+
+/// Damage types that bypass invulnerability in vanilla 26.x.
+pub fn damage_bypasses_invulnerability(damage_type: &str) -> bool {
+    matches!(
+        damage_type,
+        "minecraft:out_of_world" | "minecraft:generic_kill" | "minecraft:generic_out_of_world"
+    )
+}
+
+/// Evaluate `AncientBlazeEntity.hurt(source, amount)` rules deterministically.
+pub fn evaluate_ancient_blaze_hit(
+    state: &mut AncientBlazeState,
+    damage_type: &str,
+    is_direct: bool,
+    is_player_large_fireball: bool,
+    roll_mod_4: u32,
+) -> AncientBlazeHit {
+    if damage_bypasses_invulnerability(damage_type) {
+        return AncientBlazeHit::Allow;
+    }
+    if state.charging_ticks > 0 {
+        return AncientBlazeHit::CancelCharging;
+    }
+    if is_player_large_fireball {
+        if state.fireball_hits < ANCIENT_BLAZE_LARGE_FIREBALL_AMOUNT {
+            state.fireball_hits += 1;
+            return AncientBlazeHit::CancelFireballShield;
+        }
+        return AncientBlazeHit::Allow;
+    }
+    if !is_direct && roll_mod_4 % 4 == 0 {
+        return AncientBlazeHit::CancelRangedDeflect;
+    }
+    AncientBlazeHit::Allow
+}
+
+/// Named enchanted weapon specification matching `NetherKnightEntity`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KnightWeapon {
+    pub item_id: &'static str,
+    pub custom_name: &'static str,
+    pub enchantments: Vec<(&'static str, i32)>,
+}
+
+/// Roll Nether Knight's mainhand + offhand weapons matching `createMainHandItem`/`createOffHandItem`.
+/// Returns `(mainhand, offhand)` with 50/50 sword/axe hand swap.
+pub fn roll_nether_knight_loadout(rng: &mut DeterministicRng) -> (KnightWeapon, KnightWeapon) {
+    let swap = rng.next_u32_mod(2) == 0;
+    let sword = roll_knight_sword(rng);
+    let axe = roll_knight_axe(rng);
+    if swap { (sword, axe) } else { (axe, sword) }
+}
+
+fn roll_knight_sword(rng: &mut DeterministicRng) -> KnightWeapon {
+    if rng.next_u32_mod(1000) == 0 {
+        KnightWeapon {
+            item_id: "minecraft:netherite_sword",
+            custom_name: "Buecher_wurm's Butter Knife",
+            enchantments: vec![
+                ("minecraft:sharpness", 4 + rng.next_u32_mod(6) as i32),
+                ("minecraft:fire_aspect", 1 + rng.next_u32_mod(2) as i32),
+                ("minecraft:knockback", 1 + rng.next_u32_mod(2) as i32),
+                ("minecraft:unbreaking", 1 + rng.next_u32_mod(3) as i32),
+                ("minecraft:looting", 1),
+            ],
+        }
+    } else {
+        let name = NETHER_KNIGHT_SWORDS[rng.next_u32_mod(NETHER_KNIGHT_SWORDS.len() as u32) as usize];
+        KnightWeapon {
+            item_id: "minecraft:netherite_sword",
+            custom_name: name,
+            enchantments: vec![
+                ("minecraft:sharpness", 2 + rng.next_u32_mod(3) as i32),
+                ("minecraft:looting", 1),
+            ],
+        }
+    }
+}
+
+fn roll_knight_axe(rng: &mut DeterministicRng) -> KnightWeapon {
+    if rng.next_u32_mod(1000) == 0 {
+        KnightWeapon {
+            item_id: "minecraft:netherite_axe",
+            custom_name: "Buecher_wurm's War Axe",
+            enchantments: vec![
+                ("minecraft:mending", 1),
+                ("minecraft:efficiency", 3 + rng.next_u32_mod(3) as i32),
+                ("minecraft:sharpness", 2),
+            ],
+        }
+    } else {
+        let name = NETHER_KNIGHT_AXES[rng.next_u32_mod(NETHER_KNIGHT_AXES.len() as u32) as usize];
+        KnightWeapon {
+            item_id: "minecraft:netherite_axe",
+            custom_name: name,
+            enchantments: vec![
+                ("minecraft:efficiency", 1 + rng.next_u32_mod(3) as i32),
+                ("minecraft:sharpness", 2),
+            ],
+        }
+    }
+}
+
+/// Whether a Nether Knight weapon drops on death (15% chance per hand).
+pub fn should_drop_knight_weapon(roll_unit: f64) -> bool {
+    roll_unit >= 0.0 && roll_unit < NETHER_KNIGHT_WEAPON_DROP_CHANCE
+}
+
+/// Durability damage applied to a dropped Nether Knight weapon (`500 + next_int(500)`).
+pub fn knight_weapon_drop_damage(roll_mod_500: u32) -> u32 {
+    500 + (roll_mod_500 % 500)
+}
+
+/// Shroomie mushroom drop item matching `ShroomieConfig` (`colorBrownWeight=50, colorRedWeight=50`).
+pub fn shroomie_mushroom_for_roll(roll_mod_100: u32) -> &'static str {
+    if roll_mod_100 % 100 < 50 {
+        "minecraft:brown_mushroom"
+    } else {
+        "minecraft:red_mushroom"
+    }
+}

@@ -1,6 +1,6 @@
 {
   "mod_id": "energymeter",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-17964bf6daa9/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -33,95 +33,165 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_block",
+      "step": "5:command",
       "ok": true,
-      "detail": "{\"block\":\"energymeter:meter\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"energymeter:meter[facing=north]\"}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"[Energy Meter] Set south = IN (prio 1) at (0,64,0)\"],\"ok\":true}"
+      "detail": "{\"block\":\"energymeter:meter\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"energymeter:meter[facing=north]\"}"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='IN' matched=True seen=['[Energy Meter] Set south = IN (prio 1) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+      "detail": "{\"chat\":[\"[Energy Meter] Error: front face is reserved for display\"],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"[Energy Meter] Set east = OUT (prio 4) at (0,64,0)\"],\"ok\":true}"
+      "detail": "needle='front face is reserved' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:command",
       "ok": true,
-      "detail": "needle='prio 4' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+      "detail": "{\"chat\":[\"[Energy Meter] Set south = IN (prio 1) at (0,100,0)\"],\"ok\":true}"
     },
     {
-      "step": "10:command",
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='Set south = IN' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] Set east = OUT (prio 4) at (0,100,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='prio 4' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "13:command",
       "ok": true,
       "detail": "{\"chat\":[\"[Energy Meter] Updated transfer_limit=2000\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_message",
+      "step": "14:assert_message",
       "ok": true,
-      "detail": "needle='transfer_limit=2000' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+      "detail": "needle='transfer_limit=2000' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
     },
     {
-      "step": "12:command",
+      "step": "15:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Energy Meter] Injected 2000 FE (est. 400.0 FE/t) at (0,64,0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Energy Meter] Injected 2000 FE (est. 400.0 FE/t) at (0,100,0)\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "16:assert_message",
       "ok": true,
-      "detail": "needle='Injected 2000 FE' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
-    },
-    {
-      "step": "14:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"[Energy Meter (0,64,0)] Rate: 400.0 FE/t | Total: 4.0 kFE | Status: SPLITTING | Mode: SPLIT/INSTANT | Int: 5t Tol: 5t Lim: 2000\"],\"ok\":true}"
-    },
-    {
-      "step": "15:assert_message",
-      "ok": true,
-      "detail": "needle='400.0 FE/t' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
-    },
-    {
-      "step": "16:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"[Energy Meter] (10+5)*100 = 1500 (1.5 kFE/t)\"],\"ok\":true}"
+      "detail": "needle='Injected 2000 FE' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
     },
     {
       "step": "17:assert_message",
       "ok": true,
-      "detail": "needle='1500' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+      "detail": "needle='est. 400.0 FE/t' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
     },
     {
-      "step": "18:command",
+      "step": "18:wait",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+      "detail": "slept 0.4s"
     },
     {
       "step": "19:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Energy Meter (0,100,0)] Rate: 0.0 FE/t | Total: 2.0 kFE | Status: IDLE | Mode: SPLIT/INSTANT | Int: 5t Tol: 5t Lim: 2000\"],\"ok\":true}"
     },
     {
-      "step": "20:command",
+      "step": "20:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"[External Monitor] Formed 2x1 monitor (controller at 2,64,0)\"],\"ok\":true}"
+      "detail": "needle='Total: 2.0 kFE' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
     },
     {
-      "step": "21:assert_message",
+      "step": "21:command",
       "ok": true,
-      "detail": "needle='2x1 monitor' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+      "detail": "{\"chat\":[\"[Energy Meter] (10+5)*100 = 1500 (1.5 kFE/t)\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='1500' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] 2.5 MFE/t\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='2.5 MFE/t' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.energymeter.meter] from loot table energymeter:blocks/meter\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_inventory",
+      "ok": true,
+      "detail": "energymeter:meter count=3 (need>=3) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"energy"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[External Monitor] Formed 2x1 monitor (controller at 2,100,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='2x1 monitor' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.energymeter.monitor] from loot table energymeter:blocks/monitor\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_inventory",
+      "ok": true,
+      "detail": "energymeter:monitor count=5 (need>=5) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"energy"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] Reset total energy at (0,100,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Reset total energy' matched=True seen=['[Energy Meter] Error: front face is reserved for display', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/block_picker_card.json skipped: recipe data/ae2importexportcard/recipe/block_picker_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/export_card.json skipped: recipe data/ae2importexportcard/recipe/export_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=9eaaa7 defaults=21501f recipes=54cd68\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 7.56
+  "log_tail": "Horizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_8: assets/expandedae/models/block/crafting/exp_crafting_accelerator_8.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_64k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_64k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_64: assets/expandedae/models/block/crafting/exp_crafting_accelerator_64.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_512k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_512k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_512: assets/expandedae/models/block/crafting/exp_crafting_accelerator_512.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_4k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_4k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_4: assets/expandedae/models/block/crafting/exp_crafting_accelerator_4.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_32k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_32k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_32: assets/expandedae/models/block/crafting/exp_crafting_accelerator_32.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_2k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_2k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_256k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_256k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_256: assets/expandedae/models/block/crafting/exp_crafting_accelerator_256.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_2: assets/expandedae/models/block/crafting/exp_crafting_accelerator_2.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_1m: assets/expandedae/models/block/crafting/exp_crafting_accelerator_1m.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_1k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_1k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_16k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_16k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_16: assets/expandedae/models/block/crafting/exp_crafting_accelerator_16.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_128k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_128k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_128: assets/expandedae/models/block/crafting/exp_crafting_accelerator_128.json\nHorizon: using the missing texture for expandedae:block/generics/front: assets/expandedae/textures/block/generics/front.png\nHorizon: using the missing texture for expandedae:block/generics/bottom: assets/expandedae/textures/block/generics/bottom.png\nHorizon: using the missing texture for expandedae:block/generics/top: assets/expandedae/textures/block/generics/top.png\nHorizon: using the missing texture for expandedae:block/generics/back: assets/expandedae/textures/block/generics/back.png\nHorizon: using the missing texture for expandedae:block/generics/side: assets/expandedae/textures/block/generics/side.png\nHorizon: block sprites: 1328 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.21s\nload pack tables: 2.30s\nload items: 2.45s\nHorizon: resources loaded in 2.5s; 39166 block states, 1719 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-energymeter-324169-37770.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=8bed64 features=de5b96 packs=8c9ea4 resources=21f5ba defaults=bf195f recipes=4190e1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 695.708246ms\nHorizon: live features ready in 754.72449ms\nHorizon: network recipes key: mods=1f7bb0 features=c30702 packs=ef4cd6 resources=930b4d defaults=563331 recipes=86c126\nHorizon: the network recipes are built (76 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.68
 }

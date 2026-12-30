@@ -1,0 +1,18 @@
+{
+  "port_id": "extendedae",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No AE2 ME grid/channel/autocrafting API in Horizon 0342a42 yet; ME cable parts, live AE/t network draw, and wireless pattern terminal require a Horizon AE2 port",
+    "43 custom client GUI screens, 34 container menus, and 9 TESRs are not ported; machines expose ModContainer slots and right-click status feedback",
+    "80 cross-mod recipes (incl. 3 using AE2-only #c:gems/fluix, #c:dusts/fluix, #c:dusts/quartz tags), 33 dependent advancements, and 1 ae2 tag are gated in mod/src/optional_data.rs (active only when ae2/ae2wtlib/appliede/appflux/megacells/mekanism are loaded); 11 foreign-serializer recipes (ae2:inscriber, ae2:transform, ae2wtlib:combine/upgrade, mekanism:crushing/enriching) are dropped",
+    "11 upstream Java Mixin patches and Curios integration cannot be ported 1:1 on Horizon 0342a42",
+    "assets/extendedae/ae2guide/ (498 GuideME files) omitted from .hmod",
+    "6 custom NeoForge model loaders (assembler_matrix_glass, ex_drive, active_formation_plane*, smart_annihilation_plane*) and 4 appliede:* parents normalized to standard vanilla models"
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled). Verified dist/extendedae.hmod (343,474 B, 676 entries, SHA-256 3e09fe2a6568f861ff8033247b5e5e526c5d8b934ec069d71ba4fce4b1e0d147, 35 declared blocks, 45 standalone items, texture_audit 100% ok=True, STATIC_OK #306). Live wave_verify.py passed 51/51 steps in 6.85s with 0 log_errors and 0 recipes: invalid ingredient warnings. Visual check PASS 24/24 sampled across extendedae_blocks.png and extendedae_extra.png (assembler matrix blocks, machines, entro blocks/cluster, ex_* machines, oversize_interface, wireless_connect/hub), 0 missing textures, 0 texture warnings."
+}

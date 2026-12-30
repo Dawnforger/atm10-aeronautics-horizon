@@ -42,9 +42,9 @@ impl Hooks for Mcwwindows {
                 BlockKind::Blinds => r.block_part(key, game::BlindsPart),
                 BlockKind::Shutter => r.block_part(key, game::ShutterPart),
                 BlockKind::Curtain => r.block_part(key, game::CurtainPart),
-                BlockKind::CurtainRod | BlockKind::OneWayGlass | BlockKind::OneWayPane => {
-                    r.block_part(key, game::HorizontalFacingPart)
-                }
+                BlockKind::CurtainRod => r.block_part(key, game::OppositeFacingPart),
+                BlockKind::OneWayGlass => r.block_part(key, game::CounterClockwiseFacingPart),
+                BlockKind::OneWayPane => r.block_part(key, game::HorizontalFacingPart),
                 BlockKind::ArrowSill => r.block_part(key, game::ArrowSillPart),
                 BlockKind::GothicWindow => r.block_part(key, game::GothicWindowPart),
                 BlockKind::MosaicBlock => r.block_part(key, game::MosaicBlockPart),
@@ -143,9 +143,75 @@ mod tests {
                 catalog::block_kind("mcwwindows:iron_shutter"),
                 Some(BlockKind::Shutter)
             );
+            assert_eq!(
+                catalog::block_kind("mcwwindows:oak_curtain_rod"),
+                Some(BlockKind::CurtainRod)
+            );
+            assert_eq!(
+                catalog::block_kind("mcwwindows:one_way_glass"),
+                Some(BlockKind::OneWayGlass)
+            );
+            assert_eq!(
+                catalog::block_kind("mcwwindows:one_way_glass_pane"),
+                Some(BlockKind::OneWayPane)
+            );
+            assert_eq!(
+                catalog::block_kind("mcwwindows:stone_brick_gothic"),
+                Some(BlockKind::GothicWindow)
+            );
+            assert_eq!(
+                catalog::block_kind("mcwwindows:stone_brick_arrow_slit"),
+                Some(BlockKind::ArrowSill)
+            );
+            assert_eq!(
+                catalog::block_kind("mcwwindows:oak_plank_parapet"),
+                Some(BlockKind::Parapet)
+            );
             assert!(catalog::is_fuel_block("mcwwindows:oak_window"));
             assert!(!catalog::is_fuel_block("mcwwindows:iron_shutter"));
             assert!(rules::is_valid_id(rules::MOD_ID));
+        });
+    }
+
+    #[test]
+    fn run_mod_command_handles_info_and_ignores_others() {
+        let entries = vec![ModEntry::new("mcwwindows", Box::new(Mcwwindows))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let dim = DimensionKey::OVERWORLD;
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Gamemasters,
+            };
+            let ok_cmd = CommandInvocation::new(
+                vec!["mcwwindows".into(), "info".into()],
+                Vec::new(),
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ok_ev = RunModCommandEvent {
+                source: &source,
+                command: &ok_cmd,
+                cancelled: false,
+            };
+            assert!(matches!(
+                Mcwwindows.run_mod_command(&mut host, &mut ok_ev),
+                Flow::Cancel
+            ));
+            let other_cmd = CommandInvocation::new(
+                vec!["other".into(), "info".into()],
+                Vec::new(),
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let mut other_ev = RunModCommandEvent {
+                source: &source,
+                command: &other_cmd,
+                cancelled: false,
+            };
+            assert!(matches!(
+                Mcwwindows.run_mod_command(&mut host, &mut other_ev),
+                Flow::Continue
+            ));
         });
     }
 

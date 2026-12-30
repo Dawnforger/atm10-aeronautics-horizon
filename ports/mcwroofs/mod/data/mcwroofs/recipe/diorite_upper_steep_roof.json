@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:diorite",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:diorite_upper_steep_roof"
+  }
+}

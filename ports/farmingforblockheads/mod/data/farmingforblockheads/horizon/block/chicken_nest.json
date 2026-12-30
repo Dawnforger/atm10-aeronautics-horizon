@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:hay_block",
+  "template": "minecraft:oak_planks",
   "item": true,
   "properties": {
     "hardness": 1.0,

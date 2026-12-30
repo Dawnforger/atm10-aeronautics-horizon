@@ -2,21 +2,33 @@
 """Generate clean-room Horizon 26.4.1 content descriptors for Macaw's Lights and Lamps (`mcwlights`).
 
 Asset policy: ARR_USE_JAR
-- NEVER copies upstream textures, models, sounds, blockstates, or lang files into mod/ or .hmod.
-- Wires the player's local verified jar via `cargo-horizon-mod horizon-mod use-jar` (`[[jar]]` layer).
-- Emits 100% clean-room:
+- NEVER copies upstream textures, models, sounds, blockstates, or lang files into mod/assets/.
+- Wires the player's local verified jar via `[[jar]]` (`assets/mcwlights`, `data/mcwlights/tags`,
+  `data/minecraft/tags`).
+- Emits 100% clean-room / MC 26.4.1 normalized content:
   * `data/mcwlights/horizon/block/<id>.json` for all 140 blocks (templates, state_properties,
     state_light, hardness/resistance, real block sound IDs, cooking_fuel components).
-  * `data/mcwlights/loot_table/blocks/*_slab.json` (4 clean-room 26.4.1 slab loot tables using
-    `minecraft:match_block`, overriding the jar's legacy `minecraft:block_state_property`).
-  * `data/mcwlights/horizon/creative_tab/mcwlights_tab.json` listing all 140 items.
-  * `assets/mcwlights/items/<id>.json` (140 26.4.1 item model definition pointers to the jar's
-    `mcwlights:item/<id>` model id — zero upstream asset bytes).
+  * `data/mcwlights/loot_table/blocks/<id>.json` for all 140 blocks (MC 26.4.1 schema: int rolls,
+    no bonus_rolls, `condition: {type: survives_explosion}` / entry `modifier` with `match_block`).
+  * `data/mcwlights/recipe/<id>.json` for all 140 recipes (converted from 1.21.1 object ingredients
+    to MC 26.4.1 flat strings / tag strings / string arrays).
+  * `data/mcwlights/advancement/recipes/*.json` for all 14 recipe advancements (MC 26.4.1 plural
+    `recipes` key, flat string `items`, `_ceiling_lamp` -> `_ceiling_light` typo fix, valid
+    `has_the_recipe` targets covering all 140 recipes).
+  * `data/mcwlights/horizon/creative_tab/lights_tab.json` listing all 140 items.
+  * `assets/mcwlights/items/<id>.json` (140 26.4.1 item model definition pointers).
+  * 10 MC 26.4.1 model compatibility overrides in `assets/mcwlights/models/block/`:
+    - `copper_chain.json`, `golden_chain.json` (`minecraft:block/template_chain`, `texture` key).
+    - 8 `*_wall_lantern.json` (`minecraft:block/chain` -> `minecraft:block/iron_chain`).
+  * `assets/minecraft/atlases/blocks.json` listing all 66 `mcwlights` block/item textures.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
@@ -33,7 +45,7 @@ NS = "mcwlights"
 
 TAKE_PREFIXES = [
     "assets/mcwlights",
-    "data/mcwlights",
+    "data/mcwlights/tags",
     "data/minecraft/tags",
 ]
 
@@ -286,41 +298,219 @@ def build_block_specs() -> dict[str, dict]:
     return specs
 
 
-def write_slab_loot_tables() -> int:
-    """Emit 4 clean-room MC 26.4.1 slab loot tables using `minecraft:match_block`."""
-    for bid in SLABS:
-        table = {
-            "type": "minecraft:block",
-            "pools": [
-                {
-                    "rolls": 1.0,
-                    "bonus_rolls": 0.0,
-                    "entries": [
-                        {
-                            "type": "minecraft:item",
-                            "name": f"{NS}:{bid}",
-                            "functions": [
-                                {
-                                    "function": "minecraft:set_count",
-                                    "count": 2.0,
-                                    "add": False,
-                                    "conditions": [
-                                        {
-                                            "condition": "minecraft:match_block",
-                                            "block": f"{NS}:{bid}",
-                                            "properties": {"type": "double"},
-                                        }
-                                    ],
-                                },
-                                {"function": "minecraft:explosion_decay"},
-                            ],
-                        }
-                    ],
-                }
-            ],
-        }
+def write_loot_tables(specs: dict[str, dict]) -> int:
+    """Emit all 140 clean-room MC 26.4.1 block loot tables (matching vanilla 26.4.1 schema)."""
+    slab_set = set(SLABS)
+    for bid in sorted(specs):
+        if bid in slab_set:
+            table = {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "rolls": 1,
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "name": f"{NS}:{bid}",
+                                "modifier": [
+                                    {
+                                        "type": "minecraft:set_count",
+                                        "condition": {
+                                            "type": "minecraft:match_block",
+                                            "blocks": f"{NS}:{bid}",
+                                            "state": {"type": "double"},
+                                        },
+                                        "count": 2,
+                                    },
+                                    {
+                                        "type": "minecraft:explosion_decay",
+                                    },
+                                ],
+                            }
+                        ],
+                    }
+                ],
+                "random_sequence": f"{NS}:blocks/{bid}",
+            }
+        else:
+            table = {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "rolls": 1,
+                        "condition": {"type": "minecraft:survives_explosion"},
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "name": f"{NS}:{bid}",
+                            }
+                        ],
+                    }
+                ],
+                "random_sequence": f"{NS}:blocks/{bid}",
+            }
         cc.write_json(MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{bid}.json", table)
-    return len(SLABS)
+    return len(specs)
+
+
+def flatten_ingredient(ing: object) -> str | list[str]:
+    """Convert a 1.21.1 recipe ingredient object/list to Horizon MC 26.4.1 flat string(s)."""
+    if isinstance(ing, str):
+        return ing
+    if isinstance(ing, dict):
+        if "item" in ing and isinstance(ing["item"], str):
+            assert not ing["item"].startswith("#c:"), f"Unexpected #c: item {ing}"
+            return ing["item"]
+        if "tag" in ing and isinstance(ing["tag"], str):
+            assert not ing["tag"].startswith("c:"), f"Unresolved #c: tag {ing}"
+            return f"#{ing['tag']}"
+        raise ValueError(f"Unsupported recipe ingredient dict: {ing}")
+    if isinstance(ing, list):
+        items = [flatten_ingredient(sub) for sub in ing]
+        flat: list[str] = []
+        for it in items:
+            if isinstance(it, str):
+                flat.append(it)
+            else:
+                flat.extend(it)
+        return flat
+    raise ValueError(f"Unsupported recipe ingredient value: {ing}")
+
+
+def write_recipes_and_advancements(zf: zipfile.ZipFile, specs: dict[str, dict]) -> tuple[int, int]:
+    """Convert all 140 recipes & 14 advancements from the jar into strict MC 26.4.1 JSON."""
+    recipe_names: set[str] = set()
+    for name in sorted(zf.namelist()):
+        if not (name.startswith(f"data/{NS}/recipe/") and name.endswith(".json")):
+            continue
+        raw = json.loads(zf.read(name).decode("utf-8"))
+        out: dict = {"type": raw["type"]}
+        if "group" in raw:
+            out["group"] = raw["group"]
+        if "category" in raw:
+            out["category"] = raw["category"]
+        if raw["type"] == "minecraft:crafting_shaped":
+            out["pattern"] = raw["pattern"]
+            out["key"] = {k: flatten_ingredient(v) for k, v in raw["key"].items()}
+        elif raw["type"] == "minecraft:crafting_shapeless":
+            out["ingredients"] = [flatten_ingredient(v) for v in raw["ingredients"]]
+        else:
+            raise ValueError(f"Unexpected recipe type in {name}: {raw['type']}")
+        res = raw["result"]
+        assert isinstance(res, dict) and res.get("id") in {f"{NS}:{b}" for b in specs}, (
+            f"Unexpected recipe result in {name}: {res}"
+        )
+        out["result"] = {"id": res["id"]}
+        if res.get("count", 1) != 1:
+            out["result"]["count"] = int(res["count"])
+
+        rel = name[len(f"data/{NS}/recipe/"):]
+        recipe_names.add(f"{NS}:{rel[:-5]}")
+        cc.write_json(MOD_DIR / "data" / NS / "recipe" / rel, out)
+
+    assert len(recipe_names) == 140, f"Expected 140 recipes, got {len(recipe_names)}"
+
+    adv_count = 0
+    unlocked: set[str] = set()
+    for name in sorted(zf.namelist()):
+        if not (name.startswith(f"data/{NS}/advancement/") and name.endswith(".json")):
+            continue
+        raw = json.loads(zf.read(name).decode("utf-8"))
+        rewards = [
+            r.replace("_ceiling_lamp", "_ceiling_light")
+            for r in raw.get("rewards", {}).get("recipes", [])
+        ]
+        for r in rewards:
+            assert r in recipe_names, f"Advancement {name} references unknown recipe {r}"
+            unlocked.add(r)
+
+        new_criteria: dict = {}
+        for cname, cobj in raw.get("criteria", {}).items():
+            trig = cobj.get("trigger")
+            cond = dict(cobj.get("conditions", {}))
+            if trig == "minecraft:inventory_changed":
+                new_items = []
+                for pred in cond.get("items", []):
+                    p = dict(pred)
+                    if isinstance(p.get("items"), list) and len(p["items"]) == 1:
+                        p["items"] = p["items"][0]
+                    new_items.append(p)
+                cond["items"] = new_items
+            elif trig == "minecraft:recipe_unlocked":
+                rec = cond.pop("recipe", cond.get("recipes", ""))
+                if isinstance(rec, str):
+                    rec = rec.replace("_ceiling_lamp", "_ceiling_light")
+                if rec not in recipe_names:
+                    rec = rewards[0]
+                cond["recipes"] = rec
+            new_criteria[cname] = {"trigger": trig, "conditions": cond}
+
+        out_adv = {
+            "parent": raw.get("parent", "minecraft:recipes/root"),
+            "criteria": new_criteria,
+            "requirements": raw.get("requirements", [list(new_criteria.keys())]),
+            "rewards": {"recipes": rewards},
+        }
+        rel = name[len(f"data/{NS}/advancement/"):]
+        cc.write_json(MOD_DIR / "data" / NS / "advancement" / rel, out_adv)
+        adv_count += 1
+
+    assert unlocked == recipe_names, (
+        f"Advancement coverage mismatch: missing={sorted(recipe_names - unlocked)} extra={sorted(unlocked - recipe_names)}"
+    )
+    return len(recipe_names), adv_count
+
+
+def write_model_compat_overrides() -> int:
+    """Emit clean-room MC 26.4.1 overrides for the 10 models referencing removed `chain` model/texture."""
+    models_dir = MOD_DIR / "assets" / NS / "models" / "block"
+    count = 0
+    # 1. copper_chain & golden_chain: `block/chain` -> `minecraft:block/template_chain` with `texture` key
+    for cid in CHAINS:
+        model = {
+            "parent": "minecraft:block/template_chain",
+            "render_type": "cutout",
+            "textures": {
+                "texture": f"{NS}:block/{cid}",
+            },
+        }
+        cc.write_json(models_dir / f"{cid}.json", model)
+        count += 1
+
+    # 2. 8 wall lanterns: `minecraft:block/chain` -> `minecraft:block/iron_chain`
+    for bid in WALL_LANTERNS:
+        tex0 = "minecraft:block/lantern" if bid == "wall_lantern" else f"{NS}:block/{bid.replace('_wall_lantern', '_lantern')}"
+        model = {
+            "parent": f"{NS}:block/parent/wall_lantern",
+            "textures": {
+                "0": tex0,
+                "1": "minecraft:block/iron_chain",
+                "2": "minecraft:block/anvil",
+                "3": "minecraft:block/stripped_spruce_log",
+                "particle": tex0,
+            },
+        }
+        cc.write_json(models_dir / f"{bid}.json", model)
+        count += 1
+    return count
+
+
+def write_blocks_atlas(zf: zipfile.ZipFile) -> int:
+    """Emit clean-room `assets/minecraft/atlases/blocks.json` listing all `mcwlights` block/item textures."""
+    prefix = f"assets/{NS}/textures/"
+    resources = sorted(
+        f"{NS}:{name[len(prefix):-4]}"
+        for name in zf.namelist()
+        if name.startswith(prefix) and name.endswith(".png")
+    )
+    atlas = {
+        "sources": [
+            {"type": "minecraft:single", "resource": res}
+            for res in resources
+        ]
+    }
+    cc.write_json(MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json", atlas)
+    return len(resources)
 
 
 def ensure_use_jar() -> None:
@@ -335,22 +525,53 @@ def ensure_use_jar() -> None:
     print(f"[ARR] Staged [[jar]] layer from {JAR_PATH.name}")
 
 
+def verify_zero_arr_leaks(zf: zipfile.ZipFile) -> None:
+    """Fail if any forbidden upstream asset dir exists or any file in mod/assets/ is byte-identical to the jar."""
+    for forbidden in ("textures", "sounds", "lang", "blockstates"):
+        p = MOD_DIR / "assets" / NS / forbidden
+        assert not p.exists(), f"ARR violation: found {p} in mod/assets/"
+
+    jar_names = set(zf.namelist())
+    assets_root = MOD_DIR / "assets"
+    for p in sorted(assets_root.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(MOD_DIR).as_posix()
+        if rel in jar_names:
+            mh = hashlib.sha256(p.read_bytes()).hexdigest()
+            jh = hashlib.sha256(zf.read(rel)).hexdigest()
+            assert mh != jh, f"ARR violation: byte-identical jar asset copied to {rel}"
+
+
 def main() -> None:
     ensure_use_jar()
+    if not JAR_PATH.exists():
+        raise FileNotFoundError(f"Source jar not found: {JAR_PATH}")
 
-    # Keep mod/data and mod/assets strictly clean-room & regenerated deterministically.
-    import shutil
-    for sub in (MOD_DIR / "data" / NS / "horizon", MOD_DIR / "data" / NS / "loot_table", MOD_DIR / "assets" / NS / "items"):
+    # Clean generated directories for deterministic regeneration.
+    for sub in (
+        MOD_DIR / "data" / NS / "horizon",
+        MOD_DIR / "data" / NS / "loot_table",
+        MOD_DIR / "data" / NS / "recipe",
+        MOD_DIR / "data" / NS / "advancement",
+        MOD_DIR / "assets" / NS / "items",
+        MOD_DIR / "assets" / NS / "models",
+        MOD_DIR / "assets" / "minecraft" / "atlases",
+    ):
         if sub.exists():
             shutil.rmtree(sub)
 
     specs = build_block_specs()
     for bid, spec in sorted(specs.items()):
         cc.write_json(MOD_DIR / "data" / NS / "horizon" / "block" / f"{bid}.json", spec)
-        # Clean-room 26.4.1 item model definition pointer to jar model id
         cc.write_item_definition(MOD_DIR, NS, bid, f"{NS}:item/{bid}")
 
-    loot_count = write_slab_loot_tables()
+    loot_count = write_loot_tables(specs)
+    with zipfile.ZipFile(JAR_PATH) as zf:
+        recipe_count, adv_count = write_recipes_and_advancements(zf, specs)
+        model_override_count = write_model_compat_overrides()
+        atlas_count = write_blocks_atlas(zf)
+        verify_zero_arr_leaks(zf)
 
     # Clean-room creative tab listing all 140 items
     tab = {
@@ -360,12 +581,11 @@ def main() -> None:
     }
     cc.write_json(MOD_DIR / "data" / NS / "horizon" / "creative_tab" / "lights_tab.json", tab)
 
-    # Sanity check: ensure zero forbidden upstream asset files were copied into mod/assets/
-    for forbidden in ("textures", "models", "sounds", "lang", "blockstates"):
-        p = MOD_DIR / "assets" / NS / forbidden
-        assert not p.exists(), f"ARR violation: found {p} in mod/assets/"
-
-    print(f"[ARR_USE_JAR] Generated {len(specs)} blocks, {len(specs)} item defs, {loot_count} slab loot overrides, 1 creative tab")
+    print(
+        f"[ARR_USE_JAR] Generated {len(specs)} blocks, {len(specs)} item defs, "
+        f"{loot_count} loot tables, {recipe_count} flat recipes, {adv_count} advancements, "
+        f"{model_override_count} model compat overrides, {atlas_count} atlas entries, 1 creative tab"
+    )
 
 
 if __name__ == "__main__":

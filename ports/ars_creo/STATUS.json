@@ -3,15 +3,18 @@
   "pkg_id": "ars_creo",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 65,
-  "tests_summary": "10/10 logic unit tests + 5/5 FakeHost SDK tests passed; zero warnings; .hmod built & verified portable (33541 bytes, SHA-256 506e0d07a6f096da901184910442253ae9a8779c27006e181d05e47a14e3a152)",
+  "status": "approved",
+  "parity_pct": 70,
+  "declared_blocks": 1,
+  "texture_score_pct": 100,
+  "tests_summary": "13/13 logic unit tests + 9/9 FakeHost SDK tests passed (0 warnings); content built with NOTICE + blocks atlas + MC 26.4.1 loot table + inline optional_data.rs gated recipe; texture_audit ok=True tex=100% blk=1/1 itm=1/1 arr=0; .hmod built & checked portable (36060 bytes, 24 entries, SHA-256 ef42b183d496fe7cd2dc181b71facdd37af9684a219c9176e1b987de71a8c8b5)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_creo.hmod",
   "gaps": [
-    "Horizon 0342a42 content namespace fence forbids writing data/create/tags/block/brittle.json without owning `create`, which collides with the `create` mod itself; omitted from .hmod and `create` removed from horizon-mod.toml namespaces.",
+    "Cross-mod recipe (`recipe/ars_creo:starbuncle_wheel` requiring `ars_nouveau:starbuncle_charm` and `create:water_wheel`) is gated via `Hooks::data_pack_files` + inline `mod/src/optional_data.rs` until both `ars_nouveau` and `create` are loaded.",
+    "Horizon 0342a42 content namespace fence forbids writing data/create/tags/block/brittle.json without owning `create`, which collides with the `create` mod itself; omitted from .hmod and `create` omitted from horizon-mod.toml.",
     "Live Create kinetic shaft attachment (BlockStressValues.CAPACITIES / GeneratingKineticBlockEntity network injection) awaits the `create` port exposing a cross-mod capability.",
-    "Live Ars Nouveau contraption behaviors (Basic/Timer/Enchanted Spell Turrets, SourceJarBehavior, PortalBehavior, RitualBehavior), DisplaySources (SourceJarDisplaySource, TurretDisplaySource), and PotionTank fluid capability on PotionJarTile await both `ars_nouveau` and `create` ports exposing cross-mod registries/capabilities; exact domain rules are implemented and unit-tested in mod/src/rules.rs.",
+    "Live Ars Nouveau contraption behaviors (Basic/Timer/Enchanted Spell Turrets, SourceJarBehavior, PortalBehavior, RitualBehavior), DisplaySources (SourceJarDisplaySource, TurretDisplaySource), and PotionTank fluid capability on PotionJarTile await both `ars_nouveau` and `create` ports exposing cross-mod registries/capabilities; exact domain rules are implemented and unit-tested in mod/src/rules.rs and inspected via `ars_creo source` / `ars_creo display turret`.",
     "SourceUtilMixin (bytecode mixin for infinite contraption source short-circuit) and GeoEntityRendererMixin (Create train hats on GeckoLib entities) have no Horizon 0342a42 mod-API equivalents.",
     "GeckoLib runtime skeletal animation (starbuncle_wheel_animation.json) is not natively supported in Horizon 0342a42; replaced with a static 27-element converted 3D block/item model using the extracted starbuncle_wheel.png texture."
   ]

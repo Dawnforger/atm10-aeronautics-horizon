@@ -51,9 +51,148 @@
     {
       "action": "assert_block",
       "x": 11,
+      "y": 87,
+      "z": 36,
+      "contains": "chest"
+    },
+    {
+      "action": "assert_block",
+      "x": 11,
+      "y": 91,
+      "z": 43,
+      "contains": "chest"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 83,
+      "z": 35,
+      "contains": "barrel"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 83,
+      "z": 21,
+      "contains": "chiseled_bookshelf"
+    },
+    {
+      "action": "assert_block",
+      "x": 11,
       "y": 88,
       "z": 43,
       "contains": "lectern"
+    },
+    {
+      "action": "assert_block",
+      "x": 11,
+      "y": 111,
+      "z": 41,
+      "contains": "white_banner"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 14 83 35 Items[9]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:turtle_scute"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 14 83 21 Items[0]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:aqua_affinity"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 11 91 43 Items[13]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:enchanted_golden_apple"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 11 91 43 Items[16]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:diamond"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 11 91 43 Items[20]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:tide_armor_trim_smithing_template"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 11 88 43 Book"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:writable_book"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 11 83 25 SpawnData"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:pillager"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 11 111 41 components"
+    },
+    {
+      "action": "assert_message",
+      "contains": "block.minecraft.ominous_banner"
+    },
+    {
+      "action": "command",
+      "cmd": "data get block 11 111 41 patterns[0]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:rhombus"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if entity @e[type=minecraft:pillager]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Test passed. Count: 16"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if entity @e[type=minecraft:vindicator]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Test passed. Count: 3"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if entity @e[type=minecraft:illusioner]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Test passed. Count: 2"
+    },
+    {
+      "action": "command",
+      "cmd": "data get entity @e[type=minecraft:pillager,limit=1,nbt={PatrolLeader:1b}] equipment.head.id"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:white_banner"
     },
     {
       "action": "command",
@@ -62,6 +201,14 @@
     {
       "action": "assert_message",
       "contains": "illagerwarship:warship"
+    },
+    {
+      "action": "assert_message",
+      "contains": "25x48x48"
+    },
+    {
+      "action": "assert_message",
+      "contains": "spacing=45"
     }
   ],
   "forbidden_log_patterns": [

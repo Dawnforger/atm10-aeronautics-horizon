@@ -6,6 +6,18 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "tp @p 0.5 100 0.5"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -4 100 -4 8 103 8 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -4 99 -4 8 99 8 minecraft:stone"
+    },
+    {
+      "action": "command",
       "cmd": "xycraft_world info"
     },
     {
@@ -22,6 +34,14 @@
     },
     {
       "action": "command",
+      "cmd": "xycraft_world catalog ores"
+    },
+    {
+      "action": "assert_message",
+      "contains": "xycraft_world/ores: 18 blocks"
+    },
+    {
+      "action": "command",
       "cmd": "xycraft_world lamp_power 12"
     },
     {
@@ -30,11 +50,19 @@
     },
     {
       "action": "command",
-      "cmd": "xycraft_world lamp_power 12"
+      "cmd": "xycraft_world lamp_power 0"
     },
     {
       "action": "assert_message",
-      "contains": "inverted=3"
+      "contains": "inverted=15"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_world atmosphere 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0 active volume(s)"
     },
     {
       "action": "command",
@@ -42,16 +70,171 @@
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 xycraft_world:lamp_rgb_glowing_red"
+      "cmd": "give @p xycraft_world:xychorium_gem_blue 4"
     },
     {
       "action": "command",
-      "cmd": "setblock ~1 ~ ~2 xycraft_world:glass_viewer_immortal"
+      "cmd": "setblock 2 100 0 xycraft_world:aluminum_ore_stone"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "xycraft_world:aluminum_ore_stone"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[item.xycraft_world.raw_aluminum]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 xycraft_world:xychorium_ore_stone_blue"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "block": "xycraft_world:xychorium_ore_stone_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[item.xycraft_world.xychorium_gem_blue]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 xycraft_world:lamp_rgb_glowing_red"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "xycraft_world:lamp_rgb_glowing_red"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[block.xycraft_world.lamp_rgb_glowing_white]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 xycraft_world:aurey_block_fx_blue"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "block": "xycraft_world:aurey_block_fx_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[block.xycraft_world.aurey_block_matte_pink]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 xycraft_world:glass_viewer_rgb_red"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "xycraft_world:glass_viewer_rgb_red"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[block.xycraft_world.glass_viewer_rgb_white]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 xycraft_world:lamp_cube_red"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "block": "xycraft_world:lamp_cube_red"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 7 100 0 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[block.xycraft_world.lamp_cube_white]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 xycraft_world:aluminum_bricks_cloud_blue"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 2],
+      "block": "xycraft_world:aluminum_bricks_cloud_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 xycraft_world:glass_viewer_immortal"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 2],
+      "block": "xycraft_world:glass_viewer_immortal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 xycraft_world:geyser"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 2],
+      "block": "xycraft_world:geyser"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 xycraft_world:lamp_lantern_cyan"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 2],
+      "block": "xycraft_world:lamp_lantern_cyan"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 xycraft_world:lamp_pillar_lime"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 2],
+      "block": "xycraft_world:lamp_pillar_lime"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 2 xycraft_world:lamp_pole_blue"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 2],
+      "block": "xycraft_world:lamp_pole_blue"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*xycraft_world",
     "panicked at.*xycraft_world",
+    "invalid data file.*xycraft_world",
+    "unknown block.*xycraft_world",
+    "unknown item.*xycraft_world",
     "native blocks and items of xycraft_world"
   ]
 }

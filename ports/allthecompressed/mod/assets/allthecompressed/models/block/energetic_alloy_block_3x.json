@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "enderio:block/energetic_alloy_block",
+    "all": "allthecompressed:block/compat/energetic_alloy_block",
     "overlay": "allthecompressed:block/layer_3",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/energetic_alloy_block"
   }
 }

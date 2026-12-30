@@ -1,6 +1,6 @@
 {
   "mod_id": "mcwholidays",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-0a8b6107ede7/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-eeb2131af1b9/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -33,25 +33,195 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [item.mcwholidays.candy_cane] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"mcwholidays:blue_string_lights: string_lights(twinkle)\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "needle='string_lights(twinkle)' matched=True seen=['mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"toggled mcwholidays:ghost -> mcwholidays:happy_ghost [facing=east]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"mcwholidays:garland: garland(auto-shape)\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='mcwholidays:happy_ghost' matched=True seen=['toggled mcwholidays:ghost -> mcwholidays:happy_ghost [facing=east]', 'Changed the block at 0, 64, 0', 'Gave 4 [item.mcwholidays.candy_cane] to Player93151', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+      "detail": "needle='garland(auto-shape)' matched=True seen=['mcwholidays:garland: garland(auto-shape)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='nutrition=2' matched=True seen=['mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [item.mcwholidays.candy_cane] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"toggled mcwholidays:ghost -> mcwholidays:happy_ghost [facing=east]\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='mcwholidays:happy_ghost' matched=True seen=['mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"toggled mcwholidays:happy_ghost -> mcwholidays:haunting_ghost [facing=east]\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='mcwholidays:haunting_ghost' matched=True seen=['mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"toggled mcwholidays:haunting_ghost -> mcwholidays:ghost [facing=east]\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='toggled mcwholidays:haunting_ghost -> mcwholidays:ghost' matched=True seen=['mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"toggled mcwholidays:bat_sleeping -> mcwholidays:bat_awake [facing=south]\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='mcwholidays:bat_awake' matched=True seen=['mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"toggled mcwholidays:red_stocking -> mcwholidays:couple_red_stockings [facing=west]\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='mcwholidays:couple_red_stockings' matched=True seen=['mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"toggled mcwholidays:blue_string_lights twinkle=true\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='twinkle=true' matched=True seen=['mcwholidays:candy_cane: food(nutrition=2,saturation=0.8,consume=0.8s)', 'mcwholidays:garland: garland(auto-shape)', 'mcwholidays:blue_string_lights: string_lights(twinkle)', 'mcwholidays:ghost: toggle->mcwholidays:happy_ghost, tooltip(toggle.desc)', 'mcwholidays 1.1.2 (ARR_USE_JAR): 334 blocks, 335 items, 327 recipes, 334 loot tables, 83 advancements (Halloween: 79, Christmas: 248)']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.mcwholidays.orn_red_garland] from loot table mcwholidays:blocks/orn_red_garland\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='orn_red_garland' matched=True seen=['Changed the block at 1, 100, 0', 'toggled mcwholidays:haunting_ghost -> mcwholidays:ghost [facing=east]', 'toggled mcwholidays:happy_ghost -> mcwholidays:haunting_ghost [facing=east]', 'toggled mcwholidays:ghost -> mcwholidays:happy_ghost [facing=east]', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 3 [block.mcwholidays.unmeltable_snow] from loot table mcwholidays:blocks/unmeltable_snow\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='unmeltable_snow' matched=True seen=['toggled mcwholidays:bat_sleeping -> mcwholidays:bat_awake [facing=south]', 'Changed the block at 1, 100, 0', 'toggled mcwholidays:haunting_ghost -> mcwholidays:ghost [facing=east]', 'toggled mcwholidays:happy_ghost -> mcwholidays:haunting_ghost [facing=east]', 'toggled mcwholidays:ghost -> mcwholidays:happy_ghost [facing=east]']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.mcwholidays.big_red_present] from loot table mcwholidays:blocks/big_red_present\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='big_red_present' matched=True seen=['Changed the block at 2, 100, 0', 'toggled mcwholidays:bat_sleeping -> mcwholidays:bat_awake [facing=south]', 'Changed the block at 1, 100, 0', 'toggled mcwholidays:haunting_ghost -> mcwholidays:ghost [facing=east]', 'toggled mcwholidays:happy_ghost -> mcwholidays:haunting_ghost [facing=east]']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/237f58196891ebe1\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.59s\nload items: 0.75s\nHorizon: resources loaded in 0.8s; 40671 block states, 2066 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwholidays-1171727-73903.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 341.398798ms\nHorizon: network recipes key: mods=665f74 features=b5a9f7 packs=30521a resources=26cd5b defaults=e6c8db recipes=3d7ad5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 401.527005ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=c38bac features=b55b4b packs=dcc64e resources=64c954 defaults=d359be recipes=7b75fa\nHorizon: the network recipes are built (809 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.56
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9f9109607dcdbd93\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4714 images in 4523 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.36s\nload pack tables: 2.48s\nload items: 2.72s\nHorizon: resources loaded in 2.8s; 40654 block states, 2021 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwholidays-361698-78330.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 361.17871ms\nHorizon: network recipes key: mods=5b289b features=46a219 packs=a26f92 resources=33d863 defaults=12cb8a recipes=a3ffbf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 423.684203ms\nHorizon: network recipes key: mods=e3fe9d features=793db3 packs=197b0b resources=6f9169 defaults=2eb72b recipes=6736fa\nHorizon: the network recipes are built (754 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.41
 }

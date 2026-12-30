@@ -10,6 +10,11 @@ mod tests {
     #[test]
     fn mod_id_and_constants_match_upstream() {
         assert!(is_valid_id(MOD_ID));
+        assert!(is_valid_id(RS_MOD_ID));
+        assert!(!HELP_TOOLTIP_KEY.is_empty());
+        assert!(!HELP_TOOLTIP_FALLBACK.is_empty());
+        assert_eq!(HELP_TOOLTIP_GRAY_COLOR, "#aaaaaa");
+        assert_eq!(HELP_TOOLTIP_GRAY_ARGB, 0xFFAA_AAAA);
         assert!(!is_valid_id(""));
         assert!(!is_valid_id("BadId"));
         assert_eq!(DEFAULT_ENERGY_USAGE, 100);
@@ -229,5 +234,96 @@ mod tests {
         assert!(TransmitterRegistry::deserialize("v1\nnode=bad\n").is_err());
         assert!(TransmitterRegistry::deserialize("v1\nenergy=nope\n").is_err());
         assert!(TransmitterRegistry::deserialize("v1\nnode=ow|0|1|2|purple|down|ignore|2|1\n").is_err());
+    }
+
+    #[test]
+    fn config_toml_parses_defaults_clamps_and_warns() {
+        let default_toml = TransmitterConfig::default_toml();
+        let (cfg, warnings) = TransmitterConfig::parse_toml(&default_toml);
+        assert_eq!(cfg.energy_usage, DEFAULT_ENERGY_USAGE);
+        assert!(warnings.is_empty());
+
+        let (cfg2, w2) = TransmitterConfig::parse_toml(
+            "# comment\n[other]\nenergyUsage = 999\n[interdimensionalWirelessTransmitter]\nenergyUsage = 350\n",
+        );
+        assert_eq!(cfg2.energy_usage, 350);
+        assert!(w2.is_empty());
+
+        // Snake-case fallback accepted.
+        let (cfg3, w3) = TransmitterConfig::parse_toml("energy_usage = 0\n");
+        assert_eq!(cfg3.energy_usage, 0);
+        assert!(w3.is_empty());
+
+        // Overflowing Long.MAX_VALUE clamps with warning.
+        let (cfg4, w4) = TransmitterConfig::parse_toml(&format!(
+            "[interdimensionalWirelessTransmitter]\nenergyUsage = {}\n",
+            u64::MAX
+        ));
+        assert_eq!(cfg4.energy_usage, MAX_ENERGY_USAGE);
+        assert_eq!(w4.len(), 1);
+
+        // Invalid value preserves default and records warning.
+        let (cfg5, w5) = TransmitterConfig::parse_toml(
+            "[interdimensionalWirelessTransmitter]\nenergyUsage = -5\n",
+        );
+        assert_eq!(cfg5.energy_usage, DEFAULT_ENERGY_USAGE);
+        assert_eq!(w5.len(), 1);
+    }
+
+    #[test]
+    fn conditional_data_pack_files_gate_on_refinedstorage() {
+        assert!(conditional_data_pack_files(false).is_empty());
+        let files = conditional_data_pack_files(true);
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].0, MAIN_RECIPE_KEY);
+        let text = std::str::from_utf8(&files[0].1).expect("valid utf-8");
+        assert!(text.contains("\"minecraft:crafting_shaped\""));
+        assert!(text.contains("\"refinedstorage:wireless_transmitter\""));
+        assert!(text.contains("\"minecraft:nether_star\""));
+        assert!(text.contains("\"minecraft:elytra\""));
+        assert!(text.contains("\"interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter\""));
+    }
+
+    #[test]
+    fn all_six_directions_connect_along_facing_axis_only() {
+        for dir in Direction::ALL {
+            let node = TransmitterNode::new(DyeColor::Green, dir, false);
+            let origin = [10, 100, -4];
+            let (target, face) = node.outgoing_connection(origin);
+            assert_eq!(target, dir.relative(origin));
+            assert_eq!(face, dir.opposite());
+            for incoming in Direction::ALL {
+                assert_eq!(
+                    node.can_accept_incoming(incoming, DyeColor::Green),
+                    incoming == dir
+                );
+                assert_eq!(
+                    node.can_accept_incoming(incoming, DyeColor::LightBlue),
+                    incoming == dir
+                );
+                assert!(!node.can_accept_incoming(incoming, DyeColor::Red));
+            }
+        }
+    }
+
+    #[test]
+    fn transmitting_icon_exact_frame_boundaries() {
+        let mut icon = TransmittingIconState::new(true);
+        for _ in 0..19 {
+            icon.tick(true);
+            assert_eq!(icon.sprite_index(), 1);
+        }
+        icon.tick(true); // 20th frame advances cycle
+        assert_eq!(icon.sprite_index(), 2);
+        for _ in 0..19 {
+            icon.tick(true);
+            assert_eq!(icon.sprite_index(), 2);
+        }
+        icon.tick(true); // 40th frame
+        assert_eq!(icon.sprite_index(), 3);
+        for _ in 0..20 {
+            icon.tick(true);
+        }
+        assert_eq!(icon.sprite_index(), 1);
     }
 }

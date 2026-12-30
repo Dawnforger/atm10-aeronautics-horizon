@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/grape_vine"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/grape_vine_full"
+      }
     }
-  }
+  ]
 }

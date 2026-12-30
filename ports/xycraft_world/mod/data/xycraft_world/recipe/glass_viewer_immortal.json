@@ -2,16 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    " O ",
-    "OGO",
-    " O "
+    "AOA",
+    "ORO",
+    "AOA"
   ],
   "key": {
+    "A": "#c:ingots/aluminum",
     "O": "minecraft:obsidian",
-    "G": "xycraft_world:glass_viewer"
+    "R": "xycraft_world:glass_viewer_reinforced"
   },
   "result": {
     "id": "xycraft_world:glass_viewer_immortal",
-    "count": 4
+    "count": 1
   }
 }

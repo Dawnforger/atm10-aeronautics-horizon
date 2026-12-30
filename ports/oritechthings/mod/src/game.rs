@@ -20,6 +20,18 @@ pub fn item_id(host: &dyn Host, stack: &ItemStack) -> String {
     stack.item().id(host)
 }
 
+/// Returns true if the player is currently in creative mode.
+pub fn is_player_creative(host: &dyn ServerHost, player: u128) -> bool {
+    host.player(player)
+        .and_then(|p| p.is_creative(host))
+        .unwrap_or(false)
+}
+
+/// Returns the `(id, level)` enchantments present on an optional tool stack.
+pub fn tool_enchantments(tool: Option<&ItemStack>) -> Vec<(String, u32)> {
+    tool.map(ItemStack::enchantments).unwrap_or_default()
+}
+
 /// Set a block state by id at `pos`.
 #[allow(dead_code)]
 pub fn set_block(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], name: &str) -> bool {

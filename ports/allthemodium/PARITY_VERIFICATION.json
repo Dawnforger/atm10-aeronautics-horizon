@@ -1,0 +1,20 @@
+{
+  "port_id": "allthemodium",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom dimensions (allthemodium:mining with custom flat chunk generator, the_other, the_beyond), custom biomes, worldgen structures (AP/Dungeon/PV), and custom sky renderers not yet ported",
+    "Piglich GeckoLib model/renderer/glow layer and custom PigLichAttackGoal AI not ported (uses minecraft:piglin template with exact 9999 HP / 12 dmg / 24 armor / 24 toughness attributes)",
+    "ThrownTrident entity/renderer and custom item-class overrides for ATMBow, Unobow, Vib_Shield, ATMMace, and ATMPaxel use vanilla template behavior (2D GUI models use upstream sprites; held special trident/shield use vanilla 3D models)",
+    "The 7 fluid/vapor bucket items use vanilla bucket models (minecraft:item/lava_bucket and minecraft:item/powder_snow_bucket) because Horizon does not support NeoForge neoforge:fluid_container / bucket_drip loaders",
+    "The 3 crushed_* items lack models/textures in the upstream jar; clean-room item models reuse raw_* sprites from the jar layer",
+    "The 4 fluids use tinted minecraft:block/lava_still (light_level 15) instead of the jar's animated fluid PNGs to avoid pre-pack missing texture warnings",
+    "ATMBrushableBlockEntity archaeology brushing and optional lootr/mekanism/tconstruct/jade/apotheosis/iceandfire/mysticalagriculture/patchouli compat recipes omitted (133 mekanism/tconstruct recipes + ore_hammers + patchouli book)",
+    "Horizon 0342a42 lacks a block get_destroy_progress hook; exact (digSpeed/2)/(250|1500) formula is tested in rules.rs and approximated in-world via hardness 12.0, requires_tool, push_reaction IMMOVEABLE, and OrePart/break_block"
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 99 declared blocks + 4 fluids + 94 standalone items, 195 creative-tab entries). Verified dist/allthemodium.hmod (329,553 B, 896 entries, SHA-256 9427a722..., texture_audit 100% ok=True, STATIC_OK #442). Live wave_verify.py passed 137/137 steps in 28.12s with 0 log_errors (including suspicious_clay and suspicious_soul_sand on solid y=99 floor). Visual check PASS 21/21 sampled across allthemodium_blocks.png and allthemodium_extra.png (ores, metal/alloy blocks, 3 rotated bookshelves, logs, planks, ancient_stone, raw metal blocks), 0 checkerboards, 0 texture warnings."
+}

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "alltheores:copper_dust"
-    },
-    {
-      "tag": "c:dusts/nickel"
-    }
+    "alltheores:copper_dust",
+    "#c:dusts/nickel"
   ],
   "result": {
     "id": "alltheores:constantan_dust",

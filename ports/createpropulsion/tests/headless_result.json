@@ -1,6 +1,6 @@
 {
   "mod_id": "createpropulsion",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-065217adfc49/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-bdb277328573/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -73,45 +73,395 @@
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Thruster] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Propulsion debug var test_gain = 1.5\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_inventory",
+      "step": "13:assert_message",
       "ok": true,
-      "detail": "createpropulsion:thruster count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+      "detail": "needle='test_gain = 1.5' matched=True seen=['Solid fuel minecraft:coal: thrust=1x consumption=0.4x burn_ticks=4000 particle=flame', 'Coral Generator | fluid=createpropulsion:coral rate=16 FE/mB consumption=10 mB/t tank=8000 mB energy=1000000 FE', 'Thrust(base=533.33, power=15/15, empty=5/10) = 266.67 units (0.267 kN)', 'Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 30 block(s)\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_block",
+      "step": "15:command",
       "ok": true,
-      "detail": "{\"block\":\"createpropulsion:thruster\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"createpropulsion:thruster[facing=north,multi=false]\"}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "17:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"createpropulsion:coral_generator\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"createpropulsion:coral_generator[facing=north]\"}"
+      "detail": "{\"block\":\"createpropulsion:thruster\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"createpropulsion:thruster[facing=north,multi=false]\"}"
     },
     {
       "step": "18:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "19:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"createpropulsion:platinum_ore\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"createpropulsion:platinum_ore\"}"
+      "detail": "{\"block\":\"createpropulsion:creative_thruster\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"createpropulsion:creative_thruster[facing=north,multi=false]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:ion_thruster\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"createpropulsion:ion_thruster[facing=north,multi=false]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:vector_thruster\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"createpropulsion:vector_thruster[facing=north]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:liquid_vector_thruster\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"createpropulsion:liquid_vector_thruster[facing=north]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:solid_fuel_thruster\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"createpropulsion:solid_fuel_thruster[facing=north]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:creative_vector_thruster\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"createpropulsion:creative_vector_thruster[facing=north]\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:redstone_converter\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"createpropulsion:redstone_converter[facing=north,powered=true]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:redstone_transmission\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"createpropulsion:redstone_transmission[axis=y,facing=north]\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:solid_burner\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"createpropulsion:solid_burner[facing=north,lit=true]\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:liquid_burner\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"createpropulsion:liquid_burner[facing=north]\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:stirling_engine\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"createpropulsion:stirling_engine[facing=north]\"}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:tilt_adapter\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"createpropulsion:tilt_adapter[axis=z,axis_along_first=false,facing=north]\"}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:advanced_tilt_adapter\",\"loaded\":true,\"pos\":[13,100,0],\"state\":\"createpropulsion:advanced_tilt_adapter[axis=z,axis_along_first=false,facing=north]\"}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:wing\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"createpropulsion:wing[facing=down]\"}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:tempered_wing\",\"loaded\":true,\"pos\":[15,100,0],\"state\":\"createpropulsion:tempered_wing[facing=down]\"}"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:copycat_wing\",\"loaded\":true,\"pos\":[16,100,0],\"state\":\"createpropulsion:copycat_wing[facing=down]\"}"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 17, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:copycat_wing_8\",\"loaded\":true,\"pos\":[17,100,0],\"state\":\"createpropulsion:copycat_wing_8[facing=down]\"}"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:copycat_wing_12\",\"loaded\":true,\"pos\":[18,100,0],\"state\":\"createpropulsion:copycat_wing_12[facing=down]\"}"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 19, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "55:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:platinum_ore\",\"loaded\":true,\"pos\":[19,100,0],\"state\":\"createpropulsion:platinum_ore\"}"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 20, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:deepslate_platinum_ore\",\"loaded\":true,\"pos\":[20,100,0],\"state\":\"createpropulsion:deepslate_platinum_ore\"}"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 21, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "59:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:platinum_block\",\"loaded\":true,\"pos\":[21,100,0],\"state\":\"createpropulsion:platinum_block\"}"
+    },
+    {
+      "step": "60:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 22, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "61:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:raw_platinum_block\",\"loaded\":true,\"pos\":[22,100,0],\"state\":\"createpropulsion:raw_platinum_block\"}"
+    },
+    {
+      "step": "62:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 23, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "63:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:platinum_casing\",\"loaded\":true,\"pos\":[23,100,0],\"state\":\"createpropulsion:platinum_casing\"}"
+    },
+    {
+      "step": "64:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 24, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "65:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:platinum_fluid_tank\",\"loaded\":true,\"pos\":[24,100,0],\"state\":\"createpropulsion:platinum_fluid_tank[bottom=true,shape=window,top=true]\"}"
+    },
+    {
+      "step": "66:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 25, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "67:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:platinum_fluid_vessel\",\"loaded\":true,\"pos\":[25,100,0],\"state\":\"createpropulsion:platinum_fluid_vessel[axis=x,negative=false,positive=false,shape=window_single]\"}"
+    },
+    {
+      "step": "68:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 26, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "69:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:coral_generator\",\"loaded\":true,\"pos\":[26,100,0],\"state\":\"createpropulsion:coral_generator[facing=north]\"}"
+    },
+    {
+      "step": "70:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 27, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "71:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:cable\",\"loaded\":true,\"pos\":[27,100,0],\"state\":\"createpropulsion:cable[down=false,east=true,north=true,south=false,up=false,west=false]\"}"
+    },
+    {
+      "step": "72:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 28, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "73:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:cable_hub\",\"loaded\":true,\"pos\":[28,100,0],\"state\":\"createpropulsion:cable_hub\"}"
+    },
+    {
+      "step": "74:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 29, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "75:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:cable_relay\",\"loaded\":true,\"pos\":[29,100,0],\"state\":\"createpropulsion:cable_relay[powered=true]\"}"
+    },
+    {
+      "step": "76:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Scan (0,100,0): 60 block(s) bounds=(0,99,0)..(29,100,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "77:assert_message",
+      "ok": true,
+      "detail": "needle='Scan (0,100,0):' matched=True seen=['Changed the block at 15, 100, 0', 'Changed the block at 14, 100, 0', 'Changed the block at 13, 100, 0', 'Changed the block at 12, 100, 0', 'Changed the block at 11, 100, 0']"
+    },
+    {
+      "step": "78:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "79:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Thruster] from loot table createpropulsion:blocks/thruster\"],\"ok\":true}"
+    },
+    {
+      "step": "80:assert_inventory",
+      "ok": true,
+      "detail": "createpropulsion:thruster count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "81:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "82:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Raw Platinum] from loot table createpropulsion:blocks/platinum_ore\"],\"ok\":true}"
+    },
+    {
+      "step": "83:assert_inventory",
+      "ok": true,
+      "detail": "createpropulsion:raw_platinum count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "84:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "85:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Platinum Casing] from loot table createpropulsion:blocks/platinum_casing\"],\"ok\":true}"
+    },
+    {
+      "step": "86:assert_inventory",
+      "ok": true,
+      "detail": "createpropulsion:platinum_casing count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "87:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "88:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Cable] from loot table createpropulsion:blocks/cable\"],\"ok\":true}"
+    },
+    {
+      "step": "89:assert_inventory",
+      "ok": true,
+      "detail": "createpropulsion:cable count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=20e1dd features=77cfa2 packs=31b6c5 resources=0a3130 defaults=e710c9 recipes=286560\nHorizon: the network recipes are built (1328 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\n[22:36:37] [Server thread/INFO]: System chat: Player93151 has made the advancement [Fuel Propulsion]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.27
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/8213ede1c143a9d0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4823 images in 4615 places (208 repeats share one)\nHorizon: block sprites: 1357 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.80s\nload pack tables: 2.92s\nload items: 3.12s\nHorizon: resources loaded in 3.2s; 44378 block states, 2242 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-createpropulsion-464647-30124.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6f0448 features=37c0c1 packs=168489 resources=ae1d00 defaults=30ce23 recipes=e3cb3c\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 748.670992ms\nHorizon: live features ready in 815.896545ms\nHorizon: network recipes key: mods=73f2fd features=7a0494 packs=d34eb6 resources=abb3cd defaults=171ff6 recipes=e8b7e7\nHorizon: the network recipes are built (1993 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[08:19:02] [Server thread/INFO]: System chat: Player93151 has made the advancement [Fuel Propulsion]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 14.83
 }

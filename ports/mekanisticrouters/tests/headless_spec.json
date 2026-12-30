@@ -22,6 +22,14 @@
     },
     {
       "action": "command",
+      "cmd": "mekrouters help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mekrouters refill"
+    },
+    {
+      "action": "command",
       "cmd": "mekrouters info"
     },
     {
@@ -38,6 +46,14 @@
     },
     {
       "action": "command",
+      "cmd": "mekrouters rate 99"
+    },
+    {
+      "action": "assert_message",
+      "contains": "8000 mB/t"
+    },
+    {
+      "action": "command",
       "cmd": "mekrouters range 4"
     },
     {
@@ -46,15 +62,50 @@
     },
     {
       "action": "command",
+      "cmd": "mekrouters range 99"
+    },
+    {
+      "action": "assert_message",
+      "contains": "24 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "mekrouters range -20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 blocks"
+    },
+    {
+      "action": "command",
       "cmd": "mekrouters simulate 1500 1000 2"
     },
     {
       "action": "assert_message",
       "contains": "transferred=1000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "mekrouters simulate 0 1000 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "transferred=0 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "mekrouters refill 1500 600 3 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slots_refilled=2/3"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mekanisticrouters",
-    "panicked at.*mekanisticrouters"
+    "panicked at.*mekanisticrouters",
+    "using the missing texture.*mekanisticrouters",
+    "Couldn't parse data file 'mekanisticrouters:",
+    "invalid data file.*mekanisticrouters"
   ]
 }

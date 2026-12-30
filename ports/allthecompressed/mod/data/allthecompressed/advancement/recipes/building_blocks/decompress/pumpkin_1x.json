@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/pumpkin_1x"
+        "recipes": [
+          "allthecompressed:decompress/pumpkin_1x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

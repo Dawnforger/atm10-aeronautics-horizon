@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:cyan_luminax_slab"
+        "recipes": "luminax:cyan_luminax_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

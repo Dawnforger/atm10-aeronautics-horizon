@@ -1,0 +1,56 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "shape": "north_south"
+      },
+      "apply": {
+        "model": "railcraft:block/rail_outfitted"
+      }
+    },
+    {
+      "when": {
+        "shape": "east_west"
+      },
+      "apply": {
+        "model": "railcraft:block/rail_outfitted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "shape": "north_south"
+      },
+      "apply": {
+        "model": "railcraft:block/control_track"
+      }
+    },
+    {
+      "when": {
+        "shape": "east_west"
+      },
+      "apply": {
+        "model": "railcraft:block/control_track",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "shape": "north_south"
+      },
+      "apply": {
+        "model": "minecraft:block/oak_fence_gate",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "shape": "east_west"
+      },
+      "apply": {
+        "model": "minecraft:block/oak_fence_gate",
+        "y": 270
+      }
+    }
+  ]
+}

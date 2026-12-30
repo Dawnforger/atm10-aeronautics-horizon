@@ -213,8 +213,40 @@ fn tick_player_charger(
     (dirty, transferred)
 }
 
+/// Item behavior part attached to each of the 4 charger block items.
+struct ChargerItemPart {
+    kind: ChargerKind,
+}
+
+#[mod_api::horizon_part]
+impl ItemPart for ChargerItemPart {
+    fn tooltip(&self, _host: &dyn ClientHost, event: &mut TooltipEvent<'_>) {
+        event
+            .lines
+            .extend(game::format_item_tooltip(self.kind, event.stack));
+    }
+}
+
 #[mod_api::horizon_part]
 impl BlockPart for ChargerBlockPart {
+    fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>) {
+        let Some(stack) = event.stack else { return };
+        let Some((energy, mode)) = game::read_item_custom_data(self.kind, stack) else {
+            return;
+        };
+        let Some(be) = host.block_entity(event.level, event.pos) else {
+            return;
+        };
+        let mut data = be.data(host).unwrap_or_default();
+        let mut cs = game::read_state(self.kind, &data);
+        cs.energy = energy;
+        cs.redstone_mode = mode;
+        cs.is_redstone_powered = event.level.has_neighbor_signal(host, event.pos);
+        game::write_state(&cs, &mut data);
+        let _ = be.merge_data(host, data);
+        host.block_entity_sync(event.pos);
+    }
+
     fn use_without_item(
         &self,
         host: &mut dyn ServerHost,
@@ -256,6 +288,20 @@ impl BlockPart for ChargerBlockPart {
         Some(InteractionResult::Success)
     }
 
+    fn should_redstone_wire_connect_to(
+        &self,
+        _level: &dyn LevelHost,
+        event: &mut ShouldRedstoneWireConnectToEvent,
+    ) {
+        // Matches upstream ChargerBlock.canConnectRedstone(dir != Direction.UP) for horizontal sides.
+        if matches!(
+            event.direction,
+            Some(Direction::North | Direction::South | Direction::East | Direction::West)
+        ) {
+            event.connected = true;
+        }
+    }
+
     fn neighbor_changed(&self, level: &mut dyn LevelTicksHost, event: &mut NeighborChangedEvent) {
         // Redstone power state is sampled live each server tick and on right-click;
         // touching `has_neighbor_signal` here ensures vanilla neighbor propagation sees our listener.
@@ -274,7 +320,8 @@ impl BlockEntityPart for ChargerEntityPart {
 
     fn block_entity_tick(&self, host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
         let pos = event.pos;
-        let mut cs = game::read_state(self.kind, &event.entity.nbt);
+        let before = game::read_state(self.kind, &event.entity.nbt);
+        let mut cs = before.clone();
         let Some(level) = game::active_level(host, host.dimension()) else {
             *event.reply = BlockEntityTickReply::Unchanged;
             return;
@@ -313,11 +360,25 @@ impl BlockEntityPart for ChargerEntityPart {
 
         if dirty {
             game::write_state(&cs, &mut event.entity.nbt);
-            host.block_entity_sync(pos);
+            // Avoid sending network sync packets every tick solely for search cursor advancement.
+            if game::should_sync_to_client(&before, &cs) {
+                host.block_entity_sync(pos);
+            }
             *event.reply = BlockEntityTickReply::Changed;
         } else {
             *event.reply = BlockEntityTickReply::Unchanged;
         }
+    }
+
+    fn block_entity_collect_components(
+        &self,
+        event: &mut BlockEntityCollectComponentsEvent<'_>,
+    ) -> Option<Compound> {
+        let cs = game::read_state(self.kind, &event.entity.nbt);
+        let saved = game::item_stack_data(&cs)?;
+        let mut components = Compound::new();
+        components.insert("minecraft:custom_data".into(), Tag::Compound(saved));
+        Some(components)
     }
 
     fn block_entity_update_tag(
@@ -514,7 +575,9 @@ impl Hooks for Wirelesschargers {
                 },
             );
 
+            let item_key = r.item_key(kind.id());
             r.block_part(block_key, ChargerBlockPart { kind });
+            r.item_part(item_key, ChargerItemPart { kind });
             let _ = r.block_entity_part(
                 &be_key,
                 ChargerEntityPart {
@@ -664,5 +727,231 @@ mod tests {
             assert!((0.0..1.0).contains(&v), "out of bounds: {v}");
             assert_eq!(v, game::det_unit(seed));
         }
+    }
+
+    #[test]
+    fn should_sync_to_client_ignores_cursor_only_updates() {
+        let before = ChargerState::new(ChargerKind::BasicBlock);
+        let mut cursor_only = before.clone();
+        cursor_only.cursor = rules::SearchCursor { x: 1, y: -1, z: 2 };
+        cursor_only.record_chargeable([1, 0, 0], 4);
+        assert!(!game::should_sync_to_client(&before, &cursor_only));
+
+        let mut energy_changed = before.clone();
+        energy_changed.receive_energy(500, false);
+        assert!(game::should_sync_to_client(&before, &energy_changed));
+
+        let mut mode_changed = before.clone();
+        mode_changed.cycle_redstone_mode();
+        assert!(game::should_sync_to_client(&before, &mode_changed));
+
+        let mut power_changed = before.clone();
+        power_changed.is_redstone_powered = true;
+        assert!(game::should_sync_to_client(&before, &power_changed));
+
+        let mut hl_changed = before.clone();
+        hl_changed.toggle_highlight_area();
+        assert!(game::should_sync_to_client(&before, &hl_changed));
+    }
+
+    #[test]
+    fn read_item_custom_data_and_tooltip_reflect_saved_state() {
+        use mod_api::prelude::ItemsHost;
+        let key_slot = Arc::new(OnceLock::new());
+        #[derive(Default)]
+        struct CaptureItemKey(Arc<OnceLock<ItemKey>>);
+        #[mod_api::horizon_mod]
+        impl Hooks for CaptureItemKey {
+            fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+                let _ = self.0.set(r.item_key(ChargerKind::BasicBlock.id()));
+            }
+        }
+        let entries = vec![ModEntry::new(
+            "wirelesschargers",
+            Box::new(CaptureItemKey(key_slot.clone())),
+        )];
+        testing::with_mods(entries.into(), || {
+            let item_key = key_slot
+                .get()
+                .copied()
+                .or_else(|| {
+                    let host = FakeHost::new();
+                    let id = Identifier::parse("minecraft:iron_block").unwrap();
+                    host.item_key(&id)
+                })
+                .expect("item key available");
+
+            let empty_stack = ItemStack::new(item_key, 1).unwrap();
+            assert!(game::read_item_custom_data(ChargerKind::BasicBlock, &empty_stack).is_none());
+            let empty_tip = game::format_item_tooltip(ChargerKind::BasicBlock, &empty_stack);
+            assert_eq!(empty_tip.len(), 2);
+            assert!(empty_tip[0].0.plain().contains("5x5x5"));
+            assert!(empty_tip[1].0.plain().contains("50 FE/tick per block"));
+
+            let mut charged_stack = ItemStack::new(item_key, 1).unwrap();
+            let mut custom = Compound::new();
+            custom.insert(rules::nbt::ENERGY.into(), Tag::Int(999_999)); // clamped to 25,000
+            custom.insert(rules::nbt::REDSTONE_MODE.into(), Tag::Int(1)); // Low
+            let mut patch = Compound::new();
+            patch.insert("minecraft:custom_data".into(), Tag::Compound(custom));
+            charged_stack.apply_components(&patch).unwrap();
+
+            let (energy, mode) =
+                game::read_item_custom_data(ChargerKind::BasicPlayer, &charged_stack)
+                    .expect("reads persisted custom_data");
+            assert_eq!(energy, 25_000);
+            assert_eq!(mode, rules::RedstoneMode::Low);
+
+            let tip = game::format_item_tooltip(ChargerKind::BasicPlayer, &charged_stack);
+            assert_eq!(tip.len(), 4);
+            assert!(tip[0].0.plain().contains("9x9x9"));
+            assert!(tip[1].0.plain().contains("per player"));
+            assert!(tip[2].0.plain().contains("25,000 FE / 25,000 FE"));
+            assert!(tip[3].0.plain().contains("Low (On without Signal)"));
+        });
+    }
+
+    #[test]
+    fn collect_components_returns_custom_data_only_when_non_default() {
+        let part = ChargerEntityPart {
+            kind: ChargerKind::BasicBlock,
+            state: Arc::new(State::default()),
+        };
+        let level = LevelRef::new(WorldEpoch::new(1), DimensionKey::OVERWORLD);
+
+        let empty_be = ModBlockEntity::new(ChargerKind::BasicBlock.id().into(), Default::default());
+        let mut empty_ev = BlockEntityCollectComponentsEvent {
+            pos: [0, 100, 0],
+            level,
+            entity: &empty_be,
+        };
+        assert!(part.block_entity_collect_components(&mut empty_ev).is_none());
+
+        let mut charged_be =
+            ModBlockEntity::new(ChargerKind::BasicBlock.id().into(), Default::default());
+        let mut cs = ChargerState::new(ChargerKind::BasicBlock);
+        cs.receive_energy(4_200, false);
+        cs.redstone_mode = rules::RedstoneMode::Low;
+        game::write_state(&cs, &mut charged_be.nbt);
+        let mut charged_ev = BlockEntityCollectComponentsEvent {
+            pos: [0, 100, 0],
+            level,
+            entity: &charged_be,
+        };
+        let collected = part
+            .block_entity_collect_components(&mut charged_ev)
+            .expect("charged charger emits custom_data component");
+        match collected.get(&"minecraft:custom_data".into()) {
+            Some(Tag::Compound(c)) => {
+                assert_eq!(c.get(&rules::nbt::ENERGY.into()), Some(&Tag::Int(4_200)));
+                assert_eq!(c.get(&rules::nbt::REDSTONE_MODE.into()), Some(&Tag::Int(1)));
+            }
+            other => panic!("unexpected component payload: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn redstone_wire_connects_on_horizontal_sides_only() {
+        use mod_api::prelude::KeysHost;
+        struct EmptyLevel;
+        impl LevelHost for EmptyLevel {}
+
+        let block_slot = Arc::new(OnceLock::new());
+        #[derive(Default)]
+        struct CaptureBlockKey(Arc<OnceLock<BlockKey>>);
+        #[mod_api::horizon_mod]
+        impl Hooks for CaptureBlockKey {
+            fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+                let _ = self.0.set(r.block_key(ChargerKind::BasicBlock.id()));
+            }
+        }
+        let entries = vec![ModEntry::new(
+            "wirelesschargers",
+            Box::new(CaptureBlockKey(block_slot.clone())),
+        )];
+        testing::with_mods(entries.into(), || {
+            let block_key = block_slot
+                .get()
+                .copied()
+                .or_else(|| {
+                    let host = FakeHost::new();
+                    host.block_key("minecraft:iron_block")
+                })
+                .expect("block key available");
+            let state = BlockState::from(BlockStateRecord::new(block_key, 0));
+            let level = EmptyLevel;
+            let part = ChargerBlockPart {
+                kind: ChargerKind::BasicBlock,
+            };
+            for dir in [
+                Direction::North,
+                Direction::South,
+                Direction::East,
+                Direction::West,
+            ] {
+                let mut ev = ShouldRedstoneWireConnectToEvent {
+                    dimension: LevelDimension::Overworld,
+                    pos: BlockPos::new(0, 100, 0),
+                    state,
+                    direction: Some(dir),
+                    connected: false,
+                };
+                part.should_redstone_wire_connect_to(&level, &mut ev);
+                assert!(ev.connected, "expected wire connection on {dir:?}");
+            }
+            for dir in [None, Some(Direction::Up), Some(Direction::Down)] {
+                let mut ev = ShouldRedstoneWireConnectToEvent {
+                    dimension: LevelDimension::Overworld,
+                    pos: BlockPos::new(0, 100, 0),
+                    state,
+                    direction: dir,
+                    connected: false,
+                };
+                part.should_redstone_wire_connect_to(&level, &mut ev);
+                assert!(!ev.connected, "unexpected wire connection on {dir:?}");
+            }
+        });
+    }
+
+    #[test]
+    fn commands_reject_wrong_namespace_and_missing_pos() {
+        let entries = vec![ModEntry::new(
+            "wirelesschargers",
+            Box::new(Wirelesschargers::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            for usage in COMMANDS {
+                assert!(
+                    !usage.starts_with('/'),
+                    "command must not start with '/': {usage}"
+                );
+                for tok in usage.split_whitespace() {
+                    if tok.starts_with('<') {
+                        assert!(
+                            tok.ends_with('>') && tok.contains(':'),
+                            "placeholder must use <name:kind>: {tok} in {usage}"
+                        );
+                    }
+                }
+            }
+            let other_cmd = CommandInvocation::new(
+                vec!["other".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(handle_command(&mut host, &other_cmd).is_none());
+            let info_cmd = CommandInvocation::new(
+                vec!["wirelesschargers".into(), "info".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let out = handle_command(&mut host, &info_cmd).expect("info returns text");
+            for kind in ALL_CHARGERS {
+                assert!(out.contains(kind.display_name()));
+            }
+        });
     }
 }

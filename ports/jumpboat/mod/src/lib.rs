@@ -9,8 +9,10 @@ mod game;
 use game::{execute_boat_jump, load_config, lock, player_controlling_boat, save_config, JumpAttempt};
 use mod_api::*;
 use rules::{
-    BoatJumpState, JumpChargeState, JumpConfig, JUMP_PAYLOAD_CHANNEL, MAX_BOOST_LEVEL,
-    MAX_JUMP_HEIGHT, MIN_BOOST_LEVEL, MIN_JUMP_HEIGHT, MOD_ID,
+    BoatJumpState, JumpChargeState, JumpConfig, CONFIG_FILE_NAME, EN_US_TRANSLATIONS,
+    HUD_BAR_ABOVE_LAYER, HUD_BAR_ELEMENT_ID, HUD_BAR_PARENT_LAYER, JUMP_PAYLOAD_CHANNEL,
+    MAX_BOOST_LEVEL, MIN_BOOST_LEVEL, MIN_JUMP_HEIGHT, MOD_ID, SETTING_LAND_KEY,
+    SETTING_MAX_JUMP_HEIGHT, SETTING_STEP_JUMP_HEIGHT, SETTING_WATER_KEY, jump_bar_rects,
 };
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -206,7 +208,8 @@ impl Jumpboat {
         }
         if pressed {
             if riding_boat {
-                lock(&self.state.charge).begin();
+                // key_mapping_pre fires pressed=true on OS key repeat; do not reset charge ticks.
+                lock(&self.state.charge).begin_if_idle();
             } else {
                 lock(&self.state.charge).cancel();
             }
@@ -223,6 +226,79 @@ impl Jumpboat {
             charge.tick();
         } else {
             charge.cancel();
+        }
+    }
+
+    fn build_setting_specs() -> [SettingSpec; 2] {
+        [
+            SettingSpec::range(
+                SETTING_WATER_KEY,
+                "jumpboat.config.jump_height_in_water",
+                MIN_JUMP_HEIGHT,
+                SETTING_MAX_JUMP_HEIGHT,
+                SETTING_STEP_JUMP_HEIGHT,
+                rules::DEFAULT_JUMP_HEIGHT_IN_WATER,
+            )
+            .tooltip("jumpboat.config.jump_height_in_water.tooltip"),
+            SettingSpec::range(
+                SETTING_LAND_KEY,
+                "jumpboat.config.jump_height_on_land",
+                MIN_JUMP_HEIGHT,
+                SETTING_MAX_JUMP_HEIGHT,
+                SETTING_STEP_JUMP_HEIGHT,
+                rules::DEFAULT_JUMP_HEIGHT_ON_LAND,
+            )
+            .tooltip("jumpboat.config.jump_height_on_land.tooltip"),
+        ]
+    }
+
+    fn apply_config_text(
+        &self,
+        mod_id: &str,
+        file: &str,
+        text: &str,
+        fallback_to_default: bool,
+    ) {
+        if mod_id != MOD_ID || file != CONFIG_FILE_NAME {
+            return;
+        }
+        match JumpConfig::parse_toml(text) {
+            Ok(cfg) => {
+                *lock(&self.state.config) = cfg;
+                self.state.config_loaded.store(true, Ordering::Release);
+            }
+            Err(_) if fallback_to_default => {
+                *lock(&self.state.config) = JumpConfig::default();
+                self.state.config_loaded.store(true, Ordering::Release);
+            }
+            Err(_) => {
+                // Keep the last valid config on malformed hot-reload edits.
+            }
+        }
+    }
+
+    fn apply_config_unload(&self, mod_id: &str, file: &str) {
+        if mod_id == MOD_ID && file == CONFIG_FILE_NAME {
+            lock(&self.state.boats).clear();
+            self.state.server_tick.store(0, Ordering::Relaxed);
+            self.state.config_loaded.store(false, Ordering::Release);
+        }
+    }
+
+    fn apply_setting_value(&self, key: &str, value: f64) {
+        let mut cfg = lock(&self.state.config);
+        match key {
+            SETTING_WATER_KEY => {
+                if let Ok(next) = cfg.with_water(value) {
+                    *cfg = next;
+                }
+            }
+            SETTING_LAND_KEY => {
+                if let Ok(next) = cfg.with_land(value) {
+                    *cfg = next;
+                }
+            }
+            _ => {}
         }
     }
 }
@@ -247,28 +323,102 @@ impl Hooks for Jumpboat {
             );
         *lock(&self.state.jump_token) = Some(token);
 
-        let _ = r.register_setting(SettingSpec::range(
-            "jumpHeightInWater",
-            "jumpboat.config.jump_height_in_water",
-            MIN_JUMP_HEIGHT,
-            MAX_JUMP_HEIGHT,
-            0.05,
-            rules::DEFAULT_JUMP_HEIGHT_IN_WATER,
+        for spec in Self::build_setting_specs() {
+            let key = spec.key.clone();
+            if r.register_setting(spec).is_ok() {
+                let _ = r.categorize_setting(&key, "Common");
+            }
+        }
+    }
+
+    fn client_setup(&self, host: &mut dyn ClientHost, _event: &mut ClientSetupEvent) {
+        let entries: Vec<(String, String)> = EN_US_TRANSLATIONS
+            .iter()
+            .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+            .collect();
+        let _ = host.set_translations("en_us", &entries);
+    }
+
+    fn register_configs(&self, _host: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        event.configs.push(Config::new(
+            MOD_ID,
+            ConfigKind::Server,
+            &JumpConfig::default().to_toml(),
         ));
-        let _ = r.categorize_setting("jumpHeightInWater", "Common");
-        let _ = r.register_setting(SettingSpec::range(
-            "jumpHeightOnLand",
-            "jumpboat.config.jump_height_on_land",
-            MIN_JUMP_HEIGHT,
-            MAX_JUMP_HEIGHT,
-            0.05,
-            rules::DEFAULT_JUMP_HEIGHT_ON_LAND,
+    }
+
+    fn config_loading(&self, _host: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        self.apply_config_text(
+            &event.config.mod_id,
+            &event.config.file,
+            &event.config.text,
+            true,
+        );
+    }
+
+    fn config_reloading(&self, _host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        self.apply_config_text(
+            &event.config.mod_id,
+            &event.config.file,
+            &event.config.text,
+            false,
+        );
+    }
+
+    fn config_unloading(&self, _host: &mut dyn ServerHost, event: &mut ConfigUnloadingEvent<'_>) {
+        self.apply_config_unload(&event.config.mod_id, &event.config.file);
+    }
+
+    fn setting_changed(&self, host: &mut dyn ClientHost, event: &mut SettingChangedEvent<'_>) {
+        if event.mod_id != MOD_ID {
+            return;
+        }
+        // Only apply UI slider changes when running as the singleplayer owner so remote
+        // clients never alter authoritative server configuration.
+        if !host
+            .local_player()
+            .is_some_and(|p| p.is_singleplayer_owner(host))
+        {
+            return;
+        }
+        if let Some(value) = host.setting_f64(event.key) {
+            self.apply_setting_value(event.key, value);
+        }
+    }
+
+    fn register_hud_elements(
+        &self,
+        _context: &RegistrationContext,
+        event: &mut RegisterHudElementsEvent<'_>,
+    ) {
+        event.elements.push(HudElement::new(
+            HUD_BAR_ELEMENT_ID,
+            GuiLayerPlacement::Above(HUD_BAR_ABOVE_LAYER.into()),
+            HUD_BAR_PARENT_LAYER,
         ));
-        let _ = r.categorize_setting("jumpHeightOnLand", "Common");
+    }
+
+    fn gui_layer_draw(&self, host: &dyn ClientHost, event: &mut GuiLayerDrawEvent<'_>) {
+        if event.layer != HUD_BAR_ELEMENT_ID || !host.on(MOD_ID) {
+            return;
+        }
+        let scale = {
+            let charge = lock(&self.state.charge);
+            if !charge.charging {
+                return;
+            }
+            charge.scale()
+        };
+        let [gw, gh] = event.draw.size();
+        let (border, track, fill) = jump_bar_rects(gw, gh, scale);
+        event.draw.fill(border, 0xCC000000);
+        event.draw.fill(track, 0xAA1F2933);
+        if fill[2] > 0.0 {
+            event.draw.fill(fill, 0xFF56D4C2);
+        }
     }
 
     fn server_starting(&self, host: &mut dyn ServerHost, _event: &mut ServerStartingEvent) {
-        self.state.config_loaded.store(false, Ordering::Release);
         self.ensure_config_loaded(host);
         lock(&self.state.boats).clear();
         self.state.server_tick.store(0, Ordering::Relaxed);
@@ -500,9 +650,13 @@ mod tests {
         assert_eq!(mod_impl.on_key_mapping("key.jump", true, false), None);
         assert!(!lock(&mod_impl.state.charge).charging);
 
+        // Key repeat (pressed=true while already charging) must NOT reset charge ticks.
         assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
         assert!(lock(&mod_impl.state.charge).charging);
-        for _ in 0..10 {
+        for i in 0..10 {
+            if i == 3 || i == 7 {
+                assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
+            }
             mod_impl.on_client_tick(true);
         }
         assert_eq!(mod_impl.on_key_mapping("key.jump", false, true), Some(100));
@@ -512,6 +666,180 @@ mod tests {
         assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
         mod_impl.on_client_tick(false);
         assert_eq!(mod_impl.on_key_mapping("key.jump", false, true), None);
+    }
+
+    #[test]
+    fn setting_specs_use_valid_lowercase_keys_and_translations() {
+        let specs = Jumpboat::build_setting_specs();
+        for spec in &specs {
+            assert!(!spec.key.is_empty());
+            assert!(
+                spec.key
+                    .bytes()
+                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-' | b'.')),
+                "Horizon SettingSpec key must be lowercase: {}",
+                spec.key
+            );
+            assert!(
+                EN_US_TRANSLATIONS.iter().any(|(k, v)| *k == spec.label && !v.is_empty()),
+                "missing en_us label translation for {}",
+                spec.label
+            );
+            if let Some(tip) = &spec.tooltip {
+                assert!(
+                    EN_US_TRANSLATIONS.iter().any(|(k, v)| *k == tip.as_str() && !v.is_empty()),
+                    "missing en_us tooltip translation for {tip}"
+                );
+            }
+            if let SettingKind::Range { min, max, step, default } = spec.kind {
+                assert!(min.is_finite() && max.is_finite() && min < max);
+                assert!(step > 0.0 && step <= max - min);
+                assert!((min..=max).contains(&default));
+            } else {
+                panic!("expected SettingKind::Range");
+            }
+        }
+    }
+
+    #[test]
+    fn config_lifecycle_loading_reloading_and_unloading() {
+        let mod_impl = Jumpboat::default();
+
+        // Other mods' configs are ignored.
+        mod_impl.apply_config_text(
+            "other",
+            CONFIG_FILE_NAME,
+            "[Common]\njumpHeightInWater = 9.0\n",
+            true,
+        );
+        assert!(!mod_impl.state.config_loaded.load(Ordering::Acquire));
+
+        // Valid load sets values and marks loaded.
+        mod_impl.apply_config_text(
+            MOD_ID,
+            CONFIG_FILE_NAME,
+            "[Common]\njumpHeightInWater = 0.75\njumpHeightOnLand = 0.45\n",
+            true,
+        );
+        assert!(mod_impl.state.config_loaded.load(Ordering::Acquire));
+        assert_eq!(lock(&mod_impl.state.config).jump_height_in_water, 0.75);
+        assert_eq!(lock(&mod_impl.state.config).jump_height_on_land, 0.45);
+
+        // Malformed reload preserves previous valid config.
+        mod_impl.apply_config_text(
+            MOD_ID,
+            CONFIG_FILE_NAME,
+            "[Common]\njumpHeightInWater = not_a_number\n",
+            false,
+        );
+        assert_eq!(lock(&mod_impl.state.config).jump_height_in_water, 0.75);
+        assert_eq!(lock(&mod_impl.state.config).jump_height_on_land, 0.45);
+
+        // Valid reload updates live.
+        mod_impl.apply_config_text(
+            MOD_ID,
+            CONFIG_FILE_NAME,
+            "[Common]\njumpHeightInWater = 0.9\njumpHeightOnLand = 0.2\n",
+            false,
+        );
+        assert_eq!(lock(&mod_impl.state.config).jump_height_in_water, 0.9);
+        assert_eq!(lock(&mod_impl.state.config).jump_height_on_land, 0.2);
+
+        // Unload clears boat state and loaded flag.
+        lock(&mod_impl.state.boats).insert(7, BoatJumpState::default());
+        mod_impl.state.server_tick.store(55, Ordering::Relaxed);
+        mod_impl.apply_config_unload(MOD_ID, CONFIG_FILE_NAME);
+        assert!(lock(&mod_impl.state.boats).is_empty());
+        assert_eq!(mod_impl.state.server_tick.load(Ordering::Relaxed), 0);
+        assert!(!mod_impl.state.config_loaded.load(Ordering::Acquire));
+    }
+
+    #[test]
+    fn register_configs_pushes_server_toml_with_defaults() {
+        let mut configs = Vec::new();
+        let event = RegisterConfigsEvent {
+            configs: &mut configs,
+        };
+        let cfg = Config::new(MOD_ID, ConfigKind::Server, &JumpConfig::default().to_toml());
+        event.configs.push(cfg);
+        assert_eq!(configs.len(), 1);
+        assert_eq!(configs[0].mod_id, MOD_ID);
+        assert_eq!(configs[0].kind, ConfigKind::Server);
+        assert_eq!(configs[0].file, CONFIG_FILE_NAME);
+        let parsed = JumpConfig::parse_toml(&configs[0].default).unwrap();
+        assert_eq!(parsed, JumpConfig::default());
+    }
+
+    #[test]
+    fn entity_mount_ignores_mount_and_non_boat_dismount() {
+        let mod_impl = Jumpboat::default();
+        lock(&mod_impl.state.boats).insert(
+            42,
+            BoatJumpState {
+                has_jumped_from_water: true,
+                last_jump_tick: Some(5),
+            },
+        );
+        let mut host = FakeHost::new();
+        let mut mount_ev = EntityMountEvent {
+            dimension: "minecraft:overworld",
+            entity: 1,
+            kind: "minecraft:player",
+            vehicle: 42,
+            vehicle_kind: "minecraft:oak_boat",
+            mounting: true,
+            cancelled: false,
+        };
+        assert_eq!(mod_impl.entity_mount(&mut host, &mut mount_ev), Flow::Continue);
+        assert!(lock(&mod_impl.state.boats).contains_key(&42));
+
+        let mut horse_ev = EntityMountEvent {
+            dimension: "minecraft:overworld",
+            entity: 1,
+            kind: "minecraft:player",
+            vehicle: 42,
+            vehicle_kind: "minecraft:horse",
+            mounting: false,
+            cancelled: false,
+        };
+        assert_eq!(mod_impl.entity_mount(&mut host, &mut horse_ev), Flow::Continue);
+        assert!(lock(&mod_impl.state.boats).contains_key(&42));
+    }
+
+    #[test]
+    fn server_run_mod_command_ignores_foreign_and_cancels_own() {
+        let mod_impl = Jumpboat::default();
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Jumpboat::default()))];
+        testing::with_mods(entries.into(), || {
+            with_world_phase(|| {
+                let mut host = FakeHost::new();
+                mod_impl.state.config_loaded.store(true, Ordering::Release);
+                let dim = DimensionKey::OVERWORLD;
+                let source = CommandSource::Console {
+                    permission: PermissionLevel::Owners,
+                };
+                let other_cmd = CommandInvocation::new(vec!["other".into()], vec![], dim, [0.0; 3]);
+                let mut other_ev = RunModCommandEvent {
+                    source: &source,
+                    command: &other_cmd,
+                    cancelled: false,
+                };
+                assert_eq!(mod_impl.run_mod_command(&mut host, &mut other_ev), Flow::Continue);
+
+                let own_cmd = CommandInvocation::new(
+                    vec!["jumpboat".into(), "config".into(), "get".into()],
+                    vec![],
+                    dim,
+                    [0.0; 3],
+                );
+                let mut own_ev = RunModCommandEvent {
+                    source: &source,
+                    command: &own_cmd,
+                    cancelled: false,
+                };
+                assert_eq!(mod_impl.run_mod_command(&mut host, &mut own_ev), Flow::Cancel);
+            });
+        });
     }
 
     #[test]

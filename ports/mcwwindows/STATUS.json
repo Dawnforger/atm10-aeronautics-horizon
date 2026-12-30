@@ -3,9 +3,9 @@
   "pkg_id": "mcwwindows",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 92,
-  "tests_summary": "9/9 logic unit tests passed, 2/2 FakeHost SDK tests passed, cargo-horizon-mod build & check passed (0 warnings, 388622 bytes, SHA-256 cc8f2b19bd45cafc2e76a972b94ac9fa2a9e8426d11ebd9f785afc3a8a2e42fc, [[jar]] verified)",
+  "status": "approved",
+  "parity_pct": 95,
+  "tests_summary": "10/10 logic unit tests passed, 3/3 FakeHost SDK tests passed, cargo-horizon-mod build & check passed (0 warnings, 516557 bytes, SHA-256 8327a9b18ffd033cbb5b43b361cb9e7659e36b0c9729ffff2509a0fdcb6c1c03, [[jar]] verified, 317/317 recipes + 310/310 loot_tables incl. 34 silk_touch + 32/32 advancements converted to MC 26.4.1), texture_audit tex=100% ok=True, headless 44/44 passed, visual check PASS 12/12",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwwindows.hmod",
   "gaps": [
@@ -14,7 +14,7 @@
     "Parapet flower pot detection checks vanilla minecraft:flower_pot / minecraft:potted_* IDs because LevelHost lacks a &str -> BlockKey helper for block_in_tag in 0342a42",
     "Interaction sound pitch uses fixed midpoint 0.85 (interaction_pitch(0.5)) because ServerHost does not expose a world RandomSource inside BlockPart::use_item_on",
     "Single combined creative tab (mcwwindows:mcwwindows) lists all 315 items (upstream splits a secondary windows2 additions tab)",
-    "ARR_USE_JAR requires the player's local mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar (SHA-512 verified) in <game home>/jars/ for textures, models, blockstates, sounds, lang, loot tables, tags, and advancements",
-    "Live headless test against native-built horizon-client pending orchestrator wave build (tests/headless_spec.json ready)"
+    "GothicWindow hitbox clamped from upstream [-1..17]px to valid [0..16]px block bounds (10px thick frame)",
+    "ARR_USE_JAR requires the player's local mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar (SHA-512 verified) in <game home>/jars/ for textures, models, blockstates, sounds, lang, and tags"
   ]
 }

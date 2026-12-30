@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:fluorite_block",
-      "required": false
-    }
+    "alltheores:fluorite_block"
   ]
 }

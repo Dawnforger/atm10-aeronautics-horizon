@@ -464,6 +464,37 @@ impl PlotGrid {
         self.in_bounds(chunk_x, chunk_z)
     }
 
+    /// Mirrors `SableWaystoneCompat.getPlotCoordinate(ServerLevel, BlockPos)`.
+    /// Returns `INVALID_PLOT_COORDINATE` if out of bounds, negative local plot,
+    /// or neither actively loaded nor occupied in the plot grid.
+    pub fn get_plot_coordinate(&self, pos: BlockPos, has_active_plot: bool) -> i64 {
+        let chunk_x = pos.x >> 4;
+        let chunk_z = pos.z >> 4;
+        if !self.in_bounds(chunk_x, chunk_z) {
+            return INVALID_PLOT_COORDINATE;
+        }
+        let (local_x, local_z) = self.local_plot(chunk_x, chunk_z);
+        if local_x < 0 || local_z < 0 {
+            return INVALID_PLOT_COORDINATE;
+        }
+        let Some(idx) = self.index(local_x, local_z) else {
+            return INVALID_PLOT_COORDINATE;
+        };
+        let occupied = self.occupancy.get(idx).copied().unwrap_or(false);
+        if !has_active_plot && !occupied {
+            return INVALID_PLOT_COORDINATE;
+        }
+        Self::pack_plot_coordinate(local_x, local_z)
+    }
+
+    /// Convenience wrapper over [`Self::get_plot_coordinate`] for continuous world coordinates.
+    pub fn get_plot_coordinate_at(&self, pos: Vec3d, has_active_plot: bool) -> i64 {
+        if !pos.is_finite() {
+            return INVALID_PLOT_COORDINATE;
+        }
+        self.get_plot_coordinate(pos.containing_block(), has_active_plot)
+    }
+
     /// Pack `(x, z)` like Minecraft `ChunkPos.asLong(x, z)`.
     pub const fn pack_plot_coordinate(x: i32, z: i32) -> i64 {
         ((x as u32) as i64) | (((z as u32) as i64) << 32)
@@ -587,7 +618,8 @@ impl WaystonePositionSnapshotStore {
                 continue;
             }
             let world_pos = pose.transform_position(tp.local_point);
-            if self.put(*waystone_uid, world_pos) || world_pos.is_finite() {
+            if world_pos.is_finite() {
+                let _ = self.put(*waystone_uid, world_pos);
                 tp.persisted = has_serialization_pointer;
                 tp.fallback_world_pos = if has_serialization_pointer {
                     None
@@ -929,6 +961,50 @@ pub struct ProjectedMenuEntry {
     pub wrapped_sublevel_delegate: bool,
 }
 
+/// Mirrors `SableWaystoneCompat.resolveVisibleTeleportPos`.
+/// Projects a teleport target through its active SubLevel pose (or stored SubLevel pose)
+/// using [`Vec3d::feet_storage_pos`], or rejects dangling internal plot positions.
+pub fn resolve_visible_teleport_pos(
+    pos: Vec3d,
+    containing_pose: Option<Pose3d>,
+    stored_target_pose: Option<Pose3d>,
+    grid: &PlotGrid,
+) -> Option<Vec3d> {
+    if let Some(pose) = containing_pose {
+        return Some(pose.transform_position(pos.feet_storage_pos()));
+    }
+    if let Some(pose) = stored_target_pose {
+        return Some(pose.transform_position(pos.feet_storage_pos()));
+    }
+    if grid.is_internal_plot_position(pos.x, pos.z) {
+        return None;
+    }
+    Some(pos)
+}
+
+/// Mirrors `SableWaystoneCompat.resolveVisibleMenuFallbackPos`.
+/// Prefers `global_placeholder_pos` when outside the internal plot grid, otherwise falls back
+/// to the center of `last_saved_chunk` at `sea_level` when outside the internal plot grid.
+pub fn resolve_visible_menu_fallback_pos(
+    in_sub_level: bool,
+    global_placeholder_pos: Option<Vec3d>,
+    last_saved_chunk: Option<(i32, i32)>,
+    sea_level: i32,
+    grid: &PlotGrid,
+) -> Option<Vec3d> {
+    if !in_sub_level {
+        return None;
+    }
+    if let Some(placeholder) = global_placeholder_pos {
+        return (placeholder.is_finite()
+            && !grid.is_internal_plot_position(placeholder.x, placeholder.z))
+        .then_some(placeholder);
+    }
+    let (chunk_x, chunk_z) = last_saved_chunk?;
+    let center = BlockPos::new(chunk_x * 16 + 8, sea_level, chunk_z * 16 + 8).center();
+    (!grid.is_internal_plot_position(center.x, center.z)).then_some(center)
+}
+
 /// Mirrors `SableWaystoneEventHandler.onBuildWaystoneSelectionMenu`.
 pub fn filter_and_project_menu_entries(
     entries: &[MenuEntry],
@@ -949,7 +1025,14 @@ pub fn filter_and_project_menu_entries(
             });
             continue;
         }
-        let resolved = e.visible_pos.or_else(|| snapshots.get(e.waystone_uid));
+        let resolved = e
+            .visible_pos
+            .filter(|p| p.is_finite() && !grid.is_internal_plot_position(p.x, p.z))
+            .or_else(|| {
+                snapshots
+                    .get(e.waystone_uid)
+                    .filter(|p| p.is_finite() && !grid.is_internal_plot_position(p.x, p.z))
+            });
         let Some(pos) = resolved else {
             continue;
         };

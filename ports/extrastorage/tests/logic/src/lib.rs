@@ -227,4 +227,108 @@ mod tests {
         assert_eq!(Facing::North.offset(), [0, 0, -1]);
         assert_eq!(Facing::Up.offset(), [0, 1, 0]);
     }
+
+    #[test]
+    fn parse_upgrade_recipe_json_expands_self_tags() {
+        let json = r#"{
+          "type": "extrastorage:upgrade_recipe",
+          "base_disk": [
+            {"item": "refinedstorage:64k_storage_disk"},
+            {"tag": "refinedstorage:disks/items/256k"},
+            {"tag": "refinedstorage:disks/items/1024k"},
+            {"tag": "refinedstorage:disks/items/4096k"}
+          ],
+          "storage_part": {"item": "extrastorage:storagepart_16384k"},
+          "result": {"count": 1, "id": "extrastorage:disk_16384k"}
+        }"#;
+        let def = parse_upgrade_recipe_json(json).unwrap();
+        assert!(def.matches_pair("extrastorage:disk_256k", "extrastorage:storagepart_16384k"));
+        assert!(def.matches_pair("extrastorage:disk_1024k", "extrastorage:storagepart_16384k"));
+        assert!(def.matches_pair("extrastorage:disk_4096k", "extrastorage:storagepart_16384k"));
+        assert!(def.matches_pair("refinedstorage:64k_storage_disk", "extrastorage:storagepart_16384k"));
+        assert!(!def.matches_pair("extrastorage:block_256k", "extrastorage:storagepart_16384k"));
+        assert_eq!(def.result_id, "extrastorage:disk_16384k");
+        assert_eq!(def.result_count, 1);
+
+        assert_eq!(resolve_self_storage_tag("#refinedstorage:parts/items/256k"), Some("extrastorage:storagepart_256k"));
+        assert_eq!(resolve_self_storage_tag("refinedstorage:storage_blocks/fluids/65536b"), Some("extrastorage:block_65536b_fluid"));
+        assert_eq!(resolve_self_storage_tag("minecraft:planks"), None);
+    }
+
+    #[test]
+    fn base_storage_part_covers_all_tiers_and_rs_bases() {
+        for v in ItemStorageVariant::ALL {
+            assert_eq!(base_storage_part(v.disk_id()), Some(v.part_id()));
+            assert_eq!(base_storage_part(v.block_id()), Some(v.part_id()));
+        }
+        for v in FluidStorageVariant::ALL {
+            assert_eq!(base_storage_part(v.disk_id()), Some(v.part_id()));
+            assert_eq!(base_storage_part(v.block_id()), Some(v.part_id()));
+        }
+        assert_eq!(base_storage_part("refinedstorage:64k_storage_disk"), Some("refinedstorage:64k_storage_part"));
+        assert_eq!(base_storage_part("refinedstorage:4096b_fluid_storage_block"), Some("refinedstorage:4096b_fluid_storage_part"));
+        assert_eq!(base_storage_part("minecraft:chest"), None);
+    }
+
+    #[test]
+    fn edge_cases_and_corrupt_decode_rejection() {
+        // Crafter bounds & corrupt decode
+        let mut c = CrafterState::new(CrafterTier::Iron);
+        for _ in 0..MAX_SPEED_UPGRADES {
+            assert!(c.add_speed_upgrade());
+        }
+        assert!(!c.add_speed_upgrade());
+        assert!(c.remove_speed_upgrade());
+        assert_eq!(c.speed_upgrades, 3);
+        for _ in 0..27 {
+            assert!(c.add_pattern());
+        }
+        assert!(!c.add_pattern());
+        assert!(c.remove_pattern());
+        assert!(CrafterState::decode("bad|data").is_none());
+
+        // StorageCell exact drain removes empty key & rejects corrupt decode
+        let mut cell = StorageCell::new_fluid(FluidStorageVariant::Tier5);
+        assert_eq!(cell.insert("minecraft:water", 1_000), 1_000);
+        assert_eq!(cell.extract("minecraft:water", 1_000), 1_000);
+        assert!(cell.entries.is_empty());
+        assert_eq!(cell.used, 0);
+        assert!(StorageCell::decode("s0|invalid").is_none());
+
+        // CableBus random scheduling determinism & cursor wrap on remove
+        let mut bus = CableBusState::new(true);
+        bus.scheduling_mode = SchedulingMode::Random;
+        bus.toggle_filter("minecraft:iron_ingot").unwrap();
+        bus.toggle_filter("minecraft:gold_ingot").unwrap();
+        bus.toggle_filter("minecraft:diamond").unwrap();
+        let first_pick = bus.next_export_slot(42).map(str::to_string);
+        let second_pick = bus.next_export_slot(42).map(str::to_string);
+        assert_eq!(first_pick, second_pick);
+        bus.scheduling_mode = SchedulingMode::RoundRobin;
+        bus.round_robin_cursor = 2;
+        assert_eq!(bus.toggle_filter("minecraft:diamond"), Ok(false));
+        assert_eq!(bus.round_robin_cursor, 0);
+        assert!(CableBusState::decode("c9|bad").is_none());
+    }
+
+    #[test]
+    fn command_formatters_cover_all_tiers_and_variants() {
+        let cfg = CrafterConfig::default();
+        for tier in CrafterTier::ALL {
+            let line = format_crafter_info(tier, 4, &cfg);
+            assert!(line.contains(tier.block_id()));
+            assert!(line.contains(&format!("slots={}", tier.pattern_slots())));
+            assert!(line.contains(&format!("steps={}", tier.steps(4))));
+        }
+        for v in ItemStorageVariant::ALL {
+            let line = format_storage_info(StorageKind::Item(v));
+            assert!(line.contains(&v.capacity().to_string()));
+            assert!(line.contains("items"));
+        }
+        for v in FluidStorageVariant::ALL {
+            let line = format_storage_info(StorageKind::Fluid(v));
+            assert!(line.contains(&v.capacity_mb().to_string()));
+            assert!(line.contains("mB"));
+        }
+    }
 }

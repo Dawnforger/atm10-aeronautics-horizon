@@ -6,7 +6,7 @@
     "AA "
   ],
   "key": {
-    "A": "minecraft:diamond",
+    "A": "minecraft:diamond_block",
     "B": "minecraft:stick"
   },
   "result": {

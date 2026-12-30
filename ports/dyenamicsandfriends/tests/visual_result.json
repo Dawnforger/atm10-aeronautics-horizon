@@ -1,0 +1,176 @@
+{
+  "port_id": "dyenamicsandfriends",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-a07dfdf0e2c6/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "dyenamicsandfriends:elevatorid_amber_elevator",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:botanypots_amber_terracotta_botany_pot",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:connectedglass_borderless_glass_amber",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:cookingforblockheads_amber_oven",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:create_amber_sail",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:create_amber_seat",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:handcrafted_amber_cushion",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:luminax_amber_luminax_stairs",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:productivemetalworks_amber_foundry_capacitor",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:productivemetalworks_amber_fire_bricks",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:productivemetalworks_amber_foundry_tank",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "dyenamicsandfriends:productivemetalworks_amber_foundry_window",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/dyenamicsandfriends_blocks.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: block models incomplete (assets/productivemetalworks/models/block/foundry_window_base.json); using the missing model",
+    "Horizon: missing block model productivemetalworks:block/foundry_window_base: assets/productivemetalworks/models/block/foundry_window_base.json",
+    "Horizon: missing block model productivemetalworks:block/foundry_tank_base: assets/productivemetalworks/models/block/foundry_tank_base.json",
+    "Horizon: missing block model productivemetalworks:block/foundry_drain_base: assets/productivemetalworks/models/block/foundry_drain_base.json",
+    "Horizon: missing block model productivemetalworks:block/foundry_controller_base: assets/productivemetalworks/models/block/foundry_controller_base.json",
+    "Horizon: missing block model handcrafted:block/cushion: assets/handcrafted/models/block/cushion.json",
+    "Horizon: missing block model create:block/seat: assets/create/models/block/seat.json",
+    "Horizon: missing block model create:block/white_sail: assets/create/models/block/white_sail.json",
+    "Horizon: missing block model create:block/green_sail: assets/create/models/block/green_sail.json",
+    "Horizon: using the missing texture for dyenamics:block/amber_wool: assets/dyenamics/textures/block/amber_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/aquamarine_wool: assets/dyenamics/textures/block/aquamarine_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/bubblegum_wool: assets/dyenamics/textures/block/bubblegum_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/cherenkov_wool: assets/dyenamics/textures/block/cherenkov_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/conifer_wool: assets/dyenamics/textures/block/conifer_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/fluorescent_wool: assets/dyenamics/textures/block/fluorescent_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/honey_wool: assets/dyenamics/textures/block/honey_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/icy_blue_wool: assets/dyenamics/textures/block/icy_blue_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/lavender_wool: assets/dyenamics/textures/block/lavender_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/maroon_wool: assets/dyenamics/textures/block/maroon_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/mint_wool: assets/dyenamics/textures/block/mint_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/navy_wool: assets/dyenamics/textures/block/navy_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/peach_wool: assets/dyenamics/textures/block/peach_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/persimmon_wool: assets/dyenamics/textures/block/persimmon_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/rose_wool: assets/dyenamics/textures/block/rose_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/spring_green_wool: assets/dyenamics/textures/block/spring_green_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/ultramarine_wool: assets/dyenamics/textures/block/ultramarine_wool.png",
+    "Horizon: using the missing texture for dyenamics:block/wine_wool: assets/dyenamics/textures/block/wine_wool.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/amber_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/amber_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/aquamarine_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/aquamarine_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/bubblegum_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/bubblegum_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/cherenkov_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/cherenkov_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/conifer_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/conifer_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/fluorescent_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/fluorescent_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/honey_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/honey_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/icy_blue_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/icy_blue_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/lavender_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/lavender_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/maroon_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/maroon_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/mint_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/mint_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/navy_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/navy_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/peach_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/peach_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/persimmon_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/persimmon_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/rose_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/rose_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/spring_green_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/spring_green_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/ultramarine_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/ultramarine_fire_bricks.png",
+    "Horizon: using the missing texture for dyenamicsandfriends:block/productivemetalworks/wine_fire_bricks: assets/dyenamicsandfriends/textures/block/productivemetalworks/wine_fire_bricks.png"
+  ],
+  "error": null
+}

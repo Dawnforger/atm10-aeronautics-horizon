@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/red_ultra_importer"
+        "recipes": "cabletiers:coloring/red_ultra_importer"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

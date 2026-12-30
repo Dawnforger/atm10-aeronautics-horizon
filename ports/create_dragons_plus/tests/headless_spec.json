@@ -14,6 +14,22 @@
     },
     {
       "action": "command",
+      "cmd": "cdp config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "tank_capacity=1000mB"
+    },
+    {
+      "action": "command",
+      "cmd": "cdp recipes freezing"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:blaze_rod -> minecraft:breeze_rod"
+    },
+    {
+      "action": "command",
       "cmd": "cdp process freezing minecraft:blaze_rod"
     },
     {
@@ -46,7 +62,67 @@
     },
     {
       "action": "command",
+      "cmd": "fill 0 99 0 6 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 create_dragons_plus:fluid_hatch[facing=north,waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 create_dragons_plus:dragon_breath_cauldron[level=2]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 create_dragons_plus:fragile_fluid_tank"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 create_dragons_plus:levitite_fragile_fluid_tank"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fluid Hatch"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fragile Fluid Tank"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Levitite Fragile Fluid Tank"
+    },
+    {
+      "action": "command",
       "cmd": "give @p create_dragons_plus:blaze_upgrade_smithing_template 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_dragons_plus:rare_blaze_package 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_dragons_plus:rare_marble_gate_package 1"
     },
     {
       "action": "command",
@@ -54,11 +130,13 @@
     },
     {
       "action": "command",
-      "cmd": "give @p create_dragons_plus:fluid_hatch 1"
+      "cmd": "give @p create_dragons_plus:red_dye_bucket 1"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*create_dragons_plus",
-    "panicked at.*create_dragons_plus"
+    "panicked at.*create_dragons_plus",
+    "invalid data file.*create_dragons_plus",
+    "create_dragons_plus:.*skipped: recipe serializer create:"
   ]
 }

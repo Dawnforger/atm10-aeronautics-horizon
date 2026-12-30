@@ -1,0 +1,19 @@
+{
+  "port_id": "integratedterminals",
+  "verdict": "APPROVED",
+  "parity_pct": 63,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Missing parent mod integrateddynamics: 3 shaped recipes (part_terminal_storage, part_terminal_crafting_job, terminal_storage_portable), 4 drying basin recipes (chorus_glass, menril_glass x normal/mechanical), Omni-Directional Connector linking (portable terminal links directly to placed Storage Terminals instead), and integrateddynamics:part_variable_driven advancement.",
+    "Missing optional mod integratedcrafting: no external ITerminalStorageTabIngredientCraftingHandler registered; Crafting Job Terminal tracks simulated jobs and displays an honest warning when none are active.",
+    "Missing library mod cyclopscore: InfoBook XML files (terminals_info.xml, terminals_tutorials.xml) and cyclopscore:item_crafted / cyclopscore:container_gui_open advancement triggers skipped; integratedterminals:terminal_storage_ender_upgraded custom trigger skipped.",
+    "Graphical container screens (ContainerScreenTerminalStorage, crafting plan graph/flat views, JEI/REI/EMI transfer handlers, crafting job finished toast) are not yet implemented via Horizon screen_draw_v2/screen_click; terminal interactions currently use block/item right-clicks and /integratedterminals commands.",
+    "World-save disk persistence for NetworkRegistry and placed terminal metadata is not yet wired (in-memory during session).",
+    "Curios slot tag (data/curios/tags/item/curio.json) omitted because Horizon 0342a42 lacks Curios and foreign namespaces must not be declared.",
+    "Ender particle spawning on ender-upgraded terminals (off by default in upstream GeneralConfig.terminalStorageEnderParticles=false) is not yet implemented."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT, NOTICE bundled). Verified dist/integratedterminals.hmod (96,719 B, 62 entries, SHA-256 f3c6eb4091747600caa8dcbd554fe2873bf29823c589c6140eb92be277e95442, 4 declared blocks, 1 standalone item / 5 item forms, texture_audit 100% ok=True arr=0, STATIC_OK #276). Live wave_verify.py passed 49/49 steps in 9.96s with 0 log_errors: network create #1, deposit 16 iron_ingot, list/sort/filter, fluid deposit/list 1000 mB water, queue/list/cancel crafting job, extract 4 iron_ingot, 4/4 setblock + loot give mine dropping exact items (Chorus Glass, Menril Glass, Storage Terminal, Crafting Job Terminal), live advancement [The Glass of Illumination] popped, give Portable Storage Terminal, and ender command check. Visual check PASS 4/4 (integratedterminals_blocks.png): crisp chorus_glass, menril_glass, and both glowing cyan terminal panels, 0 texture warnings."
+}

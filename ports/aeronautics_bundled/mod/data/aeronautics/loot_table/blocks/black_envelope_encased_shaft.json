@@ -9,7 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "aeronautics:black_envelope_encased_shaft"
+          "name": "aeronautics:black_envelope"
         }
       ]
     }

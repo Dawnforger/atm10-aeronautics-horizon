@@ -22,6 +22,18 @@
     },
     {
       "action": "command",
+      "cmd": "allthetweaks blocks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mini_nether"
+    },
+    {
+      "action": "command",
+      "cmd": "allthetweaks packmode 0"
+    },
+    {
+      "action": "command",
       "cmd": "allthetweaks packmode 2"
     },
     {
@@ -30,34 +42,377 @@
     },
     {
       "action": "command",
+      "cmd": "allthetweaks packmode 5"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 allthetweaks:ender_pearl_block"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:ender_pearl_block"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:ender_pearl_block",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 allthetweaks:nether_star_block"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:nether_star_block"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:nether_star_block",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 allthetweaks:atm_star_block"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:atm_star_block"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:atm_star_block",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 allthetweaks:greg_star_block"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:greg_star_block"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:greg_star_block",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 allthetweaks:mini_end"
+    },
+    {
+      "action": "assert_block",
+      "x": 8,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:mini_end"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:mini_end",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 allthetweaks:mini_exit"
+    },
+    {
+      "action": "assert_block",
+      "x": 10,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:mini_exit"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:mini_exit",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 allthetweaks:mini_nether"
+    },
+    {
+      "action": "assert_block",
+      "x": 12,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:mini_nether"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 12 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:mini_nether",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 allthetweaks:trophy_atm"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 100,
+      "z": 0,
+      "contains": "allthetweaks:trophy_atm"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 14 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:trophy_atm",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 0 allthetweaks:mini_nether[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "x": 20,
+      "y": 100,
+      "z": 0,
+      "contains": "facing=north"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 22 100 0 allthetweaks:mini_nether[facing=east]"
+    },
+    {
+      "action": "assert_block",
+      "x": 22,
+      "y": 100,
+      "z": 0,
+      "contains": "facing=east"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 24 100 0 allthetweaks:mini_nether[facing=south]"
+    },
+    {
+      "action": "assert_block",
+      "x": 24,
+      "y": 100,
+      "z": 0,
+      "contains": "facing=south"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 26 100 0 allthetweaks:mini_nether[facing=west]"
+    },
+    {
+      "action": "assert_block",
+      "x": 26,
+      "y": 100,
+      "z": 0,
+      "contains": "facing=west"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
       "cmd": "give @p allthetweaks:atm_star 1"
     },
     {
       "action": "assert_inventory",
       "item": "allthetweaks:atm_star",
-      "min_count": 1
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 allthetweaks:atm_star_block"
+      "cmd": "give @p allthetweaks:greg_star 1"
     },
     {
-      "action": "assert_block",
-      "pos": [0, 64, 0],
-      "block": "allthetweaks:atm_star_block"
+      "action": "assert_inventory",
+      "item": "allthetweaks:greg_star",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock 1 64 0 allthetweaks:mini_nether[facing=south]"
+      "cmd": "give @p allthetweaks:allthecatalystium 1"
     },
     {
-      "action": "assert_block",
-      "pos": [1, 64, 0],
-      "block": "allthetweaks:mini_nether"
+      "action": "assert_inventory",
+      "item": "allthetweaks:allthecatalystium",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:atm_star_shard 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:atm_star_shard",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:philosophers_fuel 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:philosophers_fuel",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:nexium_emitter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:nexium_emitter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:dragon_soul 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:dragon_soul",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:withers_compass 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:withers_compass",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:pulsating_black_hole 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:pulsating_black_hole",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:oblivion_shard 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:oblivion_shard",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:improbable_probability_device 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:improbable_probability_device",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:dimensional_seed 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:dimensional_seed",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:patrick_star 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:patrick_star",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*allthetweaks",
-    "panicked at.*allthetweaks"
+    "panicked at.*allthetweaks",
+    "both use the namespace",
+    "recipes: invalid ingredient",
+    "invalid data file.*allthetweaks",
+    "invalid data file.*\\bc:",
+    "a native mod's command was left out.*allthetweaks",
+    "using the missing texture for allthetweaks:",
+    "missing block model",
+    "block models incomplete",
+    "is not registered by any mod"
   ]
 }

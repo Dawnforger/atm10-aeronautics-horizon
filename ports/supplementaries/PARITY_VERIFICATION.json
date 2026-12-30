@@ -1,0 +1,19 @@
+{
+  "port_id": "supplementaries",
+  "verdict": "APPROVED",
+  "parity_pct": 31,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "211 of 271 upstream blockstates (mostly 16-color awning/bunting/flag/present/trapped_present/candle_holder variants, slab/stair/wall variants, lumisene fluid, cannon/faucet/crystal_display/statue/goblet/fire_pit/way_sign/timber braces) not yet declared",
+    "Custom entities & projectiles (cannon boats, dispenser minecarts, red merchant, plunderer, hat stand, falling ash/urn/sack, thrown bomb/brick/slingshot/rope_arrow entities) not yet implemented \u2014 items currently apply server-side rules directly",
+    "Custom block entity renderers & GUIs (blackboard pixel editor, notice board, safe/sack/present inventories, animated globe/hourglass/clock hands/bellows, crystal display, shaders) not ported; bubble_block/jar/cage/blackboard/altimeter use static clean-room model overrides instead of builtin/entity renderers",
+    "95 upstream bytecode mixins (vanilla block/item interaction overrides, piston moving block cooperation, shulker/falling block hooks) have no 1:1 Horizon hook equivalent",
+    "speedometer and flint_shard have no PNG textures in supplementaries-1.21.1-4.0.2-neoforge.jar (and flint_shard has no upstream class/lang key), so clean-room vanilla clock_00 / flint item icons are used as overrides",
+    "Worldgen structures/features (way signs, wild flax, urns, mineshaft elevators), soft fluid system (lumisene), Curios/Trinkets quiver & lunch basket slots, flute note-block audio playback, and 60 optional mod integrations (Create, Farmer's Delight, Sable, Amendments, etc.) not ported",
+    "Live headless test deferred to verifier (`tests/headless_spec.json` updated to idempotent y=100 platform with 18 placed blocks, 7 commands, loot give + assert_inventory, and strict forbidden log patterns)"
+  ],
+  "notes": "Verified clean via wave_verify.py (60/60 steps ok, 0 log_errors, 12.6s, sprites=1326 exact 1323+3), texture_audit.py (100%, ok=True, 60/60 blocks, 78/78 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), visual_block_check.py supplementaries_blocks.png (12/12 crisp iconic blocks incl. translucent bubble_block, hourglass, clock_block, cage, jar, redstone_illuminator, rope, speaker_block, 0 texture_warnings, 0 X-ray holes). Narrowed 1 benign pre-[[jar]] bubble_block warning (#782). dist/supplementaries.hmod (132,165 B, sha256=16f83e0e370b6ba3da0484d8883e706f547078e9e384913662eebf7231604321). Parity 31% reflects 211/271 unported variants, entities/BERs/GUIs, 95 mixins, worldgen, soft fluids, Curios, 60 mod integrations."
+}

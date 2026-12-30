@@ -1,0 +1,15 @@
+{
+  "port_id": "fuelgoeshere",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Optional @Pseudo Iron Furnaces compatibility (MixinBlockIronFurnaceContainerBase) has its !is_factory && !is_generator guard implemented and unit-tested in rules.rs, but Iron Furnaces is not ported to Horizon 0342a42 yet.",
+    "Non-upstream addition: read-only /fuelgoeshere diagnostic command reports active status, supported menu kinds, and live sorted #fuelgoeshere:forced_fuels tag resolution.",
+    "horizon-ctl click-slot returns 'no renderer yet' under --headless, so interactive shift-click into furnace slot 1 cannot be scripted headlessly (covered by 22 logic tests + 5 FakeHost tests)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (bbd0906d1314...c7e2) and dist/fuelgoeshere.hmod (18,526 B, 8 entries, 0 ARR assets, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). Reviewed mod/src/game.rs (cancelled guard, checked_sub rollback, deterministic sorted tag list), 22/22 logic tests, and 5/5 FakeHost tests. wave_verify.py passed 24/24 steps (7.63s, 0 log errors): live /fuelgoeshere reports active status, all 3 menus, and bound #fuelgoeshere:forced_fuels=[minecraft:charcoal, minecraft:coal]; all 3 furnace blocks placed & verified at y=100 open air, container slots read cleanly, coal/charcoal inventory verified, look-at succeeded. visual: n/a (0 declared blocks)."
+}

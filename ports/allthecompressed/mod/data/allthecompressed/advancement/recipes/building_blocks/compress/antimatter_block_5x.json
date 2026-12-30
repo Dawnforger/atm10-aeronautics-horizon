@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/antimatter_block_5x"
+        "recipes": [
+          "allthecompressed:compress/antimatter_block_5x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -22,6 +22,14 @@
     },
     {
       "action": "command",
+      "cmd": "ptree info productivetrees:firecracker"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:firework_rocket"
+    },
+    {
+      "action": "command",
       "cmd": "ptree pollinate productivetrees:beech_leaves minecraft:birch_leaves"
     },
     {
@@ -38,24 +46,172 @@
     },
     {
       "action": "command",
+      "cmd": "ptree strip productivetrees:cinnamon_log"
+    },
+    {
+      "action": "assert_message",
+      "contains": "productivetrees:cinnamon_stripped_log"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 12 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "give @p productivetrees:sawmill 1"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 80 0 productivetrees:sawmill replace"
+      "cmd": "setblock 0 100 0 productivetrees:sawmill replace"
     },
     {
       "action": "assert_block",
-      "pos": [
-        0,
-        80,
-        0
-      ],
+      "pos": [0, 100, 0],
       "block": "productivetrees:sawmill"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 productivetrees:stripper replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 0],
+      "block": "productivetrees:stripper"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 productivetrees:pollen_sifter replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "productivetrees:pollen_sifter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 productivetrees:alder_log[axis=y] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "block": "productivetrees:alder_log"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 productivetrees:alder_planks replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "productivetrees:alder_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 productivetrees:cinnamon_stripped_log[axis=x] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "block": "productivetrees:cinnamon_stripped_log"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 productivetrees:beech_leaves replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "productivetrees:beech_leaves"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 productivetrees:beech_sapling replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "block": "productivetrees:beech_sapling"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 productivetrees:alder_slab[type=double] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "block": "productivetrees:alder_slab"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 8 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 2"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 productivetrees:allspice_fruit[age=7] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 100, 0],
+      "block": "productivetrees:allspice_fruit"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 9 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 productivetrees:firecracker_fruit[age=7] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "block": "productivetrees:firecracker_fruit"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 10 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 productivetrees:brown_amber_puddle[layers=2] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 0],
+      "block": "productivetrees:brown_amber_puddle"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*productivetrees",
-    "panicked at.*productivetrees"
+    "panicked at.*productivetrees",
+    "mod productivetrees: invalid data file"
   ]
 }

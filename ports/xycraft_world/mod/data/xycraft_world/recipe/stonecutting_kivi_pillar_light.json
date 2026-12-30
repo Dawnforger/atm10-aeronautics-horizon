@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "xycraft_world:kivi_bricks_cloud_light",
+  "result": {
+    "id": "xycraft_world:kivi_pillar_light",
+    "count": 1
+  }
+}

@@ -1,36 +1,47 @@
 # Testing Report: Apothic Attributes (`apothic_attributes`)
 
 - **Mode:** `native`
-- **Asset policy:** `PERMISSIVE_EXTRACT` (MIT License, `Shadows_of_Fire`)
+- **Asset policy:** `PERMISSIVE_EXTRACT` (MIT License, `Shadows_of_Fire`) — `NOTICE` is bundled inside the `.hmod` (root `NOTICE`, verified with `zipfile` by `tools/validate_content.py <hmod>`)
 - **Source jar:** `ApothicAttributes-1.21.1-2.11.0.jar`
 - **Horizon target:** `nightly-2026-12-25-0342a42` (MC `26.4.1`)
-- **Output:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/apothic_attributes.hmod` (134,037 bytes, SHA-256 `c35b6f4967519e9226501061a8dbded4897134e865ec04c59afde977c38db14d`, portable)
+- **Declared blocks / items:** 0 / 0 (attribute/effect/potion/damage-type library; no `blocks.json` atlas needed)
+- **Output:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/apothic_attributes.hmod` (111,098 bytes, SHA-256 `d2a83721cc3365b2cdded54415754fefd718b63de45465c5fc0564e8d70545c2`, portable, 81 entries)
+
+## Rejection #408 Fixes
+
+1. **99 invalid brewing recipe errors (`reagent: invalid ingredient null`):** Removed static `mod/data/apothic_attributes/recipe/*.json` and inlined all 99 `minecraft:brewing` recipes (37 mixes + 31 splash + 31 lingering) in `mod/src/optional_data.rs`, emitted via `Hooks::data_pack_files` under `recipe/minecraft:brewing/apothic_attributes_<stem>`, matching `potionsmaster`'s verified Horizon `Brewing::load` pattern. Added `Hooks::recipe_property_sets` to register the 7 non-vanilla reagents (`experience_bottle`, `golden_apple`, `mushroom_stew`, `popped_chorus_fruit`, `shulker_shell`, `sweet_berries`, `wither_skeleton_skull`) in `minecraft:brewing_reagent`.
+2. **Damage tag break (`minecraft:bypasses_armor` / `minecraft:bypasses_shield`):** Marked all `apothic_attributes:*` references in `data/apothic_attributes/tags/damage_type/{cannot_critically_strike,is_non_physical}.json` and `data/minecraft/tags/damage_type/bypasses_armor.json` with `"required": false` (matching `utilitarian`'s passing pattern). Verified all vanilla refs (`minecraft:magic`, `minecraft:indirect_magic`, `minecraft:wither`, `minecraft:wither_skull`, and all `#minecraft:*` tags) exist in Horizon `0342a42`'s `damage-types.json` / `damage-tags.json`.
+3. **3 failing live steps (`crit_chance` / `dodge_chance` modifier refusal):** `register()` declared the 22 attributes in the catalog but never attached them to entity rows. Added `Registrar::modify_entity_attributes` for all 94 entity types from Horizon `0342a42`'s `attributes.json` (including `minecraft:player`), matching upstream `ApothicAttributes.applyAttribs`.
 
 ## Automated Checks (`bash ports/apothic_attributes/check.sh`)
 
 | Step | Result | Details |
 | --- | --- | --- |
-| 1/4 Logic unit tests (`tests/logic`) | **PASS** (11/11) | 0 warnings; tests all 22 attribute defs, `ALConfig` defaults, `ALCombatRules` armor/toughness/shred/pierce/negative-armor/prot formulas, multi-crit loop, vanilla crit floor, dodge seed & roll, life steal, overheal cap, aux fire/cold/current-hp formulas, bleeding/detonation/sundering/knowledge effects, draw speed delta, XP/break/heal/proj scaling, damage-type tags, command arg parser, value formatting. |
-| 2/4 FakeHost SDK tests (`mod`) | **PASS** (4/4) | 0 warnings; tests `with_mods` + `FakeHost` registration, command usage definitions, crit roll & modifier id monotonicity, XP cache defaults. |
-| 3/4 Content generation (`tools/build_content.py`) | **PASS** | Extracted 26 assets (excl. `patchouli_books/`), patched `en_us.json` with `attribute.name.apothic_attributes.*` keys, emitted 7 `horizon/mob_effect/*.json`, 31 `horizon/potion/*.json`, 99 `minecraft:brewing` recipes (37 mixes + 31 splash + 31 lingering), 5 `damage_type/*.json`, 2 normalized `tags/damage_type/*.json`. Only namespace emitted: `apothic_attributes`. |
-| 4/4 `cargo-horizon-mod build` + `check` | **PASS** | Native library built against SDK `0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, check passed, **Nightly compatibility: portable**. |
+| 1/4 Logic unit tests (`tests/logic`) | **PASS** (20/20) | All 22 attribute defs, `ALConfig` defaults, `ALCombatRules` armor/prot formulas, multi-crit loop (+bounded/decay), vanilla crit floor, dodge seed/roll, life steal/overheal, aux fire/cold/current-hp conversions, bleeding (40-tick gate, 1+amp) / detonation ((1+amp)*fire/14) / sundering / knowledge formulas, draw speed, attribute-argument normalization (`crit_chance` / `minecraft:crit_chance` / full id; vanilla `minecraft:armor` not hijacked), bonus-modifier parser rejects, arrow kinds, 94-entity attachment list sanity, and data-contract check (7 effects, 31 potions, 99 inlined recipes, no static `recipe/` dir, 5 damage types, `bypasses_armor` tag, `mod/NOTICE`). |
+| 2/4 FakeHost SDK tests (`mod`) | **PASS** (10/10) | 0 warnings; `with_mods` + `FakeHost` registration, command placeholders `<name:kind>`/`[name:kind]` (`attribute:id`), `Id`+`String`+`Number` arg delivery, aux/detonation queue drain, unique valid attribute ids/bounds, `optional_data` 99 unique brewing recipes under `recipe/minecraft:brewing/*` + extra reagents check. |
+| 3/4 Content generation (`tools/build_content.py`) | **PASS** | 26 assets (excl. `patchouli_books/`), 7 `horizon/mob_effect`, 31 `horizon/potion`, 99 inlined brewing recipes in `mod/src/optional_data.rs`, 5 `damage_type`, 3 tags (`required: false` on own damage types), `mod/NOTICE`. |
+| 3b/4 Static content audit (`tools/validate_content.py`) | **PASS** | JSON validity; effect categories/colors/operations/lang/icons; potion effect ids + lang; no static `recipe/` dir; 99 inline brewing recipes verified; damage-type message_ids + `death.attack.*` lang; all own tag refs `required: false`; only `apothic_attributes`+`minecraft` data namespaces; 22 `attribute.name.*` lang keys; sound/particle assets; NOTICE in `.hmod`. |
+| 4/4 `cargo-horizon-mod build` + `check` | **PASS** | Native lib built against SDK `0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, **0 warnings**, nightly compatibility: portable, 81 entries. |
+| Texture audit (`scaffold/texture_audit.py apothic_attributes`) | **PASS** 100% | 0 blocks / 0 items; 26 assets (7 `textures/mob_effect/*.png` icons, GUI sprites, `dodge.ogg`, `apoth_crit` particle). |
 
 ## Headless Live Verification
 
-- Spec prepared at [`tests/headless_spec.json`](file:///home/dawn/Documents/Claude/atm10a-horizon-ports/ports/apothic_attributes/tests/headless_spec.json):
-  - Runs `/apoth_attrs` and asserts `"Apothic Attributes (22 registered)"`
-  - Runs `/apoth_attr_info crit_chance` and asserts `"apothic_attributes:crit_chance"`
-  - Gives `apothic_attributes:sundering` effect via `/effect give`
-  - Gives `apothic_attributes:flying` potion via `/give`
-  - Forbids `failed to load mod.*apothic_attributes` and `panicked at.*apothic_attributes`
-- Status: **`pending_wave_native_build`** (orchestrator executes wave-level `horizon-launcher native-build` after swarm workers complete).
+- Spec generated by `tools/gen_headless_spec.py` into [`tests/headless_spec.json`](file:///home/dawn/Documents/Claude/atm10a-horizon-ports/ports/apothic_attributes/tests/headless_spec.json) (133 steps):
+  - `/apoth_attrs` (asserts `Apothic Attributes (22 registered)`, `crit_chance: 5.0%`, `crit_damage: 150.0%`);
+  - `/apoth_attr_info` with bare id, full namespaced id, and unknown id;
+  - `/add_bonus_modifier` full id (asserts `Added modifier add_value 0.25`, then `current=30.0%`), bare id remap (`dodge_chance`), bad op rejected;
+  - `/effect give` for all 7 effects (+ amplified knowledge/sundering);
+  - `/give` of all 31 `apothic_attributes:*` potions (+ splash & lingering forms for 4 of them);
+  - `/gamemode survival` + `/damage @p 1 apothic_attributes:<type>` for all 5 damage types with 1.2s waits;
+  - forbids `failed to load mod.*apothic_attributes`, `panicked at.*apothic_attributes`, `recipes: invalid ingredient`, `invalid data file`, `recipes: apothic_attributes:.*skipped`, `using the missing texture for apothic_attributes:`, `unknown (mob effect|effect|potion|damage type).*apothic_attributes`, `damage tag .*unresolved required entries`, `Couldn't load tag .*apothic_attributes`, `Couldn't load tag minecraft:bypasses`, `mod apothic_attributes: invalid data file`.
+- Status: **`pending_reverify`** (ready for `@verifier-static` + `@verifier` re-run after rejection #408 fixes).
 
 ## Implemented Hooks & Features
 
-- **22 registered attributes** via `Registrar::declare_attribute` (with exact upstream defaults, min/max bounds, `syncable = true`, `Sentiment`, and `AttributeDisplay::Ranged`/`Percentage`/`Boolean`).
-- **7 custom mob effects** (`bleeding`, `detonation`, `grievous`, `knowledge`, `sundering`, `vitality`, `flying`) + **31 custom potions** + **99 brewing recipes** + **5 damage types**.
-- **Hooks:** `register`, `register_commands`, `run_mod_command`, `server_tick`, `living_incoming_damage` (dodge, sundering, projectile_damage, current_hp_damage, multi-crit, pre-damage HP tracking), `living_damage_post` (queues life_steal & overheal), `critical_hit` (vanilla crit_damage floor), `living_heal` (healing_received scaling & cancel at <= 0), `living_experience_drop`, `block_drops` (cached XP multiplier), `player_break_speed` (mining_speed scaling), `living_entity_use_item_tick` (draw_speed for bow/crossbow/trident), `apply_effect_tick` (bleeding & detonation).
-- **Commands:** `/apoth_attrs`, `/apoth_attr_info <attribute:word>`, `/add_bonus_modifier <attribute:id> <op:word> <value:number> [slot:word]` (op level 2).
+- **22 registered attributes** via `Registrar::declare_attribute` and attached to all 94 Horizon entity types via `Registrar::modify_entity_attributes` (with exact upstream defaults, min/max bounds, `syncable = true`, `Sentiment`, and `AttributeDisplay::Ranged`/`Percentage`/`Boolean`).
+- **7 custom mob effects** (`bleeding`, `detonation`, `grievous`, `knowledge`, `sundering`, `vitality`, `flying`) + **31 custom potions** + **99 inlined brewing recipes** (`data_pack_files` + `recipe_property_sets`) + **5 damage types**.
+- **Hooks:** `register`, `data_pack_files`, `recipe_property_sets`, `register_commands`, `run_mod_command`, `server_tick` (detonation, aux damage, life steal/overheal drains), `entity_join_level` (arrow_damage/arrow_velocity), `should_apply_effect_tick_this_tick` (bleeding/detonation gating), `living_incoming_damage` (dodge, sundering, projectile_damage, aux-hit queue, multi-crit, pre-damage HP tracking), `living_damage_post` (queues life_steal & overheal), `critical_hit` (vanilla crit_damage floor), `living_heal` (healing_received scaling & cancel at <= 0), `living_experience_drop`, `block_drops` (cached XP multiplier), `player_break_speed` (mining_speed scaling), `living_entity_use_item_tick` (draw_speed for bow/crossbow/trident), `apply_effect_tick` (bleeding & detonation).
+- **Commands:** `/apoth_attrs`, `/apoth_attr_info <attribute:id>`, `/add_bonus_modifier <attribute:id> <op:word> <value:number> [slot:word]` (op level 2).
 
 ## Honest API / Parity Gaps
 

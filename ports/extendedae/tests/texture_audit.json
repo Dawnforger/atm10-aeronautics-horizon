@@ -1,0 +1,87 @@
+{
+  "port_id": "extendedae",
+  "pkg_id": "extendedae",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "c",
+    "extendedae"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 481,
+  "blocks": {
+    "total": 35,
+    "blockstates_present": 35,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 80,
+    "item_defs_present": 80,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 6,
+    "samples": [
+      {
+        "path": "assets/extendedae/models/block/assembler_matrix_glass.json",
+        "loader": "extendedae:assembler_matrix_glass"
+      },
+      {
+        "path": "assets/extendedae/models/block/ex_drive.json",
+        "loader": "extendedae:ex_drive"
+      },
+      {
+        "path": "assets/extendedae/models/part/active_formation_plane.json",
+        "loader": "extendedae:active_formation_plane"
+      },
+      {
+        "path": "assets/extendedae/models/part/active_formation_plane_on.json",
+        "loader": "extendedae:active_formation_plane_on"
+      },
+      {
+        "path": "assets/extendedae/models/part/smart_annihilation_plane.json",
+        "loader": "extendedae:smart_annihilation_plane"
+      },
+      {
+        "path": "assets/extendedae/models/part/smart_annihilation_plane_on.json",
+        "loader": "extendedae:smart_annihilation_plane_on"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "mod:assets/extendedae/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

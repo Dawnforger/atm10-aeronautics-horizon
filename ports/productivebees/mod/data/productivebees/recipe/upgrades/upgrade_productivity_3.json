@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "UBU",
+    " D "
+  ],
+  "key": {
+    "D": "minecraft:diamond_block",
+    "U": "productivebees:upgrade_productivity_2",
+    "B": "productivebees:upgrade_base"
+  },
+  "result": {
+    "id": "productivebees:upgrade_productivity_3"
+  }
+}

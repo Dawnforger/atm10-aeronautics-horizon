@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "xycraft_world:block/lamp_pillar_red"
+    },
+    "axis=x": {
+      "model": "xycraft_world:block/lamp_pillar_red",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "xycraft_world:block/lamp_pillar_red",
+      "x": 90
+    }
+  }
+}

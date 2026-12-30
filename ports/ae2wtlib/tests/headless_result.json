@@ -1,6 +1,6 @@
 {
   "mod_id": "ae2wtlib",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-79eedb178756/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":14,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -28,12 +28,12 @@
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE\"],\"ok\""
     },
     {
       "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='ae2wtlib:wireless_universal_terminal' matched=True seen=['[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+      "detail": "needle='ae2wtlib:wireless_universal_terminal' matched=True seen=['[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
     },
     {
       "step": "5:command",
@@ -43,7 +43,7 @@
     {
       "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='Installed ae2wtlib:quantum_bridge_card' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+      "detail": "needle='Installed ae2wtlib:quantum_bridge_card' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
     },
     {
       "step": "7:command",
@@ -53,30 +53,80 @@
     {
       "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='123456' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+      "detail": "needle='123456' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[AE2WTLib] Restock: On\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[AE2WTLib] Added minecraft:diamond (pickup filter).\"],\"ok\":true}"
     },
     {
       "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='Restock: On' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+      "detail": "needle='Added minecraft:diamond' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[AE2WTLib] Magnet Card range set to 24.0 blocks.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[AE2WTLib] pickup filter: Allow (minecraft:diamond)\"],\"ok\":true}"
     },
     {
       "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='24.0' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+      "detail": "needle='minecraft:diamond' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AE2WTLib] Restock: On\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Restock: On' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AE2WTLib] Pick Block: On\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Pick Block: On' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AE2WTLib] Magnet Card range set to 24.0 blocks.\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='24.0' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AE2WTLib] Always Show Terminal Selector: true\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='true' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AE2WTLib] config: range=24.0 blocks, always_show_terminal_selector=true, ae2_loaded=false\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='range=24.0' matched=True seen=['[AE2WTLib] Installed ae2wtlib:quantum_bridge_card.', '[AE2WTLib] ae2wtlib:wireless_universal_terminal | installed=[] current=none | magnet=No Magnet Card (range=16.0m, pickup=allow:0, insert=allow:0) | quantum=no (sig=none, Not linked to a wireless access point) | restock=off pick_block=off craft_missing=off | energy=1600000/1600000 AE', 'Gave 1 [Magnet Card] to Player93151', 'Gave 1 [Quantum Bridge Card] to Player93151', 'Gave 1 [Wireless Universal Terminal] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 6.78
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/dc4f0330fc6f4704\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4718 images in 4527 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.45s\nload pack tables: 2.55s\nload items: 2.70s\nHorizon: resources loaded in 2.8s; 37840 block states, 1691 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ae2wtlib-333792-37165.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=120ebd features=cac395 packs=7f8c77 resources=239047 defaults=8c4f90 recipes=453a9a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 677.267571ms\nHorizon: live features ready in 736.508897ms\nHorizon: network recipes key: mods=491d39 features=93f5d5 packs=ff8670 resources=fc77fb defaults=9fa491 recipes=9f595e\nHorizon: the network recipes are built (7 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.2
 }

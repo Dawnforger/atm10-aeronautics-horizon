@@ -14,7 +14,9 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "camol:camo_item"
+        "recipes": [
+          "camol:camo_item"
+        ]
       }
     }
   },

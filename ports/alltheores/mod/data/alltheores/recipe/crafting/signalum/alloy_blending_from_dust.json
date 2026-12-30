@@ -2,30 +2,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "alltheores:copper_dust"
-    },
-    {
-      "item": "alltheores:copper_dust"
-    },
-    {
-      "item": "alltheores:copper_dust"
-    },
-    {
-      "tag": "c:dusts/silver"
-    },
-    {
-      "item": "minecraft:redstone"
-    },
-    {
-      "item": "minecraft:redstone"
-    },
-    {
-      "item": "minecraft:redstone"
-    },
-    {
-      "item": "minecraft:redstone"
-    }
+    "alltheores:copper_dust",
+    "alltheores:copper_dust",
+    "alltheores:copper_dust",
+    "#c:dusts/silver",
+    "minecraft:redstone",
+    "minecraft:redstone",
+    "minecraft:redstone",
+    "minecraft:redstone"
   ],
   "result": {
     "id": "alltheores:signalum_dust",

@@ -152,6 +152,11 @@ def clamp_u8(v: int) -> int:
     return 0 if v < 0 else (255 if v > 255 else v)
 
 
+def trunc_div(a: int, b: int) -> int:
+    """Integer division truncating toward zero (exact match to Java/Rust `/`)."""
+    return -((-a) // b) if a < 0 else a // b
+
+
 def apply_color_overlay(rgba: bytearray, rgb: int) -> None:
     """Exact match to upstream ImageUtils.getColorOverlayOperator(int rgb)."""
     kr = (rgb >> 16) & 0xFF
@@ -160,8 +165,8 @@ def apply_color_overlay(rgba: bytearray, rgb: int) -> None:
 
     def ov(c: int, k: int, a: int) -> int:
         if c < 128:
-            return clamp_u8(2 * ((c * k) // 255))
-        return clamp_u8(255 - (2 * (255 - c) * (a - k)) // 255)
+            return clamp_u8(2 * trunc_div(c * k, 255))
+        return clamp_u8(255 - trunc_div(2 * (255 - c) * (a - k), 255))
 
     for i in range(0, len(rgba), 4):
         a = rgba[i + 3]
@@ -240,6 +245,9 @@ def main() -> None:
         shutil.rmtree(assets_dir)
     assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
     baked = bake_sprites()
     merge_lang_keys()
     print(f"[PERMISSIVE] assets={assets} baked_sprites={baked}")

@@ -1,14 +1,14 @@
 {
   "mod_id": "forbidden_arcanus",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-63763876b8c0/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-b8ce49219c9c/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
-  "ok": true,
+  "ok": false,
   "steps": [
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":24,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,75 +23,227 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set Aureal to 42/100\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='T1(A:1000,S:10,B:10000,XP:900)' matched=True seen=['Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+      "detail": "needle='Set Aureal to 42/100' matched=True seen=['Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0', 'Set Aureal to 42/100', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, drac"
+      "detail": "{\"chat\":[\"Added 8 Aureal (50/100)\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='eternal_stella' matched=True seen=['Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0', 'Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, draco_arcanus_chestplate, draco_arcanus_leggings, draco_arcanus_boots, tyr_helmet, tyr_chestplate, tyr_leggings, tyr_boots', 'Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, draco_arcanus_chestplate, draco_arcanus_leggings, draco_arcanus_boots, tyr_helmet, tyr_chestplate, tyr_leggings, tyr_boots', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+      "detail": "needle='Added 8 Aureal (50/100)' matched=True seen=['Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0', 'Added 8 Aureal (50/100)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_"
+      "detail": "{\"chat\":[\"Corruption: 30/100 (stage 1)\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='obsidiansteel_ingot' matched=True seen=['Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:lapis_lazuli, minecraft:netherite_scrap, forbidden_arcanus:obsidiansteel_ingot, forbidden_arcanus:rune', 'Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:lapis_lazuli, minecraft:netherite_scrap, forbidden_arcanus:obsidiansteel_ingot, forbidden_arcanus:rune', 'Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, draco_arcanus_chestplate, draco_arcanus_leggings, draco_arcanus_boots, tyr_helmet, tyr_chestplate, tyr_leggings, tyr_boots', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+      "detail": "needle='Corruption: 30/100 (stage 1)' matched=True seen=['Corruption: 30/100 (stage 1)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Clibano residues (11): arcane_crystal:9->1xforbidden_arcanus:arcane_crystal_block, coal:9->1xminecraft:coal_block, copper:9->1xminecraft:copper_block, deorum:1->2xforbidden_arcanus:deorum_nugget, diamond:9->1xminecraft:diamond_block, emerald:9->1xminecraft:emerald_block, gold:9->1xminecraf"
+      "detail": "{\"chat\":[\"Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='deorum:1->2xforbidden_arcanus:deorum_nugget' matched=True seen=['Clibano residues (11): arcane_crystal:9->1xforbidden_arcanus:arcane_crystal_block, coal:9->1xminecraft:coal_block, copper:9->1xminecraft:copper_block, deorum:1->2xforbidden_arcanus:deorum_nugget, diamond:9->1xminecraft:diamond_block, emerald:9->1xminecraft:emerald_block, gold:9->1xminecraft:gold_block, iron:9->1xminecraft:iron_block, lapis_lazuli:9->1xminecraft:lapis_block, netherite:9->1xminecraft:netherite_block, rune:9->1xforbidden_arcanus:rune_block', 'Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:lapis_lazuli, minecraft:netherite_scrap, forbidden_arcanus:obsidiansteel_ingot, forbidden_arcanus:rune', 'Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, draco_arcanus_chestplate, draco_arcanus_leggings, draco_arcanus_boots, tyr_helmet, tyr_chestplate, tyr_leggings, tyr_boots', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+      "detail": "needle='T1(A:1000,S:10,B:10000,XP:900)' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Item modifiers (6): aquatic, demolishing, eternal, fiery, magnetized, soulbound\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, drac"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='soulbound' matched=True seen=['Clibano residues (11): arcane_crystal:9->1xforbidden_arcanus:arcane_crystal_block, coal:9->1xminecraft:coal_block, copper:9->1xminecraft:copper_block, deorum:1->2xforbidden_arcanus:deorum_nugget, diamond:9->1xminecraft:diamond_block, emerald:9->1xminecraft:emerald_block, gold:9->1xminecraft:gold_block, iron:9->1xminecraft:iron_block, lapis_lazuli:9->1xminecraft:lapis_block, netherite:9->1xminecraft:netherite_block, rune:9->1xforbidden_arcanus:rune_block', 'Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:lapis_lazuli, minecraft:netherite_scrap, forbidden_arcanus:obsidiansteel_ingot, forbidden_arcanus:rune', 'Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, draco_arcanus_chestplate, draco_arcanus_leggings, draco_arcanus_boots, tyr_helmet, tyr_chestplate, tyr_leggings, tyr_boots', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+      "detail": "needle='eternal_stella' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.forbidden_arcanus.eternal_stella] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='eternal_stella' matched=True seen=['Clibano residues (11): arcane_crystal:9->1xforbidden_arcanus:arcane_crystal_block, coal:9->1xminecraft:coal_block, copper:9->1xminecraft:copper_block, deorum:1->2xforbidden_arcanus:deorum_nugget, diamond:9->1xminecraft:diamond_block, emerald:9->1xminecraft:emerald_block, gold:9->1xminecraft:gold_block, iron:9->1xminecraft:iron_block, lapis_lazuli:9->1xminecraft:lapis_block, netherite:9->1xminecraft:netherite_block, rune:9->1xforbidden_arcanus:rune_block', 'Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:lapis_lazuli, minecraft:netherite_scrap, forbidden_arcanus:obsidiansteel_ingot, forbidden_arcanus:rune', 'Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, draco_arcanus_chestplate, draco_arcanus_leggings, draco_arcanus_boots, tyr_helmet, tyr_chestplate, tyr_leggings, tyr_boots', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+      "detail": "needle='obsidiansteel_ingot' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [item.forbidden_arcanus.arcane_crystal] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Clibano residues (11): arcane_crystal:9->1xforbidden_arcanus:arcane_crystal_block, coal:9->1xminecraft:coal_block, copper:9->1xminecraft:copper_block, deorum:1->2xforbidden_arcanus:deorum_nugget, diamond:9->1xminecraft:diamond_block, emerald:9->1xminecraft:emerald_block, gold:9->1xminecraf"
     },
     {
       "step": "15:assert_message",
       "ok": true,
-      "detail": "needle='arcane_crystal' matched=True seen=['Clibano residues (11): arcane_crystal:9->1xforbidden_arcanus:arcane_crystal_block, coal:9->1xminecraft:coal_block, copper:9->1xminecraft:copper_block, deorum:1->2xforbidden_arcanus:deorum_nugget, diamond:9->1xminecraft:diamond_block, emerald:9->1xminecraft:emerald_block, gold:9->1xminecraft:gold_block, iron:9->1xminecraft:iron_block, lapis_lazuli:9->1xminecraft:lapis_block, netherite:9->1xminecraft:netherite_block, rune:9->1xforbidden_arcanus:rune_block', 'Clibano recipes (15): forbidden_arcanus:arcane_crystal_dust, forbidden_arcanus:arcane_crystal, minecraft:coal, minecraft:copper_ingot, minecraft:copper_ingot, minecraft:diamond_block, minecraft:emerald_block, minecraft:gold_ingot, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:lapis_lazuli, minecraft:netherite_scrap, forbidden_arcanus:obsidiansteel_ingot, forbidden_arcanus:rune', 'Hephaestus Forge rituals (22): upgrade_tier_2, upgrade_tier_3, upgrade_tier_4, upgrade_tier_5, eternal_stella, ferrognetic_mixture, quantum_catcher, boss_catcher, quantum_injector, sea_prism, smelter_prism, terrastomp_prism, whirlwind_prism, soul_binding_crystal, draco_arcanus_helmet, draco_arcanus_chestplate, draco_arcanus_leggings, draco_arcanus_boots, tyr_helmet, tyr_chestplate, tyr_leggings, tyr_boots', 'Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+      "detail": "needle='deorum:1->2xforbidden_arcanus:deorum_nugget' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Item modifiers (6): aquatic, demolishing, eternal, fiery, magnetized, soulbound\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='soulbound' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.forbidden_arcanus.darkstone] from loot table forbidden_arcanus:blocks/darkstone\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='darkstone' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.forbidden_arcanus.arcane_crystal_block] from loot table forbidden_arcanus:blocks/arcane_crystal_block\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='arcane_crystal_block' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Hephaestus Forge (Tier 1)] from loot table forbidden_arcanus:blocks/hephaestus_forge_tier_1\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='hephaestus_forge_tier_1' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.forbidden_arcanus.clibano_core] from loot table forbidden_arcanus:blocks/clibano_core\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='clibano_core' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.forbidden_arcanus.arcane_crystal_obelisk] from loot table forbidden_arcanus:blocks/arcane_crystal_obelisk\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='arcane_crystal_obelisk' matched=True seen=['Hephaestus Forge caps: T1(A:1000,S:10,B:10000,XP:900) | T2(A:3000,S:50,B:15000,XP:1350) | T3(A:5000,S:100,B:30000,XP:2500) | T4(A:10000,S:500,B:50000,XP:5000) | T5(A:20000,S:1000,B:100000,XP:7500)', 'Corruption: 30/100 (stage 1)', 'Added 8 Aureal (50/100)', 'Set Aureal to 42/100', 'Forbidden Arcanus: Aureal 100/100 | Corruption 0/100 (stage 0) | Amulet OFF | Forges: 0 | Clibanos: 0']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.forbidden_arcanus.eternal_stella] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='eternal_stella' matched=True seen=['Dropped 1 [block.forbidden_arcanus.darkstone] from loot table forbidden_arcanus:blocks/darkstone', 'Player93151 has made the advancement [Stone Age]', 'Changed the block at 2, 100, 2', 'Item modifiers (6): aquatic, demolishing, eternal, fiery, magnetized, soulbound', 'Clibano residues (11): arcane_crystal:9->1xforbidden_arcanus:arcane_crystal_block, coal:9->1xminecraft:coal_block, copper:9->1xminecraft:copper_block, deorum:1->2xforbidden_arcanus:deorum_nugget, diamond:9->1xminecraft:diamond_block, emerald:9->1xminecraft:emerald_block, gold:9->1xminecraft:gold_block, iron:9->1xminecraft:iron_block, lapis_lazuli:9->1xminecraft:lapis_block, netherite:9->1xminecraft:netherite_block, rune:9->1xforbidden_arcanus:rune_block']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Aureal Tank (Max)] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='aureal_tank_max' matched=True seen=['Changed the block at 3, 100, 2', 'Dropped 1 [block.forbidden_arcanus.darkstone] from loot table forbidden_arcanus:blocks/darkstone', 'Player93151 has made the advancement [Stone Age]', 'Changed the block at 2, 100, 2', 'Item modifiers (6): aquatic, demolishing, eternal, fiery, magnetized, soulbound']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Essence Utrem Jar] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='essence_utrem_jar' matched=True seen=['Dropped 1 [block.forbidden_arcanus.arcane_crystal_block] from loot table forbidden_arcanus:blocks/arcane_crystal_block', 'Changed the block at 3, 100, 2', 'Dropped 1 [block.forbidden_arcanus.darkstone] from loot table forbidden_arcanus:blocks/darkstone', 'Player93151 has made the advancement [Stone Age]', 'Changed the block at 2, 100, 2']"
     }
   ],
-  "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/115ba968e4bfee28\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4846 images in 4649 places (197 repeats share one)\nHorizon: block sprites: 1329 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.49s\nload pack tables: 0.60s\nload items: 0.76s\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: resources loaded in 0.8s; 41832 block states, 2073 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-forbidden_arcanus-883050-15519.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 370.115878ms\nHorizon: network recipes key: mods=8b360d features=9e5aa0 packs=f0b36d resources=6009d0 defaults=74f2df recipes=e7163f\nHorizon: live features ready in 434.615351ms\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod livingthings: invalid data file data/livingthings/loot_table/entities/seahorse.json skipped: .pools[2].rolls: No key type in minecraft:context_int_provider_type {\"max\":1,\"min\":0}\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: network recipes key: mods=49fc71 features=cb42a7 packs=2fbeb7 resources=8f5673 defaults=093083 recipes=4028af\nHorizon: the network recipes are built (137 pack files, inert packs: false)\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 5.24
+  "log_errors": [
+    "Horizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/aurealic_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/aurealic_obsidian_skull.png",
+    "Horizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/cracked_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/cracked_obsidian_skull.png",
+    "Horizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/eternal_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/eternal_obsidian_skull.png",
+    "Horizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/fading_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/fading_obsidian_skull.png",
+    "Horizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/fragmented_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/fragmented_obsidian_skull.png",
+    "Horizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/obsidian_skull.png"
+  ],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/ced16bef89302b7d\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block models incomplete (assets/forbidden_arcanus/models/block/edelwood_log.json); using the missing model\nHorizon: missing block model forbidden_arcanus:block/edelwood_log: assets/forbidden_arcanus/models/block/edelwood_log.json\nHorizon: missing block model forbidden_arcanus:block/corrupted_arcane_crystal_obelisk_lower: assets/forbidden_arcanus/models/block/corrupted_arcane_crystal_obelisk_lower.json\nHorizon: missing block model forbidden_arcanus:block/clibano_side_vertical_off: assets/forbidden_arcanus/models/block/clibano_side_vertical_off.json\nHorizon: missing block model forbidden_arcanus:block/clibano_side_horizontal_off: assets/forbidden_arcanus/models/block/clibano_side_horizontal_off.json\nHorizon: missing block model forbidden_arcanus:block/clibano_corner: assets/forbidden_arcanus/models/block/clibano_corner.json\nHorizon: missing block model forbidden_arcanus:block/clibano_core: assets/forbidden_arcanus/models/block/clibano_core.json\nHorizon: missing block model forbidden_arcanus:block/clibano_center_front_off: assets/forbidden_arcanus/models/block/clibano_center_front_off.json\nHorizon: missing block model forbidden_arcanus:block/carved_edelwood_log: assets/forbidden_arcanus/models/block/carved_edelwood_log.json\nHorizon: missing block model forbidden_arcanus:block/arcane_polished_darkstone_pillar: assets/forbidden_arcanus/models/block/arcane_polished_darkstone_pillar.json\nHorizon: missing block model forbidden_arcanus:block/arcane_crystal_obelisk_lower: assets/forbidden_arcanus/models/block/arcane_crystal_obelisk_lower.json\nHorizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/aurealic_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/aurealic_obsidian_skull.png\nHorizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/cracked_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/cracked_obsidian_skull.png\nHorizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/eternal_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/eternal_obsidian_skull.png\nHorizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/fading_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/fading_obsidian_skull.png\nHorizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/fragmented_obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/fragmented_obsidian_skull.png\nHorizon: using the missing texture for forbidden_arcanus:block/obsidian_skull/obsidian_skull: assets/forbidden_arcanus/textures/block/obsidian_skull/obsidian_skull.png\nHorizon: block sprites: 1329 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.61s\nload items: 0.77s\nHorizon: resources loaded in 0.8s; 41713 block states, 1948 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-forbidden_arcanus-179990-93123.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 343.683309ms\nHorizon: network recipes key: mods=986bc4 features=b2d8fd packs=a12f80 resources=6f4dbb defaults=68f534 recipes=fb872c\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 406.142696ms\nHorizon: network recipes key: mods=e32cda features=f810af packs=08d663 resources=1ebc77 defaults=b58338 recipes=c0c68e\nHorizon: the network recipes are built (610 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[07:36:36] [Server thread/INFO]: System chat: Player93151 has made the advancement [Stone Age]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.19
 }

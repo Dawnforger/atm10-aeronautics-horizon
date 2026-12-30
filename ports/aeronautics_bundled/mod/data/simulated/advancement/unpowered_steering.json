@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:steering_wheel"
+    },
+    "title": {
+      "translate": "advancement.simulated.unpowered_steering"
+    },
+    "description": {
+      "translate": "advancement.simulated.unpowered_steering.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:get_a_grip",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

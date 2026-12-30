@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "ars_ocultas:block/altar_top",
+    "bottom": "ars_ocultas:block/altar_side",
+    "side": "ars_ocultas:block/altar_side"
+  }
+}

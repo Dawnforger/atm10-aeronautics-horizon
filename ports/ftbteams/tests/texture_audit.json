@@ -1,0 +1,61 @@
+{
+  "port_id": "ftbteams",
+  "pkg_id": "ftbteams",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": false,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "ftbteams"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 0,
+  "blocks": {
+    "total": 0,
+    "blockstates_present": 0,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 0,
+    "item_defs_present": 0,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 0,
+    "samples": []
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/ftbteams/lang/en_us.json"
+    ],
+    "creative_tabs_total": 0,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

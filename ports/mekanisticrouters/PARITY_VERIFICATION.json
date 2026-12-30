@@ -1,0 +1,17 @@
+{
+  "port_id": "mekanisticrouters",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "modularrouters parent mod absent in Horizon 0342a42: no ModularRouterBlockEntity, ModuleMenu GUIs, dimension blacklist config, or FilterAccess mixin.",
+    "mekanism parent mod absent in Horizon 0342a42: no mekanism:chemical_handler cap or chemical registry (Mk2 accepts any block without cap check).",
+    "2/5 upstream recipes and all 5 upstream advancements referencing modularrouters:/c: staged under optional_data/modularrouters/ (3 clean recipes + 3 rewritten 26.4.1 advancements active).",
+    "JEI plugin (MRJeiPlugin) and NeoForge ModConfigSpec UI omitted.",
+    "Intentional fix vs upstream 1.2.0 bug: ChemicalRefillModule$Compiled deducts moved.amount instead of (sim - transferred)."
+  ],
+  "notes": "Verified SHA-512, dist/mekanisticrouters.hmod (37,178 B, 35 entries, MIT NOTICE bundled, 0 foreign refs in active mod/data/), texture_audit 100% ok=True blk=0/0 itm=4/4 arr=0, features=['testing'] dev-only, and wave_verify.py 25/25 (6.36s, 0 log errors; all 4 items + help/info/rate/range/simulate/refill verified live)."
+}

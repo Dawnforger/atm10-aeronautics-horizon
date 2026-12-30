@@ -1,6 +1,6 @@
 {
   "mod_id": "simplemagnets",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-61747c3c244b/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,37 +8,37 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":1,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":99,\"creative\":true,\"day_time\":39,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Teleported Player93151 to 0.500000, 64.000000, 0.500000\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Teleported Player93151 to 0.500000, 100.000000, 0.500000\"],\"ok\":true}"
     },
     {
       "step": "1:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Removed 2 item(s) from player Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.simplemagnets.basicmagnet] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 99, 0\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_inventory",
+      "step": "3:command",
       "ok": true,
-      "detail": "simplemagnets:basicmagnet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simple"
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.simplemagnets.advancedmagnet] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Magnet] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "5:assert_inventory",
       "ok": true,
-      "detail": "simplemagnets:advancedmagnet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simple"
+      "detail": "simplemagnets:basicmagnet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simple"
     },
     {
       "step": "6:command",
@@ -48,7 +48,7 @@
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='ON' matched=True seen=['Gave 1 [item.simplemagnets.advancedmagnet] to Player93151', 'Gave 1 [item.simplemagnets.basicmagnet] to Player93151', 'Removed 2 item(s) from player Player93151', 'Teleported Player93151 to 0.500000, 64.000000, 0.500000', 'Magnet: ON']"
+      "detail": "needle='Basic Magnet turned ON' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
     },
     {
       "step": "8:command",
@@ -58,35 +58,185 @@
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Magnet' matched=True seen=['Gave 1 [item.simplemagnets.advancedmagnet] to Player93151', 'Gave 1 [item.simplemagnets.basicmagnet] to Player93151', 'Removed 2 item(s) from player Player93151', 'Teleported Player93151 to 0.500000, 64.000000, 0.500000', 'Magnet: ON']"
+      "detail": "needle='Basic Magnet [ON]' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Could not set the block\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
     },
     {
-      "step": "11:wait",
+      "step": "11:command",
       "ok": true,
-      "detail": "slept 0.5s"
+      "detail": "{\"chat\":[\"Gave 1 [Advanced Magnet] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "12:assert_block",
+      "step": "12:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"simplemagnets:basic_demagnetization_coil\",\"loaded\":true,\"pos\":[2,64,0],\"state\":\"simplemagnets:basic_demagnetization_coil[facing=down]\"}"
+      "detail": "simplemagnets:advancedmagnet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simple"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Basic Demagnetization Coil at (2,64,0) range=(2,2,2) show_range=off\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Advanced Magnet item range set to 11.\"],\"ok\":true}"
     },
     {
       "step": "14:assert_message",
       "ok": true,
-      "detail": "needle='Demagnetization Coil' matched=True seen=['Gave 1 [item.simplemagnets.advancedmagnet] to Player93151', 'Gave 1 [item.simplemagnets.basicmagnet] to Player93151', 'Removed 2 item(s) from player Player93151', 'Teleported Player93151 to 0.500000, 64.000000, 0.500000', 'Magnet: ON']"
+      "detail": "needle='11' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Advanced Magnet mode: whitelist.\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='whitelist' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added minecraft:diamond to filter slot 0.\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:diamond' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Filter (whitelist): 0:minecraft:diamond\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='0:minecraft:diamond' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared all magnet filter slots.\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared all magnet filter slots' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:wait",
+      "ok": true,
+      "detail": "slept 0.5s"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"simplemagnets:basic_demagnetization_coil\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"simplemagnets:basic_demagnetization_coil[facing=down]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Demagnetization Coil] from loot table simplemagnets:blocks/basic_demagnetization_coil\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "28:assert_inventory",
+      "ok": true,
+      "detail": "simplemagnets:basic_demagnetization_coil count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simple"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Basic Demagnetization Coil at (2,100,0) range=(2,2,2) show_range=off\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='Basic Demagnetization Coil' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Coil range set to (3,3,3).\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='(3,3,3)' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:wait",
+      "ok": true,
+      "detail": "slept 0.5s"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"simplemagnets:advanced_demagnetization_coil\",\"loaded\":true,\"pos\":[-1,100,0],\"state\":\"simplemagnets:advanced_demagnetization_coil[facing=down]\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Advanced Demagnetization Coil] from loot table simplemagnets:blocks/advanced_demagnetization_coil\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Teleported Player93151 to 0.500000, 100.000000, 0.500000', 'Magnet: ON']"
+    },
+    {
+      "step": "38:assert_inventory",
+      "ok": true,
+      "detail": "simplemagnets:advanced_demagnetization_coil count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simple"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Coil show_range: ON.\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='show_range: ON' matched=True seen=['Gave 1 [Magnet] to Player93151', 'No items were found on player Player93151', 'Changed the block at 0, 99, 0', 'No blocks were filled', 'Magnet: ON']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set coil filter slot 0 to minecraft:emerald.\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:emerald' matched=True seen=['Basic Magnet [ON] (items+xp range 5)', 'Basic Magnet turned ON.', 'Gave 1 [Magnet] to Player93151', 'No items were found on player Player93151', 'Changed the block at 0, 99, 0']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Coil filter (blacklist): 0:minecraft:emerald\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='0:minecraft:emerald' matched=True seen=['Basic Magnet [ON] (items+xp range 5)', 'Basic Magnet turned ON.', 'Gave 1 [Magnet] to Player93151', 'No items were found on player Player93151', 'Changed the block at 0, 99, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag minecraft:bypasses_armor as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_resistance as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 370.963188ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=0ab3e4 defaults=58768c recipes=84f3c4\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: live features ready in 431.849898ms\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=60a11a defaults=564a60 recipes=60ad9b\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}",
-  "elapsed_s": 6.69
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9bd70ca85cb4a038\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4727 images in 4536 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.08s\nload pack tables: 2.18s\nload items: 2.33s\nHorizon: resources loaded in 2.4s; 37852 block states, 1694 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-simplemagnets-190287-51755.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 360.175417ms\nHorizon: network recipes key: mods=be4a6d features=78faa4 packs=91fce1 resources=91c231 defaults=b8e841 recipes=2e38f5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 418.455806ms\nHorizon: network recipes key: mods=8c7263 features=b52737 packs=672a44 resources=ac4e4b defaults=b2bbfc recipes=83666c\nHorizon: the network recipes are built (13 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.17
 }

@@ -22,6 +22,22 @@
     },
     {
       "action": "command",
+      "cmd": "ars_elemancy stats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mana"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_elemancy mana"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mana:"
+    },
+    {
+      "action": "command",
       "cmd": "ars_elemancy item ars_elemancy:elemancer_chestplate"
     },
     {
@@ -30,12 +46,43 @@
     },
     {
       "action": "command",
+      "cmd": "ars_elemancy item ars_elemancy:lava_focus"
+    },
+    {
+      "action": "assert_message",
+      "contains": "+0.20 Knockback Resistance"
+    },
+    {
+      "action": "command",
       "cmd": "give @p ars_elemancy:tempest_focus 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_elemancy:lava_bangle 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_elemancy:elemancer_essence 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_elemancy:elemancer_chestplate 1"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_elemancy give tempest heavy"
+    },
+    {
+      "action": "assert_message",
+      "contains": "4/4"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_elemancy",
     "panicked at.*ars_elemancy",
-    "unknown item.*ars_elemancy"
+    "unknown item.*ars_elemancy",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for ars_elemancy:"
   ]
 }

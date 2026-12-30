@@ -7,5 +7,17 @@
     "sounds": "minecraft:terracotta",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "extended": {
+      "type": "enum",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  },
+  "default_state": {
+    "extended": "false"
   }
 }

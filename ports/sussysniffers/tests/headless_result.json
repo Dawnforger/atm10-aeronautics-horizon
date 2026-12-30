@@ -1,6 +1,6 @@
 {
   "mod_id": "sussysniffers",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e50b29b33f0f/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-14215e4ea5c8/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,17 +8,17 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":1,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":18,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='sussysniffers: 9 variants' matched=True seen=['sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)']"
+      "detail": "needle='sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block' matched=True seen=['sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)']"
     },
     {
       "step": "2:command",
@@ -28,30 +28,105 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='variant=sussysniffers:sculk scale=1.10' matched=True seen=['sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)']"
+      "detail": "needle='variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png' matched=True seen=['sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Could not set the block\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"sussysniffers: variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Summoned new Sniffer\"],\"ok\":true}"
+      "detail": "needle='variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png' matched=True seen=['sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)', 'sussysniffers: variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png', 'sussysniffers: variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=2 (tamed=0, saddled=0)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"sussysniffers: variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='tracked=' matched=True seen=['sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=2 (tamed=0, saddled=0)', 'Summoned new Sniffer', 'Could not set the block', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)']"
+      "detail": "needle='variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png' matched=True seen=['sussysniffers: variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png', 'sussysniffers: variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png', 'sussysniffers: variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sussysniffers: unknown variant 'bogus'. Valid: default, dark, purple, azalea, cherry, nether, end, sculk, bedrock\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle=\"unknown variant 'bogus'\" matched=True seen=[\"sussysniffers: unknown variant 'bogus'. Valid: default, dark, purple, azalea, cherry, nether, end, sculk, bedrock\", 'sussysniffers: variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png', 'sussysniffers: variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:suspicious_sand\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"minecraft:suspicious_sand[dusted=0]\"}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:suspicious_gravel\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"minecraft:suspicious_gravel[dusted=0]\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:bedrock\",\"loaded\":true,\"pos\":[0,100,2],\"state\":\"minecraft:bedrock\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Summoned new Sniffer\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Sniffer has the following entity data: [\\\"sussysniffers:variant:bedrock\\\"]\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='sussysniffers:variant:bedrock' matched=True seen=[\"sussysniffers: unknown variant 'bogus'. Valid: default, dark, purple, azalea, cherry, nether, end, sculk, bedrock\", 'sussysniffers: variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png', 'sussysniffers: variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=1 (tamed=0, saddled=0)\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='tracked=1' matched=True seen=[\"sussysniffers: unknown variant 'bogus'. Valid: default, dark, purple, azalea, cherry, nether, end, sculk, bedrock\", 'sussysniffers: variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png', 'sussysniffers: variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png', 'sussysniffers: variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png', 'sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block | tracked=0 (tamed=0, saddled=0)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/pine.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:pine_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:pine_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:pine_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/rainbow_eucalyptus.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/redwood.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/silver_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/skyris.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:green_apple\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/spirit.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_mangrove.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/willow.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:willow_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:willow_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:willow_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/witch_hazel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yucca.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_fruit\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/zelkova.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/aspen.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:aspen_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:aspen_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:aspen_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/baobab.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:baobab_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:baobab_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:baobab_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/blooming_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/chestnut.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/ebony.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:ebony_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:ebony_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:ebony_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fan_palm_sprout.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_sprout; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fir.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fir_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fir_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fir_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/larch.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:larch_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:larch_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:larch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_oak.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_leaves\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: a native mod's command was left out: `cobblegen tickrate <ticks:int>`: unknown kind `int`\nHorizon: a native mod's command was left out: `cobblegen inspect <x:int> <y:int> <z:int>`: unknown kind `int`\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: network recipes key: mods=4c4bbb features=b8acb3 packs=d5dfec resources=17658e defaults=af430f recipes=0717cd\nHorizon: the network recipes are built (1281 pack files, inert packs: false)\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 7.88
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/99d2cb4c733c23ab\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.71s\nload pack tables: 0.81s\nload items: 0.96s\nHorizon: resources loaded in 1.0s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sussysniffers-95206-73946.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=75646e features=d17220 packs=81d34e resources=45d4b7 defaults=7a58aa recipes=1eb930\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 721.787776ms\nHorizon: live features ready in 781.847973ms\nHorizon: network recipes key: mods=193358 features=d8cf29 packs=97727c resources=db54cd defaults=a64f14 recipes=7d76d0\nHorizon: the network recipes are built (2 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.22
 }

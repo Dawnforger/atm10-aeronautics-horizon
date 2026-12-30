@@ -3,11 +3,14 @@
 use mod_api::*;
 
 use crate::rules::{
-    self, MinimapConfig, MinimapCorner, WaypointConfig, WaypointStore,
+    self, MinimapConfig, MinimapCorner, ServerPermissions, WaypointConfig, WaypointStore,
 };
 
 /// Filename used inside `host.world_data_files()` (`horizon-mod-data` / world data).
 pub const WAYPOINTS_FILE: &str = "waypoints.jm";
+
+/// Filename used inside `host.world_data_files()` for server admin permissions.
+pub const PERMISSIONS_FILE: &str = "server_permissions.jm";
 
 /// Setting keys registered under `journeymap`.
 pub const SET_MINIMAP_ENABLED: &str = "minimap.enabled";
@@ -22,6 +25,8 @@ pub const SET_WP_AUTO_REMOVE_DEATH: &str = "waypoint.auto_remove_deathpoints";
 pub const SET_WP_AUTO_REMOVE_DEATH_DIST: &str = "waypoint.auto_remove_death_distance";
 pub const SET_WP_AUTO_REMOVE_TEMP_DIST: &str = "waypoint.auto_remove_temp_distance";
 pub const SET_WP_WHOLE_TP: &str = "waypoint.whole_number_teleport";
+pub const SET_WP_MIN_DISTANCE: &str = "waypoint.min_distance";
+pub const SET_WP_MAX_DISTANCE: &str = "waypoint.max_distance";
 
 /// Key mapping IDs registered under `journeymap`.
 pub const KEY_MINIMAP_TOGGLE: &str = "minimap_toggle";
@@ -29,6 +34,9 @@ pub const KEY_ZOOM_IN: &str = "zoom_in";
 pub const KEY_ZOOM_OUT: &str = "zoom_out";
 pub const KEY_TOGGLE_SHAPE: &str = "toggle_shape";
 pub const KEY_CREATE_WP: &str = "create_waypoint";
+pub const KEY_TOGGLE_WAYPOINTS: &str = "toggle_waypoints";
+pub const KEY_TOGGLE_ROTATE: &str = "toggle_rotate";
+pub const KEY_CYCLE_CORNER: &str = "cycle_corner";
 
 /// Convert our pure corner enum to Horizon's `Corner`.
 pub fn to_horizon_corner(corner: MinimapCorner) -> Corner {
@@ -99,7 +107,49 @@ pub fn load_waypoint_config(host: &dyn Host) -> WaypointConfig {
         .round() as i32,
     );
     cfg.whole_number_teleport = read_bool(host, SET_WP_WHOLE_TP, cfg.whole_number_teleport);
+    cfg.min_distance = WaypointConfig::clamp_render_distance(
+        read_f64(host, SET_WP_MIN_DISTANCE, cfg.min_distance as f64).round() as i32,
+    );
+    cfg.max_distance = WaypointConfig::clamp_render_distance(
+        read_f64(host, SET_WP_MAX_DISTANCE, cfg.max_distance as f64).round() as i32,
+    );
+    cfg.normalize_render_bounds();
     cfg
+}
+
+/// Persist server admin permissions to Horizon's per-world mod data directory.
+pub fn save_permissions(
+    host: &dyn ServerHost,
+    perms: &ServerPermissions,
+) -> Result<(), ConfigFileError> {
+    let path = ConfigPath::new(PERMISSIONS_FILE)?;
+    let bytes = perms.serialize().into_bytes();
+    host.world_data_files().write(&path, &bytes)
+}
+
+/// Load server admin permissions from Horizon's per-world mod data directory.
+/// Returns `Ok(None)` when no file exists yet.
+pub fn load_permissions(host: &dyn ServerHost) -> Result<Option<ServerPermissions>, String> {
+    let path = ConfigPath::new(PERMISSIONS_FILE).map_err(|e| format!("{e:?}"))?;
+    let stat = host.world_data_files().stat(&path).map_err(|e| format!("{e:?}"))?;
+    if stat.is_none() {
+        return Ok(None);
+    }
+    let bytes = host
+        .world_data_files()
+        .read(&path)
+        .map_err(|e| format!("{e:?}"))?;
+    let text = String::from_utf8(bytes).map_err(|e| e.to_string())?;
+    let perms = ServerPermissions::deserialize(&text).map_err(|e| e.to_owned())?;
+    Ok(Some(perms))
+}
+
+/// Effective operator level for a command invocation (console/control source = 4).
+pub fn command_op_level(host: &dyn ServerHost, cmd: &CommandInvocation) -> u8 {
+    match cmd.player() {
+        Some(player) => player.permission_level(host).unwrap_or(0),
+        None => 4,
+    }
 }
 
 /// Persist the waypoint store to Horizon's per-world mod data directory.
@@ -141,8 +191,18 @@ pub fn reply(host: &mut dyn ServerHost, text: impl Into<String>) {
 }
 
 /// Fail the active command source with a plain red failure message.
+#[cfg(not(test))]
 pub fn fail(host: &mut dyn ServerHost, text: impl Into<String>) {
     let _ = host.mod_command_fail(Text::literal(text.into()));
+}
+
+/// Under unit tests `FakeHost` does not stub `ServerHost::mod_command_fail`, so
+/// capture failures into the command feedback channel for direct assertions.
+#[cfg(test)]
+pub fn fail(host: &mut dyn ServerHost, text: impl Into<String>) {
+    let _ = host
+        .commands()
+        .feedback(Text::literal(format!("ERROR: {}", text.into())));
 }
 
 /// Extract a string argument (`word`, `text`, or `id`).

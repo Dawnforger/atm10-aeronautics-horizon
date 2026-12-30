@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/resin_block"
+    "model": "xycraft_machines:block/resin_block"
   }
 }

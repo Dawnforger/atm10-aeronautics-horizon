@@ -1,6 +1,6 @@
 {
   "render_type": "cutout",
-  "parent": "block/cube",
+  "parent": "minecraft:block/cube",
   "elements": [
     {
       "from": [

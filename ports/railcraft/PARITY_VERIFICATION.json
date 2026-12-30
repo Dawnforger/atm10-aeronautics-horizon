@@ -1,0 +1,18 @@
+{
+  "port_id": "railcraft",
+  "verdict": "APPROVED",
+  "parity_pct": 36,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Subset of upstream catalog declared (97/374 blocks, 71/538 items); omits remaining color/variant tracks, stairs/slabs/walls/posts, colored tank walls, extra signal boxes/detectors, and steel_shears (25/26 blast furnace recipes)",
+    "Custom entities (Steam/Electric/Creative Locomotives, Tunnel Bore, WorldSpike/Tank/Cargo/VoidChest minecarts) and vanilla minecart Mixins (coupling/train physics) not yet ported",
+    "Multiblock pattern validation, creosote/steam fluid transfer/pipes, and machine GUI screens/containers (CokeOven, BlastFurnace, Crusher, SteamBoiler, SteamOven, SteamTurbine) not yet wired to Horizon MenuPart",
+    "Machine and signal runtime state is held in memory keyed by (dimension, pos) and not yet persisted into BlockEntity NBT compounds across world reloads",
+    "Remaining upstream recipes (646/672 incl. rolling/crusher/blast data files), loot tables for undeclared blocks (278/375), worldgen ores/structures (30), tags, Patchouli book, custom particles, and JEI compat not yet emitted",
+    "Blockstate overrides map property-less/rail Horizon templates to default visual variants (e.g. signal_*_box, detectors, boiler tanks, crusher); per-state dynamic blockstate properties (lit/facing/connection_type/mode) not yet declared on the 47 overridden blocks"
+  ],
+  "notes": "Verified clean via wave_verify.py (71/71 steps ok, 0 log_errors, 13.34s, sprites=1326 exact 1323+3), texture_audit.py (100%, ok=True, 97/97 blocks, 168/168 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), NOTICE bundled (split license: mod/assets ARR, api MIT), visual_block_check.py railcraft_blocks.png (crusher real crusher_top/crusher_side, coke_oven_bricks, chimney, boiler tank, iron_one_way_track, sulfur_ore, saltpeter_ore all crisp, 0 texture_warnings, 0 X-ray holes). Narrowed 2 benign pre-[[jar]] crusher_side/crusher_top warnings (#783). dist/railcraft.hmod (181,191 B, sha256=2f6afd24a9a164ef421c31f4d8e6a62cb9d39619aacac3807ffb2669e956ac10). Parity 36% reflects 277/374 blocks, 467/538 items, entities/carts/mixins, multiblocks/fluids/GUIs, NBT persistence, 646/672 recipes."
+}

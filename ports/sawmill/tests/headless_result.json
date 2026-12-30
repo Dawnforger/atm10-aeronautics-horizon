@@ -1,6 +1,6 @@
 {
   "mod_id": "sawmill",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-4a8c6d02bed7/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-2403e08ae7f9/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -43,50 +43,100 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald_block | L1: 1x minecraft:emerald_block -> 24x minecraft:torch | L2: 1x minecraft:emerald_block -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald_block | L3: 1x minecraft:iron_a"
+      "detail": "{\"chat\":[\"Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emera"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Carpenter trades (12 active' matched=True seen=['Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald_block | L1: 1x minecraft:emerald_block -> 24x minecraft:torch | L2: 1x minecraft:emerald_block -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald_block | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald_block | L3: 1x minecraft:emerald_block -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald_block | L3: 4x log (biome) + 1 emerald -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald_block | L4: 1x minecraft:emerald_block -> 1x chest_boat (biome) | L5: 1x minecraft:emerald_block -> 1x minecraft:piston | L5: 1x minecraft:emerald_block -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
+      "detail": "needle='Carpenter trades (12 active' matched=True seen=['Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='1x minecraft:emerald -> 24x minecraft:torch' matched=True seen=['Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
+    },
+    {
+      "step": "9:command",
       "ok": true,
       "detail": "{\"chat\":[\"Gave 4 [Oak Log] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "9:wait",
+      "step": "10:wait",
       "ok": true,
       "detail": "slept 0.5s"
     },
     {
-      "step": "10:command",
+      "step": "11:command",
       "ok": true,
       "detail": "{\"chat\":[\"Cut 2x minecraft:oak_log into 8x minecraft:oak_planks.\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_message",
+      "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='2x minecraft:oak_log into 8x minecraft:oak_planks' matched=True seen=['Gave 4 [Oak Log] to Player93151', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald_block | L1: 1x minecraft:emerald_block -> 24x minecraft:torch | L2: 1x minecraft:emerald_block -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald_block | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald_block | L3: 1x minecraft:emerald_block -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald_block | L3: 4x log (biome) + 1 emerald -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald_block | L4: 1x minecraft:emerald_block -> 1x chest_boat (biome) | L5: 1x minecraft:emerald_block -> 1x minecraft:piston | L5: 1x minecraft:emerald_block -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
-    },
-    {
-      "step": "12:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "needle='2x minecraft:oak_log into 8x minecraft:oak_planks' matched=True seen=['Gave 4 [Oak Log] to Player93151', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Player93151] sawmill_block_placed_ok\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No sawmill recipe for minecraft:oak_log -> minecraft:stone.\"],\"ok\":true}"
     },
     {
       "step": "14:assert_message",
       "ok": true,
-      "detail": "needle='sawmill_block_placed_ok' matched=True seen=['Gave 4 [Oak Log] to Player93151', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald_block | L1: 1x minecraft:emerald_block -> 24x minecraft:torch | L2: 1x minecraft:emerald_block -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald_block | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald_block | L3: 1x minecraft:emerald_block -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald_block | L3: 4x log (biome) + 1 emerald -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald_block | L4: 1x minecraft:emerald_block -> 1x chest_boat (biome) | L5: 1x minecraft:emerald_block -> 1x minecraft:piston | L5: 1x minecraft:emerald_block -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
+      "detail": "needle='No sawmill recipe' matched=True seen=['Gave 4 [Oak Log] to Player93151', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player93151] sawmill_block_placed_ok\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='sawmill_block_placed_ok' matched=True seen=['Gave 4 [Oak Log] to Player93151', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.sawmill.sawmill] from loot table sawmill:blocks/sawmill\"],\"ok\":true}"
+    },
+    {
+      "step": "19:wait",
+      "ok": true,
+      "detail": "slept 0.3s"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player93151] sawmill_loot_drop_ok\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='sawmill_loot_drop_ok' matched=True seen=['Gave 4 [Oak Log] to Player93151', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player93151] sawmill_state_ok\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='sawmill_state_ok' matched=True seen=['Gave 4 [Oak Log] to Player93151', 'Carpenter trades (12 active, 14 total): | L1: 4x #minecraft:logs -> 1x minecraft:emerald | L1: 1x minecraft:emerald -> 24x minecraft:torch | L2: 1x minecraft:emerald -> 1x minecraft:armor_stand | L2: 4x wood (random) -> 1x minecraft:emerald | L3: 1x minecraft:iron_axe -> 2x minecraft:emerald | L3: 1x minecraft:emerald -> 12x planks (biome) | L3: 8x sapling (random) -> 1x minecraft:emerald | L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome) | L4: 1x minecraft:diamond_axe -> 4x minecraft:emerald | L4: 1x minecraft:emerald -> 1x chest_boat (biome) | L5: 1x minecraft:emerald -> 1x minecraft:piston | L5: 1x minecraft:emerald -> 1x hanging_sign (biome)', '22 recipes for minecraft:oak_log: 1x minecraft:stripped_oak_log, 1x minecraft:oak_wood, 1x minecraft:stripped_oak_wood, 4x minecraft:oak_planks, 8x minecraft:oak_slab, 4x minecraft:oak_stairs, 3x minecraft:oak_fence, 1x minecraft:oak_fence_gate, 2x minecraft:oak_door, 2x minecraft:oak_trapdoor (+12 more)', 'Sawmill config: max_discount=0.35, planks_only_one=true, allow_non_blocks=true, allow_non_variants=true, sort_recipes=true, search_mode=Automatic, search_bar_threshold=32, mods_blacklist=[\"framedblocks\"], carpenter_house_spawn_rate=1.00', 'Universal Sawmill: 12 wood families, 1105 recipes, 12 base carpenter trades (max_discount=0.35, planks_only_one=true)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/03c64ae2bcb1a1b0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.34s\nload pack tables: 2.42s\nload items: 2.55s\nHorizon: resources loaded in 2.6s; 37848 block states, 1687 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sawmill-1245638-79094.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6602dd features=d5a54b packs=6b4187 resources=90dba0 defaults=d36a54 recipes=bd6f15\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 680.05655ms\nHorizon: live features ready in 739.824637ms\nHorizon: network recipes key: mods=72c425 features=2a96bf packs=c17f41 resources=987f6d defaults=9184e2 recipes=a3f655\nHorizon: the network recipes are built (3 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 6.34
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/ab10c6943d0913d4\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4949 images in 4696 places (253 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.30s\nload pack tables: 2.38s\nload items: 2.52s\nHorizon: resources loaded in 2.6s; 37856 block states, 1691 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sawmill-265192-96739.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=f57330 features=1988d7 packs=3000dd resources=1250e6 defaults=e8872e recipes=838531\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 696.37911ms\nHorizon: live features ready in 757.731423ms\nHorizon: network recipes key: mods=2cf50b features=e1edc6 packs=24f789 resources=b23257 defaults=4d469a recipes=d7c2b2\nHorizon: the network recipes are built (87 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.17
 }

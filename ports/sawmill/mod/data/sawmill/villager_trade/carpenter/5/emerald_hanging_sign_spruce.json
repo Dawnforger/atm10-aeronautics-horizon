@@ -1,0 +1,23 @@
+{
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "minecraft:spruce_hanging_sign"
+  },
+  "max_uses": 16,
+  "reputation_discount": 0.05,
+  "xp": 30,
+  "merchant_predicate": {
+    "type": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+      "minecraft:predicates": {
+        "minecraft:villager/variant": [
+          "minecraft:snow",
+          "minecraft:taiga"
+        ]
+      }
+    }
+  }
+}

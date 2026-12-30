@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "xycraft_world:aluminum_bricks_cloud_green",
+  "result": {
+    "id": "xycraft_world:aluminum_trim_green",
+    "count": 1
+  }
+}

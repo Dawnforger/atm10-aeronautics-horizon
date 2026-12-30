@@ -25,7 +25,7 @@ impl NotEnoughGlyphs {
         if st
             .contingencies
             .get_mut(&event.entity)
-            .and_then(|t| t.trigger(ContingencyTrigger::Fall))
+            .and_then(|t| t.trigger_fall(event.distance as f32))
             .is_some()
         {
             event.distance = 0.0;
@@ -351,6 +351,125 @@ mod tests {
             )
             .unwrap();
             assert!(cast.contains("effective_mana=70"), "{cast}");
+
+            // Glyphs summary, light filter with amp, flatten, resize, stuffed, invalid inputs
+            let glyphs = game::run_command(&neg.state, &mut host, &console_source(), &cmd(&["neg", "glyphs"], vec![])).unwrap();
+            assert!(glyphs.contains("effects=8") && glyphs.contains("filters=16"), "{glyphs}");
+
+            let flt_light = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(
+                    &["neg", "filter"],
+                    vec![
+                        ("filter", CommandArgumentValue::Id(Identifier::parse("not_enough_glyphs:glyph_filter_light").unwrap())),
+                        ("amp", CommandArgumentValue::Integer(2)),
+                        ("light", CommandArgumentValue::Integer(9)),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(flt_light.contains("pass=false") && flt_light.contains("threshold=10"), "{flt_light}");
+
+            let flt_dark = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(
+                    &["neg", "filter"],
+                    vec![
+                        ("filter", CommandArgumentValue::Id(Identifier::parse("not_enough_glyphs:glyph_filter_dark").unwrap())),
+                        ("amp", CommandArgumentValue::Integer(2)),
+                        ("light", CommandArgumentValue::Integer(9)),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(flt_dark.contains("pass=true") && flt_dark.contains("threshold=10"), "{flt_dark}");
+
+            let flat = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(
+                    &["neg", "flatten"],
+                    vec![
+                        ("hardness", CommandArgumentValue::Integer(50)),
+                        ("amp", CommandArgumentValue::Integer(0)),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(flat.contains("damage=8.41"), "{flat}");
+
+            let grow = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(&["neg", "resize"], vec![("amp", CommandArgumentValue::Integer(2))]),
+            )
+            .unwrap();
+            assert!(grow.contains("not_enough_glyphs:grow"), "{grow}");
+
+            let shrink = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(&["neg", "resize"], vec![("amp", CommandArgumentValue::Integer(-1))]),
+            )
+            .unwrap();
+            assert!(shrink.contains("not_enough_glyphs:shrink"), "{shrink}");
+
+            let stuffed = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(&["neg", "stuffed"], vec![("level", CommandArgumentValue::Integer(2))]),
+            )
+            .unwrap();
+            assert!(stuffed.contains("crush_mult=1.50x"), "{stuffed}");
+
+            let fall_cmd = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(
+                    &["neg", "contingency"],
+                    vec![
+                        ("trigger", CommandArgumentValue::String("fall".into())),
+                        ("seconds", CommandArgumentValue::Integer(30)),
+                    ],
+                ),
+            )
+            .unwrap();
+            assert!(fall_cmd.contains("threshold=5.0blocks"), "{fall_cmd}");
+
+            let bad_slot = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(&["neg", "binder", "slot"], vec![("slot", CommandArgumentValue::Integer(10))]),
+            )
+            .unwrap();
+            assert!(bad_slot.contains("Invalid slot"), "{bad_slot}");
+            let bad_dye = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(&["neg", "binder", "dye"], vec![("color", CommandArgumentValue::String("octarine".into()))]),
+            )
+            .unwrap();
+            assert!(bad_dye.contains("Unknown dye"), "{bad_dye}");
+            let bad_glyph = game::run_command(
+                &neg.state,
+                &mut host,
+                &console_source(),
+                &cmd(&["neg", "glyph"], vec![("glyph", CommandArgumentValue::String("glyph_missing".into()))]),
+            )
+            .unwrap();
+            assert!(bad_glyph.contains("Unknown NEG glyph"), "{bad_glyph}");
+            assert!(game::run_command(&neg.state, &mut host, &console_source(), &cmd(&["other", "cmd"], vec![])).is_none());
         });
     }
 
@@ -364,7 +483,7 @@ mod tests {
             let mut host = FakeHost::new();
             let neg = NotEnoughGlyphs::default();
 
-            // Arm fall contingency on entity 7, fire living_fall -> cancelled & distance=0.
+            // Arm fall contingency on entity 7 (default 5-block threshold).
             neg.state
                 .inner
                 .lock()
@@ -377,6 +496,19 @@ mod tests {
                     10,
                     "contingency_fall",
                 ));
+
+            // Short fall (< 5 blocks) does NOT consume or cancel the contingency.
+            let mut short_fall = LivingFallEvent {
+                entity: 7,
+                kind: "minecraft:player",
+                distance: 3.0,
+                multiplier: 1.0,
+                cancelled: false,
+            };
+            assert_eq!(neg.handle_fall(&mut short_fall), Flow::Continue);
+            assert_eq!(short_fall.distance, 3.0);
+
+            // Tall fall (>= 5 blocks) triggers living_fall -> cancelled & distance=0.
             let mut fall = LivingFallEvent {
                 entity: 7,
                 kind: "minecraft:player",

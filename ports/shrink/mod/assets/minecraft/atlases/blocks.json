@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "shrink:item/shrinking_device"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "shrink:item/shrinking_device_no_power"
+    }
+  ]
+}

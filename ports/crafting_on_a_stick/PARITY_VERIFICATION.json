@@ -1,0 +1,19 @@
+{
+  "port_id": "crafting_on_a_stick",
+  "verdict": "APPROVED",
+  "parity_pct": 93,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Curios slot integration (`COASCurios`, `data/curios/`) omitted: Horizon 0342a42 has no Curios API and shared `curios` namespace is disallowed.",
+    "JEI recipe catalyst integration (`COASJei`) omitted: no JEI API in Horizon 0342a42.",
+    "Vanilla creative tab injection (`BuildCreativeModeTabContentsEvent` into `TOOLS_AND_UTILITIES`) unavailable in Horizon 0342a42; uses own creative tab `crafting_on_a_stick:crafting_on_a_stick`.",
+    "`Item.canFitInsideContainerItems()` query not exposed on `ServerHost`; `should_store_item_id` blocks self (`crafting_on_a_stick:crafting_table`), shulker boxes, and bundles explicitly.",
+    "Client wheel UI uses clean-room round/list geometry without upstream's `PolygonalWheelLayout` 6-tick open tween animation.",
+    "`ARR_USE_JAR`: ships clean-room procedural 16x16 icons, `handheld_rod` models, `blocks.json` atlas registrations, and English lang entries (zero upstream assets copied); `[[jar]]` layer (`take = [\"assets/crafting_on_a_stick\"]`, exact SHA-512) is wired in `horizon-mod.toml` for local jar assets/translations.",
+    "On dedicated servers, `store_items` remains at default `true` because `setting_changed` is a client-only hook."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 9 items, 18 recipes, 1 creative tab, handheld_rod models, 9-sprite blocks.json atlas). Verified dist/crafting_on_a_stick.hmod (47,796 B, 65 entries, SHA-256 c0669cc3..., texture_audit 100% ok=True, STATIC_OK #530). Live wave_verify.py passed 50/50 steps in 12.16s (0 log_errors, 18 pack files), verifying initial status (0 stations), unowned/unknown refusals, 9/9 give + assert_inventory, status (7 unique stations), list [owned] for all 9, and open for all 7 distinct stations. Visual check n/a (0 declared blocks)."
+}

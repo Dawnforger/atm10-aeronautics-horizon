@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/blackstone_8x"
+        "recipes": [
+          "allthecompressed:compress/blackstone_8x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

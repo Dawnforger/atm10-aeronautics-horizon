@@ -15,11 +15,36 @@
     },
     {
       "action": "command",
+      "cmd": "give @p cobblegengalore:block_gen_netherite 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cobblegengalore:block_gen_netherite",
+      "min": 1
+    },
+    {
+      "action": "command",
       "cmd": "cobblegen info"
     },
     {
       "action": "assert_message",
       "contains": "7 tiers"
+    },
+    {
+      "action": "command",
+      "cmd": "cobblegen recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "stone(1x,consume)"
+    },
+    {
+      "action": "command",
+      "cmd": "cobblegen tickrate -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Invalid tickRate"
     },
     {
       "action": "command",
@@ -54,7 +79,7 @@
     },
     {
       "action": "wait",
-      "seconds": 2.0
+      "seconds": 1.5
     },
     {
       "action": "command",
@@ -63,6 +88,108 @@
     {
       "action": "assert_message",
       "contains": "andesite"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 104 0 minecraft:granite replace"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.5
+    },
+    {
+      "action": "command",
+      "cmd": "cobblegen inspect 2 105 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "granite"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 105 0 cobblegengalore:block_gen_diamond replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 19 105 0 minecraft:water replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 17 105 0 minecraft:lava replace"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.5
+    },
+    {
+      "action": "command",
+      "cmd": "cobblegen inspect 18 105 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "32x"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 34 105 0 cobblegengalore:block_gen_stone replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 34 104 0 minecraft:stone replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 34 105 -1 minecraft:water replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 34 105 1 minecraft:lava replace"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.5
+    },
+    {
+      "action": "assert_block",
+      "x": 34,
+      "y": 105,
+      "z": -1,
+      "contains": "air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 105 12 cobblegengalore:block_gen_stone replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 105 12 cobblegengalore:block_gen_copper replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 105 12 cobblegengalore:block_gen_iron replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 105 12 cobblegengalore:block_gen_gold replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 105 12 cobblegengalore:block_gen_emerald replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 105 12 cobblegengalore:block_gen_diamond replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 105 12 cobblegengalore:block_gen_netherite replace"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 105,
+      "z": 12,
+      "contains": "block_gen_netherite"
     }
   ],
   "forbidden_log_patterns": [

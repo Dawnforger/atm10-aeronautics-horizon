@@ -220,15 +220,19 @@ mod tests {
         tags.insert("minecraft:beacon_payment_items".to_owned(), set(&["mekanism:ingot_tin"]));
         let lookup = UnificationLookup::build(&cfg, &tags);
 
+        // Upstream TagInheritance maps other_tag -> [patterns matching unified_tag].
         let mut rules_map = BTreeMap::new();
-        rules_map.insert("c:ingots/tin".to_owned(), set(&["minecraft:beacon_.*"]));
+        rules_map.insert("minecraft:beacon_payment_items".to_owned(), set(&["c:ingots/.*"]));
         let allow_policy = TagInheritancePolicy::new(InheritanceMode::Allow, rules_map.clone());
         let add = allow_policy.compute_additions(&tags, &lookup);
         assert!(add["thermal:tin_ingot"].contains("minecraft:beacon_payment_items"));
+        assert!(allow_policy.should_inherit_any(&["c:ingots/tin"], "minecraft:beacon_payment_items"));
+        assert!(!allow_policy.should_inherit_any(&["c:dusts/tin"], "minecraft:beacon_payment_items"));
 
         let deny_policy = TagInheritancePolicy::new(InheritanceMode::Deny, rules_map);
         let deny_add = deny_policy.compute_additions(&tags, &lookup);
         assert!(deny_add.is_empty());
+        assert!(deny_policy.should_inherit_any(&["c:dusts/tin"], "minecraft:beacon_payment_items"));
     }
 
     #[test]
@@ -401,6 +405,213 @@ mod tests {
         let report = detect_duplicates(&recipes, &cfg.duplicates, &priorities);
         assert_eq!(report.total_duplicates, 1);
         assert_eq!(report.duplicate_groups[0].winner, "thermal:gear");
+    }
+
+    #[test]
+    fn shaped_crafting_compare_rejects_different_ingredients_shapes_and_missing_keys() {
+        let cfg = AlmostUnifiedConfig::default();
+        let priorities = ModPriorities::new(cfg.unify.mod_priorities.clone(), BTreeMap::new());
+        let recipes = vec![
+            RecipeRecord {
+                id: "thermal:gear_iron".to_owned(),
+                recipe_type: "minecraft:crafting_shaped".to_owned(),
+                json: json!({
+                    "pattern": [" X ", "X X", " X "],
+                    "key": {"X": {"item": "minecraft:iron_ingot"}},
+                    "result": {"id": "thermal:iron_gear", "count": 1}
+                }),
+            },
+            // Different ingredient with identical pattern and result
+            RecipeRecord {
+                id: "mekanism:gear_steel".to_owned(),
+                recipe_type: "minecraft:crafting_shaped".to_owned(),
+                json: json!({
+                    "pattern": [" X ", "X X", " X "],
+                    "key": {"X": {"item": "mekanism:ingot_steel"}},
+                    "result": {"id": "thermal:iron_gear", "count": 1}
+                }),
+            },
+            // Different shape with same ingredient and result
+            RecipeRecord {
+                id: "indrev:gear_square".to_owned(),
+                recipe_type: "minecraft:crafting_shaped".to_owned(),
+                json: json!({
+                    "pattern": ["XX", "XX"],
+                    "key": {"X": {"item": "minecraft:iron_ingot"}},
+                    "result": {"id": "thermal:iron_gear", "count": 1}
+                }),
+            },
+            // Invalid missing key symbol
+            RecipeRecord {
+                id: "create:gear_invalid".to_owned(),
+                recipe_type: "minecraft:crafting_shaped".to_owned(),
+                json: json!({
+                    "pattern": [" Z "],
+                    "key": {"X": {"item": "minecraft:iron_ingot"}},
+                    "result": {"id": "thermal:iron_gear", "count": 1}
+                }),
+            },
+        ];
+        let report = detect_duplicates(&recipes, &cfg.duplicates, &priorities);
+        assert_eq!(report.total_duplicates, 0);
+        assert!(report.duplicate_groups.is_empty());
+    }
+
+    #[test]
+    fn compare_settings_uses_upstream_ignored_fields_and_implicit_counts() {
+        let raw = r#"{"ignored_fields":["group","category"],"rules":{"energy":"HigherRule"},"handle_implicit_counts":true}"#;
+        let parsed: CompareSettings = AlmostUnifiedConfig::parse_or_default(raw);
+        assert!(parsed.handle_implicit_counts);
+        assert!(parsed.is_ignored("group"));
+        assert_eq!(parsed.rules.get("energy"), Some(&CompareRuleKind::Higher));
+
+        // Legacy alias `ignore_fields` still deserializes
+        let alias_raw = r#"{"ignore_fields":["group"]}"#;
+        let alias_parsed: CompareSettings = AlmostUnifiedConfig::parse_or_default(alias_raw);
+        assert!(alias_parsed.is_ignored("group"));
+
+        // Serializes upstream key name `ignored_fields`
+        let ser = AlmostUnifiedConfig::to_pretty_json(&parsed).unwrap();
+        assert!(ser.contains("\"ignored_fields\""));
+        assert!(!ser.contains("\"ignore_fields\""));
+
+        // Direct canonicalize_recipe_json strips ignored fields and implicit count: 1
+        let c1 = canonicalize_recipe_json(
+            &json!({"group": "a", "result": {"id": "minecraft:iron_ingot", "count": 1}}),
+            &parsed,
+        );
+        let c2 = canonicalize_recipe_json(
+            &json!({"group": "b", "result": {"id": "minecraft:iron_ingot"}}),
+            &parsed,
+        );
+        assert_eq!(c1, c2);
+
+        let mut cfg = AlmostUnifiedConfig::default();
+        cfg.duplicates.default_duplicate_rules.handle_implicit_counts = true;
+        let priorities = ModPriorities::new(cfg.unify.mod_priorities.clone(), BTreeMap::new());
+        let recipes = vec![
+            RecipeRecord {
+                id: "thermal:implicit".to_owned(),
+                recipe_type: "minecraft:smelting".to_owned(),
+                json: json!({
+                    "ingredient": {"item": "minecraft:iron_ore"},
+                    "result": {"id": "minecraft:iron_ingot"}
+                }),
+            },
+            RecipeRecord {
+                id: "mekanism:explicit_one".to_owned(),
+                recipe_type: "minecraft:smelting".to_owned(),
+                json: json!({
+                    "ingredient": {"item": "minecraft:iron_ore"},
+                    "result": {"id": "minecraft:iron_ingot", "count": 1}
+                }),
+            },
+            RecipeRecord {
+                id: "indrev:explicit_two".to_owned(),
+                recipe_type: "minecraft:smelting".to_owned(),
+                json: json!({
+                    "ingredient": {"item": "minecraft:iron_ore"},
+                    "result": {"id": "minecraft:iron_ingot", "count": 2}
+                }),
+            },
+        ];
+        let report = detect_duplicates(&recipes, &cfg.duplicates, &priorities);
+        assert_eq!(report.duplicate_groups.len(), 1);
+        assert_eq!(report.total_duplicates, 1);
+        assert_eq!(report.duplicate_groups[0].winner, "thermal:implicit");
+    }
+
+    #[test]
+    fn tag_config_emi_nested_schema_and_flat_fallback() {
+        let mut cfg = TagConfig::default();
+        cfg.emi_strict_hiding = true;
+        let text = AlmostUnifiedConfig::to_pretty_json(&cfg).unwrap();
+        let val: serde_json::Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(val["emi"]["emi_strict_hiding"], true);
+        assert!(val.get("emi_strict_hiding").is_none());
+
+        let back: TagConfig = AlmostUnifiedConfig::parse_or_default(&text);
+        assert!(back.emi_strict_hiding);
+
+        let flat: TagConfig = AlmostUnifiedConfig::parse_or_default(r#"{"emi_strict_hiding":true}"#);
+        assert!(flat.emi_strict_hiding);
+    }
+
+    #[test]
+    fn ignored_recipe_helpers_and_block_kind_mapping() {
+        let mut cfg = AlmostUnifiedConfig::default();
+        cfg.unify.ignored_recipe_ids.push("create:special_.*".to_owned());
+        let lookup = UnificationLookup::build(&cfg, &sample_tags());
+        assert!(lookup.is_ignored_recipe_type("cucumber:shaped_tag"));
+        assert!(!lookup.is_ignored_recipe_type("minecraft:smelting"));
+        assert!(lookup.is_ignored_recipe_id("create:special_gear"));
+        assert!(!lookup.is_ignored_recipe_id(""));
+        assert!(lookup.is_ignored_recipe(Some("minecraft:smelting"), Some("create:special_x")));
+        assert!(lookup.is_ignored_recipe(Some("cucumber:shaped_tag"), Some("minecraft:foo")));
+        assert!(!lookup.is_ignored_recipe(Some("minecraft:smelting"), Some("minecraft:iron_ingot")));
+
+        assert_eq!(block_kind_to_recipe_type("minecraft:furnace"), Some("minecraft:smelting"));
+        assert_eq!(block_kind_to_recipe_type("minecraft:blast_furnace"), Some("minecraft:blasting"));
+        assert_eq!(block_kind_to_recipe_type("minecraft:smoker"), Some("minecraft:smoking"));
+        assert_eq!(
+            block_kind_to_recipe_type("minecraft:soul_campfire"),
+            Some("minecraft:campfire_cooking")
+        );
+        assert_eq!(block_kind_to_recipe_type("minecraft:crafter"), Some("minecraft:crafting_shaped"));
+        assert_eq!(block_kind_to_recipe_type("minecraft:chest"), None);
+
+        assert!(is_ore_block_tag_name("c:ores"));
+        assert!(is_ore_block_tag_name("c:ores/iron"));
+        assert!(is_ore_block_tag_name("c:ores_in_ground/deepslate"));
+        assert!(!is_ore_block_tag_name("c:ingots/iron"));
+    }
+
+    #[test]
+    fn debug_dumps_duplicates_and_tooltip_formatters() {
+        let cfg = AlmostUnifiedConfig::default();
+        let lookup = UnificationLookup::build(&cfg, &sample_tags());
+        let report = DuplicateReport {
+            total_recipes: 5,
+            duplicate_groups: vec![DuplicateGroup {
+                recipe_type: "minecraft:smelting".to_owned(),
+                winner: "thermal:tin".to_owned(),
+                duplicates: vec!["mekanism:tin".to_owned()],
+            }],
+            total_duplicates: 1,
+        };
+        let dup_lines = format_duplicates(&report, 10);
+        assert!(dup_lines[0].contains("groups=1 duplicates=1 scanned=5"));
+        assert!(dup_lines[1].contains("winner=thermal:tin"));
+
+        let overview = format_debug_overview(
+            lookup.stats(),
+            lookup.priorities().priorities(),
+            &report,
+            false,
+            3,
+            4,
+            1,
+            2,
+        );
+        assert!(overview.contains("Crafts Unified: 3"));
+        assert!(overview.contains("Block Crafts Unified: 4"));
+        assert!(format_debug_tags(&lookup).contains("#c:ingots/copper"));
+        assert!(format_debug_duplicates(&report).contains("thermal:tin"));
+        assert!(format_debug_unification(&lookup).contains("mekanism:ingot_tin -> thermal:tin_ingot"));
+
+        assert_eq!(
+            format_tooltip_line("mekanism:ingot_tin", &lookup),
+            Some("AlmostUnified: #c:ingots/tin -> thermal:tin_ingot".to_owned())
+        );
+        assert_eq!(
+            format_tooltip_line("thermal:tin_ingot", &lookup),
+            Some("AlmostUnified: Unified (#c:ingots/tin)".to_owned())
+        );
+        assert_eq!(format_tooltip_line("minecraft:stick", &lookup), None);
+
+        let ext = format_status_extended(lookup.stats(), 10, true, 1, 2, 3, 4, 5, None);
+        assert!(ext.contains("crafts=3 block_crafts=4"));
+        assert!(ext.contains("duplicates=5 strip=idle"));
     }
 
     #[test]

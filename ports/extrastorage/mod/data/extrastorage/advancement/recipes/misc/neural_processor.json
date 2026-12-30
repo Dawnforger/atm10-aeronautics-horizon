@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extrastorage:neural_processor"
+        "recipes": "extrastorage:neural_processor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

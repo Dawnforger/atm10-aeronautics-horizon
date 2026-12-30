@@ -195,6 +195,13 @@ mod tests {
             Some("minecraft:feather"),
         ])
         .is_none());
+        // diamond_block must NOT match (upstream FireworkStar uses Items.DIAMOND)
+        assert!(match_firework_star(&[
+            Some("minecraft:gunpowder"),
+            Some("dyenamics:amber_dye"),
+            Some("minecraft:diamond_block"),
+        ])
+        .is_none());
     }
 
     #[test]

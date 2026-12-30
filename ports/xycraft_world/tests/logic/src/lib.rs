@@ -135,6 +135,55 @@ mod tests {
         assert_eq!(rules::DyeColor::from_dye_item_id("minecraft:stick"), None);
         assert_eq!(rules::rgb_lamp_info("xycraft_world:kivi"), None);
         assert_eq!(rules::rgb_glass_info("xycraft_world:glass_viewer"), None);
+
+        for dye in rules::DyeColor::ALL {
+            for is_fx in [false, true] {
+                for glowing in [false, true] {
+                    let id = rules::aurey_block_id(dye, is_fx, glowing);
+                    assert_eq!(rules::aurey_block_info(&id), Some((dye, is_fx, glowing)));
+                }
+            }
+        }
+        assert_eq!(rules::aurey_block_info("xycraft_world:kivi"), None);
+    }
+
+    #[test]
+    fn aurey_and_sided_lamp_and_glass_properties_match_bytecode() {
+        let blocks = rules::all_blocks();
+        for b in &blocks {
+            match b.kind {
+                rules::BlockKind::AureyBlock => {
+                    assert_eq!(b.hardness, 0.0, "aurey should instabreak: {}", b.id);
+                    assert_eq!(b.explosion_resistance, 0.0, "aurey res: {}", b.id);
+                    let expected_pick = if b.glowing {
+                        "xycraft_world:aurey_block_matte_glowing_pink"
+                    } else {
+                        "xycraft_world:aurey_block_matte_pink"
+                    };
+                    assert_eq!(b.pick_item.as_deref(), Some(expected_pick), "{}", b.id);
+                }
+                rules::BlockKind::SidedLamp | rules::BlockKind::PillarLamp => {
+                    assert_eq!(b.hardness, 2.0, "sided lamp destroyTime: {}", b.id);
+                    assert!(
+                        b.pick_item
+                            .as_deref()
+                            .is_some_and(|p| p.ends_with("_white")),
+                        "sided lamp should pick white: {}",
+                        b.id
+                    );
+                }
+                rules::BlockKind::RgbGlass => {
+                    assert!(
+                        b.pick_item
+                            .as_deref()
+                            .is_some_and(|p| p.ends_with("_white")),
+                        "rgb glass should pick white: {}",
+                        b.id
+                    );
+                }
+                _ => {}
+            }
+        }
     }
 
     #[test]

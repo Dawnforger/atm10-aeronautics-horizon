@@ -25,9 +25,10 @@ use std::collections::BTreeMap;
 use std::sync::Mutex;
 
 /// All command usages registered by Retro Factory Manager.
-pub const COMMANDS: [&str; 20] = [
+pub const COMMANDS: [&str; 23] = [
     "rfm status",
     "rfm new <name:word>",
+    "rfm rename <name:word>",
     "rfm add timer <ticks:integer>",
     "rfm add redstone",
     "rfm add input <label:word>",
@@ -36,6 +37,8 @@ pub const COMMANDS: [&str; 20] = [
     "rfm add if <condition:text>",
     "rfm add comment <text:text>",
     "rfm connect <from_index:integer> <pin:word> <to_index:integer>",
+    "rfm disconnect <from_index:integer> <pin:word>",
+    "rfm remove <index:integer>",
     "rfm nodes",
     "rfm edges",
     "rfm undo",
@@ -101,12 +104,20 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
             session.graph = rules::BlueprintGraph::new(name.as_str());
             format!("[RFM] Created blueprint '{name}'")
         }
+        ["rfm", "rename"] => {
+            let Some(CommandArgumentValue::String(name)) = command.argument("name") else {
+                return "[RFM] Missing program name".to_string();
+            };
+            session.push_undo();
+            session.graph.name = name.clone();
+            format!("[RFM] Renamed blueprint to '{name}'")
+        }
         ["rfm", "add", "timer"] => {
             let Some(CommandArgumentValue::Integer(ticks)) = command.argument("ticks") else {
                 return "[RFM] Missing tick interval".to_string();
             };
             let y = session.graph.triggers().len() as f64 * rules::TRIGGER_SPACING_Y;
-            session.add_node_settings(
+            let id = session.add_node_settings(
                 NodeSettings::Timer {
                     amount: *ticks,
                     seconds: false,
@@ -116,13 +127,13 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
                 0.0,
                 y,
             );
-            let idx = session.graph.node_count();
+            let idx = session.graph.index_of(&id).unwrap_or(0);
             format!("[RFM] Added Timer ({ticks} ticks) as node #{idx}")
         }
         ["rfm", "add", "redstone"] => {
             let y = session.graph.triggers().len() as f64 * rules::TRIGGER_SPACING_Y;
-            session.add_node_settings(NodeSettings::RedstonePulse, 0.0, y);
-            let idx = session.graph.node_count();
+            let id = session.add_node_settings(NodeSettings::RedstonePulse, 0.0, y);
+            let idx = session.graph.index_of(&id).unwrap_or(0);
             format!("[RFM] Added Redstone Pulse as node #{idx}")
         }
         ["rfm", "add", "input"] => {
@@ -134,8 +145,8 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
                 labels: vec![label.clone()],
                 ..IoSettings::default()
             };
-            session.add_node_settings(NodeSettings::Input(io), x, 0.0);
-            let idx = session.graph.node_count();
+            let id = session.add_node_settings(NodeSettings::Input(io), x, 0.0);
+            let idx = session.graph.index_of(&id).unwrap_or(0);
             format!("[RFM] Added Input from '{label}' as node #{idx}")
         }
         ["rfm", "add", "output"] => {
@@ -147,14 +158,14 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
                 labels: vec![label.clone()],
                 ..IoSettings::default()
             };
-            session.add_node_settings(NodeSettings::Output(io), x, 0.0);
-            let idx = session.graph.node_count();
+            let id = session.add_node_settings(NodeSettings::Output(io), x, 0.0);
+            let idx = session.graph.index_of(&id).unwrap_or(0);
             format!("[RFM] Added Output to '{label}' as node #{idx}")
         }
         ["rfm", "add", "forget"] => {
             let x = session.graph.node_count() as f64 * rules::NODE_SPACING_X;
-            session.add_node_settings(NodeSettings::Forget { labels: Vec::new() }, x, 0.0);
-            let idx = session.graph.node_count();
+            let id = session.add_node_settings(NodeSettings::Forget { labels: Vec::new() }, x, 0.0);
+            let idx = session.graph.index_of(&id).unwrap_or(0);
             format!("[RFM] Added Forget (all labels) as node #{idx}")
         }
         ["rfm", "add", "if"] => {
@@ -162,7 +173,7 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
                 return "[RFM] Missing condition".to_string();
             };
             let x = session.graph.node_count() as f64 * rules::NODE_SPACING_X;
-            session.add_node_settings(
+            let id = session.add_node_settings(
                 NodeSettings::If {
                     condition: condition.clone(),
                     rows: Vec::new(),
@@ -172,7 +183,7 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
                 x,
                 0.0,
             );
-            let idx = session.graph.node_count();
+            let idx = session.graph.index_of(&id).unwrap_or(0);
             format!("[RFM] Added If ({condition}) as node #{idx}")
         }
         ["rfm", "add", "comment"] => {
@@ -180,8 +191,8 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
                 return "[RFM] Missing comment text".to_string();
             };
             let x = session.graph.node_count() as f64 * rules::NODE_SPACING_X;
-            session.add_node_settings(NodeSettings::Comment { text: text.clone() }, x, 0.0);
-            let idx = session.graph.node_count();
+            let id = session.add_node_settings(NodeSettings::Comment { text: text.clone() }, x, 0.0);
+            let idx = session.graph.index_of(&id).unwrap_or(0);
             format!("[RFM] Added Comment as node #{idx}")
         }
         ["rfm", "connect"] => {
@@ -216,6 +227,45 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
                 Err(err_key) => format!("[RFM] Error: {}", game::format_connect_error(err_key)),
             }
         }
+        ["rfm", "disconnect"] => {
+            let (
+                Some(CommandArgumentValue::Integer(from_i)),
+                Some(CommandArgumentValue::String(pin_s)),
+            ) = (command.argument("from_index"), command.argument("pin"))
+            else {
+                return "[RFM] Usage: /rfm disconnect <from_index> <pin>".to_string();
+            };
+            let Some(pin) = PinRole::parse_alias(pin_s) else {
+                return format!("[RFM] Unknown pin '{pin_s}' (use exec, true, false, after, or in)");
+            };
+            let Some(from_id) = session.graph.node_id_at_index((*from_i).max(0) as usize) else {
+                return format!("[RFM] Node #{from_i} not found");
+            };
+            let mut candidate = session.graph.copy();
+            if candidate.disconnect(&from_id, pin) {
+                session.push_undo();
+                session.graph = candidate;
+                format!("[RFM] Disconnected #{from_i} ({pin:?})")
+            } else {
+                format!("[RFM] No wire on #{from_i} ({pin:?})")
+            }
+        }
+        ["rfm", "remove"] => {
+            let Some(CommandArgumentValue::Integer(idx)) = command.argument("index") else {
+                return "[RFM] Usage: /rfm remove <index>".to_string();
+            };
+            let Some(node_id) = session.graph.node_id_at_index((*idx).max(0) as usize) else {
+                return format!("[RFM] Node #{idx} not found");
+            };
+            let name = session
+                .graph
+                .node(&node_id)
+                .map(|n| n.node_type().display_name())
+                .unwrap_or("Node");
+            session.push_undo();
+            session.graph.remove_nodes(&[node_id]);
+            format!("[RFM] Removed node #{idx} ({name})")
+        }
         ["rfm", "nodes"] => {
             if session.graph.is_empty() {
                 return "[RFM] (empty program)".to_string();
@@ -241,18 +291,15 @@ fn handle_rfm(session: &mut EditorSession, words: &[&str], command: &CommandInvo
             if session.graph.edges().is_empty() {
                 return "[RFM] No wires".to_string();
             }
-            let index_of = |id: &str| -> usize {
-                session
-                    .graph
-                    .nodes()
-                    .position(|n| n.id == id)
-                    .map_or(0, |i| i + 1)
-            };
             let lines: Vec<String> = session
                 .graph
                 .edges()
                 .iter()
-                .map(|e| format!("#{} ({:?}) -> #{}", index_of(&e.from_node), e.from_pin, index_of(&e.to_node)))
+                .map(|e| {
+                    let from_idx = session.graph.index_of(&e.from_node).unwrap_or(0);
+                    let to_idx = session.graph.index_of(&e.to_node).unwrap_or(0);
+                    format!("#{from_idx} ({:?}) -> #{to_idx}", e.from_pin)
+                })
                 .collect();
             format!("[RFM] Wires:\n{}", lines.join("\n"))
         }

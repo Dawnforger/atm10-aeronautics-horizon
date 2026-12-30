@@ -38,8 +38,16 @@ impl BlockPart for BridgePart {
         level: &dyn LevelHost,
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
+        let pos = bp(event.context.pos);
+        // Upstream Bridge_Block.getStateForPlacement refuses stacking directly on another Bridge_Block
+        let below_kind = game::block_id_at(level, [pos[0], pos[1] - 1, pos[2]])
+            .and_then(catalog::find_block)
+            .map(|b| b.kind);
+        if rules::placement_blocked_by_below(self.kind, below_kind) {
+            return Some(None);
+        }
         let block_id = level.state_block(event.state)?;
-        let (n, e, s, w) = game::same_block_neighbors(level, bp(event.context.pos), block_id);
+        let (n, e, s, w) = game::same_block_neighbors(level, pos, block_id);
         let conn = BridgeConnection::from_neighbors(n, e, s, w);
         level
             .state_with_property(event.state, "connection", conn.as_str())
@@ -51,6 +59,15 @@ impl BlockPart for BridgePart {
         level: &mut dyn LevelTicksHost,
         event: &mut UpdateShapeEvent,
     ) -> Option<BlockState> {
+        // Upstream Bridge_Block.updateShape only recalculates on horizontal Bridge_Block neighbors,
+        // preserving pliers-customized shapes when unrelated blocks change next to them.
+        let neighbor_kind = level
+            .state_block(event.neighbour)
+            .and_then(catalog::find_block)
+            .map(|b| b.kind);
+        if !rules::bridge_should_update(game::is_horizontal_dir(event.direction), neighbor_kind) {
+            return None;
+        }
         let block_id = level.state_block(event.state)?;
         let (n, e, s, w) = game::same_block_neighbors(level, bp(event.pos), block_id);
         let conn = BridgeConnection::from_neighbors(n, e, s, w);
@@ -87,11 +104,16 @@ impl BlockPart for BridgePart {
         if held_id == cur_block {
             let pdir = game::player_dir(host, event.click.player);
             let target = rules::bridge_extension_pos(pos, pdir);
-            if game::is_air(host, level, target) && game::set_block(host, level, target, &cur_block)
-            {
-                game::consume_one(host, event.click.player, event.click.hand);
-                game::play_block_sound(host, level, pos, self.kind.extension_sound());
-                return Some(InteractionResult::Success);
+            if game::is_air(host, level, target) {
+                let (n, e, s, w) =
+                    game::same_block_neighbors_server(host, level, target, &cur_block);
+                let conn = BridgeConnection::from_neighbors(n, e, s, w);
+                let state_str = format!("{}[connection={}]", cur_block, conn.as_str());
+                if game::set_block(host, level, target, &state_str) {
+                    game::consume_one(host, event.click.player, event.click.hand);
+                    game::play_block_sound(host, level, pos, self.kind.extension_sound());
+                    return Some(InteractionResult::Success);
+                }
             }
         }
         None
@@ -182,7 +204,15 @@ impl BlockPart for RopePart {
             let facing_td = pdir.to_axis_td();
             let target = rules::bridge_extension_pos(pos, pdir);
             if game::is_air(host, level, target) {
-                let state_str = format!("{}[facing={}]", cur_block, facing_td.as_str());
+                let (n, e, s, w) =
+                    game::same_block_neighbors_server(host, level, target, &cur_block);
+                let conn = RopeConnection::from_neighbors(n, e, s, w);
+                let state_str = format!(
+                    "{}[connection={},facing={}]",
+                    cur_block,
+                    conn.as_str(),
+                    facing_td.as_str()
+                );
                 if game::set_block(host, level, target, &state_str) {
                     game::consume_one(host, event.click.player, event.click.hand);
                     game::play_block_sound(host, level, pos, self.kind.extension_sound());
@@ -259,10 +289,19 @@ impl BlockPart for StairPart {
         let stair_facing = host
             .block_state_string(event.state)
             .and_then(|s| parse_prop(&s, "facing"))
-            .unwrap_or_else(|| "north".to_string());
+            .and_then(|v| Dir::parse(&v))
+            .unwrap_or(Dir::North);
         let target = rules::stair_extension_pos(pos, pdir);
         if game::is_air(host, level, target) {
-            let state_str = format!("{}[facing={}]", cur_block, stair_facing);
+            let (n, e, s, w) =
+                game::same_block_neighbors_server(host, level, target, &cur_block);
+            let conn = StairConnection::from_neighbors(stair_facing, n, e, s, w);
+            let state_str = format!(
+                "{}[connection={},facing={}]",
+                cur_block,
+                conn.as_str(),
+                stair_facing.as_str()
+            );
             if game::set_block(host, level, target, &state_str) {
                 game::consume_one(host, event.click.player, event.click.hand);
                 game::play_block_sound(host, level, pos, BlockKind::Stair.extension_sound());
@@ -465,6 +504,30 @@ impl BlockPart for LightPart {
         level
             .state_with_property(st, "lightstate", light_state.as_str())
             .map(Some)
+    }
+
+    fn update_shape(
+        &self,
+        level: &mut dyn LevelTicksHost,
+        event: &mut UpdateShapeEvent,
+    ) -> Option<BlockState> {
+        if event.direction != Direction::Down {
+            return None;
+        }
+        let below_is_air = level
+            .block_states()
+            .is_air(event.neighbour)
+            .unwrap_or_else(|| level.state_block(event.neighbour) == Some("minecraft:air"));
+        let below_kind = level
+            .state_block(event.neighbour)
+            .and_then(catalog::find_block)
+            .map(|b| b.kind);
+        match rules::light_update_down(below_is_air, below_kind) {
+            rules::LightUpdateAction::Break => level.block_state_id("minecraft:air"),
+            rules::LightUpdateAction::SetLightState(ls) => {
+                level.state_with_property(event.state, "lightstate", ls.as_str())
+            }
+        }
     }
 }
 
@@ -727,5 +790,77 @@ mod tests {
             assert_eq!(counts["Light"], 2);
             assert_eq!(seen.len(), 145);
         });
+    }
+
+    #[test]
+    fn converted_recipes_and_advancements_are_26_4_1_valid() {
+        let manifest_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let recipe_dir = manifest_dir.join("data/mcwbridges/recipe");
+        let adv_dir = manifest_dir.join("data/mcwbridges/advancement/recipes");
+
+        let mut recipe_count = 0usize;
+        for entry in std::fs::read_dir(&recipe_dir).expect("recipe dir exists") {
+            let path = entry.expect("dir entry").path();
+            if path.extension().and_then(|s| s.to_str()) != Some("json") {
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).expect("read recipe");
+            assert!(
+                !text.contains("\"item\":"),
+                "1.21.1 item ingredient object leaked in {}",
+                path.display()
+            );
+            assert!(
+                !text.contains("\"tag\":"),
+                "1.21.1 tag ingredient object leaked in {}",
+                path.display()
+            );
+            recipe_count += 1;
+        }
+        assert_eq!(recipe_count, 254);
+
+        let mut adv_count = 0usize;
+        for entry in std::fs::read_dir(&adv_dir).expect("advancement dir exists") {
+            let path = entry.expect("dir entry").path();
+            if path.extension().and_then(|s| s.to_str()) != Some("json") {
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).expect("read advancement");
+            assert!(
+                !text.contains("\"recipe\":"),
+                "1.21.1 singular recipe key in {}",
+                path.display()
+            );
+            assert!(
+                text.contains("\"recipes\":"),
+                "missing 26.4.1 plural recipes key in {}",
+                path.display()
+            );
+            adv_count += 1;
+        }
+        assert_eq!(adv_count, 146);
+
+        let iron_adv = std::fs::read_to_string(adv_dir.join("iron_bridge.json"))
+            .expect("iron_bridge advancement exists");
+        assert!(iron_adv.contains("mcwbridges:iron_bridge_middle"));
+        assert!(!iron_adv.contains("\"mcwbridges:iron_bridge\""));
+    }
+
+    #[test]
+    fn declared_block_files_match_catalog_and_items() {
+        let manifest_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let block_dir = manifest_dir.join("data/mcwbridges/horizon/block");
+        let items_dir = manifest_dir.join("assets/mcwbridges/items");
+        let mut block_count = 0usize;
+        for b in catalog::ALL_BLOCKS {
+            let bp = block_dir.join(format!("{}.json", b.id));
+            assert!(bp.is_file(), "missing block json {}", bp.display());
+            let ip = items_dir.join(format!("{}.json", b.id));
+            assert!(ip.is_file(), "missing item pointer {}", ip.display());
+            block_count += 1;
+        }
+        assert_eq!(block_count, 145);
+        assert!(items_dir.join(format!("{}.json", catalog::PLIERS_ID)).is_file());
+        assert!(manifest_dir.join("data/mcwbridges/horizon/item/pliers.json").is_file());
     }
 }

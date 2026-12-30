@@ -107,3 +107,26 @@ pub fn block_item_drop(stack: ItemStack, pos: [i32; 3]) -> ItemDrop {
         10,
     )
 }
+
+/// Build a named, enchanted `ItemStack` using MC 26.4.1 component format.
+pub fn build_named_enchanted_stack(
+    host: &dyn Host,
+    item_id: &str,
+    custom_name: &str,
+    enchantments: &[(&str, i32)],
+) -> Option<ItemStack> {
+    let mut stack = make_stack(host, item_id, 1)?;
+    let mut patch = Compound::new();
+    let mut name_comp = Compound::new();
+    name_comp.insert("text".into(), Tag::String(custom_name.into()));
+    patch.insert("minecraft:custom_name".into(), Tag::Compound(name_comp));
+    if !enchantments.is_empty() {
+        let mut ench_comp = Compound::new();
+        for &(id, lvl) in enchantments {
+            ench_comp.insert(id.into(), Tag::Int(lvl));
+        }
+        patch.insert("minecraft:enchantments".into(), Tag::Compound(ench_comp));
+    }
+    let _ = stack.apply_components(&patch);
+    Some(stack)
+}

@@ -8,7 +8,6 @@
           "name": "pamhc2trees:pearitem",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,

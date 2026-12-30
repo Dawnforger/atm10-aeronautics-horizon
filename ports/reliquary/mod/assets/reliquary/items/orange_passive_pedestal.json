@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/orange_passive_pedestal"
+    "model": "reliquary:item/pedestals/passive/orange_passive_pedestal"
   }
 }

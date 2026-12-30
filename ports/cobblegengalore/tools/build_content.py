@@ -30,7 +30,7 @@ TIERS = [
         "minecraft:copper_block",
         3.0,
         6.0,
-        "minecraft:stone",
+        "minecraft:copper_block",
         "minecraft:smooth_stone",
         ((78, 82, 86), (126, 130, 134), (168, 172, 176), (98, 102, 108), (195, 224, 232)),
     ),
@@ -75,7 +75,7 @@ TIERS = [
         5.0,
         6.0,
         "minecraft:iron_block",
-        "minecraft:emerald_block",
+        "minecraft:emerald",
         ((14, 102, 46), (28, 184, 88), (112, 242, 154), (20, 142, 66), (202, 238, 226)),
     ),
     (
@@ -86,7 +86,7 @@ TIERS = [
         5.0,
         6.0,
         "minecraft:iron_block",
-        "minecraft:diamond_block",
+        "minecraft:diamond",
         ((26, 118, 126), (78, 212, 218), (168, 250, 248), (44, 166, 174), (210, 244, 248)),
     ),
     (
@@ -253,7 +253,7 @@ def main() -> None:
 
     lang: dict[str, str] = {
         f"itemGroup.{NS}.{NS}": "Cobblegen Galore",
-        f"tooltip.{NS}.rate": "Generates %sx per cycle",
+        "block_gen.tooltip": "Speed modifier: %s",
     }
     tier_ids = []
 

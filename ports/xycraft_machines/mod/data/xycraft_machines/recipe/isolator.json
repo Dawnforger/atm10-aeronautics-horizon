@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "IPI",
+    "GBG"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "xycraft_machines:port_energy",
+    "G": "minecraft:glass",
+    "B": "xycraft_machines:machine_base"
+  },
+  "result": {
+    "id": "xycraft_machines:isolator",
+    "count": 1
+  }
+}

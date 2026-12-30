@@ -294,4 +294,173 @@ mod tests {
         assert_eq!(decoded_curio.get("ring:1"), Some(&45));
         assert_eq!(decoded_curio.get("belt:0"), None);
     }
+
+    #[test]
+    fn self_import_protection_blocks_all_card_items() {
+        let mut blacklist = CardConfig::default();
+        blacklist.upgrades.set(UpgradeType::Import, UpgradeKind::Inverter, 1).unwrap();
+        assert!(blacklist.upgrades.is_blacklist());
+        for id in ALL_CARD_IDS {
+            assert!(is_protected_from_import(id));
+            assert_eq!(plan_import_slot(1, &FilterKey::plain(id), 1, &blacklist), 0);
+        }
+        assert!(!is_protected_from_import("minecraft:cobblestone"));
+        assert_eq!(
+            plan_import_slot(1, &FilterKey::plain("minecraft:cobblestone"), 16, &blacklist),
+            16
+        );
+    }
+
+    #[test]
+    fn prune_curio_slots_for_capacity_drops_only_out_of_range() {
+        let mut card = CardConfig::default();
+        card.upgrades.set(UpgradeType::Export, UpgradeKind::Capacity, 2).unwrap();
+        assert_eq!(card.upgrades.active_filter_slots(), 36);
+        card.set_curio_slot("curio:0", 18);
+        card.set_curio_slot("ring:0", 27);
+        card.set_curio_slot("belt:0", 36);
+
+        card.upgrades.set(UpgradeType::Export, UpgradeKind::Capacity, 0).unwrap();
+        assert_eq!(card.upgrades.active_filter_slots(), 18);
+        let pruned = card.prune_curio_slots_for_capacity();
+        assert_eq!(pruned, 2);
+        assert_eq!(card.selected_curio_slots.get("curio:0"), Some(&18));
+        assert_eq!(card.selected_curio_slots.get("ring:0"), None);
+        assert_eq!(card.selected_curio_slots.get("belt:0"), None);
+    }
+
+    #[test]
+    fn server_config_toml_roundtrips_and_counts_warnings() {
+        let mut cfg = ServerConfig::default();
+        cfg.allow_energy_export = false;
+        cfg.block_item("minecraft:tnt").unwrap();
+        cfg.block_item("minecraft:bedrock").unwrap();
+        cfg.block_fluid("minecraft:lava").unwrap();
+
+        let toml = cfg.to_toml();
+        assert!(toml.contains("allowEnergyExport = false"));
+        assert!(toml.contains("blockedItems = [\"minecraft:bedrock\", \"minecraft:tnt\"]"));
+        assert!(toml.contains("blockedFluids = [\"minecraft:lava\"]"));
+
+        let (parsed, warnings) = ServerConfig::parse_toml(&toml);
+        assert_eq!(warnings, 0);
+        assert_eq!(parsed, cfg);
+
+        let (dirty, warn_count) = ServerConfig::parse_toml(
+            "allowEnergyExport = maybe\nblockedItems = [\"bad_id\", \"minecraft:stone\"]\nunknownKey = 1\n",
+        );
+        assert_eq!(warn_count, 3);
+        assert!(dirty.allow_energy_export);
+        assert_eq!(dirty.blocked_items, vec!["minecraft:stone".to_string()]);
+    }
+
+    #[test]
+    fn fuzzy_export_matches_buffer_keys_and_respects_blocklist() {
+        let mut card = CardConfig::default();
+        card.upgrades.set(UpgradeType::Export, UpgradeKind::Fuzzy, 1).unwrap();
+        card.upgrades.set(UpgradeType::Export, UpgradeKind::Speed, 1).unwrap();
+        card.fuzzy_mode = FuzzyMode::Percent50;
+        card.add_filter("minecraft:iron_pickaxe").unwrap();
+
+        let damaged_ok = FilterKey {
+            item_id: "minecraft:iron_pickaxe".into(),
+            damage: 100,
+            max_damage: 250,
+            components_sig: "".into(),
+        };
+        let damaged_low = FilterKey {
+            item_id: "minecraft:iron_pickaxe".into(),
+            damage: 200,
+            max_damage: 250,
+            components_sig: "".into(),
+        };
+
+        let mut cfg = ServerConfig::default();
+        assert_eq!(
+            plan_export_slot_with_keys(
+                1,
+                None,
+                0,
+                1,
+                &card,
+                &cfg,
+                |id| if id == "minecraft:iron_pickaxe" { 2 } else { 0 },
+                &[damaged_low.clone()],
+            ),
+            None
+        );
+        assert_eq!(
+            plan_export_slot_with_keys(
+                1,
+                None,
+                0,
+                1,
+                &card,
+                &cfg,
+                |id| if id == "minecraft:iron_pickaxe" { 2 } else { 0 },
+                &[damaged_ok.clone()],
+            ),
+            Some(("minecraft:iron_pickaxe".into(), 1))
+        );
+        cfg.block_item("minecraft:iron_pickaxe").unwrap();
+        assert_eq!(
+            plan_export_slot_with_keys(
+                1,
+                None,
+                0,
+                1,
+                &card,
+                &cfg,
+                |_| 2,
+                &[damaged_ok],
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn conditional_data_pack_files_gate_and_use_mc_26_4_1_schema() {
+        assert!(conditional_data_pack_files(false).is_empty());
+        let files = conditional_data_pack_files(true);
+        assert_eq!(files.len(), 6);
+        for (key, bytes) in &files {
+            assert!(!key.ends_with(".json"));
+            let text = std::str::from_utf8(bytes).unwrap();
+            if key.starts_with("recipe/") {
+                assert!(text.contains("\"type\": \"minecraft:crafting_shaped\""));
+                assert!(text.contains("\"category\": \"misc\""));
+                assert!(text.contains("\"R\": \"minecraft:redstone_block\""));
+                assert!(!text.contains("{ \"item\":"), "must use flat string keys: {key}");
+            } else if key.starts_with("advancement/") {
+                assert!(text.contains("\"rewards\""));
+                assert!(text.contains("\"recipes\""));
+                assert!(text.contains("\"items\": \"minecraft:redstone_block\""));
+            } else {
+                panic!("unexpected overlay key: {key}");
+            }
+        }
+    }
+
+    #[test]
+    fn all_fuzzy_mode_thresholds_behave_as_expected() {
+        let full = FilterKey {
+            item_id: "minecraft:diamond_sword".into(),
+            damage: 0,
+            max_damage: 100,
+            components_sig: String::new(),
+        };
+        let p99 = FilterKey { damage: 1, ..full.clone() };
+        let p98 = FilterKey { damage: 2, ..full.clone() };
+        let p75 = FilterKey { damage: 25, ..full.clone() };
+        let p74 = FilterKey { damage: 26, ..full.clone() };
+        let p25 = FilterKey { damage: 75, ..full.clone() };
+        let p24 = FilterKey { damage: 76, ..full.clone() };
+
+        assert!(full.fuzzy_equals(&p99, FuzzyMode::Percent99));
+        assert!(!full.fuzzy_equals(&p98, FuzzyMode::Percent99));
+        assert!(full.fuzzy_equals(&p75, FuzzyMode::Percent75));
+        assert!(!full.fuzzy_equals(&p74, FuzzyMode::Percent75));
+        assert!(full.fuzzy_equals(&p25, FuzzyMode::Percent25));
+        assert!(!full.fuzzy_equals(&p24, FuzzyMode::Percent25));
+    }
 }

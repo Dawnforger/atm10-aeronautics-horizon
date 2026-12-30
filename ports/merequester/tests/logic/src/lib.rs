@@ -303,12 +303,14 @@ mod tests {
         assert_eq!(reg.grouped("GLASS").len(), 1);
         assert_eq!(reg.grouped("quartz")["ME Requester"].len(), 1);
 
-        // Cooldown test
+        // Cooldown test (tick chains Idle -> Request -> Plan -> Missing when no pattern exists)
         let mut net = StandaloneNetwork::new();
         let r = reg.get_mut("minecraft:overworld", [10, 64, 2]).unwrap();
-        assert!(r.tick(&mut net, &cfg)); // Idle -> Request (cooldown = 9)
+        assert!(r.tick(&mut net, &cfg));
+        assert!(matches!(r.slot_state(0), Some(SlotState::Missing { .. })));
+        assert_eq!(r.tick_cooldown, 19);
         assert!(!r.tick(&mut net, &cfg));
-        assert_eq!(r.tick_cooldown, 8);
+        assert_eq!(r.tick_cooldown, 18);
 
         // Encode/decode round-trip
         let encoded = reg.encode();
@@ -323,5 +325,100 @@ mod tests {
 
         // Malformed header safely returns empty registry
         assert!(RequesterRegistry::decode("garbage\nR\tfoo", &cfg).is_empty());
+    }
+
+    #[test]
+    fn multi_batch_craft_resets_pending_and_reaches_target() {
+        let cfg = Config::default();
+        let mut r = Requester::new("minecraft:overworld", [2, 64, 2], &cfg);
+        let mut net = StandaloneNetwork::new();
+        net.patterns.insert("minecraft:glass".into(), true);
+        net.stock.insert("minecraft:glass".into(), 0);
+        r.configure_slot(0, true, Some("minecraft:glass".into()), 32, 16)
+            .unwrap();
+
+        // Batch 1: chained Idle -> Request -> Plan -> Link in one call
+        assert!(r.handle_requests_chained(&mut net, &cfg));
+        let link1 = match r.slot_state(0) {
+            Some(SlotState::Link { link_id }) => *link_id,
+            other => panic!("expected Link 1, got {other:?}"),
+        };
+        r.insert_crafted_items(link1, "minecraft:glass", 16, false)
+            .unwrap();
+        net.links.insert(link1, LinkPoll::Done);
+
+        // Link -> Export (16 inserted, known_amount refreshes to 16, pending resets to 0)
+        // -> Request -> Plan -> Link 2 for the second batch!
+        assert!(r.handle_requests_chained(&mut net, &cfg));
+        assert_eq!(net.stored_amount("minecraft:glass"), 16);
+        assert_eq!(r.storage(0).unwrap().known_amount, 16);
+        assert_eq!(r.storage(0).unwrap().pending_amount, 0);
+        let link2 = match r.slot_state(0) {
+            Some(SlotState::Link { link_id }) => *link_id,
+            other => panic!("expected Link 2, got {other:?}"),
+        };
+        assert_ne!(link1, link2);
+
+        // Batch 2 finishes -> Export 16 -> stock = 32 -> returns to Idle!
+        r.insert_crafted_items(link2, "minecraft:glass", 16, false)
+            .unwrap();
+        net.links.insert(link2, LinkPoll::Done);
+        assert!(r.handle_requests_chained(&mut net, &cfg));
+        assert_eq!(net.stored_amount("minecraft:glass"), 32);
+        assert_eq!(r.slot_state(0), Some(&SlotState::Idle));
+        assert!(!r.is_active());
+    }
+
+    #[test]
+    fn chained_missing_and_cpu_states_do_not_loop_and_drops_exclude_pending() {
+        let cfg = Config::default();
+        let mut r = Requester::new("minecraft:overworld", [0, 64, 0], &cfg);
+        let mut net = StandaloneNetwork::new();
+        r.configure_slot(0, true, Some("minecraft:diamond".into()), 4, 2)
+            .unwrap();
+        assert!(r.handle_requests_chained(&mut net, &cfg));
+        assert!(matches!(r.slot_state(0), Some(SlotState::Missing { .. })));
+
+        // Re-running chained handle stays in Missing without panicking or looping
+        assert!(!r.handle_requests_chained(&mut net, &cfg));
+        assert!(matches!(r.slot_state(0), Some(SlotState::Missing { .. })));
+
+        // Enabling pattern lets the very next chained tick recover Missing -> Link immediately
+        net.patterns.insert("minecraft:diamond".into(), true);
+        assert!(r.handle_requests_chained(&mut net, &cfg));
+        assert!(
+            matches!(r.slot_state(0), Some(SlotState::Link { .. })),
+            "expected recovery to Link, got {:?}",
+            r.slot_state(0)
+        );
+
+        // Add CPU busy error on fresh slot -> transitions cleanly to Cpu
+        r.clear_slot(0).unwrap_err(); // locked in Link
+        let mut r_cpu = Requester::new("minecraft:overworld", [1, 64, 0], &cfg);
+        r_cpu
+            .configure_slot(0, true, Some("minecraft:diamond".into()), 4, 2)
+            .unwrap();
+        net.cpu_error = Some(SubmitError::CpuTooSmall);
+        assert!(r_cpu.handle_requests_chained(&mut net, &cfg));
+        assert!(matches!(r_cpu.slot_state(0), Some(SlotState::Cpu { .. })));
+
+        // Verify on_storage_changed resets pending_amount and drain_drops ignores pending
+        net.cpu_error = None;
+        net.patterns.insert("minecraft:iron_ingot".into(), true);
+        let mut d = Requester::new("minecraft:overworld", [5, 64, 5], &cfg);
+        d.configure_slot(0, true, Some("minecraft:iron_ingot".into()), 16, 4)
+            .unwrap();
+        assert!(d.drain_drops().is_empty());
+        assert!(d.handle_requests_chained(&mut net, &cfg));
+        let link = match d.slot_state(0) {
+            Some(SlotState::Link { link_id }) => *link_id,
+            other => panic!("expected Link, got {other:?}"),
+        };
+        d.insert_crafted_items(link, "minecraft:iron_ingot", 4, false)
+            .unwrap();
+        assert_eq!(d.drain_drops(), vec![("minecraft:iron_ingot".into(), 4)]);
+        d.on_storage_changed("minecraft:iron_ingot", 10);
+        assert_eq!(d.storage(0).unwrap().known_amount, 10);
+        assert_eq!(d.storage(0).unwrap().pending_amount, 0);
     }
 }

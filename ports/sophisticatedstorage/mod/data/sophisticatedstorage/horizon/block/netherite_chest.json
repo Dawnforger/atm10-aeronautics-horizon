@@ -1,12 +1,26 @@
 {
-  "template": "minecraft:barrel",
+  "template": "minecraft:netherite_block",
   "item": true,
   "properties": {
     "hardness": 50.0,
     "explosion_resistance": 1200.0,
     "sounds": "minecraft:netherite_block",
     "requires_tool": false,
-    "occludes": true
+    "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north"
   },
   "components": {
     "minecraft:damage_resistant": {

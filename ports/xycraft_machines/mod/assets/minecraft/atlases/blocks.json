@@ -1,0 +1,252 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/balloon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/buffer_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/buffer_side_e"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/buffer_side_n"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/buffer_side_s"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/buffer_side_w"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/buffer_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/cloud_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/cloud_heat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/cloud_intense"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/cloud_void"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/coagulated_lava"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/coagulated_water"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/collector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/connected/fluid_void_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/connected/machine_base_single"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/energy_pipe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/energy_pipe_encased"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/engineering_table_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/engineering_table_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/engineering_table_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/extractor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/extractor_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/fabricator_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/fabricator_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/fabricator_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/flare"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/fluid_pipe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/fluid_pipe_solid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/hardened_gravel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/hardened_red_sand"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/hardened_sand"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/hover_pylon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/hydro_pump_new"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/ignition_plate_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/ignition_plate_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/ignition_plate_top_powered"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/illumination_field"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/io_port_chemical"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/io_port_energy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/io_port_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/io_port_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/isolator"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/item_io_port"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/light_field"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/mekanical_condenser"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/mekanical_evaporator"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/nitrogen_extractor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/planter_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/planter_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/proto"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/resin_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/selector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/simple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/soaryn_box"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/soaryn_box_io"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/stake/rope"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/stake/stake"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/valve_port"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/valve_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/water_block_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xycraft_machines:block/xynergy_core"
+    }
+  ]
+}

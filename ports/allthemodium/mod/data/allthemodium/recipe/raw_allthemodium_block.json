@@ -1,13 +1,18 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "###",
-    "###",
-    "###"
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "allthemodium",
+  "ingredients": [
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium",
+    "allthemodium:raw_allthemodium"
   ],
-  "key": {
-    "#": "allthemodium:raw_allthemodium"
-  },
   "result": {
     "id": "allthemodium:raw_allthemodium_block",
     "count": 1

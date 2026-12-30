@@ -1,0 +1,21 @@
+{
+  "port_id": "cataclysm",
+  "verdict": "APPROVED",
+  "parity_pct": 48,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Curios accessory slots absent in Horizon 0342a42; relic bonuses operate as carried-inventory fallback",
+    "Custom animated boss AI, projectiles, boss bars, and custom entity/blockentity renderers not ported (vanilla AI templates with exact javap attributes and damage/DPS/range caps)",
+    "minecraft:iron_golem is not an allowed Horizon 0342a42 entity_type template; netherite_monstrosity, ender_guardian, and ender_golem map to minecraft:ravager",
+    "15 worldgen structures, 40 entity loot tables, 6 chest loot tables, 21 advancements, 79 tags, 4 trim materials, and 9 jukebox songs not yet converted/bundled",
+    "Custom GUI screens (Mechanical Fusion Anvil UI, Ministrosity inventory) replaced by hand-based fusion / commands",
+    "Weapon special abilities trigger authentic cooldowns and announcements without custom shockwave/projectile entities; Door of Seal does not animate multiblock opening",
+    "25 builtin/entity weapons/shields/ranged items + ravenous_fang use clean-room procedural 16x16 pixel-art icons (upstream PNGs are 64-128px 3D UV sheets or absent)",
+    "Client-side Mixins (camera zoom, armor layer, hand pose, structure feature suppression) unavailable in Horizon 0342a42",
+    "Live headless test and creative-tab visual verification pending @verifier run"
+  ],
+  "notes": "Verified clean via wave_verify.py (52/52 steps ok, 0 log_errors, 11.7s), texture_audit.py (100%, ok=True, 138/138 blocks, 251/251 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), atlas root-cause fix verified (318 sources in blocks.json eliminating creative-tab checkerboards, raw title fixed to L_Enders Cataclysm, 37 builtin/entity items replaced), and visual_block_check.py cataclysm_blocks.png (12/12 crisp blocks incl. abyssal_egg, altars, skulls, azure_seastone slab/stairs/wall, 0 missing/X-ray/cataclysm warnings; batch texture_warnings came only from co-installed aether). dist/cataclysm.hmod (318,644 B, sha256=ccda4f62c53124b772dccba34dbcf7cbb5a2dc6c904b687c6995b7747feb6fef). Parity 48% reflects no boss AI/projectiles/boss bars, no 15 structures/40 entity/6 chest loot tables, omitted advancements/tags/jukebox songs, Curios fallback, procedural 25 weapon/shield icons."
+}

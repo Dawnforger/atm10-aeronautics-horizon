@@ -332,4 +332,28 @@ mod tests {
         assert_eq!(use_eternal_stella(3), Some(2));
         assert_eq!(use_eternal_stella(0), None);
     }
+
+    #[test]
+    fn modifier_smithing_additions_and_obsidian_skulls_match_jar() {
+        assert_eq!(modifier_from_addition("forbidden_arcanus:sea_prism"), Some(ItemModifier::Aquatic));
+        assert_eq!(modifier_from_addition("forbidden_arcanus:terrastomp_prism"), Some(ItemModifier::Demolishing));
+        assert_eq!(modifier_from_addition("forbidden_arcanus:eternal_stella"), Some(ItemModifier::Eternal));
+        assert_eq!(modifier_from_addition("forbidden_arcanus:smelter_prism"), Some(ItemModifier::Fiery));
+        assert_eq!(modifier_from_addition("forbidden_arcanus:ferrognetic_mixture"), Some(ItemModifier::Magnetized));
+        assert_eq!(modifier_from_addition("forbidden_arcanus:soul_binding_crystal"), Some(ItemModifier::Soulbound));
+        assert_eq!(modifier_from_addition("minecraft:diamond"), None);
+
+        for skull in [
+            "forbidden_arcanus:obsidian_skull",
+            "forbidden_arcanus:aurealic_obsidian_skull",
+            "forbidden_arcanus:cracked_obsidian_skull",
+            "forbidden_arcanus:eternal_obsidian_skull",
+            "forbidden_arcanus:fading_obsidian_skull",
+            "forbidden_arcanus:fragmented_obsidian_skull",
+        ] {
+            assert!(is_obsidian_skull(skull), "expected obsidian skull: {skull}");
+        }
+        assert!(!is_obsidian_skull("forbidden_arcanus:obsidian_wall_skull"));
+        assert!(!is_obsidian_skull("minecraft:skeleton_skull"));
+    }
 }

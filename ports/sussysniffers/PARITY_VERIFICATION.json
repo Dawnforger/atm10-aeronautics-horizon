@@ -1,0 +1,17 @@
+{
+  "port_id": "sussysniffers",
+  "verdict": "APPROVED",
+  "parity_pct": 72,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 lacks a hook to swap vanilla SnifferRenderer's base texture or draw a UV-mapped overlay onto the non-humanoid SnifferModel (PosedParts is humanoid-only), so the 9 variant skins and saddle.png overlay do not render yet.",
+    "CurseForge-only jar is absent from Modrinth's SHA-512 index, so standalone cargo-horizon-mod check reports not found by SHA-512 (exact jar exists in ~/.local/share/horizon/jars/).",
+    "No DATA_DROP_SEED_AT_TICK / SNIFFER_SNIFFING_TARGET or cancellable sniffer gift loot on MobRef.",
+    "No server-side Player.xxa/zza steering input on PlayerRef (mount, AI pause, and yaw/pitch sync work).",
+    "Mods cannot fire EventHooks.onAnimalTame; shears damage uses fixed durability 238 without Unbreaking/break-sound/ItemAbilities."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (a57445288a19...763c, present in ~/.local/share/horizon/jars/) and dist/sussysniffers.hmod (32,163 B, 9 entries, 0 assets, strict ARR_USE_JAR, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 13/13 logic + 9/9 FakeHost tests. wave_verify.py passed 24/24 steps (5.22s, 0 log errors): info, variant sculk/nether/default/bogus, suspicious_sand/suspicious_gravel/bedrock placed at y=100, live sniffer summoned on bedrock tagged [sussysniffers:variant:bedrock], and tracked=1 verified. Honest parity graded 72%. visual: n/a (0 declared blocks)."
+}

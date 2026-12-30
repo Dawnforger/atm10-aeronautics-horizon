@@ -257,7 +257,7 @@ mod tests {
             assert!(
                 !matches!(
                     sound,
-                    "minecraft:iron_block" | "minecraft:oak_planks" | "minecraft:white_wool" | "minecraft:grass_block"
+                    "minecraft:metal" | "minecraft:wood" | "minecraft:wool" | "minecraft:grass"
                 ),
                 "invalid sound group on {}",
                 b.id
@@ -393,5 +393,143 @@ mod tests {
             assert_eq!(lines[0].1, game::TOOLTIP_GOLD);
             assert_eq!(lines[1].1, game::TOOLTIP_GRAY);
         });
+    }
+
+    // ---- Data / asset integrity (guards the 26.4.1 schema + creative-tab texture regressions) ----
+
+    fn manifest_path(rel: &str) -> std::path::PathBuf {
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(rel)
+    }
+
+    fn read(rel: &str) -> String {
+        std::fs::read_to_string(manifest_path(rel)).unwrap_or_else(|e| panic!("{rel}: {e}"))
+    }
+
+    fn walk_json(rel: &str, out: &mut Vec<std::path::PathBuf>) {
+        for entry in std::fs::read_dir(manifest_path(rel)).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                let sub = path.strip_prefix(manifest_path("")).unwrap().to_owned();
+                walk_json(sub.to_str().unwrap(), out);
+            } else if path.extension().is_some_and(|e| e == "json") {
+                out.push(path);
+            }
+        }
+    }
+
+    fn quoted_ids(text: &str) -> Vec<String> {
+        text.split('"')
+            .filter(|s| s.starts_with("alltheores:"))
+            .map(str::to_string)
+            .collect()
+    }
+
+    /// Every block, item and molten bucket declared by the mod is in the creative tab and has a
+    /// clean-room `items/<id>.json` definition (the cause of missing creative-tab textures).
+    #[test]
+    fn creative_tab_covers_every_declared_entry_with_item_definitions() {
+        let tab = quoted_ids(&read("data/alltheores/horizon/creative_tab/alltheores.json"));
+        let mut expected: Vec<String> = game::collect_blocks().into_iter().map(|b| b.id).collect();
+        expected.extend(game::collect_items().into_iter().map(|i| i.id));
+        expected.extend(
+            rules::all_molten_fluids()
+                .into_iter()
+                .map(|f| format!("{}_bucket", f.block_id)),
+        );
+        assert_eq!(expected.len(), 358);
+        for id in &expected {
+            assert!(tab.contains(id), "creative tab missing {id}");
+            let path = id.split_once(':').unwrap().1;
+            let def = read(&format!("assets/alltheores/items/{path}.json"));
+            assert!(def.contains("\"minecraft:model\""), "{id}: bad item definition");
+            if path.ends_with("_bucket") {
+                assert!(def.contains("minecraft:item/lava_bucket"), "{id}: bucket fallback model");
+            } else {
+                assert!(def.contains(&format!("alltheores:item/{path}")), "{id}: wrong model");
+            }
+        }
+    }
+
+    /// Every block texture and material item texture is stitched via the blocks atlas.
+    #[test]
+    fn blocks_atlas_lists_all_block_item_and_fluid_textures() {
+        let atlas = read("assets/minecraft/atlases/blocks.json");
+        for b in game::collect_blocks() {
+            let path = b.id.split_once(':').unwrap().1.to_string();
+            assert!(atlas.contains(&format!("alltheores:block/{path}\"")), "atlas missing block/{path}");
+        }
+        for i in game::collect_items() {
+            let path = i.id.split_once(':').unwrap().1.to_string();
+            assert!(atlas.contains(&format!("alltheores:item/{path}\"")), "atlas missing item/{path}");
+        }
+        assert!(atlas.contains("alltheores:block/fluid/molten_metal\""));
+        assert!(atlas.contains("alltheores:block/fluid/molten_metal_flow\""));
+    }
+
+    /// 26.4.1 loot schema: int `rolls`, no `bonus_rolls`, no `conditions`/`functions` arrays.
+    #[test]
+    fn loot_tables_use_26_4_1_schema_for_every_block() {
+        for b in game::collect_blocks() {
+            let path = b.id.split_once(':').unwrap().1.to_string();
+            let t = read(&format!("data/alltheores/loot_table/blocks/{path}.json"));
+            assert!(t.contains("\"rolls\": 1,"), "{path}: rolls must be an int");
+            for bad in ["bonus_rolls", "\"conditions\"", "\"functions\"", "\"condition\": \"minecraft:match_tool"] {
+                assert!(!t.contains(bad), "{path}: legacy loot field {bad}");
+            }
+            assert!(
+                t.contains("minecraft:tool/can_silk_touch") || t.contains("minecraft:survives_explosion"),
+                "{path}: missing drop condition"
+            );
+        }
+    }
+
+    /// 26.x recipes use flat string ingredients; advancements use plural `recipes`.
+    #[test]
+    fn recipes_use_flat_ingredients_and_advancements_use_plural_recipes() {
+        let mut recipes = Vec::new();
+        walk_json("data/alltheores/recipe", &mut recipes);
+        assert_eq!(recipes.len(), 378);
+        for r in &recipes {
+            let t = std::fs::read_to_string(r).unwrap();
+            assert!(!t.contains("\"item\":") && !t.contains("\"tag\":"), "{r:?}: legacy ingredient object");
+            assert!(t.contains("\"id\": \"alltheores:") || t.contains("\"id\": \"minecraft:"), "{r:?}: result id");
+        }
+        let mut advs = Vec::new();
+        walk_json("data/alltheores/advancement", &mut advs);
+        assert_eq!(advs.len(), recipes.len(), "one unlock advancement per recipe");
+        for a in &advs {
+            let t = std::fs::read_to_string(a).unwrap();
+            assert!(t.contains("\"recipes\": ["), "{a:?}: plural recipes");
+            assert!(!t.contains("\"recipe\":"), "{a:?}: singular recipe");
+        }
+    }
+
+    /// Every solid block is pickaxe-mineable; every molten fluid has `c:` fluid + block tags.
+    #[test]
+    fn tags_cover_all_blocks_and_molten_fluids() {
+        let pick = read("data/minecraft/tags/block/mineable/pickaxe.json");
+        for b in game::collect_blocks() {
+            assert!(pick.contains(&format!("\"{}\"", b.id)), "{} not pickaxe-mineable", b.id);
+        }
+        let mut tags = Vec::new();
+        walk_json("data/c/tags", &mut tags);
+        assert_eq!(tags.len(), 389, "c: tags (block+item+fluid)");
+        for f in rules::all_molten_fluids() {
+            let name = f.block_id.split_once(':').unwrap().1.to_string();
+            let fluid = read(&format!("data/c/tags/fluid/{name}.json"));
+            assert!(fluid.contains(&f.block_id));
+            let block = read(&format!("data/c/tags/block/{name}.json"));
+            assert!(block.contains(&f.block_id));
+        }
+    }
+
+    /// No object-style item/tag ingredients inside the optional shaped hammer recipes either.
+    #[test]
+    fn hammer_recipes_target_hammers_with_flat_keys() {
+        for h in rules::ORE_HAMMERS {
+            let t = read(&format!("data/alltheores/recipe/{}.json", h.path));
+            assert!(t.contains(&format!("\"id\": \"alltheores:{}\"", h.path)));
+            assert!(t.contains("\"minecraft:stick\""));
+        }
     }
 }

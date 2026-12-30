@@ -89,6 +89,20 @@ pub fn write_sniffer_data(host: &mut dyn ServerHost, entity: EntityRef, data: Sn
     let _ = entity.merge_nbt(host, nbt);
 }
 
+/// Returns true if `entity` already carries the `sussysniffers:variant_scale` modifier
+/// on `minecraft:scale`, avoiding double-scaling in `entity_size`.
+pub fn has_variant_scale_modifier(host: &dyn Host, entity: EntityRef) -> bool {
+    let Some(living) = host.living(entity) else {
+        return false;
+    };
+    let Some(mods) = living.attribute_modifiers(host, SCALE_ATTRIBUTE_ID) else {
+        return false;
+    };
+    let ids: Vec<String> = mods.iter().map(|m| m.id.to_string()).collect();
+    let refs: Vec<&str> = ids.iter().map(String::as_str).collect();
+    rules::has_variant_scale_modifier(&refs)
+}
+
 /// Apply the variant's `minecraft:scale` permanent attribute modifier to a living sniffer.
 pub fn apply_variant_scale_modifier(
     host: &mut dyn ServerHost,
@@ -161,9 +175,9 @@ pub fn damage_shears_in_hand(host: &mut dyn ServerHost, player: PlayerRef, hand:
     let Some(mut stack) = inv.get(slot as usize).cloned() else {
         return;
     };
-    // Vanilla shears durability is 238.
+    // Vanilla shears durability is 238 (`rules::SHEARS_MAX_DAMAGE`).
     let next_damage = stack.damage().saturating_add(1);
-    if next_damage >= 238 {
+    if next_damage >= rules::SHEARS_MAX_DAMAGE {
         let _ = player.set_inventory_slot(host, slot, None);
     } else {
         stack.set_damage(next_damage);
@@ -204,6 +218,19 @@ pub fn emit_taming_particles(
     );
 }
 
+/// Extract a non-empty `ItemStack` stored in a `BrushableBlockEntity`'s NBT (`item` or legacy `Item`).
+fn extract_brushable_item(host: &dyn Host, be: BlockEntityRef) -> Option<ItemStack> {
+    let data = be.data(host)?;
+    let item_tag = data
+        .get(&"item".into())
+        .or_else(|| data.get(&"Item".into()))?;
+    let Tag::Compound(item_nbt) = item_tag else {
+        return None;
+    };
+    let stack = ItemStack::from_nbt(host, item_nbt)?;
+    (stack.count() > 0 && stack.item().id(host) != "minecraft:air").then_some(stack)
+}
+
 /// Attempt to unpack and pop loot from a suspicious `BrushableBlockEntity` at `target_pos`
 /// and turn it back into its base block (`sand`, `gravel`, etc.).
 ///
@@ -223,10 +250,18 @@ pub fn excavate_suspicious_block(
         return false;
     };
     let _ = be.unpack_loot_table(host);
-    if let Some(data) = be.data(host)
-        && let Some(Tag::Compound(item_nbt)) = data.get(&"item".into())
-        && let Some(stack) = ItemStack::from_nbt(host, item_nbt)
-    {
+    let mut item = extract_brushable_item(host, be);
+    if item.is_none() {
+        // Fallback: `BlockEntityRef::unpack_loot_table` targets RandomizableContainer;
+        // a single `brush_block` stroke reliably unpacks a BrushableBlockEntity's loot table
+        // without requiring a brush item. If it returns true (stroke 10), Horizon already
+        // popped the item and turned the block into its base material.
+        if level.brush_block(host, target_pos, Direction::Up, None, None) {
+            return true;
+        }
+        item = extract_brushable_item(host, be);
+    }
+    if let Some(stack) = item {
         let _ = level.pop_resource(host, [target_pos[0], target_pos[1] + 1, target_pos[2]], stack);
     }
     if let Some(new_state) = host.block_state_id(turns_into) {

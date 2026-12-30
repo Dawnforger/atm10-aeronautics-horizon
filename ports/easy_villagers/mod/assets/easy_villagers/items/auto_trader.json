@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "easy_villagers:item/auto_trader"
+    "model": "easy_villagers:block/auto_trader"
   }
 }

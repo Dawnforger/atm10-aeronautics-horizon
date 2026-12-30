@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/emp"
+    "model": "cataclysm:block/emp"
   }
 }

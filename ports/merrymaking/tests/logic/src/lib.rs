@@ -59,19 +59,94 @@ mod tests {
 
     #[test]
     fn present_drop_table_covers_all_20_slots() {
+        let expected: [(&str, u32); 20] = [
+            ("minecraft:nether_star", 1),
+            ("minecraft:small_dripleaf", 3),
+            ("minecraft:heart_of_the_sea", 1),
+            ("minecraft:prismarine_crystals", 3),
+            ("minecraft:diamond_block", 1),
+            ("minecraft:amethyst_shard", 3),
+            ("minecraft:pointed_dripstone", 3),
+            ("minecraft:golden_apple", 3),
+            ("minecraft:diamond", 3),
+            ("minecraft:gold_ingot", 3),
+            ("minecraft:emerald", 3),
+            ("minecraft:iron_ingot", 3),
+            ("minecraft:redstone_block", 3),
+            ("minecraft:lapis_lazuli", 3),
+            ("minecraft:candle", 3),
+            ("minecraft:honey_bottle", 3),
+            ("merrymaking:fruitcake", 3),
+            ("minecraft:nautilus_shell", 3),
+            ("minecraft:lightning_rod", 3),
+            ("minecraft:ender_eye", 3),
+        ];
+        for (slot, want) in expected.iter().enumerate() {
+            assert_eq!(present_drop(slot, 3), *want, "slot {slot}");
+        }
         assert_eq!(present_drop(0, 5), ("minecraft:nether_star", 1));
         assert_eq!(present_drop(2, 4), ("minecraft:heart_of_the_sea", 1));
         assert_eq!(present_drop(4, 3), ("minecraft:diamond_block", 1));
         assert_eq!(present_drop(8, 5), ("minecraft:diamond", 5));
+        assert_eq!(present_drop(10, 4), ("minecraft:emerald", 4));
         assert_eq!(present_drop(12, 0), ("minecraft:redstone_block", 1)); // clamped
         assert_eq!(present_drop(16, 9), ("merrymaking:fruitcake", 5)); // clamped
         assert_eq!(present_drop(19, 2), ("minecraft:ender_eye", 2));
+        assert_eq!(present_drop(20, 2), present_drop(0, 2)); // modulo wrap
 
         let mut rng = Rng::new(42);
-        for _ in 0..100 {
+        for _ in 0..200 {
             let (item, qty) = roll_present_drop(&mut rng);
             assert!(item.contains(':'));
-            assert!((1..=5).contains(&qty));
+            assert!((1..=4).contains(&qty));
+        }
+    }
+
+    #[test]
+    fn kinara_lights_extinguishes_and_rng_is_deterministic() {
+        let mut k = CandelabraState::kinara(0, 0, false);
+        assert_eq!(k.light_level(), 0);
+        for _ in 0..7 {
+            k = k.add_candle().unwrap();
+        }
+        assert!(k.add_candle().is_none());
+        for i in 1..=7 {
+            k = k.light_next().unwrap();
+            assert_eq!(k.lit_candles, i);
+            assert!(k.lit);
+            assert!(k.light_level() >= 4 && k.light_level() <= 15);
+        }
+        assert_eq!(k.light_level(), 15);
+        assert!(k.light_next().is_none());
+        k = k.extinguish().unwrap();
+        assert_eq!(k.light_level(), 0);
+        assert!(k.extinguish().is_none());
+
+        let mut a = Rng::new(0x1225);
+        let mut b = Rng::new(0x1225);
+        for _ in 0..32 {
+            assert_eq!(a.next_u64(), b.next_u64());
+        }
+    }
+
+    #[test]
+    fn all_roof_pairs_and_holiday_mobs_valid() {
+        assert_eq!(ROOF_TO_SNOWY_STAIRS.len(), 14);
+        for (roof, snowy) in ROOF_TO_SNOWY_STAIRS {
+            assert!(roof.starts_with("merrymaking:roof_"));
+            assert!(snowy.starts_with("merrymaking:snowy_"));
+            assert_eq!(snowy_stair_for_roof(roof), Some(*snowy));
+        }
+        assert_eq!(HOLIDAY_ARMOR_MOBS.len(), 7);
+        for mob in HOLIDAY_ARMOR_MOBS {
+            assert!(is_holiday_armor_mob(mob));
+        }
+        let cfg = Config { mob_drop_christmas_armor: false, ..Config::default() };
+        let mut rng = Rng::new(99);
+        for _ in 0..100 {
+            let plan = plan_mob_armor("minecraft:skeleton", &cfg, &mut rng);
+            assert_eq!(plan.head_drop_chance, 0.0);
+            assert_eq!(plan.chest_drop_chance, 0.0);
         }
     }
 

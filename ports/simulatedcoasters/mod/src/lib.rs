@@ -1,15 +1,15 @@
 //! Horizon port of Create: Coasters Simulated (`simulatedcoasters`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types, unit-tested in `tests/logic/`).
-//! Horizon host glue (`Hooks`, `BlockEntityPart`, `BlockPart`, commands, projectile pops, ticks)
-//! lives here.
+//! Horizon host glue (`Hooks`, `BlockEntityPart`, `BlockPart`, commands, projectile pops, ticks,
+//! creative tab registration, break cleanup) lives here.
 //!
 //! Honest Horizon 0342a42 API boundaries:
 //! - Sable sub-level rigid-body physics, Flywheel instanced shaders, Create kinetic shaft networks,
 //!   and Mixin bytecode patches are absent in Horizon 0342a42.
-//! - Track Bezier math, chain lift kinematics, cart train-linking (max 2, loop-free), rivet
-//!   rotation stepping (0..75 deg in 15 deg steps), and red balloon projectile + 3-tick cascade
-//!   popping are ported cleanly in Rust.
+//! - Track Bezier math, anchor linking/dyeing/disconnecting, chain lift kinematics, cart
+//!   train-linking (max 2, loop-free), rivet rotation stepping (0..75 deg in 15 deg steps), and
+//!   per-dimension red balloon projectile + 3-tick cascade popping are ported cleanly in Rust.
 
 pub mod rules;
 mod game;
@@ -19,11 +19,27 @@ use std::sync::{Arc, Mutex};
 
 const COMMANDS: &[&str] = &[
     "simulatedcoasters status",
+    "simulatedcoasters clear",
     "simulatedcoasters bezier <x1:integer> <y1:integer> <z1:integer> <x2:integer> <y2:integer> <z2:integer>",
+    "simulatedcoasters anchor link <x1:integer> <y1:integer> <z1:integer> <x2:integer> <y2:integer> <z2:integer>",
+    "simulatedcoasters anchor unlink <x:integer> <y:integer> <z:integer>",
+    "simulatedcoasters anchor dye <x:integer> <y:integer> <z:integer> <dye:word>",
+    "simulatedcoasters cart link <x1:integer> <y1:integer> <z1:integer> <x2:integer> <y2:integer> <z2:integer>",
+    "simulatedcoasters cart unlink <x:integer> <y:integer> <z:integer>",
     "simulatedcoasters chainlift <rpm:integer>",
+    "simulatedcoasters chainlift step <speed_bps:integer> <rpm:integer>",
     "simulatedcoasters rivet cycle <deg:integer>",
+    "simulatedcoasters rivet get <x:integer> <y:integer> <z:integer>",
     "simulatedcoasters balloon hover <clearance:integer>",
     "simulatedcoasters balloon pop <x:integer> <y:integer> <z:integer>",
+];
+
+const CREATIVE_ITEMS: &[&str] = &[
+    rules::ITEM_ANCHORPOINT,
+    rules::ITEM_CART,
+    rules::ITEM_TRACK,
+    rules::ITEM_RED_BALLOON,
+    rules::ITEM_RIVET,
 ];
 
 #[derive(Default)]
@@ -36,17 +52,56 @@ pub struct Simulatedcoasters {
     state: Arc<State>,
 }
 
-fn drain_due_balloons(state: &State, phase: ServerTickPhase) -> Vec<rules::BlockPos> {
+fn drain_due_balloons(state: &State, phase: ServerTickPhase) -> Vec<(String, rules::BlockPos)> {
     if !matches!(phase, ServerTickPhase::ServerTickEnd { .. }) {
         return Vec::new();
     }
-    state.net.lock().unwrap().balloon_cascade.tick()
+    state.net.lock().unwrap().dim_balloon_cascade.tick()
+}
+
+fn sync_anchor_connected_prop(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: rules::BlockPos,
+    connected: bool,
+) {
+    if game::block_name_at(host, level, pos).as_deref() == Some(rules::BLOCK_ANCHORPOINT) {
+        let _ = game::set_block_prop(
+            host,
+            level,
+            pos,
+            "track_connected",
+            if connected { "true" } else { "false" },
+        );
+    }
+}
+
+fn disconnect_anchor_and_sync(
+    state: &State,
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: rules::BlockPos,
+) -> usize {
+    let mut net = state.net.lock().unwrap();
+    let peers = net.disconnect_anchor(pos);
+    let still_connected = net.is_anchor_connected(pos);
+    let peer_states: Vec<(rules::BlockPos, bool)> = peers
+        .into_iter()
+        .map(|p| (p, net.is_anchor_connected(p)))
+        .collect();
+    drop(net);
+    sync_anchor_connected_prop(host, level, pos, still_connected);
+    for (p, conn) in &peer_states {
+        sync_anchor_connected_prop(host, level, *p, *conn);
+    }
+    peer_states.len()
 }
 
 fn pop_balloon_at(
     state: &State,
     host: &mut dyn ServerHost,
     level: LevelRef,
+    dim_id: &str,
     pos: [i32; 3],
 ) -> bool {
     if game::block_name_at(host, level, pos).as_deref() != Some(rules::BLOCK_RED_BALLOON) {
@@ -56,7 +111,7 @@ fn pop_balloon_at(
     game::play_sound_at(host, level, pos, rules::SOUND_BALLOON_POP, 1.0, 1.0);
 
     // Discover neighboring red_balloon blocks within TETHER_RADIUS_BLOCKS (4.0)
-    // and schedule them in the 3-tick cascade queue.
+    // and schedule them in the per-dimension 3-tick cascade queue.
     let r = rules::TETHER_RADIUS_BLOCKS.ceil() as i32;
     let mut nearby = Vec::new();
     for dx in -r..=r {
@@ -81,14 +136,23 @@ fn pop_balloon_at(
     net.balloon_positions.remove(&pos);
     for p in nearby {
         net.balloon_positions.insert(p);
-        net.balloon_cascade.schedule(p);
+        net.dim_balloon_cascade.schedule(dim_id, p);
     }
     true
 }
 
-fn run_command(
+fn normalize_dye_id(raw: &str) -> String {
+    if raw.contains(':') {
+        raw.to_string()
+    } else {
+        format!("minecraft:{raw}")
+    }
+}
+
+fn run_command_with_dim(
     state: &State,
     host: &mut dyn ServerHost,
+    dim_id: Option<&str>,
     command: &CommandInvocation,
 ) -> Option<String> {
     if command.literals.first().map(String::as_str) != Some(rules::MOD_ID) {
@@ -100,9 +164,16 @@ fn run_command(
             _ => None,
         }
     };
+    let str_arg = |idx: usize| -> Option<&str> {
+        match &command.arguments.get(idx)?.value {
+            CommandArgumentValue::String(s) => Some(s.as_str()),
+            _ => None,
+        }
+    };
     let sub = command.literals.get(1).map(String::as_str).unwrap_or("");
-    match sub {
-        "status" => {
+    let sub2 = command.literals.get(2).map(String::as_str).unwrap_or("");
+    match (sub, sub2) {
+        ("status", "") => {
             let net = state.net.lock().unwrap();
             Some(format!(
                 "simulatedcoasters: anchors_linked={} dyed_links={} train_links={} rivets={} balloons_pending={} max_span={} max_chain_lift={}m",
@@ -110,12 +181,16 @@ fn run_command(
                 net.anchor_edge_dyes.len(),
                 net.train_links.total_edges(),
                 net.rivet_angles.len(),
-                net.balloon_cascade.pending_count(),
+                net.dim_balloon_cascade.pending_count() + net.balloon_cascade.pending_count(),
                 rules::DEFAULT_MAX_TRACK_CONNECTION_SPAN_BLOCKS,
                 rules::DEFAULT_MAX_CHAIN_LIFT_SPAN_BLOCKS,
             ))
         }
-        "bezier" => {
+        ("clear", "") => {
+            state.net.lock().unwrap().clear_all();
+            Some("simulatedcoasters: cleared all links, dyes, rivets, and pending balloons".into())
+        }
+        ("bezier", "") => {
             let a = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
             let b = [int_arg(3)?, int_arg(4)?, int_arg(5)?];
             let straight = rules::Vec3::from_block_center(a)
@@ -131,7 +206,66 @@ fn run_command(
                 rules::DEFAULT_MAX_TRACK_CONNECTION_SPAN_BLOCKS
             ))
         }
-        "chainlift" => {
+        ("anchor", "link") => {
+            let a = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
+            let b = [int_arg(3)?, int_arg(4)?, int_arg(5)?];
+            let result = state.net.lock().unwrap().connect_anchors(a, b);
+            match result {
+                Ok(len) => {
+                    if let Some(id) = dim_id
+                        && let Some(level) = host.level(id)
+                    {
+                        sync_anchor_connected_prop(host, level, a, true);
+                        sync_anchor_connected_prop(host, level, b, true);
+                    }
+                    Some(format!("anchor link ok=true arc_len={len:.2}"))
+                }
+                Err(err) => Some(format!("anchor link ok=false err={err:?}")),
+            }
+        }
+        ("anchor", "unlink") => {
+            let pos = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
+            let removed = if let Some(id) = dim_id
+                && let Some(level) = host.level(id)
+            {
+                disconnect_anchor_and_sync(state, host, level, pos)
+            } else {
+                state.net.lock().unwrap().disconnect_anchor(pos).len()
+            };
+            Some(format!("anchor unlink pos={pos:?} removed={removed}"))
+        }
+        ("anchor", "dye") => {
+            let pos = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
+            let dye_id = normalize_dye_id(str_arg(3)?);
+            let Some(rgb) = rules::dye_rgb_for_item(&dye_id) else {
+                return Some(format!("anchor dye ok=false unknown_dye={dye_id}"));
+            };
+            let count = state.net.lock().unwrap().dye_anchor_edges(pos, rgb);
+            let muted = rules::mute_curve_diffuse_rgb(rgb);
+            Some(format!(
+                "anchor dye ok={} updated={count} color=#{muted:06x}",
+                count > 0
+            ))
+        }
+        ("cart", "link") => {
+            let a = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
+            let b = [int_arg(3)?, int_arg(4)?, int_arg(5)?];
+            let (result, total) = {
+                let mut net = state.net.lock().unwrap();
+                let res = net.train_links.link(a, b);
+                (res, net.train_links.total_edges())
+            };
+            match result {
+                Ok(()) => Some(format!("cart link ok=true total_links={total}")),
+                Err(err) => Some(format!("cart link ok=false err={err:?}")),
+            }
+        }
+        ("cart", "unlink") => {
+            let pos = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
+            let removed = state.net.lock().unwrap().unlink_cart(pos);
+            Some(format!("cart unlink pos={pos:?} removed={removed}"))
+        }
+        ("chainlift", "") => {
             let rpm = int_arg(0)? as f32;
             let bps = rules::chain_speed_bps(rpm);
             let accel = rules::chain_drive_accel(0.0, bps);
@@ -141,12 +275,26 @@ fn run_command(
                 rules::DEFAULT_MAX_CHAIN_LIFT_SPAN_BLOCKS
             ))
         }
-        "rivet" if command.literals.get(2).map(String::as_str) == Some("cycle") => {
+        ("chainlift", "step") => {
+            let current = int_arg(0)? as f64;
+            let rpm = int_arg(1)? as f32;
+            let next = rules::step_chain_lift_speed(current, rpm, 0.05);
+            let target = rules::chain_speed_bps(rpm);
+            Some(format!(
+                "chainlift step from={current:.2} to={next:.2} target={target:.2}bps dt=0.05s"
+            ))
+        }
+        ("rivet", "cycle") => {
             let deg = int_arg(0)?;
             let next = rules::cycle_rivet_y_rotation(deg);
             Some(format!("rivet deg={deg} next={next}"))
         }
-        "balloon" if command.literals.get(2).map(String::as_str) == Some("hover") => {
+        ("rivet", "get") => {
+            let pos = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
+            let deg = state.net.lock().unwrap().rivet_angle(pos);
+            Some(format!("rivet pos={pos:?} deg={deg}"))
+        }
+        ("balloon", "hover") => {
             let clearance = int_arg(0)? as f64;
             let factor = rules::balloon_ground_hover_factor(clearance);
             Some(format!(
@@ -154,15 +302,30 @@ fn run_command(
                 rules::TETHER_RADIUS_BLOCKS
             ))
         }
-        "balloon" if command.literals.get(2).map(String::as_str) == Some("pop") => {
+        ("balloon", "pop") => {
             let pos = [int_arg(0)?, int_arg(1)?, int_arg(2)?];
-            let dim_id = command.dimension.id(host);
-            let level = dim_id.as_deref().and_then(|id| host.level(id));
-            let popped = level.is_some_and(|lvl| pop_balloon_at(state, host, lvl, pos));
+            let popped = match dim_id {
+                Some(id) => host
+                    .level(id)
+                    .is_some_and(|lvl| pop_balloon_at(state, host, lvl, id, pos)),
+                None => false,
+            };
             Some(format!("balloon pop pos={pos:?} popped={popped}"))
         }
         _ => None,
     }
+}
+
+fn run_command(
+    state: &State,
+    host: &mut dyn ServerHost,
+    command: &CommandInvocation,
+) -> Option<String> {
+    if command.literals.first().map(String::as_str) != Some(rules::MOD_ID) {
+        return None;
+    }
+    let dim_id = command.dimension.id(host);
+    run_command_with_dim(state, host, dim_id.as_deref(), command)
 }
 
 /// Block entity part for `simulatedcoasters:coaster_anchorpoint`.
@@ -220,8 +383,8 @@ impl BlockPart for AnchorpointPart {
             match net.connect_anchors(first, click.pos) {
                 Ok(len) => {
                     drop(net);
-                    let _ = game::set_block_prop(host, level, first, "track_connected", "true");
-                    let _ = game::set_block_prop(host, level, click.pos, "track_connected", "true");
+                    sync_anchor_connected_prop(host, level, first, true);
+                    sync_anchor_connected_prop(host, level, click.pos, true);
                     game::tell(
                         host,
                         click.player,
@@ -286,36 +449,28 @@ impl BlockPart for AnchorpointPart {
             return None;
         }
         if item_id == "minecraft:shears" {
-            let mut net = self.0.net.lock().unwrap();
-            let peers = net.disconnect_anchor(click.pos);
-            let still_connected = net.is_anchor_connected(click.pos);
-            let peer_states: Vec<([i32; 3], bool)> = peers
-                .into_iter()
-                .map(|p| (p, net.is_anchor_connected(p)))
-                .collect();
-            drop(net);
-            let _ = game::set_block_prop(
-                host,
-                level,
-                click.pos,
-                "track_connected",
-                if still_connected { "true" } else { "false" },
-            );
-            for (p, conn) in &peer_states {
-                let _ = game::set_block_prop(
-                    host,
-                    level,
-                    *p,
-                    "track_connected",
-                    if *conn { "true" } else { "false" },
-                );
-            }
+            let removed = disconnect_anchor_and_sync(&self.0, host, level, click.pos);
             game::tell(
                 host,
                 click.player,
-                format!("Disconnected {} track link(s).", peer_states.len()),
+                format!("Disconnected {removed} track link(s)."),
             );
             return Some(InteractionResult::Success);
+        }
+        None
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        if let Some(player) = host.player(event.player)
+            && let Some(level) = player.level(host)
+        {
+            disconnect_anchor_and_sync(&self.0, host, level, event.pos);
+        } else {
+            self.0.net.lock().unwrap().disconnect_anchor(event.pos);
         }
         None
     }
@@ -342,6 +497,15 @@ impl BlockPart for RivetPart {
         game::tell(host, click.player, format!("Rivet rotated to {deg} deg"));
         Some(InteractionResult::Success)
     }
+
+    fn on_destroyed_by_player(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        self.0.net.lock().unwrap().remove_rivet(event.pos);
+        None
+    }
 }
 
 #[mod_api::horizon_part]
@@ -360,10 +524,20 @@ impl BlockPart for BalloonPart {
         let click = event.click;
         let player = host.player(click.player)?;
         let level = player.level(host)?;
-        if pop_balloon_at(&self.0, host, level, click.pos) {
+        let dim_id = host.dimension();
+        if pop_balloon_at(&self.0, host, level, dim_id, click.pos) {
             game::tell(host, click.player, "Pop! Nearby balloons will cascade.");
             return Some(InteractionResult::Success);
         }
+        None
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        self.0.net.lock().unwrap().balloon_positions.remove(&event.pos);
         None
     }
 }
@@ -406,10 +580,7 @@ impl BlockPart for CoasterCartPart {
     ) -> Option<InteractionResult> {
         let click = event.click;
         let item_id = click.stack?.item().id(host);
-        if matches!(
-            item_id.as_str(),
-            "minecraft:iron_chain" | "minecraft:iron_chain" | "minecraft:lead"
-        ) {
+        if matches!(item_id.as_str(), "minecraft:iron_chain" | "minecraft:lead") {
             let mut net = self.0.net.lock().unwrap();
             let Some(first) = net.selected_cart.remove(&click.player) else {
                 net.selected_cart.insert(click.player, click.pos);
@@ -434,7 +605,7 @@ impl BlockPart for CoasterCartPart {
             return Some(InteractionResult::Success);
         }
         if item_id == "minecraft:shears" {
-            let removed = self.0.net.lock().unwrap().train_links.unlink_all(click.pos);
+            let removed = self.0.net.lock().unwrap().unlink_cart(click.pos);
             game::tell(
                 host,
                 click.player,
@@ -442,6 +613,15 @@ impl BlockPart for CoasterCartPart {
             );
             return Some(InteractionResult::Success);
         }
+        None
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        self.0.net.lock().unwrap().unlink_cart(event.pos);
         None
     }
 }
@@ -474,6 +654,24 @@ impl Hooks for Simulatedcoasters {
         let _ = r.block_part(cart_block, CoasterCartPart(s.clone()));
     }
 
+    fn build_creative_mode_tab_contents(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut BuildCreativeModeTabContentsEvent<'_>,
+    ) {
+        if event.tab != "minecraft:functional_blocks" {
+            return;
+        }
+        for id in CREATIVE_ITEMS {
+            if let Some((ns, path)) = id.split_once(':')
+                && let Ok(ident) = Identifier::from_parts(ns, path)
+                && let Some(key) = host.item_key(&ident)
+            {
+                event.items.push(ItemStack::of(key));
+            }
+        }
+    }
+
     fn hears_projectile_impacts(
         &self,
         _host: &dyn Host,
@@ -490,20 +688,15 @@ impl Hooks for Simulatedcoasters {
         let Some(level) = host.level(event.dimension) else {
             return Flow::Continue;
         };
-        if pop_balloon_at(&self.state, host, level, event.block) {
-            return Flow::Continue;
-        }
+        let _ = pop_balloon_at(&self.state, host, level, event.dimension, event.block);
         Flow::Continue
     }
 
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
         let due = drain_due_balloons(&self.state, event.phase);
-        if due.is_empty() {
-            return;
-        }
-        if let Some(level) = host.level(host.dimension()) {
-            for pos in due {
-                pop_balloon_at(&self.state, host, level, pos);
+        for (dim_id, pos) in due {
+            if let Some(level) = host.level(&dim_id) {
+                pop_balloon_at(&self.state, host, level, &dim_id, pos);
             }
         }
     }
@@ -584,10 +777,12 @@ mod tests {
             assert_eq!(net.cycle_rivet([5, 64, 5]), 15);
         }
         let mut host = FakeHost::new();
+        let dim = Some("minecraft:overworld");
 
-        let status = run_command(
+        let status = run_command_with_dim(
             &state,
             &mut host,
+            dim,
             &CommandInvocation::new(
                 vec!["simulatedcoasters".into(), "status".into()],
                 vec![],
@@ -604,9 +799,10 @@ mod tests {
         assert!(status.contains("max_chain_lift=64"));
 
         let arg = |n: &str, v: i32| CommandArgument::new(n.into(), CommandArgumentValue::Integer(v));
-        let bezier = run_command(
+        let bezier = run_command_with_dim(
             &state,
             &mut host,
+            dim,
             &CommandInvocation::new(
                 vec!["simulatedcoasters".into(), "bezier".into()],
                 vec![
@@ -624,9 +820,10 @@ mod tests {
         .unwrap();
         assert!(bezier.contains("valid=true"));
 
-        let bezier_far = run_command(
+        let bezier_far = run_command_with_dim(
             &state,
             &mut host,
+            dim,
             &CommandInvocation::new(
                 vec!["simulatedcoasters".into(), "bezier".into()],
                 vec![
@@ -644,9 +841,10 @@ mod tests {
         .unwrap();
         assert!(bezier_far.contains("valid=false"));
 
-        let lift = run_command(
+        let lift = run_command_with_dim(
             &state,
             &mut host,
+            dim,
             &CommandInvocation::new(
                 vec!["simulatedcoasters".into(), "chainlift".into()],
                 vec![arg("rpm", 256)],
@@ -658,9 +856,24 @@ mod tests {
         assert!(lift.contains("speed=16.00bps"));
         assert!(lift.contains("accel=32.0bps2"));
 
-        let rivet = run_command(
+        let step = run_command_with_dim(
             &state,
             &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "chainlift".into(), "step".into()],
+                vec![arg("speed_bps", 0), arg("rpm", 256)],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(step.contains("to=1.60"));
+
+        let rivet = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
             &CommandInvocation::new(
                 vec![
                     "simulatedcoasters".into(),
@@ -675,9 +888,24 @@ mod tests {
         .unwrap();
         assert!(rivet.contains("next=0"));
 
-        let hover = run_command(
+        let rivet_get = run_command_with_dim(
             &state,
             &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "rivet".into(), "get".into()],
+                vec![arg("x", 5), arg("y", 64), arg("z", 5)],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(rivet_get.contains("deg=15"));
+
+        let hover = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
             &CommandInvocation::new(
                 vec![
                     "simulatedcoasters".into(),
@@ -692,9 +920,10 @@ mod tests {
         .unwrap();
         assert!(hover.contains("hover_factor=1.000"));
 
-        let hover_high = run_command(
+        let hover_high = run_command_with_dim(
             &state,
             &mut host,
+            dim,
             &CommandInvocation::new(
                 vec![
                     "simulatedcoasters".into(),
@@ -710,9 +939,10 @@ mod tests {
         assert!(hover_high.contains("hover_factor=0.000"));
 
         // Unknown subcommand returns None (Flow::Continue)
-        let unknown = run_command(
+        let unknown = run_command_with_dim(
             &state,
             &mut host,
+            dim,
             &CommandInvocation::new(
                 vec!["simulatedcoasters".into(), "nope".into()],
                 vec![],
@@ -724,12 +954,192 @@ mod tests {
     }
 
     #[test]
-    fn server_tick_end_drains_balloon_cascade_safely() {
+    fn run_command_anchor_cart_dye_and_clear() {
+        let state = State::default();
+        let mut host = FakeHost::new();
+        let dim = Some("minecraft:overworld");
+        let arg = |n: &str, v: i32| CommandArgument::new(n.into(), CommandArgumentValue::Integer(v));
+        let sarg = |n: &str, v: &str| {
+            CommandArgument::new(n.into(), CommandArgumentValue::String(v.into()))
+        };
+
+        let link_ok = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "anchor".into(), "link".into()],
+                vec![
+                    arg("x1", 0),
+                    arg("y1", 100),
+                    arg("z1", 0),
+                    arg("x2", 12),
+                    arg("y2", 100),
+                    arg("z2", 0),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(link_ok.contains("ok=true"));
+
+        let link_far = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "anchor".into(), "link".into()],
+                vec![
+                    arg("x1", 0),
+                    arg("y1", 100),
+                    arg("z1", 0),
+                    arg("x2", 60),
+                    arg("y2", 100),
+                    arg("z2", 0),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(link_far.contains("OutOfRange"));
+
+        let dye_ok = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "anchor".into(), "dye".into()],
+                vec![
+                    arg("x", 0),
+                    arg("y", 100),
+                    arg("z", 0),
+                    sarg("dye", "red_dye"),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(dye_ok.contains("ok=true"));
+        assert!(dye_ok.contains("updated=1"));
+
+        let dye_bad = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "anchor".into(), "dye".into()],
+                vec![
+                    arg("x", 0),
+                    arg("y", 100),
+                    arg("z", 0),
+                    sarg("dye", "cobblestone"),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(dye_bad.contains("unknown_dye"));
+
+        let clink = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "cart".into(), "link".into()],
+                vec![
+                    arg("x1", 0),
+                    arg("y1", 100),
+                    arg("z1", 2),
+                    arg("x2", 3),
+                    arg("y2", 100),
+                    arg("z2", 2),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(clink.contains("ok=true"));
+        assert!(clink.contains("total_links=1"));
+
+        let cloop = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "cart".into(), "link".into()],
+                vec![
+                    arg("x1", 0),
+                    arg("y1", 100),
+                    arg("z1", 2),
+                    arg("x2", 3),
+                    arg("y2", 100),
+                    arg("z2", 2),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(cloop.contains("AlreadyLinked"));
+
+        let cunlink = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "cart".into(), "unlink".into()],
+                vec![arg("x", 0), arg("y", 100), arg("z", 2)],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(cunlink.contains("removed=1"));
+
+        let aunlink = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "anchor".into(), "unlink".into()],
+                vec![arg("x", 0), arg("y", 100), arg("z", 0)],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(aunlink.contains("removed=1"));
+
+        let cleared = run_command_with_dim(
+            &state,
+            &mut host,
+            dim,
+            &CommandInvocation::new(
+                vec!["simulatedcoasters".into(), "clear".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            ),
+        )
+        .unwrap();
+        assert!(cleared.contains("cleared"));
+    }
+
+    #[test]
+    fn server_tick_end_drains_dimension_balloon_cascade_safely() {
         let state = State::default();
         {
             let mut net = state.net.lock().unwrap();
-            net.balloon_cascade.schedule([1, 64, 1]);
-            assert_eq!(net.balloon_cascade.pending_count(), 1);
+            net.dim_balloon_cascade
+                .schedule("minecraft:overworld", [1, 64, 1]);
+            net.dim_balloon_cascade
+                .schedule("minecraft:the_nether", [2, 70, 2]);
+            assert_eq!(net.dim_balloon_cascade.pending_count(), 2);
         }
         assert!(drain_due_balloons(
             &state,
@@ -739,8 +1149,13 @@ mod tests {
         )
         .is_empty());
         assert_eq!(
-            state.net.lock().unwrap().balloon_cascade.pending_count(),
-            1
+            state
+                .net
+                .lock()
+                .unwrap()
+                .dim_balloon_cascade
+                .pending_count(),
+            2
         );
 
         let end = ServerTickPhase::ServerTickEnd {
@@ -748,15 +1163,27 @@ mod tests {
         };
         assert!(drain_due_balloons(&state, end).is_empty());
         assert!(drain_due_balloons(&state, end).is_empty());
-        assert_eq!(drain_due_balloons(&state, end), vec![[1, 64, 1]]);
+        let popped = drain_due_balloons(&state, end);
         assert_eq!(
-            state.net.lock().unwrap().balloon_cascade.pending_count(),
+            popped,
+            vec![
+                ("minecraft:overworld".to_string(), [1, 64, 1]),
+                ("minecraft:the_nether".to_string(), [2, 70, 2]),
+            ]
+        );
+        assert_eq!(
+            state
+                .net
+                .lock()
+                .unwrap()
+                .dim_balloon_cascade
+                .pending_count(),
             0
         );
     }
 
     #[test]
-    fn anchor_and_cart_parts_enforce_domain_rules() {
+    fn anchor_and_cart_parts_enforce_domain_rules_and_cleanup_selections() {
         let state = State::default();
         let mut net = state.net.lock().unwrap();
         let a = [0, 64, 0];
@@ -769,8 +1196,10 @@ mod tests {
             net.connect_anchors(a, d),
             Err(rules::AnchorLinkError::ExceedsMaxConnections)
         );
+        net.selected_anchor.insert(42, a);
         assert_eq!(net.disconnect_anchor(a).len(), 2);
         assert!(!net.is_anchor_connected(a));
+        assert!(net.selected_anchor.is_empty());
 
         assert!(net.train_links.link(a, b).is_ok());
         assert!(net.train_links.link(b, c).is_ok());
@@ -782,6 +1211,8 @@ mod tests {
             net.train_links.link(b, d),
             Err(rules::LinkError::ExceedsMaxLinks)
         );
-        assert_eq!(net.train_links.unlink_all(b), 2);
+        net.selected_cart.insert(99, b);
+        assert_eq!(net.unlink_cart(b), 2);
+        assert!(net.selected_cart.is_empty());
     }
 }

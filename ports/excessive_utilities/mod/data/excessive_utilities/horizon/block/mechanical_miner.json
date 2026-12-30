@@ -5,5 +5,21 @@
     "explosion_resistance": 6.0,
     "sounds": "minecraft:iron_block"
   },
-  "item": true
+  "item": true,
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "down",
+        "up",
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north"
+  }
 }

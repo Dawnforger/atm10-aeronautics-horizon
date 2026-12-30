@@ -99,8 +99,33 @@ pub const SLIME_BUCKET_CHECK_INTERVAL: u64 = 21;
 /// Exact slime chunk salt from `WorldgenRandom.seedSlimeChunk`.
 pub const SLIME_CHUNK_SALT: i64 = 987_234_911;
 
-/// Entity type IDs treated as traders by No Soliciting.
-pub const DEFAULT_TRADER_TYPES: [&str; 1] = ["minecraft:wandering_trader"];
+/// Entity type IDs treated as traders by No Soliciting (matches upstream `traders.json`).
+pub const DEFAULT_TRADER_TYPES: [&str; 2] = [
+    "minecraft:wandering_trader",
+    "minecraft:trader_llama",
+];
+
+/// Default equipment IDs excluded from mob despawn drops unless enchanted (upstream tag).
+pub const DEFAULT_EQUIPMENT_DESPAWN_BLACKLIST: [&str; 18] = [
+    "minecraft:leather_helmet",
+    "minecraft:leather_chestplate",
+    "minecraft:leather_leggings",
+    "minecraft:leather_boots",
+    "minecraft:stone_sword",
+    "minecraft:fishing_rod",
+    "minecraft:iron_sword",
+    "minecraft:iron_shovel",
+    "minecraft:iron_axe",
+    "minecraft:golden_helmet",
+    "minecraft:golden_chestplate",
+    "minecraft:golden_leggings",
+    "minecraft:golden_boots",
+    "minecraft:golden_axe",
+    "minecraft:golden_sword",
+    "minecraft:crossbow",
+    "minecraft:shield",
+    "minecraft:bow",
+];
 
 /// Entity type IDs treated as raiders by No Raider Block.
 pub const DEFAULT_RAIDER_TYPES: [&str; 5] = [
@@ -797,6 +822,51 @@ pub fn is_trader_entity(kind: &str) -> bool {
 /// Check whether an entity type matches the default raider list.
 pub fn is_raider_entity(kind: &str) -> bool {
     DEFAULT_RAIDER_TYPES.contains(&kind)
+}
+
+/// Check whether an item converts a nitwit villager back to unemployed (`#utilitarian:nitwit_convert`).
+pub fn is_nitwit_convert_item(item_id: &str) -> bool {
+    item_id == "minecraft:bookshelf"
+}
+
+/// Check whether an equipment item is in the upstream default despawn blacklist.
+pub fn is_equipment_despawn_blacklisted(item_id: &str) -> bool {
+    DEFAULT_EQUIPMENT_DESPAWN_BLACKLIST.contains(&item_id)
+}
+
+/// Check whether a slime NBT `Size` value is capturable into a Slime Bucket (size 1 = smallest slime).
+/// In MC NBT, slime `Size` is stored as `0`-indexed on disk (`Size: 0` == `getSize() == 1`).
+pub fn is_slime_nbt_size_capturable(nbt_size: Option<i32>) -> bool {
+    match nbt_size {
+        Some(s) => s == 0,
+        None => false,
+    }
+}
+
+/// Returns `Some(new_slimed)` if a Slime Bucket's visual state component needs updating.
+pub fn slime_bucket_update_needed(current_slimed: bool, in_slime_chunk: bool) -> Option<bool> {
+    (current_slimed != in_slime_chunk).then_some(in_slime_chunk)
+}
+
+/// Target position when placing a block with the Trowel on `clicked_pos` face `face`.
+pub fn trowel_target_pos(clicked_pos: [i32; 3], face: [i32; 3]) -> [i32; 3] {
+    [
+        clicked_pos[0] + face[0],
+        clicked_pos[1] + face[1],
+        clicked_pos[2] + face[2],
+    ]
+}
+
+/// Simple deterministic hash mix used for Trowel weighted slot selection.
+pub fn trowel_roll(tick: u64, pos: [i32; 3], player: u128) -> u32 {
+    let mut h = tick.wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    h ^= (pos[0] as u64).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    h ^= (pos[1] as u64).wrapping_mul(0x94D0_49BB_1331_11EB);
+    h ^= (pos[2] as u64).wrapping_mul(0x517C_C1B7_2722_0A95);
+    h ^= (player as u64) ^ ((player >> 64) as u64);
+    h = (h ^ (h >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    h = (h ^ (h >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    ((h ^ (h >> 31)) & 0xFFFF_FFFF) as u32
 }
 
 /// Parsed `/utilitarian ...` subcommands.

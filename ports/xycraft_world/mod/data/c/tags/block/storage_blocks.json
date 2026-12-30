@@ -3,25 +3,10 @@
   "values": [
     "xycraft_world:aluminum_storage",
     "xycraft_world:raw_aluminum_block",
-    {
-      "id": "xycraft_world:xychorium_storage_blue",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:xychorium_storage_dark",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:xychorium_storage_green",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:xychorium_storage_light",
-      "required": false
-    },
-    {
-      "id": "xycraft_world:xychorium_storage_red",
-      "required": false
-    }
+    "xycraft_world:xychorium_storage_blue",
+    "xycraft_world:xychorium_storage_dark",
+    "xycraft_world:xychorium_storage_green",
+    "xycraft_world:xychorium_storage_light",
+    "xycraft_world:xychorium_storage_red"
   ]
 }

@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "#ftbultimine:excluded_tools/strict",
+      "required": false
+    }
+  ]
 }

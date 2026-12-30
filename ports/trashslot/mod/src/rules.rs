@@ -84,7 +84,7 @@ impl SlotRenderStyle {
         }
     }
 
-    /// Rendered tab height in GUI pixels.
+    /// Rendered tab height in GUI pixels (matches upstream `SlotRenderStyle`).
     pub const fn render_height(self) -> i32 {
         match self {
             Self::Lone => 28,
@@ -99,7 +99,7 @@ impl SlotRenderStyle {
             | Self::AttachLeftBottom
             | Self::AttachRightCenter
             | Self::AttachRightTop
-            | Self::AttachRightBottom => 32,
+            | Self::AttachRightBottom => 31,
         }
     }
 
@@ -111,9 +111,9 @@ impl SlotRenderStyle {
             Self::AttachTopRight => (4, 13),
             Self::AttachBottomCenter | Self::AttachBottomLeft => (8, -1),
             Self::AttachBottomRight => (4, -1),
-            Self::AttachLeftCenter | Self::AttachLeftTop => (13, 8),
+            Self::AttachLeftCenter | Self::AttachLeftTop => (13, 7),
             Self::AttachLeftBottom => (13, 4),
-            Self::AttachRightCenter | Self::AttachRightTop => (-1, 8),
+            Self::AttachRightCenter | Self::AttachRightTop => (-1, 7),
             Self::AttachRightBottom => (-1, 4),
         }
     }
@@ -127,20 +127,19 @@ impl SlotRenderStyle {
             Self::AttachBottomCenter | Self::AttachBottomLeft => (0, -4),
             Self::AttachBottomRight => (-4, -4),
             Self::AttachLeftCenter | Self::AttachLeftTop => (7, 0),
-            Self::AttachLeftBottom => (7, -4),
+            Self::AttachLeftBottom => (7, -3),
             Self::AttachRightCenter | Self::AttachRightTop => (-4, 0),
-            Self::AttachRightBottom => (-4, -4),
+            Self::AttachRightBottom => (-4, -3),
         }
     }
 
-    /// Optional extra Y nudge used on chest container screens.
+    /// Extra Y nudge used on chest container screens (matches `ChestContainerLayout$1`).
     pub const fn chest_slot_offset_y(self) -> i32 {
         match self {
-            Self::AttachLeftCenter
-            | Self::AttachLeftTop
+            Self::AttachBottomCenter
+            | Self::AttachBottomLeft
+            | Self::AttachBottomRight
             | Self::AttachLeftBottom
-            | Self::AttachRightCenter
-            | Self::AttachRightTop
             | Self::AttachRightBottom => -1,
             _ => 0,
         }
@@ -677,6 +676,27 @@ pub enum DeleteKeyDecision {
     DeleteAll,
 }
 
+/// Check whether the server's carried item matches the client's expected item for a click.
+/// Matches upstream `ItemStack.isSameItem(carried, message.itemStack)`, except that in
+/// creative mode Horizon cannot inspect `screen_menu()` so `expected == None` is treated as
+/// a wildcard cursor-clear request.
+pub fn expected_item_matches(
+    expected: Option<&str>,
+    actual_id: Option<&str>,
+    is_creative: bool,
+) -> bool {
+    if is_creative && expected.is_none() {
+        return true;
+    }
+    match (expected, actual_id) {
+        (None, None) => true,
+        (Some(exp), Some(act)) => {
+            normalize_item_id(exp).as_deref() == normalize_item_id(act).as_deref()
+        }
+        _ => false,
+    }
+}
+
 /// Gate Delete / Shift+Delete key presses matching TrashSlot's config & creative rules.
 pub fn plan_delete_key(
     delete_all: bool,
@@ -728,12 +748,23 @@ impl HintKind {
 
     pub fn message(self, toggle_key: &str, lock_key: &str) -> String {
         match self {
-            Self::ToggleOn => format!("Press {toggle_key} to show the Trash Slot"),
-            Self::ToggledOff => format!("Trash Slot hidden. Press {toggle_key} to show it"),
+            Self::ToggleOn => format!("Press {toggle_key} to enable the trash slot for this screen!"),
+            Self::ToggledOff => {
+                format!("You've toggled off the trash slot! Press {toggle_key} to re-enable it.")
+            }
             Self::DeletedWhileHidden => "Item trashed!".to_owned(),
             Self::DeletionDenied => "Item cannot be trashed!".to_owned(),
-            Self::Locked => format!("Trash Slot locked. Press {lock_key} to unlock"),
-            Self::Unlocked => format!("Trash Slot unlocked. Press {lock_key} to lock"),
+            Self::Locked => format!("Trash slot locked. Press {lock_key} to unlock it."),
+            Self::Unlocked => format!("Trash slot unlocked. Press {lock_key} to lock it."),
+        }
+    }
+
+    /// Display duration matching upstream `TrashSlotGuiHandler`.
+    pub const fn duration_ms(self) -> u64 {
+        match self {
+            Self::DeletedWhileHidden => 800,
+            Self::DeletionDenied => 1_000,
+            Self::ToggleOn | Self::ToggledOff | Self::Locked | Self::Unlocked => HINT_DURATION_MS,
         }
     }
 

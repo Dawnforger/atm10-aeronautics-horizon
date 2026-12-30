@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "top",
+  "pattern": [
+    "WSW"
+  ],
+  "key": {
+    "W": "minecraft:oak_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 2,
+    "id": "mcwroofs:oak_planks_top_roof"
+  }
+}

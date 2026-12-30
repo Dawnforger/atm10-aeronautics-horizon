@@ -799,6 +799,11 @@ pub struct CutterRecipe {
 
 pub const CUTTER_RECIPES: &[CutterRecipe] = &[
     CutterRecipe {
+        input: "ae2:quartz_block",
+        output: "ae2:printed_calculation_processor",
+        count: 4,
+    },
+    CutterRecipe {
         input: "extendedae:entro_block",
         output: "extendedae:concurrent_processor_print",
         count: 4,

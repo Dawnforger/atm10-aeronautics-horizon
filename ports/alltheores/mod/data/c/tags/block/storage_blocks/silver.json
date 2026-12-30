@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:silver_block",
-      "required": false
-    }
+    "alltheores:silver_block"
   ]
 }

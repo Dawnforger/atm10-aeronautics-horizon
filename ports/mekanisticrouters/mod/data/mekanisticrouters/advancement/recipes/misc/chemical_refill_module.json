@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_bm": {
+    "has_mk2": {
       "conditions": {
         "items": [
           {
-            "items": "modularrouters:blank_module"
+            "items": "mekanisticrouters:chemical_module_mk2"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mekanisticrouters:chemical_refill_module"
+        "recipes": "mekanisticrouters:chemical_refill_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_bm"
+      "has_mk2"
     ]
   ],
   "rewards": {

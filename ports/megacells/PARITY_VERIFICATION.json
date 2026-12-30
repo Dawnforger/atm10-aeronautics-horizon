@@ -1,0 +1,17 @@
+{
+  "port_id": "megacells",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No AE2 grid/cable network API on standalone Horizon: ME drives, cables, crafting CPU multiblock auto-forming, Cell Dock cable mounting, and Decompression Module pattern exposure cannot connect to an AE2 network yet.",
+    "81 of 209 upstream recipes use custom mod recipe serializers (ae2:storage_cell_disassembly: 65, ae2:crafting_unit_transform: 7, ae2:inscriber: 4, ae2:transform: 3, ars_nouveau:enchanting_apparatus: 1, industrialforegoing:dissolution_chamber: 1) and are skipped; 27 pure minecraft/megacells/c crafting recipes load unconditionally and 101 cross-mod crafting recipes are normalized to 26.4.1 schema in mod/src/optional_data.rs and gated via Hooks::data_pack_files on host.mods().",
+    "AE2 dynamic baked models (crafting/*_formed.json, ItemColor cell LED tints, cable multipart part models) are not supported without AE2; blocks use static unformed models and items use clean megacells:item/* and megacells:part/* textures registered in assets/minecraft/atlases/blocks.json.",
+    "Optional addon integrations (AppMek chemical storage & spent nuclear waste runtime, AppBot mana cells, ArsEng source cells, AppliedE MEGA Transmutation Interface EMC, AppSoul soul cells, Experience Obelisk experience cells) are registered as items/blocks with extracted assets and honest info interactions, but lack live foreign-mod storage backends.",
+    "No custom screen GUI yet for Portable Cell Workbench, Cell Dock, MEGA Interface, or MEGA Pattern Provider; Interface and Pattern Provider expose real 18-slot ModContainer hopper/pipe inventories, Pattern Provider cycles push direction on right-click (in-memory per session), and item/fluid/bulk cells provide real NBT-persisted storage via right-click/offhand and /megacells commands."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (LGPLv3.0, LICENSE+NOTICE bundled). Verified dist/megacells.hmod (225,492 B, 570 entries, SHA-256 2e935daa94c9005749719eca02df35d4431bb7f38231753c17b0b203d2452204, 15 declared blocks, 95 standalone items / 110 item forms, texture_audit 100% ok=True arr=0, STATIC_OK #215). Live wave_verify.py passed 41/41 steps in 7.48s with 0 log_errors: info/energy/tiers/blocks/compression (diamond_block, amethyst_block), give 4 cell types, 9 setblocks + 6 assert_block, and 4/4 loot give mine dropping exact items (mega_energy_cell, sky_steel_block, mega_crafting_accelerator, mega_interface). Visual check PASS 15/15 crisp blocks across megacells_blocks.png (12/12) and megacells_sky_blocks.png (3/3), 0 texture warnings."
+}

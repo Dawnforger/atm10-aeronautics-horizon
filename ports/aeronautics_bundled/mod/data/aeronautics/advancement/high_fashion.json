@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:aviators_goggles"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.high_fashion"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.high_fashion.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "aeronautics:aviators_goggles"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "aeronautics:root",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

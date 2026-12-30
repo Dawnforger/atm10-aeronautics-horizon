@@ -262,4 +262,112 @@ mod tests {
             None
         );
     }
+
+    #[test]
+    fn subaccount_and_machine_command_parsing() {
+        assert_eq!(
+            parse_command_action(&["numismatics", "bank", "subaccount", "add"], None, None, Some("shop")),
+            Some(CommandAction::SubAccountAdd { label: "shop".into() })
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "bank", "subaccount", "add"], None, None, Some("   ")),
+            None
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "bank", "subaccount", "list"], None, None, None),
+            Some(CommandAction::SubAccountList)
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "bank", "subaccount", "limit"], Some(0), None, Some("shop")),
+            Some(CommandAction::SubAccountLimit { label: "shop".into(), limit: 0 })
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "bank", "subaccount", "limit"], Some(-5), None, Some("shop")),
+            None
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "bank", "subaccount", "reset"], None, None, Some("shop")),
+            Some(CommandAction::SubAccountReset { label: "shop".into() })
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "depositor", "price"], Some(2), Some("cog"), None),
+            Some(CommandAction::DepositorPrice { amount: 2, coin: Coin::Cog })
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "depositor", "coin"], None, Some("crown"), None),
+            Some(CommandAction::DepositorCoin { coin: Coin::Crown })
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "depositor", "coin"], None, None, None),
+            None
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "vendor", "price"], Some(0), Some("spur"), None),
+            Some(CommandAction::VendorPrice { amount: 0, coin: Coin::Spur })
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "vendor", "mode"], None, None, None),
+            Some(CommandAction::VendorModeToggle)
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "salepoint", "price"], Some(5), Some("bevel"), None),
+            Some(CommandAction::SalepointPrice { amount: 5, coin: Coin::Bevel })
+        );
+        assert_eq!(
+            parse_command_action(&["numismatics", "salepoint", "target"], None, None, None),
+            Some(CommandAction::SalepointTarget)
+        );
+    }
+
+    #[test]
+    fn ledger_escaping_errors_and_banker_ids() {
+        let mut ledger = BankLedger::new();
+        let id_a = BankLedger::banker_id_for_pos("minecraft:overworld", [0, 100, 0]);
+        let id_b = BankLedger::banker_id_for_pos("minecraft:overworld", [0, 100, 1]);
+        let id_c = BankLedger::banker_id_for_pos("minecraft:the_nether", [0, 100, 0]);
+        assert_ne!(id_a, id_b);
+        assert_ne!(id_a, id_c);
+        assert_eq!(id_a >> 124, 0xB);
+
+        // Special characters in labels survive serialize/deserialize roundtrip
+        let sub_id = ledger.alloc_sub_id(7);
+        let acc = ledger.get_or_create_player(7);
+        acc.account_type = AccountType::BlazeBanker;
+        acc.label = Some("Rail %20 Booth - 1".into());
+        acc.add_sub_account(sub_id, "Ticket % Desk");
+        assert!(acc.find_sub_by_label("TICKET % DESK").is_some());
+
+        let raw = ledger.serialize();
+        let decoded = BankLedger::deserialize(&raw).expect("roundtrip special chars");
+        assert_eq!(decoded, ledger);
+
+        // Malformed lines are rejected cleanly
+        assert!(BankLedger::deserialize("bogus line").is_err());
+        assert!(BankLedger::deserialize("acc nothex player 0 0 - -").is_err());
+        assert!(BankLedger::deserialize("dep minecraft:overworld 0 1 2 0 0 1 invalid_coin - - - -").is_err());
+        assert!(BankLedger::deserialize("ven minecraft:overworld 0 1 2 0 bogus_mode 1 1 0 - - - -").is_err());
+
+        // VendorMode toggle symmetry
+        assert_eq!(VendorMode::Sell.toggle(), VendorMode::Buy);
+        assert_eq!(VendorMode::Buy.toggle(), VendorMode::Sell);
+    }
+
+    #[test]
+    fn coin_edge_cases_and_salepoint_bounds() {
+        assert_eq!(Coin::Sun.to_spurs(u64::MAX), u64::MAX); // saturating
+        assert_eq!(format_spurs(4096 + 8 + 1), "1 Sun, 1 Bevel, 1 Spur");
+        assert_eq!(format_spurs_in_coin(64, Coin::Cog), "1 Cog (64¤)");
+        assert_eq!(format_number(0), "0");
+        assert_eq!(format_number(999), "999");
+        assert_eq!(format_number(1000), "1,000");
+
+        let mut s = SalepointState::new(Some(1));
+        assert_eq!(s.analog_output(), 0);
+        s.pending_count = 7;
+        assert_eq!(s.analog_output(), 7);
+        s.pending_count = 15;
+        assert_eq!(s.analog_output(), 15);
+        s.pending_count = 999;
+        assert_eq!(s.analog_output(), 15);
+    }
 }

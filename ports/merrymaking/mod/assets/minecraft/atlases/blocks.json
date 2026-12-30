@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/stripped_pine_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/stripped_exposed_pine_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/stripped_weathered_pine_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/stripped_aged_pine_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/cobweb_string"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/cobweb_half"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/bat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/pumpkin_head"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "merrymaking:block/compat/skele_head"
+    }
+  ]
+}

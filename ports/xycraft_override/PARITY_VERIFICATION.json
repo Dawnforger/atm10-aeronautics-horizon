@@ -1,0 +1,18 @@
+{
+  "port_id": "xycraft_override",
+  "verdict": "APPROVED",
+  "parity_pct": 85,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Top-level optional resource packs (OverridesStone/Metal/Glass/Mekanism/AE2/OptionalMC) cannot be mounted via [[jar]] take and AddPackFindersEvent has no Horizon equivalent; Observer powered tint applies only to OverridesStone.",
+    "Animated procedural xycraft_core:fxsprite CloudFX and neoforge_data block_light=15 fullbright replaced by 5 clean-room static procedural 16x16 cloud_*.png backdrops (shade=false, inset 0.02..15.98) behind authentic cutout overlays.",
+    "Dynamic connected-texture stitching (xycraft_core:connected_textures) on smooth_smooth_stone and smooth_polished_tuff falls back to *_single textures.",
+    "Foreign namespace tag data/create/tags/block/passive_boiler_heaters.json omitted.",
+    "135 shaped recipes referencing unported xycraft_world:xychorium_gem_* are staged in optional_data/xycraft_world/recipe/shaped/ (opt-in --with-xycraft-world-recipes) so active mod/data/ loads with 0 invalid data file errors; 4 vanilla stonecutting recipes are active.",
+    "ClientHost::block_animate_tick lacks neighbor face-sturdiness queries for crying obsidian tear culling."
+  ],
+  "notes": "Verified SHA-512 of xycraft_override-0.7.53.jar, dist/xycraft_override.hmod (238,140 B, 568 entries, 0 shaped recipes, 4 active stonecutting recipes, 5 clean-room cloud_*.png, 0 ARR leaks), texture_audit 100% ok=True blk=132/132 itm=132/132 arr=0, 132/132 MC 26.4.1 loot tables, wave_verify.py 44/44 (7.43s, 0 log errors, 3/3 loot give mine + assert_inventory dropped 1 item each), and visual_block_check.py PASS (12/12 crisp CloudFX + cutout blocks, 0 texture warnings). Adjusted parity 88%->85% since 135 xycraft_world recipes are staged offline pending xycraft_world."
+}

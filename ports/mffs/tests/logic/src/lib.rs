@@ -270,6 +270,13 @@ mod tests {
         assert!(grid.check_permission("minecraft:overworld", [3, 0, 0], friend, FieldPermission::UseBlocks, false));
         assert!(!grid.check_permission("minecraft:overworld", [3, 0, 0], intruder, FieldPermission::UseBlocks, false));
         assert!(!grid.check_permission("minecraft:overworld", [3, 0, 0], friend, FieldPermission::PlaceBlocks, false));
+        assert!(grid.check_permission("minecraft:overworld", [3, 0, 0], owner, FieldPermission::BypassDefense, false));
+        assert!(!grid.check_permission("minecraft:overworld", [3, 0, 0], intruder, FieldPermission::BypassDefense, false));
+        assert!(!grid.check_permission("minecraft:overworld", [14, 0, 0], intruder, FieldPermission::BypassDefense, false));
+        assert!(grid.check_permission("minecraft:overworld", [3, 0, 0], intruder, FieldPermission::BypassDefense, true));
+        assert!(!grid.check_permission("minecraft:overworld", [3, 0, 0], intruder, FieldPermission::BypassConfiscation, false));
+        grid.config.allow_op_biometry_override = false;
+        assert!(!grid.check_permission("minecraft:overworld", [3, 0, 0], intruder, FieldPermission::BypassDefense, true));
     }
 
     #[test]

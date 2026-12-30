@@ -6,6 +6,18 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 99 0 12 99 4 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 12 103 4 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "ie status"
     },
     {
@@ -38,19 +50,132 @@
     },
     {
       "action": "command",
+      "cmd": "ie mineral setdepletion 100"
+    },
+    {
+      "action": "assert_message",
+      "contains": "depletion to 100"
+    },
+    {
+      "action": "command",
+      "cmd": "ie mineral get"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100/38400"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 1 immersiveengineering:capacitor_lv"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 1 immersiveengineering:connector_lv"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 1 immersiveengineering:conveyor_basic"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 1 immersiveengineering:cloche"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 1 immersiveengineering:fluid_pipe"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 1 immersiveengineering:electric_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 1 immersiveengineering:razor_wire"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 1 immersiveengineering:alloy_smelter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 1 immersiveengineering:coke_oven"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 1 immersiveengineering:craftingtable"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 1 immersiveengineering:ore_aluminum"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 1],
+      "contains": "immersiveengineering:capacitor_lv"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 1],
+      "contains": "immersiveengineering:conveyor_basic"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 1],
+      "contains": "immersiveengineering:fluid_pipe"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 1],
+      "contains": "immersiveengineering:razor_wire"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 1],
+      "contains": "immersiveengineering:craftingtable"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 1 100 1 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "immersiveengineering:capacitor_lv",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 11 100 1 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "immersiveengineering:raw_aluminum",
+      "min": 1
+    },
+    {
+      "action": "command",
       "cmd": "give @s immersiveengineering:hammer"
     },
     {
-      "action": "command",
-      "cmd": "setblock ~ ~ ~2 immersiveengineering:capacitor_lv"
+      "action": "assert_inventory",
+      "item": "immersiveengineering:hammer",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock ~2 ~ ~2 immersiveengineering:razor_wire"
+      "cmd": "give @s immersiveengineering:faraday_suit_head"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "immersiveengineering:faraday_suit_head",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*immersiveengineering",
-    "panicked at.*immersiveengineering"
+    "panicked at.*immersiveengineering",
+    "mod immersiveengineering: invalid data file",
+    "missing texture.*immersiveengineering",
+    "unknown loader.*immersiveengineering",
+    "unsupported loader.*immersiveengineering"
   ]
 }

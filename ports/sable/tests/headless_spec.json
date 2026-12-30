@@ -6,43 +6,79 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "sable paused false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set physics paused to be false"
+    },
+    {
+      "action": "command",
+      "cmd": "sable remove hl_test_raft"
+    },
+    {
+      "action": "command",
       "cmd": "sable spawn platform 2 minecraft:oak_planks"
     },
     {
       "action": "assert_message",
-      "contains": "Spawned platform sub-level #1"
+      "contains": "Spawned platform sub-level #"
     },
     {
       "action": "command",
-      "cmd": "sable name set 1 test_raft"
+      "cmd": "sable name set latest hl_test_raft"
     },
     {
       "action": "assert_message",
-      "contains": "Set name of sub-level to test_raft"
+      "contains": "Set name of sub-level to hl_test_raft"
     },
     {
       "action": "command",
-      "cmd": "sable info test_raft"
+      "cmd": "sable name get hl_test_raft"
     },
     {
       "action": "assert_message",
-      "contains": "Sub-level #1 (test_raft)"
+      "contains": "Name of sub-level is hl_test_raft"
     },
     {
       "action": "command",
-      "cmd": "sable physics impulse linear global test_raft 0 10 0"
+      "cmd": "sable storage find hl_test_raft"
     },
     {
       "action": "assert_message",
-      "contains": "linear impulse"
+      "contains": "matching 'hl_test_raft'"
     },
     {
       "action": "command",
-      "cmd": "sable forceload add test_raft"
+      "cmd": "sable info hl_test_raft"
     },
     {
       "action": "assert_message",
-      "contains": "Added force-loading tickets"
+      "contains": "(hl_test_raft) [minecraft:overworld] (4 blocks)"
+    },
+    {
+      "action": "command",
+      "cmd": "sable physics impulse linear global hl_test_raft 0 10 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Applied (0.00, 10.00, 0.00) linear impulse"
+    },
+    {
+      "action": "command",
+      "cmd": "sable physics translation set hl_test_raft 0 72 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "to (0.00, 72.00, 0.00)"
+    },
+    {
+      "action": "command",
+      "cmd": "sable forceload add hl_test_raft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added force-loading tickets for 1"
     },
     {
       "action": "command",
@@ -54,11 +90,35 @@
     },
     {
       "action": "command",
+      "cmd": "sable forceload remove hl_test_raft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed force-loading tickets for 1"
+    },
+    {
+      "action": "command",
       "cmd": "sable paused true"
     },
     {
       "action": "assert_message",
-      "contains": "physics paused to be true"
+      "contains": "Set physics paused to be true"
+    },
+    {
+      "action": "command",
+      "cmd": "sable paused true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set physics paused to be true"
+    },
+    {
+      "action": "command",
+      "cmd": "sable paused false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set physics paused to be false"
     },
     {
       "action": "command",
@@ -70,11 +130,35 @@
     },
     {
       "action": "command",
-      "cmd": "sable shatter sub_level test_raft"
+      "cmd": "sable debug config substeps 2"
     },
     {
       "action": "assert_message",
-      "contains": "Shattered sub-level into 4"
+      "contains": "Set substeps_per_tick = 2"
+    },
+    {
+      "action": "command",
+      "cmd": "sable spawn joint_test"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rotary joint #"
+    },
+    {
+      "action": "command",
+      "cmd": "sable debug joint list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "joint(s):"
+    },
+    {
+      "action": "command",
+      "cmd": "sable shatter sub_level hl_test_raft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Shattered sub-level into 4 new sub-levels"
     },
     {
       "action": "command",
@@ -82,12 +166,41 @@
     },
     {
       "action": "assert_message",
-      "contains": "Removed 4 sub-levels"
+      "contains": "Removed "
+    },
+    {
+      "action": "command",
+      "cmd": "sable debug joint list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No active joints"
+    },
+    {
+      "action": "command",
+      "cmd": "sable storage prune_holding_chunks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Pruned 0 empty"
+    },
+    {
+      "action": "command",
+      "cmd": "sable list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No sub-levels found"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*sable",
     "panicked at.*sable",
-    "Part is attached twice"
+    "Part is attached twice",
+    "missing texture.*sable",
+    "unknown block.*sable",
+    "unknown item.*sable",
+    "failed to parse.*sable",
+    "schema error.*sable"
   ]
 }

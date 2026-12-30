@@ -418,7 +418,7 @@ pub fn match_firework_star(cells: &[Option<&str>]) -> Option<FireworkStarPlan> {
                 return None;
             }
             has_twinkle = true;
-        } else if *id == "minecraft:diamond_block" {
+        } else if *id == "minecraft:diamond" {
             if has_trail {
                 return None;
             }

@@ -37,7 +37,7 @@ pub fn draw_terminal_widget(
     mouse: [f32; 2],
     ae2wtlib_loaded: bool,
     conflicts: &ConflictSnapshot,
-    result_keys: &[ItemKey],
+    result_stacks: &[ItemStack],
     preferred: Option<&str>,
     popup_open: bool,
 ) {
@@ -67,6 +67,7 @@ pub fn draw_terminal_widget(
         batch.fill(layout.selector.to_array(), color);
     }
 
+    let mut hovered_tooltip: Option<Vec<Text>> = None;
     for (idx, rect) in &layout.popup_buttons {
         let recipe_id = conflicts.recipes.get(*idx).map(String::as_str);
         let is_current = match preferred {
@@ -95,8 +96,28 @@ pub fn draw_terminal_widget(
             };
             batch.fill(rect.to_array(), color);
         }
-        if let Some(&key) = result_keys.get(*idx) {
-            let _ = batch.item(key, [rect.x + 4.5, rect.y + 4.5], 16.0);
+        let stack = result_stacks.get(*idx);
+        if let Some(st) = stack {
+            if !batch.item_stack(st, [rect.x + 4.5, rect.y + 4.5], 16.0) {
+                let _ = batch.item(st.item(), [rect.x + 4.5, rect.y + 4.5], 16.0);
+            }
         }
+        if hovered
+            && let Some(recipe) = recipe_id
+        {
+            let suffix = if is_current { " (selected)" } else { "" };
+            hovered_tooltip = Some(vec![Text::literal(format!("{recipe}{suffix}"))]);
+        }
+    }
+
+    if let Some(lines) = hovered_tooltip {
+        let _ = batch.gui_tooltip(&lines, mouse);
+    } else if sel_hovered {
+        let label = if popup_open {
+            "Hide conflicting recipes".to_owned()
+        } else {
+            format!("Conflicting recipes ({})", conflicts.recipes.len())
+        };
+        let _ = batch.gui_tooltip(&[Text::literal(label)], mouse);
     }
 }

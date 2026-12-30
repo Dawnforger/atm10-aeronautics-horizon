@@ -7,12 +7,8 @@
     " a "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/electrum"
-    },
-    "n": {
-      "item": "minecraft:iron_nugget"
-    }
+    "a": "#c:ingots/electrum",
+    "n": "minecraft:iron_nugget"
   },
   "result": {
     "id": "alltheores:electrum_gear",

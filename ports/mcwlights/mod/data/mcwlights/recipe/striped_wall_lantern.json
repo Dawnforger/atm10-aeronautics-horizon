@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "wall_lantern",
+  "ingredients": [
+    "#minecraft:wooden_fences",
+    "mcwlights:striped_lantern"
+  ],
+  "result": {
+    "id": "mcwlights:striped_wall_lantern"
+  }
+}

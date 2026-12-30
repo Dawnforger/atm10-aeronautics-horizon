@@ -167,12 +167,35 @@ def build_assets() -> None:
     write_png_rgba(tex_item / "camo_item_tuned.png", 16, 16, make_tuned_overlay())
     write_png_rgba(tex_block / "camo_configurator.png", 16, 16, make_configurator_block_texture())
 
-    # Horizon 26.4.1 item model definitions
-    for item_id in ("camo_item", "solid_camo_item", "camo_configurator"):
-        write_json(
-            MOD_DIR / "assets" / NS / "items" / f"{item_id}.json",
-            {"model": {"type": "minecraft:model", "model": f"{NS}:item/{item_id}"}},
-        )
+    # Horizon 26.4.1 item model definitions (tuned component selects corner-bracket overlay model)
+    write_json(
+        MOD_DIR / "assets" / NS / "items" / "camo_item.json",
+        {
+            "model": {
+                "type": "minecraft:condition",
+                "property": "minecraft:has_component",
+                "component": f"{NS}:block",
+                "on_true": {"type": "minecraft:model", "model": f"{NS}:item/camo_item_tuned"},
+                "on_false": {"type": "minecraft:model", "model": f"{NS}:item/camo_item"},
+            }
+        },
+    )
+    write_json(
+        MOD_DIR / "assets" / NS / "items" / "solid_camo_item.json",
+        {
+            "model": {
+                "type": "minecraft:condition",
+                "property": "minecraft:has_component",
+                "component": f"{NS}:block",
+                "on_true": {"type": "minecraft:model", "model": f"{NS}:item/solid_camo_item_tuned"},
+                "on_false": {"type": "minecraft:model", "model": f"{NS}:item/solid_camo_item"},
+            }
+        },
+    )
+    write_json(
+        MOD_DIR / "assets" / NS / "items" / "camo_configurator.json",
+        {"model": {"type": "minecraft:model", "model": f"{NS}:item/camo_configurator"}},
+    )
 
     # Item models
     write_json(
@@ -189,6 +212,16 @@ def build_assets() -> None:
             "parent": "minecraft:item/generated",
             "textures": {
                 "layer0": f"{NS}:item/camo_item",
+                "layer1": f"{NS}:item/camo_item_tuned",
+            },
+        },
+    )
+    write_json(
+        MOD_DIR / "assets" / NS / "models" / "item" / "solid_camo_item_tuned.json",
+        {
+            "parent": "minecraft:item/generated",
+            "textures": {
+                "layer0": f"{NS}:item/solid_camo_item",
                 "layer1": f"{NS}:item/camo_item_tuned",
             },
         },
@@ -308,7 +341,7 @@ def build_data() -> None:
         },
     )
 
-    # Loot table for camo_configurator
+    # Loot table for camo_configurator (MC 26.4.1 schema)
     write_json(
         data / "loot_table" / "blocks" / "camo_configurator.json",
         {
@@ -316,15 +349,14 @@ def build_data() -> None:
             "pools": [
                 {
                     "rolls": 1,
-                    "bonus_rolls": 0,
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                    "condition": {"type": "minecraft:survives_explosion"},
                     "entries": [{"type": "minecraft:item", "name": "camol:camo_configurator"}],
                 }
             ],
         },
     )
 
-    # Recipe unlock advancements
+    # Recipe unlock advancements (MC 26.4.1 schema: recipes plural array)
     write_json(
         data / "advancement" / "recipes" / "misc" / "camo_item.json",
         {
@@ -336,7 +368,7 @@ def build_data() -> None:
                 },
                 "has_the_recipe": {
                     "trigger": "minecraft:recipe_unlocked",
-                    "conditions": {"recipe": "camol:camo_item"},
+                    "conditions": {"recipes": ["camol:camo_item"]},
                 },
             },
             "requirements": [["has_the_recipe", "has_dye"]],
@@ -350,11 +382,11 @@ def build_data() -> None:
             "criteria": {
                 "has_camo": {
                     "trigger": "minecraft:inventory_changed",
-                    "conditions": {"items": [{"items": "camol:camo_item"}]},
+                    "conditions": {"items": [{"items": "camol:solid_camo_item"}]},
                 },
                 "has_the_recipe": {
                     "trigger": "minecraft:recipe_unlocked",
-                    "conditions": {"recipe": "camol:convert_solid_camo_item"},
+                    "conditions": {"recipes": ["camol:convert_solid_camo_item"]},
                 },
             },
             "requirements": [["has_the_recipe", "has_camo"]],
@@ -372,7 +404,7 @@ def build_data() -> None:
                 },
                 "has_the_recipe": {
                     "trigger": "minecraft:recipe_unlocked",
-                    "conditions": {"recipe": "camol:convert_normal_camo_item"},
+                    "conditions": {"recipes": ["camol:convert_normal_camo_item"]},
                 },
             },
             "requirements": [["has_the_recipe", "has_camo"]],

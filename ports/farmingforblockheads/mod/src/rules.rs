@@ -26,8 +26,8 @@ pub const ITEM_YELLOW_FERTILIZER: &str = "farmingforblockheads:yellow_fertilizer
 
 // --- Vanilla IDs ---
 pub const BLOCK_VANILLA_FARMLAND: &str = "minecraft:farmland";
-pub const ITEM_EMERALD: &str = "minecraft:emerald_block";
-pub const ITEM_DIAMOND: &str = "minecraft:diamond_block";
+pub const ITEM_EMERALD: &str = "minecraft:emerald";
+pub const ITEM_DIAMOND: &str = "minecraft:diamond";
 
 // --- Default Config Constants (FarmingForBlockheadsConfigData) ---
 pub const DEFAULT_FEEDING_TROUGH_RANGE: i32 = 8;
@@ -90,6 +90,25 @@ pub fn facing_back_offset(facing: &str) -> [i32; 3] {
         "east" => [-1, 0, 0],
         _ => [0, 0, 1],
     }
+}
+
+/// Map a player's yaw angle in degrees to a horizontal cardinal facing direction.
+pub fn yaw_to_facing(yaw_deg: f32) -> &'static str {
+    let wrapped = yaw_deg.rem_euclid(360.0);
+    if !(45.0..315.0).contains(&wrapped) {
+        "south"
+    } else if wrapped < 135.0 {
+        "west"
+    } else if wrapped < 225.0 {
+        "north"
+    } else {
+        "east"
+    }
+}
+
+/// Whether `block_id` is water (for stable farmland hydration checks).
+pub fn is_water_block_id(block_id: &str) -> bool {
+    block_id == "minecraft:water"
 }
 
 // =============================================================================
@@ -380,11 +399,18 @@ pub fn animal_breeding_foods(entity_id: &str) -> &'static [&'static str] {
             "minecraft:oxeye_daisy",
             "minecraft:cornflower",
             "minecraft:lily_of_the_valley",
+            "minecraft:wither_rose",
+            "minecraft:torchflower",
+            "minecraft:pitcher_plant",
+            "minecraft:pink_petals",
+            "minecraft:flowering_azalea",
             "minecraft:sunflower",
             "minecraft:lilac",
             "minecraft:rose_bush",
             "minecraft:peony",
         ],
+        "minecraft:hoglin" => &["minecraft:crimson_fungus"],
+        "minecraft:strider" => &["minecraft:warped_fungus"],
         "minecraft:wolf" => &[
             "minecraft:beef",
             "minecraft:cooked_beef",
@@ -407,6 +433,42 @@ pub fn animal_breeding_foods(entity_id: &str) -> &'static [&'static str] {
 /// Whether `item_id` can breed `entity_id`.
 pub fn is_food_for_animal(entity_id: &str, item_id: &str) -> bool {
     animal_breeding_foods(entity_id).contains(&item_id)
+}
+
+/// All supported breeding animal entity IDs.
+pub const BREEDING_ANIMALS: &[&str] = &[
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:sheep",
+    "minecraft:goat",
+    "minecraft:pig",
+    "minecraft:chicken",
+    "minecraft:rabbit",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "minecraft:turtle",
+    "minecraft:fox",
+    "minecraft:panda",
+    "minecraft:camel",
+    "minecraft:sniffer",
+    "minecraft:armadillo",
+    "minecraft:frog",
+    "minecraft:bee",
+    "minecraft:hoglin",
+    "minecraft:strider",
+    "minecraft:wolf",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "minecraft:axolotl",
+];
+
+/// Whether `item_id` is accepted as breeding food for any known animal.
+pub fn is_any_breeding_food(item_id: &str) -> bool {
+    BREEDING_ANIMALS
+        .iter()
+        .any(|entity| animal_breeding_foods(entity).contains(&item_id))
 }
 
 /// Check if a species group can trigger a breeding pair (exact upstream rules).

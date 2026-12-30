@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:redstone_magnet"
+    },
+    "title": {
+      "translate": "advancement.simulated.opposite_attract"
+    },
+    "description": {
+      "translate": "advancement.simulated.opposite_attract.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:applied_kinematics",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

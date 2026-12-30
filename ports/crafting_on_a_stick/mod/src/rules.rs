@@ -314,11 +314,9 @@ pub fn anvil_damage_plan(
 
 /// Pick the first inventory slot matching a requested wheel representative item ID.
 ///
-/// When the player requests `"crafting_on_a_stick:anvil"`, matches any anvil tier in
-/// priority order (`damaged_anvil`, `chipped_anvil`, `anvil`) so worn anvils are used first
-/// or fallback cleanly; wait — upstream `SBOpen` scans inventory order and checks
-/// `getWheelRepresentative`, so scanning inventory order and comparing `wheel_rep` matches
-/// upstream 100%!
+/// Matches upstream `SBOpen` behavior: scans inventory order and compares each stick's
+/// `wheel_rep`, so requesting `"crafting_on_a_stick:anvil"` matches the first anvil tier
+/// carried (`anvil`, `chipped_anvil`, or `damaged_anvil`).
 pub fn find_matching_inventory_slot(inventory_ids: &[&str], requested_rep: &str) -> Option<(usize, &'static StickDef)> {
     let requested = lookup_stick(requested_rep)?;
     let target_rep = requested.wheel_rep;

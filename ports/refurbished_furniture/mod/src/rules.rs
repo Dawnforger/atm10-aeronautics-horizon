@@ -851,16 +851,84 @@ pub fn parse_workbench_recipe(id: &str, json: &str) -> Option<WorkbenchRecipe> {
     Some(WorkbenchRecipe { id: id.to_string(), materials, result_id, result_count })
 }
 
+/// Blockstate boolean property representing a block's active/powered visual state.
+/// Matches the exact upstream blockstate JSON properties declared via `state_properties`.
+pub fn active_state_property(block_id: &str) -> Option<&'static str> {
+    if is_frying_pan(block_id) {
+        Some("lit")
+    } else if is_generator(block_id)
+        || is_toaster(block_id)
+        || is_lamp(block_id)
+        || is_ceiling_light(block_id)
+        || is_ceiling_fan(block_id)
+        || is_television(block_id)
+        || is_computer(block_id)
+        || is_range_hood(block_id)
+        || is_lightswitch(block_id)
+    {
+        Some("powered")
+    } else {
+        None
+    }
+}
+
 /// Check if a player's inventory map (`item_id -> count`) satisfies a `WorkbenchRecipe`.
 pub fn can_craft_workbench(recipe: &WorkbenchRecipe, inv: &BTreeMap<String, u32>) -> bool {
-    recipe.materials.iter().all(|req| {
+    can_craft_workbench_with(recipe, inv, |tag| vec![tag.to_string()])
+}
+
+/// Tag-aware workbench crafting check. Returns exact `(item_id, count)` deductions when craftable.
+pub fn plan_workbench_craft<F>(
+    recipe: &WorkbenchRecipe,
+    inv: &BTreeMap<String, u32>,
+    resolve_tag: F,
+) -> Option<Vec<(String, u32)>>
+where
+    F: Fn(&str) -> Vec<String>,
+{
+    let mut remaining = inv.clone();
+    let mut deductions = Vec::new();
+    for req in &recipe.materials {
+        let mut need = req.count;
         if req.is_tag {
-            // Simple direct match fallback when tags are unavailable in pure logic.
-            inv.get(&req.id).copied().unwrap_or(0) >= req.count
+            let candidates = resolve_tag(&req.id);
+            for item_id in candidates {
+                if need == 0 {
+                    break;
+                }
+                let avail = remaining.get(&item_id).copied().unwrap_or(0);
+                if avail > 0 {
+                    let take = avail.min(need);
+                    *remaining.get_mut(&item_id).unwrap() -= take;
+                    deductions.push((item_id, take));
+                    need -= take;
+                }
+            }
         } else {
-            inv.get(&req.id).copied().unwrap_or(0) >= req.count
+            let avail = remaining.get(&req.id).copied().unwrap_or(0);
+            if avail >= need {
+                *remaining.get_mut(&req.id).unwrap() -= need;
+                deductions.push((req.id.clone(), need));
+                need = 0;
+            }
         }
-    })
+        if need > 0 {
+            return None;
+        }
+    }
+    Some(deductions)
+}
+
+/// Tag-aware boolean check for whether `inv` can craft `recipe`.
+pub fn can_craft_workbench_with<F>(
+    recipe: &WorkbenchRecipe,
+    inv: &BTreeMap<String, u32>,
+    resolve_tag: F,
+) -> bool
+where
+    F: Fn(&str) -> Vec<String>,
+{
+    plan_workbench_craft(recipe, inv, resolve_tag).is_some()
 }
 
 // ---------------------------------------------------------------------------

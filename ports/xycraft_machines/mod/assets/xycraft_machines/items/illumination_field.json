@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/illumination_field"
+    "model": "xycraft_machines:block/illumination_field"
   }
 }

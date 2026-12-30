@@ -55,6 +55,9 @@ pub const SLOT_OUTPUT: usize = 1;
 /// Number of inventory slots on the Mechanical Chisel.
 pub const SLOT_COUNT: usize = 2;
 
+/// Maximum stack size for block/slab/stair outputs held inside the Mechanical Chisel.
+pub const MAX_STACK_SIZE: u32 = 64;
+
 /// Returns true if `id` is a valid lowercase namespaced identifier character sequence.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -109,6 +112,10 @@ impl Direction {
 
     pub fn is_x_axis(self) -> bool {
         matches!(self, Direction::East | Direction::West)
+    }
+
+    pub fn is_positive_axis(self) -> bool {
+        matches!(self, Direction::Up | Direction::South | Direction::East)
     }
 
     pub fn offset(self) -> [i32; 3] {
@@ -372,10 +379,27 @@ pub fn movement_direction(axis_along_first: bool, speed_rpm: f32) -> Direction {
     }
 }
 
+/// Mirrors Minecraft's `Direction.fromYRot(yaw)` horizontal facing direction.
+pub fn horizontal_direction_from_yaw(yaw: f32) -> Direction {
+    let idx = ((yaw / 90.0 + 0.5).floor() as i32).rem_euclid(4);
+    match idx {
+        0 => Direction::South,
+        1 => Direction::West,
+        2 => Direction::North,
+        _ => Direction::East,
+    }
+}
+
 /// Mirrors `MechanicalChiselBlock.getStateForPlacement()`:
 /// `axis_along_first = context.getHorizontalDirection().getAxis() == Axis.X`.
 pub fn placement_axis_along_first(horizontal_facing: Direction) -> bool {
     horizontal_facing.is_x_axis()
+}
+
+/// Mirrors `MechanicalChiselBlock.getStateForPlacement()`:
+/// `flipped = context.getHorizontalDirection().getAxisDirection() == AxisDirection.POSITIVE`.
+pub fn placement_flipped(horizontal_facing: Direction) -> bool {
+    horizontal_facing.is_positive_axis()
 }
 
 /// Returns the pillar/window `axis` property (`"x"`, `"y"`, `"z"`) for a clicked face direction.
@@ -460,6 +484,7 @@ pub enum ChiselTickEvent {
     },
     Applied {
         output: ChiselStack,
+        overflow: Option<ChiselStack>,
         wood_sound: bool,
     },
     Ejected {
@@ -591,6 +616,7 @@ impl ChiselState {
                 self.recipe_duration = POST_APPLY_DURATION_TICKS;
                 return ChiselTickEvent::Applied {
                     output: input,
+                    overflow: None,
                     wood_sound: false,
                 };
             }
@@ -602,16 +628,24 @@ impl ChiselState {
             };
             let chosen = &recipes[idx];
             let wood_sound = is_wood_sound(&input.item);
+            let total_count = chosen.count.saturating_mul(input.count);
+            let kept_count = total_count.min(MAX_STACK_SIZE);
+            let overflow_count = total_count.saturating_sub(kept_count);
             let produced = ChiselStack {
                 item: chosen.item.to_string(),
-                count: chosen.count.saturating_mul(input.count),
+                count: kept_count,
             };
+            let overflow = (overflow_count > 0).then(|| ChiselStack {
+                item: chosen.item.to_string(),
+                count: overflow_count,
+            });
             self.output = Some(produced.clone());
             self.applied_recipe = true;
             self.remaining_time = POST_APPLY_DURATION_TICKS;
             self.recipe_duration = POST_APPLY_DURATION_TICKS;
             return ChiselTickEvent::Applied {
                 output: produced,
+                overflow,
                 wood_sound,
             };
         }

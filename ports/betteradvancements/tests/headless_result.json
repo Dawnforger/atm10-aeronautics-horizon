@@ -1,6 +1,6 @@
 {
   "mod_id": "betteradvancements",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cca048d2aafa/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,17 +8,17 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false\",\"[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false\",\"[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained (1 recipe unlocks)\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='[Better Advancements] v0.4.3-alpha.1' matched=True seen=['[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
+      "detail": "needle='[Better Advancements] v0.4.3-alpha.1' matched=True seen=['[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained (1 recipe unlocks)', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained (1 recipe unlocks)', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
     },
     {
       "step": "2:command",
@@ -28,40 +28,135 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='default_completed_icon_color = #DBA213' matched=True seen=['  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
+      "detail": "needle='default_completed_icon_color = #DBA213' matched=True seen=['  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained (1 recipe unlocks)', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_message",
+      "ok": true,
+      "detail": "needle='default_uncompleted_title_color = #0489C1' matched=True seen=['  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained (1 recipe unlocks)', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
+    },
+    {
+      "step": "5:command",
       "ok": true,
       "detail": "{\"chat\":[\"[Better Advancements] Set ui_scaling = 75\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='Set ui_scaling = 75' matched=True seen=['  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
+      "detail": "needle='Set ui_scaling = 75' matched=True seen=['  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained (1 recipe unlocks)', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
     },
     {
-      "step": "6:command",
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] Set criteria_detail = All\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='Set criteria_detail = All' matched=True seen=['  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained (1 recipe unlocks)']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] Set default_completed_icon_color = #112233\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='Set default_completed_icon_color = #112233' matched=True seen=['  default_completed_title_color = #DBA213', '  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] Error: unknown setting key 'invalid_key'\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle=\"unknown setting key 'invalid_key'\" matched=True seen=['  do_advancements_background_fade = true', '  default_completed_title_color = #DBA213', '  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF']"
+    },
+    {
+      "step": "13:command",
       "ok": true,
       "detail": "{\"chat\":[\"[Better Advancements] lines = Direct\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "14:assert_message",
       "ok": true,
-      "detail": "needle='lines = Direct' matched=True seen=['  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained']"
+      "detail": "needle='lines = Direct' matched=True seen=['  show_debug_coordinates = false', '  do_advancements_background_fade = true', '  default_completed_title_color = #DBA213', '  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1']"
     },
     {
-      "step": "8:command",
+      "step": "15:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Better Advancements] 0 matching advancements (completed=1, in_progress=0, detail=Default)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[Better Advancements] lines = Hidden\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "16:assert_message",
       "ok": true,
-      "detail": "needle='[Better Advancements]' matched=True seen=['  default_completed_title_color = #DBA213', '  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):']"
+      "detail": "needle='lines = Hidden' matched=True seen=['  order_tabs_alphabetically = false', '  show_debug_coordinates = false', '  do_advancements_background_fade = true', '  default_completed_title_color = #DBA213', '  default_completed_icon_color = #DBA213']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] criteria_detail = Off\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='criteria_detail = Off' matched=True seen=['  ui_scaling = 100', '  order_tabs_alphabetically = false', '  show_debug_coordinates = false', '  do_advancements_background_fade = true', '  default_completed_title_color = #DBA213']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] show_debug_coordinates = true\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='show_debug_coordinates = true' matched=True seen=['  criteria_detail = Default', '  ui_scaling = 100', '  order_tabs_alphabetically = false', '  show_debug_coordinates = false', '  do_advancements_background_fade = true']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] 1 matched (completed=1, in_progress=1, criteria_obtained=2, recipes_hidden=1, detail=Off)\",\"  [WIP ] minecraft:adventure/adventuring_time (1/57)\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='[Better Advancements]' matched=True seen=['  add_inventory_button = false', '  criteria_detail_requires_shift = false', '  criteria_detail = Default', '  ui_scaling = 100', '  order_tabs_alphabetically = false']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] 1 matched (completed=1, in_progress=1, criteria_obtained=2, detail=Off)\",\"  [DONE] minecraft:recipes/decorations/crafting_table (1/2)\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='[Better Advancements]' matched=True seen=['  default_hide_lines = false', '  default_draw_direct_lines = false', '  add_inventory_button = false', '  criteria_detail_requires_shift = false', '  criteria_detail = Default']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] Reset all 16 options to defaults | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Reset all 16 options to defaults' matched=True seen=['  default_completed_line_color = #FFFFFF', '  default_hide_lines = false', '  default_draw_direct_lines = false', '  add_inventory_button = false', '  criteria_detail_requires_shift = false']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false\",\"[Better Advancements] Tracked: 1 completed, 1 in progress, 2 criteria obtained (1 recipe unlocks)\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='criteria=Default shift=false lines=Elbow scale=100%' matched=True seen=['  only_use_above_advancement_tabs = false', '  default_uncompleted_line_color = #FFFFFF', '  default_completed_line_color = #FFFFFF', '  default_hide_lines = false', '  default_draw_direct_lines = false']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag minecraft:bypasses_resistance as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 365.293199ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=2bb6c7 defaults=a331be recipes=fc2fe0\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 426.820639ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=3e99b5 defaults=8673e9 recipes=2ceb05\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}",
-  "elapsed_s": 6.51
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/56d049192ea4f5b2\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4719 images in 4528 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 1.97s\nload pack tables: 2.06s\nload items: 2.19s\nHorizon: resources loaded in 2.2s; 37946 block states, 1747 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-betteradvancements-142974-2749.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 110.99864ms\nHorizon: network recipes key: mods=ba787e features=172440 packs=e67edc resources=ff9206 defaults=8f2f82 recipes=005a6d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 148.064918ms\nHorizon: network recipes key: mods=1fc21d features=d91ee5 packs=6ecb4b resources=f7f33d defaults=ac510e recipes=930a98\nHorizon: the network recipes are built (143 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.2
 }

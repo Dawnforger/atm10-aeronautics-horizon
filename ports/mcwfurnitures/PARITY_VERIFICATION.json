@@ -1,0 +1,16 @@
+{
+  "port_id": "mcwfurnitures",
+  "verdict": "APPROVED",
+  "parity_pct": 94,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Per-state multi-box VoxelShapes (shapes/collision_shapes) across 33 block classes are not yet emitted; blocks currently use their template full-cube bounds with occludes=false.",
+    "Seating uses tagged invisible marker minecraft:armor_stand entities instead of custom mcwfurnitures:chair/couch entity types (exact seat Y offsets 0.3/0.4/0.7 preserved and cleaned up on dismount).",
+    "Custom creative tab (TabInit / itemGroup.mcwfurnitures) is not registered (Horizon 0.2 does not declare new custom creative tabs).",
+    "CraftingItem hover tooltip (mcwfurnitures.furnitureitem.desc) on cabinet_door and cabinet_drawer is not yet attached."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 652 Rust-declared blocks, 654 items, 654 flat MC 26.4.1 recipes, 11 plural-recipes advancements, 652 loot tables fixing upstream light_gray_chaise/light_gray_couch drop bugs, 18-sprite blocks.json atlas, SinkCounter faucet particles). Verified dist/mcwfurnitures.hmod (668,273 B, 1,981 entries, SHA-256 39bc2a72..., texture_audit 100% ok=True, STATIC_OK #573). Live wave_verify.py passed 38/38 steps in 8.88s (0 log_errors, 47,514 block states, 1,997 pack files). Visual check PASS 12/12 sampled blocks in mcwfurnitures_blocks.png, 0 checkerboards, 0 mcwfurnitures texture warnings (2 minecraft:block/bed warnings came from co-installed dyenamics)."
+}

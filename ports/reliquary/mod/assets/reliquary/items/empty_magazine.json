@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/empty_magazine"
+    "model": "reliquary:item/magazines/empty_magazine"
   }
 }

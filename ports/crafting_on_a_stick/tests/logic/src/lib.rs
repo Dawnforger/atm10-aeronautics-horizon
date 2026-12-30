@@ -268,5 +268,115 @@ mod tests {
         assert!(s.contains("3 unique station(s)"));
         assert!(s.contains("store_items=true"));
         assert!(s.contains("wheel_type=list"));
+
+        let s2 = rules::format_status_summary(false, 0, WheelType::Round);
+        assert!(s2.contains("0 unique station(s)"));
+        assert!(s2.contains("store_items=false"));
+        assert!(s2.contains("wheel_type=round"));
+    }
+
+    #[test]
+    fn resolve_station_arg_covers_all_nine_sticks() {
+        for def in &STICKS {
+            assert_eq!(rules::resolve_station_arg(def.item_id), Some(def));
+            assert_eq!(rules::resolve_station_arg(def.path), Some(def));
+            // Vanilla anvil blocks map to the first matching stick tier (intact/chipped/damaged).
+            assert!(rules::resolve_station_arg(def.vanilla_block).is_some());
+        }
+        assert!(rules::resolve_station_arg("").is_none());
+        assert!(rules::resolve_station_arg("crafting_on_a_stick:unknown").is_none());
+    }
+
+    #[test]
+    fn should_store_item_id_allows_all_non_crafting_sticks() {
+        for def in STICKS {
+            let expected = def.item_id != "crafting_on_a_stick:crafting_table";
+            assert_eq!(rules::should_store_item_id(def.item_id), expected, "{}", def.item_id);
+        }
+        assert!(!rules::should_store_item_id("minecraft:black_shulker_box"));
+        assert!(!rules::should_store_item_id("minecraft:lime_bundle"));
+    }
+
+    #[test]
+    fn anvil_tier_item_ids_round_trip() {
+        for (tier, id) in [
+            (AnvilTier::Intact, "crafting_on_a_stick:anvil"),
+            (AnvilTier::Chipped, "crafting_on_a_stick:chipped_anvil"),
+            (AnvilTier::Damaged, "crafting_on_a_stick:damaged_anvil"),
+        ] {
+            assert_eq!(tier.item_id(), id);
+            assert_eq!(rules::lookup_stick(id).and_then(|d| d.anvil_tier), Some(tier));
+        }
+    }
+
+    #[test]
+    fn nine_entry_round_wheel_and_single_edge_cases() {
+        let center = [200.0, 200.0];
+        assert!(rules::round_wheel_positions(0, center, 50.0).is_empty());
+        assert_eq!(rules::round_wheel_positions(1, center, 50.0), vec![center]);
+        assert_eq!(rules::round_wheel_hit(4, center, 50.0, 50.0, [200.0, 150.0]), None);
+
+        let positions = rules::round_wheel_positions(9, center, 60.0);
+        assert_eq!(positions.len(), 9);
+        for (i, pos) in positions.iter().enumerate() {
+            assert_eq!(rules::round_wheel_hit(9, center, 16.0, 90.0, *pos), Some(i));
+        }
+    }
+
+    #[test]
+    fn list_wheel_gap_returns_none() {
+        let center = [100.0, 100.0];
+        let rects = rules::list_wheel_rects(2, center, 100.0, 20.0, 10.0);
+        assert_eq!(rects.len(), 2);
+        // Center Y=100 lies right in the 10px gap between the two rows.
+        assert_eq!(rules::list_wheel_hit(2, center, 100.0, 20.0, 10.0, center), None);
+        assert!(rules::list_wheel_rects(0, center, 100.0, 20.0, 10.0).is_empty());
+    }
+
+    #[test]
+    fn dedup_wheel_entries_empty_and_anvils_only() {
+        assert!(rules::dedup_wheel_entries(&[]).is_empty());
+        assert!(rules::dedup_wheel_entries(&["minecraft:stick"]).is_empty());
+        let only_anvils = [
+            "crafting_on_a_stick:damaged_anvil",
+            "crafting_on_a_stick:chipped_anvil",
+            "crafting_on_a_stick:anvil",
+        ];
+        let dedup: Vec<&str> = rules::dedup_wheel_entries(&only_anvils)
+            .into_iter()
+            .map(|d| d.item_id)
+            .collect();
+        assert_eq!(dedup, vec!["crafting_on_a_stick:anvil"]);
+    }
+
+    #[test]
+    fn anvil_damage_rate_matches_twelve_percent_distribution() {
+        let mut rng = DeterministicRng::new(0xC0A5_1234_5678);
+        let inv = ["crafting_on_a_stick:anvil"];
+        let trials = 10_000usize;
+        let mut hits = 0usize;
+        for _ in 0..trials {
+            let roll = rng.next_f32();
+            if matches!(
+                rules::anvil_damage_plan(&inv, false, roll),
+                AnvilDamageOutcome::Degraded { .. }
+            ) {
+                hits += 1;
+            }
+        }
+        let rate = hits as f32 / trials as f32;
+        assert!(
+            (0.10..=0.14).contains(&rate),
+            "expected ~12% wear rate, got {rate:.4}"
+        );
+    }
+
+    #[test]
+    fn open_payload_rejects_utf8_oversized_and_trailing_bytes() {
+        assert!(rules::decode_open_payload(&[1, 1, 0x80]).is_none());
+        assert!(rules::decode_open_payload(&[1, 129, b'x']).is_none());
+        let mut trailing = rules::encode_open_payload("crafting_on_a_stick:anvil").unwrap();
+        trailing.push(b'!');
+        assert!(rules::decode_open_payload(&trailing).is_none());
     }
 }

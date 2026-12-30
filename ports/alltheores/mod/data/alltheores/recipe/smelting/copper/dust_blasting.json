@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "alltheores:copper_dust"
-  },
+  "ingredient": "alltheores:copper_dust",
   "result": {
     "id": "minecraft:copper_ingot",
     "count": 1

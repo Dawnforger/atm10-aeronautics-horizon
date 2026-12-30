@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:lapis_lazuli",
+    "minecraft:arrow"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_propagate_projectile",
+    "count": 1
+  }
+}

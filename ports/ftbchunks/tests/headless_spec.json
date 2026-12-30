@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Claimed"
+      "contains": "Claimed 1 chunk(s)"
     },
     {
       "action": "command",
@@ -18,7 +18,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Force-loaded"
+      "contains": "Force-loaded: No"
     },
     {
       "action": "command",
@@ -26,7 +26,47 @@
     },
     {
       "action": "assert_message",
-      "contains": "Force-loaded"
+      "contains": "Force-loaded 1 chunk(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Force-loaded: Yes"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks team info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Claims: 1/500"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks team property allow_explosions true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allow_explosions"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks team property allow_explosions false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "false"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks team property block_edit_mode private"
+    },
+    {
+      "action": "assert_message",
+      "contains": "'block_edit_mode' = 'private'"
     },
     {
       "action": "command",
@@ -34,7 +74,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Home"
+      "contains": "Added waypoint #"
     },
     {
       "action": "command",
@@ -46,11 +86,19 @@
     },
     {
       "action": "command",
+      "cmd": "ftbchunks waypoint remove 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#1"
+    },
+    {
+      "action": "command",
       "cmd": "ftbchunks unload"
     },
     {
       "action": "assert_message",
-      "contains": "Unloaded"
+      "contains": "Unloaded 1 chunk(s)"
     },
     {
       "action": "command",
@@ -58,11 +106,37 @@
     },
     {
       "action": "assert_message",
-      "contains": "Unclaimed"
+      "contains": "Unclaimed 1 chunk(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Wilderness"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks claim 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Claimed"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks unclaim_all"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chunk(s)."
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ftbchunks",
-    "panicked at.*ftbchunks"
+    "panicked at.*ftbchunks",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

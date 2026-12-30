@@ -312,6 +312,89 @@ mod tests {
             parse_command("energymeter calc (5 + 5) * 3"),
             Some(MeterCommand::Calc { expr: "(5 + 5) * 3".into() })
         );
+        assert_eq!(
+            parse_command("energymeter format 1250000"),
+            Some(MeterCommand::Format { value: "1250000".into() })
+        );
         assert_eq!(parse_command("say hello"), None);
+    }
+
+    #[test]
+    fn monitor_cells_in_rect_matches_find_monitor_rectangle() {
+        let cfg = EnergyMeterConfig::default();
+        let is_wall = |p: [i32; 3]| p[2] == 0 && (1..=3).contains(&p[0]) && (100..=101).contains(&p[1]);
+        let rect = find_monitor_rectangle([2, 100, 0], Direction::North, Direction::Down, cfg, is_wall);
+        assert_eq!((rect.width, rect.height), (3, 2));
+        let cells = monitor_cells_in_rect(rect.controller, rect.width, rect.height, Direction::North, Direction::Down);
+        assert_eq!(cells.len(), 6);
+        let expected: Vec<[i32; 3]> = rect.cells.iter().map(|(p, _, _)| *p).collect();
+        assert_eq!(cells, expected);
+        assert!(monitor_cells_in_rect([0, 100, 0], 0, 2, Direction::North, Direction::Down).is_empty());
+    }
+
+    #[test]
+    fn inject_and_tick_never_double_count_total_energy() {
+        let mut m = MeterState::default();
+        m.io_config.set(Direction::South, IoSettingWithPriority::IN);
+        m.io_config.set(Direction::East, IoSettingWithPriority::out(4));
+        m.set_transfer_limit(2000);
+
+        let (acc, alloc) = m.inject(5000, false, &[5000], 42);
+        assert_eq!(acc, 2000);
+        assert_eq!(alloc, vec![2000]);
+        assert_eq!(m.total_energy, 0);
+        assert!(m.format_status_line().contains("Pending: 2.0 kFE"));
+
+        assert!(m.tick(5));
+        assert_eq!(m.total_energy, 2000);
+        assert!((m.energy_rate - 400.0).abs() < 1e-9);
+        assert!(!m.format_status_line().contains("Pending:"));
+
+        // Subsequent silent interval commits 0 additional energy.
+        assert!(m.tick(10));
+        assert_eq!(m.total_energy, 2000);
+        assert!((m.energy_rate - 0.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn format_energy_handles_edge_cases_and_high_si_prefixes() {
+        assert_eq!(format_energy(-1500.0).energy_with_unit(), "-1.5 kFE/t");
+        assert_eq!(format_energy(f64::NAN).energy_with_unit(), "0.0 FE/t");
+        assert_eq!(format_energy(f64::INFINITY).energy_with_unit(), "0.0 FE/t");
+        assert_eq!(format_energy(1.0e15).energy_with_unit(), "1.0 PFE/t");
+        assert_eq!(format_energy(1.0e18).energy_with_unit(), "1.0 EFE/t");
+        assert_eq!(format_energy(1.0e21).energy_with_unit(), "1.0 ZFE/t");
+        assert_eq!(format_energy(1.0e24).energy_with_unit(), "1.0 YFE/t");
+    }
+
+    #[test]
+    fn placement_orientation_matches_facing_entity_block() {
+        // Horizontal look toward player from South (+Z) -> facing South, bottom Down.
+        assert_eq!(Direction::from_look_toward_player(0.0, 0.0, 1.0), (Direction::South, Direction::Down));
+        // Looking downward from South (vector toward player points +Y, +Z) -> facing Up, bottom South.
+        assert_eq!(Direction::from_look_toward_player(0.0, 0.9, 0.3), (Direction::Up, Direction::South));
+        // Looking upward from South (vector toward player points -Y, +Z) -> facing Down, bottom North.
+        assert_eq!(Direction::from_look_toward_player(0.0, -0.9, 0.3), (Direction::Down, Direction::North));
+    }
+
+    #[test]
+    fn math_parser_rejects_trailing_garbage_and_handles_nested_unary() {
+        assert_eq!(eval_math_expression("--5 + -(2 + 1)"), Ok(2));
+        assert_eq!(eval_math_expression("12 34"), Err(MathError::UnexpectedToken));
+        assert_eq!(eval_math_expression("1 + (2 * (3 + 4))"), Ok(15));
+    }
+
+    #[test]
+    fn io_config_front_face_guard_applies_to_all_facings() {
+        for facing in Direction::ALL {
+            let mut cfg = IoConfig::default();
+            assert!(cfg
+                .set_respecting_front(facing, facing, TransferMode::Split, IoSettingWithPriority::IN)
+                .is_err());
+            assert_eq!(
+                cfg.set_respecting_front(facing, facing.opposite(), TransferMode::Split, IoSettingWithPriority::IN),
+                Ok(true)
+            );
+        }
     }
 }

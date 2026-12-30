@@ -5,10 +5,15 @@
 
 pub mod rules;
 mod game;
+mod optional_data;
 
-use game::{base_block_id, level_for_dimension, lock, set_cable_block, state_property, tell, to_horizon_dir, transfer_items};
+use game::{
+    base_block_id, build_item_id_map, level_for_dimension, lock, set_cable_block, state_property,
+    tell, to_horizon_dir, transfer_items,
+};
 use mod_api::*;
 use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Shared runtime state across hooks and block parts.
@@ -16,6 +21,19 @@ use std::sync::{Arc, Mutex};
 pub struct State {
     /// Tracked placed Cable Tiers blocks, keyed deterministically by `(dimension, pos)`.
     pub nodes: Mutex<BTreeMap<(String, [i32; 3]), rules::NodeState>>,
+    /// Whether `refinedstorage` is loaded (gates `optional_data::REFINEDSTORAGE_RECIPES`).
+    pub refinedstorage_loaded: AtomicBool,
+}
+
+/// Collect optional `refinedstorage`-gated data pack entries when Refined Storage is present.
+pub fn collect_optional_data_pack_files(refinedstorage_loaded: bool) -> Vec<(String, Vec<u8>)> {
+    if !refinedstorage_loaded {
+        return Vec::new();
+    }
+    optional_data::REFINEDSTORAGE_RECIPES
+        .iter()
+        .map(|(key, body)| ((*key).to_owned(), body.as_bytes().to_vec()))
+        .collect()
 }
 
 impl State {
@@ -182,8 +200,8 @@ pub const COMMANDS: [&str; 10] = [
     "cabletiers stats <tier:word> <type:word>",
     "cabletiers filter <pos:block_pos> list",
     "cabletiers filter <pos:block_pos> clear",
-    "cabletiers filter <pos:block_pos> add <entry:greedy_string>",
-    "cabletiers filter <pos:block_pos> remove <entry:greedy_string>",
+    "cabletiers filter <pos:block_pos> add <entry:text>",
+    "cabletiers filter <pos:block_pos> remove <entry:text>",
     "cabletiers filter <pos:block_pos> mode <mode:word>",
     "cabletiers mode <pos:block_pos> <mode:word>",
     "cabletiers recolor <pos:block_pos> <color:word>",
@@ -273,6 +291,23 @@ fn format_tier_stats(tier: rules::Tier, only_type: Option<rules::CableType>) -> 
     format!("[Cable Tiers] tier={} | {}", tier.as_str(), parts.join(" ; "))
 }
 
+fn ensure_node_from_world(s: &State, host: &dyn ServerHost, dim: &str, pos: [i32; 3]) -> bool {
+    if s.get_node(dim, pos).is_some() {
+        return true;
+    }
+    let Some(level) = level_for_dimension(host, dim) else {
+        return false;
+    };
+    let Some(state) = level.block_state(host, pos) else {
+        return false;
+    };
+    let Some(state_str) = host.block_state_string(state) else {
+        return false;
+    };
+    let bid = base_block_id(&state_str);
+    s.ensure_node(dim, pos, bid, &state_str).is_some()
+}
+
 /// Execute a `/cabletiers` command. Returns `None` if it belongs to another mod.
 pub fn run_command(
     s: &State,
@@ -285,15 +320,20 @@ pub fn run_command(
         return None;
     }
     let dim = match source {
-        CommandSource::Player { .. } => "minecraft:overworld",
-        _ => "minecraft:overworld",
+        CommandSource::Player { player, .. } => player
+            .dimension(host)
+            .map(|id| id.to_string())
+            .unwrap_or_else(|| "minecraft:overworld".to_owned()),
+        _ => "minecraft:overworld".to_owned(),
     };
+    let dim = dim.as_str();
 
     let msg = match words.as_slice() {
         ["cabletiers", "info"] => format!(
-            "[Cable Tiers] v0.1.0-alpha.1 | blocks={} (7 types x 4 tiers, 16 colors on 6 types) | tracked_nodes={}",
+            "[Cable Tiers] v0.1.0-alpha.1 | blocks={} (7 types x 4 tiers, 16 colors on 6 types) | tracked_nodes={} | rs_compat={}",
             rules::TOTAL_BLOCKS,
-            s.node_count()
+            s.node_count(),
+            s.refinedstorage_loaded.load(Ordering::Relaxed)
         ),
         ["cabletiers", "stats"] => {
             let Some(tier_s) = command_word(cmd, "tier") else {
@@ -317,6 +357,7 @@ pub fn run_command(
             let Some(pos) = command_pos(cmd, "pos") else {
                 return Some(Text::literal("[Cable Tiers] Missing block position"));
             };
+            let _ = ensure_node_from_world(s, host, dim, pos);
             let mut map = lock(&s.nodes);
             let Some(node) = map.get_mut(&(dim.to_owned(), pos)) else {
                 return Some(Text::literal(format!(
@@ -386,6 +427,7 @@ pub fn run_command(
             let Some(ms) = command_word(cmd, "mode") else {
                 return Some(Text::literal("[Cable Tiers] Missing mode"));
             };
+            let _ = ensure_node_from_world(s, host, dim, pos);
             let mut map = lock(&s.nodes);
             let Some(node) = map.get_mut(&(dim.to_owned(), pos)) else {
                 return Some(Text::literal(format!(
@@ -416,6 +458,7 @@ pub fn run_command(
             let Some(color) = rules::Color::parse(cs) else {
                 return Some(Text::literal(format!("[Cable Tiers] Unknown color: {cs}")));
             };
+            let _ = ensure_node_from_world(s, host, dim, pos);
             let updated = {
                 let mut map = lock(&s.nodes);
                 let Some(node) = map.get_mut(&(dim.to_owned(), pos)) else {
@@ -447,7 +490,15 @@ pub struct Cabletiers {
 
 #[mod_api::horizon_mod]
 impl Hooks for Cabletiers {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let rs_loaded = self.state.refinedstorage_loaded.load(Ordering::Relaxed);
+        event.files.extend(collect_optional_data_pack_files(rs_loaded));
+    }
+
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.state
+            .refinedstorage_loaded
+            .store(ctx.mods().get("refinedstorage").is_some(), Ordering::Relaxed);
         let part_state = self.state.clone();
         for path in rules::all_block_paths() {
             let full = format!("{}:{path}", rules::MOD_ID);
@@ -521,6 +572,20 @@ impl Hooks for Cabletiers {
             out
         };
 
+        let needs_item_map = ready.iter().any(|(_, n)| {
+            matches!(
+                n.cable_type,
+                rules::CableType::Exporter
+                    | rules::CableType::Importer
+                    | rules::CableType::Interface
+            )
+        });
+        let item_ids = if needs_item_map {
+            build_item_id_map(host)
+        } else {
+            std::collections::HashMap::new()
+        };
+
         for ((dim, pos), mut node) in ready {
             let Some(level) = level_for_dimension(host, &dim) else {
                 continue;
@@ -535,6 +600,7 @@ impl Hooks for Cabletiers {
                 rules::CableType::Exporter => transfer_items(
                     host,
                     level,
+                    &item_ids,
                     back_pos,
                     Some(to_horizon_dir(front_dir)),
                     front_pos,
@@ -548,6 +614,7 @@ impl Hooks for Cabletiers {
                 rules::CableType::Importer => transfer_items(
                     host,
                     level,
+                    &item_ids,
                     front_pos,
                     Some(to_horizon_dir(back_dir)),
                     back_pos,
@@ -561,6 +628,7 @@ impl Hooks for Cabletiers {
                 rules::CableType::Interface => transfer_items(
                     host,
                     level,
+                    &item_ids,
                     pos,
                     None,
                     back_pos,
@@ -640,5 +708,154 @@ mod tests {
         assert!(c.contains("speed=100x"));
         assert!(c.contains("patterns=54"));
         assert!(c.contains("rate=0t"));
+    }
+
+    #[test]
+    fn commands_use_only_supported_horizon_kinds() {
+        // Exact built-in kinds from horizon-mod-vocab/src/command/types.rs.
+        let allowed = [
+            "word",
+            "text",
+            "integer",
+            "long",
+            "number",
+            "boolean",
+            "player",
+            "players",
+            "entity",
+            "entities",
+            "item",
+            "block_pos",
+            "vec3",
+            "vec3_uncentered",
+            "vec2",
+            "vec2_uncentered",
+            "id",
+            "mod_id",
+        ];
+        for usage in COMMANDS {
+            let mut rest = usage;
+            while let Some(start) = rest.find('<') {
+                let end = rest[start..].find('>').expect("unclosed placeholder") + start;
+                let inner = &rest[start + 1..end];
+                let (name, kind) = inner.split_once(':').expect("placeholder must use <name:kind>");
+                assert!(!name.is_empty(), "empty placeholder name in {usage}");
+                assert!(allowed.contains(&kind), "unsupported kind `{kind}` in `{usage}`");
+                rest = &rest[end + 1..];
+            }
+        }
+    }
+
+    #[test]
+    fn optional_data_gates_all_14_refinedstorage_recipes() {
+        assert!(collect_optional_data_pack_files(false).is_empty());
+        let files = collect_optional_data_pack_files(true);
+        assert_eq!(files.len(), 14);
+        for (key, body) in &files {
+            assert!(key.starts_with("recipe/cabletiers:"));
+            let text = std::str::from_utf8(body).expect("utf-8 recipe json");
+            assert!(text.contains("refinedstorage:advanced_processor"));
+        }
+    }
+
+    #[test]
+    fn run_command_handles_info_stats_filter_mode_and_recolor() {
+        let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+        let state = State::default();
+        let pos = [0, 100, 0];
+        state.ensure_node(
+            "minecraft:overworld",
+            pos,
+            "cabletiers:mega_exporter",
+            "cabletiers:mega_exporter[direction=east]",
+        );
+        let src = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let mut host = FakeHost::new();
+        let ow = DimensionKey::OVERWORLD;
+
+        let info = CommandInvocation::new(
+            vec!["cabletiers".into(), "info".into()],
+            vec![],
+            ow,
+            [0.0; 3],
+        );
+        let out = run_command(&state, &mut host, &src, &info).unwrap();
+        assert!(format!("{out:?}").contains("blocks=388"));
+
+        let add = CommandInvocation::new(
+            vec!["cabletiers".into(), "filter".into(), "add".into()],
+            vec![
+                CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                CommandArgument::new("entry".into(), CommandArgumentValue::String("#c:ingots/iron".into())),
+            ],
+            ow,
+            [0.0; 3],
+        );
+        let out = run_command(&state, &mut host, &src, &add).unwrap();
+        assert!(format!("{out:?}").contains("Added filter entry #c:ingots/iron"));
+
+        let list = CommandInvocation::new(
+            vec!["cabletiers".into(), "filter".into(), "list".into()],
+            vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos))],
+            ow,
+            [0.0; 3],
+        );
+        let out = run_command(&state, &mut host, &src, &list).unwrap();
+        assert!(format!("{out:?}").contains("#c:ingots/iron"));
+
+        let mode = CommandInvocation::new(
+            vec!["cabletiers".into(), "mode".into()],
+            vec![
+                CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                CommandArgument::new("mode".into(), CommandArgumentValue::String("round_robin".into())),
+            ],
+            ow,
+            [0.0; 3],
+        );
+        let out = run_command(&state, &mut host, &src, &mode).unwrap();
+        assert!(format!("{out:?}").contains("scheduling_mode=round_robin"));
+
+        let remove = CommandInvocation::new(
+            vec!["cabletiers".into(), "filter".into(), "remove".into()],
+            vec![
+                CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                CommandArgument::new("entry".into(), CommandArgumentValue::String("#c:ingots/iron".into())),
+            ],
+            ow,
+            [0.0; 3],
+        );
+        let out = run_command(&state, &mut host, &src, &remove).unwrap();
+        assert!(format!("{out:?}").contains("Removed filter entry #c:ingots/iron"));
+
+        // Non-colorable interface rejects recolor without needing Host::block_state_id.
+        let iface_pos = [2, 100, 0];
+        state.ensure_node(
+            "minecraft:overworld",
+            iface_pos,
+            "cabletiers:elite_interface",
+            "cabletiers:elite_interface[active=true]",
+        );
+        let recolor = CommandInvocation::new(
+            vec!["cabletiers".into(), "recolor".into()],
+            vec![
+                CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(iface_pos)),
+                CommandArgument::new("color".into(), CommandArgumentValue::String("red".into())),
+            ],
+            ow,
+            [0.0; 3],
+        );
+        let out = run_command(&state, &mut host, &src, &recolor).unwrap();
+        assert!(format!("{out:?}").contains("does not support color"));
+
+        // Foreign command returns None.
+        let other = CommandInvocation::new(
+            vec!["othermod".into()],
+            vec![],
+            ow,
+            [0.0; 3],
+        );
+        assert!(run_command(&state, &mut host, &src, &other).is_none());
     }
 }

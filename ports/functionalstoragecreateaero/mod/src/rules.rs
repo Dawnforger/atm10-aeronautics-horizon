@@ -416,22 +416,35 @@ impl MountedDrawerStorage {
     }
 
     /// Exact port of `getStackInSlot(slot)`.
+    ///
+    /// Upstream returns `Integer.MAX_VALUE` as the count when `creative` is true
+    /// (for any non-empty physical slot), regardless of the stored internal amount.
     pub fn stack_in_slot(&self, slot: usize) -> ItemStackData {
         if !self.is_physical_slot(slot) || self.items[slot].is_empty() {
             return ItemStackData::empty();
         }
-        if self.compacting {
-            let count = self.compacting_amount() / self.compacting_needed(slot);
-            if count <= 0 {
-                return ItemStackData::empty();
-            }
-            self.items[slot].copy_with_count(count)
+        let count = if self.creative {
+            i32::MAX
+        } else if self.compacting {
+            self.compacting_amount() / self.compacting_needed(slot)
         } else {
-            let count = self.amounts[slot];
-            if count <= 0 {
-                return ItemStackData::empty();
-            }
-            self.items[slot].copy_with_count(count)
+            self.amounts[slot]
+        };
+        if count <= 0 {
+            return ItemStackData::empty();
+        }
+        self.items[slot].copy_with_count(count)
+    }
+
+    /// Raw internal stored amount for a physical slot (before creative `i32::MAX` display).
+    pub fn stored_amount(&self, slot: usize) -> i32 {
+        if !self.is_physical_slot(slot) {
+            return 0;
+        }
+        if self.compacting {
+            self.compacting_amount()
+        } else {
+            self.amounts[slot]
         }
     }
 
@@ -464,6 +477,14 @@ impl MountedDrawerStorage {
     }
 
     /// Exact port of `insertItem(slot, stack, simulate)`. Returns the leftover remainder.
+    ///
+    /// Matches upstream bytecode:
+    /// 1. Empty or denylisted stacks are returned unchanged.
+    /// 2. Void slot matching an existing item, OR creative drawer already holding that item
+    ///    in any slot, discards the input and returns empty without dirtying.
+    /// 3. Non-physical slots or `matches_slot` mismatches return the input unchanged.
+    /// 4. Otherwise delegates to `insert_compacting` or `insert_big` (even when `creative`
+    ///    is true and the slot is not yet populated with that item).
     pub fn insert(
         &mut self,
         slot: usize,
@@ -471,22 +492,16 @@ impl MountedDrawerStorage {
         simulate: bool,
         denylisted: bool,
     ) -> ItemStackData {
-        if !self.is_item_valid(slot, stack, denylisted) {
+        if stack.is_empty() || denylisted {
             return stack.clone();
         }
-        if self.is_void_slot(slot) {
+        if (self.is_void_slot(slot) && self.is_void_valid(stack))
+            || (self.creative && self.is_void_valid(stack))
+        {
             return ItemStackData::empty();
         }
-        if !self.matches_slot(slot, stack) {
+        if !self.is_physical_slot(slot) || !self.matches_slot(slot, stack) {
             return stack.clone();
-        }
-        if self.creative {
-            if !simulate && self.items[slot].is_empty() && !self.compacting {
-                self.items[slot] = stack.normalized();
-                self.amounts[slot] = 1;
-                self.dirty = true;
-            }
-            return ItemStackData::empty();
         }
         if self.compacting {
             self.insert_compacting(slot, stack, simulate)
@@ -599,39 +614,40 @@ impl MountedDrawerStorage {
         result
     }
 
-    /// Exact port of `setStackInSlot(slot, stack)`.
+    /// Exact port of `setStackInSlot(slot, stack)` (including `setBigStack` / `setCompactingStack`).
+    ///
+    /// Upstream guards non-empty writes with `matchesSlot(slot, stack)`, clamps big amounts
+    /// with `bigSlotLimit(maxStackSize)`, and always marks `dirty = true` for physical slots.
     pub fn set_stack_in_slot(&mut self, slot: usize, stack: ItemStackData) {
         if !self.is_physical_slot(slot) {
             return;
         }
         if self.compacting {
-            let needed = self.compacting_needed(slot) as i64;
-            let total_cap = self.compacting_total_capacity().floor() as i64;
-            let next = (stack.count as i64 * needed).min(total_cap);
-            self.set_compacting_amount(clamp_i64_to_i32(next));
-            if self.compacting_amount() == 0 && !self.locked {
-                for i in 0..self.items.len() {
-                    self.items[i] = ItemStackData::empty();
-                    self.needed[i] = 1;
+            if stack.is_empty() {
+                self.set_compacting_amount(0);
+                if !self.locked {
+                    for i in 0..self.items.len() {
+                        self.items[i] = ItemStackData::empty();
+                        self.needed[i] = 1;
+                    }
                 }
+            } else if self.matches_slot(slot, &stack) {
+                let needed = self.compacting_needed(slot) as i64;
+                let total_cap = self.compacting_total_capacity().floor() as i64;
+                let next = (stack.count as i64 * needed).min(total_cap);
+                self.set_compacting_amount(clamp_i64_to_i32(next));
             }
-            self.dirty = true;
         } else if stack.is_empty() {
             self.amounts[slot] = 0;
             if !self.locked {
                 self.items[slot] = ItemStackData::empty();
             }
-            self.dirty = true;
-        } else {
+        } else if self.matches_slot(slot, &stack) {
             self.items[slot] = stack.normalized();
-            let limit = if self.creative {
-                i32::MAX
-            } else {
-                self.big_slot_limit(stack.max_stack_size)
-            };
+            let limit = self.big_slot_limit(stack.max_stack_size);
             self.amounts[slot] = stack.count.min(limit);
-            self.dirty = true;
         }
+        self.dirty = true;
     }
 
     pub fn is_dirty(&self) -> bool {
@@ -774,11 +790,53 @@ impl MountedFluidDrawerStorage {
         tank < self.fluids.len()
     }
 
+    pub fn is_voided(&self) -> bool {
+        self.voided
+    }
+
+    pub fn is_locked(&self) -> bool {
+        self.locked
+    }
+
+    pub fn is_creative(&self) -> bool {
+        self.creative
+    }
+
+    pub fn capacity(&self) -> i32 {
+        self.capacity
+    }
+
+    /// Raw internal stored amount for a tank (before creative `i32::MAX` display).
+    pub fn stored_amount(&self, tank: usize) -> i32 {
+        if self.valid_tank(tank) {
+            self.amounts[tank]
+        } else {
+            0
+        }
+    }
+
+    /// Configured filter fluid for a tank, if valid.
+    pub fn filter_in_tank(&self, tank: usize) -> FluidStackData {
+        if self.valid_tank(tank) {
+            self.filters[tank].clone()
+        } else {
+            FluidStackData::empty()
+        }
+    }
+
+    /// Exact port of `getFluidInTank(tank)`.
+    ///
+    /// Upstream returns `Integer.MAX_VALUE` as the amount for non-empty creative tanks.
     pub fn fluid_in_tank(&self, tank: usize) -> FluidStackData {
-        if !self.valid_tank(tank) || self.fluids[tank].is_empty() || self.amounts[tank] <= 0 {
+        if !self.valid_tank(tank) || self.fluids[tank].is_empty() {
             FluidStackData::empty()
         } else {
-            self.fluids[tank].copy_with_amount(self.amounts[tank])
+            let amount = if self.creative {
+                i32::MAX
+            } else {
+                self.amounts[tank]
+            };
+            self.fluids[tank].copy_with_amount(amount)
         }
     }
 
@@ -847,20 +905,28 @@ impl MountedFluidDrawerStorage {
         accepted
     }
 
-    /// Fill across tanks in order (matching existing tank first, then empty tanks).
+    /// Exact port of `fill(resource, action)`: two-pass single-tank fill.
+    ///
+    /// Pass 1 finds the first non-empty tank holding the same fluid & components and returns
+    /// `fill_tank` for that tank alone. Pass 2 finds the first empty valid tank and returns
+    /// `fill_tank` for that tank alone. Returns 0 if no tank matches.
     pub fn fill(&mut self, resource: &FluidStackData, simulate: bool, denylisted: bool) -> i32 {
         if resource.is_empty() || denylisted {
             return 0;
         }
-        let mut remaining = resource.amount;
         for tank in 0..self.tanks() {
-            if remaining <= 0 {
-                break;
+            if !self.fluids[tank].is_empty()
+                && self.fluids[tank].same_fluid_same_components(resource)
+            {
+                return self.fill_tank(tank, resource, simulate, false);
             }
-            let chunk = resource.copy_with_amount(remaining);
-            remaining -= self.fill_tank(tank, &chunk, simulate, false);
         }
-        resource.amount - remaining
+        for tank in 0..self.tanks() {
+            if self.fluids[tank].is_empty() && self.is_fluid_valid(tank, resource, false) {
+                return self.fill_tank(tank, resource, simulate, false);
+            }
+        }
+        0
     }
 
     /// Exact port of `drainTank(tank, maxDrain, action)`.
@@ -888,31 +954,27 @@ impl MountedFluidDrawerStorage {
         out
     }
 
-    /// Drain matching fluid across tanks.
+    /// Exact port of `drain(resource, action)`: drains from the first matching tank.
     pub fn drain_matching(&mut self, resource: &FluidStackData, simulate: bool) -> FluidStackData {
         if resource.is_empty() {
             return FluidStackData::empty();
         }
         for tank in 0..self.tanks() {
             if self.fluids[tank].same_fluid_same_components(resource) {
-                let drained = self.drain_tank(tank, resource.amount, simulate);
-                if !drained.is_empty() {
-                    return drained;
-                }
+                return self.drain_tank(tank, resource.amount, simulate);
             }
         }
         FluidStackData::empty()
     }
 
-    /// Drain up to `max_drain` mB from the first non-empty tank.
+    /// Exact port of `drain(maximum, action)`: drains from the first non-empty tank.
     pub fn drain_amount(&mut self, max_drain: i32, simulate: bool) -> FluidStackData {
         if max_drain <= 0 {
             return FluidStackData::empty();
         }
         for tank in 0..self.tanks() {
-            let drained = self.drain_tank(tank, max_drain, simulate);
-            if !drained.is_empty() {
-                return drained;
+            if !self.fluids[tank].is_empty() {
+                return self.drain_tank(tank, max_drain, simulate);
             }
         }
         FluidStackData::empty()

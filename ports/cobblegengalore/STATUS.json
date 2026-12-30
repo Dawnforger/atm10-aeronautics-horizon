@@ -3,16 +3,16 @@
   "pkg_id": "cobblegengalore",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 90,
-  "tests_summary": "10/10 logic unit tests + 5/5 FakeHost SDK tests passed; content build + cargo-horizon-mod build & check passed (portable, 59,626 bytes)",
+  "status": "ready_for_verify",
+  "parity_pct": 92,
+  "tests_summary": "13/13 logic unit tests + 8/8 FakeHost SDK tests passed (0 warnings); texture_audit 100% ok=True blk=7/7 itm=7/7 arr=0; visual_block_check 7/7 PASS; content build + cargo-horizon-mod build passed (portable, 61,525 bytes, SHA-256 d5eb6b6b79eb8461bf23daa831c2a92708e1c8d2f56133b7b24dd6bc32dac2ab); wave_verify.py 45/45 passed (11.56s, 0 log errors)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cobblegengalore.hmod",
   "gaps": [
-    "BlockGenBlockEntityRenderer (live miniature result block rendered inside generator glass) not ported; uses clean-room procedural 16x16 cube_bottom_top textures instead",
+    "BlockGenBlockEntityRenderer (live miniature result block/item rendered inside generator glass) not ported; uses clean-room procedural 16x16 cube_bottom_top textures (which shadow [[jar]] upstream assets/textures/template_block_gen.json)",
     "JEI recipe category compat (BlockGenRecipeCategory / CobbleGenGaloreJeiPlugin) has no Horizon equivalent",
     "Config.tickRate TOML file persistence not wired; defaults to 20 and is configurable live via /cobblegen tickrate <ticks>",
     "Crafting recipes use vanilla minecraft:* items instead of #c:ingots/* / #c:gems/* common tags so they craft out-of-the-box without a tag mod",
-    "Native headless test pending wave-level horizon-launcher native-build (tests/headless_spec.json ready)"
+    "ARR ja_jp.json and pt_br.json lang files not copied into mod/assets/ (present in player's local jar via [[jar]] layer)"
   ]
 }

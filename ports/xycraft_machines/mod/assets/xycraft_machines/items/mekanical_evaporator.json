@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/mekanical_evaporator"
+    "model": "xycraft_machines:block/mekanical_evaporator"
   }
 }

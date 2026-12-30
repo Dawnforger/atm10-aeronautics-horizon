@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "rechiseledcreate:block/scoria_cut_polished_stairs_connecting"
+    "model": "rechiseledcreate:block/scoria_cut_polished_stairs_connecting_bottom"
   }
 }

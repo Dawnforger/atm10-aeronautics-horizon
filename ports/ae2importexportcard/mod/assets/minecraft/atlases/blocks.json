@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "ae2importexportcard:item/import_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ae2importexportcard:item/export_card"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ae2importexportcard:item/block_picker_card"
+    }
+  ]
+}

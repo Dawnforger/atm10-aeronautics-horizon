@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:electrode_gold"
+        "recipes": "modularbees:electrode_gold"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

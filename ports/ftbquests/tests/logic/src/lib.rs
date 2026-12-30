@@ -208,11 +208,18 @@ mod tests {
 
         team.locked = false;
         team.force_complete(&file, ROOT_FILE_ID, 5);
-        assert_eq!(team.completed.len(), file.quests.len() + file.tasks.len());
+        assert_eq!(
+            team.completed.len(),
+            file.chapters.len() + file.quests.len() + file.tasks.len()
+        );
+        assert!(team.is_completed(0x2001));
+        assert!(team.is_completed(0x2002));
 
         team.reset_progress(&file, 0x3001);
         assert!(!team.is_completed(0x3001));
+        assert!(!team.is_completed(0x2001));
         assert!(team.is_completed(0x3002));
+        assert!(team.is_completed(0x2002));
 
         team.reset_progress(&file, ROOT_FILE_ID);
         assert!(team.completed.is_empty());
@@ -358,5 +365,185 @@ mod tests {
         assert_eq!(arr.get_bool("flag"), Some(true));
         assert!(matches!(arr.get("ints"), Some(snbt::SnbtValue::IntArray(v)) if v == &[1, 2, 3]));
         assert!(matches!(arr.get("bytes"), Some(snbt::SnbtValue::ByteArray(v)) if v == &[1, 2]));
+    }
+
+    #[test]
+    fn snbt_modern_item_compounds_location_triples_stat_and_custom() {
+        let chapter_snbt = r#"
+        {
+            id: "000000000000A100"
+            title: "Modern SNBT"
+            quests: [
+                {
+                    id: "000000000000B100"
+                    title: "Compound Fields"
+                    tasks: [
+                        {
+                            id: "000000000000C101"
+                            type: "item"
+                            item: { id: "minecraft:emerald", count: 7 }
+                        },
+                        {
+                            id: "000000000000C102"
+                            type: "location"
+                            dimension: "minecraft:the_end"
+                            position: [I; 10, 72, -20]
+                            size: [I; 12, 6, 14]
+                        },
+                        {
+                            id: "000000000000C103"
+                            type: "stat"
+                            stat_type: "minecraft:mined"
+                            stat: "minecraft:obsidian"
+                            value: 4
+                        },
+                        {
+                            id: "000000000000C104"
+                            type: "custom"
+                            custom_id: "modpack:boss_trial"
+                            value: 3
+                        }
+                    ]
+                    rewards: [
+                        {
+                            id: "000000000000D101"
+                            type: "item"
+                            item: { id: "minecraft:golden_carrot", count: 5 }
+                        },
+                        {
+                            id: "000000000000D102"
+                            type: "loot"
+                            table_id: 37377
+                        }
+                    ]
+                }
+            ]
+        }
+        "#;
+        let table_snbt = r#"
+        {
+            id: "000000000000E100"
+            title: "Modern Table"
+            rewards: [
+                { item: { id: "minecraft:copper_ingot", count: 9 }, weight: 12.5f }
+            ]
+        }
+        "#;
+        let mut file = QuestFile::default();
+        file.load_chapter_snbt(chapter_snbt).expect("chapter");
+        file.load_reward_table_snbt(table_snbt).expect("table");
+
+        assert_eq!(
+            file.tasks[&0xC101].kind,
+            TaskKind::Item {
+                item: "minecraft:emerald".into(),
+                count: 7,
+                consume_items: false,
+            }
+        );
+        assert_eq!(
+            file.tasks[&0xC102].kind,
+            TaskKind::Location {
+                dimension: "minecraft:the_end".into(),
+                x: 10,
+                y: 72,
+                z: -20,
+                w: 12,
+                h: 6,
+                d: 14,
+            }
+        );
+        assert_eq!(
+            file.tasks[&0xC103].kind,
+            TaskKind::Stat {
+                stat_type: "minecraft:mined".into(),
+                stat: "minecraft:obsidian".into(),
+                value: 4,
+            }
+        );
+        assert_eq!(
+            file.tasks[&0xC104].kind,
+            TaskKind::Custom {
+                id: "modpack:boss_trial".into(),
+                max_progress: 3,
+            }
+        );
+        assert_eq!(
+            file.rewards[&0xD101].kind,
+            RewardKind::Item {
+                item: "minecraft:golden_carrot".into(),
+                count: 5,
+            }
+        );
+        assert_eq!(file.rewards[&0xD102].kind, RewardKind::Loot { table_id: 37377 });
+        assert_eq!(file.reward_tables[&0xE100].rewards[0].count, 9);
+        assert_eq!(file.reward_tables[&0xE100].rewards[0].weight, 13);
+    }
+
+    #[test]
+    fn single_task_force_complete_respects_other_required_tasks_and_gamestage_advances() {
+        let mut file = QuestFile::default();
+        file.chapters.insert(
+            10,
+            Chapter {
+                id: 10,
+                group_id: 0,
+                title: "Multi".into(),
+                icon: "ftbquests:book".into(),
+                order_index: 0,
+                quests: vec![20],
+            },
+        );
+        file.add_quest(
+            Quest {
+                id: 20,
+                chapter_id: 10,
+                title: "Two Tasks".into(),
+                subtitle: String::new(),
+                x: 0,
+                y: 0,
+                dependencies: vec![],
+                dependency_requirement: DependencyRequirement::AllCompleted,
+                min_required_dependencies: 0,
+                optional: false,
+                repeatable: false,
+                repeat_cooldown_secs: 0,
+                hide_until_deps_complete: false,
+                tasks: vec![30, 31],
+                rewards: vec![],
+            },
+            vec![
+                Task {
+                    id: 30,
+                    quest_id: 20,
+                    title: "A".into(),
+                    kind: TaskKind::Checkmark,
+                    optional: false,
+                },
+                Task {
+                    id: 31,
+                    quest_id: 20,
+                    title: "B".into(),
+                    kind: TaskKind::GameStage { stage: "act_two".into() },
+                    optional: false,
+                },
+            ],
+            vec![],
+        );
+
+        let mut team = TeamData::default();
+        team.force_complete(&file, 30, 1);
+        assert!(team.is_completed(30));
+        assert!(!team.is_completed(20));
+        assert!(!team.is_completed(10));
+
+        let u = team.check_game_stage(&file, "act_two", 2);
+        assert_eq!(u.completed_quests, vec![20]);
+        assert!(team.is_completed(20));
+        assert!(team.is_completed(10));
+
+        team.reset_progress(&file, 31);
+        assert!(!team.is_completed(31));
+        assert!(!team.is_completed(10));
     }
 }

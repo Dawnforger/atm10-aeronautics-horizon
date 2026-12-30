@@ -8,5 +8,18 @@
     "requires_tool": false,
     "occludes": false,
     "light": 0
+  },
+  "default_state": {
+    "face": "ceiling",
+    "powered": "false"
+  },
+  "state_light": {
+    "properties": [
+      "powered"
+    ],
+    "values": {
+      "false": 0,
+      "true": 15
+    }
   }
 }

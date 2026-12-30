@@ -5,6 +5,7 @@
 
 pub mod rules;
 mod game;
+mod optional_data;
 mod state;
 
 use game::{count_item, get_string_component, give, is_sneaking, remove_component, set_block, set_hand, set_string_component, stack, stack_id, take, tell};
@@ -16,11 +17,13 @@ use rules::{
     COMPONENT_CARD_ACCOUNT_ID, COMPONENT_ID_CARD_UUID, DYE_COLORS, ITEM_BANKING_GUIDE,
 };
 use state::RuntimeState;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
 #[derive(Default)]
 pub struct Numismatics {
     state: Arc<RuntimeState>,
+    has_create: AtomicBool,
 }
 
 // ============================================================================
@@ -127,44 +130,45 @@ impl BlockPart for DepositorPart {
             return Some(InteractionResult::SuccessServer);
         }
 
-        // Coin payment into the depositor.
+        // Coin payment into the depositor. Consume coin BEFORE crediting to prevent free-money bugs.
         if let Some(coin) = Coin::from_item_id(item_id) {
-            let res = self.state.write(&*host, |ledger| {
-                let dep = ledger
-                    .depositors
-                    .entry((dim.clone(), pos))
-                    .or_insert_with(|| DepositorState::new(self.is_brass, None));
+            let check = self.state.read(&*host, |ledger| {
+                let dep = ledger.depositors.get(&(dim.clone(), pos));
                 let paid = coin.value();
-                match dep.accept_payment(paid) {
-                    Ok(change) => {
-                        let required = dep.required_spurs();
-                        let target = dep.bound_account.unwrap_or(player);
-                        ledger.pay(target, required);
-                        Ok((required, change))
+                match dep {
+                    Some(d) => d.accept_payment(paid).map(|change| (d.required_spurs(), change, d.bound_account)),
+                    None => {
+                        let tmp = DepositorState::new(self.is_brass, None);
+                        tmp.accept_payment(paid).map(|change| (tmp.required_spurs(), change, None))
                     }
-                    Err(e) => Err(e),
                 }
             });
-            match res {
-                Ok((required, change)) => {
-                    if game::consume_hand(host, player, click.hand, 1) {
-                        if change > 0 {
-                            self.state.write(&*host, |ledger| {
-                                ledger.pay(player, change);
-                            });
-                        }
-                        tell(
-                            host,
-                            player,
-                            format!(
-                                "Deposited {} (change: {} banked).",
-                                rules::format_spurs(required),
-                                rules::format_spurs(change)
-                            ),
-                        );
-                        return Some(InteractionResult::SuccessServer);
+            match check {
+                Ok((required, change, bound)) => {
+                    if !game::consume_hand(host, player, click.hand, 1) {
+                        return Some(InteractionResult::Fail);
                     }
-                    return Some(InteractionResult::Fail);
+                    self.state.write(&*host, |ledger| {
+                        let dep = ledger
+                            .depositors
+                            .entry((dim.clone(), pos))
+                            .or_insert_with(|| DepositorState::new(self.is_brass, None));
+                        let target = bound.or(dep.bound_account).unwrap_or(player);
+                        ledger.pay(target, required);
+                        if change > 0 {
+                            ledger.pay(player, change);
+                        }
+                    });
+                    tell(
+                        host,
+                        player,
+                        format!(
+                            "Deposited {} (change: {} banked).",
+                            rules::format_spurs(required),
+                            rules::format_spurs(change)
+                        ),
+                    );
+                    return Some(InteractionResult::SuccessServer);
                 }
                 Err(reason) => {
                     tell(host, player, format!("Depositor rejected payment: {reason}."));
@@ -260,6 +264,7 @@ impl BlockPart for BankTerminalPart {
         let click = event.click;
         let held = click.stack?;
         let item_id = stack_id(&*host, held);
+        let player = click.player;
         if let Some((CardKind::BankCard, _)) = rules::parse_card_item(item_id)
             && let Some(hex) = get_string_component(held, COMPONENT_CARD_ACCOUNT_ID)
             && let Ok(acct) = u128::from_str_radix(&hex, 16)
@@ -267,8 +272,52 @@ impl BlockPart for BankTerminalPart {
             let bal = self.state.read(&*host, |ledger| ledger.balance_of(acct));
             tell(
                 host,
-                click.player,
+                player,
                 format!("Bank Card Balance: {} ({}¤)", rules::format_spurs(bal), rules::format_number(bal)),
+            );
+            return Some(InteractionResult::SuccessServer);
+        }
+        if let Some((CardKind::AuthorizedCard, _)) = rules::parse_card_item(item_id) {
+            let msg = if let Some(pair) = get_string_component(held, COMPONENT_AUTHORIZATION_PAIR)
+                && let Some((a, s)) = pair.split_once(':')
+                && let (Ok(acct), Ok(sub_id)) = (u128::from_str_radix(a, 16), u128::from_str_radix(s, 16))
+            {
+                self.state.read(&*host, |ledger| {
+                    match ledger.accounts.get(&acct).and_then(|acc| acc.sub_accounts.get(&sub_id)) {
+                        Some(sub) => {
+                            let lim = sub.total_limit.max_spend.map_or_else(|| "unlimited".to_string(), rules::format_number);
+                            format!(
+                                "Authorized Card '{}': spent {}¤ / {}¤",
+                                sub.label,
+                                rules::format_number(sub.total_limit.spent),
+                                lim
+                            )
+                        }
+                        None => "Authorized Card references a removed or unknown sub-account.".to_string(),
+                    }
+                })
+            } else {
+                "Authorized Card is blank.".to_string()
+            };
+            tell(host, player, msg);
+            return Some(InteractionResult::SuccessServer);
+        }
+        if let Some(coin) = Coin::from_item_id(item_id) {
+            let amount = if is_sneaking(&*host, player) { held.count() } else { 1 };
+            let spurs = coin.to_spurs(u64::from(amount));
+            if !game::consume_hand(host, player, click.hand, amount) {
+                return Some(InteractionResult::Fail);
+            }
+            let bal = self.state.write(&*host, |ledger| ledger.pay(player, spurs));
+            tell(
+                host,
+                player,
+                format!(
+                    "Deposited {} ({}¤). Balance: {}¤",
+                    coin.format_count(u64::from(amount)),
+                    rules::format_number(spurs),
+                    rules::format_number(bal)
+                ),
             );
             return Some(InteractionResult::SuccessServer);
         }
@@ -361,19 +410,20 @@ impl BlockPart for BlazeBankerPart {
         }
 
         if let Some(coin) = Coin::from_item_id(item_id) {
+            // Consume coin BEFORE crediting to prevent free-money bugs on failed hand updates.
+            if !game::consume_hand(host, player, click.hand, 1) {
+                return Some(InteractionResult::Fail);
+            }
             let bal = self.state.write(&*host, |ledger| {
                 let id = ledger.get_or_create_banker(&dim, pos, None);
                 ledger.pay(id, coin.value())
             });
-            if game::consume_hand(host, player, click.hand, 1) {
-                tell(
-                    host,
-                    player,
-                    format!("Deposited {} into Blaze Banker (balance: {}¤).", coin.format_count(1), rules::format_number(bal)),
-                );
-                return Some(InteractionResult::SuccessServer);
-            }
-            return Some(InteractionResult::Fail);
+            tell(
+                host,
+                player,
+                format!("Deposited {} into Blaze Banker (balance: {}¤).", coin.format_count(1), rules::format_number(bal)),
+            );
+            return Some(InteractionResult::SuccessServer);
         }
 
         None
@@ -477,39 +527,56 @@ impl BlockPart for VendorPart {
 
         // Sneak-clicking with a non-card item configures or restocks for trusted owners.
         if is_sneaking(&*host, player) {
-            let restocked = self.state.write(&*host, |ledger| {
+            let held_count = held.count().max(1);
+            let precheck = self.state.read(&*host, |ledger| {
                 let is_admin = ledger.is_admin(player);
-                let ven = ledger
-                    .vendors
-                    .entry((dim.clone(), pos))
-                    .or_insert_with(|| VendorState::new(self.creative, Some(player)));
+                let Some(ven) = ledger.vendors.get(&(dim.clone(), pos)) else {
+                    return Ok(true); // new vendor configured on click
+                };
                 if !ven.is_trusted(player, is_admin) {
                     return Err("You are not trusted on this vendor.");
                 }
                 if ven.selling_item.as_deref() != Some(item_id.as_str()) {
-                    ven.selling_item = Some(item_id.clone());
-                    ven.selling_count = held.count().max(1);
-                    if !self.creative {
-                        ven.stock = held.count();
+                    if !self.creative && ven.stock > 0 {
+                        return Err("Empty vendor stock (break or sell out) before changing the item.");
                     }
-                    Ok(format!("Configured vendor: {}x {} for {}¤.", ven.selling_count, item_id, ven.price_spurs))
-                } else if !self.creative {
-                    ven.stock = ven.stock.saturating_add(held.count());
-                    Ok(format!("Restocked vendor (stock: {}).", ven.stock))
+                    Ok(true)
                 } else {
-                    Ok(format!("Creative vendor sells {}x {} (infinite stock).", ven.selling_count, item_id))
+                    Ok(false)
                 }
             });
-            match restocked {
-                Ok(msg) => {
-                    tell(host, player, msg);
-                    return Some(InteractionResult::SuccessServer);
-                }
+            let is_switch = match precheck {
+                Ok(v) => v,
                 Err(e) => {
                     tell(host, player, e);
                     return Some(InteractionResult::Fail);
                 }
+            };
+            // Consume items BEFORE adding stock for non-creative vendors (prevents item duplication!).
+            if !self.creative && !game::consume_hand(host, player, click.hand, held_count) {
+                return Some(InteractionResult::Fail);
             }
+            let msg = self.state.write(&*host, |ledger| {
+                let ven = ledger
+                    .vendors
+                    .entry((dim.clone(), pos))
+                    .or_insert_with(|| VendorState::new(self.creative, Some(player)));
+                if is_switch {
+                    ven.selling_item = Some(item_id.clone());
+                    ven.selling_count = held_count;
+                    if !self.creative {
+                        ven.stock = held_count;
+                    }
+                    format!("Configured vendor: {}x {} for {}¤.", ven.selling_count, item_id, ven.price_spurs)
+                } else if !self.creative {
+                    ven.stock = ven.stock.saturating_add(held_count);
+                    format!("Restocked vendor (stock: {}).", ven.stock)
+                } else {
+                    format!("Creative vendor sells {}x {} (infinite stock).", ven.selling_count, item_id)
+                }
+            });
+            tell(host, player, msg);
+            return Some(InteractionResult::SuccessServer);
         }
 
         None
@@ -525,6 +592,23 @@ impl BlockPart for VendorPart {
         let pos = click.pos;
         let player = click.player;
 
+        if is_sneaking(&*host, player) {
+            let summary = self.state.read(&*host, |ledger| match ledger.vendors.get(&(dim.clone(), pos)) {
+                Some(v) => format!(
+                    "{} Vendor ({:?}) — {}x {} for {}¤ | Stock: {}",
+                    if v.creative { "Creative" } else { "Standard" },
+                    v.mode,
+                    v.selling_count,
+                    v.selling_item.as_deref().unwrap_or("<none>"),
+                    v.price_spurs,
+                    if v.creative { "∞".to_string() } else { v.stock.to_string() }
+                ),
+                None => "Vendor is unconfigured (sneak + right-click with an item to set it).".to_string(),
+            });
+            tell(host, player, summary);
+            return Some(InteractionResult::SuccessServer);
+        }
+
         let item_hint = self.state.read(&*host, |ledger| {
             ledger
                 .vendors
@@ -535,65 +619,87 @@ impl BlockPart for VendorPart {
             .as_deref()
             .map_or(0, |id| count_item(&*host, player, id));
 
-        let trade = self.state.write(&*host, |ledger| {
+        // Pre-validate trade before mutating inventory or ledger.
+        let trade_plan = self.state.read(&*host, |ledger| {
             let Some(ven) = ledger.vendors.get(&(dim.clone(), pos)).cloned() else {
                 return Err("Vendor is unconfigured (sneak + right-click with an item to set it).");
             };
             let buyer_bal = ledger.balance_of(player);
             let seller_id = ven.bound_account.unwrap_or(0);
-            let seller_bal = if seller_id != 0 {
-                ledger.balance_of(seller_id)
-            } else {
-                0
-            };
-            let mut next = ven;
-            let result = next.execute_trade(buyer_bal, seller_bal, buyer_item_count)?;
-            if result.buyer_delta_spurs < 0 {
-                ledger.deduct(player, (-result.buyer_delta_spurs) as u64, false);
-            } else if result.buyer_delta_spurs > 0 {
-                ledger.pay(player, result.buyer_delta_spurs as u64);
-            }
-            if seller_id != 0 {
-                if result.seller_delta_spurs > 0 {
-                    ledger.pay(seller_id, result.seller_delta_spurs as u64);
-                } else if result.seller_delta_spurs < 0 {
-                    ledger.deduct(seller_id, (-result.seller_delta_spurs) as u64, false);
-                }
-            }
-            ledger.vendors.insert((dim.clone(), pos), next);
-            Ok(result)
+            let seller_bal = if seller_id != 0 { ledger.balance_of(seller_id) } else { 0 };
+            let mut sim = ven;
+            let result = sim.execute_trade(buyer_bal, seller_bal, buyer_item_count)?;
+            Ok((result, seller_id, sim))
         });
 
-        match trade {
-            Ok(r) => {
-                if r.buyer_delta_spurs <= 0 {
-                    if let Some(s) = stack(&*host, &r.item_id, r.item_count) {
-                        let _ = give(host, player, s);
-                    }
-                    tell(
-                        host,
-                        player,
-                        format!("Bought {}x {} for {}¤.", r.item_count, r.item_id, -r.buyer_delta_spurs),
-                    );
-                } else {
-                    let _ = take(host, player, &r.item_id, r.item_count);
-                    tell(
-                        host,
-                        player,
-                        format!("Sold {}x {} for {}¤.", r.item_count, r.item_id, r.buyer_delta_spurs),
-                    );
-                }
-                Some(InteractionResult::SuccessServer)
-            }
+        let (r, seller_id, next_ven) = match trade_plan {
+            Ok(plan) => plan,
             Err(reason) => {
                 tell(host, player, reason);
-                Some(InteractionResult::Fail)
+                return Some(InteractionResult::Fail);
             }
+        };
+
+        if r.buyer_delta_spurs <= 0 {
+            // Sell mode: player pays Spurs and receives items. Refund/abort if inventory cannot fit them.
+            let Some(s) = stack(&*host, &r.item_id, r.item_count) else {
+                tell(host, player, format!("Vendor item '{}' is not currently registered.", r.item_id));
+                return Some(InteractionResult::Fail);
+            };
+            let leftover = give(host, player, s).map_or(0, |rem| rem.count());
+            if leftover > 0 {
+                // Return already-inserted items if partial fit failed so trade remains atomic.
+                let inserted = r.item_count.saturating_sub(leftover);
+                if inserted > 0 {
+                    let _ = take(host, player, &r.item_id, inserted);
+                }
+                tell(host, player, "Not enough inventory space to complete purchase.");
+                return Some(InteractionResult::Fail);
+            }
+            self.state.write(&*host, |ledger| {
+                let cost = (-r.buyer_delta_spurs) as u64;
+                ledger.deduct(player, cost, false);
+                if seller_id != 0 && r.seller_delta_spurs > 0 {
+                    ledger.pay(seller_id, r.seller_delta_spurs as u64);
+                }
+                ledger.vendors.insert((dim.clone(), pos), next_ven);
+            });
+            tell(
+                host,
+                player,
+                format!("Bought {}x {} for {}¤.", r.item_count, r.item_id, -r.buyer_delta_spurs),
+            );
+            Some(InteractionResult::SuccessServer)
+        } else {
+            // Buy mode: player gives items and receives Spurs. Verify full extraction first!
+            let taken = take(host, player, &r.item_id, r.item_count);
+            if taken < r.item_count {
+                if taken > 0
+                    && let Some(back) = stack(&*host, &r.item_id, taken)
+                {
+                    let _ = give(host, player, back);
+                }
+                tell(host, player, "Insufficient items in inventory to sell.");
+                return Some(InteractionResult::Fail);
+            }
+            self.state.write(&*host, |ledger| {
+                ledger.pay(player, r.buyer_delta_spurs as u64);
+                if seller_id != 0 && r.seller_delta_spurs < 0 {
+                    ledger.deduct(seller_id, (-r.seller_delta_spurs) as u64, false);
+                }
+                ledger.vendors.insert((dim.clone(), pos), next_ven);
+            });
+            tell(
+                host,
+                player,
+                format!("Sold {}x {} for {}¤.", r.item_count, r.item_id, r.buyer_delta_spurs),
+            );
+            Some(InteractionResult::SuccessServer)
         }
     }
 }
 
-/// Placement + status part for `salepoint`.
+/// Placement + status + Bank Card purchase part for `salepoint`.
 struct SalepointPart {
     state: Arc<RuntimeState>,
 }
@@ -622,22 +728,49 @@ impl BlockPart for SalepointPart {
         let player = click.player;
 
         if let Some((CardKind::BankCard, _)) = rules::parse_card_item(item_id) {
+            let Some(acct) = get_string_component(held, COMPONENT_CARD_ACCOUNT_ID)
+                .and_then(|hex| u128::from_str_radix(&hex, 16).ok())
+            else {
+                tell(host, player, "Bind this Bank Card first (right-click in air).");
+                return Some(InteractionResult::SuccessServer);
+            };
+            // Sneaking with a Bank Card binds the salepoint payout account (if trusted/new).
+            // Standing click with a Bank Card pays for a queued purchase if already configured.
             let msg = self.state.write(&*host, |ledger| {
                 let is_admin = ledger.is_admin(player);
-                let sale = ledger
-                    .salepoints
-                    .entry((dim.clone(), pos))
-                    .or_insert_with(|| SalepointState::new(Some(player)));
-                if !sale.is_trusted(player, is_admin) {
-                    return "You are not trusted on this salepoint.".to_string();
-                }
-                if let Some(hex) = get_string_component(held, COMPONENT_CARD_ACCOUNT_ID)
-                    && let Ok(acct) = u128::from_str_radix(&hex, 16)
-                {
+                let exists = ledger.salepoints.contains_key(&(dim.clone(), pos));
+                if !exists || is_sneaking(&*host, player) {
+                    let sale = ledger
+                        .salepoints
+                        .entry((dim.clone(), pos))
+                        .or_insert_with(|| SalepointState::new(Some(player)));
+                    if !sale.is_trusted(player, is_admin) {
+                        return "You are not trusted on this salepoint.".to_string();
+                    }
                     sale.bound_account = Some(acct);
                     "Bound salepoint payout account.".to_string()
                 } else {
-                    "Bind this Bank Card first (right-click in air).".to_string()
+                    let sale_snapshot = ledger.salepoints.get(&(dim.clone(), pos)).cloned();
+                    let Some(sale) = sale_snapshot else {
+                        return "Salepoint unavailable.".to_string();
+                    };
+                    let price = u64::from(sale.price_spurs);
+                    if ledger.balance_of(acct) < price {
+                        return format!("Insufficient funds on card (need {}¤).", rules::format_number(price));
+                    }
+                    ledger.deduct(acct, price, false);
+                    if let Some(target) = sale.bound_account
+                        && target != acct
+                    {
+                        ledger.pay(target, price);
+                    }
+                    let pending = if let Some(s) = ledger.salepoints.get_mut(&(dim.clone(), pos)) {
+                        s.pending_count = s.pending_count.saturating_add(1);
+                        s.pending_count
+                    } else {
+                        0
+                    };
+                    format!("Queued salepoint purchase for {}¤ (pending: {pending}).", rules::format_number(price))
                 }
             });
             tell(host, player, msg);
@@ -654,6 +787,22 @@ impl BlockPart for SalepointPart {
         let click = event.click;
         let dim = click.dimension.key().id().to_string();
         let pos = click.pos;
+        let player = click.player;
+        if is_sneaking(&*host, player) {
+            let msg = self.state.write(&*host, |ledger| {
+                let is_admin = ledger.is_admin(player);
+                let Some(s) = ledger.salepoints.get_mut(&(dim.clone(), pos)) else {
+                    return "Salepoint — Ready (sneak-click with a bound Bank Card to bind).".to_string();
+                };
+                if !s.is_trusted(player, is_admin) {
+                    return "You are not trusted on this salepoint.".to_string();
+                }
+                s.pending_count = 0;
+                "Cleared pending salepoint queue (signal: 0).".to_string()
+            });
+            tell(host, player, msg);
+            return Some(InteractionResult::SuccessServer);
+        }
         let msg = self.state.read(&*host, |ledger| match ledger.salepoints.get(&(dim, pos)) {
             Some(s) => format!(
                 "Salepoint — Price: {} | Pending: {} | Signal: {}",
@@ -663,7 +812,7 @@ impl BlockPart for SalepointPart {
             ),
             None => "Salepoint — Ready (bind a Bank Card to receive payments).".to_string(),
         });
-        tell(host, click.player, msg);
+        tell(host, player, msg);
         Some(InteractionResult::SuccessServer)
     }
 }
@@ -803,7 +952,8 @@ impl ItemPart for BankingGuidePart {
 
 #[mod_api::horizon_mod]
 impl Hooks for Numismatics {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.has_create.store(ctx.mods().get("create").is_some(), Ordering::Relaxed);
         let s = &self.state;
 
         // Block Parts (7)
@@ -950,8 +1100,26 @@ impl Hooks for Numismatics {
                 });
             }
             BLOCK_VENDOR | BLOCK_CREATIVE_VENDOR => {
+                let refund = self.state.write(&*host, |ledger| {
+                    ledger.vendors.remove(&(dim, pos)).and_then(|v| {
+                        if !v.creative && v.stock > 0 {
+                            v.selling_item.map(|id| (id, v.stock))
+                        } else {
+                            None
+                        }
+                    })
+                });
+                if let Some((item_id, count)) = refund
+                    && let Some(s) = stack(&*host, &item_id, count)
+                {
+                    let _ = give(host, uuid, s);
+                    tell(host, uuid, format!("Returned {}x {item_id} from broken vendor.", count));
+                }
+            }
+            BLOCK_BLAZE_BANKER => {
+                // Remove position mapping while preserving the bank account itself for bound cards.
                 self.state.write(&*host, |ledger| {
-                    ledger.vendors.remove(&(dim, pos));
+                    ledger.bankers.remove(&(dim, pos));
                 });
             }
             BLOCK_SALEPOINT => {
@@ -989,6 +1157,14 @@ impl Hooks for Numismatics {
         }
     }
 
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        if self.has_create.load(Ordering::Relaxed) {
+            for &(path, contents) in optional_data::CREATE_DATA {
+                event.files.push((path.to_string(), contents.as_bytes().to_vec()));
+            }
+        }
+    }
+
     fn world_saved(&self, host: &mut dyn ServerHost, _event: &mut WorldSavedEvent) {
         self.state.save(&*host);
     }
@@ -1022,7 +1198,7 @@ impl Hooks for Numismatics {
 // Commands
 // ============================================================================
 
-const COMMANDS: [&str; 17] = [
+const COMMANDS: [&str; 30] = [
     "numismatics",
     "numismatics help",
     "numismatics view",
@@ -1040,7 +1216,46 @@ const COMMANDS: [&str; 17] = [
     "numismatics bank deposit <amount:integer> <coin:word>",
     "numismatics bank withdraw <amount:integer>",
     "numismatics bank withdraw <amount:integer> <coin:word>",
+    "numismatics bank subaccount add <label:word>",
+    "numismatics bank subaccount list",
+    "numismatics bank subaccount reset <label:word>",
+    "numismatics bank subaccount limit <label:word> <amount:integer>",
+    "numismatics depositor price <pos:block_pos> <amount:integer>",
+    "numismatics depositor price <pos:block_pos> <amount:integer> <coin:word>",
+    "numismatics depositor coin <pos:block_pos> <coin:word>",
+    "numismatics vendor price <pos:block_pos> <amount:integer>",
+    "numismatics vendor price <pos:block_pos> <amount:integer> <coin:word>",
+    "numismatics vendor mode <pos:block_pos>",
+    "numismatics salepoint price <pos:block_pos> <amount:integer>",
+    "numismatics salepoint price <pos:block_pos> <amount:integer> <coin:word>",
+    "numismatics salepoint target <pos:block_pos> <target:block_pos>",
 ];
+
+fn str_or_id_arg<'a>(command: &'a CommandInvocation, name: &str) -> Option<&'a str> {
+    command.argument(name).and_then(|v| match v {
+        CommandArgumentValue::String(s) => Some(s.as_str()),
+        CommandArgumentValue::Id(id) => Some(id.path()),
+        _ => None,
+    })
+}
+
+fn command_dim(host: &dyn ServerHost, dim: DimensionKey) -> String {
+    match dim {
+        DimensionKey::OVERWORLD => "minecraft:overworld".to_string(),
+        DimensionKey::NETHER => "minecraft:the_nether".to_string(),
+        DimensionKey::END => "minecraft:the_end".to_string(),
+        other => other
+            .id(host)
+            .unwrap_or_else(|| "minecraft:overworld".to_string()),
+    }
+}
+
+fn is_op_source(source: &CommandSource) -> bool {
+    match source {
+        CommandSource::Player { permission, .. } => *permission >= PermissionLevel::Gamemasters,
+        _ => true,
+    }
+}
 
 fn run_command(
     state: &RuntimeState,
@@ -1058,14 +1273,8 @@ fn run_command(
         CommandArgumentValue::Long(n) => Some(*n),
         _ => None,
     });
-    let coin_name = command.argument("coin").and_then(|v| match v {
-        CommandArgumentValue::String(s) => Some(s.as_str()),
-        _ => None,
-    });
-    let label = command.argument("label").and_then(|v| match v {
-        CommandArgumentValue::String(s) => Some(s.as_str()),
-        _ => None,
-    });
+    let coin_name = str_or_id_arg(command, "coin");
+    let label = str_or_id_arg(command, "label");
 
     let Some(action) = rules::parse_command_action(&literals, amount, coin_name, label) else {
         return Some("Invalid /numismatics syntax. Use /numismatics help.".to_string());
@@ -1075,10 +1284,11 @@ fn run_command(
         CommandSource::Player { player, .. } => Some(player.uuid()),
         _ => None,
     };
+    let is_op = is_op_source(source);
 
     let msg = match action {
         CommandAction::Help => {
-            "Numismatics: /numismatics view | pay <player> <amt> [coin] | deduct <player> <amt> [coin] | pay_all <amt> [coin] | toggle_admin_mode | bank deposit|withdraw <amt> [coin]".to_string()
+            "Numismatics: view [player|banker] | pay|deduct|pay_all | toggle_admin_mode | bank deposit|withdraw|subaccount <add|list|reset|limit> | depositor price|coin | vendor price|mode | salepoint price|target".to_string()
         }
         CommandAction::ViewSelf => {
             let Some(uuid) = caller else {
@@ -1099,7 +1309,7 @@ fn run_command(
             let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
                 return Some("Missing block position.".to_string());
             };
-            let dim = host.dimension().to_string();
+            let dim = command_dim(&*host, command.dimension);
             let bal = state.read(&*host, |l| {
                 l.bankers
                     .get(&(dim, *pos))
@@ -1113,6 +1323,9 @@ fn run_command(
             )
         }
         CommandAction::Pay { amount, coin } => {
+            if !is_op {
+                return Some("You need operator permission to run /numismatics pay.".to_string());
+            }
             let Some(CommandArgumentValue::Player(target)) = command.argument("player") else {
                 return Some("Missing player argument.".to_string());
             };
@@ -1127,6 +1340,9 @@ fn run_command(
             )
         }
         CommandAction::Deduct { amount, coin } => {
+            if !is_op {
+                return Some("You need operator permission to run /numismatics deduct.".to_string());
+            }
             let Some(CommandArgumentValue::Player(target)) = command.argument("player") else {
                 return Some("Missing player argument.".to_string());
             };
@@ -1152,6 +1368,9 @@ fn run_command(
             }
         }
         CommandAction::PayAll { amount, coin } => {
+            if !is_op {
+                return Some("You need operator permission to run /numismatics pay_all.".to_string());
+            }
             let targets: Vec<u128> = host
                 .players()
                 .server_players()
@@ -1170,6 +1389,9 @@ fn run_command(
             let Some(uuid) = caller else {
                 return Some("Admin mode is per-player.".to_string());
             };
+            if !is_op {
+                return Some("You need operator permission to toggle admin mode.".to_string());
+            }
             let enabled = state.write(&*host, |l| l.toggle_admin_mode(uuid));
             format!(
                 "Numismatics admin mode {}.",
@@ -1295,6 +1517,160 @@ fn run_command(
             } else {
                 format!("Sub-account '{label}' not found.")
             }
+        }
+        CommandAction::DepositorPrice { amount, coin } => {
+            let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
+                return Some("Missing block position.".to_string());
+            };
+            let dim = command_dim(&*host, command.dimension);
+            let spurs = coin.to_spurs(amount).min(u64::from(u32::MAX)) as u32;
+            state.write(&*host, |l| {
+                let is_admin = is_op || caller.is_some_and(|u| l.is_admin(u));
+                let dep = l
+                    .depositors
+                    .entry((dim, *pos))
+                    .or_insert_with(|| DepositorState::new(true, caller));
+                if let Some(u) = caller
+                    && !dep.is_trusted(u, is_admin)
+                {
+                    return "You are not trusted on this depositor.".to_string();
+                }
+                dep.price_spurs = spurs;
+                format!(
+                    "Set depositor price at ({}, {}, {}) to {} ({}¤).",
+                    pos[0], pos[1], pos[2],
+                    rules::format_spurs(u64::from(spurs)),
+                    rules::format_number(u64::from(spurs))
+                )
+            })
+        }
+        CommandAction::DepositorCoin { coin } => {
+            let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
+                return Some("Missing block position.".to_string());
+            };
+            let dim = command_dim(&*host, command.dimension);
+            state.write(&*host, |l| {
+                let is_admin = is_op || caller.is_some_and(|u| l.is_admin(u));
+                let dep = l
+                    .depositors
+                    .entry((dim, *pos))
+                    .or_insert_with(|| DepositorState::new(false, caller));
+                if let Some(u) = caller
+                    && !dep.is_trusted(u, is_admin)
+                {
+                    return "You are not trusted on this depositor.".to_string();
+                }
+                dep.coin_filter = coin;
+                format!(
+                    "Set depositor coin at ({}, {}, {}) to {} ({}¤).",
+                    pos[0], pos[1], pos[2],
+                    coin.display_name(),
+                    rules::format_number(coin.value())
+                )
+            })
+        }
+        CommandAction::VendorPrice { amount, coin } => {
+            let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
+                return Some("Missing block position.".to_string());
+            };
+            let dim = command_dim(&*host, command.dimension);
+            let spurs = coin.to_spurs(amount).min(u64::from(u32::MAX)) as u32;
+            state.write(&*host, |l| {
+                let is_admin = is_op || caller.is_some_and(|u| l.is_admin(u));
+                let ven = l
+                    .vendors
+                    .entry((dim, *pos))
+                    .or_insert_with(|| VendorState::new(false, caller));
+                if let Some(u) = caller
+                    && !ven.is_trusted(u, is_admin)
+                {
+                    return "You are not trusted on this vendor.".to_string();
+                }
+                ven.price_spurs = spurs;
+                format!(
+                    "Set vendor price at ({}, {}, {}) to {} ({}¤).",
+                    pos[0], pos[1], pos[2],
+                    rules::format_spurs(u64::from(spurs)),
+                    rules::format_number(u64::from(spurs))
+                )
+            })
+        }
+        CommandAction::VendorModeToggle => {
+            let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
+                return Some("Missing block position.".to_string());
+            };
+            let dim = command_dim(&*host, command.dimension);
+            state.write(&*host, |l| {
+                let is_admin = is_op || caller.is_some_and(|u| l.is_admin(u));
+                let ven = l
+                    .vendors
+                    .entry((dim, *pos))
+                    .or_insert_with(|| VendorState::new(false, caller));
+                if let Some(u) = caller
+                    && !ven.is_trusted(u, is_admin)
+                {
+                    return "You are not trusted on this vendor.".to_string();
+                }
+                ven.mode = ven.mode.toggle();
+                format!(
+                    "Switched vendor at ({}, {}, {}) to {} mode.",
+                    pos[0], pos[1], pos[2],
+                    ven.mode.as_str()
+                )
+            })
+        }
+        CommandAction::SalepointPrice { amount, coin } => {
+            let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
+                return Some("Missing block position.".to_string());
+            };
+            let dim = command_dim(&*host, command.dimension);
+            let spurs = coin.to_spurs(amount).min(u64::from(u32::MAX)) as u32;
+            state.write(&*host, |l| {
+                let is_admin = is_op || caller.is_some_and(|u| l.is_admin(u));
+                let sale = l
+                    .salepoints
+                    .entry((dim, *pos))
+                    .or_insert_with(|| SalepointState::new(caller));
+                if let Some(u) = caller
+                    && !sale.is_trusted(u, is_admin)
+                {
+                    return "You are not trusted on this salepoint.".to_string();
+                }
+                sale.price_spurs = spurs;
+                format!(
+                    "Set salepoint price at ({}, {}, {}) to {} ({}¤).",
+                    pos[0], pos[1], pos[2],
+                    rules::format_spurs(u64::from(spurs)),
+                    rules::format_number(u64::from(spurs))
+                )
+            })
+        }
+        CommandAction::SalepointTarget => {
+            let Some(CommandArgumentValue::BlockPos(pos)) = command.argument("pos") else {
+                return Some("Missing block position.".to_string());
+            };
+            let Some(CommandArgumentValue::BlockPos(target)) = command.argument("target") else {
+                return Some("Missing target position.".to_string());
+            };
+            let dim = command_dim(&*host, command.dimension);
+            state.write(&*host, |l| {
+                let is_admin = is_op || caller.is_some_and(|u| l.is_admin(u));
+                let sale = l
+                    .salepoints
+                    .entry((dim, *pos))
+                    .or_insert_with(|| SalepointState::new(caller));
+                if let Some(u) = caller
+                    && !sale.is_trusted(u, is_admin)
+                {
+                    return "You are not trusted on this salepoint.".to_string();
+                }
+                sale.target_pos = Some(*target);
+                format!(
+                    "Bound salepoint at ({}, {}, {}) to target ({}, {}, {}).",
+                    pos[0], pos[1], pos[2],
+                    target[0], target[1], target[2]
+                )
+            })
         }
     };
 
@@ -1431,5 +1807,207 @@ mod tests {
             assert!(!stranger_ok);
             assert!(admin_ok);
         });
+    }
+
+    #[test]
+    fn subaccount_machine_config_and_id_arg_commands() {
+        let entries = vec![ModEntry::new("numismatics", Box::new(Numismatics::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let owner = host.join(10, 10);
+            owner.name = "Owner".into();
+            let owner_ref = host.player(10).expect("owner");
+            let stranger = host.join(20, 20);
+            stranger.name = "Stranger".into();
+            let stranger_ref = host.player(20).expect("stranger");
+
+            let state = RuntimeState::default();
+            let owner_src = CommandSource::Player {
+                player: owner_ref,
+                permission: PermissionLevel::Owners,
+            };
+            let user_src = CommandSource::Player {
+                player: stranger_ref,
+                permission: PermissionLevel::All,
+            };
+
+            // Verify all COMMANDS placeholders use <name:kind>
+            for usage in COMMANDS {
+                let mut rest = usage;
+                while let Some(start) = rest.find('<') {
+                    let end = rest[start..].find('>').expect("unclosed placeholder");
+                    let inner = &rest[start + 1..start + end];
+                    assert!(inner.contains(':'), "placeholder missing kind in `{usage}`");
+                    rest = &rest[start + end + 1..];
+                }
+            }
+
+            // Non-op cannot execute pay / deduct / pay_all / toggle_admin_mode
+            let pay_denied = CommandInvocation::new(
+                vec!["numismatics".into(), "pay".into()],
+                vec![
+                    CommandArgument::new("player".into(), CommandArgumentValue::Player(stranger_ref)),
+                    CommandArgument::new("amount".into(), CommandArgumentValue::Integer(1)),
+                    CommandArgument::new("coin".into(), CommandArgumentValue::Id(Identifier::parse("cog").unwrap())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &user_src, &pay_denied).unwrap().contains("operator permission"));
+
+            // Op can pay_all using CommandArgumentValue::Id for coin
+            let pay_all = CommandInvocation::new(
+                vec!["numismatics".into(), "pay_all".into()],
+                vec![
+                    CommandArgument::new("amount".into(), CommandArgumentValue::Integer(1)),
+                    CommandArgument::new("coin".into(), CommandArgumentValue::Id(Identifier::parse("cog").unwrap())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &pay_all).unwrap().contains("2 player(s)"));
+            assert_eq!(state.read(&host, |l| l.balance_of(10)), 64);
+            assert_eq!(state.read(&host, |l| l.balance_of(20)), 64);
+
+            // Sub-account add / list / limit / reset (using Id arg for label)
+            let add_sub = CommandInvocation::new(
+                vec!["numismatics".into(), "bank".into(), "subaccount".into(), "add".into()],
+                vec![CommandArgument::new("label".into(), CommandArgumentValue::Id(Identifier::parse("fuel").unwrap()))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &add_sub).unwrap().contains("fuel"));
+
+            let list_sub = CommandInvocation::new(
+                vec!["numismatics".into(), "bank".into(), "subaccount".into(), "list".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &list_sub).unwrap().contains("fuel"));
+
+            let limit_sub = CommandInvocation::new(
+                vec!["numismatics".into(), "bank".into(), "subaccount".into(), "limit".into()],
+                vec![
+                    CommandArgument::new("label".into(), CommandArgumentValue::String("fuel".into())),
+                    CommandArgument::new("amount".into(), CommandArgumentValue::Integer(512)),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &limit_sub).unwrap().contains("512"));
+
+            let reset_sub = CommandInvocation::new(
+                vec!["numismatics".into(), "bank".into(), "subaccount".into(), "reset".into()],
+                vec![CommandArgument::new("label".into(), CommandArgumentValue::String("fuel".into()))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &reset_sub).unwrap().contains("Reset"));
+
+            // Machine config ownership protection: owner configures, stranger rejected
+            let dep_price = CommandInvocation::new(
+                vec!["numismatics".into(), "depositor".into(), "price".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([2, 100, 2])),
+                    CommandArgument::new("amount".into(), CommandArgumentValue::Integer(3)),
+                    CommandArgument::new("coin".into(), CommandArgumentValue::String("cog".into())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &dep_price).unwrap().contains("192"));
+            assert!(run_command(&state, &mut host, &user_src, &dep_price).unwrap().contains("not trusted"));
+
+            let dep_coin = CommandInvocation::new(
+                vec!["numismatics".into(), "depositor".into(), "coin".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([2, 100, 2])),
+                    CommandArgument::new("coin".into(), CommandArgumentValue::String("crown".into())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &dep_coin).unwrap().contains("512"));
+
+            let ven_price = CommandInvocation::new(
+                vec!["numismatics".into(), "vendor".into(), "price".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([3, 100, 2])),
+                    CommandArgument::new("amount".into(), CommandArgumentValue::Integer(2)),
+                    CommandArgument::new("coin".into(), CommandArgumentValue::String("bevel".into())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &ven_price).unwrap().contains("16"));
+
+            let ven_mode = CommandInvocation::new(
+                vec!["numismatics".into(), "vendor".into(), "mode".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([3, 100, 2]))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &ven_mode).unwrap().contains("buy"));
+            assert!(run_command(&state, &mut host, &user_src, &ven_mode).unwrap().contains("not trusted"));
+
+            let sale_price = CommandInvocation::new(
+                vec!["numismatics".into(), "salepoint".into(), "price".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([4, 100, 2])),
+                    CommandArgument::new("amount".into(), CommandArgumentValue::Integer(1)),
+                    CommandArgument::new("coin".into(), CommandArgumentValue::String("crown".into())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &sale_price).unwrap().contains("512"));
+
+            let sale_target = CommandInvocation::new(
+                vec!["numismatics".into(), "salepoint".into(), "target".into()],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([4, 100, 2])),
+                    CommandArgument::new("target".into(), CommandArgumentValue::BlockPos([10, 100, 10])),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &sale_target).unwrap().contains("10, 100, 10"));
+
+            // View player + view banker
+            let view_p = CommandInvocation::new(
+                vec!["numismatics".into(), "view".into(), "player".into()],
+                vec![CommandArgument::new("player".into(), CommandArgumentValue::Player(owner_ref))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &view_p).unwrap().contains("Owner's balance"));
+
+            state.write(&host, |l| {
+                let id = l.get_or_create_banker("minecraft:overworld", [5, 100, 2], Some(10));
+                l.pay(id, 4096);
+            });
+            let view_b = CommandInvocation::new(
+                vec!["numismatics".into(), "view".into(), "banker".into()],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([5, 100, 2]))],
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            assert!(run_command(&state, &mut host, &owner_src, &view_b).unwrap().contains("1 Sun"));
+        });
+    }
+
+    #[test]
+    fn optional_data_gates_create_recipes_and_advancements() {
+        assert_eq!(optional_data::GATED_RECIPES, 38);
+        assert_eq!(optional_data::GATED_ADVANCEMENTS, 54);
+        assert_eq!(optional_data::CREATE_DATA.len(), 92);
+        for &(path, json_text) in optional_data::CREATE_DATA {
+            assert!(path.starts_with("data/numismatics/"), "unexpected path: {path}");
+            assert!(!json_text.contains("///"), "unfixed triple slash in {path}");
+            if path.starts_with("data/numismatics/advancement/") {
+                assert!(json_text.contains("\"recipes\""), "advancement missing 26.4.1 recipes key: {path}");
+            }
+        }
     }
 }

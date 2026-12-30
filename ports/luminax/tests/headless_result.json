@@ -1,6 +1,6 @@
 {
   "mod_id": "luminax",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e50b29b33f0f/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-52d9565e5a04/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":107,\"creative\":true,\"day_time\":27,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":6,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,65 +23,220 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Expected whitespace to end one argument, but found trailing data\",\"...ck luminax:white_luminax_block<--[HERE]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='light=15' matched=True seen=['Expected whitespace to end one argument, but found trailing data', '...ck luminax:white_luminax_block<--[HERE]', '...ck luminax:white_luminax_block<--[HERE]', 'Expected whitespace to end one argument, but found trailing data', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
+      "detail": "needle='Luminax colors (16):' matched=True seen=['Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Expected whitespace to end one argument, but found trailing data\",\"...ck luminax:dim_cyan_luminax_slab<--[HERE]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='light=0' matched=True seen=['...ck luminax:dim_cyan_luminax_slab<--[HERE]', 'Expected whitespace to end one argument, but found trailing data', '...ck luminax:white_luminax_block<--[HERE]', 'Expected whitespace to end one argument, but found trailing data', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
+      "detail": "needle='Luminax cyan (12):' matched=True seen=['Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192', 'Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab, luminax:dim_cyan_luminax_wall, luminax:dim_cyan_luminax_pressure_plate, luminax:dim_cyan_luminax_button', 'Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab, luminax:dim_cyan_luminax_wall, luminax:dim_cyan_luminax_pressure_plate, luminax:dim_cyan_luminax_button', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [White Luminax Block] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Unknown Luminax color 'ultraviolet'. Valid: white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_inventory",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "luminax:white_luminax_block count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"lumina"
+      "detail": "needle=\"Unknown Luminax color 'ultraviolet'\" matched=True seen=[\"Unknown Luminax color 'ultraviolet'. Valid: white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\", \"Unknown Luminax color 'ultraviolet'. Valid: white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\", 'Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab, luminax:dim_cyan_luminax_wall, luminax:dim_cyan_luminax_pressure_plate, luminax:dim_cyan_luminax_button', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 90, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"luminax:white_luminax_block [registered] template=minecraft:stone light=15 fullbright_model=true pickaxe=yes tag=luminax:blocks\"],\"ok\":true}"
     },
     {
-      "step": "9:wait",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "slept 0.5s"
+      "detail": "needle='luminax:white_luminax_block [registered] template=minecraft:stone light=15' matched=True seen=['luminax:white_luminax_block [registered] template=minecraft:stone light=15 fullbright_model=true pickaxe=yes tag=luminax:blocks', \"Unknown Luminax color 'ultraviolet'. Valid: white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\", 'Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab, luminax:dim_cyan_luminax_wall, luminax:dim_cyan_luminax_pressure_plate, luminax:dim_cyan_luminax_button', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
     },
     {
-      "step": "10:assert_block",
+      "step": "10:command",
       "ok": true,
-      "detail": "{\"block\":\"luminax:red_luminax_block\",\"loaded\":true,\"pos\":[0,90,0],\"state\":\"luminax:red_luminax_block\"}"
+      "detail": "{\"chat\":[\"luminax:dim_cyan_luminax_slab [registered] template=minecraft:stone_slab light=0 fullbright_model=true pickaxe=yes tag=luminax:dim_slabs\"],\"ok\":true}"
     },
     {
-      "step": "11:command",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 90, 0\"],\"ok\":true}"
+      "detail": "needle='luminax:dim_cyan_luminax_slab [registered] template=minecraft:stone_slab light=0' matched=True seen=['luminax:white_luminax_block [registered] template=minecraft:stone light=15 fullbright_model=true pickaxe=yes tag=luminax:blocks', \"Unknown Luminax color 'ultraviolet'. Valid: white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\", 'Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab, luminax:dim_cyan_luminax_wall, luminax:dim_cyan_luminax_pressure_plate, luminax:dim_cyan_luminax_button', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
     },
     {
-      "step": "12:wait",
+      "step": "12:command",
       "ok": true,
-      "detail": "slept 0.5s"
+      "detail": "{\"chat\":[\"luminax:dim_blue_luminax_button [registered] template=minecraft:stone_button light=0 fullbright_model=true pickaxe=no tag=luminax:dim_buttons\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_block",
+      "step": "13:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"luminax:dim_blue_luminax_stairs\",\"loaded\":true,\"pos\":[1,90,0],\"state\":\"luminax:dim_blue_luminax_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]\"}"
+      "detail": "needle='luminax:dim_blue_luminax_button [registered] template=minecraft:stone_button light=0 fullbright_model=true pickaxe=no' matched=True seen=['luminax:white_luminax_block [registered] template=minecraft:stone light=15 fullbright_model=true pickaxe=yes tag=luminax:blocks', \"Unknown Luminax color 'ultraviolet'. Valid: white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\", 'Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab, luminax:dim_cyan_luminax_wall, luminax:dim_cyan_luminax_pressure_plate, luminax:dim_cyan_luminax_button', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Not a Luminax block id: 'minecraft:stone'\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle=\"Not a Luminax block id: 'minecraft:stone'\" matched=True seen=['luminax:white_luminax_block [registered] template=minecraft:stone light=15 fullbright_model=true pickaxe=yes tag=luminax:blocks', \"Unknown Luminax color 'ultraviolet'. Valid: white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink\", 'Luminax cyan (12): luminax:cyan_luminax_block, luminax:cyan_luminax_stairs, luminax:cyan_luminax_slab, luminax:cyan_luminax_wall, luminax:cyan_luminax_pressure_plate, luminax:cyan_luminax_button, luminax:dim_cyan_luminax_block, luminax:dim_cyan_luminax_stairs, luminax:dim_cyan_luminax_slab, luminax:dim_cyan_luminax_wall, luminax:dim_cyan_luminax_pressure_plate, luminax:dim_cyan_luminax_button', 'Luminax colors (16): white, light_gray, gray, black, brown, red, orange, yellow, lime, green, cyan, light_blue, blue, purple, magenta, pink', 'Luminax 1.3.1 (luminax): 192 blocks (16 colors x 2 tiers x 6 shapes), bright_light=15, dim_light=0, loaded=192/192']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Magenta Luminax Block] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "luminax:magenta_luminax_block count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"lumina"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Could not set the block\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 20, 100, 10\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 30, 100, 30\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Could not set the block\"],\"ok\":true}"
+    },
+    {
+      "step": "27:wait",
+      "ok": true,
+      "detail": "slept 1.0s"
+    },
+    {
+      "step": "28:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"luminax:white_luminax_block\",\"loaded\":true,\"pos\":[10,100,10],\"state\":\"luminax:white_luminax_block\"}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"luminax:orange_luminax_slab\",\"loaded\":true,\"pos\":[12,100,10],\"state\":\"luminax:orange_luminax_slab[type=bottom,waterlogged=false]\"}"
+    },
+    {
+      "step": "30:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"luminax:dim_blue_luminax_stairs\",\"loaded\":true,\"pos\":[14,100,10],\"state\":\"luminax:dim_blue_luminax_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"luminax:lime_luminax_wall\",\"loaded\":true,\"pos\":[16,100,10],\"state\":\"luminax:lime_luminax_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]\"}"
+    },
+    {
+      "step": "32:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"luminax:dim_purple_luminax_pressure_plate\",\"loaded\":true,\"pos\":[18,100,10],\"state\":\"luminax:dim_purple_luminax_pressure_plate[powered=false]\"}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"luminax:yellow_luminax_button\",\"loaded\":true,\"pos\":[20,100,10],\"state\":\"luminax:yellow_luminax_button[face=floor,facing=north,powered=false]\"}"
+    },
+    {
+      "step": "34:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"luminax:dim_cyan_luminax_block\",\"loaded\":true,\"pos\":[30,100,30],\"state\":\"luminax:dim_cyan_luminax_block\"}"
+    },
+    {
+      "step": "35:raw",
+      "ok": true,
+      "detail": "{\"block\":\"e\",\"from\":[11,100,10],\"sky\":\"f\",\"to\":[11,100,10]}"
+    },
+    {
+      "step": "36:raw",
+      "ok": true,
+      "detail": "{\"block\":\"0\",\"from\":[31,100,30],\"sky\":\"f\",\"to\":[31,100,30]}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [White Luminax Block] from loot table luminax:blocks/white_luminax_block\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_inventory",
+      "ok": true,
+      "detail": "luminax:white_luminax_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"lumina"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Dim Cyan Luminax Block] from loot table luminax:blocks/dim_cyan_luminax_block\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_inventory",
+      "ok": true,
+      "detail": "luminax:dim_cyan_luminax_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"lumina"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Orange Luminax Slab] from loot table luminax:blocks/orange_luminax_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_inventory",
+      "ok": true,
+      "detail": "luminax:orange_luminax_slab count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"lumina"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Yellow Luminax Button] from loot table luminax:blocks/yellow_luminax_button\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_inventory",
+      "ok": true,
+      "detail": "luminax:yellow_luminax_button count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"lumina"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/pine.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:pine_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:pine_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:pine_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/rainbow_eucalyptus.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/redwood.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/silver_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/skyris.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:green_apple\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/spirit.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_mangrove.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/willow.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:willow_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:willow_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:willow_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/witch_hazel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yucca.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_fruit\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/zelkova.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/aspen.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:aspen_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:aspen_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:aspen_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/baobab.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:baobab_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:baobab_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:baobab_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/blooming_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/chestnut.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/ebony.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:ebony_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:ebony_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:ebony_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fan_palm_sprout.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_sprout; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fir.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fir_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fir_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fir_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/larch.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:larch_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:larch_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:larch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_oak.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_leaves\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: a native mod's command was left out: `cobblegen tickrate <ticks:int>`: unknown kind `int`\nHorizon: a native mod's command was left out: `cobblegen inspect <x:int> <y:int> <z:int>`: unknown kind `int`\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: network recipes key: mods=4c4bbb features=b8acb3 packs=d5dfec resources=4fd93d defaults=3667c4 recipes=01c593\nHorizon: the network recipes are built (1281 pack files, inert packs: false)\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 8.66
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/b27c5a0469d31d05\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4729 images in 4538 places (191 repeats share one)\nHorizon: block sprites: 1339 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.75s\nload pack tables: 2.88s\nload items: 3.05s\nHorizon: resources loaded in 3.1s; 51824 block states, 1878 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-luminax-112427-18712.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=bc183d features=d3f4da packs=26273c resources=94ef31 defaults=a364c8 recipes=e62b6b\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 749.580267ms\nHorizon: live features ready in 817.564013ms\nHorizon: network recipes key: mods=552e30 features=71e59f packs=db366f resources=ad0ef5 defaults=87d111 recipes=d4fabb\nHorizon: the network recipes are built (690 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 10.4
 }

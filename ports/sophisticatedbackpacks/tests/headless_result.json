@@ -1,6 +1,6 @@
 {
   "mod_id": "sophisticatedbackpacks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8db2655921ef/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='sophisticatedbackpacks:netherite_backpack' matched=True seen=['Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+      "detail": "needle='sophisticatedbackpacks:netherite_backpack' matched=True seen=['Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
     },
     {
       "step": "2:command",
@@ -28,20 +28,180 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='Gave 1x sophisticatedbackpacks:iron_backpack' matched=True seen=['Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+      "detail": "needle='Gave 1x sophisticatedbackpacks:iron_backpack' matched=True seen=['Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Installed magnet_upgrade in upgrade slot 0 (1/2).\"],\"ok\":true}"
+      "detail": "sophisticatedbackpacks:iron_backpack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Iron Backpack | 54 slots (0 filled) | Upgrades: 1/2 | Stack mult: 1x | [0] magnet_upgrade (ON)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Installed magnet_upgrade in upgrade slot 0 (1/2).\"],\"ok\":true}"
+    },
+    {
+      "step": "6:assert_message",
+      "ok": true,
+      "detail": "needle='Installed magnet_upgrade in upgrade slot 0' matched=True seen=['Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)', 'Installed magnet_upgrade in upgrade slot 0 (1/2).', 'Installed magnet_upgrade in upgrade slot 0 (1/2).', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added minecraft:cobblestone in magnet_upgrade filter.\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='Added minecraft:cobblestone in magnet_upgrade filter' matched=True seen=['Added minecraft:cobblestone in magnet_upgrade filter.', 'Added minecraft:cobblestone in magnet_upgrade filter.', 'Installed magnet_upgrade in upgrade slot 0 (1/2).', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set magnet_upgrade filter mode to BLOCK-LIST.\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='BLOCK-LIST' matched=True seen=['Set magnet_upgrade filter mode to BLOCK-LIST.', 'Added minecraft:cobblestone in magnet_upgrade filter.', 'Installed magnet_upgrade in upgrade slot 0 (1/2).', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Upgrade slot 0 is now OFF.\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='OFF' matched=True seen=['Set magnet_upgrade filter mode to BLOCK-LIST.', 'Added minecraft:cobblestone in magnet_upgrade filter.', 'Installed magnet_upgrade in upgrade slot 0 (1/2).', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Iron Backpack | 54 slots (0 filled) | Upgrades: 1/2 | Stack mult: 1x | [0] magnet_upgrade (OFF)\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Iron Backpack | 54 slots' matched=True seen=['Set magnet_upgrade filter mode to BLOCK-LIST.', 'Added minecraft:cobblestone in magnet_upgrade filter.', 'Installed magnet_upgrade in upgrade slot 0 (1/2).', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed magnet_upgrade from upgrade slot 0.\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Removed magnet_upgrade' matched=True seen=['Set magnet_upgrade filter mode to BLOCK-LIST.', 'Added minecraft:cobblestone in magnet_upgrade filter.', 'Installed magnet_upgrade in upgrade slot 0 (1/2).', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:magnet_upgrade count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1x sophisticatedbackpacks:stack_upgrade_omega_tier.\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:stack_upgrade_omega_tier count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Backpack] from loot table sophisticatedbackpacks:blocks/backpack\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:backpack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Copper Backpack] from loot table sophisticatedbackpacks:blocks/copper_backpack\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:copper_backpack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Iron Backpack] from loot table sophisticatedbackpacks:blocks/iron_backpack\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:iron_backpack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Gold Backpack] from loot table sophisticatedbackpacks:blocks/gold_backpack\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:gold_backpack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Diamond Backpack] from loot table sophisticatedbackpacks:blocks/diamond_backpack\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:diamond_backpack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Netherite Backpack] from loot table sophisticatedbackpacks:blocks/netherite_backpack\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedbackpacks:netherite_backpack count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.64s\nload items: 0.81s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticatedbackpacks-1239044-83977.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 318.317043ms\nHorizon: live features ready in 385.807957ms\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.65
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/f56ace25e3e24512\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4796 images in 4605 places (191 repeats share one)\nHorizon: block sprites: 1341 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.14s\nload pack tables: 3.23s\nload items: 3.38s\nHorizon: resources loaded in 3.4s; 37846 block states, 1757 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticatedbackpacks-421385-32954.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=a58926 features=b7d560 packs=75afbb resources=4efd54 defaults=d3ede1 recipes=a28107\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 717.477958ms\nHorizon: live features ready in 777.519265ms\nHorizon: network recipes key: mods=b837ea features=646b40 packs=f9441c resources=208798 defaults=f5b548 recipes=cfc1bc\nHorizon: the network recipes are built (84 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 10.12
 }

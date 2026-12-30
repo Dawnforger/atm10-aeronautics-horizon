@@ -96,6 +96,7 @@ def convert_structure(obj: dict) -> dict:
         out["type"] = "minecraft:jigsaw"
         # Horizon 0342a42's `jigsaw_in_range` enforces vanilla `Codec.intRange(0, 20)` on `size`
         # (and marks anything > 20 as Unsupported). Clamp `arena` (30 -> 20) so it still spawns.
+        # Verified: mss:arena's jigsaw pool graph has max depth 4, so zero pieces are truncated.
         if isinstance(out.get("size"), int) and out["size"] > 20:
             out["size"] = 20
         cannot_liquid = out.pop("cannot_spawn_in_liquid", None)
@@ -293,6 +294,9 @@ def main() -> None:
     loot_out = MOD_DIR / "data" / "mss" / "loot_table"
     if loot_out.exists():
         shutil.rmtree(loot_out)
+    tags_out = MOD_DIR / "data" / "mss" / "tags"
+    if tags_out.exists():
+        shutil.rmtree(tags_out)
 
     counts = {
         "structure": 0,
@@ -301,6 +305,7 @@ def main() -> None:
         "processor_list": 0,
     }
     loot_fixed = 0
+    tags_fixed = 0
 
     with zipfile.ZipFile(JAR_PATH) as z:
         available_nbts = {
@@ -332,6 +337,18 @@ def main() -> None:
                     conv = cc.convert_loot_table(conv)
                     cc.write_json(MOD_DIR / name, conv)
                     loot_fixed += 1
+            elif name == "data/mss/tags/worldgen/biome/has_structure/swampy_biomes.json":
+                # Upstream lists only optional byg:* biomes and #c:is_swamp, which resolves to
+                # 0 biomes in stock Horizon 26.4.1 (no c:* tags), making mss:muddy_water_hole
+                # unspawnable. Preserve all upstream entries and add vanilla swamp biomes.
+                obj = json.loads(z.read(name).decode("utf-8"))
+                vals = list(obj.get("values", []))
+                for vanilla_biome in ("minecraft:swamp", "minecraft:mangrove_swamp"):
+                    if vanilla_biome not in vals:
+                        vals.append(vanilla_biome)
+                obj["values"] = vals
+                cc.write_json(MOD_DIR / name, obj)
+                tags_fixed += 1
 
     # 3. Guarantee ARR compliance: mod/assets/ must stay empty.
     assets_dir = MOD_DIR / "assets"
@@ -341,6 +358,7 @@ def main() -> None:
     print(f"[ARR_USE_JAR] staged={TAKE_PREFIXES}")
     print(f"[WORLDGEN] converted={counts} total={sum(counts.values())}")
     print(f"[LOOT_FIX] normalized={loot_fixed} loot tables with explicit minecraft:uniform type")
+    print(f"[TAG_FIX] overridden={tags_fixed} biome tags (swampy_biomes vanilla fallback)")
 
 
 if __name__ == "__main__":

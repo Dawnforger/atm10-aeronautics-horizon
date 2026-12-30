@@ -8,7 +8,7 @@
   ],
   "textures": {
     "1": "minecraft:block/copper_block",
-    "particle": "block/copper_block"
+    "particle": "minecraft:block/copper_block"
   },
   "elements": [
     {

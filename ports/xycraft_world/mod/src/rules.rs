@@ -4,7 +4,7 @@
 //! Every block ID, item ID, hardness, explosion resistance, light level, XP drop, redstone lamp
 //! formula, and worldgen parameter is derived from clean-room analysis of `xycraft_world-0.7.53`.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 
 /// Mod identifier used in Horizon namespaces.
 pub const MOD_ID: &str = "xycraft_world";
@@ -489,6 +489,7 @@ pub fn all_blocks() -> Vec<BlockSpec> {
     }
 
     // --- Aurey blocks (64: fx, fx_glowing, matte, matte_glowing × 16 dyes) ---
+    // Mirrors AureyBlock: calls `.instabreak()` (hardness 0.0) and drops/picks matte pink.
     for dye in DyeColor::ALL {
         for (prefix, glowing) in [
             ("aurey_block_fx", false),
@@ -501,11 +502,16 @@ pub fn all_blocks() -> Vec<BlockSpec> {
                 BlockKind::AureyBlock,
                 "minecraft:amethyst_block",
             );
-            b.hardness = 1.5;
-            b.explosion_resistance = 6.0;
+            b.hardness = 0.0;
+            b.explosion_resistance = 0.0;
             b.light = if glowing { 15 } else { 0 };
             b.sounds = "minecraft:amethyst_block";
             b.requires_tool = false;
+            b.pick_item = Some(if glowing {
+                format!("{MOD_ID}:aurey_block_matte_glowing_pink")
+            } else {
+                format!("{MOD_ID}:aurey_block_matte_pink")
+            });
             b.dye_color = Some(dye);
             b.glowing = glowing;
             out.push(b);
@@ -553,6 +559,7 @@ pub fn all_blocks() -> Vec<BlockSpec> {
             g.sounds = "minecraft:glass";
             g.requires_tool = false;
             g.occludes = false;
+            g.pick_item = Some(format!("{MOD_ID}:{prefix}_white"));
             g.dye_color = Some(dye);
             g.glowing = glowing;
             out.push(g);
@@ -560,6 +567,7 @@ pub fn all_blocks() -> Vec<BlockSpec> {
     }
 
     // --- Lamps (cube 16, flush 16, lantern 16, pillar 16, pole 17, rgb 16, rgb_inverted 16 = 113) ---
+    // Mirrors SidedLightSourceBlock: `.noOcclusion().destroyTime(2.0f)` and white pick/loot drops.
     for dye in DyeColor::ALL {
         for prefix in ["lamp_cube", "lamp_flush", "lamp_lantern"] {
             let mut l = BlockSpec::base(
@@ -567,11 +575,12 @@ pub fn all_blocks() -> Vec<BlockSpec> {
                 BlockKind::SidedLamp,
                 "minecraft:lantern",
             );
-            l.hardness = 3.5;
-            l.explosion_resistance = 3.5;
+            l.hardness = 2.0;
+            l.explosion_resistance = 2.0;
             l.light = 15;
             l.sounds = "minecraft:lantern";
             l.occludes = false;
+            l.pick_item = Some(format!("{MOD_ID}:{prefix}_white"));
             l.dye_color = Some(dye);
             l.glowing = true;
             out.push(l);
@@ -582,11 +591,12 @@ pub fn all_blocks() -> Vec<BlockSpec> {
             BlockKind::PillarLamp,
             "minecraft:lantern",
         );
-        pillar.hardness = 3.5;
-        pillar.explosion_resistance = 3.5;
+        pillar.hardness = 2.0;
+        pillar.explosion_resistance = 2.0;
         pillar.light = 15;
         pillar.sounds = "minecraft:lantern";
         pillar.occludes = false;
+        pillar.pick_item = Some(format!("{MOD_ID}:lamp_pillar_white"));
         pillar.dye_color = Some(dye);
         pillar.glowing = true;
         out.push(pillar);
@@ -754,6 +764,34 @@ pub fn rgb_glass_id(dye: DyeColor, glowing: bool) -> String {
     }
 }
 
+/// Parse an Aurey block ID into `(DyeColor, is_fx, glowing)`.
+pub fn aurey_block_info(block_id: &str) -> Option<(DyeColor, bool, bool)> {
+    let path = block_id.strip_prefix(&format!("{MOD_ID}:"))?;
+    if let Some(slug) = path.strip_prefix("aurey_block_fx_glowing_") {
+        return DyeColor::from_slug(slug).map(|d| (d, true, true));
+    }
+    if let Some(slug) = path.strip_prefix("aurey_block_fx_") {
+        return DyeColor::from_slug(slug).map(|d| (d, true, false));
+    }
+    if let Some(slug) = path.strip_prefix("aurey_block_matte_glowing_") {
+        return DyeColor::from_slug(slug).map(|d| (d, false, true));
+    }
+    if let Some(slug) = path.strip_prefix("aurey_block_matte_") {
+        return DyeColor::from_slug(slug).map(|d| (d, false, false));
+    }
+    None
+}
+
+/// Format an Aurey block ID from `(DyeColor, is_fx, glowing)`.
+pub fn aurey_block_id(dye: DyeColor, is_fx: bool, glowing: bool) -> String {
+    match (is_fx, glowing) {
+        (true, true) => format!("{MOD_ID}:aurey_block_fx_glowing_{}", dye.slug()),
+        (true, false) => format!("{MOD_ID}:aurey_block_fx_{}", dye.slug()),
+        (false, true) => format!("{MOD_ID}:aurey_block_matte_glowing_{}", dye.slug()),
+        (false, false) => format!("{MOD_ID}:aurey_block_matte_{}", dye.slug()),
+    }
+}
+
 /// Returns true for blocks immune to explosions and non-player entity destruction.
 pub fn is_immortal_block(block_id: &str) -> bool {
     let Some(path) = block_id.strip_prefix(&format!("{MOD_ID}:")) else {
@@ -839,7 +877,7 @@ pub struct AtmosphereVolume {
 /// Per-dimension spatial cache mirroring `Atmosphere` / `AtmosphereVolumeCache`.
 #[derive(Clone, Debug, Default)]
 pub struct AtmosphereVolumeCache {
-    by_dim: HashMap<String, BTreeMap<[i32; 3], AtmosphereVolume>>,
+    by_dim: BTreeMap<String, BTreeMap<[i32; 3], AtmosphereVolume>>,
 }
 
 impl AtmosphereVolumeCache {

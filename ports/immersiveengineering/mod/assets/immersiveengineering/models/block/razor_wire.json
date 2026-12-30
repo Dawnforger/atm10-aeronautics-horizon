@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "immersiveengineering:block/metal_decoration/razor_wire"
+  }
+}

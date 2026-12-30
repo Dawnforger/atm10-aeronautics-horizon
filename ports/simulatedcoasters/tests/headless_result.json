@@ -1,6 +1,6 @@
 {
   "mod_id": "simulatedcoasters",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-4217b354c6bc/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -13,100 +13,260 @@
     {
       "step": "0:command",
       "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"simulatedcoasters: cleared all links, dyes, rivets, and pending balloons\"],\"ok\":true}"
+    },
+    {
+      "step": "2:assert_message",
+      "ok": true,
+      "detail": "needle='cleared all links' matched=True seen=['No items were found on player Player93151', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
       "detail": "{\"chat\":[\"simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='max_span=45' matched=True seen=['simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='anchors_linked=0' matched=True seen=['No items were found on player Player93151', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons', 'No items were found on player Player93151']"
     },
     {
-      "step": "2:command",
+      "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"bezier valid=true straight=20.00 arc_len=20.00 max_span=45\"],\"ok\":true}"
-    },
-    {
-      "step": "3:assert_message",
-      "ok": true,
-      "detail": "needle='valid=true' matched=True seen=['bezier valid=true straight=20.00 arc_len=20.00 max_span=45', 'bezier valid=true straight=20.00 arc_len=20.00 max_span=45', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
-    },
-    {
-      "step": "4:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"chainlift rpm=256 speed=16.00bps accel=32.0bps2 max_span=64m\"],\"ok\":true}"
-    },
-    {
-      "step": "5:assert_message",
-      "ok": true,
-      "detail": "needle='speed=16.00bps' matched=True seen=['chainlift rpm=256 speed=16.00bps accel=32.0bps2 max_span=64m', 'bezier valid=true straight=20.00 arc_len=20.00 max_span=45', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "{\"chat\":[\"Successfully filled 105 block(s)\"],\"ok\":true}"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"rivet deg=75 next=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='next=0' matched=True seen=['chainlift rpm=256 speed=16.00bps accel=32.0bps2 max_span=64m', 'bezier valid=true straight=20.00 arc_len=20.00 max_span=45', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"balloon clearance=3.0 hover_factor=1.000 tether_radius=4.0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:command",
       "ok": true,
-      "detail": "needle='hover_factor=1.000' matched=True seen=['chainlift rpm=256 speed=16.00bps accel=32.0bps2 max_span=64m', 'bezier valid=true straight=20.00 arc_len=20.00 max_span=45', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [Track Anchorpoint] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Coaster Track] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [Coaster Cart] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Rivet] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Dropped 1 [Track Anchorpoint] from loot table simulatedcoasters:blocks/coaster_anchorpoint\"],\"ok\":true}"
     },
     {
-      "step": "14:command",
+      "step": "14:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [Red Balloon] to Player93151\"],\"ok\":true}"
+      "detail": "simulatedcoasters:coaster_anchorpoint count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simula"
     },
     {
       "step": "15:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Dropped 1 [Coaster Cart] from loot table simulatedcoasters:blocks/coaster_cart\"],\"ok\":true}"
     },
     {
-      "step": "16:command",
+      "step": "16:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 65, 0\"],\"ok\":true}"
+      "detail": "simulatedcoasters:coaster_cart count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simula"
     },
     {
       "step": "17:command",
       "ok": true,
-      "detail": "{\"chat\":[\"balloon pop pos=[2, 65, 0] popped=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Dropped 1 [Red Balloon] from loot table simulatedcoasters:blocks/red_balloon\"],\"ok\":true}"
     },
     {
-      "step": "18:assert_message",
+      "step": "18:assert_inventory",
       "ok": true,
-      "detail": "needle='popped=true' matched=True seen=['chainlift rpm=256 speed=16.00bps accel=32.0bps2 max_span=64m', 'bezier valid=true straight=20.00 arc_len=20.00 max_span=45', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "simulatedcoasters:red_balloon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simula"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Rivet] from loot table simulatedcoasters:blocks/rivet\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_inventory",
+      "ok": true,
+      "detail": "simulatedcoasters:rivet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simula"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Coaster Track] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_inventory",
+      "ok": true,
+      "detail": "simulatedcoasters:coaster_track count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"simula"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"bezier valid=true straight=20.00 arc_len=20.00 max_span=45\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='valid=true' matched=True seen=['No blocks were filled', 'Successfully filled 105 block(s)', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"anchor link ok=true arc_len=10.00\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='anchor link ok=true' matched=True seen=['No blocks were filled', 'Successfully filled 105 block(s)', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"anchor dye ok=true updated=1 color=#a2322b\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='anchor dye ok=true' matched=True seen=['No blocks were filled', 'Successfully filled 105 block(s)', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"cart link ok=true total_links=1\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='cart link ok=true' matched=True seen=['No blocks were filled', 'Successfully filled 105 block(s)', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"chainlift rpm=256 speed=16.00bps accel=32.0bps2 max_span=64m\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='speed=16.00bps' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 105 block(s)', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m', 'simulatedcoasters: cleared all links, dyes, rivets, and pending balloons']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"chainlift step from=0.00 to=1.60 target=16.00bps dt=0.05s\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='to=1.60' matched=True seen=['Changed the block at 10, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 105 block(s)', 'simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"rivet deg=75 next=0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='next=0' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 105 block(s)']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"rivet pos=[8, 100, 0] deg=0\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='deg=0' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"balloon clearance=3.0 hover_factor=1.000 tether_radius=4.0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='hover_factor=1.000' matched=True seen=['Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 10, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"balloon pop pos=[6, 100, 0] popped=true\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='popped=true' matched=True seen=['Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 10, 100, 0']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"anchor unlink pos=[0, 100, 0] removed=1\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='removed=1' matched=True seen=['Dropped 1 [Track Anchorpoint] from loot table simulatedcoasters:blocks/coaster_anchorpoint', 'Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0']"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"cart unlink pos=[2, 100, 0] removed=1\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_message",
+      "ok": true,
+      "detail": "needle='removed=1' matched=True seen=['Dropped 1 [Coaster Cart] from loot table simulatedcoasters:blocks/coaster_cart', 'Dropped 1 [Track Anchorpoint] from loot table simulatedcoasters:blocks/coaster_anchorpoint', 'Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0']"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"simulatedcoasters: cleared all links, dyes, rivets, and pending balloons\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_message",
+      "ok": true,
+      "detail": "needle='cleared all links' matched=True seen=['Dropped 1 [Red Balloon] from loot table simulatedcoasters:blocks/red_balloon', 'Dropped 1 [Coaster Cart] from loot table simulatedcoasters:blocks/coaster_cart', 'Dropped 1 [Track Anchorpoint] from loot table simulatedcoasters:blocks/coaster_anchorpoint', 'Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0']"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"simulatedcoasters: anchors_linked=0 dyed_links=0 train_links=0 rivets=0 balloons_pending=0 max_span=45 max_chain_lift=64m\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_message",
+      "ok": true,
+      "detail": "needle='anchors_linked=0' matched=True seen=['Dropped 1 [Rivet] from loot table simulatedcoasters:blocks/rivet', 'Dropped 1 [Red Balloon] from loot table simulatedcoasters:blocks/red_balloon', 'Dropped 1 [Coaster Cart] from loot table simulatedcoasters:blocks/coaster_cart', 'Dropped 1 [Track Anchorpoint] from loot table simulatedcoasters:blocks/coaster_anchorpoint', 'Changed the block at 8, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.58s\nload pack tables: 0.68s\nload items: 0.85s\nHorizon: resources loaded in 0.9s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-simulatedcoasters-1121909-39503.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 379.236385ms\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 441.988478ms\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 4.98
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/a81bdd38cd58124e\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4751 images in 4560 places (191 repeats share one)\nHorizon: block models incomplete (assets/mahoutsukai/models/block/mana_circuit_magitech.json); using the missing model\nHorizon: missing block model mahoutsukai:block/mana_circuit_magitech: assets/mahoutsukai/models/block/mana_circuit_magitech.json\nHorizon: missing block model mahoutsukai:block/black_fire_up_alt1: assets/mahoutsukai/models/block/black_fire_up_alt1.json\nHorizon: missing block model mahoutsukai:block/black_fire_up_alt0: assets/mahoutsukai/models/block/black_fire_up_alt0.json\nHorizon: missing block model mahoutsukai:block/black_fire_up1: assets/mahoutsukai/models/block/black_fire_up1.json\nHorizon: missing block model mahoutsukai:block/black_fire_up0: assets/mahoutsukai/models/block/black_fire_up0.json\nHorizon: missing block model mahoutsukai:block/black_fire_side_alt1: assets/mahoutsukai/models/block/black_fire_side_alt1.json\nHorizon: missing block model mahoutsukai:block/black_fire_side_alt0: assets/mahoutsukai/models/block/black_fire_side_alt0.json\nHorizon: missing block model mahoutsukai:block/black_fire_side1: assets/mahoutsukai/models/block/black_fire_side1.json\nHorizon: missing block model mahoutsukai:block/black_fire_side0: assets/mahoutsukai/models/block/black_fire_side0.json\nHorizon: missing block model mahoutsukai:block/black_fire_floor1: assets/mahoutsukai/models/block/black_fire_floor1.json\nHorizon: missing block model mahoutsukai:block/black_fire_floor0: assets/mahoutsukai/models/block/black_fire_floor0.json\nHorizon: block sprites: 1334 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.46s\nload pack tables: 0.55s\nload items: 0.68s\nHorizon: resources loaded in 0.7s; 38450 block states, 1781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-simulatedcoasters-486734-25868.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 124.374433ms\nHorizon: network recipes key: mods=974c81 features=87043b packs=9219a2 resources=22abfc defaults=5d2a19 recipes=00f693\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 163.698122ms\nHorizon: network recipes key: mods=83c3cf features=2663cd packs=693609 resources=79f889 defaults=a7b4f3 recipes=87405f\nHorizon: the network recipes are built (55 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.69
 }

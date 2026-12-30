@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/lead"
-    }
+    "a": "#c:nuggets/lead"
   },
   "result": {
     "id": "alltheores:lead_ingot",

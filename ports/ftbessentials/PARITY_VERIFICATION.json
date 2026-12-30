@@ -1,0 +1,19 @@
+{
+  "port_id": "ftbessentials",
+  "verdict": "APPROVED",
+  "parity_pct": 92,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 PlayerRef::open_station requires inventory ItemKey keep-list for stillValid; players with an empty inventory have /crafting, /anvil, /smithing, /stonecutter (and /open variants) close on the next tick.",
+    "/invsee opens a read-only 45-slot chest menu snapshot rather than a live bidirectional OtherPlayerInventory (Horizon menu_clicked does not mutate cursor stacks).",
+    "Optional FTBRanks, LuckPerms, FTB Team Bases, and FTBLibrary sidebar button integrations are omitted; op level 2 is used for admin/permission checks.",
+    "/leaderboard aggregates online players' statistics rather than offline player stat files.",
+    "/tp_offline supports name lookup (<player:word> [pos:vec3]); upstream id <uuid> subcommand and tpo alias are omitted to avoid Brigadier literal/word ambiguity.",
+    "Runtime config uses clean-room key=value config.toml in world_data_files() (reloaded via /ftbessentials reload) rather than upstream FTBLibrary SNBT format.",
+    "ARR_USE_JAR: upstream lang files and sidebar_buttons/trash_can.json are intentionally excluded from mod/assets/ and layered via [[jar]] with exact SHA-512; cargo-horizon-mod check reports 'not found by SHA-512' online (CurseForge-only jar is staged locally in ~/.local/share/horizon/jars/)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 0 items, 0 assets, 27 commands tested incl. 9/9 leaderboards, /back history fix, warmup interrupts, /kit block_inv). Verified dist/ftbessentials.hmod (46,974 B, 7 entries, SHA-256 456c8dc5..., texture_audit 100% ok=True, STATIC_OK #597). Live wave_verify.py passed 54/54 steps in 6.11s (0 log_errors, 0 command collisions). Visual check n/a (0 declared blocks)."
+}

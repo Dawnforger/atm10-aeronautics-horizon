@@ -1,6 +1,6 @@
 {
   "mod_id": "modularbees",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f90fcfb02b38/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-1b214694309a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,45 +23,170 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"ModularBees config: overclocker=100 FE/t | stacker=3x | honey_base=300 mB | dragon_breath_base=400 mB | gearbox=40 wax (1.5x) | extractor=100 ticks (500 FE/t) | hive_wait=5250/2850 | centrifuge=300 ticks (10 FE/t)\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='Netherite Electrode: x5.0' matched=True seen=['ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
+      "detail": "needle='overclocker=100 FE/t' matched=True seen=['ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors', 'ModularBees config: overclocker=100 FE/t | stacker=3x | honey_base=300 mB | dragon_breath_base=400 mB | gearbox=40 wax (1.5x) | extractor=100 ticks (500 FE/t) | hive_wait=5250/2850 | centrifuge=300 ticks (10 FE/t)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)\"],"
+      "detail": "{\"chat\":[\"Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='modularbees:soul_treat' matched=True seen=['ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors', 'Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)', 'Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
+      "detail": "needle='Netherite Electrode: x5.0' matched=True seen=['ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'ModularBees config: overclocker=100 FE/t | stacker=3x | honey_base=300 mB | dragon_breath_base=400 mB | gearbox=40 wax (1.5x) | extractor=100 ticks (500 FE/t) | hive_wait=5250/2850 | centrifuge=300 ticks (10 FE/t)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Netherite Electrode] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)\"],"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "needle='modularbees:soul_treat' matched=True seen=['Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)', 'Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'ModularBees config: overclocker=100 FE/t | stacker=3x | honey_base=300 mB | dragon_breath_base=400 mB | gearbox=40 wax (1.5x) | extractor=100 ticks (500 FE/t) | hive_wait=5250/2850 | centrifuge=300 ticks (10 FE/t)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Modular Beehive unformed at [0, 64, 0]: Invalid block at X: -1, Y: 63, Z: 0 (minecraft:stone)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Netherite Electrode] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:assert_inventory",
       "ok": true,
-      "detail": "needle='Modular Beehive unformed' matched=True seen=['Changed the block at 0, 64, 0', 'Gave 1 [Netherite Electrode] to Player93151', 'Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
+      "detail": "modularbees:electrode_netherite count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"modula"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Honey Jelly] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Royal Treat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Ender Treat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Soul Treat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Dragon Breath Bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"modularbees:modular_beehive_core\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"modularbees:modular_beehive_core\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Modular Beehive unformed at [0, 100, 0]: Invalid block at X: -1, Y: 99, Z: 0 (minecraft:air)\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Modular Beehive unformed' matched=True seen=['Gave 1 [Netherite Electrode] to Player93151', 'Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'ModularBees config: overclocker=100 FE/t | stacker=3x | honey_base=300 mB | dragon_breath_base=400 mB | gearbox=40 wax (1.5x) | extractor=100 ticks (500 FE/t) | hive_wait=5250/2850 | centrifuge=300 ticks (10 FE/t)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Modular Beehive] from loot table modularbees:blocks/modular_beehive_core\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_inventory",
+      "ok": true,
+      "detail": "modularbees:modular_beehive_core count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"modula"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Modular Centrifuge unformed at [0, 100, 0]: Invalid block at X: -1, Y: 99, Z: 0 (minecraft:air)\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Modular Centrifuge unformed' matched=True seen=['Gave 1 [Netherite Electrode] to Player93151', 'Treater foods: minecraft:honey_bottle (+0.03) | productivebees:honey_treat (+0.06) | minecraft:honey_block (+0.15) | productivebees:honey_bucket (+0.15) | modularbees:honey_jelly (+0.40) | modularbees:royal_treat (+1.00) | modularbees:ender_treat (+2.00) | modularbees:soul_treat (+3.50)', 'Electrodes: Copper Electrode: x1.2 (6000 dur) | Iron Electrode: x1.5 (18000 dur) | Gold Electrode: x2.8 (14400 dur) | Netherite Electrode: x5.0 (30000 dur)', 'ModularBees config: overclocker=100 FE/t | stacker=3x | honey_base=300 mB | dragon_breath_base=400 mB | gearbox=40 wax (1.5x) | extractor=100 ticks (500 FE/t) | hive_wait=5250/2850 | centrifuge=300 ticks (10 FE/t)', 'ModularBees: 0 hives, 0 centrifuges, 0 overclockers, 0 treaters, 0 gearboxes, 0 extractors']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Scented Plank] from loot table modularbees:blocks/scented_plank\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_inventory",
+      "ok": true,
+      "detail": "modularbees:scented_plank count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"modula"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Bee Extractor] from loot table modularbees:blocks/bee_extractor\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_inventory",
+      "ok": true,
+      "detail": "modularbees:bee_extractor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"modula"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/yellow_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nHorizon: a native mod's command was left out: `/extendedae wireless_calc <distance> [energy_cards]`: `<distance>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae speed <cards>`: `<cards>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae matrix <min_x> <min_y> <min_z> <max_x> <max_y> <max_z>`: `<min_x>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae fixer_check <x> <y> <z>`: `<x>` is not `<name:kind>`\nHorizon: network recipes key: mods=ae15d9 features=901928 packs=122432 resources=df73ae defaults=f5b7b0 recipes=3709a8\nHorizon: the network recipes are built (820 pack files, inert packs: false)\nrecipes: modularbees:bottle/dragon_breath skipped: recipe serializer productivebees:bottler is not registered by any mod\nrecipes: modularbees:centrifuge/honey_jelly skipped: recipe serializer productivebees:centrifuge is not registered by any mod\nrecipes: create_dragons_plus:emptying/dragon_breath skipped: recipe serializer create:emptying is not registered by any mod\nrecipes: create_dragons_plus:filling/dragon_breath skipped: recipe serializer create:filling is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `ae2ct open`: vanilla has /ae2ct\nHorizon: a client command was left out: `ae2ct settings`: vanilla has /ae2ct\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.11
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/8445a289fc1361ec\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4766 images in 4574 places (192 repeats share one)\nHorizon: block sprites: 1349 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.23s\nload pack tables: 2.32s\nload items: 2.47s\nHorizon: resources loaded in 2.5s; 37877 block states, 1716 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-modularbees-350650-30657.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=61fc1b features=c67173 packs=0cd5df resources=620a17 defaults=d278c5 recipes=6e1a52\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 675.517731ms\nHorizon: live features ready in 734.943614ms\nHorizon: network recipes key: mods=a98f0b features=527c52 packs=f5e782 resources=70c4c0 defaults=acb86c recipes=502e60\nHorizon: the network recipes are built (64 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.09
 }

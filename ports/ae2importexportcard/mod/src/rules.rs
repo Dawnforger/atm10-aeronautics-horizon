@@ -7,6 +7,9 @@ use std::collections::BTreeMap;
 /// Mod identifier used in Horizon namespaces.
 pub const MOD_ID: &str = "ae2importexportcard";
 
+/// Upstream required mod ID used to gate cross-mod recipes at runtime.
+pub const AE2_MOD_ID: &str = "ae2";
+
 /// Item registry IDs (all stack size 1).
 pub const IMPORT_CARD_ID: &str = "ae2importexportcard:import_card";
 pub const EXPORT_CARD_ID: &str = "ae2importexportcard:export_card";
@@ -86,10 +89,11 @@ pub fn clamp_export_slot_count(count: i32) -> i32 {
     count.clamp(0, BLOCK_PICKER_MAX_AMOUNT)
 }
 
-/// Map an upstream `UpgradeHost` selected inventory index (`0..40`) to a Horizon player inventory slot.
+/// Map an upstream `UpgradeHost` selected inventory index (`0..40`) to a legacy MC 1.21.1 player inventory slot.
 ///
 /// Upstream indices `0..9` are hotbar, `9..36` are main inventory, and `36..40` are armor
-/// (`feet=100`, `legs=101`, `chest=102`, `head=103` in vanilla/Horizon `Inventory`).
+/// (`feet=100`, `legs=101`, `chest=102`, `head=103` in MC 1.21.1; Horizon 26.4.1 `inventory_slots`
+/// uses `36..=39` directly).
 pub fn card_slot_to_inventory_slot(card_slot: usize) -> Option<i32> {
     if card_slot < PLAYER_MAIN_SLOT_COUNT {
         Some(card_slot as i32)
@@ -473,6 +477,99 @@ impl ServerConfig {
         self.blocked_fluids.retain(|b| b != fluid_id);
         self.blocked_fluids.len() != before
     }
+
+    /// Render this config as TOML using the upstream `ServerConfig` key names.
+    pub fn to_toml(&self) -> String {
+        let fmt_list = |items: &[String]| -> String {
+            let inner = items
+                .iter()
+                .map(|s| format!("\"{s}\""))
+                .collect::<Vec<_>>()
+                .join(", ");
+            format!("[{inner}]")
+        };
+        format!(
+            "# AE2 Import Export Card server config\n\
+             # Allow (Applied Flux) energy exports, including terminal charging.\n\
+             allowEnergyExport = {}\n\
+             # Item registry IDs that cards may not export, regardless of components.\n\
+             blockedItems = {}\n\
+             # Fluid registry IDs that cards may not export, regardless of components.\n\
+             blockedFluids = {}\n",
+            self.allow_energy_export,
+            fmt_list(&self.blocked_items),
+            fmt_list(&self.blocked_fluids),
+        )
+    }
+
+    /// Default TOML config text registered with Horizon `ConfigKind::Server`.
+    pub fn default_toml() -> String {
+        Self::default().to_toml()
+    }
+
+    /// Parse TOML config text matching upstream `ServerConfig` keys.
+    /// Returns `(config, warning_count)` without failing on unknown comments or blank lines.
+    pub fn parse_toml(raw: &str) -> (Self, usize) {
+        let mut cfg = Self::default();
+        let mut warnings = 0usize;
+        let parse_string_array = |val: &str, warnings: &mut usize| -> Vec<String> {
+            let trimmed = val.trim();
+            if !(trimmed.starts_with('[') && trimmed.ends_with(']')) {
+                *warnings += 1;
+                return Vec::new();
+            }
+            let inner = &trimmed[1..trimmed.len() - 1];
+            let mut out = Vec::new();
+            for entry in inner.split(',') {
+                let e = entry.trim();
+                if e.is_empty() {
+                    continue;
+                }
+                let unquoted = e
+                    .strip_prefix('"')
+                    .and_then(|s| s.strip_suffix('"'))
+                    .or_else(|| e.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')));
+                match unquoted {
+                    Some(id) if is_namespaced_id(id) => {
+                        if !out.iter().any(|x| x == id) {
+                            out.push(id.to_string());
+                        }
+                    }
+                    _ => *warnings += 1,
+                }
+            }
+            out.sort();
+            out
+        };
+
+        for line in raw.lines() {
+            let code = line.split('#').next().unwrap_or("").trim();
+            if code.is_empty() || code.starts_with('[') {
+                continue;
+            }
+            let Some((k, v)) = code.split_once('=') else {
+                warnings += 1;
+                continue;
+            };
+            let key = k.trim();
+            let val = v.trim();
+            match key {
+                "allowEnergyExport" => match val {
+                    "true" => cfg.allow_energy_export = true,
+                    "false" => cfg.allow_energy_export = false,
+                    _ => warnings += 1,
+                },
+                "blockedItems" => {
+                    cfg.blocked_items = parse_string_array(val, &mut warnings);
+                }
+                "blockedFluids" => {
+                    cfg.blocked_fluids = parse_string_array(val, &mut warnings);
+                }
+                _ => warnings += 1,
+            }
+        }
+        (cfg, warnings)
+    }
 }
 
 /// Complete configuration persisted on an Import, Export, or Block Picker Card item stack.
@@ -573,6 +670,15 @@ impl CardConfig {
     /// Count of enabled slots (`> 0`).
     pub fn enabled_slot_count(&self) -> usize {
         self.selected_inventory_slots.iter().filter(|&&v| v > 0).count()
+    }
+
+    /// Mirrors `UpgradeHost.onUpgradesChanged`: drop curio slot references whose filter index
+    /// exceeds the currently unlocked `active_filter_slots()`. Returns how many entries were pruned.
+    pub fn prune_curio_slots_for_capacity(&mut self) -> usize {
+        let limit = self.upgrades.active_filter_slots() as i32;
+        let before = self.selected_curio_slots.len();
+        self.selected_curio_slots.retain(|_, v| *v <= limit);
+        before - self.selected_curio_slots.len()
     }
 
     /// Check whether `candidate` passes this card's active filters.
@@ -719,6 +825,12 @@ impl NetworkBuffer {
     }
 }
 
+/// Cards should never self-import into the storage buffer (prevents blacklist mode from consuming
+/// the player's own active Import/Export/Block Picker Card).
+pub fn is_protected_from_import(item_id: &str) -> bool {
+    CardKind::from_item_id(item_id).is_some()
+}
+
 /// Plan importing from a single selected player slot.
 /// Returns the number of items to move from that slot into storage (`0` if skipped).
 pub fn plan_import_slot(
@@ -727,7 +839,7 @@ pub fn plan_import_slot(
     stack_count: u32,
     card: &CardConfig,
 ) -> u32 {
-    if card_slot_value <= 0 || stack_count == 0 {
+    if card_slot_value <= 0 || stack_count == 0 || is_protected_from_import(&stack_key.item_id) {
         return 0;
     }
     if card.matches_item(stack_key) {
@@ -737,9 +849,10 @@ pub fn plan_import_slot(
     }
 }
 
-/// Plan exporting into a single selected player slot.
+/// Plan exporting into a single selected player slot, optionally matching fuzzy keys present in storage.
+/// Mirrors `WirelessTerminalItemMixin.resolveExportKey` + `ServerConfig.allowsExport`.
 /// Returns `(item_id, count)` to extract from storage into the slot.
-pub fn plan_export_slot(
+pub fn plan_export_slot_with_keys(
     target_count: i32,
     existing_item_id: Option<&str>,
     existing_count: u32,
@@ -747,6 +860,7 @@ pub fn plan_export_slot(
     card: &CardConfig,
     server_config: &ServerConfig,
     available: impl Fn(&str) -> u64,
+    buffer_keys: &[FilterKey],
 ) -> Option<(String, u32)> {
     if target_count <= 0 {
         return None;
@@ -766,21 +880,61 @@ pub fn plan_export_slot(
         if !server_config.allows_export_item(filter_id) {
             continue;
         }
-        if let Some(existing) = existing_item_id {
-            if existing != filter_id {
+        let filter_key = FilterKey::plain(filter_id);
+        let resolved_id: Option<&str> = if card.upgrades.fuzzy && !buffer_keys.is_empty() {
+            buffer_keys
+                .iter()
+                .find(|candidate| {
+                    server_config.allows_export_item(&candidate.item_id)
+                        && existing_item_id.is_none_or(|e| e == candidate.item_id)
+                        && candidate.fuzzy_equals(&filter_key, card.fuzzy_mode)
+                        && available(&candidate.item_id) > 0
+                })
+                .map(|k| k.item_id.as_str())
+        } else {
+            if existing_item_id.is_some_and(|e| e != filter_id) {
                 continue;
             }
-        }
-        let avail = available(filter_id);
-        if avail == 0 {
+            if available(filter_id) > 0 {
+                Some(filter_id.as_str())
+            } else {
+                None
+            }
+        };
+
+        let Some(item_id) = resolved_id else {
             continue;
-        }
+        };
+        let avail = available(item_id);
         let move_count = (avail.min(u64::from(max_move))) as u32;
         if move_count > 0 {
-            return Some((filter_id.clone(), move_count));
+            return Some((item_id.to_string(), move_count));
         }
     }
     None
+}
+
+/// Plan exporting into a single selected player slot (exact filter match convenience wrapper).
+/// Returns `(item_id, count)` to extract from storage into the slot.
+pub fn plan_export_slot(
+    target_count: i32,
+    existing_item_id: Option<&str>,
+    existing_count: u32,
+    max_stack_size: u32,
+    card: &CardConfig,
+    server_config: &ServerConfig,
+    available: impl Fn(&str) -> u64,
+) -> Option<(String, u32)> {
+    plan_export_slot_with_keys(
+        target_count,
+        existing_item_id,
+        existing_count,
+        max_stack_size,
+        card,
+        server_config,
+        available,
+        &[],
+    )
 }
 
 /// Pure decision mirroring `com.ultramega.ae2importexportcard.util.BlockPickerHandler.handle`.
@@ -816,4 +970,101 @@ pub fn plan_block_pick(
             count,
         }
     }
+}
+
+/// MC 26.4.1 shaped recipe JSON for one card (pattern `ERE`/`XRA`/`CRC`).
+fn card_recipe_json(result_id: &str, center_left_item: &str) -> String {
+    format!(
+        r#"{{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {{
+    "A": "ae2:advanced_card",
+    "C": "ae2:calculation_processor",
+    "E": "ae2:engineering_processor",
+    "R": "minecraft:redstone_block",
+    "X": "{center_left_item}"
+  }},
+  "pattern": [
+    "ERE",
+    "XRA",
+    "CRC"
+  ],
+  "result": {{
+    "count": 1,
+    "id": "{result_id}"
+  }}
+}}
+"#
+    )
+}
+
+/// MC 26.4.1 recipe-unlock advancement JSON for one card.
+fn card_advancement_json(result_id: &str) -> String {
+    format!(
+        r#"{{
+  "parent": "minecraft:recipes/root",
+  "criteria": {{
+    "has_redstone_block": {{
+      "conditions": {{
+        "items": [
+          {{
+            "items": "minecraft:redstone_block"
+          }}
+        ]
+      }},
+      "trigger": "minecraft:inventory_changed"
+    }},
+    "has_the_recipe": {{
+      "conditions": {{
+        "recipe": "{result_id}"
+      }},
+      "trigger": "minecraft:recipe_unlocked"
+    }}
+  }},
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_redstone_block"
+    ]
+  ],
+  "rewards": {{
+    "recipes": [
+      "{result_id}"
+    ]
+  }}
+}}
+"#
+    )
+}
+
+/// Conditional `Hooks::data_pack_files` overlay emitting the 3 AE2-dependent shaped recipes and
+/// matching recipe advancements only when `ae2` is loaded.
+///
+/// Keys omit `.json` per Horizon's `DataPackFilesEvent` contract (`<kind>/<namespace>:<path>`).
+pub fn conditional_data_pack_files(ae2_available: bool) -> Vec<(String, Vec<u8>)> {
+    if !ae2_available {
+        return Vec::new();
+    }
+    let defs = [
+        ("import_card", IMPORT_CARD_ID, "ae2:import_bus"),
+        ("export_card", EXPORT_CARD_ID, "ae2:export_bus"),
+        (
+            "block_picker_card",
+            BLOCK_PICKER_CARD_ID,
+            "minecraft:diamond_pickaxe",
+        ),
+    ];
+    let mut out = Vec::with_capacity(defs.len() * 2);
+    for (name, result_id, x_item) in defs {
+        out.push((
+            format!("recipe/{MOD_ID}:{name}"),
+            card_recipe_json(result_id, x_item).into_bytes(),
+        ));
+        out.push((
+            format!("advancement/{MOD_ID}:recipes/misc/{name}"),
+            card_advancement_json(result_id).into_bytes(),
+        ));
+    }
+    out
 }

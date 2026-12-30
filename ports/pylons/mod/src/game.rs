@@ -318,6 +318,21 @@ pub fn decode_pylon_nbt(dimension: &str, pos: [i32; 3], fallback_kind: PylonKind
     rec
 }
 
+/// Spawn an `ItemStack` as a `minecraft:item` entity centered at `pos`.
+pub fn drop_item_stack(host: &mut dyn ServerHost, dim: &str, pos: [i32; 3], stack: &ItemStack) {
+    if let Some(nbt_item) = stack.to_nbt(host) {
+        let mut nbt = Compound::new();
+        nbt.insert("Item".into(), Tag::Compound(nbt_item));
+        nbt.insert("PickupDelay".into(), Tag::Short(10));
+        let at = [
+            f64::from(pos[0]) + 0.5,
+            f64::from(pos[1]) + 0.5,
+            f64::from(pos[2]) + 0.5,
+        ];
+        let _ = host.summon(dim, "minecraft:item", at, nbt);
+    }
+}
+
 /// Set a block state property (`age=0`) at `pos` in `level` via `block_state_nbt` + `block_state_from_nbt`.
 pub fn set_block_property(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], key: &str, value: &str) -> bool {
     let Some(state) = level.block_state(host, pos) else { return false };

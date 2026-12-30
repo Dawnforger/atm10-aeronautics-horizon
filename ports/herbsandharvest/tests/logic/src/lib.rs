@@ -264,4 +264,40 @@ mod tests {
         assert!(rules::cheese_info("bogus").is_none());
         assert!(rules::guide_lines().len() >= 5);
     }
+
+    #[test]
+    fn all_cheese_wheels_and_shelf_comparator_coverage() {
+        for &wheel in rules::CheeseWheelType::ALL {
+            let (wedge, rem) = rules::slice_cheese_wheel(wheel, 4);
+            assert!(wedge.starts_with("herbsandharvest:") && wedge.ends_with("_wedge"));
+            assert_eq!(rem, 3);
+            let info = rules::cheese_info(wheel.as_str());
+            assert!(info.is_some(), "missing cheese_info for {}", wheel.as_str());
+        }
+        let mut sh = rules::CheeseShelfState::default();
+        assert_eq!(sh.comparator_output(), 0);
+        sh.input[0] = Some("herbsandharvest:raw_cheddar".into());
+        assert_eq!(sh.comparator_output(), 4);
+        sh.input[1] = Some("herbsandharvest:raw_swiss".into());
+        assert_eq!(sh.comparator_output(), 8);
+        sh.output[0] = Some("herbsandharvest:aged_parmesan".into());
+        assert_eq!(sh.comparator_output(), 12);
+        sh.output[1] = Some("herbsandharvest:aged_gouda".into());
+        assert_eq!(sh.comparator_output(), 15);
+    }
+
+    #[test]
+    fn salt_basin_drip_refill_and_dry_noop() {
+        let mut sb = rules::SaltBasinState::default();
+        assert_eq!(sb.random_tick(false, false), None);
+        assert_eq!(sb.stage, 3);
+        assert!(!sb.drying);
+        // Water drip above refills dry basin
+        assert_eq!(sb.random_tick(false, true), None);
+        assert_eq!(sb.stage, 0);
+        assert!(sb.drying);
+        assert!(sb.collect_water());
+        assert_eq!(sb.stage, 3);
+        assert!(!sb.drying);
+    }
 }

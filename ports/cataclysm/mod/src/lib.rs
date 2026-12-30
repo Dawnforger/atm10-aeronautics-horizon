@@ -761,7 +761,7 @@ impl Hooks for Cataclysm {
         game::lock(&self.s.cooldowns).trigger(owner, &cd_key, now, trap.cooldown_ticks);
         game::lock(&self.s.pending_damages).push(QueuedDamage {
             entity_id: eid,
-            damage_type: "minecraft:magic",
+            damage_type: trap.damage_type,
             amount: trap.damage,
         });
         if let Some(eff_kind) = trap.effect {

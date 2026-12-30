@@ -276,7 +276,7 @@ pub fn step_all(state: &State, host: &mut dyn ServerHost, force: bool) -> usize 
         for req in reg.iter_mut() {
             let was_active = req.is_active();
             let changed = if force {
-                req.handle_requests(&mut *net, &state.config)
+                req.handle_requests_chained(&mut *net, &state.config)
             } else {
                 req.tick(&mut *net, &state.config)
             };

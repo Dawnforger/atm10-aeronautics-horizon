@@ -19,7 +19,7 @@ use game::{block_at, dimension_id, face_index, item_id, lock, tell};
 use machines::{CoreDrillState, DieselGeneratorState};
 use minerals::MineralStore;
 use mod_api::*;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex};
 
 const COMMANDS: [&str; 7] = [
@@ -40,6 +40,7 @@ pub struct State {
     capacitors: Mutex<HashMap<(String, [i32; 3]), CapacitorState>>,
     diesel_gens: Mutex<HashMap<(String, [i32; 3]), DieselGeneratorState>>,
     core_drills: Mutex<HashMap<(String, [i32; 3]), CoreDrillState>>,
+    core_drill_results: Mutex<BTreeMap<(String, [i32; 3]), String>>,
     thermo_positions: Mutex<Vec<(String, [i32; 3])>>,
     minerals: Mutex<MineralStore>,
     faraday_by_entity: Mutex<HashMap<i32, u8>>,
@@ -132,7 +133,7 @@ impl State {
                 Some(n) => n,
                 None => continue,
             };
-            let mut node_cap: HashMap<[i32; 3], [i32; 3]> = HashMap::new();
+            let mut node_cap: BTreeMap<[i32; 3], [i32; 3]> = BTreeMap::new();
             for (pos, _k) in net.edges().iter().flat_map(|e| [(e.a, e.kind), (e.b, e.kind)]) {
                 if !node_cap.contains_key(&pos)
                     && let Some(cp) = self.adjacent_capacitor(&dim, pos)
@@ -317,7 +318,7 @@ impl BlockEntityPart for MachinePart {
                     let (cx, cz) = rules::chunk_of(event.pos);
                     let seed = *lock(&self.0.world_seed);
                     let (vein, depl) = lock(&self.0.minerals).get(seed, &dim, cx, cz);
-                    let _msg = match vein {
+                    let msg = match vein {
                         Some(v) => format!(
                             "[IE Core Sample] Chunk ({cx}, {cz}): {} (depletion {depl}/{})",
                             v.label,
@@ -325,6 +326,7 @@ impl BlockEntityPart for MachinePart {
                         ),
                         None => format!("[IE Core Sample] Chunk ({cx}, {cz}): No mineral deposit"),
                     };
+                    lock(&self.0.core_drill_results).insert((dim, event.pos), msg);
                 }
             }
             _ => {}
@@ -385,6 +387,28 @@ impl ItemPart for HammerPart {
                 event.player,
                 format!("[IE] {} side set to {}", rules::face_name(f), next.label()),
             );
+            return Some(InteractionResult::SuccessServer);
+        }
+        if id == "immersiveengineering:sample_drill" {
+            if let Some(msg) = lock(&self.0.core_drill_results)
+                .get(&(dim.clone(), event.pos))
+                .cloned()
+            {
+                tell(host, event.player, msg);
+            } else {
+                let (cx, cz) = rules::chunk_of(event.pos);
+                let progress = lock(&self.0.core_drills)
+                    .get(&(dim, event.pos))
+                    .map_or(0, |d| d.progress);
+                tell(
+                    host,
+                    event.player,
+                    format!(
+                        "[IE Core Sample] Chunk ({cx}, {cz}): sampling {progress}/{}",
+                        machines::CORE_DRILL_TIME_TICKS
+                    ),
+                );
+            }
             return Some(InteractionResult::SuccessServer);
         }
         None
@@ -837,11 +861,14 @@ fn run_ie_command(
             rules::RECIPE_TYPES.len(),
         ),
         ["ie", "energy"] => {
-            let dim = dimension_id(host);
+            let (dim, _, _) = command_chunk(host, command);
             let (nodes, edges) = lock(&s.networks)
                 .get(&dim)
                 .map_or((0, 0), |n| (n.node_count(), n.edge_count()));
-            let caps = lock(&s.capacitors).len();
+            let caps = lock(&s.capacitors)
+                .keys()
+                .filter(|(d, _)| d == &dim)
+                .count();
             let moved = *lock(&s.last_net_moved);
             let lost = *lock(&s.last_net_lost);
             format!("[IE Energy] Dim {dim}: {nodes} nodes, {edges} wires, {caps} capacitors | last tick moved {moved} IF (loss {lost} IF)")
@@ -1136,5 +1163,41 @@ mod tests {
         };
         assert_eq!(apply_faraday_attenuation(&state, &mut evf), Flow::Continue);
         assert!((evf.container.new_damage() - 6.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn ie_energy_command_filters_capacitors_by_dimension() {
+        let state = Arc::new(State::default());
+        state.ensure_capacitor("minecraft:overworld", [0, 64, 0], CapacitorTier::Lv);
+        state.ensure_capacitor("minecraft:the_nether", [0, 64, 0], CapacitorTier::Hv);
+        state.ensure_capacitor("minecraft:the_nether", [1, 64, 0], CapacitorTier::Mv);
+
+        let mut host = FakeHost::new();
+        let source = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let cmd_ow = CommandInvocation::new(
+            vec!["ie".into(), "energy".into()],
+            Vec::new(),
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        let reply_ow = run_ie_command(&state, &mut host, &source, &cmd_ow).unwrap();
+        assert!(
+            reply_ow.contains("1 capacitors"),
+            "expected only overworld capacitor count, got: {reply_ow}"
+        );
+
+        let cmd_nether = CommandInvocation::new(
+            vec!["ie".into(), "energy".into()],
+            Vec::new(),
+            DimensionKey::NETHER,
+            [0.0, 64.0, 0.0],
+        );
+        let reply_nether = run_ie_command(&state, &mut host, &source, &cmd_nether).unwrap();
+        assert!(
+            reply_nether.contains("2 capacitors"),
+            "expected only nether capacitor count, got: {reply_nether}"
+        );
     }
 }

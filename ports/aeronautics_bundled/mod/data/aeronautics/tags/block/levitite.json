@@ -1,13 +1,7 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "aeronautics:levitite",
-      "required": false
-    },
-    {
-      "id": "aeronautics:pearlescent_levitite",
-      "required": false
-    }
+    "aeronautics:levitite",
+    "aeronautics:pearlescent_levitite"
   ]
 }

@@ -210,5 +210,61 @@ mod tests {
         assert_eq!(rules::parse_command("solargen panel nope 1 2"), None);
         assert_eq!(rules::parse_command("solargen unknown"), None);
         assert_eq!(rules::parse_command("other cmd"), None);
+        assert_eq!(rules::parse_command("solargen panel -12 100 -34"), Some(SolargenCommand::Panel([-12, 100, -34])));
+        assert_eq!(rules::parse_command("solargen panel 1 2"), None);
+    }
+
+    #[test]
+    fn sun_angle_symmetry_and_dawn_dusk() {
+        // Sunrise (0) and sunset (12000) should have symmetric intensity
+        let dawn = rules::sun_angle_from_day_time(0);
+        let dusk = rules::sun_angle_from_day_time(12_000);
+        let i_dawn = rules::compute_sun_intensity(true, dawn, SolarPanelLevel::Hardened, false, false);
+        let i_dusk = rules::compute_sun_intensity(true, dusk, SolarPanelLevel::Hardened, false, false);
+        assert!((i_dawn - i_dusk).abs() < 1e-4, "dawn={i_dawn} vs dusk={i_dusk}");
+        assert!(i_dawn > 0.0);
+        // Leadstone snaps dawn/dusk positive angle to 1.0
+        assert_eq!(rules::compute_sun_intensity(true, dawn, SolarPanelLevel::Leadstone, false, false), 1.0);
+        assert_eq!(rules::compute_sun_intensity(true, dusk, SolarPanelLevel::Leadstone, false, false), 1.0);
+        // Negative day_time wraps cleanly
+        let noon_neg = rules::sun_angle_from_day_time(6_000 - 24_000 * 3);
+        assert!(noon_neg.abs() < 1e-4, "negative wrapped noon={noon_neg}");
+    }
+
+    #[test]
+    fn item_bar_color_gradient_and_clamping() {
+        assert_eq!(rules::item_bar_color(0, 0), 0xFF0000);
+        assert_eq!(rules::item_bar_color(250, 1_000), 0xFF8000);
+        assert_eq!(rules::item_bar_color(750, 1_000), 0x80FF00);
+        assert_eq!(rules::item_bar_color(5_000, 1_000), 0x00FF00);
+    }
+
+    #[test]
+    fn format_panel_status_full_shows_zero_generation() {
+        let status = rules::format_panel_status(SolarPanelLevel::Ultimate, 999_999_999, 262_144);
+        assert!(status.contains("Ultimate Solar Panel"));
+        assert!(status.contains("100%"));
+        assert!(status.contains("262144000/262144000 FE"));
+        assert!(status.contains("Generation: 0 FE/t"));
+        assert!(status.contains("Transfer: 524288 FE/t"));
+    }
+
+    #[test]
+    fn all_display_names_and_armor_templates_match_tiers() {
+        for tier in SolarPanelLevel::ALL {
+            assert!(tier.display_name().ends_with("Solar Panel"));
+            assert!(tier.armor_tier().helmet_template().starts_with("minecraft:"));
+            assert!(tier.armor_tier().equip_sound().starts_with("minecraft:item.armor.equip_"));
+            assert_eq!(tier.max_transfer(), tier.energy_generation() * 2);
+            assert_eq!(tier.capacity(), tier.energy_generation() * 1_000);
+        }
+    }
+
+    #[test]
+    fn helmet_transfer_step_edge_cases() {
+        assert_eq!(rules::helmet_transfer_step(0, 524_288, 1_000), 0);
+        assert_eq!(rules::helmet_transfer_step(1_000, 0, 1_000), 0);
+        assert_eq!(rules::helmet_transfer_step(1_000, 524_288, 0), 0);
+        assert_eq!(rules::helmet_transfer_step(200, 50, 100), 50);
     }
 }

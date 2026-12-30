@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "mahoutsukai:attuner",
-    "minecraft:emerald"
+    "minecraft:emerald_block"
   ],
   "result": {
     "id": "mahoutsukai:attuned_emerald"

@@ -66,6 +66,23 @@ pub fn set_block(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], name
         .unwrap_or(false)
 }
 
+/// Update a single property on the block currently at `pos`, preserving all other properties.
+pub fn set_block_property(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    key: &str,
+    value: &str,
+) -> bool {
+    let Some(current) = get_block_state_name(host, level, pos) else {
+        return false;
+    };
+    let Some(updated) = crate::rules::with_state_property(&current, key, value) else {
+        return false;
+    };
+    set_block(host, level, pos, &updated)
+}
+
 /// Read the block state at `pos`.
 pub fn get_block_state(host: &dyn ServerHost, level: LevelRef, pos: [i32; 3]) -> Option<BlockState> {
     level.block_state(host, pos)

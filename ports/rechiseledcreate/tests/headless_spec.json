@@ -34,23 +34,115 @@
     },
     {
       "action": "command",
+      "cmd": "fill -2 100 -2 12 104 4 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "setblock 0 100 0 rechiseledcreate:rose_quartz_bricks"
     },
     {
-      "action": "command",
-      "cmd": "setblock 1 100 0 rechiseledcreate:mechanical_chisel[facing=up,axis_along_first=false,flipped=false]"
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "rechiseledcreate:rose_quartz_bricks"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 100 0 rechiseledcreate:acacia_window_covered[axis=y]"
+      "cmd": "setblock 1 100 0 rechiseledcreate:rose_quartz_tiles_connecting"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 0],
+      "contains": "rechiseledcreate:rose_quartz_tiles_connecting"
     },
     {
       "action": "command",
-      "cmd": "rechiseledcreate set_speed 1 100 0 64"
+      "cmd": "setblock 2 100 0 rechiseledcreate:mechanical_chisel[facing=up,axis_along_first=false,flipped=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "contains": "rechiseledcreate:mechanical_chisel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 rechiseledcreate:acacia_window_covered[axis=y]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "contains": "rechiseledcreate:acacia_window_covered"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 rechiseledcreate:acacia_window_covered_connecting[axis=x]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "contains": "rechiseledcreate:acacia_window_covered_connecting"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 rechiseledcreate:andesite_cut_polished_slab_connecting[type=bottom]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "contains": "rechiseledcreate:andesite_cut_polished_slab_connecting"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 rechiseledcreate:andesite_cut_polished_slab_connecting[type=double]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 rechiseledcreate:andesite_cut_polished_stairs_connecting[facing=north,half=bottom,shape=straight]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "contains": "rechiseledcreate:andesite_cut_polished_stairs_connecting"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 rechiseledcreate:calcite_cut_polished_connecting"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "contains": "rechiseledcreate:calcite_cut_polished_connecting"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0 minecraft:diamond_pickaxe"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0 minecraft:diamond_pickaxe"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseledcreate set_speed 2 100 0 64"
     },
     {
       "action": "assert_message",
       "contains": "Queued speed 64 RPM"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseledcreate set_filter 2 100 0 rechiseledcreate:rose_quartz_squares"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Queued filter rechiseledcreate:rose_quartz_squares"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseledcreate clear_filter 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Queued filter clear"
     },
     {
       "action": "command",
@@ -63,6 +155,8 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*rechiseledcreate",
-    "panicked at.*rechiseledcreate"
+    "panicked at.*rechiseledcreate",
+    "invalid data file.*rechiseledcreate",
+    "missing block model create:block/mechanical_saw"
   ]
 }

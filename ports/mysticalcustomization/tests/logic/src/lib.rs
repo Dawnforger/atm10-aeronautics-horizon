@@ -127,6 +127,8 @@ mod tests {
             Some("Upper".to_owned())
         );
         assert_eq!(crop_id_from_filename("notes.txt"), None);
+        assert_eq!(crop_id_from_filename(".json"), None);
+        assert_eq!(crop_id_from_filename(".JSON"), None);
     }
 
     #[test]
@@ -515,5 +517,196 @@ mod tests {
         assert_eq!(FILE_CONFIGURE_CROPS, "configure-crops.json");
         assert_eq!(FILE_CONFIGURE_MOB_SOUL_TYPES, "configure-mobsoultypes.json");
         assert_eq!(FILE_CONFIGURE_AUGMENTS, "configure-augments.json");
+    }
+
+    #[test]
+    fn ingredient_components_validate_object_and_resource_keys() {
+        let probe = MockProbe::new();
+        let mut engine = CustomizationEngine::with_ma_defaults();
+        let files = vec![
+            (
+                "valid_comp.json".into(),
+                r#"{"tier":"mysticalagriculture:1","type":"mysticalagriculture:resource","ingredient":{"item":"minecraft:potion","components":{"minecraft:potion_contents":"water","!minecraft:damage":{}}}}"#.into(),
+            ),
+            (
+                "bad_comp_type.json".into(),
+                r#"{"tier":"mysticalagriculture:1","type":"mysticalagriculture:resource","ingredient":{"item":"minecraft:potion","components":"not-an-object"}}"#.into(),
+            ),
+            (
+                "bad_comp_key.json".into(),
+                r#"{"tier":"mysticalagriculture:1","type":"mysticalagriculture:resource","ingredient":{"item":"minecraft:potion","components":{"BAD KEY":1}}}"#.into(),
+            ),
+        ];
+        engine.on_register_crops(&files, &probe);
+        assert!(engine.crops.contains_key(&ResourceId::mod_resource("valid_comp").unwrap()));
+        assert!(!engine.crops.contains_key(&ResourceId::mod_resource("bad_comp_type").unwrap()));
+        assert!(!engine.crops.contains_key(&ResourceId::mod_resource("bad_comp_key").unwrap()));
+        assert_eq!(engine.errors.count(), 2, "errors: {:?}", engine.errors);
+    }
+
+    #[test]
+    fn failed_creators_do_not_leak_dangling_deferred_entries() {
+        let probe = MockProbe::new();
+        let bundle = ConfigBundle {
+            tier_files: vec![(
+                "bad_tier.json".into(),
+                r#"{"value":9,"farmland":"minecraft:farmland","essence":"BAD::ESSENCE"}"#.into(),
+            )],
+            crop_files: vec![(
+                "bad_crop.json".into(),
+                r#"{"tier":"mysticalcustomization:missing_tier","type":"mysticalcustomization:missing_type","crux":"minecraft:missing_crux","color":"zzzzzz"}"#.into(),
+            )],
+            mob_soul_type_files: vec![(
+                "bad_soul.json".into(),
+                r#"{"souls":5,"entity":"minecraft:zombie","color":"nope"}"#.into(),
+            )],
+            ..Default::default()
+        };
+        let mut engine = CustomizationEngine::with_ma_defaults();
+        engine.load_from_bundle(&bundle, &probe);
+
+        // Exactly 3 errors (one per failed creator) — zero phantom secondary errors!
+        assert_eq!(engine.errors.count(), 3, "errors: {:?}", engine.errors);
+        assert!(engine.farmland_map.is_empty());
+        assert!(engine.essence_map.is_empty());
+        assert!(engine.crop_tier_map.is_empty());
+        assert!(engine.crop_type_map.is_empty());
+        assert!(engine.crux_map.is_empty());
+        assert!(engine.entity_additions_map.is_empty());
+    }
+
+    #[test]
+    fn crop_modifier_is_atomic_and_biomes_deduplicate() {
+        let probe = MockProbe::new();
+        let mut engine = CustomizationEngine::with_ma_defaults();
+        engine.on_register_crops(
+            &[(
+                "dup_biome.json".into(),
+                r#"{"tier":"mysticalagriculture:1","type":"mysticalagriculture:resource","biomes":["minecraft:plains","minecraft:plains","minecraft:desert"]}"#.into(),
+            )],
+            &probe,
+        );
+        let id = ResourceId::mod_resource("dup_biome").unwrap();
+        assert_eq!(engine.crops[&id].required_biomes.len(), 2);
+
+        // Failing modify_crop on invalid crux must not mutate tier/name/recipes/biomes.
+        let bad_patch = parse_json(
+            r#"{"name":"Should Not Stick","tier":"mysticalagriculture:5","recipes":{"crafting":false},"biomes":["minecraft:taiga"],"crux":"BAD::BLOCK"}"#,
+        )
+        .unwrap();
+        assert!(engine.modify_crop(&id, bad_patch.as_object().unwrap()).is_err());
+        let crop = &engine.crops[&id];
+        assert_eq!(crop.display_name, None);
+        assert_eq!(crop.tier.as_string(), "mysticalagriculture:1");
+        assert!(crop.recipes.seed_crafting);
+        assert_eq!(crop.required_biomes.len(), 2);
+        assert!(engine.crux_map.is_empty());
+    }
+
+    #[test]
+    fn mob_soul_type_entity_can_move_across_types_in_configure_file() {
+        let probe = MockProbe::new();
+        let bundle = ConfigBundle {
+            mob_soul_type_files: vec![
+                ("alpha.json".into(), r#"{"souls":4,"entity":"minecraft:slime"}"#.into()),
+                ("beta.json".into(), r#"{"souls":6,"entity":"minecraft:magma_cube"}"#.into()),
+            ],
+            // Intentionally put `beta` (add) before `alpha` (remove) in key order.
+            configure_mob_soul_types: Some(
+                r#"{
+                    "mysticalcustomization:beta": { "entities": { "add": ["minecraft:slime"] } },
+                    "mysticalcustomization:alpha": { "entities": { "remove": ["minecraft:slime"] } }
+                }"#
+                .into(),
+            ),
+            ..Default::default()
+        };
+        let mut engine = CustomizationEngine::with_ma_defaults();
+        // Seed initial ownership before post-register phase by running through normal load_from_bundle.
+        // Note: initial registration is deferred until onPostRegister, so remove-then-add works on pre-existing entries too.
+        engine.on_register_mob_soul_types(&bundle.mob_soul_type_files);
+        engine.on_post_register_mob_soul_types(None);
+        assert!(engine.errors.is_empty(), "errors: {:?}", engine.errors);
+
+        // Now move slime from alpha -> beta (alphabetically beta comes first).
+        engine.on_post_register_mob_soul_types(bundle.configure_mob_soul_types.as_deref());
+        assert!(engine.errors.is_empty(), "errors: {:?}", engine.errors);
+        let slime = ResourceId::parse("minecraft:slime").unwrap();
+        assert!(!engine.mob_soul_types[&ResourceId::mod_resource("alpha").unwrap()].entities.contains(&slime));
+        assert!(engine.mob_soul_types[&ResourceId::mod_resource("beta").unwrap()].entities.contains(&slime));
+        let _ = probe;
+    }
+
+    #[test]
+    fn all_atm10a_config_files_parse_cleanly() {
+        let mut probe = MockProbe::new();
+        probe.farmlands.insert("mysticalagradditions:insanium_farmland".into());
+        probe.blocks.insert("mysticalagradditions:insanium_farmland".into());
+        probe.blocks.insert("kubejs:magical_soil".into());
+        probe.items.insert("mysticalagradditions:insanium_block".into());
+
+        let bundle = ConfigBundle {
+            tier_files: vec![(
+                "magical.json".into(),
+                r#"{"name":"§bMagical","value":7,"farmland":"mysticalagradditions:insanium_farmland","essence":"mysticalagradditions:insanium_block","fertilizable":false,"secondarySeedDrop":false}"#.into(),
+            )],
+            crop_files: vec![
+                ("allthemodium.json".into(), r#"{"name":"Allthemodium","type":"mysticalagriculture:resource","tier":"mysticalcustomization:magical","ingredient":{"tag":"c:storage_blocks/allthemodium"},"color":"FCFC3D","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"},"crux":"kubejs:magical_soil"}"#.into()),
+                ("azure_silver.json".into(), r#"{"name":"Azure Silver","type":"mysticalagriculture:resource","tier":"mysticalagriculture:3","ingredient":{"tag":"c:ingots/azure_silver"},"color":"FABEFC","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"}}"#.into()),
+                ("black_quartz.json".into(), r#"{"name":"Black Quartz","type":"mysticalagriculture:resource","tier":"mysticalagriculture:3","ingredient":{"tag":"c:gems/black_quartz"},"color":"1C1C1C","textures":{"flower":"mysticalagriculture:block/flower_rock","essence":"mysticalagriculture:item/essence_quartz"}}"#.into()),
+                ("crimson_iron.json".into(), r#"{"name":"Crimson Iron","type":"mysticalagriculture:resource","tier":"mysticalagriculture:3","ingredient":{"tag":"c:ingots/crimson_iron"},"color":"FC6087","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"}}"#.into()),
+                ("darkstone.json".into(), r##"{"name":"Darkstone","type":"mysticalagriculture:resource","tier":"mysticalagriculture:3","ingredient":{"item":"forbidden_arcanus:darkstone"},"color":"#1E1D29","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"}}"##.into()),
+                ("entro.json".into(), r#"{"name":"Entro","type":"mysticalagriculture:resource","tier":"mysticalagriculture:5","ingredient":{"item":"allthecompressed:entro_block_1x"},"textures":{"flower":"mysticalagriculture:block/entro_flower","essence":"mysticalagriculture:item/entro_essence","seeds":"mysticalagriculture:item/entro_seeds"}}"#.into()),
+                ("kivi.json".into(), r##"{"name":"Kivi","type":"mysticalagriculture:resource","tier":"mysticalagriculture:2","ingredient":{"item":"xycraft_world:kivi"},"color":"#5C5B59","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"}}"##.into()),
+                ("sky_steel.json".into(), r#"{"name":"Sky Steel","type":"mysticalagriculture:resource","tier":"mysticalagriculture:5","ingredient":{"item":"allthecompressed:sky_steel_block_1x"},"color":"2C2E2C","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"}}"#.into()),
+                ("unexplored_wood.json".into(), r##"{"name":"Unexplored Wood","type":"mysticalagriculture:resource","tier":"mysticalagriculture:2","ingredient":{"tag":"regions_unexplored:logs"},"color":"#bf991d","textures":{"flower":"mysticalagriculture:block/flower_dust","essence":"mysticalagriculture:item/essence_dust"}}"##.into()),
+                ("unobtainium.json".into(), r#"{"name":"Unobtainium","type":"mysticalagriculture:resource","tier":"mysticalcustomization:magical","ingredient":{"tag":"c:storage_blocks/unobtainium"},"color":"CE51E0","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"},"crux":"kubejs:magical_soil"}"#.into()),
+                ("vibranium.json".into(), r#"{"name":"Vibranium","type":"mysticalagriculture:resource","tier":"mysticalcustomization:magical","ingredient":{"tag":"c:storage_blocks/vibranium"},"color":"26DB86","textures":{"flower":"mysticalagriculture:block/flower_ingot","essence":"mysticalagriculture:item/essence_ingot"},"crux":"kubejs:magical_soil"}"#.into()),
+                ("xychorium_gem.json".into(), r#"{"name":"Xychorium Gem","type":"mysticalagriculture:resource","tier":"mysticalagriculture:3","ingredient":{"tag":"c:gems/xychorium"},"textures":{"flower":"mysticalagriculture:block/xychorium_gem_flower","essence":"mysticalagriculture:item/xychorium_gem_essence","seeds":"mysticalagriculture:item/xychorium_gem_seeds"}}"#.into()),
+            ],
+            configure_crops: Some(r#"{"mysticalagriculture:enderium":{"ingredient":{"tag":"c:ingots/enderium"},"enabled":"true"}}"#.into()),
+            configure_mob_soul_types: Some(r#"{"mysticalagriculture:fish":{"entities":{"add":["aquaculture:atlantic_cod","aquaculture:blackfish","aquaculture:pacific_halibut","aquaculture:atlantic_halibut","aquaculture:atlantic_herring","aquaculture:pink_salmon","aquaculture:pollock","aquaculture:rainbow_trout","aquaculture:bayad","aquaculture:boulti","aquaculture:capitaine","aquaculture:synodontis","aquaculture:smallmouth_bass","aquaculture:bluegill","aquaculture:brown_trout","aquaculture:carp","aquaculture:catfish","aquaculture:gar","aquaculture:minnow","aquaculture:muskellunge","aquaculture:perch","aquaculture:arapaima","aquaculture:piranha","aquaculture:tambaqui","aquaculture:brown_shrooma","aquaculture:red_shrooma","aquaculture:red_grouper","aquaculture:tuna"]}}}"#.into()),
+            ..Default::default()
+        };
+
+        let mut engine = CustomizationEngine::with_ma_defaults();
+        // Seed the 2 MA built-in entries referenced by ATM10A's configure-*.json overrides.
+        let enderium = ResourceId::parse("mysticalagriculture:enderium").unwrap();
+        let mut enderium_crop = Crop::new(enderium.clone(), LazyIngredient::Empty);
+        enderium_crop.enabled = false;
+        engine.crops.insert(enderium.clone(), enderium_crop);
+        let fish = ResourceId::parse("mysticalagriculture:fish").unwrap();
+        engine.mob_soul_types.insert(fish.clone(), MobSoulType::new(fish.clone(), 6.0, -1));
+
+        engine.load_from_bundle(&bundle, &probe);
+        assert!(engine.errors.is_empty(), "errors: {:?}", engine.errors);
+        assert_eq!(engine.tiers.len(), 7);
+        assert_eq!(engine.crops.len(), 13); // 12 custom + seeded enderium
+        assert!(engine.crops[&enderium].enabled);
+        assert_eq!(engine.crops[&enderium].crafting_material, LazyIngredient::Tag("c:ingots/enderium".into()));
+        assert_eq!(engine.mob_soul_types[&fish].entities.len(), 28);
+        for name in ["allthemodium", "vibranium", "unobtainium"] {
+            let c = &engine.crops[&ResourceId::mod_resource(name).unwrap()];
+            assert_eq!(c.tier.as_string(), "mysticalcustomization:magical");
+            assert_eq!(c.crux.as_ref().unwrap().as_string(), "kubejs:magical_soil");
+        }
+    }
+
+    #[test]
+    fn configure_tiers_and_types_report_non_object_and_unknown_id_errors() {
+        let probe = MockProbe::new();
+        let bundle = ConfigBundle {
+            configure_tiers: Some(r#"{"mysticalagriculture:1":"bad","mysticalagriculture:99":{}}"#.into()),
+            configure_types: Some(r#"{"mysticalagriculture:resource":123,"mysticalagriculture:bogus":{}}"#.into()),
+            ..Default::default()
+        };
+        let mut engine = CustomizationEngine::with_ma_defaults();
+        engine.load_from_bundle(&bundle, &probe);
+        let text = engine.format_errors();
+        assert!(text.contains("Modifying mysticalagriculture:1: Expected JsonObject"));
+        assert!(text.contains("Unknown crop tier id: mysticalagriculture:99"));
+        assert!(text.contains("Modifying mysticalagriculture:resource: Expected JsonObject"));
+        assert!(text.contains("Unknown crop type id: mysticalagriculture:bogus"));
+        assert_eq!(engine.errors.count(), 4);
     }
 }

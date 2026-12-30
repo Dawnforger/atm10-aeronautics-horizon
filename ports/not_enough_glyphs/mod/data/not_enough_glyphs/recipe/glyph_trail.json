@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:dragon_breath",
+    "minecraft:echo_shard",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_trail",
+    "count": 1
+  }
+}

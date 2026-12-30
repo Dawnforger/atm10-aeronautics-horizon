@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:iron_block",
+    "minecraft:blaze_powder"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_slow_power",
+    "count": 1
+  }
+}

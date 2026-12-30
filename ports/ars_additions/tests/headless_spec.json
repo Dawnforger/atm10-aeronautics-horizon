@@ -14,7 +14,7 @@
     },
     {
       "action": "command",
-      "cmd": "give @p ars_additions:fire_resistance_charm"
+      "cmd": "give @p ars_additions:fire_resistance_charm 1"
     },
     {
       "action": "assert_inventory",
@@ -31,30 +31,333 @@
     },
     {
       "action": "command",
-      "cmd": "ars_additions source add 2500"
+      "cmd": "give @p ars_additions:xp_jar 1"
     },
     {
-      "action": "assert_message",
-      "contains": "2500/10000"
+      "action": "assert_inventory",
+      "item": "ars_additions:xp_jar",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 ars_additions:ender_source_jar"
+      "cmd": "give @p ars_additions:handy_haversack 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:handy_haversack",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_additions:wayfinder 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:wayfinder",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "ars_additions source add 5000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5000/10000"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_additions source take 1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "4000/10000"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_additions source"
+    },
+    {
+      "action": "assert_message",
+      "contains": "4000/10000"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_additions warp list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No Warp Nexuses"
+    },
+    {
+      "action": "command",
+      "cmd": "ars-chunks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No active chunk-loading rituals."
+    },
+    {
+      "action": "command",
+      "cmd": "ars-chunks all"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No active chunk-loading rituals."
+    },
+    {
+      "action": "command",
+      "cmd": "set_loot_tables 0 100 0 1 100 1 minecraft:chests/simple_dungeon"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 ars_additions:ender_source_jar[fill=6]"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 64,
+      "y": 100,
       "z": 0,
       "contains": "ars_additions:ender_source_jar"
     },
     {
       "action": "command",
-      "cmd": "ars-chunks"
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:ender_source_jar",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 ars_additions:warp_nexus"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:warp_nexus"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:warp_nexus",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 ars_additions:enchanting_wixie_cauldron"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:enchanting_wixie_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:enchanting_wixie_cauldron",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 ars_additions:source_spawner"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:source_spawner"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:source_spawner",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 ars_additions:cracked_sourcestone"
+    },
+    {
+      "action": "assert_block",
+      "x": 8,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:cracked_sourcestone"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:cracked_sourcestone",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 ars_additions:golden_chain"
+    },
+    {
+      "action": "assert_block",
+      "x": 10,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:golden_chain"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:golden_chain",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 ars_additions:magelight_lantern"
+    },
+    {
+      "action": "assert_block",
+      "x": 12,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:magelight_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 12 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:magelight_lantern",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 ars_additions:sourcestone_wall"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:sourcestone_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 14 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:sourcestone_wall",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 ars_additions:sourcestone_button"
+    },
+    {
+      "action": "assert_block",
+      "x": 16,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:sourcestone_button"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 16 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:sourcestone_button",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 ars_additions:sourcestone_trapdoor"
+    },
+    {
+      "action": "assert_block",
+      "x": 18,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:sourcestone_trapdoor"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 18 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:sourcestone_trapdoor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 0 ars_additions:sourcestone_door[half=lower]"
+    },
+    {
+      "action": "assert_block",
+      "x": 20,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:sourcestone_door"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 20 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:sourcestone_door",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 22 100 0 ars_additions:magebloom_carpet"
+    },
+    {
+      "action": "assert_block",
+      "x": 22,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_additions:magebloom_carpet"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 22 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:magebloom_carpet",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_additions",
-    "panicked at.*ars_additions"
+    "panicked at.*ars_additions",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for ars_additions:"
   ]
 }

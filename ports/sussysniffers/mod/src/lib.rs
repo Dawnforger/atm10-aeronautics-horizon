@@ -277,7 +277,12 @@ impl Hooks for Sussysniffers {
         // Egg-hatched sniffers bypass finalize_spawn in vanilla & Horizon, so assign
         // their variant here when joining fresh without a variant tag.
         if !event.loaded_from_disk && !has_variant {
-            let seed = self.next_seed(event.entity as u64 ^ event.pos[0].to_bits());
+            let seed = self.next_seed(
+                (event.entity as u64)
+                    ^ event.pos[0].to_bits()
+                    ^ event.pos[1].to_bits().rotate_left(17)
+                    ^ event.pos[2].to_bits().rotate_left(33),
+            );
             let variant = self.select_variant_for_spawn(host, event.dimension, event.pos, seed);
             data.variant = variant;
             game::write_sniffer_data(host, entity, data);
@@ -289,11 +294,28 @@ impl Hooks for Sussysniffers {
         Flow::Continue
     }
 
+    fn entity_leave_level(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut EntityLeaveLevelEvent<'_>,
+    ) {
+        if game::is_sniffer_kind(event.kind) {
+            let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
+            st.sniffers.remove(&event.entity);
+            st.last_dug_tick.remove(&event.entity);
+        }
+    }
+
     fn entity_size(&self, host: &dyn Host, event: &mut EntitySizeEvent<'_>) {
         let Some(kind) = event.entity.kind(host) else {
             return;
         };
         if !game::is_sniffer_kind(&kind.id(host)) {
+            return;
+        }
+        // Vanilla/Horizon already multiplies dimensions by `minecraft:scale`;
+        // avoid double-scaling when our permanent scale modifier is already installed.
+        if game::has_variant_scale_modifier(host, event.entity) {
             return;
         }
         let (data, has_variant) = game::read_sniffer_data(host, event.entity);
@@ -365,17 +387,16 @@ impl Hooks for Sussysniffers {
         // unpack the brushable loot table and replace the block with its base material.
         if has_player_rider.is_none()
             && let Some(pos) = entity.position(host)
-            && let Some([yaw, _]) = entity.rotation(host)
+            && let Some([yaw, pitch]) = entity.rotation(host)
             && let Some(level) = entity.level(host).or_else(|| host.level(event.dimension))
         {
-            let head_pitch = 0.0;
             let is_digging = entity.pose(host).is_some_and(|p| p == "digging");
             if is_digging {
                 let tick = entity.tick_count(host).unwrap_or(0);
                 let should_check = {
                     let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
-                    let prev = st.last_dug_tick.get(&event.entity).copied().unwrap_or(-100);
-                    if tick - prev >= 100 {
+                    let prev = st.last_dug_tick.get(&event.entity).copied();
+                    if rules::should_check_dig_tick(prev, tick) {
                         st.last_dug_tick.insert(event.entity, tick);
                         true
                     } else {
@@ -383,7 +404,7 @@ impl Hooks for Sussysniffers {
                     }
                 };
                 if should_check {
-                    let target = rules::dig_target_block(pos, yaw, head_pitch);
+                    let target = rules::dig_target_block(pos, yaw, pitch);
                     let _ = game::excavate_suspicious_block(host, level, target);
                 }
             }
@@ -532,7 +553,7 @@ mod tests {
     }
 
     #[test]
-    fn run_mod_command_answers_info_and_variant() {
+    fn run_mod_command_answers_info_variant_and_errors_with_feedback() {
         with_mod(|| {
             let mut host = FakeHost::new();
             let source = CommandSource::Console {
@@ -548,19 +569,44 @@ mod tests {
             );
             dispatch_run_mod_command(&mut host, &source, &info_cmd, &mut ran);
             assert!(ran, "sussysniffers info should be handled");
+            let info_text = format!("{:?}", host.commands.feedback.last().unwrap());
+            assert!(info_text.contains("9 variants"), "got: {info_text}");
+            assert!(info_text.contains("tame_tag=#sussysniffers:sniffer_tame"), "got: {info_text}");
+            assert!(info_text.contains("diggable_tag=#minecraft:sniffer_diggable_block"), "got: {info_text}");
+            assert!(info_text.contains("tracked=0 (tamed=0, saddled=0)"), "got: {info_text}");
 
-            let mut ran_variant = false;
-            let variant_cmd = CommandInvocation::new(
+            for v in SnifferVariant::ALL {
+                let mut ran_variant = false;
+                let variant_cmd = CommandInvocation::new(
+                    vec!["sussysniffers".into(), "variant".into()],
+                    vec![CommandArgument::new(
+                        "variant".into(),
+                        CommandArgumentValue::String(v.short_name().into()),
+                    )],
+                    DimensionKey::OVERWORLD,
+                    [0.0; 3],
+                );
+                dispatch_run_mod_command(&mut host, &source, &variant_cmd, &mut ran_variant);
+                assert!(ran_variant, "sussysniffers variant {} should be handled", v.short_name());
+                let text = format!("{:?}", host.commands.feedback.last().unwrap());
+                assert!(text.contains(&rules::format_variant_info(v)), "got: {text}");
+            }
+
+            let mut ran_unknown = false;
+            let unknown_cmd = CommandInvocation::new(
                 vec!["sussysniffers".into(), "variant".into()],
                 vec![CommandArgument::new(
                     "variant".into(),
-                    CommandArgumentValue::String("sculk".into()),
+                    CommandArgumentValue::String("bogus".into()),
                 )],
                 DimensionKey::OVERWORLD,
                 [0.0; 3],
             );
-            dispatch_run_mod_command(&mut host, &source, &variant_cmd, &mut ran_variant);
-            assert!(ran_variant, "sussysniffers variant should be handled");
+            dispatch_run_mod_command(&mut host, &source, &unknown_cmd, &mut ran_unknown);
+            assert!(ran_unknown, "unknown variant should still be handled with error feedback");
+            let err_text = format!("{:?}", host.commands.feedback.last().unwrap());
+            assert!(err_text.contains("unknown variant 'bogus'"), "got: {err_text}");
+            assert!(err_text.contains("bedrock"), "got: {err_text}");
 
             let mut ran_other = false;
             let other_cmd = CommandInvocation::new(
@@ -571,6 +617,148 @@ mod tests {
             );
             dispatch_run_mod_command(&mut host, &source, &other_cmd, &mut ran_other);
             assert!(!ran_other, "unrelated command must pass through");
+
+            let mut ran_sub = false;
+            let bad_sub = CommandInvocation::new(
+                vec!["sussysniffers".into(), "nope".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            dispatch_run_mod_command(&mut host, &source, &bad_sub, &mut ran_sub);
+            assert!(!ran_sub, "unknown subcommand must pass through");
+        });
+    }
+
+    #[test]
+    fn entity_leave_level_cleans_only_sniffers() {
+        let plugin = Sussysniffers::default();
+        plugin.record_sniffer(
+            10,
+            SnifferData {
+                variant: SnifferVariant::Bedrock,
+                owner: Some(99),
+                saddled: true,
+            },
+        );
+        plugin.record_sniffer(
+            20,
+            SnifferData {
+                variant: SnifferVariant::Cherry,
+                owner: None,
+                saddled: false,
+            },
+        );
+        {
+            let mut st = plugin.state.lock().unwrap();
+            st.last_dug_tick.insert(10, 50);
+            st.last_dug_tick.insert(20, 75);
+        }
+
+        let mut host = FakeHost::new();
+        let mut non_sniffer = EntityLeaveLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 10,
+            kind: "minecraft:pig",
+            reason: LeaveReason::Discarded,
+            stack: None,
+        };
+        plugin.entity_leave_level(&mut host, &mut non_sniffer);
+        assert_eq!(plugin.summary_counts(), (2, 1, 1));
+
+        let mut sniffer_leave = EntityLeaveLevelEvent {
+            dimension: "minecraft:overworld",
+            entity: 10,
+            kind: "minecraft:sniffer",
+            reason: LeaveReason::UnloadedToChunk,
+            stack: None,
+        };
+        plugin.entity_leave_level(&mut host, &mut sniffer_leave);
+        assert_eq!(plugin.summary_counts(), (1, 0, 0));
+        let st = plugin.state.lock().unwrap();
+        assert!(!st.last_dug_tick.contains_key(&10));
+        assert!(st.last_dug_tick.contains_key(&20));
+    }
+
+    #[test]
+    fn non_sniffer_events_are_ignored_safely() {
+        use mod_api::prelude::EntitiesHost;
+        with_mod(|| {
+            let mut host = FakeHost::new();
+            host.level.entity(7, "minecraft:cow");
+            let cow = host.entity(7).unwrap();
+
+            let mut size = [0.9_f32, 1.4, 1.3];
+            dispatch_entity_size(&host, cow, Pose::Standing, size, &mut size);
+            assert_eq!(size, [0.9_f32, 1.4, 1.3]);
+
+            let mut interact_res = None;
+            dispatch_entity_interact(
+                HostSide::Server(&mut host),
+                "minecraft:overworld",
+                Hand::Main,
+                7,
+                "minecraft:cow",
+                None,
+                &mut interact_res,
+            );
+            assert_eq!(interact_res, None);
+
+            let mut client_res = None;
+            dispatch_entity_interact(
+                HostSide::Client(&mut host),
+                "minecraft:overworld",
+                Hand::Main,
+                99,
+                "minecraft:sniffer",
+                None,
+                &mut client_res,
+            );
+            assert_eq!(client_res, None);
+
+            let mut drops = Vec::new();
+            let plugin = Sussysniffers::default();
+            let mut tick_ev = EntityTickPreEvent {
+                dimension: "minecraft:overworld",
+                entity: 7,
+                kind: "minecraft:cow",
+                cancelled: false,
+            };
+            assert_eq!(plugin.entity_tick_pre(&mut host, &mut tick_ev), Flow::Continue);
+            assert!(!tick_ev.cancelled);
+
+            let source = HurtSource {
+                damage_type: "minecraft:generic",
+                causing: 0,
+                direct: 0,
+                position: None,
+            };
+            let mut drops_ev = LivingDropsEvent {
+                entity: 7,
+                kind: "minecraft:cow",
+                player: None,
+                source: &source,
+                recently_hit: false,
+                drops: &mut drops,
+                cancelled: false,
+            };
+            assert_eq!(plugin.living_drops(&mut host, &mut drops_ev), Flow::Continue);
+            assert!(drops.is_empty());
+        });
+    }
+
+    #[test]
+    fn entity_leave_level_is_subscribed_via_dispatch() {
+        with_mod(|| {
+            let mut host = FakeHost::new();
+            dispatch_entity_leave_level(
+                &mut host,
+                "minecraft:overworld",
+                123,
+                "minecraft:sniffer",
+                LeaveReason::Killed,
+                None,
+            );
         });
     }
 

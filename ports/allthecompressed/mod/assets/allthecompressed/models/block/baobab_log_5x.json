@@ -80,9 +80,9 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "end": "aoa3:block/baobab_log_top",
+    "end": "allthecompressed:block/compat/baobab_log_top",
     "overlay": "allthecompressed:block/layer_5",
-    "particle": "minecraft:block/netherite_block",
-    "side": "aoa3:block/baobab_log"
+    "particle": "allthecompressed:block/compat/baobab_log_top",
+    "side": "allthecompressed:block/compat/baobab_log"
   }
 }

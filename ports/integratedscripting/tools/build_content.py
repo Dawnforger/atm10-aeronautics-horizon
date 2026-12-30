@@ -59,6 +59,18 @@ def normalize_models() -> int:
         if "render_type" in data:
             data.pop("render_type", None)
             changed = True
+        # Ensure models with custom elements declare a particle texture so block
+        # break/sprint particles never render as missing magenta/black squares.
+        if path.name == "terminal.json":
+            textures = data.setdefault("textures", {})
+            if "particle" not in textures:
+                textures["particle"] = "#front"
+                changed = True
+        if path.name == "scripting_drive.json":
+            textures = data.setdefault("textures", {})
+            if "particle" not in textures:
+                textures["particle"] = "integratedscripting:block/scripting_drive_side"
+                changed = True
         # Remap bare vanilla texture refs to explicit minecraft: namespace.
         textures = data.get("textures")
         if isinstance(textures, dict):
@@ -173,8 +185,51 @@ def write_horizon_declarations() -> None:
 
 
 def write_loot_tables() -> None:
-    # Ensure part_terminal_scripting also drops itself when broken.
-    cc.write_json(MOD_DIR / "data" / NS / "loot_table" / "blocks" / "part_terminal_scripting.json", {
+    """Write MC 26.4.1-schema block loot tables for all 3 declared blocks."""
+    loot_dir = MOD_DIR / "data" / NS / "loot_table" / "blocks"
+
+    # mendesite: drops itself (matches upstream; no survives_explosion condition)
+    cc.write_json(loot_dir / "mendesite.json", {
+        "type": "minecraft:block",
+        "pools": [
+            {
+                "rolls": 1,
+                "entries": [
+                    {
+                        "type": "minecraft:item",
+                        "name": f"{NS}:mendesite",
+                    }
+                ],
+            }
+        ],
+    })
+
+    # scripting_drive: MC 26.4.1 copy_components modifier + pool condition:{type}
+    cc.write_json(loot_dir / "scripting_drive.json", {
+        "type": "minecraft:block",
+        "pools": [
+            {
+                "rolls": 1,
+                "entries": [
+                    {
+                        "type": "minecraft:item",
+                        "name": f"{NS}:scripting_drive",
+                        "modifier": {
+                            "type": "minecraft:copy_components",
+                            "include": ["minecraft:custom_name"],
+                            "source": "block_entity",
+                        },
+                    }
+                ],
+                "condition": {
+                    "type": "minecraft:survives_explosion",
+                },
+            }
+        ],
+    })
+
+    # part_terminal_scripting: MC 26.4.1 pool condition:{type}
+    cc.write_json(loot_dir / "part_terminal_scripting.json", {
         "type": "minecraft:block",
         "pools": [
             {
@@ -185,11 +240,9 @@ def write_loot_tables() -> None:
                         "name": f"{NS}:part_terminal_scripting",
                     }
                 ],
-                "conditions": [
-                    {
-                        "condition": "minecraft:survives_explosion",
-                    }
-                ],
+                "condition": {
+                    "type": "minecraft:survives_explosion",
+                },
             }
         ],
     })
@@ -238,6 +291,19 @@ def main() -> None:
     write_loot_tables()
     write_standalone_recipes()
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Bundle attribution files inside mod/ so cargo-horizon-mod packs them into the .hmod.
+    if (PORT_DIR / "NOTICE").is_file():
+        shutil.copy2(PORT_DIR / "NOTICE", MOD_DIR / "NOTICE")
+    if licenses:
+        lic_dir = MOD_DIR / "data" / NS / "license"
+        lic_dir.mkdir(parents=True, exist_ok=True)
+        for fname in licenses:
+            src = PORT_DIR / fname
+            if src.is_file():
+                dest_name = fname.lower().replace("upstream-", "")
+                shutil.copy2(src, lic_dir / dest_name)
+                if (MOD_DIR / fname).is_file():
+                    (MOD_DIR / fname).unlink()
     print(f"[PERMISSIVE] data={counts} assets={assets} models_fixed={models_fixed} licenses={licenses}")
 
 

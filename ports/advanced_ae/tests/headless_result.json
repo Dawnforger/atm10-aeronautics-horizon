@@ -1,6 +1,6 @@
 {
   "mod_id": "advanced_ae",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f90fcfb02b38/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6e1e6fe5d40e/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,40 +23,235 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skyb"
+      "detail": "{\"chat\":[\"AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='quantum_alloy' matched=True seen=['Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+      "detail": "needle='AAE status:' matched=True seen=['Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skyb"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='5 GiB' matched=True seen=['Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+      "detail": "needle='quantum_alloy' matched=True seen=['Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [Quantum Alloy] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Quantum Helmet] to Player93151\"],\"ok\":true}"
+      "detail": "needle='20000 AE' matched=True seen=['Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)', 'Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='5 GiB' matched=True seen=['QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Quantum Armor charged to full (950000000 AE total).\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='charged to full' matched=True seen=['QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Installed `lava_immunity` into Quantum Chestplate (cost=10 AE).\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Installed `lava_immunity`' matched=True seen=['QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Toggled `lava_immunity` on Quantum Chestplate -> OFF\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='OFF' matched=True seen=['QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Quantum Crafters: active=0, configured_slots=0, total_crafts=0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Quantum Crafters:' matched=True seen=['QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'Reaction `quantum_infusion`: 20000 AE, fluid=minecraft:waterx4000mB -> 1000xadvanced_ae:quantum_infusion_source (Fluid)', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'AAE status: armor_energy=0 AE, active_upgrades=0, installed=[none], chambers=0, crafters=0, providers=0', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Quantum Alloy] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Quantum Helmet] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 15, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Quantum Computer Core] from loot table advanced_ae:blocks/quantum_core\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Quantum Computer Core' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Gave 1 [Quantum Helmet] to Player93151']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Reaction Chamber] from loot table advanced_ae:blocks/reaction_chamber\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Reaction Chamber' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 [Quantum Alloy Slab] from loot table advanced_ae:blocks/quantum_alloy_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Quantum Alloy Slab' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Advanced Extended Pattern Provider] from loot table advanced_ae:blocks/adv_pattern_provider\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='Advanced Extended Pattern Provider' matched=True seen=['Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Quantum Computer Structural Glass] from loot table advanced_ae:blocks/quantum_structure\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_message",
+      "ok": true,
+      "detail": "needle='Quantum Computer Structural Glass' matched=True seen=['Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/yellow_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nHorizon: a native mod's command was left out: `/extendedae wireless_calc <distance> [energy_cards]`: `<distance>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae speed <cards>`: `<cards>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae matrix <min_x> <min_y> <min_z> <max_x> <max_y> <max_z>`: `<min_x>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae fixer_check <x> <y> <z>`: `<x>` is not `<name:kind>`\nHorizon: network recipes key: mods=ae15d9 features=901928 packs=122432 resources=df73ae defaults=f5b7b0 recipes=3709a8\nHorizon: the network recipes are built (820 pack files, inert packs: false)\nrecipes: modularbees:bottle/dragon_breath skipped: recipe serializer productivebees:bottler is not registered by any mod\nrecipes: modularbees:centrifuge/honey_jelly skipped: recipe serializer productivebees:centrifuge is not registered by any mod\nrecipes: create_dragons_plus:emptying/dragon_breath skipped: recipe serializer create:emptying is not registered by any mod\nrecipes: create_dragons_plus:filling/dragon_breath skipped: recipe serializer create:filling is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `ae2ct open`: vanilla has /ae2ct\nHorizon: a client command was left out: `ae2ct settings`: vanilla has /ae2ct\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.0
+  "log_tail": "Horizon: missing block model productivebees:block/nest/sand_nest_vertical: assets/productivebees/models/block/nest/sand_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/obsidian_nest_vertical: assets/productivebees/models/block/nest/obsidian_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/oak_wood_nest: assets/productivebees/models/block/nest/oak_wood_nest.json\nHorizon: missing block model productivebees:block/nest/nether_quartz_nest_vertical: assets/productivebees/models/block/nest/nether_quartz_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/nether_gold_nest_vertical: assets/productivebees/models/block/nest/nether_gold_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/nether_brick_nest_vertical: assets/productivebees/models/block/nest/nether_brick_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/mangrove_wood_nest: assets/productivebees/models/block/nest/mangrove_wood_nest.json\nHorizon: missing block model productivebees:block/nest/jungle_wood_nest: assets/productivebees/models/block/nest/jungle_wood_nest.json\nHorizon: missing block model productivebees:block/nest/gravel_nest_vertical: assets/productivebees/models/block/nest/gravel_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/glowstone_nest_vertical: assets/productivebees/models/block/nest/glowstone_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/end_stone_nest_vertical: assets/productivebees/models/block/nest/end_stone_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/dark_oak_wood_nest: assets/productivebees/models/block/nest/dark_oak_wood_nest.json\nHorizon: missing block model productivebees:block/nest/coarse_dirt_nest_vertical: assets/productivebees/models/block/nest/coarse_dirt_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/cherry_wood_nest: assets/productivebees/models/block/nest/cherry_wood_nest.json\nHorizon: missing block model productivebees:block/nest/bumble_bee_nest: assets/productivebees/models/block/nest/bumble_bee_nest.json\nHorizon: missing block model productivebees:block/nest/birch_wood_nest: assets/productivebees/models/block/nest/birch_wood_nest.json\nHorizon: missing block model productivebees:block/nest/acacia_wood_nest: assets/productivebees/models/block/nest/acacia_wood_nest.json\nHorizon: missing block model productivebees:block/honey_generator: assets/productivebees/models/block/honey_generator.json\nHorizon: missing block model productivebees:block/feeder: assets/productivebees/models/block/feeder.json\nHorizon: missing block model productivebees:block/centrifuge/powered_idle: assets/productivebees/models/block/centrifuge/powered_idle.json\nHorizon: missing block model productivebees:block/centrifuge/idle: assets/productivebees/models/block/centrifuge/idle.json\nHorizon: missing block model productivebees:block/centrifuge/heated_idle: assets/productivebees/models/block/centrifuge/heated_idle.json\nHorizon: missing block model productivebees:block/bottler/empty: assets/productivebees/models/block/bottler/empty.json\nHorizon: missing block model productivebees:block/amber: assets/productivebees/models/block/amber.json\nHorizon: block sprites: 1352 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.41s\nload pack tables: 2.50s\nload items: 2.68s\nHorizon: resources loaded in 2.7s; 39063 block states, 1936 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-advanced_ae-420733-8397.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=be7c6a features=1fe345 packs=86048f resources=7f99f4 defaults=517cec recipes=a0f58a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 718.444941ms\nHorizon: live features ready in 778.299671ms\nHorizon: network recipes key: mods=902eac features=714a51 packs=b639b6 resources=699ef0 defaults=00934b recipes=9e9474\nHorizon: the network recipes are built (330 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.82
 }

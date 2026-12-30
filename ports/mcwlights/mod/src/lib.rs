@@ -9,9 +9,9 @@ pub mod rules;
 use mod_api::*;
 
 use crate::rules::{
-    ALL_BLOCKS, BlockDef, DyeColor, TallPart, TooltipKind, can_toggle_lit, compute_tall_state,
-    fuel_item_count, redstone_update, tiki_can_survive, toggle_sound, toggleable_count,
-    torch_placement, wall_facing,
+    ALL_BLOCKS, AttachFace, BlockDef, DyeColor, LightKind, TallPart, TooltipKind, can_toggle_lit,
+    compute_tall_state, fuel_item_count, redstone_update, tiki_can_survive, toggle_sound,
+    toggleable_count, torch_can_survive, torch_placement, wall_facing,
 };
 
 /// Color used for clean-room gray item tooltips (`ChatFormatting.GRAY`).
@@ -45,15 +45,13 @@ impl LightBlockPart {
         player: u128,
         hand: Hand,
     ) -> Option<InteractionResult> {
-        // 1. Dyeing wall_lamp / square_wall_lamp takes priority over toggling.
+        // 1. Dyeing wall_lamp / square_wall_lamp takes priority over toggling (no sound in Java).
         if self.def.has_dye_color
             && let Some(item_id) = held_item_id
             && let Some(dye) = DyeColor::from_dye_item_id(item_id)
         {
             game::set_prop(host, pos, "dye_color", dye.as_str());
             game::consume_one_if_survival(host, player, hand);
-            let snd = toggle_sound(self.def.kind, true);
-            game::play_toggle_sound(host, player, pos, snd);
             return Some(InteractionResult::SuccessServer);
         }
 
@@ -171,10 +169,11 @@ impl BlockPart for LightBlockPart {
             }
         } else if self.def.has_facing {
             let facing = if self.def.has_part {
-                // DoubleStreet uses opposite of horizontal facing (matches Java `getOpposite`).
-                placer.opposite()
+                // DoubleStreet uses getHorizontalDirection().getCounterClockWise() in Java.
+                placer.counter_clockwise()
             } else {
-                wall_facing(clicked_face, placer)
+                // WallLamp, WallLantern, WallCandle, DoubleCandle, TripleCandle use getOpposite().
+                wall_facing(placer)
             };
             if let Some(s) = level.state_with_property(state, "facing", facing.as_str()) {
                 state = s;
@@ -232,6 +231,21 @@ impl BlockPart for LightBlockPart {
     }
 
     fn can_survive(&self, level: &dyn LevelHost, event: &mut CanSurviveEvent) -> Option<bool> {
+        if self.def.kind == LightKind::Torch {
+            let face = level.state_property(event.state, "face")?;
+            let attach = match face {
+                "floor" => AttachFace::Floor,
+                "wall" => AttachFace::Wall,
+                "ceiling" => AttachFace::Ceiling,
+                _ => return None,
+            };
+            // TorchObject.canSurvive explicitly rejects ceiling attachment.
+            return if !torch_can_survive(attach) {
+                Some(false)
+            } else {
+                None
+            };
+        }
         if !self.def.kind.is_tiki() {
             return None;
         }
@@ -427,9 +441,123 @@ mod tests {
             assert!(info.contains("tall=true"));
             assert!(info.contains("fuel=Some(300)"));
 
+            let bare_info = format_command_reply(
+                &["mcwlights", "info"],
+                Some("double_street_lamp"),
+            )
+            .unwrap();
+            assert!(bare_info.contains("DoubleStreet"));
+            assert!(bare_info.contains("tall=true"));
+            assert!(bare_info.contains("redstone=true"));
+
+            let chain_info = format_command_reply(
+                &["mcwlights", "info"],
+                Some("mcwlights:copper_chain"),
+            )
+            .unwrap();
+            assert!(chain_info.contains("max_light=0"));
+
+            let dye_info = format_command_reply(
+                &["mcwlights", "info"],
+                Some("mcwlights:wall_lamp"),
+            )
+            .unwrap();
+            assert!(dye_info.contains("dyeable=true"));
+
             let unknown = format_command_reply(&["mcwlights", "info"], Some("mcwlights:nope")).unwrap();
             assert!(unknown.contains("Unknown mcwlights block"));
         });
+    }
+
+    #[test]
+    fn run_mod_command_accepts_id_and_string_arguments() {
+        let entries = vec![ModEntry::new("mcwlights", Box::new(Mcwlights::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mod_inst = Mcwlights::default();
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+            let dim = DimensionKey::OVERWORLD;
+
+            let stats_cmd = CommandInvocation::new(
+                vec!["mcwlights".into(), "stats".into()],
+                vec![],
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let mut stats_ev = RunModCommandEvent {
+                source: &source,
+                command: &stats_cmd,
+                cancelled: false,
+            };
+            assert_eq!(mod_inst.run_mod_command(&mut host, &mut stats_ev), Flow::Cancel);
+
+            let id_cmd = CommandInvocation::new(
+                vec!["mcwlights".into(), "info".into()],
+                vec![CommandArgument::new(
+                    "block".into(),
+                    CommandArgumentValue::Id(Identifier::parse("mcwlights:white_lamp").unwrap()),
+                )],
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let mut id_ev = RunModCommandEvent {
+                source: &source,
+                command: &id_cmd,
+                cancelled: false,
+            };
+            assert_eq!(mod_inst.run_mod_command(&mut host, &mut id_ev), Flow::Cancel);
+
+            let str_cmd = CommandInvocation::new(
+                vec!["mcwlights".into(), "info".into()],
+                vec![CommandArgument::new(
+                    "block".into(),
+                    CommandArgumentValue::String("mcwlights:bell_lantern".into()),
+                )],
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let mut str_ev = RunModCommandEvent {
+                source: &source,
+                command: &str_cmd,
+                cancelled: false,
+            };
+            assert_eq!(mod_inst.run_mod_command(&mut host, &mut str_ev), Flow::Cancel);
+
+            let other_cmd = CommandInvocation::new(
+                vec!["other".into(), "cmd".into()],
+                vec![],
+                dim,
+                [0.0, 100.0, 0.0],
+            );
+            let mut other_ev = RunModCommandEvent {
+                source: &source,
+                command: &other_cmd,
+                cancelled: false,
+            };
+            assert_eq!(mod_inst.run_mod_command(&mut host, &mut other_ev), Flow::Continue);
+        });
+    }
+
+    #[test]
+    fn wall_and_double_street_facing_match_upstream_bytecode() {
+        // DoubleStreet faces counter-clockwise of horizontal facing.
+        assert_eq!(game::facing_from_yaw(0.0).counter_clockwise(), rules::Facing::East);
+        assert_eq!(game::facing_from_yaw(180.0).counter_clockwise(), rules::Facing::West);
+        // WallLamp / WallLantern / WallCandle face opposite of horizontal facing.
+        assert_eq!(rules::wall_facing(game::facing_from_yaw(0.0)), rules::Facing::North);
+        assert_eq!(rules::wall_facing(game::facing_from_yaw(90.0)), rules::Facing::East);
+    }
+
+    #[test]
+    fn torch_and_tiki_survival_rules_covered() {
+        assert!(!rules::torch_can_survive(AttachFace::Ceiling));
+        assert!(rules::torch_can_survive(AttachFace::Floor));
+        assert!(rules::torch_can_survive(AttachFace::Wall));
+        assert!(!rules::tiki_can_survive(true, false));
+        assert!(rules::tiki_can_survive(true, true));
+        assert!(rules::tiki_can_survive(false, false));
     }
 
     #[test]

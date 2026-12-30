@@ -29,6 +29,10 @@ pub const MACHINE_CASING_ID: &str = "refinedstorage:machine_casing";
 /// Custom component / NBT key storing chemical tank data on items and block entities.
 pub const STORAGE_COMPONENT_ID: &str = "refinedstorage_mekanism_integration:chemical_storage";
 
+/// Native block entity type ID shared by all 5 chemical storage blocks.
+pub const STORAGE_BLOCK_ENTITY_ID: &str =
+    "refinedstorage_mekanism_integration:chemical_storage_block";
+
 /// NBT string key inside `STORAGE_COMPONENT_ID` holding the encoded chemical map.
 pub const STORAGE_DATA_KEY: &str = "chemicals";
 
@@ -194,6 +198,11 @@ impl ChemicalStorageVariant {
             }
         }
         None
+    }
+
+    /// Look up a variant from a storage block ID.
+    pub fn from_block_id(id: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|v| v.block_id() == id)
     }
 
     /// Look up a variant from a storage part item ID.

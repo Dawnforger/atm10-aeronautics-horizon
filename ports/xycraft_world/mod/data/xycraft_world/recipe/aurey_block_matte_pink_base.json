@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ADA",
+    "AAA"
+  ],
+  "key": {
+    "A": "#c:ingots/aluminum",
+    "D": "minecraft:pink_dye"
+  },
+  "result": {
+    "id": "xycraft_world:aurey_block_matte_pink",
+    "count": 4
+  }
+}

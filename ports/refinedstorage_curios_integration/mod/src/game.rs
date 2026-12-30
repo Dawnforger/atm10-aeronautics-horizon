@@ -67,30 +67,35 @@ pub fn item_id(host: &dyn Host, item: ItemKey) -> String {
     item.id(host)
 }
 
-/// Returns whether `stack` is allowed in the `refinedstorage_curios_integration` Curios slot.
+/// Returns whether `item` is allowed in the `refinedstorage_curios_integration` Curios slot.
 ///
-/// Checks the merged `curios:refinedstorage_curios_integration` item tag first (so datapacks can
-/// extend the slot cleanly), then falls back to the canonical 6 upstream item IDs from the jar so
-/// eligibility remains accurate when RS items are checked before/without tag resolution.
-pub fn is_item_eligible(host: &dyn Host, stack: &ItemStack) -> bool {
+/// Checks the merged `curios:refinedstorage_curios_integration` item tag first and returns its
+/// exact answer whenever the tag is loaded (so datapack `"replace": true` overrides are honored).
+/// Falls back to the canonical 6 upstream item IDs from the jar only when the tag or tag
+/// membership query is unavailable (e.g. before tags finish loading or in minimal test hosts).
+pub fn is_item_key_eligible(host: &dyn Host, item: ItemKey) -> bool {
     if let Ok(tag_id) = Identifier::parse(rules::ITEM_TAG) {
         let tags = host.tags();
-        if let Some(tag_key) = tags.key(&tag_id)
-            && tags.is_in_tag(stack.item(), tag_key) == Some(true)
+        if tags
+            .item_tag_names()
+            .is_some_and(|names| names.iter().any(|n| n == &tag_id))
+            && let Some(tag_key) = tags.key(&tag_id)
+            && let Some(in_tag) = tags.is_in_tag(item, tag_key)
         {
-            return true;
+            return in_tag;
         }
     }
-    rules::is_eligible_item_id(&item_id(host, stack.item()))
+    rules::is_eligible_item_id(&item_id(host, item))
+}
+
+/// Returns whether `stack` is allowed in the `refinedstorage_curios_integration` Curios slot.
+pub fn is_item_eligible(host: &dyn Host, stack: &ItemStack) -> bool {
+    is_item_key_eligible(host, stack.item())
 }
 
 /// Returns whether `resource` is allowed in the `refinedstorage_curios_integration` Curios slot.
 pub fn is_resource_eligible(host: &dyn Host, resource: &ItemResource) -> bool {
-    if let Some(stack) = resource.to_stack(1) {
-        is_item_eligible(host, &stack)
-    } else {
-        rules::is_eligible_item_id(&item_id(host, resource.item()))
-    }
+    is_item_key_eligible(host, resource.item())
 }
 
 /// Read the player's saved slots attachment without inserting a default if absent.
@@ -129,9 +134,22 @@ pub fn write_slot_stack(
         return Err(SlotMutationError::InvalidSlotIndex(index as i32));
     }
     let mut saved = read_saved_slots(host, player_uuid);
-    let encoded = stack.and_then(|s| s.to_nbt(host));
+    let encoded = match stack {
+        Some(s) => {
+            let tag = s.to_nbt(host).ok_or_else(|| {
+                SlotMutationError::PersistenceFailed(format!(
+                    "failed to encode item {} as NBT",
+                    item_id(host, s.item())
+                ))
+            })?;
+            Some(tag)
+        }
+        None => None,
+    };
     saved.set(index, encoded)?;
-    let _ = SLOTS.set(host.attachments(), Holder::Player(player_uuid), saved);
+    SLOTS
+        .set(host.attachments(), Holder::Player(player_uuid), saved)
+        .map_err(|err| SlotMutationError::PersistenceFailed(format!("{err:?}")))?;
     Ok(())
 }
 
@@ -195,6 +213,9 @@ pub fn equip_slot(
     if index >= SLOT_SIZE {
         return Err(SlotMutationError::InvalidSlotIndex(index as i32));
     }
+    if stack.count() != 1 {
+        return Err(SlotMutationError::InvalidStackCount(stack.count()));
+    }
     if !is_item_eligible(host, &stack) {
         return Err(SlotMutationError::ItemNotEligible(item_id(host, stack.item())));
     }
@@ -223,6 +244,7 @@ pub fn unequip_slot(
 }
 
 /// Live mirror of `CuriosSlotReferenceProvider#find(Player, Set<Item>)` for a player's slots.
+#[cfg(test)]
 pub fn find_player_references(
     host: &mut dyn ServerHost,
     player_uuid: u128,
@@ -232,6 +254,24 @@ pub fn find_player_references(
     let pairs: [Option<(String, u32)>; SLOT_SIZE] =
         std::array::from_fn(|idx| slots[idx].as_ref().map(|s| (item_id(host, s.item()), s.count())));
     rules::find_references(&pairs, SLOT_IDENTIFIER, allowed_items, |(id, _)| id.as_str())
+}
+
+/// Lists references for all occupied slots whose items currently pass [`is_item_eligible`],
+/// so `/rscurios find` also reflects items added via datapack tag overrides.
+pub fn find_eligible_player_references(
+    host: &mut dyn ServerHost,
+    player_uuid: u128,
+) -> Vec<CuriosSlotReference> {
+    let slots = read_all_slots(host, player_uuid);
+    let mut out = Vec::new();
+    for (index, entry) in slots.iter().enumerate() {
+        if let Some(stack) = entry
+            && is_item_eligible(host, stack)
+        {
+            out.push(CuriosSlotReference::new(SLOT_IDENTIFIER, index as i32));
+        }
+    }
+    out
 }
 
 /// Give `stack` into `player_uuid`'s inventory via `ENTITY_ITEMS`. Returns whatever did not fit.

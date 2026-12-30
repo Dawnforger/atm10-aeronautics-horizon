@@ -16,4 +16,4 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 id = "rechiseledcreate"
 version = "1.1.1"
 sha512 = "ca77dea4dd3276105176578855b0ffd9f48256bed58701a86171b05db1116a29592871ca7d6d5acc9a023270a45654feb4ab7153026eb751d567e7bf892ca560"
-take = ["assets/rechiseledcreate", "assets/minecraft/atlases"]
+take = ["assets/rechiseledcreate/textures"]

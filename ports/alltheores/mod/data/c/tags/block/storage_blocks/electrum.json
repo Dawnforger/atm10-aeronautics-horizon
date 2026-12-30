@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:electrum_block",
-      "required": false
-    }
+    "alltheores:electrum_block"
   ]
 }

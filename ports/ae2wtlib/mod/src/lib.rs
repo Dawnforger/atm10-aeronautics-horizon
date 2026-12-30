@@ -6,6 +6,7 @@
 
 pub mod rules;
 mod game;
+mod optional_data;
 mod recipes;
 
 use mod_api::*;
@@ -15,6 +16,7 @@ use rules::{
     TerminalType, WtlibConfig,
 };
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Shared runtime state across hooks and item parts.
@@ -23,6 +25,13 @@ pub struct State {
     config: Mutex<WtlibConfig>,
     server_tick_count: Mutex<u64>,
     last_player_tick: Mutex<HashMap<u128, u64>>,
+    ae2_loaded: AtomicBool,
+}
+
+impl State {
+    fn ae2_loaded(&self) -> bool {
+        self.ae2_loaded.load(Ordering::Relaxed)
+    }
 }
 
 /// Top-level mod entry point.
@@ -86,6 +95,13 @@ impl ItemPart for TerminalPart {
             }
         }
 
+        if self.item_id == ITEM_UNIVERSAL_TERMINAL && st.installed.is_empty() {
+            game::action_bar(
+                server,
+                event.player,
+                "This terminal does not contain any other terminals",
+            );
+        }
         let summary = game::summarize_state(self.item_id, &st, range);
         game::tell(server, event.player, summary);
         Some(InteractionResult::SuccessServer)
@@ -235,7 +251,7 @@ impl ItemPart for UpgradeCardPart {
 }
 
 /// Command usages registered under `/ae2wtlib`.
-const COMMANDS: [&str; 15] = [
+const COMMANDS: [&str; 17] = [
     "ae2wtlib status",
     "ae2wtlib magnet",
     "ae2wtlib magnet <mode:word>",
@@ -247,11 +263,22 @@ const COMMANDS: [&str; 15] = [
     "ae2wtlib select <terminal:word>",
     "ae2wtlib upgrade <card:word>",
     "ae2wtlib filter <kind:word> <action:word>",
-    "ae2wtlib filter <kind:word> add <item:word>",
-    "ae2wtlib filter <kind:word> remove <item:word>",
+    "ae2wtlib filter <kind:word> add <item:id>",
+    "ae2wtlib filter <kind:word> remove <item:id>",
     "ae2wtlib link <singularity:long>",
+    "ae2wtlib config",
     "ae2wtlib config range <blocks:number>",
+    "ae2wtlib config selector <enabled:boolean>",
 ];
+
+/// Extract a namespaced or bare identifier argument from either `Id` or `String`.
+fn arg_id_string(command: &CommandInvocation, name: &str) -> Option<String> {
+    match command.argument(name)? {
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    }
+}
 
 fn execute_command(
     state: &State,
@@ -264,18 +291,40 @@ fn execute_command(
         return None;
     }
 
-    // Config range command may be executed by console or player.
-    if words.as_slice() == ["ae2wtlib", "config", "range"] {
-        let Some(CommandArgumentValue::Number(raw)) = command.argument("blocks") else {
-            return Some(Some(Text::literal("[AE2WTLib] Missing numeric range.")));
-        };
-        let mut cfg = game::lock(&state.config);
-        return match cfg.set_magnet_range(*raw) {
-            Some(clamped) => Some(Some(Text::literal(format!(
-                "[AE2WTLib] Magnet Card range set to {clamped:.1} blocks."
-            )))),
-            None => Some(Some(Text::literal("[AE2WTLib] Range must be finite."))),
-        };
+    // Config commands may be executed by console or player.
+    match words.as_slice() {
+        ["ae2wtlib", "config"] => {
+            let cfg = game::lock(&state.config);
+            return Some(Some(Text::literal(format!(
+                "[AE2WTLib] config: range={:.1} blocks, always_show_terminal_selector={}, ae2_loaded={}",
+                cfg.magnet_card_range,
+                cfg.always_show_terminal_selector,
+                state.ae2_loaded(),
+            ))));
+        }
+        ["ae2wtlib", "config", "range"] => {
+            let Some(CommandArgumentValue::Number(raw)) = command.argument("blocks") else {
+                return Some(Some(Text::literal("[AE2WTLib] Missing numeric range.")));
+            };
+            let mut cfg = game::lock(&state.config);
+            return match cfg.set_magnet_range(*raw) {
+                Some(clamped) => Some(Some(Text::literal(format!(
+                    "[AE2WTLib] Magnet Card range set to {clamped:.1} blocks."
+                )))),
+                None => Some(Some(Text::literal("[AE2WTLib] Range must be finite."))),
+            };
+        }
+        ["ae2wtlib", "config", "selector"] => {
+            let Some(CommandArgumentValue::Boolean(enabled)) = command.argument("enabled") else {
+                return Some(Some(Text::literal("[AE2WTLib] Missing boolean value.")));
+            };
+            let mut cfg = game::lock(&state.config);
+            cfg.always_show_terminal_selector = *enabled;
+            return Some(Some(Text::literal(format!(
+                "[AE2WTLib] Always Show Terminal Selector: {enabled}"
+            ))));
+        }
+        _ => {}
     }
 
     let CommandSource::Player { player, .. } = source else {
@@ -295,7 +344,7 @@ fn execute_command(
     let mut dirty = false;
 
     let msg = match words.as_slice() {
-        ["ae2wtlib", "status"] => game::summarize_state(term_id, &st, range),
+        ["ae2wtlib", "status"] => game::summarize_state(&term_id, &st, range),
         ["ae2wtlib", "magnet"] => {
             if let Some(CommandArgumentValue::String(mode_name)) = command.argument("mode") {
                 let Some(mode) = MagnetMode::from_name(mode_name) else {
@@ -459,7 +508,10 @@ fn execute_command(
                     dirty = true;
                     "[AE2WTLib] Switched pickup and insert filters.".to_string()
                 }
-                _ => "[AE2WTLib] Unknown filter action (allow, deny, clear, copy, switch)."
+                "list" => {
+                    format!("[AE2WTLib] {kind} filter: {}", st.format_filter_list(pickup))
+                }
+                _ => "[AE2WTLib] Unknown filter action (allow, deny, clear, copy, switch, list)."
                     .to_string(),
             }
         }
@@ -468,7 +520,7 @@ fn execute_command(
             let Some(CommandArgumentValue::String(kind)) = command.argument("kind") else {
                 return Some(None);
             };
-            let Some(CommandArgumentValue::String(target_item)) = command.argument("item") else {
+            let Some(target_item) = arg_id_string(command, "item") else {
                 return Some(None);
             };
             let pickup = match kind.to_ascii_lowercase().as_str() {
@@ -481,9 +533,9 @@ fn execute_command(
                 }
             };
             let ok = if is_add {
-                st.add_filter_item(pickup, target_item)
+                st.add_filter_item(pickup, &target_item)
             } else {
-                st.remove_filter_item(pickup, target_item)
+                st.remove_filter_item(pickup, &target_item)
             };
             if ok {
                 dirty = true;
@@ -496,13 +548,15 @@ fn execute_command(
             }
         }
         ["ae2wtlib", "link"] => {
-            let Some(CommandArgumentValue::Long(sig)) = command.argument("singularity") else {
-                return Some(None);
+            let sig = match command.argument("singularity") {
+                Some(CommandArgumentValue::Long(s)) => *s,
+                Some(CommandArgumentValue::Integer(s)) => i64::from(*s),
+                _ => return Some(None),
             };
             if !st.has_quantum_card {
                 "[AE2WTLib] Missing Quantum Bridge Card".to_string()
             } else {
-                st.singularity_id = Some(*sig);
+                st.singularity_id = Some(sig);
                 dirty = true;
                 format!("[AE2WTLib] Bound entangled singularity frequency #{sig}.")
             }
@@ -527,8 +581,12 @@ fn make_item(id: &str, max_stack: u8, rarity: Rarity) -> Item {
 /// Item declarations emitted during `Hooks::items`.
 pub fn declared_items() -> Vec<Item> {
     vec![
-        make_item(ITEM_MAGNET_CARD, 64, Rarity::Uncommon),
-        make_item(ITEM_QUANTUM_BRIDGE_CARD, 64, Rarity::Rare),
+        make_item(ITEM_MAGNET_CARD, rules::UPGRADE_CARD_MAX_STACK, Rarity::Uncommon),
+        make_item(
+            ITEM_QUANTUM_BRIDGE_CARD,
+            rules::UPGRADE_CARD_MAX_STACK,
+            Rarity::Rare,
+        ),
         make_item(rules::ITEM_PATTERN_ENCODING_TERMINAL, 1, Rarity::Uncommon),
         make_item(rules::ITEM_PATTERN_ACCESS_TERMINAL, 1, Rarity::Uncommon),
         make_item(ITEM_UNIVERSAL_TERMINAL, 1, Rarity::Rare),
@@ -542,7 +600,10 @@ pub fn declared_component_types() -> Vec<String> {
 
 #[mod_api::horizon_mod]
 impl Hooks for Ae2wtlib {
-    fn items(&self, _context: &RegistrationContext, event: &mut ItemsEvent<'_>) {
+    fn items(&self, context: &RegistrationContext, event: &mut ItemsEvent<'_>) {
+        self.state
+            .ae2_loaded
+            .store(context.mods().get(rules::AE2_MOD_ID).is_some(), Ordering::Relaxed);
         event.items.extend(declared_items());
     }
 
@@ -550,11 +611,38 @@ impl Hooks for Ae2wtlib {
         event.types.extend(declared_component_types());
     }
 
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        event
+            .files
+            .extend(optional_data::entries(self.state.ae2_loaded()));
+    }
+
+    fn build_creative_mode_tab_contents(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut BuildCreativeModeTabContentsEvent<'_>,
+    ) {
+        if event.tab != "minecraft:tools_and_utilities" {
+            return;
+        }
+        for id in rules::ALL_ITEMS {
+            if let Ok(parsed) = Identifier::parse(id)
+                && let Some(key) = host.item_key(&parsed)
+                && let Some(stack) = ItemStack::new(key, 1)
+            {
+                event.items.push(stack);
+            }
+        }
+    }
+
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        let ae2_loaded = ctx.mods().get(rules::AE2_MOD_ID).is_some();
+        self.state.ae2_loaded.store(ae2_loaded, Ordering::Relaxed);
+
         // Custom WUT crafting recipe serializers.
-        let combine = recipes::CombineKind::new(r);
+        let combine = recipes::CombineKind::new(r, ae2_loaded);
         r.register_crafting_recipe_serializer(RECIPE_TYPE_COMBINE, combine);
-        let upgrade = recipes::UpgradeKind::new(r);
+        let upgrade = recipes::UpgradeKind::new(r, ae2_loaded);
         r.register_crafting_recipe_serializer(RECIPE_TYPE_UPGRADE, upgrade);
 
         // Attach ItemParts to the 3 terminal items.
@@ -664,8 +752,128 @@ mod tests {
         assert_eq!(wut.max_stack_size, Some(1));
         assert_eq!(wut.rarity, Some(Rarity::Rare));
 
+        // Upstream AE2wtlibItems declares both upgrade cards with stacksTo(1).
+        let magnet = items.iter().find(|i| i.id == ITEM_MAGNET_CARD).unwrap();
+        assert_eq!(magnet.max_stack_size, Some(1));
+        assert_eq!(magnet.rarity, Some(Rarity::Uncommon));
+        let quantum = items.iter().find(|i| i.id == ITEM_QUANTUM_BRIDGE_CARD).unwrap();
+        assert_eq!(quantum.max_stack_size, Some(1));
+        assert_eq!(quantum.rarity, Some(Rarity::Rare));
+
         let types = declared_component_types();
         assert_eq!(types, vec![COMPONENT_TERMINAL_STATE.to_string()]);
+    }
+
+    #[test]
+    fn commands_use_id_kind_and_config_selector_works() {
+        assert!(COMMANDS.iter().any(|c| c.contains("<item:id>")));
+        assert!(!COMMANDS.iter().any(|c| c.contains("<item:word>")));
+
+        let mod_impl = Ae2wtlib::default();
+        let entries = vec![ModEntry::new("ae2wtlib", Box::new(Ae2wtlib::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let console = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let cmd_sel = CommandInvocation::new(
+                vec!["ae2wtlib".into(), "config".into(), "selector".into()],
+                vec![CommandArgument::new(
+                    "enabled".into(),
+                    CommandArgumentValue::Boolean(true),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let reply = execute_command(&mod_impl.state, &mut host, &console, &cmd_sel);
+            assert!(format!("{reply:?}").contains("true"));
+            assert!(game::lock(&mod_impl.state.config).always_show_terminal_selector);
+
+            let cmd_show = CommandInvocation::new(
+                vec!["ae2wtlib".into(), "config".into()],
+                vec![],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let reply_show = execute_command(&mod_impl.state, &mut host, &console, &cmd_show);
+            let txt = format!("{reply_show:?}");
+            assert!(txt.contains("always_show_terminal_selector=true"));
+            assert!(txt.contains("ae2_loaded=false"));
+        });
+    }
+
+    #[test]
+    fn arg_id_string_handles_both_id_and_string_variants() {
+        let id = Identifier::parse("minecraft:diamond").unwrap();
+        let cmd_id = CommandInvocation::new(
+            vec!["ae2wtlib".into(), "filter".into(), "add".into()],
+            vec![
+                CommandArgument::new("kind".into(), CommandArgumentValue::String("pickup".into())),
+                CommandArgument::new("item".into(), CommandArgumentValue::Id(id)),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(arg_id_string(&cmd_id, "item").as_deref(), Some("minecraft:diamond"));
+
+        let cmd_str = CommandInvocation::new(
+            vec!["ae2wtlib".into(), "filter".into(), "add".into()],
+            vec![
+                CommandArgument::new("kind".into(), CommandArgumentValue::String("pickup".into())),
+                CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::String("ae2:certus_quartz_crystal".into()),
+                ),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(
+            arg_id_string(&cmd_str, "item").as_deref(),
+            Some("ae2:certus_quartz_crystal")
+        );
+    }
+
+    #[test]
+    fn data_pack_files_gate_on_ae2_presence() {
+        let mod_impl = Ae2wtlib::default();
+        let entries = vec![ModEntry::new("ae2wtlib", Box::new(Ae2wtlib::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+
+            // Standalone (ae2 absent) -> zero cross-mod recipes/advancements emitted.
+            let mut files = Vec::new();
+            mod_impl.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+            assert!(files.is_empty());
+
+            // With ae2 loaded -> 8 recipes + 7 advancements emitted, all using MC 26.4.1 schema.
+            mod_impl.state.ae2_loaded.store(true, Ordering::Relaxed);
+            let mut files = Vec::new();
+            mod_impl.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+            let n_rec = files.iter().filter(|(k, _)| k.starts_with("recipe/")).count();
+            let n_adv = files.iter().filter(|(k, _)| k.starts_with("advancement/")).count();
+            assert_eq!(n_rec, 8);
+            assert_eq!(n_adv, 7);
+
+            for (key, bytes) in &files {
+                let text = std::str::from_utf8(bytes).expect("utf8 json");
+                if key.starts_with("advancement/") {
+                    assert!(
+                        !text.contains("\"item\":"),
+                        "legacy MC 1.20.4 item predicate in {key}"
+                    );
+                    assert!(
+                        !text.contains("\"recipe\":"),
+                        "legacy MC 1.21.1 recipe condition key in {key} (expected \"recipes\")"
+                    );
+                    assert!(
+                        !text.contains("/ip\"") && !text.contains("/ci\"") && !text.contains("/cp\""),
+                        "broken upstream recipe ID in {key}"
+                    );
+                }
+            }
+        });
     }
 
     #[test]
@@ -740,7 +948,7 @@ mod tests {
     }
 
     #[test]
-    fn decodes_all_extracted_wut_recipes() {
+    fn decodes_all_extracted_and_optional_wut_recipes() {
         let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("data/ae2wtlib/recipe/wireless_universal_terminal");
         let mut combine_count = 0usize;
@@ -758,7 +966,40 @@ mod tests {
                 upgrade_count += 1;
             }
         }
+        // Pure ae2wtlib recipes stay in mod/data/.
+        assert_eq!(combine_count, 1);
+        assert_eq!(upgrade_count, 2);
+
+        // Remaining AE2-dependent WUT recipes live in optional_data.
+        for (key, raw) in optional_data::AE2_GATED_FILES {
+            if !key.starts_with("recipe/ae2wtlib:wireless_universal_terminal/") {
+                continue;
+            }
+            if raw.contains("\"ae2wtlib:combine\"") {
+                recipes::decode_combine_json(raw)
+                    .unwrap_or_else(|e| panic!("failed to decode {key}: {e}"));
+                combine_count += 1;
+            } else if raw.contains("\"ae2wtlib:upgrade\"") {
+                recipes::decode_upgrade_json(raw)
+                    .unwrap_or_else(|e| panic!("failed to decode {key}: {e}"));
+                upgrade_count += 1;
+            }
+        }
         assert_eq!(combine_count, 3);
         assert_eq!(upgrade_count, 3);
+    }
+
+    #[test]
+    fn decode_combine_accepts_object_ingredient_form() {
+        let legacy = r#"{
+            "type": "ae2wtlib:combine",
+            "terminalA": { "item": "ae2wtlib:wireless_pattern_access_terminal" },
+            "terminalB": { "item": "ae2wtlib:wireless_pattern_encoding_terminal" },
+            "terminalAName": "pattern_access",
+            "terminalBName": "pattern_encoding"
+        }"#;
+        let parsed = recipes::decode_combine_json(legacy).expect("object ingredient form");
+        assert_eq!(parsed.terminal_a_item, rules::ITEM_PATTERN_ACCESS_TERMINAL);
+        assert_eq!(parsed.terminal_b_item, rules::ITEM_PATTERN_ENCODING_TERMINAL);
     }
 }

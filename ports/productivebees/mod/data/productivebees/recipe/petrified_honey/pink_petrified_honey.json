@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HHH",
+    "HDH",
+    "HHH"
+  ],
+  "key": {
+    "H": "productivebees:petrified_honey",
+    "D": "minecraft:pink_dye"
+  },
+  "result": {
+    "id": "productivebees:pink_petrified_honey",
+    "count": 8
+  }
+}

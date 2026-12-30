@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/rose_banner"
+    "model": "dyenamics:block/rose_banner_icon"
   }
 }

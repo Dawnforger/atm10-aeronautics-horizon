@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AG",
+    "GA"
+  ],
+  "key": {
+    "A": "#c:ingots/aluminum",
+    "G": "xycraft_world:xychorium_gem_green"
+  },
+  "result": {
+    "id": "xycraft_world:aluminum_bricks_cloud_green",
+    "count": 2
+  }
+}

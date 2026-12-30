@@ -1,0 +1,17 @@
+{
+  "port_id": "chipped",
+  "verdict": "APPROVED",
+  "parity_pct": 90,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom WorkbenchScreen GUI and FakeLevel 3D block preview widget are not yet ported; workbenches and portable tools currently drive conversion via /chipped list, /chipped filter, /chipped convert, /chipped replace, and /chipped next.",
+    "Athena connected-texture rendering (CTM) metadata in assets/chipped is not interpreted by Horizon's vanilla renderer (the 110 athena:pane_ctm/pane_pillar glass panes now have clean-room multipart thin-pane overrides).",
+    "JEI/REI compatibility plugins are not ported.",
+    "Non-player removal of 2-wide workbench halves (explosions/pistons/setblock) is not handled; player breaks remove the partner half via player_destroyed_block.",
+    "SpecialLanternBlock waterlogging and non-full VoxelShape collision bounds are not implemented (uses light 15/10, occludes=false, hardness/resistance 3.5, facing, and lantern sounds)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 6,981 Rust-declared blocks, 6 tools, 6,981 MC 26.4.1 loot tables [generated after #582!], 110 multipart pane overrides, 191 template mismatches fixed). Verified dist/chipped.hmod (4,726,618 B, 14,642 entries, SHA-256 6fa8b385..., texture_audit 100% ok=True, STATIC_OK #591). Live wave_verify.py passed 50/50 steps in 20.19s (0 log_errors, incl. real stone_mini_tiles & clear_leaded_glass_pane loot drops). Visual check PASS 12/12 in chipped_blocks.png (mason_table, alchemy_bench, glassblower, stone_mini_tiles, angry_basalt, angry_deepslate, ad_astra_ochre_froglight, dark_dusted_brown_mushroom_block, clear_leaded_glass_pane, big_lantern, acacia_torch, bolted_white_concrete), 0 checkerboards, 0 texture warnings."
+}

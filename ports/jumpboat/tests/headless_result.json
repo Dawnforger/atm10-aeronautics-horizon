@@ -1,6 +1,6 @@
 {
   "mod_id": "jumpboat",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-c5fbb3c654ac/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -28,45 +28,85 @@
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"jumpboat config: jumpHeightInWater=0.6 (saved=true)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3\"],\"ok\":true}"
     },
     {
       "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='jumpHeightInWater=0.6' matched=True seen=['jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+      "detail": "needle='jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3' matched=True seen=['jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"jumpboat config: jumpHeightOnLand=0.5 (saved=true)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"jumpboat config: jumpHeightInWater=0.6 (saved=true)\"],\"ok\":true}"
     },
     {
       "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='jumpHeightOnLand=0.5' matched=True seen=['jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+      "detail": "needle='jumpHeightInWater=0.6 (saved=true)' matched=True seen=['jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"jumpboat config reset: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 (saved=true)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"jumpboat config: jumpHeightOnLand=0.5 (saved=true)\"],\"ok\":true}"
     },
     {
       "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='jumpHeightInWater=0.4' matched=True seen=['jumpboat config reset: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 (saved=true)', 'jumpboat config reset: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 (saved=true)', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+      "detail": "needle='jumpHeightOnLand=0.5 (saved=true)' matched=True seen=['jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"jumpboat: you must be steering a boat to jump\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5\"],\"ok\":true}"
     },
     {
       "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='steering a boat' matched=True seen=['jumpboat: you must be steering a boat to jump', 'jumpboat config reset: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 (saved=true)', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+      "detail": "needle='jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5' matched=True seen=['jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"jumpboat: jump height must be within 0..=2147483647\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='within' matched=True seen=['jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"jumpboat config reset: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 (saved=true)\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='jumpHeightInWater=0.4 jumpHeightOnLand=0.3 (saved=true)' matched=True seen=['jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"jumpboat: you must be steering a boat to jump\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='steering a boat' matched=True seen=['jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"jumpboat: boost 150 out of range (0..=100)\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='out of range' matched=True seen=['jumpboat config reloaded: jumpHeightInWater=0.6 jumpHeightOnLand=0.5', 'jumpboat config: jumpHeightOnLand=0.5 (saved=true)', 'jumpboat config: jumpHeightInWater=0.6 (saved=true)', 'jumpboat config: jumpHeightInWater=0.4 jumpHeightOnLand=0.3', 'jumpboat: jumpHeightInWater=0.4 jumpHeightOnLand=0.3 trackedBoats=0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag minecraft:bypasses_armor as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 345.695073ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=845afa defaults=e3b295 recipes=9b670a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 407.53324ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=0f0c48 defaults=32a92e recipes=095f3d\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}",
-  "elapsed_s": 7.58
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/4706b92688ef2145\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.73s\nload pack tables: 0.90s\nload items: 1.04s\nHorizon: resources loaded in 1.1s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-jumpboat-109942-94389.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=054a16 features=8af510 packs=74328e resources=9feb80 defaults=ee4eb9 recipes=58c416\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 679.526659ms\nHorizon: live features ready in 733.801607ms\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.86
 }

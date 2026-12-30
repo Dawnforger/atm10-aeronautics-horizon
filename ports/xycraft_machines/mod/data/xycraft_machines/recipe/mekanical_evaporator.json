@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "IGI",
+    "IFI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "xycraft_machines:port_chemical",
+    "G": "minecraft:glass",
+    "F": "xycraft_machines:port_fluid"
+  },
+  "result": {
+    "id": "xycraft_machines:mekanical_evaporator",
+    "count": 1
+  }
+}

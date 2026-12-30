@@ -1,6 +1,7 @@
 moogs_end_structures Horizon Port
-Original mod: moogs_end_structures (moogs_structures)
-Authors: Original Author
-License: Unknown
-URL: https://github.com/
-Asset policy: ARR_USE_JAR
+Original mod: MoogsEndStructures (mes 2.1.1, depends on moogs_structures)
+Authors: FinnDog (credits: Phantax)
+Upstream license: GNU Lesser General Public License v3.0 (LGPL-3.0-only)
+URL: https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures
+Source: https://github.com/FinnSetchell/MoogsEndStructures
+Asset policy: ARR_USE_JAR (external [[jar]] layer; zero upstream assets or .nbt files redistributed)

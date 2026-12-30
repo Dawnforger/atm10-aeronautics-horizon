@@ -1,7 +1,8 @@
 //! Horizon port of Silent Gear Metalworks (`sgearmetalworks`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: clean-room Rust behavior + procedural assets (no upstream ARR assets copied).
+//! Asset policy: `ARR_USE_JAR` — authentic upstream assets served via `[[jar]]` layer;
+//! clean-room Rust behavior plus MC 26.4.1 `items/*.json` and molten fluid sprite fallbacks.
 
 pub mod rules;
 mod game;
@@ -70,6 +71,7 @@ impl ArmorState {
 #[derive(Default)]
 pub struct State {
     armor: Mutex<ArmorState>,
+    fluid_lookup: Mutex<Vec<(FluidKey, &'static rules::MoltenFluidDef)>>,
 }
 
 /// `ItemPart` attached to each molten bucket so `neoforge:fluid_container` models tint the fluid.
@@ -316,11 +318,16 @@ impl Hooks for Sgearmetalworks {
             }
         }
 
-        // Attach contained_fluid part to all 28 molten buckets.
+        // Attach contained_fluid part to all 28 molten buckets and index fluid keys for tooltips.
+        let mut lookup = Vec::with_capacity(rules::MOLTEN_FLUIDS.len());
         for fluid in rules::MOLTEN_FLUIDS {
             let fluid_key = r.fluid_key(&fluid.full_id());
             let bucket_key = r.item_key(&fluid.bucket_id());
             r.item_part(bucket_key, MoltenBucketPart { fluid: fluid_key });
+            lookup.push((fluid_key, fluid));
+        }
+        if let Ok(mut guard) = self.state.fluid_lookup.lock() {
+            *guard = lookup;
         }
     }
 
@@ -336,6 +343,21 @@ impl Hooks for Sgearmetalworks {
         let id = event.stack.item().id(host);
         if !id.is_empty() {
             game::append_item_tooltip(&id, event.lines);
+        }
+    }
+
+    fn fluid_tooltip(&self, _host: &dyn ClientHost, event: &mut FluidTooltipEvent<'_>) {
+        let Some(key) = event.stack.key() else {
+            return;
+        };
+        let fluid = self
+            .state
+            .fluid_lookup
+            .lock()
+            .ok()
+            .and_then(|list| list.iter().find(|(k, _)| *k == key).map(|(_, f)| *f));
+        if let Some(fluid) = fluid {
+            game::append_fluid_tooltip(fluid, event.lines);
         }
     }
 
@@ -477,8 +499,31 @@ mod tests {
         .unwrap();
         assert!(mat.contains("category=infusing"));
 
+        let ring_cast = Sgearmetalworks::handle_command_parts(
+            &["sgmw", "cast"],
+            |k| (k == "cast").then(|| "sgearmetalworks:ring_cast".to_owned()),
+            no_int,
+        )
+        .unwrap();
+        assert!(ring_cast.contains("silentgear:ring_shank"));
+        assert!(ring_cast.contains("uru_override=true"));
+
         // Non-owned command returns None.
         assert!(Sgearmetalworks::handle_command_parts(&["other"], no_id, no_int).is_none());
+    }
+
+    #[test]
+    fn fluid_tooltip_reports_temp_color_and_infusing_warning() {
+        let mut lines = Vec::new();
+        let uru = rules::find_fluid("molten_uru_metal").unwrap();
+        assert_eq!(game::append_fluid_tooltip(uru, &mut lines), 2);
+        assert_eq!(lines[0].1, 0xFFFF_AA00);
+        assert_eq!(lines[1].1, 0xFFAA_00FF);
+
+        lines.clear();
+        let ruby = rules::find_fluid("molten_ruby").unwrap();
+        assert_eq!(game::append_fluid_tooltip(ruby, &mut lines), 1);
+        assert_eq!(lines[0].1, 0xFFFF_AA00);
     }
 
     #[test]

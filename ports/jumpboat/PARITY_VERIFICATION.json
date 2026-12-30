@@ -1,0 +1,16 @@
+{
+  "port_id": "jumpboat",
+  "verdict": "APPROVED",
+  "parity_pct": 88,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 returns None from EntityRef::is_in_water for boats; boat water status inferred from fluid_state surface height across boat AABB + on_ground.",
+    "No ClientHost::set_local_vehicle_velocity API (remote multiplayer client-predicted steering may lag/diverge from server pushes).",
+    "No PlayerRideableJumping mixin on vanilla boats (clean-room jumpboat:jump_bar HUD renders while charging; controller presses bypass key_mapping_pre).",
+    "Live boat-riding jump execution not yet scripted in headless_spec.json."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (3f8d2d66a353...70ab) and dist/jumpboat.hmod (28,578 B, 7 entries, 0 assets, 0 data; strict ARR_USE_JAR, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 17/17 logic + 11/11 FakeHost tests (fluid surface height fix, key-repeat charge fix, lowercase setting keys, server config lifecycle, clean-room jump bar HUD). wave_verify.py passed 20/20 steps (3.86s, 0 log errors): status, config get/set/save/reload/validation/reset round-trip, and jump refusal/range checks verified live. Honest parity graded 88%. visual: n/a (0 declared blocks)."
+}

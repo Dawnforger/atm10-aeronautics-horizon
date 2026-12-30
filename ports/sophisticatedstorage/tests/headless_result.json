@@ -1,6 +1,6 @@
 {
   "mod_id": "sophisticatedstorage",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f3dbb491a49a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,85 +8,340 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":7,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 169 block(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.\"],\"ok\":true}"
     },
     {
-      "step": "1:assert_message",
+      "step": "2:assert_message",
       "ok": true,
-      "detail": "needle='59 blocks' matched=True seen=['Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+      "detail": "needle='59 blocks' matched=True seen=['Successfully filled 169 block(s)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Successfully filled 169 block(s)']"
     },
     {
-      "step": "2:command",
+      "step": "3:command",
       "ok": true,
       "detail": "{\"chat\":[\"Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "needle='netherite=132(5u)' matched=True seen=['Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+      "detail": "needle='netherite=132(5u)' matched=True seen=['Successfully filled 169 block(s)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Successfully filled 169 block(s)']"
     },
     {
-      "step": "4:command",
+      "step": "5:command",
       "ok": true,
       "detail": "{\"chat\":[\"Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='x160' matched=True seen=['Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+      "detail": "needle='x160' matched=True seen=['Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Successfully filled 169 block(s)']"
     },
     {
-      "step": "6:command",
+      "step": "7:command",
       "ok": true,
       "detail": "{\"chat\":[\"Storage Tool mode set to lock (Locking/Unlocking)\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='mode set to lock' matched=True seen=['Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
-    },
-    {
-      "step": "8:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "needle='mode set to lock' matched=True seen=['Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Successfully filled 169 block(s)']"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Deposited minecraft:cobblestone accepted=500 voided=0 remainder=0 fill=12% comp=2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "10:command",
       "ok": true,
-      "detail": "needle='accepted=500' matched=True seen=['Changed the block at 0, 100, 0', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Upgraded sophisticatedstorage:limited_iron_barrel_1 -> sophisticatedstorage:limited_diamond_barrel_1\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "12:assert_message",
+      "step": "12:command",
       "ok": true,
-      "detail": "needle='limited_diamond_barrel_1' matched=True seen=['Changed the block at 0, 100, 0', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 1\"],\"ok\":true}"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"sophisticatedstorage:limited_diamond_barrel_1 (limited, 1 slots, 0/4, fill=6%, comp=1, packed=false, locked=false, upgs=[]) [0: minecraft:cobblestone x500/8192]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
     },
     {
-      "step": "14:assert_message",
+      "step": "14:command",
       "ok": true,
-      "detail": "needle='minecraft:cobblestone x500' matched=True seen=['Changed the block at 0, 100, 0', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+      "detail": "{\"chat\":[\"Changed the block at -1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -1, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, -3\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, -3\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, -3\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, -3\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -2, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -3, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -4, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at -5, 100, -2\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Controller scan at 0,100,0: 4 storages, 1 connectors, 1 links, 3 io (range=15)\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='1 connectors' matched=True seen=['Changed the block at -1, 100, 2', 'Changed the block at 0, 100, 2', 'Changed the block at -3, 100, 0', 'Changed the block at -2, 100, 0', 'Changed the block at -1, 100, 0']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deposited minecraft:cobblestone accepted=500 voided=0 remainder=0 fill=12% comp=2\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='accepted=500' matched=True seen=['Changed the block at 0, 100, -2', 'Changed the block at -1, 100, 2', 'Changed the block at 0, 100, 2', 'Changed the block at -3, 100, 0', 'Changed the block at -2, 100, 0']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Upgraded sophisticatedstorage:limited_iron_barrel_1 -> sophisticatedstorage:limited_diamond_barrel_1\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_message",
+      "ok": true,
+      "detail": "needle='limited_diamond_barrel_1' matched=True seen=['Changed the block at 1, 100, -2', 'Changed the block at 0, 100, -2', 'Changed the block at -1, 100, 2', 'Changed the block at 0, 100, 2', 'Changed the block at -3, 100, 0']"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Installed sophisticatedstorage:stack_upgrade_tier_2 (1/4 upgrade slots used)\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='1/4 upgrade slots' matched=True seen=['Changed the block at 2, 100, -2', 'Changed the block at 1, 100, -2', 'Changed the block at 0, 100, -2', 'Changed the block at -1, 100, 2', 'Changed the block at 0, 100, 2']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Withdrew minecraft:cobblestone x64 from slot 0 (fill=1%)\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='Withdrew minecraft:cobblestone x64' matched=True seen=['Changed the block at 3, 100, -2', 'Changed the block at 2, 100, -2', 'Changed the block at 1, 100, -2', 'Changed the block at 0, 100, -2', 'Changed the block at -1, 100, 2']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sophisticatedstorage:limited_diamond_barrel_1 (limited, 1 slots, 1/4, fill=1%, comp=1, packed=false, locked=false, upgs=[\\\"sophisticatedstorage:stack_upgrade_tier_2\\\"]) [0: minecraft:cobblestone x436/32768]\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:cobblestone x436' matched=True seen=['Changed the block at 4, 100, -2', 'Changed the block at 3, 100, -2', 'Changed the block at 2, 100, -2', 'Changed the block at 1, 100, -2', 'Changed the block at 0, 100, -2']"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Iron Barrel] from loot table sophisticatedstorage:blocks/iron_barrel\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:iron_barrel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Diamond Chest] from loot table sophisticatedstorage:blocks/diamond_chest\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:diamond_chest count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Netherite Shulker Box] from loot table sophisticatedstorage:blocks/netherite_shulker_box\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:netherite_shulker_box count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Storage Controller] from loot table sophisticatedstorage:blocks/controller\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:controller count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Storage Link] from loot table sophisticatedstorage:blocks/storage_link\"],\"ok\":true}"
+    },
+    {
+      "step": "55:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:storage_link count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Storage Connector] from loot table sophisticatedstorage:blocks/oak_storage_connector\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:oak_storage_connector count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Storage Tool] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "59:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:storage_tool count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "60:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Packing Tape] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "61:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:packing_tape count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "62:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Hopper Upgrade] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "63:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:hopper_upgrade count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
+    },
+    {
+      "step": "64:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Void Upgrade] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "65:assert_inventory",
+      "ok": true,
+      "detail": "sophisticatedstorage:void_upgrade count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sophis"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.62s\nload items: 0.80s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticatedstorage-1239044-91553.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 390.952954ms\nHorizon: live features ready in 457.505155ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.22
+  "log_tail": "Horizon: using the missing texture for sophisticatedstorage:entity/chest/iron_tier: assets/sophisticatedstorage/textures/entity/chest/iron_tier.png\nHorizon: using the missing texture for sophisticatedstorage:entity/shulker_box/iron_tier: assets/sophisticatedstorage/textures/entity/shulker_box/iron_tier.png\nHorizon: using the missing texture for sophisticatedstorage:block/jungle_storage_connector: assets/sophisticatedstorage/textures/block/jungle_storage_connector.png\nHorizon: using the missing texture for sophisticatedstorage:block/limited_oak_barrel_1_top: assets/sophisticatedstorage/textures/block/limited_oak_barrel_1_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/limited_oak_barrel_2_top: assets/sophisticatedstorage/textures/block/limited_oak_barrel_2_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/limited_oak_barrel_3_top: assets/sophisticatedstorage/textures/block/limited_oak_barrel_3_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/limited_oak_barrel_4_top: assets/sophisticatedstorage/textures/block/limited_oak_barrel_4_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/netherite_barrel_bottom: assets/sophisticatedstorage/textures/block/netherite_barrel_bottom.png\nHorizon: using the missing texture for sophisticatedstorage:block/netherite_barrel_top: assets/sophisticatedstorage/textures/block/netherite_barrel_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/netherite_barrel_side: assets/sophisticatedstorage/textures/block/netherite_barrel_side.png\nHorizon: using the missing texture for sophisticatedstorage:block/mangrove_storage_connector: assets/sophisticatedstorage/textures/block/mangrove_storage_connector.png\nHorizon: using the missing texture for sophisticatedstorage:entity/chest/netherite_tier: assets/sophisticatedstorage/textures/entity/chest/netherite_tier.png\nHorizon: using the missing texture for sophisticatedstorage:entity/shulker_box/netherite_tier: assets/sophisticatedstorage/textures/entity/shulker_box/netherite_tier.png\nHorizon: using the missing texture for sophisticatedstorage:block/oak_storage_connector: assets/sophisticatedstorage/textures/block/oak_storage_connector.png\nHorizon: using the missing texture for sophisticatedstorage:block/spruce_storage_connector: assets/sophisticatedstorage/textures/block/spruce_storage_connector.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_input_side: assets/sophisticatedstorage/textures/block/storage_input_side.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_input_top: assets/sophisticatedstorage/textures/block/storage_input_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_io_side: assets/sophisticatedstorage/textures/block/storage_io_side.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_io_top: assets/sophisticatedstorage/textures/block/storage_io_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_link_top: assets/sophisticatedstorage/textures/block/storage_link_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_link_bottom: assets/sophisticatedstorage/textures/block/storage_link_bottom.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_link_side: assets/sophisticatedstorage/textures/block/storage_link_side.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_output_side: assets/sophisticatedstorage/textures/block/storage_output_side.png\nHorizon: using the missing texture for sophisticatedstorage:block/storage_output_top: assets/sophisticatedstorage/textures/block/storage_output_top.png\nHorizon: using the missing texture for sophisticatedstorage:block/warped_storage_connector: assets/sophisticatedstorage/textures/block/warped_storage_connector.png\nHorizon: block sprites: 1380 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.60s\nload items: 0.76s\nHorizon: resources loaded in 0.8s; 38105 block states, 1824 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticatedstorage-437250-75790.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 357.2206ms\nHorizon: network recipes key: mods=d69374 features=0f3f28 packs=d1a511 resources=145694 defaults=fde22b recipes=6b39d4\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 416.80867ms\nHorizon: network recipes key: mods=d96f9b features=aa82e6 packs=55cc97 resources=936909 defaults=1d6cd1 recipes=9a03be\nHorizon: the network recipes are built (191 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 10.01
 }

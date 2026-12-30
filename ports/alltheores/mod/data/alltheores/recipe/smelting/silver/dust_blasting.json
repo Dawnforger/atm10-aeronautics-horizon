@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/silver"
-  },
+  "ingredient": "#c:dusts/silver",
   "result": {
     "id": "alltheores:silver_ingot",
     "count": 1

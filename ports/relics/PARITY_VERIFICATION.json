@@ -1,0 +1,20 @@
+{
+  "port_id": "relics",
+  "verdict": "APPROVED",
+  "parity_pct": 60,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Curios dedicated equipment slot UI/registry is not built into Horizon 0342a42 (only mod_slot_changed/mod_slot_will_change hooks exist); relics activate from player inventory, hotbar, or offhand.",
+    "Upstream relic description/ability/research GUI screens (star-constellation minigame, reroll/reset widgets, HUD layers) are replaced by /relics commands (list/info/give/upgrade/maximize/minimize/level/experience/points/reroll/reset), item tooltips, and XP item bars.",
+    "18 upstream custom entity types (e.g. shadow_glaive, electric_spark, reflective_orb, glitchy_illusion, ghostly_fog, thrown_relic_experience_bottle, golden_tooth) and 17 custom GLSL shaders are not ported.",
+    "18 upstream neoforge:separate_transforms 3D/flawless override models are not used in MC 26.4.1 items/*.json (all 25 base item models resolve cleanly to authentic upstream textures via [[jar]]).",
+    "10 upstream custom MobEffects (immortality, confusion, paralysis, vanishing, anti_heal, bleeding, glitch, flight, tremor, stun) use vanilla status-effect equivalents in active/passive hooks.",
+    "Complex stateful relic sub-mechanics (Rider Flute mount storage, Cut Glass Boot fluid tank, Reflective Necklace bouncing projectile, Ring wrath/sloth/lust/gluttony timers, Piglin Mask barter multiplier, Hunting Belt pet revival) are approximated with stat-scaled passive/active effects.",
+    "ARR_USE_JAR: zero upstream files copied into mod/assets/; authentic textures, animations (.png.mcmeta), models, sounds, and all 547 en_us.json lang keys load via verified [[jar]] layer (SHA-512 79be8b34...).",
+    "Foreign namespaces (curios, reliquified_artifacts, neoforge) are intentionally omitted from horizon-mod.toml and data/ to prevent cross-mod namespace collisions."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 25 items). Verified dist/relics.hmod (52,618 B, 67 entries, SHA-256 fbbcf98c..., texture_audit 100% ok=True, STATIC_OK #510). Narrowed [[jar]] take excluded the 16 unused 160x1728 gui/tooltip/frame/*/frame sheets cleanly. Live wave_verify.py passed 40/40 steps in 9.42s (0 log_errors), verifying all relics commands, 9/9 /give + assert_inventory checks, and relics give relics:chef_hat -> 'Gave Chef's Hat'. Visual check n/a (0 declared blocks)."
+}

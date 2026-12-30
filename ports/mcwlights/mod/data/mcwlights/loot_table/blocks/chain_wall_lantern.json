@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mcwlights:chain_wall_lantern"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mcwlights:blocks/chain_wall_lantern"
+}

@@ -1,0 +1,19 @@
+{
+  "port_id": "akashictome",
+  "verdict": "APPROVED",
+  "parity_pct": 90,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Java IModdedBook marker interface has no cross-mod Horizon Rust equivalent (covered via ConfigHandler default whitelisted_items and whitelisted_names).",
+    "TomeScreen 3D rotating BookModel animation replaced by a clean-room 2D centered book picker grid; hide_book_render setting is registered but has no 3D book model to toggle.",
+    "Server ConfigHandler options use exact upstream defaults in rules::Config without runtime TOML file override yet.",
+    "Tooltip and picker mod headers use title-cased mod namespaces because ModList display names are not exposed via Host.",
+    "data/akashictome/recipe/tome.json uses minecraft:bookshelf directly because #c:bookshelves is undefined in standalone Horizon 26.4.1.",
+    "TOOLS_AND_UTILITIES creative tab placement is not wired (no creative-tab hook exposed in SDK 0342a42).",
+    "Live headless test covers negative attach/morph/unmorph/extract paths only (no cross-mod books installed in standalone test); positive roundtrips verified in unit/FakeHost tests."
+  ],
+  "notes": "Verified SHA-512 of AkashicTome-1.8-30.jar, dist/akashictome.hmod (39,613 B, 13 entries, 0 ARR leaks), texture_audit 100% ok=True blk=0/0 itm=1/1 arr=0, features=['testing'] dev-only, and wave_verify.py 17/17 (5.53s, 0 log errors; all 8 bytecode audit fixes incl. ItemKey slot cache, scalar damage roundtrip, <item:id> Brigadier parsing, unmorph rename fix, exact defined_mod priority). Adjusted parity 92%->90% to reflect 2D picker, creative tab, TOML, and standalone test limits."
+}

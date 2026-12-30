@@ -1,8 +1,7 @@
 {
-  "parent": "minecraft:block/chain",
+  "parent": "minecraft:block/template_chain",
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "ars_additions:block/sourcestone_chain",
-    "particle": "ars_additions:block/sourcestone_chain"
+    "texture": "ars_additions:block/sourcestone_chain"
   }
 }

@@ -1,6 +1,6 @@
 {
   "mod_id": "trophymanager",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-092f31423c82/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":8,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,45 +23,145 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"minecraft:ender_dragon: base=100.00% | effective (looting=true): L0=100.00%, L1=100.00%, L2=100.00%, L3=100.00%\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magm"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='100.00%' matched=True seen=['minecraft:ender_dragon: base=100.00% | effective (looting=true): L0=100.00%, L1=100.00%, L2=100.00%, L3=100.00%', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+      "detail": "needle='Entity trophies (78):' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave Creeper Trophy (scale=0.50, yOffset=0.50)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true\",\"edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0\",\"defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Gave Creeper Trophy' matched=True seen=['minecraft:ender_dragon: base=100.00% | effective (looting=true): L0=100.00%, L1=100.00%, L2=100.00%, L3=100.00%', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+      "detail": "needle='defaults: base=minecraft:smooth_stone_slab' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.trophymanager.trophy] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"minecraft:ender_dragon: base=100.00% | effective (looting=true): L0=100.00%, L1=100.00%, L2=100.00%, L3=100.00%\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "needle='100.00%' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Trophy @ 0,64,0] Scale = 2.50\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"minecraft:wither: base=20.00% | effective (looting=true): L0=36.00%, L1=48.80%, L2=59.04%, L3=67.23%\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Scale = 2.50' matched=True seen=['minecraft:ender_dragon: base=100.00% | effective (looting=true): L0=100.00%, L1=100.00%, L2=100.00%, L3=100.00%', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+      "detail": "needle='20.00%' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave Creeper Trophy (scale=0.50, yOffset=0.50)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Gave Creeper Trophy' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave Diamond Sword Trophy\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Gave Diamond Sword Trophy' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave Steve Trophy\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Gave Steve Trophy' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.trophymanager.trophy] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Trophy @ 0,100,0] Scale = 2.50\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Scale = 2.50' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Trophy @ 0,100,0] Base = minecraft:oak_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Base = minecraft:oak_slab' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Trophy @ 0,100,0] Spin = true\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Spin = true' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Trophy [type=item, scale=2.50, yOffset=0.00, base=minecraft:oak_slab]\",\"item=none, spin=true, rot=(0\u00b0, 0\u00b0, 0\u00b0)\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='scale=2.50' matched=True seen=['Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', \"Jonn's Trophies (Horizon port) | 78 vanilla trophies | 0 cached placed\"]"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No trophymanager:trophy block at 0,101,0 (found minecraft:air).\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='No trophymanager:trophy block' matched=True seen=['drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', 'Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 0, 100, 0' matched=True seen=['edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0', 'drops: mobs=true (2.0%), bosses=20.0%, players=false (100.0%), looting=true, fakePlayer=true', 'Entity trophies (78): allay, axolotl, bat, bee, blaze, camel, cat, cave_spider, chicken, cow, creeper, dolphin, donkey, drowned, elder_guardian, ender_dragon, enderman, endermite, evoker, fox, frog, ghast, glow_squid, goat, guardian, hoglin, horse, husk, illusioner, iron_golem, llama, magma_cube, mule, mooshroom, ocelot, panda, parrot, phantom, pig, piglin, piglin_brute, pillager, polar_bear, pufferfish, rabbit, ravager, sheep, shulker, silverfish, skeleton, skeleton_horse, slime, snow_golem, spider, squid, stray, strider, tadpole, trader_llama, tropical_fish, turtle, vex, villager, vindicator, wandering_trader, warden, witch, wither, wither_skeleton, wolf, zoglin, zombie, zombie_horse, zombie_villager, zombified_piglin, sniffer, bogged, breeze', 'defaults: base=minecraft:smooth_stone_slab, yOffset=0.50, scale=0.50', 'edit: allowNonOpEdit=true, maxSize=20.0, maxYOffset=2000.0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.99
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/29ebf6e311618cb9\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.10s\nload pack tables: 2.19s\nload items: 2.34s\nHorizon: resources loaded in 2.4s; 37848 block states, 1687 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-trophymanager-470440-39988.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 348.043936ms\nHorizon: network recipes key: mods=9334d4 features=41c207 packs=a9bf03 resources=e279bf defaults=7529e2 recipes=18ed36\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 407.721823ms\nHorizon: network recipes key: mods=0fab11 features=8cdd88 packs=77b6b5 resources=7af66d defaults=bc9b7c recipes=ac5324\nHorizon: the network recipes are built (5 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.27
 }

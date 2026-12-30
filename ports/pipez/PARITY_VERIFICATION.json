@@ -1,0 +1,20 @@
+{
+  "port_id": "pipez",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom ExtractScreen and FilterScreen container GUIs are not ported; configuration uses wrench, upgrade right-click, filter destination tool, and /pipez commands.",
+    "PipeData stores a single upgrade tier per pipe block instead of per-side upgrade item stacks (upstream UpgradeTileEntity stores 6-slot upgradeInventory and drops upgrades when extracting is disabled).",
+    "pipez:gas_pipe has no live chemical transfer or crafting recipe because Horizon 0342a42 lacks a Mekanism chemical capability and mekanism:alloy_infused.",
+    "pipez:copy_components (5 recipes) and pipez:clear_components (1 recipe) custom crafting serializers are not yet implemented.",
+    "Dynamic PipeRenderer extracting-cap overlay and per-arm collision boxes are not yet implemented (5/16..11/16 core voxel shape + arm state properties are active).",
+    "Upgrade/filter destination tool item hover tooltips and custom NBT data component migration from upstream 1.21.1 pipez:item/fluid/energy/gas components are not ported.",
+    "ServerConfig TOML overrides are not wired; exact ATM10A 1.2.31 default transfer rates and speeds are compiled in.",
+    "JEI, Jade, and The One Probe integrations are absent in Horizon 0342a42."
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/pipez.hmod (51,901 B, 61 entries, SHA-256 04490085970d16b95fa4e6bd5248d70c48c51ae771bf8669f6acc91abf5c7bba, 5 declared blocks, 7 standalone items / 12 item forms, texture_audit 100% ok=True arr=0, STATIC_OK #255). Live wave_verify.py passed 42/42 steps in 9.29s with 0 log_errors and 0 missing-texture lines: gives, info, rates (item/energy/fluid/gas), forceload, setblock item_pipe/universal_pipe/fluid_pipe (fluid_pipe auto-connected west=true!), extract, upgrade advanced, mode blacklist, filter_add cobblestone, filter_tag #minecraft:logs, filter_clear, inspect (net=2), and loot give mine (item_pipe count=5, fluid_pipe count=1). Visual check PASS 5/5 (pipez_blocks.png): crisp orange/cyan/green/yellow/black pipe cores, 0 texture warnings."
+}

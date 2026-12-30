@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "RSO",
+    "GLG"
+  ],
+  "key": {
+    "G": "apotheosis:gem_dust",
+    "I": "minecraft:copper_ingot",
+    "L": "minecraft:lava_bucket",
+    "O": "minecraft:iron_axe",
+    "R": "minecraft:iron_pickaxe",
+    "S": "minecraft:smithing_table"
+  },
+  "result": {
+    "id": "apotheosis:salvaging_table",
+    "count": 1
+  }
+}

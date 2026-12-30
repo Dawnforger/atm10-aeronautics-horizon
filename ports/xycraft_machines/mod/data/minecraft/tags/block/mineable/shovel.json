@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "xycraft_machines:hardened_gravel",
+    "xycraft_machines:hardened_sand",
+    "xycraft_machines:hardened_red_sand"
+  ]
+}

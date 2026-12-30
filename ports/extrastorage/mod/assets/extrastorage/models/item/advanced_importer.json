@@ -1,5 +1,5 @@
 {
-    "parent": "block/block",
+    "parent": "minecraft:block/block",
     "textures": {
         "cable": "extrastorage:block/cable_part_border",
         "border": "extrastorage:block/cable_part_border"

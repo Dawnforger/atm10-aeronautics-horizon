@@ -11,7 +11,6 @@
               "name": "aether:golden_oak_log",
               "modifier": [
                 {
-                  "add": false,
                   "count": {
                     "type": "minecraft:uniform",
                     "min": 1,
@@ -26,7 +25,6 @@
               "type": "minecraft:item",
               "modifier": [
                 {
-                  "add": false,
                   "count": {
                     "type": "minecraft:uniform",
                     "min": 1,
@@ -62,7 +60,6 @@
           "condition": "minecraft:tool/can_shear",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 3,

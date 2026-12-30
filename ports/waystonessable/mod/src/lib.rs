@@ -437,11 +437,12 @@ impl Hooks for Waystonessable {
 
     fn player_teleported(&self, host: &mut dyn ServerHost, event: &mut PlayerTeleportedEvent<'_>) {
         if game::should_send_guard_for_jump(event.from, event.to) {
+            let plot_coord = game::plot_coord_for_pos(&self.state.plot_grid, event.to);
             game::arm_player_guard(
                 &self.state.server_guards,
                 host,
                 event.player,
-                INVALID_PLOT_COORDINATE,
+                plot_coord,
                 DEFAULT_GUARD_DURATION_MS,
             );
         }
@@ -451,11 +452,12 @@ impl Hooks for Waystonessable {
         if game::should_send_guard_for_jump(event.from, event.to)
             || matches!(event.cause, "nether_portal" | "end_portal" | "end_gateway")
         {
+            let plot_coord = game::plot_coord_for_pos(&self.state.plot_grid, event.to);
             game::arm_player_guard(
                 &self.state.server_guards,
                 host,
                 event.player,
-                INVALID_PLOT_COORDINATE,
+                plot_coord,
                 DEFAULT_GUARD_DURATION_MS,
             );
         }
@@ -619,6 +621,27 @@ mod tests {
                 .get_mut(&p3)
                 .unwrap()
                 .should_ignore_stop(now));
+
+            // Expired server guards are pruned when arming a new player guard.
+            let stale = 0xdddd_u128;
+            mod_impl
+                .state
+                .server_guards
+                .lock()
+                .unwrap()
+                .entry(stale)
+                .or_default()
+                .protect(1, 1);
+            let p4 = 0xeeee_u128;
+            game::arm_player_guard(
+                &mod_impl.state.server_guards,
+                &mut host,
+                p4,
+                INVALID_PLOT_COORDINATE,
+                DEFAULT_GUARD_DURATION_MS,
+            );
+            assert!(!mod_impl.state.server_guards.lock().unwrap().contains_key(&stale));
+            assert!(mod_impl.state.server_guards.lock().unwrap().contains_key(&p4));
         });
     }
 

@@ -117,14 +117,126 @@ mod tests {
         assert!(rules::vanilla_soils_for_tag("botanypots:soil/dirt").contains(&"minecraft:dirt"));
         assert!(rules::vanilla_soils_for_tag("botanypots:soil/nether").contains(&"minecraft:netherrack"));
         assert!(rules::vanilla_soils_for_tag("botanypots:soil/sand").contains(&"minecraft:red_sand"));
+        assert!(rules::vanilla_soils_for_tag("botanypots:soil/sand").contains(&"minecraft:suspicious_sand"));
         assert!(rules::vanilla_soils_for_tag("botanypots:soil/sculk").contains(&"minecraft:sculk"));
         assert!(rules::vanilla_soils_for_tag("botanypots:soil/water").contains(&"minecraft:water_bucket"));
         assert!(rules::vanilla_soils_for_tag("botanypots:soil/unknown").is_empty());
 
         let echo = rules::find_by_id("deeperdarker/echo").unwrap();
         assert_eq!(rules::soil_tag(echo), "botanypots:soil/sculk");
+        assert!(rules::is_soil_compatible(echo, "minecraft:sculk"));
+        assert!(rules::is_soil_compatible(echo, "minecraft:sculk_catalyst"));
+        assert!(!rules::is_soil_compatible(echo, "minecraft:dirt"));
+
         let oak = rules::find_by_id("minecraft/oak").unwrap();
         assert_eq!(rules::soil_tag(oak), "botanypots:soil/dirt");
+        assert!(rules::is_soil_compatible(oak, "minecraft:dirt"));
+        assert!(rules::is_soil_compatible(oak, "minecraft:farmland"));
+        assert!(!rules::is_soil_compatible(oak, "minecraft:netherrack"));
+
+        let palm = rules::find_by_id("biomeswevegone/palm").unwrap();
+        assert!(rules::is_soil_compatible(palm, "minecraft:sand"));
+        assert!(rules::is_soil_compatible(palm, "minecraft:suspicious_sand"));
+        assert!(!rules::is_soil_compatible(palm, "minecraft:water_bucket"));
+
+        let jingle = rules::find_by_id("eternal_starlight/jinglestem").unwrap();
+        assert!(rules::is_soil_compatible(jingle, "minecraft:water_bucket"));
+        assert!(!rules::is_soil_compatible(jingle, "minecraft:dirt"));
+
+        let ancient = rules::find_by_id("allthemodium/ancient").unwrap();
+        assert!(rules::is_soil_compatible(ancient, "minecraft:netherrack"));
+        assert!(!rules::is_soil_compatible(ancient, "minecraft:sand"));
+    }
+
+    #[test]
+    fn generated_data_files_match_26_4_1_schema_and_catalog() {
+        use std::fs;
+        use std::path::Path;
+
+        let data_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../mod/data/botanytrees");
+        assert!(data_root.join("license/license.txt").is_file(), "missing bundled LGPL license");
+        assert!(data_root.join("license/notice.txt").is_file(), "missing bundled NOTICE");
+
+        let mut recipe_count = 0usize;
+        let mut loot_count = 0usize;
+
+        for r in rules::all_recipes() {
+            let recipe_path = data_root.join("recipe").join(format!("{}.json", r.id));
+            let recipe_txt = fs::read_to_string(&recipe_path)
+                .unwrap_or_else(|e| panic!("missing recipe {}: {e}", recipe_path.display()));
+            assert!(recipe_txt.contains("\"botanypots:block_derived_crop\""), "bad type in {}", r.id);
+            assert!(recipe_txt.contains(&format!("\"block\": \"{}\"", r.block)), "bad block in {}", r.id);
+            assert!(recipe_txt.contains(&format!("\"table_id\": \"{}\"", r.loot_table)), "bad loot ref in {}", r.id);
+            assert!(!recipe_txt.contains("load_conditions"), "leftover load_conditions in {}", r.id);
+            assert!(!recipe_txt.contains("neoforge:conditions"), "leftover neoforge:conditions in {}", r.id);
+            assert!(!recipe_txt.contains("forge:conditions"), "leftover forge:conditions in {}", r.id);
+            recipe_count += 1;
+
+            let loot_rel = r.loot_table.strip_prefix("botanytrees:").expect("botanytrees loot ns");
+            let loot_path = data_root.join("loot_table").join(format!("{loot_rel}.json"));
+            let loot_txt = fs::read_to_string(&loot_path)
+                .unwrap_or_else(|e| panic!("missing loot {}: {e}", loot_path.display()));
+            assert!(!loot_txt.contains("load_conditions"), "leftover load_conditions in loot {}", r.id);
+            assert!(!loot_txt.contains("porangeicate"), "unfixed orange typo in {}", r.id);
+            assert!(!loot_txt.contains("pyellowicate"), "unfixed yellow typo in {}", r.id);
+            assert!(!loot_txt.contains("\"conditions\":"), "unconverted 1.21 conditions in {}", r.id);
+            assert!(!loot_txt.contains("\"functions\":"), "unconverted 1.21 functions in {}", r.id);
+            assert!(!loot_txt.contains("\"add\": false"), "redundant add:false in set_count of {}", r.id);
+            assert!(!loot_txt.contains("\"bonus_rolls\": 0"), "redundant bonus_rolls in {}", r.id);
+            let expected_seq = loot_rel.strip_prefix("tree_drops/").expect("tree_drops prefix");
+            assert!(
+                loot_txt.contains(&format!("\"random_sequence\": \"botanytrees:{expected_seq}\"")),
+                "random_sequence mismatch in {}",
+                r.id
+            );
+            if r.namespace == "minecraft" {
+                for pool in r.pools {
+                    let entries = match *pool {
+                        rules::DropPool::Single(e)
+                        | rules::DropPool::Alternatives(e)
+                        | rules::DropPool::Weighted(e) => e,
+                    };
+                    for e in entries {
+                        assert!(
+                            e.item.starts_with("minecraft:"),
+                            "vanilla recipe {} references non-vanilla item {}",
+                            r.id,
+                            e.item
+                        );
+                    }
+                }
+            }
+            loot_count += 1;
+        }
+
+        assert_eq!(recipe_count, 368);
+        assert_eq!(loot_count, 368);
+    }
+
+    #[test]
+    fn all_eight_vanilla_trees_have_complete_drop_profiles() {
+        let mc = rules::recipes_for_namespace("minecraft");
+        assert_eq!(mc.len(), 8);
+        for r in mc {
+            assert_eq!(rules::soil_tag(r), "botanypots:soil/dirt");
+            let hand = rules::roll_tree_drops(r, rules::ToolContext::none(), 123);
+            let shears = rules::roll_tree_drops(r, rules::ToolContext::shears(), 123);
+            assert!(
+                hand.iter().any(|d| d.item.ends_with("_log")),
+                "{} did not drop a log",
+                r.id
+            );
+            assert!(
+                !hand.iter().any(|d| d.item.ends_with("_leaves")),
+                "{} dropped leaves without shears",
+                r.id
+            );
+            assert!(
+                shears.iter().any(|d| d.item.ends_with("_leaves")),
+                "{} did not drop leaves with shears",
+                r.id
+            );
+        }
     }
 
     #[test]

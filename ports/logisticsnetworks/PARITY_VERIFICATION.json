@@ -1,0 +1,20 @@
+{
+  "port_id": "logisticsnetworks",
+  "verdict": "APPROVED",
+  "parity_pct": 62,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Upstream jar (logisticsnetworks-1.21.1-1.17.2.jar) is ARR and CurseForge-only (not indexed on Modrinth by SHA-512), so cargo-horizon-mod check fails the online Modrinth lookup even though the exact SHA-512 jar is staged locally and referenced by [[jar]]. Clean-room procedural 16x16 PNGs, blockstates, models, 26.4.1 item defs, blocks atlas, and lang are shipped with 0 byte-identical upstream files in mod/assets/ (13 generated models/item/*.json omitted so [[jar]] supplies them).",
+    "Custom NeoForge container GUIs (ComputerScreen, NodeScreen, NodeGraphScreen, FilterScreen, ServerRackScreen, FlowMonitorPage, MassPlacementScreen, ClipboardScreen, WrenchModeScreen) and 95 network payload classes are replaced by /logisticsnetworks (/ln) commands and right-click interaction messages.",
+    "LogisticsNodeEntity custom world entity renderer/model is replaced by logical face-mounted nodes stored in LogisticsWorld.",
+    "Cross-mod integrations/mixins (AE2, Refined Storage, Mekanism chemicals, Ars Nouveau source, Create, Sable, Building Gadgets 2, Functional Storage, ComputerCraft, JEI, Jade, GuideME 122-page guide, Iris) are unavailable in vanilla Horizon 0342a42; the 4 cross-mod recipes are inlined in src/optional_data.rs gated on ctx.mods().get(...) via Hooks::data_pack_files, while chemical/source/network upgrade items have no backend handlers.",
+    "Custom recipe serializer logisticsnetworks:filter_copy_clear is not implemented.",
+    "Two-cell partner auto-removal on block break cannot write blocks from Horizon's read-only remove_block/affect_neighbors_after_removal hooks (placement and extension-cell click redirection are implemented via ComputerPart and ServerRackPart).",
+    "World-save disk persistence (world_saved / world_lifecycle) for networks/nodes/racks across restarts is not yet wired.",
+    "Async multi-threaded transfer planning (AsyncTransferRuntime) is simplified to deterministic single-threaded server_tick planning."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, NOTICE bundled, 2 declared blocks, 21 standalone items / 23 item defs). Verified dist/logisticsnetworks.hmod (66,105 B, 113 entries, SHA-256 b6415c99c8474d433f2b25601fa8e3fbaa7b59b18a5cfd6a32aaabed3b01a954, texture_audit 100% ok=True, STATIC_OK #316). Live wave_verify.py passed 40/40 steps in 5.28s with 0 log_errors (2/2 loot tables dropped English names: Logistics Computer, Logistics Server; two-cell placement verified). Visual check PASS 2/2 (computer 2-wide, server_rack 2-tall) in logisticsnetworks_blocks.png, 0 missing textures, 0 texture warnings."
+}

@@ -3,7 +3,7 @@
   "random_sequence": "bits_n_bobs:blocks/limestone_tile_slab",
   "pools": [
     {
-      "rolls": 1.0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -11,7 +11,7 @@
           "modifier": [
             {
               "add": false,
-              "count": 2.0,
+              "count": 2,
               "type": "minecraft:set_count",
               "condition": {
                 "type": "minecraft:match_block",

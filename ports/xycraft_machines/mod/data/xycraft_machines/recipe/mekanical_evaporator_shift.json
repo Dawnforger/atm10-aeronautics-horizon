@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "xycraft_machines:mekanical_evaporator"
+  ],
+  "result": {
+    "id": "xycraft_machines:mekanical_condenser",
+    "count": 1
+  }
+}

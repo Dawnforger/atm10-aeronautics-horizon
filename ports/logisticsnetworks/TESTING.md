@@ -1,45 +1,37 @@
 # Testing: LogisticsNetworks (`logisticsnetworks`)
 
 - **Mode:** `native`
-- **Asset policy:** `ARR_USE_JAR` (100% clean-room Rust behavior + clean-room procedural assets; zero upstream ARR files copied into `mod/` or `.hmod`)
+- **Asset policy:** `ARR_USE_JAR` (`[[jar]]` exact SHA-512 `4ec99547...` staged in `~/.local/share/horizon/jars/`; clean-room procedural PNGs/blockstates/models/26.4.1 item defs/blocks atlas/lang in `mod/assets/`; zero byte-identical upstream files in `.hmod`)
+- **Declared blocks:** `2` (`computer`, `server_rack`), `21` standalone items = `23` item definitions
 - **Horizon target:** `nightly-2026-12-25-0342a42` (`0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, MC `26.4.1`)
-- **Artifact:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/logisticsnetworks.hmod` (61,731 bytes, SHA-256 `f675ad3bb3f498ece0230f7418ec76479106602882c6698dca47a51fc50b51e8`)
+- **Artifact:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/logisticsnetworks.hmod` (`66,105` bytes, `113` entries, portable, SHA-256 `b6415c99c8474d433f2b25601fa8e3fbaa7b59b18a5cfd6a32aaabed3b01a954`)
 
-## Verification Run (`bash ports/logisticsnetworks/check.sh`)
+## Fixes Applied in Deep Audit
 
-1. **Pure-Rust Logic Tests (`tests/logic/`):** `10 passed; 0 failed` (0 warnings)
-   - `ids_and_counts_match_source_jar` (2 blocks, 23 items, 10 filters, 8 upgrades, 9 channels, 4 upgrade slots, 6 filter slots, 3 rack rows, 45 base filter slots)
-   - `upgrade_limits_match_json_table` (`none`, `iron`, `gold`, `diamond`, `netherite` exact `minTicks` & batch limits)
-   - `upgrade_loadout_upgrades_tier_in_place_and_rejects_downgrade`
-   - `redstone_mode_gates_signals` (`Ignored`, `High`, `Low`)
-   - `filter_rules_cover_all_predicates` (`ItemList`, `Mod`, `Tag`, `Name`, `Durability`, `Slot`, `Nbt`, `MatchAny`/`MatchAll`)
-   - `stock_limit_and_amount_cap`
-   - `backoff_ramps_on_failure_and_decays_on_success` (incl. `ENERGY` cap at `5.0`)
-   - `distribution_modes_order_targets_deterministically` (`Priority`, `NearestFirst`, `FarthestFirst`, `RoundRobin`, `PriorityRobin`)
-   - `world_bridges_racks_and_checks_dimensional_upgrade` (plus redstone gating)
-   - `wrench_modes_clipboard_colors_and_access_mode`
-2. **FakeHost SDK Tests (`mod/`):** `3 passed; 0 failed` (0 warnings)
-   - `registers_cleanly_and_declares_commands_on_fake_host`
-   - `command_lifecycle_create_attach_configure_upgrade_cull`
-   - `tick_transfers_moves_real_items_between_chests` (executes real `ITEMS` capability move inside `host.transaction` with `ItemList` filter excluding `minecraft:dirt`, moving 8 of 12 `minecraft:stone` across a `server_rack` bridge linking two distinct networks `alpha` ↔ `beta`)
-3. **Content Build (`tools/build_content.py`):** OK
-   - 2 blocks (`computer`, `server_rack`, `"sounds": "minecraft:iron_block"`, `facing` + `main` state properties)
-   - 21 standalone items + 2 auto block items = 23 items
-   - 23 Horizon 26.4.1 item definitions (`assets/logisticsnetworks/items/*.json`)
-   - 24 original clean-room 16x16 procedural PNG textures + blockstates + block/item models + `en_us.json`
-   - 9 self-contained shaped recipes, 5 tags (`logisticsnetworks` namespace only — no `sable`/`mekanism`), 2 block loot tables, `upgrade-limits.json`
-4. **Pack & Check (`.hmod`):** OK
-   - Nightly compatibility: `portable`
-   - Zero foreign namespaces, zero upstream ARR assets, `features = ["testing"]` only in `[dev-dependencies]`
+1. **MC 26.4.1 data schemas:**
+   - Converted both block loot tables (`computer`, `server_rack`) from 1.21.1 `conditions: [...]` to 26.4.1 `condition: {"type": "minecraft:survives_explosion"}`, int `rolls: 1`, and `random_sequence`.
+   - Converted all 9 standalone shaped recipes to MC 26.4.1 flat string ingredients (0 foreign refs, 0 unresolved `#c:` tags); fixed `diamond_upgrade` from `minecraft:diamond_block` → `minecraft:diamond` to match upstream jar.
+   - Added clean-room MC 26.4.1 `advancement/root.json` (`background: "minecraft:gui/advancements/backgrounds/stone"`, no `.png`) and matching clean-room lang keys.
+   - Fixed `tags/item/filters.json` to match upstream's exact 5 members (`small_filter`, `medium_filter`, `big_filter`, `mod_filter`, `name_filter`).
+2. **Block/item properties & atlas:**
+   - Matched upstream `ComputerBlock` / `ServerRackBlock` properties (`hardness: 0.5`, `explosion_resistance: 0.5`, `sounds: "minecraft:iron_block"`, `push_reaction: "IMMOVEABLE"`, no `requires_tool`).
+   - Added `max_stack_size: 1` to `wrench` (upstream `WrenchItem` calls `.stacksTo(1)`).
+   - Added `assets/minecraft/atlases/blocks.json` listing all 3 clean-room block textures (`casing`, `computer_front`, `server_rack_front`).
+   - Omitted the 13 trivial `models/item/*.json` files that duplicated upstream bytes verbatim so `[[jar]]` supplies them cleanly (`arr=0`).
+   - Bundled `mod/NOTICE` inside the `.hmod`.
+3. **Optional cross-mod recipes (`mod/src/optional_data.rs`):**
+   - Inlined all 4 cross-mod recipes (`network_upgrade_ae2`, `network_upgrade_refinedstorage`, `ars_source_upgrade`, `mekanism_chemical_upgrade`) as MC 26.4.1 raw string literals gated on `ctx.mods().get(...)` via `Hooks::data_pack_files` (zero `include_bytes!`).
+4. **Runtime & API fixes (`mod/src/lib.rs`, `mod/src/game.rs`, `mod/src/rules.rs`):**
+   - Added distinct `ComputerPart` (horizontal counter-clockwise extension) and `ServerRackPart` (vertical upward extension) implementing `state_for_placement` and `on_place` for two-cell placement, plus extension-cell click redirection to the main `server_rack` block.
+   - Fixed `run_mod_command` to resolve the caller's actual dimension via `player.dimension(host)` instead of `host.dimension()`.
+   - Changed enum command placeholders (`<mode:word>`, `<kind:word>`, `<tier:word>`) so bare enum words work cleanly in Horizon commands, and added missing `ln` aliases (`channel`, `upgrade`, `bridge`, `wrenchMode`).
+   - Fixed fluid filter ID resolution in `game.rs` to use `FluidKey::id(host)` / `UnresolvedFluid::id(host)` instead of `format!("{:?}", ...)`.
+   - Fixed `FilterRule::Tag` matching to strip optional leading `#` on both sides.
 
-## Headless Live Verification
+## Verification
 
-- Spec prepared in [`tests/headless_spec.json`](tests/headless_spec.json) covering:
-  - `logisticsnetworks status`
-  - `logisticsnetworks create logisticsnetworks:smoke_net`
-  - `logisticsnetworks attach logisticsnetworks:smoke_net 0 64 0`
-  - `logisticsnetworks info logisticsnetworks:smoke_net` (`nodes=1`)
-  - `give @s logisticsnetworks:wrench 1`
-  - `setblock 2 64 2 logisticsnetworks:computer` + `assert_block`
-  - `ln cullNetwork logisticsnetworks:smoke_net`
-- Status: `pending_native_build` (awaiting orchestrator wave-level `horizon-launcher native-build`).
+1. **Pure-Rust Logic Tests (`tests/logic/`):** `12 passed; 0 failed` (0 warnings), including `two_cell_partner_positions_match_upstream_blocks` and `match_all_special_upgrades_and_priority_clamping`.
+2. **FakeHost SDK Tests (`mod/`):** `6 passed; 0 failed` (0 warnings), including `optional_data_gates_all_four_cross_mod_recipes`, `ln_aliases_and_error_paths_work`, `tick_transfers_moves_real_items_between_chests`, and `tick_transfers_moves_real_energy_between_blocks`.
+3. **Texture Audit (`scaffold/texture_audit.py logisticsnetworks`):** `tex=100% ok=True blk=2/2 itm=23/23 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0`.
+4. **Pack & Check (`.hmod`):** `cargo-horizon-mod build` OK (`portable`, 0 warnings). `cargo-horizon-mod check` reports only `jar logisticsnetworks 1.17.2 (4ec995478936): not found by SHA-512` (CurseForge-only jar, staged locally in `~/.local/share/horizon/jars/`).
+5. **Headless Spec (`tests/headless_spec.json`):** Updated to open-air `y=100` with air clearance, `computer` + `server_rack` placements + partner extension cell assertions (`[1,100,2]`, `[4,101,2]`), `loot give @s mine` drop checks for both blocks, `/logisticsnetworks` + `/ln` command coverage (`channel`, `upgrade`, `wrenchMode`, `bridge`, `info`, `list`, `cullNetwork`, `removeNodes`), and strict forbidden log patterns (`invalid data file`, `recipes: invalid ingredient`, `recipes: logisticsnetworks:.*skipped:`, `command was left out`, `using the missing texture for logisticsnetworks:`). Pending `@verifier` live run.

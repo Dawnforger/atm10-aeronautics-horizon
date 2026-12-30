@@ -23,6 +23,7 @@ python3 "$HERE/tools/build_content.py"
 echo "== 4/4 pack & check .hmod =="
 (cd "$HERE/mod" && "$CHM" horizon-mod build)
 HMOD="$(ls "$HERE/mod/target/horizon-mod/"*.hmod | head -n 1)"
-"$CHM" horizon-mod check "$HMOD"
+(cd "$HERE/mod" && env -u CARGO_TARGET_DIR -u RUSTC_WRAPPER "$CHM" horizon-mod check --uses)
+"$CHM" horizon-mod fits "$HMOD"
 cp "$HMOD" "$DIST/simple_weather.hmod"
 echo "OK: $DIST/simple_weather.hmod"

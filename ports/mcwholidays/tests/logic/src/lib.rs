@@ -260,4 +260,66 @@ mod tests {
             "mcwholidays:bat_awake[facing=east]"
         );
     }
+
+    #[test]
+    fn garland_shape_exhaustive_all_facings_and_neighbors() {
+        for f in Facing::ALL {
+            assert_eq!(rules::compute_garland_shape(f, None, None), GarlandShape::Straight);
+            assert_eq!(rules::compute_garland_shape(f, Some(f), Some(f.opposite())), GarlandShape::Straight);
+            assert_eq!(
+                rules::compute_garland_shape(f, Some(f.counter_clockwise()), None),
+                GarlandShape::OuterLeft
+            );
+            assert_eq!(
+                rules::compute_garland_shape(f, Some(f.clockwise()), None),
+                GarlandShape::OuterRight
+            );
+            assert_eq!(
+                rules::compute_garland_shape(f, None, Some(f.counter_clockwise())),
+                GarlandShape::InnerLeft
+            );
+            assert_eq!(
+                rules::compute_garland_shape(f, None, Some(f.clockwise())),
+                GarlandShape::InnerRight
+            );
+            // Front perpendicular always takes precedence over back perpendicular.
+            assert_eq!(
+                rules::compute_garland_shape(f, Some(f.clockwise()), Some(f.counter_clockwise())),
+                GarlandShape::OuterRight
+            );
+        }
+    }
+
+    #[test]
+    fn all_toggle_cycles_terminate_and_avoid_family_overlap() {
+        for id in catalog::TOGGLE_SWAP_BLOCKS {
+            let mut cur = *id;
+            let mut steps = 0;
+            loop {
+                cur = rules::toggle_block_target(cur).expect("closed toggle cycle");
+                steps += 1;
+                assert!(steps <= 3, "toggle cycle for {id} exceeded length 3");
+                if cur == *id {
+                    break;
+                }
+            }
+            assert!(steps == 2 || steps == 3);
+            assert!(!rules::is_string_light(id));
+            assert!(!rules::is_garland(id));
+            assert!(!rules::is_slim_cane(id));
+        }
+    }
+
+    #[test]
+    fn id_validation_and_facing_strings_handle_edge_cases() {
+        assert!(rules::is_valid_id("mcwholidays:orn_red_garland"));
+        assert!(rules::is_valid_id("mcwholidays:bat_wall_deco_1"));
+        assert!(!rules::is_valid_id("mcwholidays:BadCase"));
+        assert!(!rules::is_valid_id("mcwholidays:has space"));
+        assert!(!rules::is_valid_id("mcwholidays:slash/bad"));
+        for f in Facing::ALL {
+            assert_eq!(Facing::parse(f.as_str()), Some(f));
+            assert!(rules::format_facing_state("mcwholidays:ghost", f).ends_with(&format!("[facing={}]", f.as_str())));
+        }
+    }
 }

@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/pears_pan"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/dinner/pears/pears_8"
+      }
     }
-  }
+  ]
 }

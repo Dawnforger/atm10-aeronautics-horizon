@@ -1,10 +1,7 @@
 {
   "mod_id": "modularbees",
   "namespaces": [
-    "modularbees",
-    "industrialforegoingsouls",
-    "justdirethings",
-    "tiab"
+    "modularbees"
   ],
   "steps": [
     {
@@ -14,6 +11,14 @@
     {
       "action": "assert_message",
       "contains": "ModularBees:"
+    },
+    {
+      "action": "command",
+      "cmd": "modularbees config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "overclocker=100 FE/t"
     },
     {
       "action": "command",
@@ -36,20 +41,119 @@
       "cmd": "give @s modularbees:electrode_netherite 1"
     },
     {
-      "action": "command",
-      "cmd": "setblock 0 64 0 modularbees:modular_beehive_core"
+      "action": "assert_inventory",
+      "item": "modularbees:electrode_netherite",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "modularbees check 0 64 0"
+      "cmd": "give @s modularbees:honey_jelly 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s modularbees:royal_treat 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s modularbees:ender_treat 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s modularbees:soul_treat 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s modularbees:dragon_breath_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 99 -2 2 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:modular_beehive_core"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "modularbees:modular_beehive_core"
+    },
+    {
+      "action": "command",
+      "cmd": "modularbees check 0 100 0"
     },
     {
       "action": "assert_message",
       "contains": "Modular Beehive unformed"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "modularbees:modular_beehive_core",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:modular_centrifuge_core"
+    },
+    {
+      "action": "command",
+      "cmd": "modularbees check 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Modular Centrifuge unformed"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:scented_plank"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "modularbees:scented_plank",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:bee_extractor"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "modularbees:bee_extractor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:modular_beehive_overclocker"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:modular_treater"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:modular_centrifuge_gearbox"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 modularbees:modular_centrifuge_heater"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*modularbees",
-    "panicked at.*modularbees"
+    "panicked at.*modularbees",
+    "invalid data file.*modularbees",
+    "recipes: modularbees:.*skipped:"
   ]
 }

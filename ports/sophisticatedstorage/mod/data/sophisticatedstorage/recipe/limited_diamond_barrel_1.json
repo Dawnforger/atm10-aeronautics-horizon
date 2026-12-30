@@ -7,7 +7,7 @@
     "MMM"
   ],
   "key": {
-    "M": "minecraft:diamond",
+    "M": "minecraft:diamond_block",
     "B": "sophisticatedstorage:limited_gold_barrel_1"
   },
   "result": {

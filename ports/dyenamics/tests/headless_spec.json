@@ -30,6 +30,22 @@
     },
     {
       "action": "command",
+      "cmd": "dyenamics info fluorescent"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light=15"
+    },
+    {
+      "action": "command",
+      "cmd": "dyenamics info dyenamics:peach"
+    },
+    {
+      "action": "assert_message",
+      "contains": "id=16"
+    },
+    {
+      "action": "command",
       "cmd": "give @p dyenamics:peach_dye 4"
     },
     {
@@ -39,34 +55,213 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 90 2 dyenamics:fluorescent_wool replace"
+      "cmd": "give @p dyenamics:cherenkov_dye 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:cherenkov_dye",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @p dyenamics:fluorescent_bed 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:fluorescent_bed",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p dyenamics:aquamarine_banner 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:aquamarine_banner",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p dyenamics:lavender_shulker_box 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:lavender_shulker_box",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 99 2 11 99 3 minecraft:stone replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 dyenamics:fluorescent_wool replace"
     },
     {
       "action": "assert_block",
-      "pos": [
-        0,
-        90,
-        2
-      ],
+      "pos": [0, 100, 2],
       "block": "dyenamics:fluorescent_wool"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 90 2 dyenamics:cherenkov_stained_glass replace"
+      "cmd": "setblock 1 100 2 dyenamics:cherenkov_stained_glass replace"
     },
     {
       "action": "assert_block",
-      "pos": [
-        1,
-        90,
-        2
-      ],
+      "pos": [1, 100, 2],
       "block": "dyenamics:cherenkov_stained_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 dyenamics:peach_concrete replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 2],
+      "block": "dyenamics:peach_concrete"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 dyenamics:navy_concrete_powder replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 2],
+      "block": "dyenamics:navy_concrete_powder"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 dyenamics:rose_terracotta replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 2],
+      "block": "dyenamics:rose_terracotta"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 dyenamics:amber_glazed_terracotta[facing=north] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 2],
+      "block": "dyenamics:amber_glazed_terracotta"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 dyenamics:mint_rockwool replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 2],
+      "block": "dyenamics:mint_rockwool"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 2 dyenamics:honey_stained_glass_pane replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 2],
+      "block": "dyenamics:honey_stained_glass_pane"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 2 dyenamics:cherenkov_candle[candles=3,lit=true] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 2],
+      "block": "dyenamics:cherenkov_candle"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 2 dyenamics:lavender_shulker_box replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 100, 2],
+      "block": "dyenamics:lavender_shulker_box"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 2 dyenamics:fluorescent_bed[facing=north,part=head] replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 2],
+      "block": "dyenamics:fluorescent_bed"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 2 dyenamics:aquamarine_banner replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 2],
+      "block": "dyenamics:aquamarine_banner"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:fluorescent_wool",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:peach_concrete",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:rose_terracotta",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:cherenkov_candle",
+      "min_count": 3
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:fluorescent_bed",
+      "min_count": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 9 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:lavender_shulker_box",
+      "min_count": 2
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*dyenamics",
     "panicked at.*dyenamics",
-    "unregistered.*dyenamics"
+    "unregistered.*dyenamics",
+    "recipes: invalid ingredient.*dyenamics",
+    "invalid data file.*dyenamics",
+    "using the missing texture for dyenamics:(?!block/[a-z_]+_wool(?:[:\\s]|$))"
   ]
 }

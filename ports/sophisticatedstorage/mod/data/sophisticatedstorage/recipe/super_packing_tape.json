@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "sophisticatedstorage:packing_tape",
-    "minecraft:diamond"
+    "minecraft:diamond_block"
   ],
   "result": {
     "id": "sophisticatedstorage:super_packing_tape",

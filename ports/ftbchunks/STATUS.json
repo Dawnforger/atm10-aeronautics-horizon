@@ -3,18 +3,19 @@
   "pkg_id": "ftbchunks",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 68,
-  "tests_summary": "17/17 logic unit tests + 6/6 FakeHost SDK tests + cargo-horizon-mod build/check PASS (native libftbchunks.so built)",
+  "status": "approved",
+  "parity_pct": 74,
+  "tests_summary": "22/22 logic + 7/7 FakeHost SDK tests; 33/33 live headless steps passed (log_errors=[]); texture_audit ok=True tex=100% arr=0; visual n/a (0 declared blocks)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbchunks.hmod",
   "gaps": [
     "No client minimap, large world-map screen, region tile renderer, or entity/waypoint map icon GUI (upstream uses 54 GUI classes + 28 map classes + 31 ARR textures; ARR_USE_JAR forbids bundling upstream assets).",
-    "No FTB Teams / FTB Library dependency: uses built-in per-player team records with /ftbchunks ally add|remove and /ftbchunks team property <key> <value> instead of FTB Teams GUI/sync.",
+    "No FTB Teams / FTB Library dependency: uses built-in per-player team records with /ftbchunks ally add|remove, /ftbchunks team info, and /ftbchunks team property <key> <value> instead of FTB Teams GUI/sync.",
     "No client<->server custom networking packets for map tile syncing, long-range player tracking, or map teleportation (LongRangePlayerTracker / SyncTX / SyncRX / TeleportFromMapPacket).",
     "No game stage integration (require_game_stage / ftbchunks_mapping) or FTB Backups 3 integration.",
     "No dynamic data-pack tag loading for foreign optional mod tags (e.g. gravestone, waystones, create:table_cloths, corpse); clean-room vanilla defaults from FTB Chunks 2101.1.22 are built into rules.rs.",
-    "In admin unclaim_dimension, LevelRef does not expose its dimension id string via Horizon 0342a42's SDK helper in this path, so it currently falls back to command.dimension.",
-    "Horizon SDK 0342a42 FakeHost leaves Host::data_files, Host::dimension, Backend::entity_position, and Backend::dimension_key_id unimplemented; unit tests use clean #[cfg(test)] shims and an in-memory ConfigFiles persistence test."
+    "FarmlandTrampleEvent (LoopContext), VehicleDamageEvent (no entity/pos/player), and LivingIncomingDamageEvent (LevelRandomHost lacks dimension) do not expose enough context in Horizon SDK 0342a42 for dimension-qualified claim checks (projectile PvP and farmland/vehicle trampling/damage remain unprotected).",
+    "WorldConfig defaults match upstream bytecode (protect_unknown_explosions=true, max_idle_days_before_unclaim=0.0, max_idle_days_before_unforce=0.0) but are not yet loaded from a ftbchunks-world config file.",
+    "Horizon SDK 0342a42 FakeHost leaves Host::data_files, Host::dimension, Backend::entity_position, Backend::dimension_key_id, and BackendMut::player_tell unimplemented; unit tests use clean #[cfg(test)] shims and an in-memory ConfigFiles persistence test."
   ]
 }

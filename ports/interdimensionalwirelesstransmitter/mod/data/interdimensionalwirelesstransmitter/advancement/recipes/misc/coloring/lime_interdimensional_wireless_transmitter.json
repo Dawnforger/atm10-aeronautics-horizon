@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "interdimensionalwirelesstransmitter:coloring/lime_interdimensional_wireless_transmitter"
+        "recipes": "interdimensionalwirelesstransmitter:coloring/lime_interdimensional_wireless_transmitter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

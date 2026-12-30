@@ -290,4 +290,126 @@ mod tests {
         assert_eq!(format_commas(1_048_576), "1,048,576");
         assert_eq!(format_commas(268_435_456), "268,435,456");
     }
+
+    #[test]
+    fn diamond_and_emerald_and_all_override_chains() {
+        let reg = CompressionRegistry::default();
+        let diamond = reg.chain_for("minecraft:diamond");
+        assert_eq!(diamond.len(), 2);
+        assert_eq!(diamond.unit_factor("minecraft:diamond"), 1);
+        assert_eq!(diamond.unit_factor("minecraft:diamond_block"), 9);
+        assert_eq!(
+            diamond.decompose(19, 1),
+            vec![
+                ("minecraft:diamond".into(), 1),
+                ("minecraft:diamond_block".into(), 2),
+            ]
+        );
+
+        let emerald = reg.chain_for("minecraft:emerald");
+        assert_eq!(emerald.len(), 2);
+        assert_eq!(emerald.unit_factor("minecraft:emerald_block"), 9);
+
+        let overrides = [
+            ("minecraft:amethyst_shard", "minecraft:amethyst_block", 4),
+            ("minecraft:clay_ball", "minecraft:clay", 4),
+            ("minecraft:glowstone_dust", "minecraft:glowstone", 4),
+            ("minecraft:honeycomb", "minecraft:honeycomb_block", 4),
+            ("minecraft:ice", "minecraft:blue_ice", 81),
+            ("minecraft:magma_cream", "minecraft:magma_block", 4),
+            ("minecraft:melon_slice", "minecraft:melon", 9),
+            ("minecraft:pointed_dripstone", "minecraft:dripstone_block", 4),
+            ("minecraft:quartz", "minecraft:quartz_block", 4),
+            ("minecraft:snowball", "minecraft:snow_block", 4),
+            ("minecraft:string", "minecraft:white_wool", 4),
+        ];
+        for (base, compressed, factor) in overrides {
+            let chain = reg.chain_for(base);
+            assert_eq!(chain.unit_factor(compressed), factor, "bad factor for {base}->{compressed}");
+        }
+    }
+
+    #[test]
+    fn fluid_standard_cell_enforces_18_types() {
+        let mut cell = StandardCell::new_fluid(CellTier::M4);
+        assert_eq!(cell.max_types, 18);
+        assert_eq!(cell.total_bytes(), 4_194_304);
+        for i in 0..18 {
+            assert_eq!(cell.insert(&format!("minecraft:fluid_{i}"), 8), 8);
+        }
+        assert_eq!(cell.status(), CellState::TypesFull);
+        assert_eq!(cell.insert("minecraft:fluid_overflow", 8), 0);
+        let decoded = StandardCell::decode(&cell.encode()).unwrap();
+        assert_eq!(decoded, cell);
+    }
+
+    #[test]
+    fn bulk_cell_edge_cases_cutoff_and_uncompressed_mode() {
+        let reg = CompressionRegistry::default();
+        let mut cell = BulkCell::default();
+        assert_eq!(cell.extract("minecraft:iron_ingot", 1, &reg), 0);
+        assert_eq!(cell.insert("minecraft:iron_ingot", 0, &reg), 0);
+
+        // Insert diamond blocks -> 9 diamonds per block
+        assert_eq!(cell.insert("minecraft:diamond_block", 3, &reg), 3);
+        assert_eq!(cell.stored_item.as_deref(), Some("minecraft:diamond"));
+        assert_eq!(cell.unit_count, 27);
+        assert_eq!(cell.compression_cutoff, 1);
+        assert_eq!(cell.cycle_cutoff(&reg), 0);
+        assert_eq!(cell.cycle_cutoff(&reg), 1);
+
+        // Uncompressed mode rejects block variant when base stored
+        let mut raw = BulkCell {
+            compression_enabled: false,
+            ..Default::default()
+        };
+        assert_eq!(raw.insert("minecraft:iron_ingot", 10, &reg), 10);
+        assert_eq!(raw.insert("minecraft:iron_block", 1, &reg), 0);
+        assert_eq!(raw.extract("minecraft:iron_ingot", 10, &reg), 10);
+        assert_eq!(raw.status(), CellState::Empty);
+        assert!(raw.stored_item.is_none());
+    }
+
+    #[test]
+    fn all_crafting_units_and_command_edge_cases() {
+        let expected_storage = [
+            ("megacells:1m_crafting_storage", 1_048_576),
+            ("megacells:4m_crafting_storage", 4_194_304),
+            ("megacells:16m_crafting_storage", 16_777_216),
+            ("megacells:64m_crafting_storage", 67_108_864),
+            ("megacells:256m_crafting_storage", 268_435_456),
+        ];
+        for (id, bytes) in expected_storage {
+            let spec = CraftingUnitSpec::from_block_id(id).unwrap();
+            assert_eq!(spec.storage_bytes(), bytes);
+            assert_eq!(spec.co_processors(), 0);
+        }
+        assert_eq!(
+            CraftingUnitSpec::from_block_id("megacells:mega_crafting_unit")
+                .unwrap()
+                .storage_bytes(),
+            0
+        );
+        assert_eq!(MegaCommand::parse("/megacells blocks"), Some(MegaCommand::Blocks));
+        assert_eq!(MegaCommand::parse("megacells cell"), Some(MegaCommand::Cell));
+        assert_eq!(MegaCommand::parse("megacells compress BadID!"), None);
+        assert_eq!(MegaCommand::parse("megacells cutoff abc"), None);
+        assert_eq!(MegaCommand::parse("megacells store"), None);
+    }
+
+    #[test]
+    fn all_declared_ids_are_valid() {
+        for id in ALL_BLOCKS
+            .iter()
+            .chain(CRAFTING_UNIT_BLOCKS.iter())
+            .chain(ITEM_STORAGE_CELLS.iter())
+            .chain(PORTABLE_ITEM_CELLS.iter())
+            .chain(FLUID_STORAGE_CELLS.iter())
+            .chain(PORTABLE_FLUID_CELLS.iter())
+            .chain(ADDON_INFO_CELLS.iter())
+        {
+            assert!(is_valid_id(id), "invalid id: {id}");
+        }
+        assert_eq!(ALL_BLOCKS.len(), 15);
+    }
 }

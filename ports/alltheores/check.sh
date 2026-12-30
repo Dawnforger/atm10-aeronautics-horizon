@@ -19,6 +19,8 @@ echo "== 2/4 FakeHost SDK tests =="
 
 echo "== 3/4 content build =="
 python3 "$HERE/tools/build_content.py"
+python3 "$HERE/tools/audit_assets.py"
+python3 "$HERE/tools/gen_headless_spec.py"
 
 echo "== 4/4 pack & check .hmod =="
 (cd "$HERE/mod" && "$CHM" horizon-mod build)

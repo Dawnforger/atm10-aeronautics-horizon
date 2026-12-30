@@ -324,4 +324,106 @@ mod tests {
         assert_eq!(list[0].id, "minecraft:dried_kelp");
         assert_eq!(list[1].id, "minecraft:sugar");
     }
+
+    #[test]
+    fn toaster_very_toasted_toggle_and_pop_all() {
+        assert_eq!(toast_result("cookingforblockheads:toast", true), Some("minecraft:charcoal"));
+        assert_eq!(toast_result("cookingforblockheads:toast", false), None);
+
+        let mut t = ToasterState::default();
+        assert!(t.insert("cookingforblockheads:toast", true));
+        assert!(!t.insert("cookingforblockheads:toast", false));
+        assert!(t.start());
+        let cancelled = t.pop_all();
+        assert_eq!(cancelled, vec!["cookingforblockheads:toast".to_string()]);
+        assert!(!t.active);
+        assert_eq!(t.toast_ticks, 0);
+        assert!(t.is_empty());
+    }
+
+    #[test]
+    fn oven_lava_bucket_returns_empty_bucket_and_respects_full_output() {
+        let cfg = KitchenConfig::default();
+        let mut oven = OvenState::default();
+        assert_eq!(oven.insert_input("minecraft:potato", 1), 0);
+        assert_eq!(oven.insert_fuel("minecraft:lava_bucket", 1), 0);
+        assert!(oven.tick(&cfg).is_empty());
+        assert_eq!(oven.fuel, Some(Stack::new("minecraft:bucket", 1)));
+        assert!(oven.burn_time > 0);
+
+        // Fill all 3 output slots with unrelated items so completion waits cleanly
+        oven.output = [
+            Some(Stack::new("minecraft:stone", 64)),
+            Some(Stack::new("minecraft:stone", 64)),
+            Some(Stack::new("minecraft:stone", 64)),
+        ];
+        for _ in 0..205 {
+            assert!(oven.tick(&cfg).is_empty());
+        }
+        assert!(oven.processing[0].is_some());
+        assert_eq!(oven.cook_time[0], cfg.oven_cook_ticks());
+        // Free one output slot -> finishes on the very next tick
+        oven.output[0] = None;
+        assert_eq!(oven.tick(&cfg), vec![Stack::new("minecraft:baked_potato", 1)]);
+        assert!(oven.processing[0].is_none());
+    }
+
+    #[test]
+    fn all_dye_families_recolor_across_all_16_colors() {
+        let families = [
+            ("cooking_table", true),
+            ("counter", true),
+            ("cabinet", true),
+            ("connector", true),
+            ("sink", true),
+            ("fridge", false),
+            ("oven", false),
+            ("kitchen_floor", false),
+        ];
+        for (base, has_undyed) in families {
+            for color in DYE_COLORS {
+                let target = format!("{MOD_ID}:{color}_{base}");
+                let dye = format!("minecraft:{color}_dye");
+                if has_undyed {
+                    assert_eq!(recolor_block(&format!("{MOD_ID}:{base}"), &dye), Some(target.clone()));
+                    assert_eq!(clean_dyed_item(&target), Some(format!("{MOD_ID}:{base}")));
+                } else {
+                    assert_eq!(clean_dyed_item(&target), None);
+                }
+                assert_eq!(recolor_block(&target, &dye), None);
+                let other_color = if color == "red" { "blue" } else { "red" };
+                assert_eq!(
+                    recolor_block(&target, &format!("minecraft:{other_color}_dye")),
+                    Some(format!("{MOD_ID}:{other_color}_{base}"))
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn discover_kitchen_respects_max_multiblock_cap() {
+        let cfg = KitchenConfig::default();
+        let mb = discover_kitchen([0, 64, 0], &cfg, |[_, y, _]| {
+            (y == 64).then_some(KitchenRole::KitchenFloor)
+        });
+        assert_eq!(mb.blocks.len(), MAX_MULTIBLOCK_BLOCKS);
+    }
+
+    #[test]
+    fn saturation_sort_and_physical_milk_bucket_remainder() {
+        let mut inv = KitchenInventory::default();
+        inv.add("minecraft:wheat", 3);
+        inv.add("minecraft:sugar", 2);
+        inv.add("minecraft:egg", 1);
+        inv.add("minecraft:milk_bucket", 3);
+
+        let cake = find_recipe("minecraft:cake").unwrap();
+        let (_, rems) = inv.consume_for(cake).unwrap();
+        assert_eq!(rems, vec![Stack::new("minecraft:bucket", 3)]);
+
+        let by_sat = list_recipes(&inv, BookEdition::NoFilter, SortMode::Saturation, &BTreeSet::new());
+        assert_eq!(by_sat[0].id, "minecraft:golden_carrot");
+        let by_name = list_recipes(&inv, BookEdition::NoFilter, SortMode::Name, &BTreeSet::new());
+        assert!(by_name.windows(2).all(|w| w[0].display_name <= w[1].display_name));
+    }
 }

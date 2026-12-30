@@ -3,16 +3,16 @@
   "pkg_id": "integratedscripting",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 58,
-  "tests_summary": "18/18 logic tests passed; 7/7 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (portable, 100039 bytes)",
+  "status": "approved",
+  "parity_pct": 66,
+  "tests_summary": "22/22 logic + 10/10 FakeHost SDK + texture_audit 100% ok=True (blk=3/3, itm=4/4, arr=0) + wave_verify 47/47 (8.33s, 0 log_errors) + visual PASS 3/3; cargo-horizon-mod build+check OK (portable, 107595 bytes, 0 warnings)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/integratedscripting.hmod",
-  "sha256": "b40dd98f9e4cb077559f14dd1659856bc4893509c819df50cc0bf1575af3cca6",
+  "sha256": "e18cebc7855947d66587c95a211d821403f0a1ed2ad7f157b5cb8a2a2e1bac2f",
   "gaps": [
     "GraalJS JVM runtime (29MB META-INF/packageddependencies/*.jar) replaced by clean-room pure-Rust ECMAScript-subset interpreter (mod/src/js.rs); lacks full ES2023 features (classes, try/catch, regex literals, async/await, closures mutating outer locals, Proxy/prototypes).",
-    "IntegratedDynamics dependency integration deferred: ScriptVariableFacade Variable Card binding, Display Panel rendering, data/integrateddynamics/tags/item/parts.json, all 5 upstream recipes referencing integrateddynamics:* items/drying_basin types, and custom advancement triggers (variable_created, part_variable_driven, container_gui_open) are omitted in standalone mode.",
-    "ContainerScreenScriptingDrive and ContainerScreenTerminalScripting multiline IDE GUI screens are not ported; Scripting Drive uses direct right-click disk insert/extract/break recovery and Scripting Terminal uses right-click status + /iscript command suite.",
-    "OS file WatchService hot-reload for external edits under <world>/integratedscripting/disks/ is not wired; scripts load on server_started and flush atomically on world_saved / WorldCloseFinal."
+    "IntegratedDynamics dependency integration deferred (integrateddynamics not ported in standalone Horizon): ScriptVariableFacade Variable Card binding, Display Panel rendering, data/integrateddynamics/tags/item/parts.json, all 5 upstream recipes referencing integrateddynamics:* items/drying_basin types, and all 8 upstream advancements (parent integrateddynamics:network_foundations/variables or cyclopscore/integrateddynamics custom triggers) are omitted in standalone mode.",
+    "ContainerScreenScriptingDrive and ContainerScreenTerminalScripting multiline IDE GUI screens are not ported; Scripting Drive uses direct right-click disk insert/extract/break recovery (with pop_resource drop fallback) and Scripting Terminal uses right-click status + /iscript command suite.",
+    "OS file WatchService hot-reload for external edits under <world>/integratedscripting/disks/ is not wired; scripts and dirty .stdout/.stderr logs load on server_started and flush atomically on world_saved / WorldCloseFinal."
   ]
 }

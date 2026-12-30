@@ -5,40 +5,60 @@
 use crate::rules::{ProcessorKind, RecipeOutput, SourceMetadata, SourceRecipe};
 use mod_api::serde_json::Value;
 
-/// Extract concrete item IDs from a NeoForge / vanilla ingredient JSON value.
-/// Tag-only entries are omitted here (upstream expands tags against the live registry;
-/// Horizon's `Host::recipe_ingredient_item_keys` is called at runtime when available).
-fn extract_ingredient_items(val: &Value, out: &mut Vec<String>) {
+/// Extract concrete item IDs from a NeoForge / vanilla ingredient JSON value,
+/// expanding `#tag` / `{"tag": "..."}` entries through `expand_tag` when provided.
+fn extract_ingredient_items(
+    val: &Value,
+    expand_tag: &mut dyn FnMut(&str) -> Vec<String>,
+    out: &mut Vec<String>,
+) {
     match val {
-        Value::String(s) if !s.is_empty() && !s.starts_with('#') => {
-            out.push(s.clone());
+        Value::String(s) if !s.is_empty() => {
+            if let Some(tag) = s.strip_prefix('#') {
+                if !tag.is_empty() {
+                    out.extend(expand_tag(tag));
+                }
+            } else {
+                out.push(s.clone());
+            }
         }
         Value::Object(map) => {
             if let Some(item) = map.get("item").and_then(Value::as_str) {
                 if !item.is_empty() {
                     out.push(item.to_owned());
                 }
+            } else if let Some(tag) = map.get("tag").and_then(Value::as_str) {
+                let normalized = tag.strip_prefix('#').unwrap_or(tag);
+                if !normalized.is_empty() {
+                    out.extend(expand_tag(normalized));
+                }
             } else if let Some(inner) = map.get("ingredient") {
-                extract_ingredient_items(inner, out);
+                extract_ingredient_items(inner, expand_tag, out);
             } else if let Some(base) = map.get("base_predicate") {
-                extract_ingredient_items(base, out);
+                extract_ingredient_items(base, expand_tag, out);
             } else if let Some(children) = map.get("children").and_then(Value::as_array) {
                 for c in children {
-                    extract_ingredient_items(c, out);
+                    extract_ingredient_items(c, expand_tag, out);
                 }
             } else if let Some(items) = map.get("items").and_then(Value::as_array) {
                 for c in items {
-                    extract_ingredient_items(c, out);
+                    extract_ingredient_items(c, expand_tag, out);
                 }
             }
         }
         Value::Array(arr) => {
             for elem in arr {
-                extract_ingredient_items(elem, out);
+                extract_ingredient_items(elem, expand_tag, out);
             }
         }
         _ => {}
     }
+}
+
+/// Remove duplicate IDs while preserving first-seen order.
+fn dedup_preserve_order(items: &mut Vec<String>) {
+    let mut seen = std::collections::BTreeSet::new();
+    items.retain(|id| !id.is_empty() && seen.insert(id.clone()));
 }
 
 /// Extract an optional ingredient count/amount integer (defaults to 1).
@@ -132,19 +152,41 @@ fn extract_fluid_ids(val: &Value, out: &mut Vec<String>) {
     }
 }
 
-/// Collect concrete item IDs from an existing `ars_nouveau:crush`, `ars_unification:cut`,
-/// or `ars_unification:press` recipe JSON so unification deduplicates cleanly.
+/// Collect item IDs from an existing `ars_nouveau:crush`, `ars_unification:cut`,
+/// or `ars_unification:press` recipe JSON (concrete items only).
+#[cfg(test)]
 pub fn extract_existing_inputs(json: &Value) -> Vec<String> {
+    extract_existing_inputs_with_tags(json, &mut |_| Vec::new())
+}
+
+/// Collect item IDs from an existing target recipe JSON, expanding `#tag` entries via `expand_tag`.
+pub fn extract_existing_inputs_with_tags(
+    json: &Value,
+    expand_tag: &mut dyn FnMut(&str) -> Vec<String>,
+) -> Vec<String> {
     let mut items = Vec::new();
     if let Some(input) = json.get("input") {
-        extract_ingredient_items(input, &mut items);
+        extract_ingredient_items(input, expand_tag, &mut items);
     }
+    dedup_preserve_order(&mut items);
     items
 }
 
-/// Parse a raw foreign mod recipe JSON object into a `SourceRecipe` for `processor`.
-/// Returns `None` if the recipe has no concrete item inputs or no valid item outputs.
+/// Parse a raw foreign mod recipe JSON object into a `SourceRecipe` (concrete items only).
+#[cfg(test)]
 pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> Option<SourceRecipe> {
+    parse_source_recipe_with_tags(processor, id, json, &mut |_| Vec::new())
+}
+
+/// Parse a raw foreign mod recipe JSON object into a `SourceRecipe` for `processor`,
+/// expanding `#tag` / `{"tag": "..."}` entries through `expand_tag`.
+/// Returns `None` if the recipe has no resolved item inputs or no valid item outputs.
+pub fn parse_source_recipe_with_tags(
+    processor: ProcessorKind,
+    id: &str,
+    json: &Value,
+    expand_tag: &mut dyn FnMut(&str) -> Vec<String>,
+) -> Option<SourceRecipe> {
     let obj = json.as_object()?;
     let mut inputs = Vec::new();
     let mut outputs = Vec::new();
@@ -159,7 +201,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
     match processor {
         ProcessorKind::OccultismCrusher => {
             if let Some(ing) = obj.get("ingredient") {
-                extract_ingredient_items(ing, &mut inputs);
+                extract_ingredient_items(ing, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(ing);
             }
             if let Some(res) = obj.get("result").and_then(|v| parse_stack(v, 1.0)) {
@@ -174,7 +216,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
         }
         ProcessorKind::IntegratedDynamicsSqueezer => {
             if let Some(ing) = obj.get("input_item") {
-                extract_ingredient_items(ing, &mut inputs);
+                extract_ingredient_items(ing, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(ing);
             }
             if let Some(fluid) = obj.get("output_fluid") {
@@ -190,7 +232,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
         }
         ProcessorKind::MekanismCrusher => {
             if let Some(ing) = obj.get("input") {
-                extract_ingredient_items(ing, &mut inputs);
+                extract_ingredient_items(ing, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(ing);
             }
             if let Some(out) = obj.get("output").and_then(|v| parse_stack(v, 1.0)) {
@@ -199,7 +241,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
         }
         ProcessorKind::MekanismSawmill => {
             if let Some(ing) = obj.get("input") {
-                extract_ingredient_items(ing, &mut inputs);
+                extract_ingredient_items(ing, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(ing);
             }
             if let Some(main) = obj.get("main_output").and_then(|v| parse_stack(v, 1.0)) {
@@ -216,11 +258,16 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
             }
         }
         ProcessorKind::FarmersDelightCuttingBoard => {
+            // Upstream `FarmersDelightCuttingBoardProcessor.getIngredient` requires `ingredients.size() == 1`.
             if let Some(arr) = obj.get("ingredients").and_then(Value::as_array) {
-                if let Some(first) = arr.first() {
-                    extract_ingredient_items(first, &mut inputs);
-                    meta.input_count = extract_input_count(first);
+                if arr.len() != 1 {
+                    return None;
                 }
+                let first = &arr[0];
+                extract_ingredient_items(first, expand_tag, &mut inputs);
+                meta.input_count = extract_input_count(first);
+            } else {
+                return None;
             }
             if let Some(arr) = obj.get("result").and_then(Value::as_array) {
                 for entry in arr {
@@ -232,7 +279,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
         }
         ProcessorKind::EnderIoSagMill => {
             if let Some(ing) = obj.get("input") {
-                extract_ingredient_items(ing, &mut inputs);
+                extract_ingredient_items(ing, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(ing);
             }
             if let Some(arr) = obj.get("outputs").and_then(Value::as_array) {
@@ -245,7 +292,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
         }
         ProcessorKind::ActuallyAdditionsCrusher => {
             if let Some(ing) = obj.get("ingredient") {
-                extract_ingredient_items(ing, &mut inputs);
+                extract_ingredient_items(ing, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(ing);
             }
             if let Some(arr) = obj.get("result").and_then(Value::as_array) {
@@ -258,7 +305,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
         }
         ProcessorKind::ImmersiveEngineeringCrusher | ProcessorKind::ImmersiveEngineeringSawmill => {
             if let Some(ing) = obj.get("input") {
-                extract_ingredient_items(ing, &mut inputs);
+                extract_ingredient_items(ing, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(ing);
             }
             if let Some(res) = obj.get("result").and_then(|v| parse_stack(v, 1.0)) {
@@ -276,6 +323,19 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
                     }
                 }
             }
+            if processor == ProcessorKind::ImmersiveEngineeringSawmill {
+                // Upstream `ImmersiveEngineeringSawmillProcessor.processCommon` also appends `secondaryStripping`.
+                for key in ["strippingSecondaries", "secondaryStripping"] {
+                    if let Some(arr) = obj.get(key).and_then(Value::as_array) {
+                        for entry in arr {
+                            let stack_val = entry.get("output").unwrap_or(entry);
+                            if let Some(s) = parse_stack(stack_val, 1.0) {
+                                outputs.push(s);
+                            }
+                        }
+                    }
+                }
+            }
         }
         ProcessorKind::ModernIndustrializationMacerator
         | ProcessorKind::ModernIndustrializationCuttingMachine
@@ -285,7 +345,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
                     return None;
                 }
                 let first = &arr[0];
-                extract_ingredient_items(first, &mut inputs);
+                extract_ingredient_items(first, expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(first);
             } else {
                 return None;
@@ -309,7 +369,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
                 if arr.len() != 1 {
                     return None;
                 }
-                extract_ingredient_items(&arr[0], &mut inputs);
+                extract_ingredient_items(&arr[0], expand_tag, &mut inputs);
                 meta.input_count = extract_input_count(&arr[0]);
             } else {
                 return None;
@@ -333,13 +393,15 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
             meta.ae2_is_inscribe = mode.eq_ignore_ascii_case("inscribe");
             let ings = obj.get("ingredients")?.as_object()?;
             if let Some(middle) = ings.get("middle") {
-                extract_ingredient_items(middle, &mut inputs);
+                extract_ingredient_items(middle, expand_tag, &mut inputs);
             }
             if let Some(top) = ings.get("top") {
-                extract_ingredient_items(top, &mut meta.ae2_top_items);
+                extract_ingredient_items(top, expand_tag, &mut meta.ae2_top_items);
+                dedup_preserve_order(&mut meta.ae2_top_items);
             }
             if let Some(bottom) = ings.get("bottom") {
-                extract_ingredient_items(bottom, &mut meta.ae2_bottom_items);
+                extract_ingredient_items(bottom, expand_tag, &mut meta.ae2_bottom_items);
+                dedup_preserve_order(&mut meta.ae2_bottom_items);
             }
             if let Some(res) = obj.get("result").and_then(|v| parse_stack(v, 1.0)) {
                 outputs.push(res);
@@ -347,6 +409,7 @@ pub fn parse_source_recipe(processor: ProcessorKind, id: &str, json: &Value) -> 
         }
     }
 
+    dedup_preserve_order(&mut inputs);
     if inputs.is_empty() || outputs.is_empty() {
         return None;
     }

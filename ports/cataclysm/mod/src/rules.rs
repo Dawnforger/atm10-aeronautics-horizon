@@ -1358,6 +1358,7 @@ pub fn compute_offense_multiplier(relics: RelicBonuses, attacker_hp_fraction: f3
 pub struct TrapSpec {
     pub block_id: &'static str,
     pub damage: f32,
+    pub damage_type: &'static str,
     pub radius: f32,
     pub cooldown_ticks: u64,
     pub effect: Option<StatusEffectKind>,
@@ -1368,6 +1369,7 @@ pub const TRAP_SPECS: &[TrapSpec] = &[
     TrapSpec {
         block_id: "cataclysm:purpur_void_rune_trap_block",
         damage: 7.0,
+        damage_type: "minecraft:magic",
         radius: 2.5,
         cooldown_ticks: 80,
         effect: Some(StatusEffectKind::AbyssalFear),
@@ -1376,6 +1378,7 @@ pub const TRAP_SPECS: &[TrapSpec] = &[
     TrapSpec {
         block_id: "cataclysm:end_stone_teleport_trap_bricks",
         damage: 4.0,
+        damage_type: "minecraft:magic",
         radius: 2.0,
         cooldown_ticks: 100,
         effect: None,
@@ -1384,6 +1387,7 @@ pub const TRAP_SPECS: &[TrapSpec] = &[
     TrapSpec {
         block_id: "cataclysm:obsidian_explosion_trap_bricks",
         damage: 12.0,
+        damage_type: "minecraft:explosion",
         radius: 3.5,
         cooldown_ticks: 120,
         effect: Some(StatusEffectKind::Stun),
@@ -1392,6 +1396,7 @@ pub const TRAP_SPECS: &[TrapSpec] = &[
     TrapSpec {
         block_id: "cataclysm:sandstone_poison_dart_trap",
         damage: 4.0,
+        damage_type: "minecraft:magic",
         radius: 4.0,
         cooldown_ticks: 60,
         effect: Some(StatusEffectKind::CurseOfDesert),
@@ -1400,6 +1405,7 @@ pub const TRAP_SPECS: &[TrapSpec] = &[
     TrapSpec {
         block_id: "cataclysm:sandstone_ignite_trap",
         damage: 6.0,
+        damage_type: "minecraft:on_fire",
         radius: 2.5,
         cooldown_ticks: 80,
         effect: Some(StatusEffectKind::BlazingBrand),
@@ -1408,9 +1414,28 @@ pub const TRAP_SPECS: &[TrapSpec] = &[
     TrapSpec {
         block_id: "cataclysm:sandstone_falling_trap",
         damage: 8.0,
+        damage_type: "minecraft:falling_block",
         radius: 2.0,
         cooldown_ticks: 100,
         effect: Some(StatusEffectKind::BoneFracture),
+        effect_ticks: 60,
+    },
+    TrapSpec {
+        block_id: "cataclysm:sandstone_spear_trap",
+        damage: 6.0,
+        damage_type: "minecraft:cactus",
+        radius: 1.5,
+        cooldown_ticks: 40,
+        effect: Some(StatusEffectKind::CurseOfDesert),
+        effect_ticks: 60,
+    },
+    TrapSpec {
+        block_id: "cataclysm:spear_block",
+        damage: 5.0,
+        damage_type: "minecraft:cactus",
+        radius: 1.0,
+        cooldown_ticks: 30,
+        effect: Some(StatusEffectKind::CurseOfDesert),
         effect_ticks: 60,
     },
 ];

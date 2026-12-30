@@ -219,9 +219,12 @@ impl ShapeKind {
         Self::from_index(self.index() as i32 + delta)
     }
 
-    /// Parse a shape ID with or without the `ftbultimine:` prefix.
+    /// Parse a shape ID with or without the `ftbultimine:` (or Brigadier-default `minecraft:`) prefix.
     pub fn from_id(raw: &str) -> Option<Self> {
-        let slug = raw.strip_prefix("ftbultimine:").unwrap_or(raw);
+        let slug = raw
+            .strip_prefix("ftbultimine:")
+            .or_else(|| raw.strip_prefix("minecraft:"))
+            .unwrap_or(raw);
         match slug {
             "shapeless" => Some(Self::Shapeless),
             "small_tunnel" => Some(Self::SmallTunnel),
@@ -838,6 +841,21 @@ pub fn is_too_exhausted(
     exhaustion / 4.0 > saturation + (food_level as f32)
 }
 
+/// Exact port of `FTBUltimine.canUltimine` / `blockRightClick` hunger gate:
+/// non-creative players need `food_level > 0` and must not already be exhausted.
+#[inline]
+pub fn can_start_with_food(
+    is_creative: bool,
+    food_level: i32,
+    saturation: f32,
+    exhaustion: f32,
+) -> bool {
+    if is_creative {
+        return true;
+    }
+    food_level > 0 && !is_too_exhausted(false, food_level, saturation, exhaustion)
+}
+
 /// Exact port of `FTBUltimine.blockBroken`'s prevent-tool-break check.
 #[inline]
 pub fn should_prevent_tool_break(prevent_tool_break: i32, damage: i32, max_damage: i32) -> bool {
@@ -845,6 +863,40 @@ pub fn should_prevent_tool_break(prevent_tool_break: i32, damage: i32, max_damag
         return false;
     }
     damage >= max_damage - prevent_tool_break
+}
+
+/// Check whether breaking should stop after a block break because the player's tool broke
+/// or crossed the `prevent_tool_break` remaining-durability threshold.
+#[inline]
+pub fn should_stop_on_tool_change(
+    had_tool: bool,
+    has_tool_now: bool,
+    damageable: bool,
+    prevent_tool_break: i32,
+    damage: i32,
+    max_damage: i32,
+) -> bool {
+    if had_tool && !has_tool_now {
+        return true;
+    }
+    if had_tool && damageable {
+        return should_prevent_tool_break(prevent_tool_break, damage, max_damage);
+    }
+    false
+}
+
+/// Match a tag identifier (e.g. `"c:ores/iron"`) against a `merge_tags` pattern
+/// (exact match, `"*"`, or wildcard suffix like `"c:ores/*"`).
+pub fn tag_pattern_matches(pattern: &str, tag_id: &str) -> bool {
+    let p = pattern.trim();
+    if p == "*" {
+        return true;
+    }
+    if let Some(prefix) = p.strip_suffix('*') {
+        tag_id.starts_with(prefix)
+    } else {
+        tag_id == p
+    }
 }
 
 /// Whether a player is currently on cooldown using game tick counter (1 tick = 50ms).
@@ -971,13 +1023,87 @@ pub fn axe_transform_target(block_id: &str) -> Option<&'static str> {
         "minecraft:waxed_exposed_copper" => Some("minecraft:exposed_copper"),
         "minecraft:waxed_weathered_copper" => Some("minecraft:weathered_copper"),
         "minecraft:waxed_oxidized_copper" => Some("minecraft:oxidized_copper"),
+        "minecraft:waxed_cut_copper" => Some("minecraft:cut_copper"),
+        "minecraft:waxed_exposed_cut_copper" => Some("minecraft:exposed_cut_copper"),
+        "minecraft:waxed_weathered_cut_copper" => Some("minecraft:weathered_cut_copper"),
+        "minecraft:waxed_oxidized_cut_copper" => Some("minecraft:oxidized_cut_copper"),
+        "minecraft:waxed_chiseled_copper" => Some("minecraft:chiseled_copper"),
+        "minecraft:waxed_exposed_chiseled_copper" => Some("minecraft:exposed_chiseled_copper"),
+        "minecraft:waxed_weathered_chiseled_copper" => Some("minecraft:weathered_chiseled_copper"),
+        "minecraft:waxed_oxidized_chiseled_copper" => Some("minecraft:oxidized_chiseled_copper"),
+        "minecraft:waxed_cut_copper_slab" => Some("minecraft:cut_copper_slab"),
+        "minecraft:waxed_exposed_cut_copper_slab" => Some("minecraft:exposed_cut_copper_slab"),
+        "minecraft:waxed_weathered_cut_copper_slab" => Some("minecraft:weathered_cut_copper_slab"),
+        "minecraft:waxed_oxidized_cut_copper_slab" => Some("minecraft:oxidized_cut_copper_slab"),
+        "minecraft:waxed_cut_copper_stairs" => Some("minecraft:cut_copper_stairs"),
+        "minecraft:waxed_exposed_cut_copper_stairs" => Some("minecraft:exposed_cut_copper_stairs"),
+        "minecraft:waxed_weathered_cut_copper_stairs" => {
+            Some("minecraft:weathered_cut_copper_stairs")
+        }
+        "minecraft:waxed_oxidized_cut_copper_stairs" => {
+            Some("minecraft:oxidized_cut_copper_stairs")
+        }
+        "minecraft:waxed_copper_grate" => Some("minecraft:copper_grate"),
+        "minecraft:waxed_exposed_copper_grate" => Some("minecraft:exposed_copper_grate"),
+        "minecraft:waxed_weathered_copper_grate" => Some("minecraft:weathered_copper_grate"),
+        "minecraft:waxed_oxidized_copper_grate" => Some("minecraft:oxidized_copper_grate"),
+        "minecraft:waxed_copper_bulb" => Some("minecraft:copper_bulb"),
+        "minecraft:waxed_exposed_copper_bulb" => Some("minecraft:exposed_copper_bulb"),
+        "minecraft:waxed_weathered_copper_bulb" => Some("minecraft:weathered_copper_bulb"),
+        "minecraft:waxed_oxidized_copper_bulb" => Some("minecraft:oxidized_copper_bulb"),
+        "minecraft:waxed_copper_door" => Some("minecraft:copper_door"),
+        "minecraft:waxed_exposed_copper_door" => Some("minecraft:exposed_copper_door"),
+        "minecraft:waxed_weathered_copper_door" => Some("minecraft:weathered_copper_door"),
+        "minecraft:waxed_oxidized_copper_door" => Some("minecraft:oxidized_copper_door"),
+        "minecraft:waxed_copper_trapdoor" => Some("minecraft:copper_trapdoor"),
+        "minecraft:waxed_exposed_copper_trapdoor" => Some("minecraft:exposed_copper_trapdoor"),
+        "minecraft:waxed_weathered_copper_trapdoor" => Some("minecraft:weathered_copper_trapdoor"),
+        "minecraft:waxed_oxidized_copper_trapdoor" => Some("minecraft:oxidized_copper_trapdoor"),
         // Oxidized copper -> scrape one stage
         "minecraft:oxidized_copper" => Some("minecraft:weathered_copper"),
         "minecraft:weathered_copper" => Some("minecraft:exposed_copper"),
         "minecraft:exposed_copper" => Some("minecraft:copper_block"),
+        "minecraft:oxidized_cut_copper" => Some("minecraft:weathered_cut_copper"),
+        "minecraft:weathered_cut_copper" => Some("minecraft:exposed_cut_copper"),
+        "minecraft:exposed_cut_copper" => Some("minecraft:cut_copper"),
+        "minecraft:oxidized_chiseled_copper" => Some("minecraft:weathered_chiseled_copper"),
+        "minecraft:weathered_chiseled_copper" => Some("minecraft:exposed_chiseled_copper"),
+        "minecraft:exposed_chiseled_copper" => Some("minecraft:chiseled_copper"),
+        "minecraft:oxidized_cut_copper_slab" => Some("minecraft:weathered_cut_copper_slab"),
+        "minecraft:weathered_cut_copper_slab" => Some("minecraft:exposed_cut_copper_slab"),
+        "minecraft:exposed_cut_copper_slab" => Some("minecraft:cut_copper_slab"),
+        "minecraft:oxidized_cut_copper_stairs" => Some("minecraft:weathered_cut_copper_stairs"),
+        "minecraft:weathered_cut_copper_stairs" => Some("minecraft:exposed_cut_copper_stairs"),
+        "minecraft:exposed_cut_copper_stairs" => Some("minecraft:cut_copper_stairs"),
+        "minecraft:oxidized_copper_grate" => Some("minecraft:weathered_copper_grate"),
+        "minecraft:weathered_copper_grate" => Some("minecraft:exposed_copper_grate"),
+        "minecraft:exposed_copper_grate" => Some("minecraft:copper_grate"),
+        "minecraft:oxidized_copper_bulb" => Some("minecraft:weathered_copper_bulb"),
+        "minecraft:weathered_copper_bulb" => Some("minecraft:exposed_copper_bulb"),
+        "minecraft:exposed_copper_bulb" => Some("minecraft:copper_bulb"),
+        "minecraft:oxidized_copper_door" => Some("minecraft:weathered_copper_door"),
+        "minecraft:weathered_copper_door" => Some("minecraft:exposed_copper_door"),
+        "minecraft:exposed_copper_door" => Some("minecraft:copper_door"),
+        "minecraft:oxidized_copper_trapdoor" => Some("minecraft:weathered_copper_trapdoor"),
+        "minecraft:weathered_copper_trapdoor" => Some("minecraft:exposed_copper_trapdoor"),
+        "minecraft:exposed_copper_trapdoor" => Some("minecraft:copper_trapdoor"),
         _ => None,
     }
 }
+
+/// Blockstate property keys to preserve across axe stripping / copper scraping / unwaxing.
+pub const PRESERVED_TRANSFORM_PROPERTIES: &[&str] = &[
+    "axis",
+    "facing",
+    "half",
+    "hinge",
+    "open",
+    "powered",
+    "lit",
+    "shape",
+    "type",
+    "waterlogged",
+];
 
 /// Vanilla shovel right-click flattening target (`minecraft:dirt_path`).
 pub fn shovel_flatten_target(block_id: &str) -> Option<&'static str> {

@@ -7,7 +7,7 @@
     " R "
   ],
   "key": {
-    "D": "minecraft:diamond",
+    "D": "minecraft:diamond_block",
     "H": "minecraft:hopper",
     "B": "sophisticatedstorage:smoking_upgrade",
     "R": "minecraft:redstone"

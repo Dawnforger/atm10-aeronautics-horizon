@@ -1,0 +1,18 @@
+{
+  "port_id": "rechiseled",
+  "verdict": "APPROVED",
+  "parity_pct": 93,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom 3D rotating block preview screen (1x1/3x1/3x3 preview modes, filter dropdown) is replaced by a Horizon 9x6 chest menu (host.open_menu) with shape, connecting, chisel-all, and pagination controls.",
+    "ChiselItemRenderer dynamic stored-block overlay and ChiselItemHighlighter in-world selection outline are not implemented.",
+    "BushBlockMixin (allowing vanilla plants/bushes on decorative dirt variants) is not implemented (no Mixin bytecode in Horizon native mods).",
+    "JEI/REI/EMI recipe-category compat plugins and dynamic datapack chiseling_recipes reload (PacketUpdateChiselingRecipes) are not implemented; all 44 ATM10A recipes are baked into a static Rust index.",
+    "Horizon menu_set_items refreshes slots in place without updating the window title when toggling shape/connecting/family.",
+    "In-world left-click flood-fill matches the exact clicked block ID within a 3x3 face (max 9) rather than swapping arbitrary same-family variants."
+  ],
+  "notes": "Verified clean via wave_verify.py (50/50 steps ok, 0 log_errors, 17.97s, sprites=1323), texture_audit.py (100%, ok=True, 3627/3627 blocks, 3628/3628 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), clean-room 654-sprite blocks.json fixing all 13 fusion:model connecting textures, 3632 lang keys, 3627 MC 26.4.1 loot tables (0 bad), and visual_block_check.py rechiseled_blocks.png (all 10 valid placed blocks incl. oak_planks_bricks/slab/stairs, bone/diamond/iron/lapis/quartz connecting, glowstone_tiles render crisply with 0 texture_warnings, 0 X-ray holes; my ad-hoc andesite_polished/granite_polished args were texture names). dist/rechiseled.hmod (3,812,007 B, sha256=2ed59a5e61e015666962952f83b87e222824cd2514728da7d47cc0bf6d58733a). Parity 93% reflects honestly documented SuperMartijn642/Fusion CTM limits."
+}

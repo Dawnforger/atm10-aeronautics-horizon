@@ -1,0 +1,17 @@
+{
+  "port_id": "simple_weather",
+  "verdict": "APPROVED",
+  "parity_pct": 90,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "ModParticle/ParticleProvider lacks orientTowardsVelocity billboard quaternion rotation (standard camera-facing billboards used).",
+    "ParticleProvider::tick has no Host/world access (splashes emit at spawn tick on surface height, mid-flight biome tint uses spawn-time color, isFluidAtPosition and use_cached_aabb culling unavailable).",
+    "NeoForge IConfigScreenFactory GUI replaced with /simpleweather and /sw live commands.",
+    "ParticleGroup blend mode fixed once at startup; weather smoke on lava/magma/campfires not re-emitted.",
+    "CurseForge-only jar is not on Modrinth (online check fails SHA-512 lookup; local jar SHA-512 verified cleanly)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (9c7d4480e442...f5a2) and dist/simple_weather.hmod (30,551 B, 10 entries, clean-room rain.png + rain/snow.json, 0 ARR leaks, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 14/14 logic + 12/12 FakeHost tests (player velocity lead, ambient rain audio, full-block collision check, turbulence Z constant, splash gating). wave_verify.py passed 29/29 steps (6.14s, 0 log errors): status, list, set int/float/bool (saved), toggle, validation errors, help, reset, sw status, weather rain/clear. Honest parity graded 90%. visual: n/a (0 declared blocks)."
+}

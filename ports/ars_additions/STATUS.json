@@ -3,20 +3,23 @@
   "pkg_id": "ars_additions",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 52,
-  "tests_summary": "logic=14/14, fakehost=5/5, hmod=1025573B",
+  "status": "approved",
+  "parity_pct": 58,
+  "tests_summary": "logic=17/17, fakehost=8/8, tex=100% ok=True (blk=35/35, itm=67/67, mtex=0, ldr=0, arr=0, parents_missing=0), hmod=313738B (623 entries, NOTICE bundled)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_additions.hmod",
+  "sha256": "0c4708d86c8dc168ff96f8343962aee5e2895b9d704b096b63ab52a559c0589c",
   "gaps": [
     "Curios accessory slots not available in Horizon 0342a42; all 12 charms activate from player inventory instead.",
-    "Ars Nouveau dependency (Source network, SpellBook/Mark/Recall/Retaliate glyph execution, Imbuement Chamber, Enchanting Apparatus, Mob Jars, Storage Lectern, Wixie Cauldron mixins) is not yet present; custom recipe types are registered as raw serializers.",
+    "Ars Nouveau runtime dependency (Source network, SpellBook/Mark/Recall/Retaliate glyph execution, Imbuement Chamber, Enchanting Apparatus, Mob Jars, Storage Lectern, Wixie Cauldron mixins) is not yet present; 132 cross-mod recipes/advancements/loot tables are gated inline in mod/src/optional_data.rs via Hooks::data_pack_files (checked against ctx.mods().get(\"ars_nouveau\") in register()).",
+    "Worldgen structures/pools/processor_lists (arcane_library, nexus_tower, ruined_portal, ruined_portal_large) contain ars_nouveau blocks/mobs and Horizon data_pack_files does not support worldgen/ keys, so they are omitted standalone (structure tags mark them required: false).",
+    "2 upstream advancements using custom NeoForge triggers (ars_additions:find_ruined_portal, ars_additions:create_ruined_portal) are dropped.",
     "No Mixin bytecode support for PiglinAiMixin, PiglinBruteAiMixin, EffectBlinkMixin, CasterTomeRegistryMixin, AlterationTableMixin, EnchantmentMixin, PerkRegistryMixin, or Wixie mixins (Piglin/Enderman pacification uses living_change_target hook instead).",
     "Void Protection Charm cancels out_of_world damage and caches last safe position in player_tick_post, because living_incoming_damage receives LevelRandomHost rather than ServerHost for immediate teleport.",
     "Powdered Snow Walk Charm consumes charge on freezing ticks; Horizon 0342a42 EntityRef has ticks_frozen getter without a setter or powder-snow collision override.",
-    "set_loot_tables command scans and counts blocks in the box, but Horizon 0342a42 lacks direct block-entity LootTable NBT mutation.",
+    "set_loot_tables command accepts <loot:id> (fixes :word colon truncation) and scans/counts blocks in the box, but Horizon 0342a42 lacks direct block-entity LootTable NBT mutation.",
     "Chunk-loading ritual upkeep and command management (/ars-chunks) are implemented in pure Rust and hooked into server_tick, but Horizon 0342a42 does not expose a forced-chunk ticket API.",
-    "GeckoLib renderer/animation for warp_nexus is replaced with a static sourcestone blockstate fallback; Warp Nexus GUI screen and radial menus (Memory Crystal, Advanced Dominion Wand) use sneak+use chat feedback instead.",
-    "Compat namespaces (curios, carryon, neoforge) and shared ars_nouveau tags are intentionally omitted to avoid cross-mod namespace collisions."
+    "Warp Nexus uses a static Java block model converted from warp_nexus.geo.json (no GeckoLib animation) and sneak+use chat feedback instead of Warp Nexus/radial GUIs.",
+    "Compat namespaces (curios, carryon, neoforge, ars_nouveau) are intentionally omitted from horizon-mod.toml; 6 clean-room 16x16 procedural textures replace external ars_nouveau texture refs."
   ]
 }

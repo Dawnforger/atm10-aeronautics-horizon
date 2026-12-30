@@ -1,6 +1,6 @@
 {
   "mod_id": "integratedscripting",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-b2d12d270d4e/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -13,90 +13,235 @@
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Mendesite] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
     },
     {
       "step": "1:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Scripting Disk] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Mendesite] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "2:command",
+      "step": "2:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Scripting Drive] to Player93151\"],\"ok\":true}"
+      "detail": "needle='Gave 1 [Mendesite]' matched=True seen=['No items were found on player Player93151', 'Gave 1 [Mendesite] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Scripting Terminal] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Scripting Disk] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "needle='Gave 1 [Scripting Disk]' matched=True seen=['No items were found on player Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Scripting Drive] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+      "detail": "needle='Gave 1 [Scripting Drive]' matched=True seen=['No items were found on player Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[IntegratedScripting] testscript => 10 (75 steps) | stdout: Args: 10true[10,true][1,2,3] ; object ; {\\\"__item_id\\\":\\\"minecraft:stone\\\",\\\"count\\\":1,\\\"damageable\\\":false,\\\"maxStackSize\\\":64,\\\"plantable\\\":false,\\\"stepSound\\\":\\\"stone\\\"} ; arithmeticAddition,arithmeticDivision,arithmeticMultipl"
+      "detail": "{\"chat\":[\"Gave 1 [Scripting Terminal] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='testscript => 10' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151']"
+      "detail": "needle='Gave 1 [Scripting Terminal]' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
     },
     {
       "step": "9:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Removed 4 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 0, 100, 0' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Mendesite] from loot table integratedscripting:blocks/mendesite\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_inventory",
+      "ok": true,
+      "detail": "integratedscripting:mendesite count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"integr"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 1, 100, 0' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Scripting Drive] from loot table integratedscripting:blocks/scripting_drive\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "integratedscripting:scripting_drive count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"integr"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Changed the block at 2, 100, 0' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Scripting Terminal] from loot table integratedscripting:blocks/part_terminal_scripting\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_inventory",
+      "ok": true,
+      "detail": "integratedscripting:part_terminal_scripting count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"integr"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] testscript => 10 (75 steps) | stdout: Args: 10true[10,true][1,2,3] ; object ; {\\\"__item_id\\\":\\\"minecraft:stone\\\",\\\"count\\\":1,\\\"damageable\\\":false,\\\"maxStackSize\\\":64,\\\"plantable\\\":false,\\\"stepSound\\\":\\\"stone\\\"} ; arithmeticAddition,arithmeticDivision,arithmeticModulus"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='testscript => 10' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] integratedscripting.d.ts (1642 bytes, 52 lines) \u2014 exposes idContext.ops, console.log/error, IdItemStack, IdBlock.\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='integratedscripting.d.ts' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
       "detail": "{\"chat\":[\"[IntegratedScripting] Created \\\"demo.js\\\" on disk #0.\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "27:assert_message",
       "ok": true,
-      "detail": "needle='Created \"demo.js\" on disk #0' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151']"
+      "detail": "needle='Created \"demo.js\" on disk #0' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
     },
     {
-      "step": "11:command",
+      "step": "28:command",
       "ok": true,
       "detail": "{\"chat\":[\"[IntegratedScripting] Saved \\\"demo.js\\\" on disk #0 (36 bytes).\"],\"ok\":true}"
     },
     {
-      "step": "12:assert_message",
+      "step": "29:assert_message",
       "ok": true,
-      "detail": "needle='Saved \"demo.js\"' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151']"
+      "detail": "needle='Saved \"demo.js\"' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
     },
     {
-      "step": "13:command",
+      "step": "30:command",
       "ok": true,
       "detail": "{\"chat\":[\"[IntegratedScripting] demo.js::triple => 42 (type=Integer, steps=6)\"],\"ok\":true}"
     },
     {
-      "step": "14:assert_message",
+      "step": "31:assert_message",
       "ok": true,
-      "detail": "needle='demo.js::triple => 42' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151']"
+      "detail": "needle='demo.js::triple => 42' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
     },
     {
-      "step": "15:command",
+      "step": "32:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[IntegratedScripting] status: disks=0/1 active, drives=0, scripts=1, statement_limit=16384, max_log_lines=2096, energy=(drive:2, terminal:1)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[IntegratedScripting] Created \\\"arr.js\\\" on disk #0.\"],\"ok\":true}"
     },
     {
-      "step": "16:assert_message",
+      "step": "33:assert_message",
       "ok": true,
-      "detail": "needle='scripts=1' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151']"
+      "detail": "needle='Created \"arr.js\" on disk #0' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] Saved \\\"arr.js\\\" on disk #0 (91 bytes).\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Saved \"arr.js\"' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] arr.js::sum => 10 (type=Integer, steps=31)\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='arr.js::sum => 10' matched=True seen=['Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] logs for disk#0:arr.js \u2014 stdout(1): [len=4] | stderr(0): []\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='stdout(1): [len=4]' matched=True seen=['Removed 4 item(s) from player Player93151', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151', 'Gave 1 [Mendesite] to Player93151']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] status: disks=0/1 active, drives=0, scripts=2, statement_limit=16384, max_log_lines=2096, energy=(drive:2, terminal:1)\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='scripts=2' matched=True seen=['Changed the block at 0, 100, 0', 'Removed 4 item(s) from player Player93151', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151', 'Gave 1 [Scripting Disk] to Player93151']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] Deleted \\\"arr.js\\\" from disk #0.\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Deleted \"arr.js\"' matched=True seen=['Dropped 1 [Mendesite] from loot table integratedscripting:blocks/mendesite', 'Changed the block at 0, 100, 0', 'Removed 4 item(s) from player Player93151', 'Gave 1 [Scripting Terminal] to Player93151', 'Gave 1 [Scripting Drive] to Player93151']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedScripting] exec => 8 (type=Integer, steps=13)\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='exec => 8' matched=True seen=['Changed the block at 1, 100, 0', 'Dropped 1 [Mendesite] from loot table integratedscripting:blocks/mendesite', 'Changed the block at 0, 100, 0', 'Removed 4 item(s) from player Player93151', 'Gave 1 [Scripting Terminal] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/block_picker_card.json skipped: recipe data/ae2importexportcard/recipe/block_picker_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/export_card.json skipped: recipe data/ae2importexportcard/recipe/export_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=bcffb1 defaults=c09d30 recipes=e95c11\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 7.39
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/30ba414818c5eca8\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4770 images in 4579 places (191 repeats share one)\nHorizon: block sprites: 1350 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.16s\nload pack tables: 2.24s\nload items: 2.37s\nHorizon: resources loaded in 2.4s; 37919 block states, 1722 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-integratedscripting-318057-65770.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=a01676 features=3dfff9 packs=ebc55e resources=3d32fe defaults=8d6dfa recipes=8167ca\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 680.151684ms\nHorizon: live features ready in 740.619557ms\nHorizon: network recipes key: mods=b5adcc features=35657e packs=8966d4 resources=0e5a25 defaults=3d5033 recipes=deb4ab\nHorizon: the network recipes are built (27 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.33
 }

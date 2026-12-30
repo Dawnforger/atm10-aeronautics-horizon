@@ -75,10 +75,52 @@
     {
       "action": "assert_message",
       "contains": "minecraft:crafting (3x3, on)"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks refill"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No last crafted recipe recorded yet."
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks mode buttons"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks mode set to: buttons"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks mode disabled"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks mode set to: disabled"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks mode bogus"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown mode 'bogus'"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks mode default"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks mode set to: default"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*craftingtweaks",
-    "panicked at.*craftingtweaks"
+    "panicked at.*craftingtweaks",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

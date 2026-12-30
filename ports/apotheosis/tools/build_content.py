@@ -94,7 +94,7 @@ BLOCKS = {
         },
     },
     "gem_case": {
-        "template": "minecraft:chest",
+        "template": "minecraft:oak_planks",
         "item": True,
         "properties": {
             "hardness": 2.5,
@@ -105,7 +105,7 @@ BLOCKS = {
         },
     },
     "ender_gem_case": {
-        "template": "minecraft:ender_chest",
+        "template": "minecraft:obsidian",
         "item": True,
         "properties": {
             "hardness": 22.5,
@@ -138,7 +138,7 @@ ITEMS = {
     "sigil_of_supremacy": {"template": "minecraft:paper", "rarity": "epic"},
     # Utility items
     "boss_summoner": {"template": "minecraft:ender_eye", "max_stack_size": 16, "rarity": "rare"},
-    "gem": {"template": "minecraft:emerald_block", "max_stack_size": 1, "rarity": "rare"},
+    "gem": {"template": "minecraft:emerald", "max_stack_size": 1, "rarity": "rare"},
     "potion_charm": {"template": "minecraft:blaze_powder", "max_stack_size": 1, "rarity": "rare"},
     # Upgrade templates
     "iron_upgrade_smithing_template": {"template": "minecraft:paper"},
@@ -171,10 +171,12 @@ ITEMS = {
 
 TAG_FALLBACKS = {
     "c:ingots/iron": "minecraft:iron_ingot",
+    "c:ingots/copper": "minecraft:copper_ingot",
     "c:ingots/gold": "minecraft:gold_ingot",
     "c:ingots/netherite": "minecraft:netherite_ingot",
-    "c:gems/diamond": "minecraft:diamond_block",
-    "c:gems/emerald": "minecraft:emerald_block",
+    "c:ender_pearls": "minecraft:ender_pearl",
+    "c:gems/diamond": "minecraft:diamond",
+    "c:gems/emerald": "minecraft:emerald",
     "c:gems/amethyst": "minecraft:amethyst_shard",
     "c:gems/quartz": "minecraft:quartz",
     "c:gems/lapis": "minecraft:lapis_lazuli",
@@ -331,6 +333,247 @@ def ensure_use_jar() -> None:
         print("[ARR] Wired client-only [[jar]] take=[\"assets/apotheosis\"] via use-jar.")
 
 
+# Clean-room vanilla-parent overrides for the 10 upstream `neoforge:item_layers` item models.
+ITEM_MODEL_OVERRIDES: dict[str, str] = {
+    "gem_dust": "apotheosis:items/gem_dust",
+    "god_fused_pearl": "apotheosis:items/godforged_pearl",
+    "godforged_pearl": "apotheosis:items/godforged_pearl",
+    "sigil_of_enhancement": "apotheosis:items/sigils/enhancement",
+    "sigil_of_malice": "apotheosis:items/sigils/malice",
+    "sigil_of_rebirth": "apotheosis:items/sigils/rebirth",
+    "sigil_of_socketing": "apotheosis:items/sigils/socketing",
+    "sigil_of_supremacy": "apotheosis:items/sigils/supremacy",
+    "sigil_of_unnaming": "apotheosis:items/sigils/unnaming",
+    "sigil_of_withdrawal": "apotheosis:items/sigils/withdrawal",
+}
+
+
+def clean_room_gem_case_model(case_texture: str) -> dict[str, object]:
+    """Clean-room vanilla-format 3D gem case model replacing upstream `neoforge:composite`.
+
+    References textures passively from the player's local `[[jar]]` layer with zero
+    upstream model bytes, zero custom loaders, and zero `neoforge_data`.
+    """
+    return {
+        "parent": "minecraft:block/block",
+        "textures": {
+            "case": case_texture,
+            "glass": "apotheosis:blocks/basic_gem_case",
+            "particle": "minecraft:block/dark_oak_planks",
+        },
+        "elements": [
+            {
+                "from": [0, 0, 0],
+                "to": [16, 13, 16],
+                "faces": {
+                    "north": {"uv": [4, 0.25, 8, 3.5], "texture": "#case"},
+                    "east": {"uv": [4, 3.75, 8, 7], "texture": "#case"},
+                    "south": {"uv": [4, 7.25, 8, 10.5], "texture": "#case"},
+                    "west": {"uv": [0, 8.25, 4, 11.5], "texture": "#case"},
+                    "up": {"uv": [4, 4, 0, 0], "texture": "#case"},
+                    "down": {"uv": [4, 4, 0, 8], "texture": "#case"},
+                },
+            },
+            {
+                "from": [6, 7, -0.5],
+                "to": [10, 8, 0.5],
+                "faces": {
+                    "north": {"uv": [4.5, 13.25, 5.5, 13.5], "texture": "#case"},
+                    "east": {"uv": [4.75, 14.25, 5, 14.5], "texture": "#case"},
+                    "south": {"uv": [4.5, 14, 5.5, 14.25], "texture": "#case"},
+                    "west": {"uv": [5, 14.25, 5.25, 14.5], "texture": "#case"},
+                    "up": {"uv": [4.5, 13.75, 5.5, 14], "texture": "#case"},
+                    "down": {"uv": [4.5, 13.5, 5.5, 13.75], "texture": "#case"},
+                },
+            },
+            {
+                "from": [6, 3, -0.5],
+                "to": [10, 4, 0.5],
+                "faces": {
+                    "north": {"uv": [0, 12.25, 1, 12.5], "texture": "#case"},
+                    "east": {"uv": [0.5, 13.25, 0.75, 13.5], "texture": "#case"},
+                    "south": {"uv": [0, 13, 1, 13.25], "texture": "#case"},
+                    "west": {"uv": [0.25, 13.25, 0.5, 13.5], "texture": "#case"},
+                    "up": {"uv": [0, 12.75, 1, 13], "texture": "#case"},
+                    "down": {"uv": [0, 12.5, 1, 12.75], "texture": "#case"},
+                },
+            },
+            {
+                "from": [0, 13, 0],
+                "to": [16, 14, 1],
+                "faces": {
+                    "north": {"uv": [8.5, 2.5, 12.5, 2.75], "texture": "#case"},
+                    "east": {"uv": [9.25, 3, 9.5, 3.25], "texture": "#case"},
+                    "south": {"uv": [8.5, 2.5, 12.5, 2.75], "texture": "#case"},
+                    "west": {"uv": [9, 3, 9.25, 3.25], "texture": "#case"},
+                    "up": {"uv": [8.5, 2.25, 12.5, 2.5], "texture": "#case"},
+                    "down": {"uv": [8.5, 1.75, 12.5, 2], "texture": "#case"},
+                },
+            },
+            {
+                "from": [0, 13, 15],
+                "to": [16, 14, 16],
+                "faces": {
+                    "north": {"uv": [8.5, 1, 12.5, 1.25], "texture": "#case"},
+                    "east": {"uv": [9.75, 1.5, 10, 1.75], "texture": "#case"},
+                    "south": {"uv": [8.5, 0.25, 12.5, 0.5], "texture": "#case"},
+                    "west": {"uv": [8.75, 1.5, 9, 1.75], "texture": "#case"},
+                    "up": {"uv": [8.5, 0.5, 12.5, 0.75], "texture": "#case"},
+                    "down": {"uv": [8.5, 0.75, 12.5, 1], "texture": "#case"},
+                },
+            },
+            {
+                "from": [0, 13, 1],
+                "to": [1, 14, 15],
+                "faces": {
+                    "north": {"uv": [11.25, 3.25, 11.5, 3.5], "texture": "#case"},
+                    "east": {"uv": [11.5, 3, 15, 3.25], "texture": "#case"},
+                    "south": {"uv": [11.25, 4, 11.5, 4.25], "texture": "#case"},
+                    "west": {"uv": [11, 2.75, 14.5, 3], "texture": "#case"},
+                    "up": {"uv": [12.5, 3.25, 12.75, 6.75], "texture": "#case"},
+                    "down": {"uv": [13, 3.25, 13.25, 6.75], "texture": "#case"},
+                },
+            },
+            {
+                "from": [15, 13, 1],
+                "to": [16, 14, 15],
+                "faces": {
+                    "north": {"uv": [14.5, 5.25, 14.75, 5.5], "texture": "#case"},
+                    "east": {"uv": [12.5, 7.5, 16, 7.75], "texture": "#case"},
+                    "south": {"uv": [14.5, 6.25, 14.75, 6.5], "texture": "#case"},
+                    "west": {"uv": [12.5, 7, 16, 7.25], "texture": "#case"},
+                    "up": {"uv": [15.5, 1.75, 15.75, 5.25], "texture": "#case"},
+                    "down": {"uv": [15, 1.75, 15.25, 5.25], "texture": "#case"},
+                },
+            },
+            {
+                "from": [0, 14, 0],
+                "to": [16, 16, 16],
+                "faces": {
+                    "north": {"uv": [12, 5.75, 8, 6.25], "texture": "#glass"},
+                    "east": {"uv": [12, 8, 8, 8.5], "texture": "#glass"},
+                    "south": {"uv": [12, 7.25, 8, 7.75], "texture": "#glass"},
+                    "west": {"uv": [12, 6.5, 8, 7], "texture": "#glass"},
+                    "up": {"uv": [16, 8, 12, 12], "texture": "#glass"},
+                    "down": {"uv": [16, 12, 12, 16], "texture": "#glass"},
+                },
+            },
+        ],
+    }
+
+
+def write_clean_room_assets() -> tuple[int, int, int, int]:
+    """Emit clean-room MC 26.4.1 item defs, blockstate fixes, model overrides, and atlas config."""
+    apoth_assets = ASSETS_DIR / "apotheosis"
+
+    # 1. MC 26.4.1 items/*.json for all 50 declared items (8 block-items + 42 standalone items)
+    all_ids = sorted(set(BLOCKS) | set(ITEMS))
+    for iid in all_ids:
+        model_ref = f"apotheosis:block/{iid}" if iid in BLOCKS else f"apotheosis:item/{iid}"
+        cc.write_json(
+            apoth_assets / "items" / f"{iid}.json",
+            {"model": {"type": "minecraft:model", "model": model_ref}},
+        )
+
+    # 2. Blockstate overrides matching 0-property vanilla templates (no facing mismatch fallbacks)
+    bs_fixed = ("gem_cutting_table", "gem_case", "ender_gem_case")
+    for bid in bs_fixed:
+        cc.write_json(
+            apoth_assets / "blockstates" / f"{bid}.json",
+            {"variants": {"": {"model": f"apotheosis:block/{bid}"}}},
+        )
+
+    # 3. Block model overrides replacing neoforge:composite
+    cc.write_json(
+        apoth_assets / "models" / "block" / "gem_case.json",
+        clean_room_gem_case_model("apotheosis:blocks/basic_gem_case"),
+    )
+    cc.write_json(
+        apoth_assets / "models" / "block" / "ender_gem_case.json",
+        clean_room_gem_case_model("apotheosis:blocks/ender_gem_case"),
+    )
+
+    # 4. Item model overrides replacing neoforge:item_layers
+    for iid, tex in ITEM_MODEL_OVERRIDES.items():
+        cc.write_json(
+            apoth_assets / "models" / "item" / f"{iid}.json",
+            {
+                "parent": "minecraft:item/generated",
+                "textures": {"layer0": tex},
+            },
+        )
+
+    # 5. Atlas config so MC 26.4.1 / Horizon stitches plural `blocks/` and `items/` jar sprites
+    atlas_sources: list[dict[str, str]] = []
+    if JAR_PATH.exists():
+        with zipfile.ZipFile(JAR_PATH) as z:
+            jar_names = set(z.namelist())
+            referenced: set[str] = set()
+            for n in sorted(jar_names):
+                if (
+                    n.startswith("assets/apotheosis/models/block/")
+                    or n.startswith("assets/apotheosis/models/item/")
+                ) and n.endswith(".json"):
+                    for ref in re.findall(r"apotheosis:(?:blocks|items)/[a-z0-9_./-]+", z.read(n).decode("utf-8", errors="ignore")):
+                        referenced.add(ref)
+            referenced.update(ITEM_MODEL_OVERRIDES.values())
+            referenced.update({"apotheosis:blocks/basic_gem_case", "apotheosis:blocks/ender_gem_case"})
+            for ref in sorted(referenced):
+                rel_png = f"assets/apotheosis/textures/{ref.split(':', 1)[1]}.png"
+                if rel_png in jar_names:
+                    atlas_sources.append({"type": "minecraft:single", "resource": ref})
+    cc.write_json(
+        ASSETS_DIR / "minecraft" / "atlases" / "blocks.json",
+        {"sources": atlas_sources},
+    )
+    return len(all_ids), len(bs_fixed), 2 + len(ITEM_MODEL_OVERRIDES), len(atlas_sources)
+
+
+def write_tags() -> int:
+    """Emit clean-room tags for mineability, music discs, and rarity materials."""
+    tags = {
+        MOD_DIR / "data" / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json": {
+            "replace": False,
+            "values": [
+                "apotheosis:boss_spawner",
+                "apotheosis:reforging_table",
+                "apotheosis:simple_reforging_table",
+                "apotheosis:augmenting_table",
+                "apotheosis:gem_case",
+                "apotheosis:ender_gem_case",
+            ],
+        },
+        MOD_DIR / "data" / "minecraft" / "tags" / "block" / "mineable" / "axe.json": {
+            "replace": False,
+            "values": [
+                "apotheosis:salvaging_table",
+                "apotheosis:gem_cutting_table",
+            ],
+        },
+        DATA_DIR / "tags" / "item" / "boss_music_discs.json": {
+            "replace": False,
+            "values": [
+                "apotheosis:music_disc_flash",
+                "apotheosis:music_disc_glimmer",
+                "apotheosis:music_disc_shimmer",
+            ],
+        },
+        DATA_DIR / "tags" / "item" / "rarity_materials.json": {
+            "replace": False,
+            "values": [
+                "apotheosis:mysterious_scrap_metal",
+                "apotheosis:timeworn_fabric",
+                "apotheosis:luminous_crystal_shard",
+                "apotheosis:arcane_sands",
+                "apotheosis:godforged_pearl",
+            ],
+        },
+    }
+    for path, body in tags.items():
+        cc.write_json(path, body)
+    return len(tags)
+
+
 def main() -> None:
     assert ASSET_POLICY == "ARR_USE_JAR"
     # Strictly forbid any copied upstream assets inside mod/assets/
@@ -351,15 +594,14 @@ def main() -> None:
     for iid, spec in ITEMS.items():
         cc.write_json(DATA_DIR / "horizon" / "item" / f"{iid}.json", spec)
 
-    # 3. Block loot tables (Horizon 26.4.1 format)
+    # 3. Block loot tables (exact MC 26.4.1 schema: int rolls, singular condition, no bonus_rolls)
     for bid in DROPPABLE_BLOCKS:
         table = {
             "type": "minecraft:block",
             "pools": [
                 {
-                    "rolls": 1.0,
-                    "bonus_rolls": 0.0,
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                    "rolls": 1,
+                    "condition": {"type": "minecraft:survives_explosion"},
                     "entries": [{"type": "minecraft:item", "name": f"apotheosis:{bid}"}],
                 }
             ],
@@ -367,16 +609,24 @@ def main() -> None:
         }
         cc.write_json(DATA_DIR / "loot_table" / "blocks" / f"{bid}.json", table)
 
-    # 4. Normalized vanilla+apotheosis crafting recipes
+    # 4. Tags
+    tag_count = write_tags()
+
+    # 5. Normalized vanilla+apotheosis crafting recipes
     recipes_ok, recipes_skip = convert_crafting_recipes()
 
-    # 5. External passive asset jar (ARR compliant)
+    # 6. Clean-room item defs, blockstate fixes, custom-loader overrides, and atlas registration
+    item_defs, bs_fixed, model_overrides, atlas_count = write_clean_room_assets()
+
+    # 7. External passive asset jar (ARR compliant)
     ensure_use_jar()
 
     print(
         f"[ARR_USE_JAR] blocks={len(BLOCKS)} items={len(ITEMS)} "
-        f"loot_tables={len(DROPPABLE_BLOCKS)} recipes={recipes_ok} (skipped={recipes_skip}) "
-        f"copied_assets=0"
+        f"loot_tables={len(DROPPABLE_BLOCKS)} tags={tag_count} "
+        f"recipes={recipes_ok} (skipped={recipes_skip}) "
+        f"item_defs={item_defs} bs_fixed={bs_fixed} model_overrides={model_overrides} "
+        f"atlas_sprites={atlas_count} copied_upstream_assets=0"
     )
 
 

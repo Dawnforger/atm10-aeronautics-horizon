@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "tag": "c:ingots/invar"
-    }
+    "#alltheores:ore_hammers",
+    "#c:ingots/invar"
   ],
   "result": {
     "id": "alltheores:invar_dust",

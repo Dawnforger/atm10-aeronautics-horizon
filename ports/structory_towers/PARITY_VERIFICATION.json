@@ -1,0 +1,17 @@
+{
+  "port_id": "structory_towers",
+  "verdict": "APPROVED",
+  "parity_pct": 56,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "MAJOR (loot): Horizon 0342a42 skips 37/49 loot tables from [[jar]] due to shorthand {min,max} rolls/bonus_rolls lacking type:minecraft:uniform plus malformed toadstool.json pools[1].rolls, breaking 121/148 (81.8%) loot containers across 19/23 loot-bearing structure NBTs (strict ARR_USE_JAR / Stardust Labs License keeps mod/data empty).",
+    "MAJOR (potions): All 6/6 working potion loot tables drop bare [Uncraftable Potion] / [Splash Uncraftable Potion] in Horizon 0342a42 (minecraft:set_potion, set_name, set_lore, and set_components(potion_contents) not applied on loot drops).",
+    "Horizon 0342a42 [[jar]] passive layer ignores 6 pack.mcmeta overlays (1-21-5-overlay, 1-21-11-overlay incl. golden_spear & zombie_nautilus).",
+    "tag_exists() ignores [[jar]] data layers, so /locate structure #structory_towers:any_tower fails (direct per-structure /locate works).",
+    "Upstream jar omits book/pillager_{1,2,3} NBTs; 10 optional waystone BEs + 48 structory:waystone markers fall back to vanilla; wizard_tower requires Terralith biomes; data/c/worldgen/structure_icons.json excluded."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (d8a5602b82f4...9da8) and dist/structory_towers.hmod (536 B, 1 entry, 0 assets, 0 data; strict ARR_USE_JAR / Stardust Labs License Option A). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 10/10 logic tests + audit_upstream.py reviewed; wave_verify.py passed 53/53 steps (7.07s, 0 unexpected log errors): 8/8 templates with exact assert_block checks, all 12/49 working loot tables (honestly pinning Uncraftable Potion / Splash Uncraftable Potion on the 6 potion tables), and fix_pillager ran. Honest parity graded 56%. visual: n/a (0 declared blocks)."
+}

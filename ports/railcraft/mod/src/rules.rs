@@ -156,7 +156,8 @@ pub fn strip_ns(id: &str) -> &str {
 
 /// Return the furnace burn time in ticks for a Railcraft fuel item, if any.
 pub fn furnace_burn_time(item_id: &str) -> Option<u32> {
-    match strip_ns(item_id) {
+    let bare = item_id.strip_prefix("minecraft:").unwrap_or(item_id);
+    match strip_ns(bare) {
         "coal_coke" => Some(FUEL_BURN_COAL_COKE),
         "coal_coke_block" => Some(FUEL_BURN_COAL_COKE_BLOCK),
         "creosote_bucket" => Some(FUEL_BURN_CREOSOTE_BUCKET),
@@ -1274,16 +1275,47 @@ pub struct CrusherRecipe {
     pub output: &'static str,
     pub count: u32,
     pub probability: f32,
+    pub bonus_output: Option<(&'static str, u32, f32)>,
 }
 
+/// Verified upstream crusher recipes using only vanilla or declared Railcraft items.
 pub const CRUSHER_RECIPES: &[CrusherRecipe] = &[
-    CrusherRecipe { input: "minecraft:obsidian", output: "railcraft:obsidian_dust", count: 4, probability: 1.0 },
-    CrusherRecipe { input: "minecraft:coal", output: "railcraft:coal_dust", count: 1, probability: 1.0 },
-    CrusherRecipe { input: "minecraft:charcoal", output: "railcraft:charcoal_dust", count: 1, probability: 1.0 },
-    CrusherRecipe { input: "minecraft:blaze_rod", output: "minecraft:blaze_powder", count: 2, probability: 1.0 },
-    CrusherRecipe { input: "minecraft:amethyst_block", output: "minecraft:amethyst_shard", count: 4, probability: 1.0 },
-    CrusherRecipe { input: "minecraft:cobblestone", output: "minecraft:gravel", count: 1, probability: 1.0 },
-    CrusherRecipe { input: "minecraft:gravel", output: "minecraft:sand", count: 1, probability: 1.0 },
+    CrusherRecipe { input: "minecraft:amethyst_block", output: "minecraft:amethyst_shard", count: 4, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "railcraft:blast_furnace_bricks", output: "minecraft:nether_brick", count: 1, probability: 0.75, bonus_output: Some(("minecraft:soul_sand", 1, 0.75)) },
+    CrusherRecipe { input: "minecraft:blaze_rod", output: "minecraft:blaze_powder", count: 2, probability: 1.0, bonus_output: Some(("railcraft:sulfur_dust", 1, 0.5)) },
+    CrusherRecipe { input: "minecraft:bone", output: "minecraft:bone_meal", count: 4, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:brick_slab", output: "minecraft:brick", count: 1, probability: 1.0, bonus_output: Some(("minecraft:brick", 1, 0.75)) },
+    CrusherRecipe { input: "minecraft:brick_stairs", output: "minecraft:brick", count: 4, probability: 1.0, bonus_output: Some(("minecraft:brick", 1, 0.5)) },
+    CrusherRecipe { input: "minecraft:bricks", output: "minecraft:brick", count: 3, probability: 1.0, bonus_output: Some(("minecraft:brick", 1, 0.5)) },
+    CrusherRecipe { input: "minecraft:charcoal", output: "railcraft:charcoal_dust", count: 1, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:clay", output: "minecraft:clay_ball", count: 4, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:coal", output: "railcraft:coal_dust", count: 1, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:coal_block", output: "railcraft:coal_dust", count: 9, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:cobblestone", output: "minecraft:gravel", count: 1, probability: 1.0, bonus_output: Some(("minecraft:flint", 1, 0.1)) },
+    CrusherRecipe { input: "minecraft:cobblestone_slab", output: "minecraft:gravel", count: 1, probability: 0.45, bonus_output: None },
+    CrusherRecipe { input: "minecraft:cobblestone_stairs", output: "minecraft:gravel", count: 1, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "railcraft:coke_oven_bricks", output: "minecraft:brick", count: 3, probability: 1.0, bonus_output: Some(("minecraft:sand", 1, 0.25)) },
+    CrusherRecipe { input: "railcraft:crushed_obsidian", output: "railcraft:obsidian_dust", count: 1, probability: 1.0, bonus_output: Some(("railcraft:obsidian_dust", 1, 0.25)) },
+    CrusherRecipe { input: "minecraft:dark_prismarine", output: "minecraft:prismarine_shard", count: 8, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "railcraft:firestone_ore", output: "railcraft:raw_firestone", count: 1, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:glowstone", output: "minecraft:glowstone_dust", count: 3, probability: 1.0, bonus_output: Some(("minecraft:glowstone_dust", 1, 0.75)) },
+    CrusherRecipe { input: "minecraft:gravel", output: "minecraft:sand", count: 1, probability: 1.0, bonus_output: Some(("minecraft:gold_nugget", 1, 0.001)) },
+    CrusherRecipe { input: "minecraft:ice", output: "minecraft:snow_block", count: 1, probability: 0.85, bonus_output: Some(("minecraft:snowball", 1, 0.25)) },
+    CrusherRecipe { input: "minecraft:mossy_cobblestone", output: "minecraft:gravel", count: 1, probability: 1.0, bonus_output: Some(("minecraft:vine", 1, 0.8)) },
+    CrusherRecipe { input: "minecraft:nether_brick_fence", output: "minecraft:nether_brick", count: 1, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:nether_brick_stairs", output: "minecraft:nether_brick", count: 1, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:nether_wart_block", output: "minecraft:nether_wart", count: 9, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:obsidian", output: "railcraft:crushed_obsidian", count: 1, probability: 1.0, bonus_output: Some(("railcraft:obsidian_dust", 1, 0.25)) },
+    CrusherRecipe { input: "railcraft:personal_world_spike", output: "railcraft:crushed_obsidian", count: 1, probability: 1.0, bonus_output: Some(("minecraft:gold_nugget", 16, 1.0)) },
+    CrusherRecipe { input: "minecraft:prismarine", output: "minecraft:prismarine_shard", count: 4, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:prismarine_bricks", output: "minecraft:prismarine_shard", count: 9, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:quartz_block", output: "minecraft:quartz", count: 4, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:raw_gold_block", output: "minecraft:raw_gold", count: 9, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:raw_iron_block", output: "minecraft:raw_iron", count: 9, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:redstone_lamp", output: "minecraft:glowstone_dust", count: 3, probability: 1.0, bonus_output: Some(("minecraft:redstone", 3, 1.0)) },
+    CrusherRecipe { input: "minecraft:sandstone_slab", output: "minecraft:sand", count: 1, probability: 0.45, bonus_output: None },
+    CrusherRecipe { input: "minecraft:stone_brick_stairs", output: "minecraft:cobblestone", count: 1, probability: 1.0, bonus_output: None },
+    CrusherRecipe { input: "minecraft:stone_slab", output: "minecraft:cobblestone", count: 1, probability: 0.45, bonus_output: None },
 ];
 
 pub fn lookup_crusher_recipe(input: &str) -> Option<CrusherRecipe> {

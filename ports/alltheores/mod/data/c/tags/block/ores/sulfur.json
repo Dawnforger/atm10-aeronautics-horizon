@@ -1,24 +1,9 @@
 {
   "values": [
-    {
-      "id": "alltheores:deepslate_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:sulfur_ore",
-      "required": false
-    }
+    "alltheores:deepslate_sulfur_ore",
+    "alltheores:end_sulfur_ore",
+    "alltheores:nether_sulfur_ore",
+    "alltheores:other_sulfur_ore",
+    "alltheores:sulfur_ore"
   ]
 }

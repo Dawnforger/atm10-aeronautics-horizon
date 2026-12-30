@@ -3,16 +3,19 @@
   "pkg_id": "megacells",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "13 logic tests passed, 5 FakeHost SDK tests passed, cargo-horizon-mod build + check passed (libmegacells.so, 216,782 bytes, Nightly portable)",
+  "status": "approved",
+  "parity_pct": 68,
+  "declared_blocks": 15,
+  "declared_items": 95,
+  "tests_summary": "18 logic + 8 FakeHost SDK + texture_audit 100% ok=True (15/15 blk, 110/110 itm) + wave_verify 41/41 (7.48s, 0 log_errors) + visual PASS 15/15; cargo-horizon-mod build + check passed (225,492 bytes, Nightly portable)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/megacells.hmod",
+  "hmod_sha256": "2e935daa94c9005749719eca02df35d4431bb7f38231753c17b0b203d2452204",
   "gaps": [
     "No AE2 grid/cable network API on standalone Horizon: ME drives, cables, crafting CPU multiblock auto-forming, Cell Dock cable mounting, and Decompression Module pattern exposure cannot connect to an AE2 network yet.",
-    "182 of 209 upstream recipes depend on absent mods or custom recipe serializers (ae2:inscriber, ae2:transform, ae2:storage_cell_disassembly, ae2:crafting_unit_transform, ars_nouveau:enchanting_apparatus, industrialforegoing:dissolution_chamber) and are skipped in tools/build_content.py; 27 pure minecraft/megacells/c crafting recipes are included and normalized to 26.4.1 format.",
-    "AE2 dynamic baked models (crafting/*_formed.json, ItemColor cell LED tints, cable multipart part models) are not supported without AE2; blocks use static unformed models and items use clean megacells:item/* layer0 textures (no missing-texture overlays).",
-    "Optional addon integrations (AppMek chemical storage & spent nuclear waste runtime, AppBot mana cells, ArsEng source cells, AppliedE MEGA Transmutation Interface EMC, AppSoul soul cells, Experience Obelisk experience cells) are registered as items/blocks with extracted assets but lack live foreign-mod storage backends.",
-    "No custom screen GUI yet for Portable Cell Workbench, Cell Dock, MEGA Interface, or MEGA Pattern Provider; Interface and Pattern Provider expose real 18-slot ModContainer hopper/pipe inventories, Pattern Provider cycles push direction on right-click, and cells provide real NBT-persisted storage via right-click/offhand and /megacells commands."
+    "81 of 209 upstream recipes use custom mod recipe serializers (ae2:storage_cell_disassembly: 65, ae2:crafting_unit_transform: 7, ae2:inscriber: 4, ae2:transform: 3, ars_nouveau:enchanting_apparatus: 1, industrialforegoing:dissolution_chamber: 1) and are skipped; 27 pure minecraft/megacells/c crafting recipes load unconditionally and 101 cross-mod crafting recipes are normalized to 26.4.1 schema in mod/src/optional_data.rs and gated via Hooks::data_pack_files on host.mods().",
+    "AE2 dynamic baked models (crafting/*_formed.json, ItemColor cell LED tints, cable multipart part models) are not supported without AE2; blocks use static unformed models and items use clean megacells:item/* and megacells:part/* textures registered in assets/minecraft/atlases/blocks.json.",
+    "Optional addon integrations (AppMek chemical storage & spent nuclear waste runtime, AppBot mana cells, ArsEng source cells, AppliedE MEGA Transmutation Interface EMC, AppSoul soul cells, Experience Obelisk experience cells) are registered as items/blocks with extracted assets and honest info interactions, but lack live foreign-mod storage backends.",
+    "No custom screen GUI yet for Portable Cell Workbench, Cell Dock, MEGA Interface, or MEGA Pattern Provider; Interface and Pattern Provider expose real 18-slot ModContainer hopper/pipe inventories, Pattern Provider cycles push direction on right-click (in-memory per session), and item/fluid/bulk cells provide real NBT-persisted storage via right-click/offhand and /megacells commands."
   ]
 }

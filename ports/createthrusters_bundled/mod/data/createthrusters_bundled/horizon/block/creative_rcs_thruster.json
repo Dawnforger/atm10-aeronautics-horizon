@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:dispenser",
+  "template": "minecraft:iron_block",
   "item": true,
   "properties": {
     "hardness": 50.0,

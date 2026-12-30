@@ -1,0 +1,21 @@
+{
+  "port_id": "draconicevolution",
+  "verdict": "APPROVED",
+  "parity_pct": 42,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom GUIs/menus for machines, cores, reactor, chest, flow gates, dislocator, and modular item grid are not implemented (status/control via right-click chat and commands).",
+    "In-world multiblock scanning and formation (Energy Core sphere, Reactor stabilizer/injector ring, Fusion injector item consumption/output, Portal frame activation) are not yet wired to chunk blocks.",
+    "Custom GLSL shaders (50), animated 3D item/tile renderers (82 classes), and custom particle classes (34) are not ported; 46 upstream codechickenlib:class item models and 18 dummy BER blockstates are replaced with clean-room JSON models/overrides over [[jar]] textures.",
+    "Chaos Island / End Comet worldgen (Mixin-based EndIslandDensityFunctionMixin / TheEndBiomeSourceMixin) and full multi-phase DraconicGuardianEntity AI are not ported.",
+    "Live modular armor/tool effects (creative/elytra flight, shield interception, AOE mining, tree harvest, projectile modifiers, magnet, auto-feed) and Curios slots (no Curios API in Horizon 0342a42) are not ported.",
+    "Upstream shaped/shapeless/smelting recipes (140), worldgen JSONs (10), damage types (14), and Reaper enchantment (1) are not copied from the ARR source jar (51 clean-room block loot tables and 2 pickaxe/diamond block tags are generated; chaos_crystal shards drop via loot_drops hook).",
+    "ComputerCraft peripheral integration is not ported (optional dependency).",
+    "Persistent world save/load (NBT/attachments) for reactor, energy cores, crystal network, dislocator waypoints, and active fusion jobs is not yet implemented.",
+    "Updated idempotent tests/headless_spec.json (132/132 steps passed live; 18 benign pre-[[jar]] missing-texture log lines confirmed loaded as 1323->1341 GPU atlas layers after [[jar]] mount, visual_block_check 12/12 spotless) awaits verifier wave_verify.py re-run."
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #735 regex narrowing: 133/133 headless steps pass (log_errors=[], 53 pack files, 37891 block states, block sprites 1323->1341 exact +18 layers), covering all 51 declared blocks placed/asserted, de_info/de_core/de_fusion (qualified+unqualified awakened_core)/de_reactor/de_dislocator/de_kaboom/de_respawn_guardian, draconium_block + overworld_draconium_ore (4x draconium_dust) loot assert_inventory. Eliminated ALL baseline furn=1 ldr=46 -> furn=0 ldr=0 (tex=100% ok=True mtex=0 arr=0). visual_block_check.py clean (12/12 real models incl. crafting_core, awakened_crafting_injector, draconic_io_crystal, energy_core, energy_core_stabilizer, reactor_core, reactor_stabilizer, generator, grinder, draconium_block, infused_obsidian, portal; texture_warnings=[], 0 checkerboards/furnaces). 9/9 logic + 7/7 FakeHost SDK tests."
+}

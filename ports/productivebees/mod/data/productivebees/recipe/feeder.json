@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:oak_slab"
+  },
+  "result": {
+    "id": "productivebees:feeder",
+    "count": 3
+  }
+}

@@ -1,6 +1,6 @@
 {
   "mod_id": "sable",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8e0d2ea0f240/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-af29e3d52b07/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,110 +8,245 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set physics paused to be false\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Spawned platform sub-level #1' matched=True seen=['Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "needle='Set physics paused to be false' matched=True seen=['Set physics paused to be false']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Set name of sub-level to test_raft\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No sub-levels found\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "3:command",
       "ok": true,
-      "detail": "needle='Set name of sub-level to test_raft' matched=True seen=['Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'Set name of sub-level to test_raft', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "{\"chat\":[\"Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)\"],\"ok\":true}"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00\"],\"ok\":true}"
+      "detail": "needle='Spawned platform sub-level #' matched=True seen=['Set physics paused to be false', 'No sub-levels found', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
     },
     {
-      "step": "5:assert_message",
+      "step": "5:command",
       "ok": true,
-      "detail": "needle='Sub-level #1 (test_raft)' matched=True seen=['Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "{\"chat\":[\"Set name of sub-level to hl_test_raft\"],\"ok\":true}"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)\"],\"ok\":true}"
+      "detail": "needle='Set name of sub-level to hl_test_raft' matched=True seen=['Set name of sub-level to hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
     },
     {
-      "step": "7:assert_message",
+      "step": "7:command",
       "ok": true,
-      "detail": "needle='linear impulse' matched=True seen=['Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "{\"chat\":[\"Name of sub-level is hl_test_raft\"],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='Name of sub-level is hl_test_raft' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Found 1 sub-levels matching 'hl_test_raft':\\n  #1 (hl_test_raft) @ 0.5, 70.5, 0.5\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle=\"matching 'hl_test_raft'\" matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Sub-level #1 (hl_test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.08 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -4.32 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='(hl_test_raft) [minecraft:overworld] (4 blocks)' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied (0.00, 10.00, 0.00) linear impulse to global of 1 sub-level(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Applied (0.00, 10.00, 0.00) linear impulse' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set translation of 1 sub-level(s) to (0.00, 72.00, 0.00)\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='to (0.00, 72.00, 0.00)' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "17:command",
       "ok": true,
       "detail": "{\"chat\":[\"Added force-loading tickets for 1 sub-level(s)\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "18:assert_message",
       "ok": true,
-      "detail": "needle='Added force-loading tickets' matched=True seen=['Added force-loading tickets for 1 sub-level(s)', 'Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "needle='Added force-loading tickets for 1' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
     },
     {
-      "step": "10:command",
+      "step": "19:command",
       "ok": true,
-      "detail": "{\"chat\":[\"1 force-loading ticket(s) were found for 1 sub-level(s) in minecraft:overworld:\\n  #1 (test_raft) -> chunk [0, 0]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"1 force-loading ticket(s) were found for 1 sub-level(s) in minecraft:overworld:\\n  #1 (hl_test_raft) -> chunk [0, 0]\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_message",
+      "step": "20:assert_message",
       "ok": true,
-      "detail": "needle='force-loading ticket' matched=True seen=['Added force-loading tickets for 1 sub-level(s)', 'Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "needle='force-loading ticket' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
     },
     {
-      "step": "12:command",
+      "step": "21:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Toggled physics paused to be true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Removed force-loading tickets for 1 sub-level(s)\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "22:assert_message",
       "ok": true,
-      "detail": "needle='physics paused to be true' matched=True seen=['Added force-loading tickets for 1 sub-level(s)', 'Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "needle='Removed force-loading tickets for 1' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
     },
     {
-      "step": "14:command",
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set physics paused to be true\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Set physics paused to be true' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set physics paused to be true\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Set physics paused to be true' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set physics paused to be false\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='Set physics paused to be false' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "29:command",
       "ok": true,
       "detail": "{\"chat\":[\"Set substeps_per_tick = 4\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_message",
+      "step": "30:assert_message",
       "ok": true,
-      "detail": "needle='Set substeps_per_tick = 4' matched=True seen=['Added force-loading tickets for 1 sub-level(s)', 'Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "needle='Set substeps_per_tick = 4' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
     },
     {
-      "step": "16:command",
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set substeps_per_tick = 2\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='Set substeps_per_tick = 2' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Spawned joint test sub-levels #2 and #3 with rotary joint #1\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='rotary joint #' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"1 joint(s):\\n  J#1 #2 <-> #3 (Rotary { axis1: Vec3 { x: 0.0, y: 0.0, z: 1.0 }, axis2: Vec3 { x: 0.0, y: 0.0, z: 1.0 } })\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='joint(s):' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
+    },
+    {
+      "step": "37:command",
       "ok": true,
       "detail": "{\"chat\":[\"Shattered sub-level into 4 new sub-levels\"],\"ok\":true}"
     },
     {
-      "step": "17:assert_message",
+      "step": "38:assert_message",
       "ok": true,
-      "detail": "needle='Shattered sub-level into 4' matched=True seen=['Added force-loading tickets for 1 sub-level(s)', 'Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "needle='Shattered sub-level into 4 new sub-levels' matched=True seen=['Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found', 'Set physics paused to be false']"
     },
     {
-      "step": "18:command",
+      "step": "39:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Removed 4 sub-levels\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Removed 6 sub-levels\"],\"ok\":true}"
     },
     {
-      "step": "19:assert_message",
+      "step": "40:assert_message",
       "ok": true,
-      "detail": "needle='Removed 4 sub-levels' matched=True seen=['Added force-loading tickets for 1 sub-level(s)', 'Applied (0.50, 10.00, 0.50) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.75 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -2.18 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', 'Set name of sub-level to test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+      "detail": "needle='Removed ' matched=True seen=[\"Found 1 sub-levels matching 'hl_test_raft':\\n  #1 (hl_test_raft) @ 0.5, 70.5, 0.5\", 'Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)', 'No sub-levels found']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No active joints\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='No active joints' matched=True seen=['Sub-level #1 (hl_test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.08 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -4.32 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', \"Found 1 sub-levels matching 'hl_test_raft':\\n  #1 (hl_test_raft) @ 0.5, 70.5, 0.5\", 'Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft', 'Spawned platform sub-level #1 (4 blocks of minecraft:oak_planks)']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Pruned 0 empty sub-level holding entries\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='Pruned 0 empty' matched=True seen=['Applied (0.00, 10.00, 0.00) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (hl_test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.08 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -4.32 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', \"Found 1 sub-levels matching 'hl_test_raft':\\n  #1 (hl_test_raft) @ 0.5, 70.5, 0.5\", 'Name of sub-level is hl_test_raft', 'Set name of sub-level to hl_test_raft']"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No sub-levels found\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_message",
+      "ok": true,
+      "detail": "needle='No sub-levels found' matched=True seen=['Set translation of 1 sub-level(s) to (0.00, 72.00, 0.00)', 'Applied (0.00, 10.00, 0.00) linear impulse to global of 1 sub-level(s)', 'Sub-level #1 (hl_test_raft) [minecraft:overworld] (4 blocks)\\n  Position: 0.50 70.08 0.50\\n  Orientation: 0.00 0.00 0.00 1.00\\n  Linear Velocity: 0.00 -4.32 0.00\\n  Angular Velocity: 0.00 0.00 0.00\\n  Mass: 2.00 | World Bounds: 2.00 x 1.00 x 2.00', \"Found 1 sub-levels matching 'hl_test_raft':\\n  #1 (hl_test_raft) @ 0.5, 70.5, 0.5\", 'Name of sub-level is hl_test_raft']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/567ac4eaae009fa0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4719 images in 4528 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.45s\nload pack tables: 0.54s\nload items: 0.68s\nHorizon: resources loaded in 0.7s; 38653 block states, 2051 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sable-1143996-6862.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 303.248622ms\nHorizon: network recipes key: mods=bcd8f7 features=118389 packs=af34c5 resources=9035e8 defaults=312be4 recipes=6b7bfb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 361.749115ms\nHorizon: network recipes key: mods=d6c50b features=5ff995 packs=75dad9 resources=b43edb defaults=0a18c0 recipes=443905\nHorizon: the network recipes are built (229 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 4.18
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/97fbb2a9d2ce9d58\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block models incomplete (assets/excessive_utilities/models/block/dark_ineffable_glass.json); using the missing model\nHorizon: missing block model excessive_utilities:block/dark_ineffable_glass: assets/excessive_utilities/models/block/dark_ineffable_glass.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_8: assets/excessive_utilities/models/block/compressed_cobblestone_8.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_7: assets/excessive_utilities/models/block/compressed_cobblestone_7.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_6: assets/excessive_utilities/models/block/compressed_cobblestone_6.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_5: assets/excessive_utilities/models/block/compressed_cobblestone_5.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_4: assets/excessive_utilities/models/block/compressed_cobblestone_4.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_3: assets/excessive_utilities/models/block/compressed_cobblestone_3.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_2: assets/excessive_utilities/models/block/compressed_cobblestone_2.json\nHorizon: missing block model excessive_utilities:block/compressed_cobblestone_1: assets/excessive_utilities/models/block/compressed_cobblestone_1.json\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.44s\nload pack tables: 0.54s\nload items: 0.68s\nHorizon: resources loaded in 0.7s; 40609 block states, 1892 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sable-612780-73100.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 114.222139ms\nHorizon: network recipes key: mods=f9cf2f features=69b2c9 packs=349824 resources=b7f06b defaults=00f217 recipes=e5264e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 153.031144ms\nHorizon: network recipes key: mods=270143 features=9c188b packs=06172e resources=3ef59b defaults=d1c4ce recipes=48e8db\nHorizon: the network recipes are built (125 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.65
 }

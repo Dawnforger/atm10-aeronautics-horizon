@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/lime_fruit_leaves"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/lime_fruit_leaves_age_2"
+      }
     }
-  }
+  ]
 }

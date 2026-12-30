@@ -185,7 +185,8 @@ fn apply_thruster_item(t: &mut rules::ThrusterState, item_id: &str) -> Option<(b
             Some((true, "Installed Smelting Upgrade T1".into()))
         }
         "createthrusters_bundled:processing_upgrade_smelting_t2" => {
-            t.set_propulsion_upgrade_compat_smelt(2)
+            t.set_processing_upgrade(rules::ProcessingUpgradeType::Smelting, 2);
+            Some((true, "Installed Smelting Upgrade T2".into()))
         }
         "createthrusters_bundled:processing_upgrade_smelting_t3" => {
             t.set_processing_upgrade(rules::ProcessingUpgradeType::Smelting, 3);
@@ -271,15 +272,14 @@ fn apply_thruster_item(t: &mut rules::ThrusterState, item_id: &str) -> Option<(b
     }
 }
 
-trait ThrusterCompat {
-    fn set_propulsion_upgrade_compat_smelt(&mut self, tier: u8) -> Option<(bool, String)>;
-}
-
-impl ThrusterCompat for rules::ThrusterState {
-    fn set_propulsion_upgrade_compat_smelt(&mut self, tier: u8) -> Option<(bool, String)> {
-        self.set_processing_upgrade(rules::ProcessingUpgradeType::Smelting, tier);
-        Some((true, format!("Installed Smelting Upgrade T{tier}")))
-    }
+fn is_block_at(host: &mut dyn ServerHost, pos: [i32; 3], target_id: &str) -> bool {
+    let dim = host.dimension().to_string();
+    let Some(level) = host.level(&dim) else {
+        return false;
+    };
+    level
+        .block_state(&*host, pos)
+        .is_some_and(|st| st.block().id(&*host) == target_id)
 }
 
 fn with_be_nbt<R>(
@@ -292,6 +292,20 @@ fn with_be_nbt<R>(
     let be = host.block_entity(level, pos)?;
     let mut nbt = be.data(&*host)?;
     let res = f(&mut nbt);
+    let _ = be.replace_data(host, nbt);
+    Some(res)
+}
+
+fn with_be_nbt_if_some<R>(
+    host: &mut dyn ServerHost,
+    pos: [i32; 3],
+    f: impl FnOnce(&mut Compound) -> Option<R>,
+) -> Option<R> {
+    let dim = host.dimension().to_string();
+    let level = host.level(&dim)?;
+    let be = host.block_entity(level, pos)?;
+    let mut nbt = be.data(&*host)?;
+    let res = f(&mut nbt)?;
     let _ = be.replace_data(host, nbt);
     Some(res)
 }
@@ -336,12 +350,12 @@ impl BlockPart for ThrusterPart {
         let pos = event.click.pos;
         let player = event.click.player;
         let item = game::item_id(&*host, event.click.stack?);
-        let res = with_be_nbt(host, pos, |nbt| {
+        let res = with_be_nbt_if_some(host, pos, |nbt| {
             let mut t = game::load_thruster(nbt);
             let out = apply_thruster_item(&mut t, &item)?;
             game::save_thruster(nbt, &t);
             Some(out)
-        })??;
+        })?;
         game::tell(host, player, res.1);
         Some(InteractionResult::Success)
     }
@@ -931,16 +945,23 @@ impl ItemPart for NetworkLinkerPart {
                             rules::GYROSCOPE_LINK_RANGE
                         ),
                     );
+                } else if !is_block_at(host, clicked, "createthrusters_bundled:gyroscope_link") {
+                    game::tell(
+                        host,
+                        player,
+                        "Target is not a Gyroscope Link block.",
+                    );
                 } else {
-                    let ok = with_be_nbt(host, clicked, |nbt| {
+                    let ok = with_be_nbt_if_some(host, clicked, |nbt| {
                         let mut g = game::load_gyro(clicked, nbt);
-                        let linked = g.try_link(origin);
-                        if linked {
+                        if g.try_link(origin) {
                             game::save_gyro(nbt, &g);
+                            Some(())
+                        } else {
+                            None
                         }
-                        linked
                     })
-                    .unwrap_or(false);
+                    .is_some();
                     if ok {
                         game::tell(
                             host,
@@ -1277,6 +1298,12 @@ mod tests {
 
         let (_, _) = apply_thruster_item(&mut t, "createthrusters_bundled:oxidized_creative_blaze_cake").unwrap();
         assert!(t.infinite_solid_fuel);
+
+        let (consumed, msg) = apply_thruster_item(&mut t, "createthrusters_bundled:processing_upgrade_smelting_t2").unwrap();
+        assert!(consumed);
+        assert!(msg.contains("Smelting Upgrade T2"));
+        assert_eq!(t.processing_type, rules::ProcessingUpgradeType::Smelting);
+        assert_eq!(t.processing_tier, 2);
 
         assert!(apply_thruster_item(&mut t, "minecraft:stick").is_none());
     }

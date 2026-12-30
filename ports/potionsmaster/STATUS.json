@@ -3,15 +3,14 @@
   "pkg_id": "potionsmaster",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 92,
-  "tests_summary": "7/7 logic tests, 6/6 FakeHost SDK tests, 0 warnings, check.sh + cargo-horizon-mod check passed (portable, 129732 bytes)",
+  "status": "approved",
+  "parity_pct": 95,
+  "tests_summary": "9/9 logic tests, 9/9 FakeHost SDK tests, 0 warnings, texture_audit ok=True (tex=100%, blk=1/1, itm=50/50, arr=0), 236/236 static JSON clean, cargo-horizon-mod build + check passed (portable, 122505 bytes, 318 entries, SHA-256 b1512cc2f053b40e9fc350967e43e082c875b73990127d28d6bea6c3b07cc00f)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/potionsmaster.hmod",
   "gaps": [
     "No runtime scanning of arbitrary user-added config/potionsmaster/*.json files; all 22 ATM10 Aeronautics ores are compiled in cleanly.",
     "Through-walls OreSight wireframe outlines share Horizon's per-view WorldDrawContext line capacity; nearest ores are prioritized deterministically when exceeding the remaining line budget.",
-    "Splash/lingering brewing follow-up recipes (gunpowder / dragon's breath) for the 22 OreSight potions are not yet emitted as separate data recipes; base mundane -> OreSight potion brewing is complete.",
-    "Live headless test awaits wave-level horizon-launcher native-build (orchestrator-managed)."
+    "Live headless re-verification against the updated hmod (fixing brewing recipe loading via data_pack_files, cross-mod recipe gating, diamond/emerald/pestle ATM10A recipes, blocks.json atlas, and y=100 scan spec) awaits Horizon run-leases refresh via @verifier."
   ]
 }

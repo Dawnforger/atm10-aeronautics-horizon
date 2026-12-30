@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Macaw's Windows"
+      "contains": "Macaw's Windows (mcwwindows): 310 blocks, 315 items (170 fuel blocks), ARR_USE_JAR"
     },
     {
       "action": "command",
@@ -32,35 +32,182 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 mcwwindows:oak_pane_window[facing=north,part=base,windowstate=closed]"
+      "cmd": "give @p mcwwindows:window_base 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwwindows:window_base",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwwindows:window_half_bar_base 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwwindows:window_half_bar_base",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwwindows:window_centre_bar_base 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwwindows:window_centre_bar_base",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 mcwwindows:oak_window[facing=north,part=base]"
     },
     {
       "action": "assert_block",
-      "pos": [0, 70, 0],
+      "pos": [0, 100, 0],
+      "contains": "mcwwindows:oak_window"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mcwwindows:oak_pane_window[facing=north,part=base,windowstate=closed]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
       "contains": "mcwwindows:oak_pane_window"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 70 0 mcwwindows:oak_blinds[facing=north,part=top,blindsstate=open]"
+      "cmd": "setblock 4 100 0 mcwwindows:oak_four_window[facing=north,windowstate=open_left]"
     },
     {
       "action": "assert_block",
-      "pos": [2, 70, 0],
+      "pos": [4, 100, 0],
+      "contains": "mcwwindows:oak_four_window"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mcwwindows:oak_blinds[facing=north,part=top,blindsstate=open]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
       "contains": "mcwwindows:oak_blinds"
     },
     {
       "action": "command",
-      "cmd": "setblock 4 70 0 mcwwindows:iron_shutter[facing=north,hinge=left,open=false]"
+      "cmd": "setblock 8 100 0 mcwwindows:iron_shutter[facing=north,hinge=left,open=false]"
     },
     {
       "action": "assert_block",
-      "pos": [4, 70, 0],
+      "pos": [8, 100, 0],
       "contains": "mcwwindows:iron_shutter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mcwwindows:white_curtain[facing=north,tied=none]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "contains": "mcwwindows:white_curtain"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 mcwwindows:oak_curtain_rod[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [12, 100, 0],
+      "contains": "mcwwindows:oak_curtain_rod"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 mcwwindows:stone_brick_arrow_slit[facing=north,part=base]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [14, 100, 0],
+      "contains": "mcwwindows:stone_brick_arrow_slit"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 mcwwindows:stone_brick_gothic[facing=north,part=base,open=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [16, 100, 0],
+      "contains": "mcwwindows:stone_brick_gothic"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 mcwwindows:white_mosaic_glass[part=base]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [18, 100, 0],
+      "contains": "mcwwindows:white_mosaic_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 0 mcwwindows:white_mosaic_glass_pane"
+    },
+    {
+      "action": "assert_block",
+      "pos": [20, 100, 0],
+      "contains": "mcwwindows:white_mosaic_glass_pane"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 22 100 0 mcwwindows:one_way_glass[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [22, 100, 0],
+      "contains": "mcwwindows:one_way_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 24 100 0 mcwwindows:oak_plank_parapet[facing=north,part=empty]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [24, 100, 0],
+      "contains": "mcwwindows:oak_plank_parapet"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwwindows:oak_blinds",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwwindows:iron_shutter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 18 100 0 minecraft:diamond_pickaxe[minecraft:enchantments={\"minecraft:silk_touch\":1}]"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwwindows:white_mosaic_glass",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mcwwindows",
     "panicked at.*mcwwindows",
-    "rejected.*mcwwindows"
+    "rejected.*mcwwindows",
+    "mcwwindows.*recipes: invalid ingredient",
+    "mod mcwwindows: invalid data file",
+    "using the missing texture for mcwwindows:"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "port_id": "dummmmmmy",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom 3D entity model/wobble animation and armor/cape/elytra/shield render layers use minecraft:husk template (no custom entity renderer geometry wired)",
+    "Floating 3D DamageNumberParticle and HayParticle replaced with vanilla crit/damage_indicator/block particle bursts, entity nameplate, and action-bar readouts",
+    "EntityInteractEvent lacks hit world Y position, so empty-hand unequip defaults to height band 1.2 (chest fallback order) instead of exact raycast height",
+    "EnchantmentMixin (Smite/Bane/Impaling vulnerability) and LivingEntityMixin inverted heal/harm on Undead dummies require mixin/API hooks not present in Horizon 0342a42 (freeze 5x on NetherMob dummies IS implemented via living_incoming_damage; durability suppression IS implemented via item_durability_cancel)",
+    "Scarecrow flee AI (AvoidEntityGoal) and decoy monster-attraction AI (NearestAttackableTargetGoal) require mob-goal injection hooks (natural spawn blocking via mob_spawn_position_check is implemented)",
+    "Optional foreign entries in upstream item/damage-type tags (attributeslib, moremobheads, piglinproliferation) are omitted from data tags (no required:false on foreign namespaces); head classification by item id in Rust still covers them"
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 1 item dummmmmmy:target_dummy, 1 entity). Verified dist/dummmmmmy.hmod (54,795 B, 29 entries, SHA-256 8e3f068a..., texture_audit 100% ok=True, STATIC_OK #382). Live wave_verify.py passed 25/25 steps in 6.08s with 0 dummmmmmy errors (the 100 log_errors in the shared batch were all from apothic_attributes). Config/spawn/hp/reset/clear/HP-bounds assertions all passed. Visual check n/a (0 declared blocks)."
+}

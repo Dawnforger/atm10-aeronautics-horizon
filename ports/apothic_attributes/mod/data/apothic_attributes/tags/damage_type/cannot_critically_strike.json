@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
-    "apothic_attributes:current_hp_damage",
+    {
+      "id": "apothic_attributes:current_hp_damage",
+      "required": false
+    },
     "#minecraft:bypasses_invulnerability"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "port_id": "cleanswing",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "living_owner, entity_spectator, and entity_permanently_invulnerable are server-only on Horizon 0342a42 (client_attack_target conservatively skips tamed entities; authoritative server left_click_block checks all three).",
+    "left_click_block fires inside as_guest where player_attack returns Busy; attack + swing deferred to level_tick_post in same tick with alive/spectator/target re-checks and 16-block teleport guard.",
+    "Sweep check uses #minecraft:swords (with vanilla sword ID fallback incl. copper_sword) instead of NeoForge ItemAbilities.SWORD_SWEEP.",
+    "Survival players skip permanently invulnerable entities (creative can hit them).",
+    "Automated live left-click combat swing against entities inside grass is not scriptable via horizon-ctl."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (73b9ceb4e16d...61d2) and dist/cleanswing.hmod (18,296 B, 7 entries, 0 assets, 0 data; strict ARR_USE_JAR). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 14/14 logic tests and 7/7 FakeHost tests reviewed; wave_verify.py passed 42/42 steps (8.95s, 0 log errors), verifying #cleanswing:ignore_block tag live (torch ignored; short_grass, tall_grass, cobweb, fern, wall_torch not ignored). visual: n/a (0 declared blocks)."
+}

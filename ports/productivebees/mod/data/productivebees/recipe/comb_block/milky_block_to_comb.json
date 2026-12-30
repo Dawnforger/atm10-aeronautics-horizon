@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "productivebees:comb_milky"
+  ],
+  "result": {
+    "id": "productivebees:honeycomb_milky",
+    "count": 4
+  }
+}

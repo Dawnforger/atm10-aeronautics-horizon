@@ -3,13 +3,12 @@
   "pkg_id": "illagerwarship",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
+  "status": "ready_for_verify",
   "parity_pct": 98,
-  "tests_summary": "logic: 5/5 passed; FakeHost: 3/3 passed; cargo-horizon-mod build+check: OK (portable); content-layer live headless probe: template placed, all 5 block checks passed (chain->iron_chain, spawner, decorated_pot, chest w/ loot, lectern w/ book), crew spawned, real worldgen locate found warship at [-1360, ~, 48] on seed 42; native command awaits wave native-build",
+  "tests_summary": "logic: 8/8 passed; FakeHost: 4/4 passed; texture_audit: 100% ok=true (0 declared blocks/items, 0 leaks); wave_verify.py 45/45 passed (6.05s, 0 log errors, all blocks/BE NBT/crew/info verified live)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/illagerwarship.hmod",
   "gaps": [
-    "Horizon 0342a42 datafixer drops legacy 1.20.1 list-format `sherds` on the 8 decorated pots in `warshipfix.nbt` (`data get block 11 83 29 sherds` returned none); Horizon expects 26.x compound `{back:{id:...},left:{id:...},right:{id:...},front:{id:...}}` (crates/horizon-client-core/src/block_entity_nbt.rs:844). Pots still place cleanly with blank sides.",
-    "Native command `/illagerwarship info` and `server_tick` WorkQueue are verified via FakeHost unit tests; full live native execution awaits the orchestrator's wave-level `horizon-launcher native-build` (stock `--dev-mod` loads content mods only)."
+    "Horizon 0342a42's `place template` drops all `minecraft:decorated_pot` block entity fields (`sherds`, `item`, `components`) for the 8 decorated pots in `warshipfix.nbt` (and `illager-warship.nbt`), regardless of whether `sherds` is 1.20.1 list format or 26.x compound format `{back:{id:...},left:{id:...},right:{id:...},front:{id:...}}` and even at DataVersion 5000 (confirmed against `chest_dv5000`, which retains `Items`). By contrast, `setblock` preserves compound `sherds`. Upstream NBT is kept verbatim so future Horizon fixes work cleanly; all 8 pots currently place with blank sides."
   ]
 }

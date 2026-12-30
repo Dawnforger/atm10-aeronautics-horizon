@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:purple_terracotta",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:purple_terracotta_upper_steep_roof"
+  }
+}

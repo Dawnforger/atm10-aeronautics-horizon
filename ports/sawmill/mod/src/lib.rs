@@ -45,12 +45,16 @@ impl Default for State {
     }
 }
 
-/// Build the `sawmill:sawmill` block declaration with exact VoxelShapes matching `SawmillBlock`.
+/// Build the `sawmill:sawmill` block declaration with exact properties and VoxelShapes
+/// matching upstream `SawmillBlock` bytecode (`destroyTime=2.5`, `explosionResistance=2.5`,
+/// `MapColor.WOOD=13`, `NoteBlockInstrument.BASS`, `SoundType.WOOD`, `noOcclusion`).
 pub fn sawmill_block_decl() -> Block {
     let mut b = Block::new(rules::SAWMILL_BLOCK, "minecraft:stonecutter");
     b.properties = BlockProperties {
-        hardness: Some(2.0),
-        explosion_resistance: Some(3.0),
+        hardness: Some(2.5),
+        explosion_resistance: Some(2.5),
+        map_color: Some(13), // MapColor.WOOD
+        instrument: Some(NoteInstrument::Bass),
         sounds: Some("minecraft:oak_planks".to_string()),
         occludes: Some(false),
         ..BlockProperties::default()
@@ -79,9 +83,13 @@ pub fn sawmill_block_decl() -> Block {
     b
 }
 
-/// Build the `sawmill:carpenter` villager profession declaration.
+/// Build the `sawmill:carpenter` villager profession declaration with levels 1–5 trade sets.
 pub fn carpenter_profession_decl() -> ProfessionDefinition {
     let poi = PoiKey(Identifier::parse(rules::CARPENTER_POI).expect("valid poi id"));
+    let trades = rules::CARPENTER_TRADE_SETS
+        .iter()
+        .map(|(lvl, id)| (*lvl, TradeSetKey(Identifier::parse(id).expect("valid trade set id"))))
+        .collect();
     ProfessionDefinition {
         key: ProfessionKey(
             Identifier::parse(rules::CARPENTER_PROFESSION).expect("valid profession id"),
@@ -97,7 +105,7 @@ pub fn carpenter_profession_decl() -> ProfessionDefinition {
         secondary_blocks: Vec::new(),
         // Omitted on server so headless/server-only runs without the client-only jar never fail UnknownSound.
         work_sound: None,
-        trades: Vec::new(),
+        trades,
     }
 }
 
@@ -218,8 +226,12 @@ fn render_menu_items(
         );
         items[SawmillMenuState::RESULTS_START + i] =
             game::icon(host, &recipe.output, recipe.output_count as u32, &label);
-        menu.recipes_shown
-            .push((recipe.output.clone(), recipe.input_count, recipe.output_count));
+        menu.recipes_shown.push((
+            recipe.output.clone(),
+            recipe.input_count,
+            recipe.output_count,
+            recipe.max_stack,
+        ));
     }
 
     items
@@ -278,14 +290,14 @@ fn execute_craft(
     let total_in = batches * in_per_batch;
     let total_out = batches * out_per_batch;
 
-    if !game::take_player_item(host, player_uuid, input_id, total_in as u32) {
-        return Err(format!("Could not consume {}x {}", total_in, input_id));
-    }
-    let leftover = game::give_player_item(host, player_uuid, output_id, total_out as u32);
-    if leftover > 0 {
-        let _ = game::give_player_item(host, player_uuid, input_id, total_in as u32);
-        return Err("Not enough inventory space".to_string());
-    }
+    game::swap_player_item(
+        host,
+        player_uuid,
+        input_id,
+        total_in as u32,
+        output_id,
+        total_out as u32,
+    )?;
     game::play_sound(host, pos, rules::SOUND_TAKE_RESULT, 1.0, 1.0);
     game::play_sound(host, pos, "minecraft:ui.stonecutter.take_result", 0.6, 1.0);
     Ok((total_in, total_out))
@@ -415,10 +427,17 @@ pub fn run_command(
                 rules::CARPENTER_TRADES.len()
             )];
             for t in rules::base_carpenter_trades() {
-                lines.push(format!(
-                    "L{}: {}x {} -> {}x {}",
-                    t.level, t.price_count, t.price_item, t.offer_count, t.offer_item
-                ));
+                if t.kind == "log_stripping" {
+                    lines.push(format!(
+                        "L{}: {} -> {}x {}",
+                        t.level, t.price_item, t.offer_count, t.offer_item
+                    ));
+                } else {
+                    lines.push(format!(
+                        "L{}: {}x {} -> {}x {}",
+                        t.level, t.price_count, t.price_item, t.offer_count, t.offer_item
+                    ));
+                }
             }
             Some(Some(lines.join(" | ")))
         }
@@ -606,12 +625,12 @@ impl Hooks for Sawmill {
             menu.allow_non_variants = !menu.allow_non_variants;
             menu.page = 0;
             needs_refresh = true;
-        } else if let Some((out_id, in_count, out_count)) =
+        } else if let Some((out_id, in_count, out_count, max_stack)) =
             menu.recipe_at_slot(slot_usize).cloned()
         {
             if let Some(input_id) = menu.selected_input.clone() {
                 let batches = if menu.craft_max || event.button == 1 || event.mode == 1 {
-                    64 / out_count.max(1)
+                    max_stack / out_count.max(1)
                 } else {
                     1
                 }
@@ -644,7 +663,8 @@ impl Hooks for Sawmill {
             if let Some(menu_ref) = host.menu(event.uuid, event.window) {
                 if let Some(Some(stack)) = menu_ref.slot(&*host, slot_usize) {
                     let clicked_id = stack.item().id(&*host);
-                    if !rules::recipes_for_input(&self.s.catalog, &clicked_id).is_empty() {
+                    let eff_catalog = rules::build_catalog(&menu.effective_config(&self.s.config));
+                    if !rules::recipes_for_input(&eff_catalog, &clicked_id).is_empty() {
                         menu.selected_input = Some(clicked_id);
                         menu.page = 0;
                         needs_refresh = true;
@@ -681,34 +701,68 @@ mod tests {
         let b = sawmill_block_decl();
         assert_eq!(b.id, "sawmill:sawmill");
         assert_eq!(b.template, "minecraft:stonecutter");
+        assert_eq!(b.properties.hardness, Some(2.5));
+        assert_eq!(b.properties.explosion_resistance, Some(2.5));
+        assert_eq!(b.properties.map_color, Some(13));
+        assert_eq!(b.properties.instrument, Some(NoteInstrument::Bass));
         assert_eq!(b.properties.sounds.as_deref(), Some("minecraft:oak_planks"));
         assert_eq!(b.properties.occludes, Some(false));
         assert!(b.state_properties.contains_key("bottom"));
         assert_eq!(b.default_state.get("bottom").map(String::as_str), Some("true"));
+        assert_eq!(b.default_state.get("facing").map(String::as_str), Some("north"));
         assert_eq!(b.shapes.as_ref().unwrap().values.len(), 8);
         assert_eq!(b.collision_shapes.as_ref().unwrap().values.len(), 8);
     }
 
     #[test]
-    fn profession_declaration_uses_sawmill_poi() {
+    fn profession_declaration_uses_sawmill_poi_and_trade_sets() {
         let p = carpenter_profession_decl();
         assert_eq!(p.key.0.to_string(), "sawmill:carpenter");
         assert_eq!(p.workstations.len(), 1);
         assert_eq!(p.workstations[0].block.to_string(), "sawmill:sawmill");
         assert_eq!(p.acquirable_poi[0].0.to_string(), "sawmill:carpenter");
         assert!(p.work_sound.is_none());
+        assert_eq!(p.trades.len(), 5);
+        for lvl in 1..=5u8 {
+            assert_eq!(p.trades[(lvl - 1) as usize].0, lvl);
+            assert_eq!(
+                p.trades[(lvl - 1) as usize].1.0.to_string(),
+                format!("sawmill:carpenter/level_{lvl}")
+            );
+        }
     }
 
     #[test]
-    fn commands_use_valid_typed_arguments() {
+    fn commands_use_valid_typed_arguments_and_no_shadowing() {
         for usage in COMMANDS {
             assert!(
-                !usage.contains("<count:int>") && !usage.contains("<item:word>"),
+                !usage.contains("<count:int>")
+                    && !usage.contains("<item:word>")
+                    && !usage.contains(":greedy>"),
                 "invalid arg syntax in {usage}"
             );
         }
         assert!(COMMANDS.iter().any(|c| c.contains("<item:id>")));
         assert!(COMMANDS.iter().any(|c| c.contains("<count:integer>")));
+        // Ensure no bare literal-only command shadows a same-prefix parameterized command
+        let mut bare_prefixes = std::collections::BTreeSet::new();
+        for usage in COMMANDS {
+            if !usage.contains('<') {
+                bare_prefixes.insert(usage.split_whitespace().collect::<Vec<_>>());
+            }
+        }
+        for usage in COMMANDS {
+            if usage.contains('<') {
+                let lits: Vec<&str> = usage
+                    .split_whitespace()
+                    .take_while(|tok| !tok.starts_with('<'))
+                    .collect();
+                assert!(
+                    !bare_prefixes.contains(&lits),
+                    "literal-only command shadows parameterized command: {usage}"
+                );
+            }
+        }
     }
 
     #[test]
@@ -759,6 +813,22 @@ mod tests {
             assert!(recipes.contains("minecraft:oak_planks"));
             assert!(recipes.contains("minecraft:oak_stairs"));
 
+            let no_recipes = run_command(
+                &mod_inst.s,
+                &mut host,
+                &src,
+                &invoke(
+                    &["sawmill", "recipes"],
+                    vec![CommandArgument::new(
+                        "item".to_string(),
+                        CommandArgumentValue::Id(Identifier::parse("minecraft:stone").unwrap()),
+                    )],
+                ),
+            )
+            .flatten()
+            .expect("empty recipes output");
+            assert!(no_recipes.contains("No woodcutting recipes"));
+
             let cut_preview = run_command(
                 &mod_inst.s,
                 &mut host,
@@ -789,18 +859,79 @@ mod tests {
             .expect("cut preview");
             assert!(cut_preview.contains("3x minecraft:oak_log -> 12x minecraft:oak_planks"));
 
+            let cut_string_arg = run_command(
+                &mod_inst.s,
+                &mut host,
+                &src,
+                &invoke(
+                    &["sawmill", "cut"],
+                    vec![
+                        CommandArgument::new(
+                            "item".to_string(),
+                            CommandArgumentValue::String("minecraft:oak_log".to_string()),
+                        ),
+                        CommandArgument::new(
+                            "output".to_string(),
+                            CommandArgumentValue::String("minecraft:oak_slab".to_string()),
+                        ),
+                    ],
+                ),
+            )
+            .flatten()
+            .expect("cut string arg preview");
+            assert!(cut_string_arg.contains("1x minecraft:oak_log -> 8x minecraft:oak_slab"));
+
+            let cut_bad = run_command(
+                &mod_inst.s,
+                &mut host,
+                &src,
+                &invoke(
+                    &["sawmill", "cut"],
+                    vec![
+                        CommandArgument::new(
+                            "item".to_string(),
+                            CommandArgumentValue::Id(
+                                Identifier::parse("minecraft:oak_log").unwrap(),
+                            ),
+                        ),
+                        CommandArgument::new(
+                            "output".to_string(),
+                            CommandArgumentValue::Id(
+                                Identifier::parse("minecraft:stone").unwrap(),
+                            ),
+                        ),
+                    ],
+                ),
+            )
+            .flatten()
+            .expect("cut error");
+            assert!(cut_bad.contains("No sawmill recipe"));
+
+            let open_console = run_command(&mod_inst.s, &mut host, &src, &invoke(&["sawmill", "open"], vec![]))
+                .flatten()
+                .expect("open console");
+            assert!(open_console.contains("Must be run by a player"));
+
+            let help = run_command(&mod_inst.s, &mut host, &src, &invoke(&["sawmill", "help"], vec![]))
+                .flatten()
+                .expect("help");
+            assert!(help.contains("Commands: /sawmill"));
+
             let trades = run_command(&mod_inst.s, &mut host, &src, &invoke(&["sawmill", "trades"], vec![]))
                 .flatten()
                 .expect("trades output");
+            assert!(trades.contains("minecraft:emerald"));
+            assert!(!trades.contains("emerald_block"));
             assert!(trades.contains("minecraft:armor_stand"));
             assert!(trades.contains("minecraft:piston"));
+            assert!(trades.contains("L3: 1x minecraft:emerald + 4x log (biome) -> 4x stripped_log (biome)"));
 
             assert!(run_command(&mod_inst.s, &mut host, &src, &invoke(&["say"], vec![])).is_none());
         });
     }
 
     #[test]
-    fn menu_lifecycle_tracks_and_clears_open_windows() {
+    fn menu_lifecycle_ignores_bad_clicks_and_clears_open_windows() {
         let state = Sawmill::default();
         let uuid = 42u128;
         let menu = SawmillMenuState::new(7, Some("minecraft:oak_log".to_string()), &state.s.config);
@@ -808,8 +939,65 @@ mod tests {
         assert!(game::lock(&state.s.open_menus).contains_key(&uuid));
 
         let mut host = FakeHost::new();
+        // Negative slot and mismatched window IDs return early without touching host registries.
+        let mut neg = MenuClickedEvent {
+            uuid,
+            window: 7,
+            slot: -1,
+            button: 0,
+            mode: 0,
+        };
+        state.menu_clicked(&mut host, &mut neg);
+        let mut wrong_win = MenuClickedEvent {
+            uuid,
+            window: 99,
+            slot: SawmillMenuState::SLOT_CRAFT_MODE as i32,
+            button: 0,
+            mode: 0,
+        };
+        state.menu_clicked(&mut host, &mut wrong_win);
+        let mut wrong_player = MenuClickedEvent {
+            uuid: 999,
+            window: 7,
+            slot: SawmillMenuState::SLOT_TOGGLE_PLANKS_ONE as i32,
+            button: 0,
+            mode: 0,
+        };
+        state.menu_clicked(&mut host, &mut wrong_player);
+        assert!(!game::lock(&state.s.open_menus).get(&uuid).unwrap().0.craft_max);
+        assert!(
+            game::lock(&state.s.open_menus)
+                .get(&uuid)
+                .unwrap()
+                .0
+                .planks_only_one
+        );
+
+        // Mismatched window on close must not drop the live window.
+        let mut wrong_close = MenuClosedEvent { uuid, window: 99 };
+        state.menu_closed(&mut host, &mut wrong_close);
+        assert!(game::lock(&state.s.open_menus).contains_key(&uuid));
+
         let mut closed = MenuClosedEvent { uuid, window: 7 };
         state.menu_closed(&mut host, &mut closed);
         assert!(!game::lock(&state.s.open_menus).contains_key(&uuid));
+    }
+
+    #[test]
+    fn hooks_register_commands_and_block_decl_count_is_one() {
+        let mod_inst = Sawmill::default();
+        let decls = [sawmill_block_decl()];
+        assert_eq!(decls.len(), 1);
+        assert_eq!(decls[0].id, "sawmill:sawmill");
+
+        let mut host = FakeHost::new();
+        let mut commands = Vec::new();
+        mod_inst.register_commands(
+            &mut host,
+            &mut RegisterCommandsEvent {
+                commands: &mut commands,
+            },
+        );
+        assert_eq!(commands.len(), COMMANDS.len());
     }
 }

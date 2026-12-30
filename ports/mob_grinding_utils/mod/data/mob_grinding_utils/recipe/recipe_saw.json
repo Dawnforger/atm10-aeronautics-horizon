@@ -8,7 +8,7 @@
   ],
   "key": {
     "S": "minecraft:iron_sword",
-    "D": "minecraft:diamond",
+    "D": "#c:gems/diamond",
     "V": "mob_grinding_utils:spikes",
     "R": "#c:storage_blocks/redstone",
     "I": "#c:storage_blocks/iron"

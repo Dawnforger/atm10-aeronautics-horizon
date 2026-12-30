@@ -7,12 +7,8 @@
     " a "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/enderium"
-    },
-    "n": {
-      "item": "minecraft:iron_nugget"
-    }
+    "a": "#c:ingots/enderium",
+    "n": "minecraft:iron_nugget"
   },
   "result": {
     "id": "alltheores:enderium_gear",

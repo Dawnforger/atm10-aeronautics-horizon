@@ -178,4 +178,93 @@ mod tests {
         assert!(info.contains("2500t"));
         assert!(info.contains("potionsmaster:gold_sight_potion"));
     }
+
+    #[test]
+    fn recipe_items_match_atm10a_and_partition_cleanly() {
+        let diamond = rules::find_ore("diamond").unwrap();
+        let emerald = rules::find_ore("emerald").unwrap();
+        assert_eq!(diamond.recipe_item, "minecraft:diamond");
+        assert_eq!(emerald.recipe_item, "minecraft:emerald");
+
+        let vanilla = rules::ORES.iter().filter(|s| rules::is_vanilla_ore_recipe(s)).count();
+        let allthemodium = rules::ORES
+            .iter()
+            .filter(|s| rules::item_namespace(s.recipe_item) == Some("allthemodium"))
+            .count();
+        let alltheores = rules::ORES
+            .iter()
+            .filter(|s| rules::item_namespace(s.recipe_item) == Some("alltheores"))
+            .count();
+        assert_eq!(vanilla, 10);
+        assert_eq!(allthemodium, 3);
+        assert_eq!(alltheores, 9);
+        assert_eq!(vanilla + allthemodium + alltheores, rules::ORES.len());
+    }
+
+    #[test]
+    fn brewing_tiers_and_json_schema_match_horizon() {
+        let diamond = rules::find_ore("diamond").unwrap();
+        assert_eq!(
+            rules::resolve_brewing_step(
+                "minecraft:potion",
+                "minecraft:mundane",
+                "potionsmaster:calcinated_diamond_oresight_powder"
+            ),
+            Some(("minecraft:potion", "potionsmaster:diamond_sight_potion".to_string()))
+        );
+        assert_eq!(
+            rules::resolve_brewing_step(
+                "minecraft:potion",
+                "potionsmaster:diamond_sight_potion",
+                "minecraft:gunpowder"
+            ),
+            Some(("minecraft:splash_potion", "potionsmaster:diamond_sight_potion".to_string()))
+        );
+        assert_eq!(
+            rules::resolve_brewing_step(
+                "minecraft:splash_potion",
+                "potionsmaster:diamond_sight_potion",
+                "minecraft:dragon_breath"
+            ),
+            Some(("minecraft:lingering_potion", "potionsmaster:diamond_sight_potion".to_string()))
+        );
+        assert_eq!(
+            rules::resolve_brewing_step(
+                "minecraft:potion",
+                "potionsmaster:diamond_sight_potion",
+                "minecraft:dragon_breath"
+            ),
+            None
+        );
+
+        let key_base = rules::brewing_recipe_key(diamond, rules::BrewTier::Base);
+        let key_splash = rules::brewing_recipe_key(diamond, rules::BrewTier::Splash);
+        let key_ling = rules::brewing_recipe_key(diamond, rules::BrewTier::Lingering);
+        assert!(key_base.starts_with("recipe/minecraft:brewing/"));
+        assert!(key_splash.starts_with("recipe/minecraft:brewing/"));
+        assert!(key_ling.starts_with("recipe/minecraft:brewing/"));
+
+        let base_json = rules::brewing_recipe_json(diamond, rules::BrewTier::Base);
+        assert!(base_json.contains("\"potions\":\"minecraft:mundane\""));
+        assert!(base_json.contains("\"reagent\":{\"item\":\"potionsmaster:calcinated_diamond_oresight_powder\"}"));
+        let splash_json = rules::brewing_recipe_json(diamond, rules::BrewTier::Splash);
+        assert!(splash_json.contains("\"reagent\":{\"item\":\"minecraft:gunpowder\"}"));
+        assert!(splash_json.contains("\"id\":\"minecraft:splash_potion\""));
+        let ling_json = rules::brewing_recipe_json(diamond, rules::BrewTier::Lingering);
+        assert!(ling_json.contains("\"item\":\"minecraft:splash_potion\""));
+        assert!(ling_json.contains("\"reagent\":{\"item\":\"minecraft:dragon_breath\"}"));
+        assert!(ling_json.contains("\"id\":\"minecraft:lingering_potion\""));
+
+        let atm = rules::find_ore("allthemodium").unwrap();
+        let opt_key = rules::optional_powder_recipe_key(atm);
+        assert_eq!(opt_key, "recipe/potionsmaster:allthemodium_oresight_powder");
+        let opt_json = rules::optional_powder_recipe_json(atm);
+        assert!(opt_json.contains("\"allthemodium:raw_allthemodium\""));
+        assert!(!opt_json.contains("#c:"));
+
+        assert_eq!(rules::BREW_TIERS.len(), 3);
+        let reagents = rules::all_calcinated_powder_ids();
+        assert_eq!(reagents.len(), 22);
+        assert!(reagents.iter().all(|id| id.starts_with("potionsmaster:calcinated_")));
+    }
 }

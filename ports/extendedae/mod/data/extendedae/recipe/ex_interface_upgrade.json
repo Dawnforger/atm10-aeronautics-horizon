@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "extendedae:extended_interface"
-    },
-    {
-      "tag": "c:ingots"
-    }
+    "#extendedae:extended_interface",
+    "#c:ingots"
   ],
   "result": {
     "count": 1,

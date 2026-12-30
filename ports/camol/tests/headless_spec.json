@@ -32,26 +32,42 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 80 0 camol:camo_configurator"
+      "cmd": "setblock 0 100 0 camol:camo_configurator"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 80,
+      "y": 100,
       "z": 0,
       "contains": "camol:camo_configurator"
     },
     {
       "action": "command",
-      "cmd": "camol set 0 80 0 solid minecraft:gold_block"
+      "cmd": "camol set 0 100 0 solid minecraft:gold_block"
     },
     {
       "action": "assert_message",
-      "contains": "Set solid camo at [0, 80, 0] -> minecraft:gold_block"
+      "contains": "Set solid camo at [0, 100, 0] -> minecraft:gold_block"
     },
     {
       "action": "command",
-      "cmd": "camol get 0 80 0"
+      "cmd": "camol set 1 100 0 normal stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set normal camo at [1, 100, 0] -> minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "camol info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "active=2"
+    },
+    {
+      "action": "command",
+      "cmd": "camol get 0 100 0"
     },
     {
       "action": "assert_message",
@@ -59,24 +75,42 @@
     },
     {
       "action": "command",
-      "cmd": "camol clear 0 80 0"
+      "cmd": "camol clear 0 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "Cleared camo at [0, 80, 0]"
+      "contains": "Cleared camo at [0, 100, 0]"
     },
     {
       "action": "command",
-      "cmd": "camol get 0 80 0"
+      "cmd": "camol get 0 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "No camo at [0, 80, 0]"
+      "contains": "No camo at [0, 100, 0]"
+    },
+    {
+      "action": "command",
+      "cmd": "camol clear_all"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared 1 camo entries"
+    },
+    {
+      "action": "command",
+      "cmd": "camol info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "active=0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*camol",
     "panicked at.*camol",
-    "namespace camol is listed twice"
+    "namespace camol is listed twice",
+    "recipes: invalid ingredient",
+    "invalid data file"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "port_id": "illagerwarship",
+  "verdict": "APPROVED",
+  "parity_pct": 98,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42's place template drops all minecraft:decorated_pot block entity fields (sherds, item, components) for the 8 decorated pots in warshipfix.nbt/illager-warship.nbt across list and compound formats even at DataVersion 5000 (pots place cleanly with blank sides; upstream NBT kept verbatim)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (b36be32e595b...8b88) and dist/illagerwarship.hmod (76,214 B, 13 entries, PERMISSIVE_EXTRACT AFL-3.0 Wario preserved in NOTICE, en_us.json empty). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 8/8 logic tests and 4/4 FakeHost tests reviewed; wave_verify.py passed 45/45 steps (6.05s, 0 log errors): warshipfix placed with all 10 block checks (iron_chain, spawner, decorated_pot, 3 chests, barrel, chiseled_bookshelf, lectern, white_banner), 9 BE/loot/banner NBT checks (turtle_scute, aqua_affinity, enchanted_golden_apple, diamond, tide_armor_trim_smithing_template, writable_book, pillager spawner, ominous_banner, rhombus), exact crew counts (16/3/2), PatrolLeader white_banner helmet, and /illagerwarship info output. visual: n/a (0 declared blocks)."
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/fluid_void"
+    "model": "xycraft_machines:block/fluid_void"
   }
 }

@@ -1,6 +1,6 @@
 {
   "mod_id": "appmek",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f55447395182/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":112,\"creative\":true,\"day_time\":3,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -58,7 +58,7 @@
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Rejected' matched=True seen=['Rejected mekanism:polonium: radioactive chemicals are blacklisted from ME chemical cells.', 'Inserted 16 B of mekanism:oxygen (remainder 0 mB). ME Chemical Storage Cell (1k) | 10 / 1024 bytes | 1 / 5 types | 0.5 AE/t | mekanism:oxygen: 16 B', 'Replaced 1 slot(s) on Player93151 with [item.appmek.chemical_storage_cell_1k]', 'P2P split 1 B: [100 mB, 567 mB, 333 mB] | inserted=1 B | remainder=0 mB', 'Applied Mekanistics (appmek) | 12 items | Key appmek:chemical | op=125mB unit=1000mB byte=8000mB | Portable tint #80CAFF']"
+      "detail": "needle='Rejected mekanism:polonium' matched=True seen=['Rejected mekanism:polonium: radioactive chemicals are blacklisted from ME chemical cells.', 'Inserted 16 B of mekanism:oxygen (remainder 0 mB). ME Chemical Storage Cell (1k) | 10 / 1024 bytes | 1 / 5 types | 0.5 AE/t | mekanism:oxygen: 16 B', 'Replaced 1 slot(s) on Player93151 with [item.appmek.chemical_storage_cell_1k]', 'P2P split 1 B: [100 mB, 567 mB, 333 mB] | inserted=1 B | remainder=0 mB', 'Applied Mekanistics (appmek) | 12 items | Key appmek:chemical | op=125mB unit=1000mB byte=8000mB | Portable tint #80CAFF']"
     },
     {
       "step": "10:command",
@@ -103,15 +103,85 @@
     {
       "step": "18:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.appmek.chemical_p2p_tunnel] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Replaced 1 slot(s) on Player93151 with [item.appmek.portable_chemical_cell_1k]\"],\"ok\":true}"
     },
     {
       "step": "19:assert_inventory",
+      "ok": true,
+      "detail": "appmek:portable_chemical_cell_1k count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"appmek"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Portable Chemical Cell (1k) | 0 / 512 bytes | 0 / 18 types | 0.5 AE/t | Empty\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='0 / 512 bytes' matched=True seen=['Rejected mekanism:polonium: radioactive chemicals are blacklisted from ME chemical cells.', 'Inserted 16 B of mekanism:oxygen (remainder 0 mB). ME Chemical Storage Cell (1k) | 10 / 1024 bytes | 1 / 5 types | 0.5 AE/t | mekanism:oxygen: 16 B', 'Replaced 1 slot(s) on Player93151 with [item.appmek.chemical_storage_cell_1k]', 'P2P split 1 B: [100 mB, 567 mB, 333 mB] | inserted=1 B | remainder=0 mB', 'Applied Mekanistics (appmek) | 12 items | Key appmek:chemical | op=125mB unit=1000mB byte=8000mB | Portable tint #80CAFF']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Inserted 8 B of mekanism:hydrogen (remainder 0 mB). Portable Chemical Cell (1k) | 9 / 512 bytes | 1 / 18 types | 0.5 AE/t | mekanism:hydrogen: 8 B\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='9 / 512 bytes' matched=True seen=['Rejected mekanism:polonium: radioactive chemicals are blacklisted from ME chemical cells.', 'Inserted 16 B of mekanism:oxygen (remainder 0 mB). ME Chemical Storage Cell (1k) | 10 / 1024 bytes | 1 / 5 types | 0.5 AE/t | mekanism:oxygen: 16 B', 'Replaced 1 slot(s) on Player93151 with [item.appmek.chemical_storage_cell_1k]', 'P2P split 1 B: [100 mB, 567 mB, 333 mB] | inserted=1 B | remainder=0 mB', 'Applied Mekanistics (appmek) | 12 items | Key appmek:chemical | op=125mB unit=1000mB byte=8000mB | Portable tint #80CAFF']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Rejected mekanism:nuclear_waste: radioactive chemicals are blacklisted from ME chemical cells.\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Rejected mekanism:nuclear_waste' matched=True seen=['Rejected mekanism:polonium: radioactive chemicals are blacklisted from ME chemical cells.', 'Inserted 16 B of mekanism:oxygen (remainder 0 mB). ME Chemical Storage Cell (1k) | 10 / 1024 bytes | 1 / 5 types | 0.5 AE/t | mekanism:oxygen: 16 B', 'Replaced 1 slot(s) on Player93151 with [item.appmek.chemical_storage_cell_1k]', 'P2P split 1 B: [100 mB, 567 mB, 333 mB] | inserted=1 B | remainder=0 mB', 'Applied Mekanistics (appmek) | 12 items | Key appmek:chemical | op=125mB unit=1000mB byte=8000mB | Portable tint #80CAFF']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Upgraded cell from 1k to 4k (refunded ae2:cell_component_1k). Portable Chemical Cell (4k) | 33 / 2048 bytes | 1 / 18 types | 0.5 AE/t | mekanism:hydrogen: 8 B\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='from 1k to 4k' matched=True seen=['Rejected mekanism:polonium: radioactive chemicals are blacklisted from ME chemical cells.', 'Inserted 16 B of mekanism:oxygen (remainder 0 mB). ME Chemical Storage Cell (1k) | 10 / 1024 bytes | 1 / 5 types | 0.5 AE/t | mekanism:oxygen: 16 B', 'Replaced 1 slot(s) on Player93151 with [item.appmek.chemical_storage_cell_1k]', 'P2P split 1 B: [100 mB, 567 mB, 333 mB] | inserted=1 B | remainder=0 mB', 'Applied Mekanistics (appmek) | 12 items | Key appmek:chemical | op=125mB unit=1000mB byte=8000mB | Portable tint #80CAFF']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cannot upgrade from 4k to 1k: target tier must be higher.\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='target tier must be higher' matched=True seen=['Rejected mekanism:polonium: radioactive chemicals are blacklisted from ME chemical cells.', 'Inserted 16 B of mekanism:oxygen (remainder 0 mB). ME Chemical Storage Cell (1k) | 10 / 1024 bytes | 1 / 5 types | 0.5 AE/t | mekanism:oxygen: 16 B', 'Replaced 1 slot(s) on Player93151 with [item.appmek.chemical_storage_cell_1k]', 'P2P split 1 B: [100 mB, 567 mB, 333 mB] | inserted=1 B | remainder=0 mB', 'Applied Mekanistics (appmek) | 12 items | Key appmek:chemical | op=125mB unit=1000mB byte=8000mB | Portable tint #80CAFF']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.appmek.chemical_cell_housing] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_inventory",
+      "ok": true,
+      "detail": "appmek:chemical_cell_housing count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"appmek"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.appmek.chemical_p2p_tunnel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_inventory",
       "ok": true,
       "detail": "appmek:chemical_p2p_tunnel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"appmek"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 13.23
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/e1329020abb20a98\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4729 images in 4538 places (191 repeats share one)\nHorizon: block sprites: 1328 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.38s\nload pack tables: 2.47s\nload items: 2.62s\nHorizon: resources loaded in 2.7s; 37845 block states, 1712 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-appmek-276817-62706.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=329cfd features=728e41 packs=795bc8 resources=037081 defaults=926967 recipes=6e21bd\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 711.875417ms\nHorizon: live features ready in 774.089504ms\nHorizon: network recipes key: mods=c87588 features=f7300a packs=f1c92d resources=5469a1 defaults=abb1ba recipes=3d0b73\nHorizon: the network recipes are built (21 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.08
 }

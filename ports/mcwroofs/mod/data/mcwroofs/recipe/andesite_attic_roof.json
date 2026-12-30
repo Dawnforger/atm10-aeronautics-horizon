@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:andesite",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:andesite_attic_roof"
+  }
+}

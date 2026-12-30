@@ -13,6 +13,11 @@
       "contains": "smart_filter"
     },
     {
+      "action": "assert_inventory",
+      "item": "ftbfiltersystem:smart_filter",
+      "min": 1
+    },
+    {
       "action": "command",
       "cmd": "ftbfiltersystem parse or(item(minecraft:apple)and(block()stack_size(>=4)))"
     },
@@ -30,6 +35,22 @@
     },
     {
       "action": "command",
+      "cmd": "ftbfiltersystem parse component(strict:{damage:5})"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:damage"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbfiltersystem parse not(only_one(durability(>=50%)food_value(>0)))"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Durability >=50%"
+    },
+    {
+      "action": "command",
       "cmd": "ftbfiltersystem cache clear"
     },
     {
@@ -40,6 +61,9 @@
   "forbidden_log_patterns": [
     "failed to load mod.*ftbfiltersystem",
     "panicked at.*ftbfiltersystem",
-    "Unknown item.*ftbfiltersystem:smart_filter"
+    "Unknown item.*ftbfiltersystem:smart_filter",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for ftbfiltersystem:"
   ]
 }

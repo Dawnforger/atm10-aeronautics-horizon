@@ -1,0 +1,18 @@
+{
+  "port_id": "epitaphs",
+  "verdict": "APPROVED",
+  "parity_pct": 90,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Horizon 0342a42 Curios/Accessories/CosmeticArmor/ToolBelt extra-slot APIs (vanilla inventory, armor, offhand supported)",
+    "Offline player .dat recovery/reset (OfflineHandler) not wired; recover/reset target online players",
+    "World-space grave highlight beam/outline rendering replaced by action-bar distance tracking (clickable SUGGEST_COMMAND/COPY_TO_CLIPBOARD links now implemented)",
+    "find_safe_grave_spot scans bounded +/-3 XZ, +/-6 Y box instead of full ChunkAccess::findBlocks",
+    "WATERLOGGED block property omitted on declarative grave block JSON (uses minecraft:bedrock template with 0 fallback risk)",
+    "ServerLevelMixin.mayInteract replaced by Hooks::right_click_block"
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 1 declared block epitaphs:grave, 1 item, 2 enchantments). Verified dist/epitaphs.hmod (69,553 B, 23 entries, SHA-256 6f394915e12f7c44dff3779ce1b968f63856447592525a2ad186aac981ffcd6b, texture_audit 100% ok=True, STATIC_OK #422, shared-literals fix for save @s verified). Live wave_verify.py passed 24/24 steps in 7.70s with 0 log_errors (Successfully saved player + Successfully saved all players). Visual check PASS 1/1 (3D stone gravestone) in epitaphs_blocks.png, 0 checkerboards, 0 texture warnings."
+}

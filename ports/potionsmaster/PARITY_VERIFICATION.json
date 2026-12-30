@@ -1,0 +1,14 @@
+{
+  "port_id": "potionsmaster",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No runtime scanning of arbitrary user-added config/potionsmaster/*.json files; all 22 ATM10 Aeronautics ores are compiled in cleanly.",
+    "Through-walls OreSight wireframe outlines share Horizon's per-view WorldDrawContext line capacity; nearest ores are prioritized deterministically when exceeding the remaining line budget."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 1 declared block potionsmaster:tile_mortar, 49 items / 50 item defs, 22 mob effects, 22 potions, 66 brewing recipes via minecraft:brewing/* overlay). Verified dist/potionsmaster.hmod (122,505 B, 318 entries, SHA-256 b1512cc2..., texture_audit 100% ok=True, STATIC_OK #399). Live wave_verify.py passed 26/26 steps in 4.12s with 0 log_errors (0 brewing recipe errors!). Visual check PASS 1/1 (tile_mortar) in potionsmaster_blocks.png, 0 checkerboards, 0 texture warnings."
+}

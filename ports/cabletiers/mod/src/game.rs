@@ -2,7 +2,7 @@
 
 use crate::rules;
 use mod_api::*;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::sync::{Mutex, MutexGuard};
 
 /// Lock a mutex without propagating poison panics across mod hooks.
@@ -90,6 +90,17 @@ pub fn state_property<'a>(state_str: &'a str, key: &str) -> Option<&'a str> {
     None
 }
 
+/// Build a lookup map from `ItemKey` to string ID once per tick to avoid O(N_items) scans per slot.
+pub fn build_item_id_map(host: &dyn ServerHost) -> HashMap<ItemKey, String> {
+    let mut map = HashMap::new();
+    for id in host.item_ids() {
+        if let Some(key) = host.item_key(&id) {
+            map.insert(key, id.to_string());
+        }
+    }
+    map
+}
+
 /// Read an item key's string registry ID via `host.item_ids()` / `host.item_key()`.
 pub fn item_key_id(host: &dyn ServerHost, key: ItemKey) -> Option<String> {
     host.item_ids()
@@ -106,11 +117,12 @@ pub fn stack_item_id(host: &dyn ServerHost, stack: &ItemStack) -> Option<String>
 /// Move up to `max_items` matching items atomically between two block item handlers.
 ///
 /// Uses Horizon 26.4.1's `level.capability(host, &ITEMS, ...)` + `host.transaction` API so any
-/// partial/failed move rolls back cleanly. Returns the number of items actually transferred.
+/// partial/failed move returns leftovers or rolls back cleanly. Returns the number of items transferred.
 #[allow(clippy::too_many_arguments)]
 pub fn transfer_items(
     host: &mut dyn ServerHost,
     level: LevelRef,
+    item_ids: &HashMap<ItemKey, String>,
     src_pos: [i32; 3],
     src_side: Option<Direction>,
     dst_pos: [i32; 3],
@@ -146,10 +158,10 @@ pub fn transfer_items(
         if available == 0 {
             continue;
         }
-        let Some(item_id) = item_key_id(host, resource.item()) else {
+        let Some(item_id) = item_ids.get(&resource.item()) else {
             continue;
         };
-        if !filter.matches(&item_id, &empty_tags) {
+        if !filter.matches(item_id, &empty_tags) {
             continue;
         }
         candidates.push((slot, resource, available));
@@ -180,11 +192,18 @@ pub fn transfer_items(
             }
             let inserted = dst.insert_any(host, tx, resource, got);
             if inserted < got {
-                // Roll back so items are never voided when destination is full.
-                return Err(());
+                let leftover = got - inserted;
+                let returned = src.insert(host, tx, slot, resource, leftover);
+                if returned < leftover {
+                    // Roll back so items are never voided when destination is full.
+                    return Err(());
+                }
             }
             remaining -= inserted as u64;
             moved_total += inserted as u64;
+            if inserted < got {
+                break;
+            }
         }
         Ok(moved_total)
     });

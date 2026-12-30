@@ -3,17 +3,17 @@
   "pkg_id": "starbunclemania",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "partial",
-  "parity_pct": 45,
-  "tests_summary": "10/10 logic tests pass; 4/4 FakeHost SDK tests pass; horizon-mod build ok (portable native .so + 44 KB .hmod, 0 assets/, 0 foreign namespaces); horizon-mod check --uses exit 0 (284 items); check.sh step 4b `horizon-mod check <hmod>` fails remote Modrinth SHA-512 lookup for CurseForge-only jar (staged locally in ~/.local/share/horizon/jars/)",
+  "status": "approved",
+  "parity_pct": 58,
+  "tests_summary": "14/14 logic tests pass; 6/6 FakeHost SDK tests pass; texture_audit tex=100% ok=True blk=9/9 itm=32/32 furn=0 fb=0 ldr=0(up:1) mtex=0 arr=0; merged jar+hmod VFS MERGED_VFS_BAD=[]; portable native .so + 64,514 B .hmod (133 entries, NOTICE bundled, 0 foreign namespaces, 0 ARR leaks); horizon-mod check <hmod> reports CurseForge-only unpinned [[jar]] not indexed on Modrinth (jar staged locally in ~/.local/share/horizon/jars/)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/starbunclemania.hmod",
   "gaps": [
-    "check.sh step 4b `horizon-mod check <hmod>` returns `jar starbunclemania 1.5.9 (271648189405): not found by SHA-512` because the unpinned [[jar]] entry is CurseForge-only and not indexed on Modrinth (jar is staged locally in ~/.local/share/horizon/jars/; `horizon-mod check --uses` exits 0)",
+    "check.sh step 4b `horizon-mod check <hmod>` returns `jar starbunclemania 1.5.9 (271648189405): not found by SHA-512` because the unpinned [[jar]] entry is CurseForge-only and not indexed on Modrinth (jar is staged locally in ~/.local/share/horizon/jars/)",
     "Parent mod ars_nouveau (and sauce) not ported to Horizon 0342a42: Dominion Wand linking, live Starbuncle/Wixie/Drygmy/Bookwyrm entity AI goals, spellbook glyph execution (glyph_pickup_fluid/glyph_place_fluid), enchanting apparatus & dye recipes require parent-mod runtime",
     "Curios head slot API absent in Horizon 0342a42 for cosmetic accessories (sea_bunny, starby_ears, alak_hat, chef_hat, drygmy_horns, whirli_prop)",
     "Optional compat mods absent in standalone Horizon: mekanism (source_gas/rotary), farmersdelight (cooking pot/cutting board recipes), eidolon_repraised (crucible recipes), create/pneumaticcraft fluids (default ratios kept in pure Rust rules)",
     "Custom GeckoLib animated renderers and NeoForge Mixin bytecode (MobJarCapability, StarbyBrainFix, WixieCharmMixin) have no direct Horizon 0342a42 equivalent",
-    "ARR_USE_JAR: upstream assets are wired via [[jar]] (--take assets/starbunclemania) and never bundled into .hmod; MC 1.21.1 -> 26.4.1 assets/starbunclemania/items/*.json definitions are not synthesized in mod/assets/"
+    "Clean-room replacement models are used for fluid_jar, fluid_sourcelink, source_condenser, crucible_wixie_cauldron, wixie_cutting_board, wyrm_degree, alak_hat, glyph_pickup_fluid, glyph_place_fluid, star_wand, star_sword, and star_balloon to avoid foreign ars_nouveau/farmersdelight/eidolon_repraised refs, neoforge:separate_transforms, and builtin/entity"
   ]
 }

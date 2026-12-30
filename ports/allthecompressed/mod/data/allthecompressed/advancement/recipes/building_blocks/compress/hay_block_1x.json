@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/hay_block_1x"
+        "recipes": [
+          "allthecompressed:compress/hay_block_1x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

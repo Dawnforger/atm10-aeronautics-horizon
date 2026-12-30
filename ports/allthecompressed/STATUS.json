@@ -3,15 +3,17 @@
   "pkg_id": "allthecompressed",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 96,
-  "tests_summary": "8/8 logic tests passed; 6/6 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (1794 blocks, 1794 items, 3588 recipes, 1794 loot tables, 20 tags, 3588 advancements, 11 cooking_fuel entries, 6.8MB portable .hmod); temp content-only live Horizon probe passed (39634 block states, 3480 items, 0 errors)",
+  "status": "approved",
+  "parity_pct": 94,
+  "declared_blocks": 1794,
+  "texture_score_pct": 100,
+  "tests_summary": "10/10 logic tests passed; 8/8 FakeHost SDK tests passed; texture_audit OK (tex=100% ok=True blk=1794/1794 itm=1794/1794 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0, 122/122 atlas PNGs incl. 108 procedural compat PNGs); 1794 loot tables, 1714 active + 1874 gated recipes, 1714 active + 1874 gated advancements, 20 tags, 11 cooking_fuel entries, root NOTICE bundled",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/allthecompressed.hmod",
   "gaps": [
-    "16 powah:energizing recipes skipped (custom Powah recipe type not yet present in Horizon)",
-    "104 modded-parent families (936 blocks) use OverlayEntry.defaultProperties and reference parent mod textures that show missing-texture placeholder until those mods are installed",
+    "16 powah:energizing recipes skipped (custom Powah recipe type not present in Horizon)",
+    "104 modded-parent families (936 blocks) use original procedural 16x16 fallback base textures under allthecompressed:block/compat/ (108 PNGs, beneath upstream layer_1..9 overlays) so zero ARR textures are copied and zero missing-texture pink/black cubes render standalone; their 1,874 cross-mod recipes and 1,874 advancements are gated inline in mod/src/optional_data.rs until each parent mod is loaded",
     "OverlayPillarBlock axis property omitted because AllTheCompressed's own shipped blockstates only declare the default empty variant",
-    "Native Rust hooks (item_tooltip and /atc info) verified via unit + FakeHost tests; live native execution awaits orchestrator wave-level horizon-launcher native-build"
+    "Live native headless + visual verification pending @verifier wave_verify.py / visual_block_check.py run"
   ]
 }

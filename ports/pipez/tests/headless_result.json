@@ -1,6 +1,6 @@
 {
   "mod_id": "pipez",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-a18549f933c9/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -73,60 +73,150 @@
     {
       "step": "12:command",
       "ok": true,
+      "detail": "{\"chat\":[\"[Pipez fluid] none: 50 mB/t | basic: 100 mB/t | improved: 500 mB/t | advanced: 2000 mB/t | ultimate: 10000 mB/t | infinity: 2147483647 mB/t\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='10000 mB/t' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez gas] none: 200 mB gas/t | basic: 400 mB gas/t | improved: 2000 mB gas/t | advanced: 8000 mB gas/t | ultimate: 40000 mB gas/t | infinity: 2147483647 mB gas/t\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='40000 mB gas/t' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Marked chunk [0, 0] in minecraft:overworld to be force loaded\"],\"ok\":true}"
-    },
-    {
-      "step": "13:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
-    },
-    {
-      "step": "14:assert_block",
-      "ok": true,
-      "detail": "{\"block\":\"pipez:item_pipe\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"pipez:item_pipe[down=false,east=false,has_data=false,north=false,south=false,up=false,waterlogged=false,west=false]\"}"
-    },
-    {
-      "step": "15:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"[Pipez] (0,100,0) west extracting=true.\"],\"ok\":true}"
-    },
-    {
-      "step": "16:assert_message",
-      "ok": true,
-      "detail": "needle='west extracting=true' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
     },
     {
       "step": "17:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Pipez] (0,100,0) upgrade=advanced.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "18:assert_message",
+      "step": "18:assert_block",
       "ok": true,
-      "detail": "needle='upgrade=advanced' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+      "detail": "{\"block\":\"pipez:item_pipe\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"pipez:item_pipe[down=false,east=false,has_data=false,north=false,south=false,up=false,waterlogged=false,west=false]\"}"
     },
     {
       "step": "19:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Pipez] Set west filter mode to blacklist.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "20:assert_message",
+      "step": "20:assert_block",
       "ok": true,
-      "detail": "needle='blacklist' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+      "detail": "{\"block\":\"pipez:universal_pipe\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"pipez:universal_pipe[down=false,east=false,has_data=false,north=false,south=false,up=false,waterlogged=false,west=false]\"}"
     },
     {
       "step": "21:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[Pipez] pipez:item_pipe at (0,100,0) | upgrade=advanced | extracting=[west] | disconnected=[none] | net=1\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "22:assert_message",
+      "step": "22:assert_block",
       "ok": true,
-      "detail": "needle='upgrade=advanced | extracting=[west]' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+      "detail": "{\"block\":\"pipez:fluid_pipe\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"pipez:fluid_pipe[down=false,east=false,has_data=false,north=false,south=false,up=false,waterlogged=false,west=true]\"}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez] (0,100,0) west extracting=true.\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='west extracting=true' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez] (0,100,0) upgrade=advanced.\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='upgrade=advanced' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez] Set west filter mode to blacklist.\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='blacklist' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez] Added filter 'minecraft:cobblestone' on west side.\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle=\"Added filter 'minecraft:cobblestone'\" matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez] Added tag filter '#minecraft:logs' on west side.\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle=\"Added tag filter '#minecraft:logs'\" matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez] Cleared filters on west side.\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared filters on west side' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Pipez] pipez:item_pipe at (0,100,0) | upgrade=advanced | extracting=[west] | disconnected=[none] | net=2\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='upgrade=advanced | extracting=[west] | disconnected=[none] | net=2' matched=True seen=['[Pipez item] none: 4 items/20t | basic: 8 items/15t | improved: 16 items/10t | advanced: 32 items/5t | ultimate: 64 items/1t | infinity: 2147483647 items/1t', '[Pipez] Loaded: 5 blocks, 7 items, 0 tracked pipes (0 extracting sides).', 'Gave 1 [item.pipez.advanced_upgrade] to Player93151', 'Gave 1 [item.pipez.wrench] to Player93151', 'Gave 4 [block.pipez.item_pipe] to Player93151']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.pipez.item_pipe] from loot table pipez:blocks/item_pipe\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_inventory",
+      "ok": true,
+      "detail": "pipez:item_pipe count=5 (need>=5) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pipez:"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.pipez.fluid_pipe] from loot table pipez:blocks/fluid_pipe\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_inventory",
+      "ok": true,
+      "detail": "pipez:fluid_pipe count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pipez:"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.64s\nload items: 0.82s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 0.9s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-pipez-796622-33636.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 142.853625ms\nHorizon: live features ready in 183.440725ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.24
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/d09e8328f1993ed6\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.31s\nload pack tables: 2.40s\nload items: 2.54s\nHorizon: resources loaded in 2.6s; 39120 block states, 1698 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-pipez-334900-70097.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=5bd28f features=ee714b packs=496079 resources=2b9f40 defaults=23475d recipes=0db156\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 674.809349ms\nHorizon: live features ready in 733.463391ms\nHorizon: network recipes key: mods=8ba7ec features=bca3ce packs=189bf2 resources=ec7b37 defaults=260ac4 recipes=575ae1\nHorizon: the network recipes are built (20 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 9.29
 }

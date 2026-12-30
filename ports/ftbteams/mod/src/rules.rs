@@ -655,6 +655,14 @@ pub enum TeamEvent {
         old_owner: u128,
         new_owner: u128,
     },
+    MemberPromoted {
+        party_id: u128,
+        player_id: u128,
+    },
+    MemberDemoted {
+        party_id: u128,
+        player_id: u128,
+    },
     PropertyChanged {
         team_id: u128,
         key: String,
@@ -702,6 +710,9 @@ pub enum TeamError {
     TargetAlreadyInParty,
     CannotKickOwner,
     CannotKickEqualOrHigher,
+    OwnerCantLeave,
+    NotMember(String),
+    NotOfficer(String),
     CannotTransferToNonMember,
     InvalidProperty(String),
     PropertyNotEditable(String),
@@ -733,6 +744,15 @@ impl fmt::Display for TeamError {
             Self::CannotKickEqualOrHigher => {
                 f.write_str("Cannot kick a member of equal or higher rank!")
             }
+            Self::OwnerCantLeave => {
+                f.write_str("You must transfer ownership of the team before you can leave!")
+            }
+            Self::NotMember(name) => {
+                write!(f, "{name} is not a member of this party (or is already an officer/owner)!")
+            }
+            Self::NotOfficer(name) => {
+                write!(f, "{name} is not an officer of this party!")
+            }
             Self::CannotTransferToNonMember => {
                 f.write_str("Target player is not a member of this party!")
             }
@@ -758,6 +778,7 @@ fn splitmix64(state: &mut u64) -> u64 {
 /// Pure-Rust server-side manager matching `TeamManagerImpl`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TeamManager {
+    pub server_id: u128,
     pub teams: BTreeMap<u128, Team>,
     pub known_players: BTreeMap<u128, KnownPlayer>,
     pub chat_redirected: BTreeSet<u128>,
@@ -775,7 +796,8 @@ impl Default for TeamManager {
 
 impl TeamManager {
     pub fn new() -> Self {
-        Self {
+        let mut mgr = Self {
+            server_id: UUID_NIL,
             teams: BTreeMap::new(),
             known_players: BTreeMap::new(),
             chat_redirected: BTreeSet::new(),
@@ -783,7 +805,18 @@ impl TeamManager {
             config: ServerConfig::default(),
             next_seed: 0x4654_4254_4541_4D53, // "FTBTEAMS"
             dirty: false,
+        };
+        mgr.server_id = mgr.next_uuid();
+        mgr
+    }
+
+    /// Persistent server UUID (matches `TeamManagerImpl.getId()`).
+    pub fn server_id(&mut self) -> u128 {
+        if self.server_id == UUID_NIL {
+            self.server_id = self.next_uuid();
+            self.dirty = true;
         }
+        self.server_id
     }
 
     /// Generate a deterministic RFC-4122-shaped v4 UUID.
@@ -1326,10 +1359,76 @@ impl TeamManager {
         events
     }
 
-    /// Leave the player's current party (promotes successor or disbands if owner).
+    /// Leave the player's current party.
+    ///
+    /// Matches upstream `PartyTeam.leave(UUID)`: the owner may only leave when they are the
+    /// last remaining member (which disbands the party); otherwise returns `OwnerCantLeave`.
     pub fn leave_party(&mut self, player: u128) -> Result<Vec<TeamEvent>, TeamError> {
         let party_id = self.require_party_for_actor(player, TeamRank::Member)?;
+        if let Some(party) = self.get_team(party_id) {
+            if party.is_owner(player) && party.members().len() > 1 {
+                return Err(TeamError::OwnerCantLeave);
+            }
+        }
         Ok(self.remove_member_internal(party_id, player, false))
+    }
+
+    /// Promote one or more `Member` players to `Officer` (Owner only).
+    /// Matches upstream `PartyTeam.promote`: rejects targets whose rank is not exactly `Member`.
+    pub fn promote_members(
+        &mut self,
+        actor: u128,
+        targets: &[u128],
+    ) -> Result<Vec<TeamEvent>, TeamError> {
+        let party_id = self.require_party_for_actor(actor, TeamRank::Owner)?;
+        let mut events = Vec::new();
+        for &target in targets {
+            let current = self
+                .get_team(party_id)
+                .ok_or(TeamError::NotInParty)?
+                .rank_for_player(target);
+            if current != TeamRank::Member {
+                return Err(TeamError::NotMember(self.player_name(target)));
+            }
+            if let Some(party) = self.teams.get_mut(&party_id) {
+                party.ranks.insert(target, TeamRank::Officer);
+            }
+            events.push(TeamEvent::MemberPromoted {
+                party_id,
+                player_id: target,
+            });
+            self.dirty = true;
+        }
+        Ok(events)
+    }
+
+    /// Demote one or more `Officer` players to `Member` (Owner only).
+    /// Matches upstream `PartyTeam.demote`: rejects targets whose rank is not exactly `Officer`.
+    pub fn demote_members(
+        &mut self,
+        actor: u128,
+        targets: &[u128],
+    ) -> Result<Vec<TeamEvent>, TeamError> {
+        let party_id = self.require_party_for_actor(actor, TeamRank::Owner)?;
+        let mut events = Vec::new();
+        for &target in targets {
+            let current = self
+                .get_team(party_id)
+                .ok_or(TeamError::NotInParty)?
+                .rank_for_player(target);
+            if current != TeamRank::Officer {
+                return Err(TeamError::NotOfficer(self.player_name(target)));
+            }
+            if let Some(party) = self.teams.get_mut(&party_id) {
+                party.ranks.insert(target, TeamRank::Member);
+            }
+            events.push(TeamEvent::MemberDemoted {
+                party_id,
+                player_id: target,
+            });
+            self.dirty = true;
+        }
+        Ok(events)
     }
 
     /// Kick players from the actor's party (Officer or Owner).
@@ -1758,7 +1857,10 @@ impl TeamManager {
     pub fn to_json(&self) -> String {
         let mut out = String::with_capacity(512);
         out.push_str("{\n");
-        out.push_str(&format!("  \"version\": 1,\n"));
+        out.push_str("  \"version\": 1,\n");
+        out.push_str("  \"server_id\": ");
+        push_json_str(&mut out, &format_uuid(self.server_id));
+        out.push_str(",\n");
         out.push_str(&format!("  \"next_seed\": {},\n", self.next_seed));
         out.push_str(&format!(
             "  \"config\": {{\"limited_lives\": {}}},\n",
@@ -1871,6 +1973,14 @@ impl TeamManager {
 
         if let Some(seed) = root.get("next_seed").and_then(JsonVal::as_u64) {
             mgr.next_seed = seed;
+        }
+        if let Some(sid) = root
+            .get("server_id")
+            .and_then(JsonVal::as_str)
+            .and_then(parse_uuid)
+            .filter(|&u| u != UUID_NIL)
+        {
+            mgr.server_id = sid;
         }
         if let Some(cfg) = root.get("config").and_then(JsonVal::as_obj) {
             if let Some(ll) = cfg.get("limited_lives").and_then(JsonVal::as_u64) {

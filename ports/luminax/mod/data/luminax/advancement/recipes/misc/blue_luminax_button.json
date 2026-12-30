@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:blue_luminax_button"
+        "recipes": "luminax:blue_luminax_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

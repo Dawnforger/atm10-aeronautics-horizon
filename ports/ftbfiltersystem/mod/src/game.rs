@@ -5,7 +5,7 @@
 
 use crate::rules::{self, Filter, FilterCache, FilterError, ItemSnapshot, SnbtValue};
 use mod_api::*;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Mutex, MutexGuard, OnceLock};
 
 /// Wrapper to read/write any NBT component by id through Horizon's `Component` trait.
@@ -304,176 +304,195 @@ fn try_match_for_player(
     }
 }
 
+/// Verify that every `item(...)` node in `filter` resolves in the host item registry
+/// (matching upstream `ItemFilter.fromString`, which throws on unknown items).
+pub fn validate_filter_items(host: &dyn Host, filter: &Filter) -> Result<(), String> {
+    match filter {
+        Filter::Root(children)
+        | Filter::And(children)
+        | Filter::Or(children)
+        | Filter::OnlyOne(children) => {
+            for child in children {
+                validate_filter_items(host, child)?;
+            }
+            Ok(())
+        }
+        Filter::Not(Some(child)) => validate_filter_items(host, child),
+        Filter::Expression { parsed, .. } => validate_filter_items(host, parsed),
+        Filter::Item(id) => {
+            let ident = Identifier::parse(id)
+                .map_err(|_| format!("Invalid item ID: '{id}'"))?;
+            if host.item_key(&ident).is_none() {
+                return Err(format!("Unknown item: '{id}'"));
+            }
+            Ok(())
+        }
+        _ => Ok(()),
+    }
+}
+
 /// Dispatch `/ftbfiltersystem ...` commands. Returns `Flow::Cancel` when handled.
 pub fn run_command(
     host: &mut dyn ServerHost,
     source: &CommandSource,
     command: &CommandInvocation,
 ) -> Flow {
+    match eval_command(host, source, command) {
+        None => Flow::Continue,
+        Some(Ok(lines)) => {
+            for line in lines {
+                send_ok(host, line);
+            }
+            Flow::Cancel
+        }
+        Some(Err(err)) => {
+            send_fail(host, err);
+            Flow::Cancel
+        }
+    }
+}
+
+/// Evaluate `/ftbfiltersystem ...` commands and return structured feedback lines.
+/// Returns `None` when the command belongs to another mod.
+pub fn eval_command(
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    command: &CommandInvocation,
+) -> Option<Result<Vec<String>, String>> {
     let words: Vec<&str> = command.literals.iter().map(String::as_str).collect();
     if words.first() != Some(&rules::MOD_ID) {
-        return Flow::Continue;
+        return None;
     }
 
     match words.as_slice() {
         ["ftbfiltersystem", "parse"] => {
             let Some(CommandArgumentValue::String(expr)) = command.argument("expr") else {
-                send_fail(host, "Usage: /ftbfiltersystem parse <expression>");
-                return Flow::Cancel;
+                return Some(Err("Usage: /ftbfiltersystem parse <expression>".into()));
             };
             match parse_cached(expr) {
                 Ok(filter) => {
-                    for line in rules::format_dump_lines(&filter) {
-                        send_ok(host, line);
+                    if let Err(err) = validate_filter_items(&*host, &filter) {
+                        return Some(Err(format!("Parse failed: {err}")));
                     }
+                    Some(Ok(rules::format_dump_lines(&filter)))
                 }
-                Err(e) => send_fail(host, format!("Parse failed: {e}")),
+                Err(e) => Some(Err(format!("Parse failed: {e}"))),
             }
-            Flow::Cancel
         }
 
         ["ftbfiltersystem", "cache", "clear"] => {
             let cleared = clear_cache();
-            send_ok(host, format!("Filter cache cleared ({cleared} entries removed)."));
-            Flow::Cancel
+            Some(Ok(vec![format!(
+                "Filter cache cleared ({cleared} entries removed)."
+            )]))
         }
 
-        ["ftbfiltersystem", "get_filter"] => {
-            handle_get_filter(host, source, false);
-            Flow::Cancel
-        }
+        ["ftbfiltersystem", "get_filter"] => Some(handle_get_filter(host, source, false)),
 
-        ["ftbfiltersystem", "get_filter", "pretty"] => {
-            handle_get_filter(host, source, true);
-            Flow::Cancel
-        }
+        ["ftbfiltersystem", "get_filter", "pretty"] => Some(handle_get_filter(host, source, true)),
 
         ["ftbfiltersystem", "set_filter"] => {
             let Some(CommandArgumentValue::String(expr)) = command.argument("expr") else {
-                send_fail(host, "Usage: /ftbfiltersystem set_filter <expression>");
-                return Flow::Cancel;
+                return Some(Err("Usage: /ftbfiltersystem set_filter <expression>".into()));
             };
-            handle_set_filter(host, source, expr);
-            Flow::Cancel
+            Some(handle_set_filter(host, source, expr))
         }
 
         ["ftbfiltersystem", "try_match"] => {
             let CommandSource::Player { player, .. } = source else {
-                send_fail(host, "This command must be run by a player.");
-                return Flow::Cancel;
+                return Some(Err("This command must be run by a player.".into()));
             };
-            match try_match_for_player(host, *player) {
-                Ok((_matched, msg)) => send_ok(host, msg),
-                Err(err) => send_fail(host, err),
-            }
-            Flow::Cancel
+            Some(try_match_for_player(host, *player).map(|(_, msg)| vec![msg]))
         }
 
-        ["ftbfiltersystem", "dump_components"] => {
-            handle_dump_components(host, source, false);
-            Flow::Cancel
-        }
+        ["ftbfiltersystem", "dump_components"] => Some(handle_dump_components(host, source, false)),
 
         ["ftbfiltersystem", "dump_components", "all"] => {
-            handle_dump_components(host, source, true);
-            Flow::Cancel
+            Some(handle_dump_components(host, source, true))
         }
 
-        _ => Flow::Continue,
+        _ => None,
     }
 }
 
-fn handle_get_filter(host: &mut dyn ServerHost, source: &CommandSource, pretty: bool) {
+fn handle_get_filter(
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    pretty: bool,
+) -> Result<Vec<String>, String> {
     let CommandSource::Player { player, .. } = source else {
-        send_fail(host, "This command must be run by a player.");
-        return;
+        return Err("This command must be run by a player.".into());
     };
-    let Some(living) = host.living(player.entity()) else {
-        send_fail(host, "Player entity unavailable.");
-        return;
-    };
-    let Some(main) = living
+    let living = host
+        .living(player.entity())
+        .ok_or("Player entity unavailable.")?;
+    let main = living
         .hand_item(&*host, Hand::Main)
         .filter(|s| is_smart_filter(&*host, s))
-    else {
-        send_fail(host, "Hold a Smart Filter in your main hand.");
-        return;
-    };
+        .ok_or("Hold a Smart Filter in your main hand.")?;
     let raw = read_filter_string(&main);
     if raw.is_empty() {
-        send_fail(host, "This Smart Filter is not configured.");
-        return;
+        return Err("This Smart Filter is not configured.".into());
     }
     if pretty {
-        match parse_cached(&raw) {
-            Ok(filter) => {
-                for line in rules::format_dump_lines(&filter) {
-                    send_ok(host, line);
-                }
-            }
-            Err(e) => send_fail(host, format!("Parse failed: {e}")),
-        }
+        parse_cached(&raw)
+            .map(|filter| rules::format_dump_lines(&filter))
+            .map_err(|e| format!("Parse failed: {e}"))
     } else {
-        send_ok(host, raw);
+        Ok(vec![raw])
     }
 }
 
-fn handle_set_filter(host: &mut dyn ServerHost, source: &CommandSource, expr: &str) {
+fn handle_set_filter(
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    expr: &str,
+) -> Result<Vec<String>, String> {
     let CommandSource::Player { player, .. } = source else {
-        send_fail(host, "This command must be run by a player.");
-        return;
+        return Err("This command must be run by a player.".into());
     };
-    let filter = match parse_cached(expr) {
-        Ok(f) => f,
-        Err(e) => {
-            send_fail(host, format!("Parse failed: {e}"));
-            return;
-        }
-    };
-    let Some(living) = host.living(player.entity()) else {
-        send_fail(host, "Player entity unavailable.");
-        return;
-    };
-    let Some(mut main) = living
+    let filter = parse_cached(expr).map_err(|e| format!("Parse failed: {e}"))?;
+    validate_filter_items(&*host, &filter).map_err(|err| format!("Parse failed: {err}"))?;
+    let living = host
+        .living(player.entity())
+        .ok_or("Player entity unavailable.")?;
+    let mut main = living
         .hand_item(&*host, Hand::Main)
         .filter(|s| is_smart_filter(&*host, s))
-    else {
-        send_fail(host, "Hold a Smart Filter in your main hand.");
-        return;
-    };
+        .ok_or("Hold a Smart Filter in your main hand.")?;
     let normalized = rules::format_filter(&filter);
-    if let Err(e) = write_filter_string(&mut main, &normalized) {
-        send_fail(host, format!("Failed to save filter: {e:?}"));
-        return;
-    }
+    write_filter_string(&mut main, &normalized)
+        .map_err(|e| format!("Failed to save filter: {e:?}"))?;
     if !living
         .set_hand_item(host, Hand::Main, Some(main))
         .unwrap_or(false)
     {
-        send_fail(host, "Failed to update main-hand item.");
-        return;
+        return Err("Failed to update main-hand item.".into());
     }
-    send_ok(host, format!("Filter saved: {normalized}"));
+    Ok(vec![format!("Filter saved: {normalized}")])
 }
 
-fn handle_dump_components(host: &mut dyn ServerHost, source: &CommandSource, all: bool) {
+fn handle_dump_components(
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    all: bool,
+) -> Result<Vec<String>, String> {
     let CommandSource::Player { player, .. } = source else {
-        send_fail(host, "This command must be run by a player.");
-        return;
+        return Err("This command must be run by a player.".into());
     };
-    let Some(living) = host.living(player.entity()) else {
-        send_fail(host, "Player entity unavailable.");
-        return;
-    };
-    let Some(main) = living.hand_item(&*host, Hand::Main) else {
-        send_fail(host, "Hold an item in your main hand.");
-        return;
-    };
+    let living = host
+        .living(player.entity())
+        .ok_or("Player entity unavailable.")?;
+    let main = living
+        .hand_item(&*host, Hand::Main)
+        .ok_or("Hold an item in your main hand.")?;
     let label = item_display_label(&*host, &main);
+    let mut seen = BTreeSet::new();
     let mut lines = Vec::new();
     if let Some(patch) = main.components() {
         for (k, v) in patch.as_nbt().iter() {
             let key = k.to_string_lossy();
+            seen.insert(key.clone());
             lines.push(format!("{key}: {}", nbt_to_snbt(v)));
         }
     }
@@ -482,29 +501,40 @@ fn handle_dump_components(host: &mut dyn ServerHost, source: &CommandSource, all
             "minecraft:max_stack_size",
             "minecraft:max_damage",
             "minecraft:damage",
+            "minecraft:damage_resistant",
             "minecraft:food",
             "minecraft:rarity",
             "minecraft:enchantments",
+            "minecraft:stored_enchantments",
+            "minecraft:enchantable",
             "minecraft:custom_data",
+            "minecraft:custom_name",
+            "minecraft:item_name",
+            "minecraft:lore",
+            "minecraft:attribute_modifiers",
+            "minecraft:tool",
+            "minecraft:equippable",
+            "minecraft:unbreakable",
+            "minecraft:repair_cost",
         ] {
-            if !lines.iter().any(|l| l.starts_with(known)) {
+            if !seen.contains(known) {
                 if let Some(tag) = effective_component_tag(&*host, &main, known) {
+                    seen.insert(known.to_owned());
                     lines.push(format!("{known}: {} (default)", nbt_to_snbt(&tag)));
                 }
             }
         }
     }
     if lines.is_empty() {
-        send_ok(host, format!("No components found on {label}."));
-        return;
+        return Ok(vec![format!("No components found on {label}.")]);
     }
-    send_ok(
-        host,
-        format!("Components on {label} ({}):", lines.len()),
-    );
-    for line in lines {
-        send_ok(host, line);
+    let mut out = Vec::with_capacity(lines.len() + 2);
+    out.push(format!("Components on {label} ({}):", lines.len()));
+    if !all {
+        out.push("Showing non-default components only".into());
     }
+    out.extend(lines);
+    Ok(out)
 }
 
 /// Horizon `ItemPart` attached to `ftbfiltersystem:smart_filter`.
@@ -519,9 +549,6 @@ pub struct SmartFilterPart;
 #[mod_api::horizon_part]
 impl ItemPart for SmartFilterPart {
     fn use_item(&self, host: HostSide<'_>, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
-        if event.hand != Hand::Main {
-            return None;
-        }
         let HostSide::Server(server) = host else {
             return None;
         };
@@ -530,23 +557,33 @@ impl ItemPart for SmartFilterPart {
         };
         let crouching = player.entity().is_crouching(&*server).unwrap_or(false);
         if crouching {
+            if event.hand != Hand::Main {
+                return None;
+            }
             match try_match_for_player(server, player) {
                 Ok((_, msg)) => tell(server, event.player, msg),
                 Err(err) => tell(server, event.player, err),
             }
         } else {
             let raw = read_filter_string(event.stack);
+            let hand_note = if event.hand == Hand::Off {
+                " Hold in main hand to edit with /ftbfiltersystem set_filter or crouch-use to test."
+            } else {
+                ""
+            };
             if raw.is_empty() {
                 tell(
                     server,
                     event.player,
-                    "Smart Filter is unconfigured. Use /ftbfiltersystem set_filter <expr> (e.g. item(minecraft:stone)) or crouch-use with an offhand item to test.",
+                    format!(
+                        "Smart Filter is unconfigured. Use /ftbfiltersystem set_filter <expr> (e.g. item(minecraft:stone)) or crouch-use with an offhand item to test.{hand_note}"
+                    ),
                 );
             } else {
                 tell(
                     server,
                     event.player,
-                    format!("Filter: {raw}  (crouch-use with offhand item to test)"),
+                    format!("Filter: {raw}  (crouch-use with offhand item to test){hand_note}"),
                 );
             }
         }

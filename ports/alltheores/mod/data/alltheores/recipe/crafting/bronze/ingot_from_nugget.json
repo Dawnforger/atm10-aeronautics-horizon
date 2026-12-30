@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/bronze"
-    }
+    "a": "#c:nuggets/bronze"
   },
   "result": {
     "id": "alltheores:bronze_ingot",

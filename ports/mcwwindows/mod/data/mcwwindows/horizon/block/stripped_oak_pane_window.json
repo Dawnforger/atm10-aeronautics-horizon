@@ -91,6 +91,102 @@
       ]
     }
   },
+  "collision_shapes": {
+    "properties": [
+      "facing",
+      "windowstate"
+    ],
+    "values": {
+      "north,closed": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "north,locked": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "north,open_left": [],
+      "north,open_right": [],
+      "south,closed": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "south,locked": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "south,open_left": [],
+      "south,open_right": [],
+      "east,closed": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ],
+      "east,locked": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ],
+      "east,open_left": [],
+      "east,open_right": [],
+      "west,closed": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ],
+      "west,locked": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ],
+      "west,open_left": [],
+      "west,open_right": []
+    }
+  },
   "components": {
     "minecraft:cooking_fuel": {
       "burn_time": 300,

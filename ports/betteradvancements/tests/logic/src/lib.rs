@@ -208,13 +208,21 @@ mod tests {
         let layout = ScreenLayout::compute(640, 360, 100, 1.5);
         assert_eq!(layout.internal_width, 640);
         assert_eq!(layout.internal_height, 360);
-        assert_eq!(layout.window_w, 640 - rules::PADDING * 2);
+        // Exact upstream margins: SIDE=30 (left+right=60), TOP=40, BOTTOM=30.
+        assert_eq!(layout.window_w, 640 - rules::SIDE * 2);
         assert_eq!(layout.window_h, 360 - rules::TOP - rules::BOTTOM);
+        assert_eq!(layout.window_x, rules::SIDE);
+        assert_eq!(layout.window_y, rules::TOP);
         assert_eq!(layout.zoom, 1.5);
 
+        // Scaled viewport centers inside (640, 360): offset = (160, 90).
         let scaled = ScreenLayout::compute(640, 360, 50, 9.9);
         assert_eq!(scaled.internal_width, 320);
         assert_eq!(scaled.internal_height, 180);
+        assert_eq!(scaled.window_w, 320 - rules::SIDE * 2);
+        assert_eq!(scaled.window_h, 180 - rules::TOP - rules::BOTTOM);
+        assert_eq!(scaled.window_x, 160 + rules::SIDE);
+        assert_eq!(scaled.window_y, 90 + rules::TOP);
         assert_eq!(scaled.zoom, rules::MAX_ZOOM);
 
         assert_eq!(rules::step_zoom(1.0, 1), 1.2);
@@ -226,6 +234,100 @@ mod tests {
         assert_eq!(rules::clamp_scroll(500, 0, 400, 200), 0);
         assert_eq!(rules::clamp_scroll(-500, 0, 400, 200), -200);
         assert_eq!(rules::clamp_scroll(-50, 0, 400, 200), -50);
+    }
+
+    #[test]
+    fn tab_pagination_and_direct_line_thickness() {
+        // 320x160 -> Above: 10, Right: 5, Left: 5 -> 20 per page.
+        let p0 = rules::compute_tab_pages(45, 320, 160, false, 0);
+        assert_eq!((p0.page, p0.max_page, p0.per_page, p0.start, p0.end), (0, 2, 20, 0, 20));
+        let p2 = rules::compute_tab_pages(45, 320, 160, false, 99);
+        assert_eq!((p2.page, p2.max_page, p2.per_page, p2.start, p2.end), (2, 2, 20, 40, 45));
+        let above = rules::compute_tab_pages(25, 320, 160, true, 1);
+        assert_eq!((above.page, above.max_page, above.per_page, above.start, above.end), (1, 2, 10, 10, 20));
+        let empty = rules::compute_tab_pages(0, 320, 160, false, 3);
+        assert_eq!((empty.page, empty.max_page, empty.start, empty.end), (0, 0, 0, 0));
+
+        // Exact upstream tableswitch(screenScale) values from BetterAdvancementWidget.drawConnection.
+        assert_eq!(rules::direct_line_thickness(1, true), 1.5);
+        assert_eq!(rules::direct_line_thickness(1, false), 0.5);
+        assert_eq!(rules::direct_line_thickness(2, true), 2.25);
+        assert_eq!(rules::direct_line_thickness(2, false), 0.75);
+        assert_eq!(rules::direct_line_thickness(3, true), 2.0);
+        assert!((rules::direct_line_thickness(3, false) - 0.666_666_7).abs() < 1e-6);
+        assert_eq!(rules::direct_line_thickness(4, true), 2.125);
+        assert_eq!(rules::direct_line_thickness(4, false), 0.625);
+        assert_eq!(rules::direct_line_thickness(5, true), 3.0);
+        assert_eq!(rules::direct_line_thickness(5, false), 1.0);
+    }
+
+    #[test]
+    fn merge_json_snapshot_and_hidden_recipe_reporting() {
+        let mut snap = ProgressSnapshot::default();
+        snap.record_criterion(
+            "minecraft:story/upgrade_tools",
+            vec!["stone".into()],
+            vec!["iron".into()],
+            false,
+        );
+        snap.record_done("minecraft:recipes/misc/stick");
+
+        let parsed = rules::parse_advancements_json(
+            r#"{
+                "minecraft:story/upgrade_tools": {
+                    "criteria": {"stone": "2026-12-28", "iron": "2026-12-28"},
+                    "done": true
+                },
+                "minecraft:story/root": {
+                    "criteria": {"crafting_table": "2026-12-28"},
+                    "done": true
+                }
+            }"#,
+        );
+        snap.merge_json_snapshot(parsed);
+
+        let up = snap.entries.get("minecraft:story/upgrade_tools").unwrap();
+        assert!(up.done);
+        assert_eq!(up.obtained_criteria.len(), 2);
+        assert!(up.unobtained_criteria.is_empty());
+        assert_eq!(snap.recipe_count(), 1);
+        assert!(snap.entries.contains_key("minecraft:story/root"));
+
+        // Preserves unobtained_criteria when JSON snapshot doesn't have the new criterion yet.
+        snap.record_criterion(
+            "minecraft:adventure/biomes",
+            vec!["plains".into()],
+            vec!["desert".into()],
+            false,
+        );
+        let stale = rules::parse_advancements_json(
+            r#"{"minecraft:adventure/biomes": {"criteria": {"plains": "2026-12-28"}, "done": false}}"#,
+        );
+        snap.merge_json_snapshot(stale);
+        assert_eq!(
+            snap.entries.get("minecraft:adventure/biomes").unwrap().unobtained_criteria,
+            vec!["desert".to_string()]
+        );
+
+        let report_hidden = rules::format_progress_report(&ProgressSnapshot {
+            entries: snap.entries.iter().filter(|(k, _)| k.contains(":recipes/")).map(|(k, v)| (k.clone(), v.clone())).collect(),
+        }, CriteriaDetail::Default, None);
+        assert!(report_hidden[0].contains("recipes_hidden=1"));
+
+        let report_recipes = rules::format_progress_report(&snap, CriteriaDetail::Default, Some("recipes"));
+        assert!(report_recipes.iter().any(|l| l.contains("minecraft:recipes/misc/stick")));
+    }
+
+    #[test]
+    fn config_round_trip_all_16_keys() {
+        let cfg = BetterAdvancementsConfig::default();
+        assert_eq!(cfg.config_lines().len(), 16);
+        let mut copy = BetterAdvancementsConfig::default();
+        for key in keys::ALL {
+            let val = cfg.get_by_key(key).expect("key must exist");
+            assert!(copy.set_by_key(key, &val).is_ok(), "failed round-trip for {key}={val}");
+        }
+        assert_eq!(cfg, copy);
     }
 
     #[test]

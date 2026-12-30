@@ -6,11 +6,39 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "tp @s 0 100 0"
+    },
+    {
+      "action": "command",
       "cmd": "give @s epitaphs:grave 1"
     },
     {
       "action": "command",
-      "cmd": "setblock ~ ~ ~2 epitaphs:grave"
+      "cmd": "setblock 0 100 2 epitaphs:grave"
+    },
+    {
+      "action": "command",
+      "cmd": "item replace entity @s weapon.mainhand with minecraft:diamond_sword"
+    },
+    {
+      "action": "command",
+      "cmd": "enchant @s epitaphs:soulbound 1"
+    },
+    {
+      "action": "command",
+      "cmd": "item replace entity @s weapon.mainhand with minecraft:iron_chestplate"
+    },
+    {
+      "action": "command",
+      "cmd": "enchant @s epitaphs:experience_soulbound 1"
+    },
+    {
+      "action": "command",
+      "cmd": "epitaphs uuid @s"
+    },
+    {
+      "action": "assert_message",
+      "contains": "has the following uuid"
     },
     {
       "action": "command",
@@ -22,16 +50,59 @@
     },
     {
       "action": "command",
+      "cmd": "epitaphs list uuid 00000000-0000-0000-0000-000000000001"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No position data available for 00000000-0000-0000-0000-000000000001"
+    },
+    {
+      "action": "command",
       "cmd": "epitaphs highlight clear"
     },
     {
       "action": "assert_message",
       "contains": "Cleared last tracked location"
+    },
+    {
+      "action": "command",
+      "cmd": "epitaphs files uuid 00000000-0000-0000-0000-000000000001"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No backups available for 00000000-0000-0000-0000-000000000001"
+    },
+    {
+      "action": "command",
+      "cmd": "epitaphs save @s"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Successfully saved player"
+    },
+    {
+      "action": "command",
+      "cmd": "epitaphs save"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Successfully saved all players"
+    },
+    {
+      "action": "command",
+      "cmd": "epitaphs recover uuid 00000000-0000-0000-0000-000000000001 999"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Failed to recover 999 to 00000000-0000-0000-0000-000000000001"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*epitaphs",
     "panicked at.*epitaphs",
-    "refused.*epitaphs"
+    "refused.*epitaphs",
+    "recipes: invalid ingredient",
+    "invalid data file.*epitaphs",
+    "mod epitaphs: invalid data file"
   ]
 }

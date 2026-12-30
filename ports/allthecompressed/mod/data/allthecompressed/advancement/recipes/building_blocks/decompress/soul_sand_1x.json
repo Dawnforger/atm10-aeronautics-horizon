@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/soul_sand_1x"
+        "recipes": [
+          "allthecompressed:decompress/soul_sand_1x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -42,6 +42,29 @@ pub fn item_id(host: &dyn Host, stack: &ItemStack) -> String {
     stack.item().id(host)
 }
 
+/// Resolve a `FluidIdentity` to its canonical namespaced ID (e.g. `minecraft:water`).
+pub fn fluid_identity_id(host: &dyn Host, identity: &FluidIdentity) -> String {
+    match *identity {
+        FluidIdentity::Resolved(key) => key.id(host),
+        FluidIdentity::Unresolved(handle) => handle.id(host),
+        _ => String::new(),
+    }
+}
+
+/// Compute horizontal facing matching vanilla `BlockPlaceContext.getHorizontalDirection()`.
+pub fn horizontal_facing_from_yaw(yaw: f32) -> Side {
+    let wrapped = yaw.rem_euclid(360.0);
+    if !(45.0..315.0).contains(&wrapped) {
+        Side::South
+    } else if wrapped < 135.0 {
+        Side::West
+    } else if wrapped < 225.0 {
+        Side::North
+    } else {
+        Side::East
+    }
+}
+
 /// Resolve a block's canonical namespaced ID via the host.
 pub fn block_id(host: &dyn Host, block: Option<BlockKey>) -> String {
     block.map(|b| b.id(host)).unwrap_or_default()
@@ -145,8 +168,8 @@ pub fn execute_transfer_job(host: &mut dyn ServerHost, job: &TransferJob) -> u64
                                 if filters.is_empty() {
                                     return true;
                                 }
-                                let label = format!("{:?}", res.fluid());
-                                let candidate = FilterCandidate::simple(&label);
+                                let id = fluid_identity_id(_h, res.fluid());
+                                let candidate = FilterCandidate::simple(&id);
                                 filters_match(fmode, filters, &candidate)
                             },
                             remaining,

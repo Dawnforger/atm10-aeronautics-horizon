@@ -1,0 +1,17 @@
+{
+  "port_id": "ars_elemancy",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "250 upstream recipes (7 ars_nouveau:imbuement, 27 ars_nouveau:enchanting_apparatus, 215 sauce:armor_upgrade, 1 ars_elemancy:armor_upgrade) depend on unported ars_nouveau/ars_elemental/sauce serializers and items.",
+    "Curios slots (curios:an_focus, curios:bracelet) do not exist in Horizon 0342a42; foci/bangles use mainhand/offhand fallback and data/curios/ is intentionally omitted to avoid namespace collisions.",
+    "Ars Nouveau spell casting integration (SchoolFocusMixin glyph amplify/discount, SPELL_DAMAGE_EFFECT, MANA_REGEN_EFFECT, SHOCKED_EFFECT) and Sauce summon_power attribute are absent; focus passive effects map to vanilla strength/regeneration/dolphins_grace and an internal per-player mana pool.",
+    "GeckoLib 3D animated armor/focus renderers (16 geo models, 1 animation) and ars_nouveau Patchouli guide page are not ported; worn armor renders with diamond asset_id fallback.",
+    "Conditional bangle speed bonuses (Fire +0.035 when biome temp > 1.8, Water +0.035 when in water/rain) cannot query world state inside stateless Hooks::item_attribute_modifier (no host parameter); both are modeled in rules::bangle_modifiers_with_env and documented in tooltips."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 105 items). Verified dist/ars_elemancy.hmod (107,816 B, 229 entries, SHA-256 f2dc79bf..., texture_audit 100% ok=True, STATIC_OK #398). Live wave_verify.py passed 19/19 steps in 3.58s with 0 ars_elemancy errors (the 100 log_errors in the shared batch were all from apothic_attributes). Visual check n/a (0 declared blocks)."
+}

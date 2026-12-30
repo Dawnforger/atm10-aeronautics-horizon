@@ -104,19 +104,20 @@ ALLOY_BLENDS = [
 ]
 
 
-def ing(spec: str) -> dict:
-    if spec.startswith("#"):
-        return {"tag": spec[1:]}
-    return {"item": spec}
+def ing(spec: str) -> str:
+    """MC 26.x flat ingredient: `"ns:item"` or `"#ns:tag"`."""
+    return spec
 
 
 def clean_generated_dirs() -> None:
     if DATA_DIR.exists():
         shutil.rmtree(DATA_DIR)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    # ARR policy: ensure mod/assets stays completely empty (zero copied upstream assets).
-    if ASSETS_DIR.exists():
-        shutil.rmtree(ASSETS_DIR)
+    # ARR policy: mod/assets only ever holds clean-room `items/*.json` + the blocks atlas;
+    # upstream textures/models/blockstates/lang come from the `[[jar]]` layer.
+    for sub in (ASSETS_DIR / NS / "items", ASSETS_DIR / "minecraft" / "atlases"):
+        if sub.exists():
+            shutil.rmtree(sub)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -229,46 +230,32 @@ def write_worldgen() -> tuple[int, int]:
 
 
 def ore_loot_table(block_id: str, drop_id: str) -> dict:
+    """26.x block loot: pool `rolls` int, entry `condition` (predicate id) + `modifier` list."""
     return {
         "type": "minecraft:block",
         "pools": [
             {
-                "rolls": 1.0,
-                "bonus_rolls": 0.0,
+                "rolls": 1,
                 "entries": [
                     {
                         "type": "minecraft:alternatives",
                         "children": [
                             {
                                 "type": "minecraft:item",
+                                "condition": "minecraft:tool/can_silk_touch",
                                 "name": block_id,
-                                "conditions": [
-                                    {
-                                        "condition": "minecraft:match_tool",
-                                        "predicate": {
-                                            "predicates": {
-                                                "minecraft:enchantments": [
-                                                    {
-                                                        "enchantments": "minecraft:silk_touch",
-                                                        "levels": {"min": 1},
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                    }
-                                ],
                             },
                             {
                                 "type": "minecraft:item",
-                                "name": drop_id,
-                                "functions": [
+                                "modifier": [
                                     {
-                                        "function": "minecraft:apply_bonus",
+                                        "type": "minecraft:apply_bonus",
                                         "enchantment": "minecraft:fortune",
                                         "formula": "minecraft:ore_drops",
                                     },
-                                    {"function": "minecraft:explosion_decay"},
+                                    {"type": "minecraft:explosion_decay"},
                                 ],
+                                "name": drop_id,
                             },
                         ],
                     }
@@ -284,9 +271,8 @@ def self_drop_loot_table(block_id: str) -> dict:
         "type": "minecraft:block",
         "pools": [
             {
-                "rolls": 1.0,
-                "bonus_rolls": 0.0,
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
+                "rolls": 1,
+                "condition": {"type": "minecraft:survives_explosion"},
                 "entries": [{"type": "minecraft:item", "name": block_id}],
             }
         ],
@@ -441,6 +427,51 @@ def write_tags() -> int:
         emit_tag("c", "item", f"gears/{name}", [f"{NS}:{name}_gear"])
         emit_tag("c", "item", f"plates/{name}", [f"{NS}:{name}_plate"])
         emit_tag("c", "item", f"rods/{name}", [f"{NS}:{name}_rod"])
+
+    # Parent convention tags (mirror upstream `data/c/tags/{block,item}/<kind>.json`).
+    ingot_names = [n for n, *_ in INGOTS]
+    alloy_names = [n for n, _ in ALLOYS]
+    gem_names = [n for n, *_ in GEMS]
+    dust_ore_names = [n for n, *_ in DUSTS]
+    vanilla3 = ["copper", "iron", "gold"]
+    ore_names = ingot_names + gem_names + dust_ore_names
+    kind_children: dict[str, list[str]] = {
+        "ores": [f"ores/{n}" for n in ore_names],
+        "storage_blocks": (
+            [f"storage_blocks/raw_{n}" for n in ingot_names]
+            + [f"storage_blocks/{n}" for n in gem_names + dust_ore_names + ingot_names + alloy_names]
+        ),
+    }
+    for kind in ("block", "item"):
+        for parent in ("ores", "storage_blocks"):
+            emit_tag("c", kind, parent, [f"#c:{c}" for c in kind_children[parent]])
+        for variant, sub in (("", "stone"), ("deepslate_", "deepslate"), ("nether_", "netherrack"),
+                             ("end_", "end_stone"), ("other_", "ancient_stone")):
+            emit_tag("c", kind, f"ores_in_ground/{sub}", [f"{NS}:{variant}{n}_ore" for n in ore_names])
+    item_parents = {
+        "ingots": [f"ingots/{n}" for n in ingot_names + alloy_names],
+        "nuggets": [f"nuggets/{n}" for n in ingot_names + alloy_names + ["copper"]],
+        "raw_materials": [f"raw_materials/{n}" for n in ingot_names],
+        "dusts": [f"dusts/{n}" for n in ingot_names + alloy_names + gem_names + dust_ore_names + vanilla3 + ["diamond", "netherite"]],
+        "gears": [f"gears/{n}" for n in ingot_names + alloy_names + vanilla3 + ["diamond", "netherite"]],
+        "plates": [f"plates/{n}" for n in ingot_names + alloy_names + vanilla3 + ["diamond", "netherite"]],
+        "rods": [f"rods/{n}" for n in ingot_names + alloy_names + vanilla3 + ["diamond", "netherite"]],
+        "gems": [f"gems/{n}" for n in gem_names],
+        "clumps": [f"clumps/{n}" for n in ingot_names + vanilla3],
+        "crystals": [f"crystals/{n}" for n in ingot_names + vanilla3],
+        "shards": [f"shards/{n}" for n in ingot_names + vanilla3],
+        "dirty_dusts": [f"dirty_dusts/{n}" for n in ingot_names + vanilla3],
+    }
+    for parent, kids in item_parents.items():
+        emit_tag("c", "item", parent, [f"#c:{k}" for k in kids])
+
+    # Molten block tags (`c:molten_<name>` block tag, upstream parity).
+    for name, _ in [(n, c) for n, c, *_ in INGOTS] + ALLOYS + VANILLA_FLUIDS:
+        emit_tag("c", "block", f"molten_{name}", [f"{NS}:molten_{name}"])
+
+    # Vanilla storage-block tags used by the copper/iron ore hammer recipes (merge with convention tags).
+    emit_tag("c", "item", "storage_blocks/copper", ["minecraft:copper_block"])
+    emit_tag("c", "item", "storage_blocks/iron", ["minecraft:iron_block"])
 
     # Molten fluid tags
     for name, _ in [(n, c) for n, c, *_ in INGOTS] + ALLOYS + VANILLA_FLUIDS:
@@ -672,6 +703,106 @@ def write_creative_tab() -> int:
     return len(items)
 
 
+def _jar_names_and_reader():
+    import zipfile
+    if not JAR_PATH.exists():
+        raise SystemExit(f"upstream jar not found for asset resolution: {JAR_PATH}")
+    z = zipfile.ZipFile(JAR_PATH)
+    return set(z.namelist()), z
+
+
+def write_assets() -> tuple[int, int]:
+    """Clean-room `items/*.json` (26.x item model definitions) + `blocks.json` atlas.
+
+    Models/textures are NOT copied: every `alltheores:item/<id>` model and texture is served by the
+    `[[jar]]` layer. NeoForge `fluid_container` bucket models are unsupported by Horizon, so the 23
+    molten buckets use the vanilla `minecraft:item/lava_bucket` model.
+    """
+    names, z = _jar_names_and_reader()
+    tab = json.loads((DATA_DIR / NS / "horizon" / "creative_tab" / "alltheores.json").read_text())
+    ids = [i.split(":", 1)[1] for i in tab["items"]]
+    textures: set[str] = set()
+
+    def walk(model_id: str, owner: str) -> None:
+        ns, path = model_id.split(":", 1) if ":" in model_id else ("minecraft", model_id)
+        if ns == "minecraft":
+            return
+        f = f"assets/{ns}/models/{path}.json"
+        if f not in names:
+            raise SystemExit(f"{owner}: model {model_id} missing from jar ({f})")
+        m = json.loads(z.read(f))
+        if "loader" in m:
+            raise SystemExit(f"{owner}: custom loader model {model_id}")
+        if "parent" in m:
+            walk(m["parent"], owner)
+        for tex in (m.get("textures") or {}).values():
+            if tex.startswith("#"):
+                continue
+            tns, tp = tex.split(":", 1) if ":" in tex else ("minecraft", tex)
+            if tns == NS:
+                if f"assets/{tns}/textures/{tp}.png" not in names:
+                    raise SystemExit(f"{owner}: texture {tex} missing from jar")
+                textures.add(f"{tns}:{tp}")
+
+    for i in ids:
+        if i.startswith("molten_") and i.endswith("_bucket"):
+            model = "minecraft:item/lava_bucket"
+        else:
+            model = f"{NS}:item/{i}"
+            walk(model, i)
+        cc.write_json(
+            ASSETS_DIR / NS / "items" / f"{i}.json",
+            {"model": {"type": "minecraft:model", "model": model}},
+        )
+    # Molten fluid sprites (still + flowing) come from the jar too.
+    textures.update({f"{NS}:block/fluid/molten_metal", f"{NS}:block/fluid/molten_metal_flow"})
+    for t in textures:
+        if f"assets/{NS}/textures/{t.split(':', 1)[1]}.png" not in names:
+            raise SystemExit(f"atlas texture {t} missing from jar")
+    cc.write_json(
+        ASSETS_DIR / "minecraft" / "atlases" / "blocks.json",
+        {"sources": [{"type": "single", "resource": t} for t in sorted(textures)]},
+    )
+    return len(ids), len(textures)
+
+
+def write_advancements() -> int:
+    """Recipe-unlock advancements (one per recipe), 26.x schema (plural `recipes`, flat item sets)."""
+    count = 0
+    recipe_root = DATA_DIR / NS / "recipe"
+    for f in sorted(recipe_root.rglob("*.json")):
+        rel = f.relative_to(recipe_root).with_suffix("").as_posix()
+        r = json.loads(f.read_text())
+        if "ingredients" in r:
+            cands = r["ingredients"]
+        elif "key" in r:
+            cands = list(r["key"].values())
+        else:
+            cands = [r["ingredient"]]
+        trig = next((c for c in cands if c != "#alltheores:ore_hammers"), cands[0])
+        crit = "has_" + trig.split(":")[-1].replace("/", "_")
+        cc.write_json(
+            DATA_DIR / NS / "advancement" / "recipes" / "misc" / f"{rel}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": {
+                    crit: {
+                        "trigger": "minecraft:inventory_changed",
+                        "conditions": {"items": [{"items": trig}]},
+                    },
+                    "has_the_recipe": {
+                        "trigger": "minecraft:recipe_unlocked",
+                        "conditions": {"recipes": [f"{NS}:{rel}"]},
+                    },
+                },
+                "requirements": [["has_the_recipe", crit]],
+                "rewards": {"recipes": [f"{NS}:{rel}"]},
+            },
+        )
+        count += 1
+    return count
+
+
 def ensure_use_jar() -> None:
     manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
     if "[[jar]]" in manifest and JAR_PATH.exists():
@@ -688,11 +819,13 @@ def main() -> None:
     tags = write_tags()
     recipes = write_recipes()
     tab_items = write_creative_tab()
+    adv = write_advancements()
+    items_n, atlas_n = write_assets()
     if JAR_PATH.exists():
         ensure_use_jar()
     print(
         f"[ARR_USE_JAR clean-room] fluids={fluids} cf={cf} pf={pf} "
-        f"loot={loot} tags={tags} recipes={recipes} creative_tab_items={tab_items} mod/assets=EMPTY"
+        f"loot={loot} tags={tags} recipes={recipes} creative_tab_items={tab_items} advancements={adv} item_defs={items_n} atlas_textures={atlas_n}"
     )
 
 

@@ -7,5 +7,19 @@
     "sounds": "minecraft:stone",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north"
   }
 }

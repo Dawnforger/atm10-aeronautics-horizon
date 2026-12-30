@@ -1,6 +1,6 @@
 {
   "mod_id": "refurbished_furniture",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-bdb277328573/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -28,45 +28,275 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='444' matched=True seen=['refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
+      "detail": "needle='444' matched=True seen=['refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.refurbished_furniture.wrench] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Recipes for refurbished_furniture:cutting_board_slicing: 41\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [item.refurbished_furniture.cheese_toastie] to Player93151\"],\"ok\":true}"
+      "detail": "needle='41' matched=True seen=['refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0', 'Recipes for refurbished_furniture:cutting_board_slicing: 41', 'Recipes for refurbished_furniture:cutting_board_slicing: 41', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Recipes for refurbished_furniture:oven_baking: 4\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 3, 64, 0\"],\"ok\":true}"
+      "detail": "needle='4' matched=True seen=['Recipes for refurbished_furniture:oven_baking: 4', 'Recipes for refurbished_furniture:oven_baking: 4', 'Recipes for refurbished_furniture:cutting_board_slicing: 41', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 5, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No mailboxes registered.\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Electricity: nodes=2 generators=1 links=0 powered=0 radius=80 max_nodes=64\"],\"ok\":true}"
+      "detail": "needle='No mailboxes' matched=True seen=['No mailboxes registered.', 'Recipes for refurbished_furniture:oven_baking: 4', 'Recipes for refurbished_furniture:cutting_board_slicing: 41', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
     },
     {
-      "step": "10:assert_message",
+      "step": "10:command",
       "ok": true,
-      "detail": "needle='radius=80' matched=True seen=['Changed the block at 0, 64, 0', 'Gave 4 [item.refurbished_furniture.cheese_toastie] to Player93151', 'Gave 1 [item.refurbished_furniture.wrench] to Player93151', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
+      "detail": "{\"chat\":[\"Tracked fluid fixtures: 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Tracked fluid fixtures:' matched=True seen=['No mailboxes registered.', 'Recipes for refurbished_furniture:oven_baking: 4', 'Recipes for refurbished_furniture:cutting_board_slicing: 41', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Withdrew 0 XP from recycle bins.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='0 XP' matched=True seen=['No mailboxes registered.', 'Recipes for refurbished_furniture:oven_baking: 4', 'Recipes for refurbished_furniture:cutting_board_slicing: 41', 'Recipes for refurbished_furniture:workbench_constructing: 444', 'refurbished_furniture: 449 blocks, 23 items | nodes=0 generators=0 links=0 powered=0 | recipes=504 mailboxes=0']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.refurbished_furniture.wrench] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [item.refurbished_furniture.cheese_toastie] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.refurbished_furniture.knife] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Electricity: nodes=9 generators=1 links=0 powered=0 radius=80 max_nodes=64\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='radius=80' matched=True seen=['Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Changed the block at 10, 99, 0']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Linked [0, 100, 0] <-> [10, 100, 0]\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='Linked' matched=True seen=['Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Electricity: nodes=9 generators=1 links=1 powered=0 radius=80 max_nodes=64\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_message",
+      "ok": true,
+      "detail": "needle='links=1' matched=True seen=['Changed the block at 10, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0']"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.refurbished_furniture.oak_chair] from loot table refurbished_furniture:blocks/oak_chair\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_message",
+      "ok": true,
+      "detail": "needle='oak_chair' matched=True seen=['Changed the block at 0, 100, 2', 'Changed the block at 10, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0']"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.refurbished_furniture.oak_crate] from loot table refurbished_furniture:blocks/oak_crate\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_message",
+      "ok": true,
+      "detail": "needle='oak_crate' matched=True seen=['Changed the block at 2, 100, 2', 'Changed the block at 0, 100, 2', 'Changed the block at 10, 100, 0', 'Changed the block at 8, 100, 0', 'Changed the block at 6, 100, 0']"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.refurbished_furniture.dark_stove] from loot table refurbished_furniture:blocks/dark_stove\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_message",
+      "ok": true,
+      "detail": "needle='dark_stove' matched=True seen=['Changed the block at 4, 100, 2', 'Changed the block at 2, 100, 2', 'Changed the block at 0, 100, 2', 'Changed the block at 10, 100, 0', 'Changed the block at 8, 100, 0']"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.refurbished_furniture.dark_fridge] from loot table refurbished_furniture:blocks/dark_fridge\"],\"ok\":true}"
+    },
+    {
+      "step": "54:assert_message",
+      "ok": true,
+      "detail": "needle='dark_fridge' matched=True seen=['Changed the block at 6, 100, 2', 'Changed the block at 4, 100, 2', 'Changed the block at 2, 100, 2', 'Changed the block at 0, 100, 2', 'Changed the block at 10, 100, 0']"
+    },
+    {
+      "step": "55:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.refurbished_furniture.frying_pan] from loot table refurbished_furniture:blocks/frying_pan\"],\"ok\":true}"
+    },
+    {
+      "step": "56:assert_message",
+      "ok": true,
+      "detail": "needle='frying_pan' matched=True seen=['Changed the block at 8, 100, 2', 'Changed the block at 6, 100, 2', 'Changed the block at 4, 100, 2', 'Changed the block at 2, 100, 2', 'Changed the block at 0, 100, 2']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.62s\nload items: 0.79s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-refurbished_furniture-1239044-68921.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 348.066042ms\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 414.599937ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.9
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/8213ede1c143a9d0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4823 images in 4615 places (208 repeats share one)\nHorizon: block sprites: 1357 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.63s\nload items: 0.82s\nHorizon: resources loaded in 0.9s; 44378 block states, 2242 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-refurbished_furniture-464647-58541.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 385.64368ms\nHorizon: network recipes key: mods=6f0448 features=37c0c1 packs=168489 resources=ae1d00 defaults=30ce23 recipes=e3cb3c\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 451.337948ms\nHorizon: network recipes key: mods=73f2fd features=7a0494 packs=d34eb6 resources=abb3cd defaults=171ff6 recipes=e8b7e7\nHorizon: the network recipes are built (1993 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.49
 }

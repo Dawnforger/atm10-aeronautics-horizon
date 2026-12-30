@@ -297,6 +297,87 @@ mod tests {
         assert!(is_p2p_attunement_item("mekanism:basic_chemical_tank"));
         assert!(!is_p2p_attunement_item("minecraft:bucket"));
         assert_eq!(parse_capacities("100,200, 300"), Some(vec![100, 200, 300]));
+        assert_eq!(parse_capacities("0,0"), Some(vec![0, 0]));
+        assert_eq!(parse_capacities(""), None);
+        assert_eq!(parse_capacities("100,"), None);
         assert_eq!(parse_capacities("bad"), None);
+        assert_eq!(format_qio_frequency("base"), "QIO Frequency (base)");
+    }
+
+    #[test]
+    fn available_space_and_blacklist_normalize_unnamespaced_ids() {
+        let mut cell = ChemicalCellState::new(CellSpec {
+            tier: Tier::T1k,
+            portable: false,
+        });
+        for name in ["oxygen", "hydrogen", "chlorine", "sulfuric_acid", "ethene"] {
+            assert_eq!(
+                cell.insert(name, 1_000, false, false),
+                InsertResult::Inserted(1_000)
+            );
+        }
+        // Cell is at 5/5 types, so unnormalized "oxygen" MUST match stored "mekanism:oxygen".
+        let expected = (1_024u64 - 5 * 8) * AMOUNT_PER_BYTE - 5_000;
+        assert_eq!(cell.available_space_for("oxygen"), expected);
+        assert_eq!(cell.available_space_for("MEKANISM:OXYGEN"), expected);
+        assert_eq!(cell.available_space_for("brine"), 0);
+
+        // Unnamespaced radioactive ids are rejected across all guards.
+        assert!(is_chemical_blacklisted("polonium", false));
+        assert!(is_chemical_blacklisted("PLUTONIUM", false));
+        assert!(!condenser_accepts("nuclear_waste", false));
+        assert!(!can_void_overflow(true, "spent_nuclear_waste", false));
+    }
+
+    #[test]
+    fn upgrade_cards_and_equal_distribution_match_upstream() {
+        let storage_1k = CellSpec {
+            tier: Tier::T1k,
+            portable: false,
+        };
+        assert_eq!(
+            storage_1k.supported_upgrades(),
+            &[
+                (UpgradeCard::Inverter, 1),
+                (UpgradeCard::EqualDistribution, 1),
+                (UpgradeCard::Void, 1),
+            ]
+        );
+        assert_eq!(UpgradeCard::Inverter.label(), "Inverter");
+        assert_eq!(UpgradeCard::EqualDistribution.label(), "Equal Distribution");
+        assert_eq!(UpgradeCard::Void.label(), "Void");
+        assert_eq!(UpgradeCard::Energy.label(), "Energy");
+        assert_eq!(UpgradeCard::Inverter.item_id(), "ae2:inverter_card");
+        assert_eq!(
+            UpgradeCard::EqualDistribution.item_id(),
+            "ae2:equal_distribution_card"
+        );
+        assert_eq!(UpgradeCard::Void.item_id(), "ae2:void_card");
+        assert_eq!(UpgradeCard::Energy.item_id(), "ae2:energy_card");
+
+        // (1024 - 5 * 8) * 8000 / 5 = 1,574,400 mB per type.
+        assert_eq!(storage_1k.equal_distribution_per_type_limit(), 1_574_400);
+
+        let portable_1k = CellSpec {
+            tier: Tier::T1k,
+            portable: true,
+        };
+        assert_eq!(
+            portable_1k.supported_upgrades(),
+            &[(UpgradeCard::Inverter, 1), (UpgradeCard::Energy, 2)]
+        );
+    }
+
+    #[test]
+    fn decode_skips_invalid_and_zero_entries() {
+        let spec = CellSpec {
+            tier: Tier::T4k,
+            portable: false,
+        };
+        let decoded = ChemicalCellState::decode(
+            spec,
+            " ;mekanism:oxygen=0;BAD ID=500;mekanism:chlorine=abc;mekanism:hydrogen=250; ",
+        );
+        assert_eq!(decoded.entries(), vec![("mekanism:hydrogen", 250)]);
     }
 }

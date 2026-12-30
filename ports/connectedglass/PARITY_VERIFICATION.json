@@ -1,0 +1,15 @@
+{
+  "port_id": "connectedglass",
+  "verdict": "APPROVED",
+  "parity_pct": 96,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Fusion model modifier `pane_culling_fix` (`assets/connectedglass/fusion/model_modifiers/blocks/pane_culling_fix.json`) is not implemented by Horizon 0342a42's `horizon-optifine` Fusion loader (core `fusion:connecting`, `pieced` layout, and `fusion:is_same_block`/`fusion:or`/`fusion:match_state`/`fusion:is_direction` ARE supported).",
+    "35 optional `rechiseled:chiseling` compat recipes (`data/connectedglass/chiseling_recipes/*.json`) are omitted because Rechiseled is not present and foreign namespaces must not be declared.",
+    "Client-side textures, models, blockstates, and lang rely on the player's local `connectedglass-1.1.14-neoforge-mc1.21.jar` via client-only `[[jar]]` layer (`ARR_USE_JAR`); zero ARR assets are bundled in the `.hmod`."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 119 declared blocks: 68 full, 51 panes, 17 tinted, 112 beacon-tinting; 301 flat recipes, 301 recipe-unlock advancements, 13 tags). Verified dist/connectedglass.hmod (383,265 B, SHA-256 56b96407..., texture_audit 100% ok=True, STATIC_OK #489). Live wave_verify.py passed 40/40 steps in 8.82s (0 log_errors), incl. pane connectivity (east/north/west=true), light_block=15 tinted glass, beacon color #B02E26, loot drop, and unknown block handling. Visual check PASS 12/12 sampled blocks in connectedglass_blocks.png (borderless, clear, scratched, tinted, colored full + panes), 0 checkerboards, 0 connectedglass texture warnings (16 unrelated relics gui/tooltip/frame warnings logged while relics was co-installed)."
+}

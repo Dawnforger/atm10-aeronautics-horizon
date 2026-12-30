@@ -42,12 +42,20 @@
    - `jar allthetweaks 2.12.1 (0281a730712c): verified`
    - Bundle audit confirmed **zero** upstream textures, models, sounds, or lang files inside `.hmod`.
 
+## Wave 4 audit update
+
+- `texture_audit.py allthetweaks`: `tex=100% ok=True blk=8/8 itm=21/21 mtex=0 arr=0` (earlier 64% was an audit false positive: unqualified jar texture ids like `block/end_stone` resolve to `minecraft:`; fixed in scaffold by coordinator). Upstream `mini_*` diorama models are kept via `[[jar]]`.
+- Loot tables migrated to the 26.4.1 schema (`rolls: 1`, pool-level `condition: {type}`, no `bonus_rolls`).
+- `nether_star_block` recipe uses `minecraft:nether_star` (Horizon ships no `c:nether_stars`).
+- `assets/minecraft/atlases/blocks.json` registers `allthetweaks:block/{atm_star_block,ender_pearl_block,greg_star_block,nether_star_block,trophy_atm}`.
+- Cross-mod data (mekanism crusher recipe, silentgear tier5 tag) is inlined in `mod/src/optional_data.rs` and emitted by `data_pack_files` only when the mod is loaded (FakeHost test `data_pack_files_gated_on_mekanism_and_silentgear`).
+- Logic tests now 15/15 (adds 6 data-schema checks incl. ARR guard: only `.json` clean-room files in `mod/assets`); FakeHost 7/7.
+
 ## Live Headless Spec (`tests/headless_spec.json`)
 
-Pending wave-level `horizon-launcher native-build` (not run inside worker per swarm rules). Checks:
-- `allthetweaks info` -> message contains `"8 blocks"`
-- `allthetweaks items` -> message contains `"withers_compass"`
-- `allthetweaks packmode 2` -> message contains `"ATM10: To The Sky"`
-- `give @p allthetweaks:atm_star 1` -> inventory assertion
-- `setblock 0 64 0 allthetweaks:atm_star_block` -> block assertion
-- `setblock 1 64 0 allthetweaks:mini_nether[facing=south]` -> block assertion
+Pending wave-level run (not run inside worker per swarm rules; live runs currently paused by launcher run-lease). 85 steps, open-air `y=100`:
+- `allthetweaks info|items|blocks|packmode <n>` message assertions
+- all 8 blocks: `setblock`, `assert_block`, `loot give @p mine` -> `assert_inventory` self-drop
+- 4 `mini_nether[facing=*]` states
+- all 13 items via `give` + `assert_inventory`
+- forbidden log patterns: missing texture/model for `allthetweaks:`, `recipes: invalid ingredient`, `invalid data file`, unregistered serializers, panics

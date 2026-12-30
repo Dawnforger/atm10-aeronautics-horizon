@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:salt_block",
-      "required": false
-    }
+    "alltheores:salt_block"
   ]
 }

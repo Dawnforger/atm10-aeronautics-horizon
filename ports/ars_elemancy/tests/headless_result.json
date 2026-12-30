@@ -1,14 +1,14 @@
 {
   "mod_id": "ars_elemancy",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-85c806496db8/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-41bac641073e/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
-  "ok": true,
+  "ok": false,
   "steps": [
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='105 items' matched=True seen=['Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+      "detail": "needle='105 items' matched=True seen=['Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
     },
     {
       "step": "2:command",
@@ -28,25 +28,181 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='elemancer' matched=True seen=['Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+      "detail": "needle='elemancer' matched=True seen=['Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Mana 100/100 (+10.0/s) | fire: +0.0 def / +0.0 pwr, water: +0.0 def / +0.0 pwr, earth: +0.0 def / +0.0 pwr, air: +0.0 def / +0.0 pwr\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='+75.0 Def' matched=True seen=['ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+      "detail": "needle='Mana' matched=True seen=['Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Mana 100/100 (+10.0/s) | fire: +0.0 def / +0.0 pwr, water: +0.0 def / +0.0 pwr, earth: +0.0 def / +0.0 pwr, air: +0.0 def / +0.0 pwr', 'Mana 100/100 (+10.0/s) | fire: +0.0 def / +0.0 pwr, water: +0.0 def / +0.0 pwr, earth: +0.0 def / +0.0 pwr, air: +0.0 def / +0.0 pwr', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
     },
     {
       "step": "6:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Mana: 100.0 / 100.0 (regen +10.0/s)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Mana:' matched=True seen=['Mana: 100.0 / 100.0 (regen +10.0/s)', 'Mana: 100.0 / 100.0 (regen +10.0/s)', 'Mana 100/100 (+10.0/s) | fire: +0.0 def / +0.0 pwr, water: +0.0 def / +0.0 pwr, earth: +0.0 def / +0.0 pwr, air: +0.0 def / +0.0 pwr', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='+75.0 Def' matched=True seen=['ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr', 'Mana: 100.0 / 100.0 (regen +10.0/s)', 'Mana 100/100 (+10.0/s) | fire: +0.0 def / +0.0 pwr, water: +0.0 def / +0.0 pwr, earth: +0.0 def / +0.0 pwr, air: +0.0 def / +0.0 pwr', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ars_elemancy:lava_focus: School: Lava (fire + earth) | Major Focus: -25% mana cost, 2x school amplify (fireproof) | +0.20 Knockback Resistance (Earth) | Grants elemental passive bonuses (offhand/mainhand)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='+0.20 Knockback Resistance' matched=True seen=['ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr', 'Mana: 100.0 / 100.0 (regen +10.0/s)', 'Mana 100/100 (+10.0/s) | fire: +0.0 def / +0.0 pwr, water: +0.0 def / +0.0 pwr, earth: +0.0 def / +0.0 pwr, air: +0.0 def / +0.0 pwr', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [item.ars_elemancy.tempest_focus] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.ars_elemancy.lava_bangle] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.ars_elemancy.elemancer_essence] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.ars_elemancy.elemancer_chestplate] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4/4 pieces of Tempest heavy armor.\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='4/4' matched=True seen=['ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr', 'Mana: 100.0 / 100.0 (regen +10.0/s)', 'Mana 100/100 (+10.0/s) | fire: +0.0 def / +0.0 pwr, water: +0.0 def / +0.0 pwr, earth: +0.0 def / +0.0 pwr, air: +0.0 def / +0.0 pwr', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
     }
   ],
-  "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c9bf5acb2595f166\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4717 images in 4526 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.44s\nload pack tables: 0.53s\nload items: 0.67s\nHorizon: resources loaded in 0.7s; 37880 block states, 1842 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ars_elemancy-794198-49061.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 123.902812ms\nHorizon: network recipes key: mods=bb2953 features=56d864 packs=11fd20 resources=9809af defaults=5bf3d9 recipes=24d260\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 161.681757ms\nHorizon: network recipes key: mods=fdc9cf features=21a526 packs=917c3e resources=a6e490 defaults=c7114c recipes=3517cc\nHorizon: the network recipes are built (33 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 2.71
+  "log_errors": [
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/absorption_from_awkward.json skipped: recipe data/apothic_attributes/recipe/absorption_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/extra_long_flying_from_long_flying.json skipped: recipe data/apothic_attributes/recipe/extra_long_flying_from_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/fatigue_from_haste.json skipped: recipe data/apothic_attributes/recipe/fatigue_from_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/flying_from_levitation.json skipped: recipe data/apothic_attributes/recipe/flying_from_levitation.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/grievous_from_vitality.json skipped: recipe data/apothic_attributes/recipe/grievous_from_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/haste_from_awkward.json skipped: recipe data/apothic_attributes/recipe/haste_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/knowledge_from_awkward.json skipped: recipe data/apothic_attributes/recipe/knowledge_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/levitation_from_slow_falling.json skipped: recipe data/apothic_attributes/recipe/levitation_from_slow_falling.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_absorption.json skipped: recipe data/apothic_attributes/recipe/lingering_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_extra_long_flying.json skipped: recipe data/apothic_attributes/recipe/lingering_extra_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_fatigue.json skipped: recipe data/apothic_attributes/recipe/lingering_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_flying.json skipped: recipe data/apothic_attributes/recipe/lingering_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_grievous.json skipped: recipe data/apothic_attributes/recipe/lingering_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_haste.json skipped: recipe data/apothic_attributes/recipe/lingering_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_knowledge.json skipped: recipe data/apothic_attributes/recipe/lingering_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_levitation.json skipped: recipe data/apothic_attributes/recipe/lingering_levitation.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_absorption.json skipped: recipe data/apothic_attributes/recipe/lingering_long_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_fatigue.json skipped: recipe data/apothic_attributes/recipe/lingering_long_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_flying.json skipped: recipe data/apothic_attributes/recipe/lingering_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_grievous.json skipped: recipe data/apothic_attributes/recipe/lingering_long_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_haste.json skipped: recipe data/apothic_attributes/recipe/lingering_long_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_knowledge.json skipped: recipe data/apothic_attributes/recipe/lingering_long_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_resistance.json skipped: recipe data/apothic_attributes/recipe/lingering_long_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_sundering.json skipped: recipe data/apothic_attributes/recipe/lingering_long_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_vitality.json skipped: recipe data/apothic_attributes/recipe/lingering_long_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_long_wither.json skipped: recipe data/apothic_attributes/recipe/lingering_long_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_resistance.json skipped: recipe data/apothic_attributes/recipe/lingering_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_absorption.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_fatigue.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_grievous.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_haste.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_knowledge.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_sundering.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_vitality.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_strong_wither.json skipped: recipe data/apothic_attributes/recipe/lingering_strong_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_sundering.json skipped: recipe data/apothic_attributes/recipe/lingering_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_vitality.json skipped: recipe data/apothic_attributes/recipe/lingering_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/lingering_wither.json skipped: recipe data/apothic_attributes/recipe/lingering_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_absorption_from_absorption.json skipped: recipe data/apothic_attributes/recipe/long_absorption_from_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_fatigue_from_fatigue.json skipped: recipe data/apothic_attributes/recipe/long_fatigue_from_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_fatigue_from_long_haste.json skipped: recipe data/apothic_attributes/recipe/long_fatigue_from_long_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_flying_from_flying.json skipped: recipe data/apothic_attributes/recipe/long_flying_from_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_grievous_from_grievous.json skipped: recipe data/apothic_attributes/recipe/long_grievous_from_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_grievous_from_long_vitality.json skipped: recipe data/apothic_attributes/recipe/long_grievous_from_long_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_haste_from_haste.json skipped: recipe data/apothic_attributes/recipe/long_haste_from_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_knowledge_from_knowledge.json skipped: recipe data/apothic_attributes/recipe/long_knowledge_from_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_resistance_from_resistance.json skipped: recipe data/apothic_attributes/recipe/long_resistance_from_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_sundering_from_long_resistance.json skipped: recipe data/apothic_attributes/recipe/long_sundering_from_long_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_sundering_from_sundering.json skipped: recipe data/apothic_attributes/recipe/long_sundering_from_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_vitality_from_vitality.json skipped: recipe data/apothic_attributes/recipe/long_vitality_from_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/long_wither_from_wither.json skipped: recipe data/apothic_attributes/recipe/long_wither_from_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/resistance_from_awkward.json skipped: recipe data/apothic_attributes/recipe/resistance_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_absorption.json skipped: recipe data/apothic_attributes/recipe/splash_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_extra_long_flying.json skipped: recipe data/apothic_attributes/recipe/splash_extra_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_fatigue.json skipped: recipe data/apothic_attributes/recipe/splash_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_flying.json skipped: recipe data/apothic_attributes/recipe/splash_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_grievous.json skipped: recipe data/apothic_attributes/recipe/splash_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_haste.json skipped: recipe data/apothic_attributes/recipe/splash_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_knowledge.json skipped: recipe data/apothic_attributes/recipe/splash_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_levitation.json skipped: recipe data/apothic_attributes/recipe/splash_levitation.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_absorption.json skipped: recipe data/apothic_attributes/recipe/splash_long_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_fatigue.json skipped: recipe data/apothic_attributes/recipe/splash_long_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_flying.json skipped: recipe data/apothic_attributes/recipe/splash_long_flying.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_grievous.json skipped: recipe data/apothic_attributes/recipe/splash_long_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_haste.json skipped: recipe data/apothic_attributes/recipe/splash_long_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_knowledge.json skipped: recipe data/apothic_attributes/recipe/splash_long_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_resistance.json skipped: recipe data/apothic_attributes/recipe/splash_long_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_sundering.json skipped: recipe data/apothic_attributes/recipe/splash_long_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_vitality.json skipped: recipe data/apothic_attributes/recipe/splash_long_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_long_wither.json skipped: recipe data/apothic_attributes/recipe/splash_long_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_resistance.json skipped: recipe data/apothic_attributes/recipe/splash_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_absorption.json skipped: recipe data/apothic_attributes/recipe/splash_strong_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_fatigue.json skipped: recipe data/apothic_attributes/recipe/splash_strong_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_grievous.json skipped: recipe data/apothic_attributes/recipe/splash_strong_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_haste.json skipped: recipe data/apothic_attributes/recipe/splash_strong_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_knowledge.json skipped: recipe data/apothic_attributes/recipe/splash_strong_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/splash_strong_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_sundering.json skipped: recipe data/apothic_attributes/recipe/splash_strong_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_vitality.json skipped: recipe data/apothic_attributes/recipe/splash_strong_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_strong_wither.json skipped: recipe data/apothic_attributes/recipe/splash_strong_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_sundering.json skipped: recipe data/apothic_attributes/recipe/splash_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_vitality.json skipped: recipe data/apothic_attributes/recipe/splash_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/splash_wither.json skipped: recipe data/apothic_attributes/recipe/splash_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_absorption_from_absorption.json skipped: recipe data/apothic_attributes/recipe/strong_absorption_from_absorption.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_fatigue_from_fatigue.json skipped: recipe data/apothic_attributes/recipe/strong_fatigue_from_fatigue.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_fatigue_from_strong_haste.json skipped: recipe data/apothic_attributes/recipe/strong_fatigue_from_strong_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_grievous_from_grievous.json skipped: recipe data/apothic_attributes/recipe/strong_grievous_from_grievous.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_grievous_from_strong_vitality.json skipped: recipe data/apothic_attributes/recipe/strong_grievous_from_strong_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_haste_from_haste.json skipped: recipe data/apothic_attributes/recipe/strong_haste_from_haste.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_knowledge_from_knowledge.json skipped: recipe data/apothic_attributes/recipe/strong_knowledge_from_knowledge.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_resistance_from_resistance.json skipped: recipe data/apothic_attributes/recipe/strong_resistance_from_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_sundering.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_sundering.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_vitality_from_vitality.json skipped: recipe data/apothic_attributes/recipe/strong_vitality_from_vitality.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_wither_from_wither.json skipped: recipe data/apothic_attributes/recipe/strong_wither_from_wither.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/sundering_from_resistance.json skipped: recipe data/apothic_attributes/recipe/sundering_from_resistance.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/vitality_from_awkward.json skipped: recipe data/apothic_attributes/recipe/vitality_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/wither_from_awkward.json skipped: recipe data/apothic_attributes/recipe/wither_from_awkward.json: reagent: invalid ingredient null",
+    "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/absorption_from_awkward.json skipped: recipe data/apothic_attributes/recipe/absorption_from_awkward.json: reagent: invalid ingredient null"
+  ],
+  "log_tail": "mod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_strong_resistance.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_sundering_from_sundering.json skipped: recipe data/apothic_attributes/recipe/strong_sundering_from_sundering.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_vitality_from_vitality.json skipped: recipe data/apothic_attributes/recipe/strong_vitality_from_vitality.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/strong_wither_from_wither.json skipped: recipe data/apothic_attributes/recipe/strong_wither_from_wither.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/sundering_from_resistance.json skipped: recipe data/apothic_attributes/recipe/sundering_from_resistance.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/vitality_from_awkward.json skipped: recipe data/apothic_attributes/recipe/vitality_from_awkward.json: reagent: invalid ingredient null\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/wither_from_awkward.json skipped: recipe data/apothic_attributes/recipe/wither_from_awkward.json: reagent: invalid ingredient null\nHorizon: resources loaded in 0.7s; 37840 block states, 1793 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ars_elemancy-74095-57185.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag apothic_attributes:cannot_critically_strike has unresolved required entries\nHorizon: damage tag apothic_attributes:is_non_physical has unresolved required entries\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: apothic_attributes:bleeding, apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag apothic_attributes:cannot_critically_strike as it is missing following references: apothic_attributes:current_hp_damage\nCouldn't load tag apothic_attributes:is_non_physical as it is missing following references: apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag apothic_attributes:cannot_critically_strike as it is missing following references: apothic_attributes:current_hp_damage\nCouldn't load tag apothic_attributes:is_non_physical as it is missing following references: apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: apothic_attributes:bleeding, apothic_attributes:detonation, apothic_attributes:fire_damage, apothic_attributes:cold_damage\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag apothic_attributes:cannot_critically_strike has unresolved required entries\nHorizon: damage tag apothic_attributes:is_non_physical has unresolved required entries\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 297.956451ms\nHorizon: live features ready in 357.842756ms\nHorizon: network recipes key: mods=085975 features=ae1984 packs=364569 resources=b92409 defaults=8886d0 recipes=c21c73\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag apothic_attributes:cannot_critically_strike has unresolved required entries\nHorizon: damage tag apothic_attributes:is_non_physical has unresolved required entries\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod apothic_attributes: invalid data file data/apothic_attributes/recipe/absorption_from_awkward.json skipped: recipe data/apothic_attributes/recipe/absorption_from_awkward.json: reagent: invalid ingredient null\nHorizon: network recipes key: mods=4c7f9d features=d42eb2 packs=8aa098 resources=5de91a defaults=12beb5 recipes=7a0474\nHorizon: the network recipes are built (38 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.58
 }

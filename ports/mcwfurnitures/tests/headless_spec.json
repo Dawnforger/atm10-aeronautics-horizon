@@ -22,16 +22,148 @@
     },
     {
       "action": "command",
+      "cmd": "mcwfurnitures lookup mcwfurnitures:oak_wardrobe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "storage=Some(Cabinet)"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwfurnitures lookup mcwfurnitures:cherry_drawer"
+    },
+    {
+      "action": "assert_message",
+      "contains": "storage=Some(Drawer)"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwfurnitures lookup mcwfurnitures:pink_couch"
+    },
+    {
+      "action": "assert_message",
+      "contains": "seat=Some(0.7)"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwfurnitures lookup mcwfurnitures:no_such_furniture"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown mcwfurnitures block: mcwfurnitures:no_such_furniture"
+    },
+    {
+      "action": "command",
       "cmd": "give @s mcwfurnitures:oak_chair 1"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 mcwfurnitures:oak_wardrobe"
+      "cmd": "give @s mcwfurnitures:cabinet_door 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mcwfurnitures:cabinet_drawer 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 mcwfurnitures:oak_wardrobe"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mcwfurnitures:oak_bookshelf"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mcwfurnitures:cherry_drawer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mcwfurnitures:spruce_desk"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mcwfurnitures:oak_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mcwfurnitures:oak_coffee_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 mcwfurnitures:birch_glass_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 mcwfurnitures:oak_chair"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 mcwfurnitures:oak_stool_chair"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 mcwfurnitures:pink_couch"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 0 mcwfurnitures:light_gray_chaise"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 22 100 0 mcwfurnitures:light_gray_couch"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 24 100 0 mcwfurnitures:oak_kitchen_sink"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 26 100 0 mcwfurnitures:stripped_dark_oak_cupboard_counter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 28 100 0 mcwfurnitures:mangrove_kitchen_cabinet"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "oak_wardrobe"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 20 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light_gray_chaise"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 22 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light_gray_couch"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 24 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "oak_kitchen_sink"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mcwfurnitures",
     "panicked at.*mcwfurnitures",
-    "Part is attached twice"
+    "Part is attached twice",
+    "recipes: invalid ingredient",
+    "invalid ingredient object",
+    "invalid data file.*mcwfurnitures",
+    "using the missing texture for mcwfurnitures:"
   ]
 }

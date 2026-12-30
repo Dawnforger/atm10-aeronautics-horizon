@@ -5,10 +5,10 @@
       "id": "itemcollectors:basic_collector"
     },
     "title": {
-      "translate": "itemcollectors.advancement.basic_collector.title"
+      "translate": "itemcollectors.advancement.recipes/misc/basic_collector.title"
     },
     "description": {
-      "translate": "itemcollectors.advancement.basic_collector.description"
+      "translate": "itemcollectors.advancement.recipes/misc/basic_collector.description"
     },
     "frame": "task",
     "show_toast": false,
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "itemcollectors:basic_collector"
+        "recipes": "itemcollectors:basic_collector"
       }
     },
     "recipe_condition": {
@@ -27,7 +27,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:ender_pearls"
+            "items": "minecraft:ender_pearl"
           }
         ]
       }

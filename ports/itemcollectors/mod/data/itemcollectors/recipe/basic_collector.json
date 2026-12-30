@@ -7,10 +7,10 @@
   ],
   "key": {
     "A": {
-      "tag": "c:ender_pearls"
+      "item": "minecraft:ender_pearl"
     },
     "B": {
-      "tag": "c:obsidians"
+      "item": "minecraft:obsidian"
     }
   },
   "result": {

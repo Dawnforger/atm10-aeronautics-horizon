@@ -96,6 +96,14 @@ pub fn item_id(host: &dyn Host, stack: &ItemStack) -> String {
     stack.item().id(host)
 }
 
+/// Appends the clean-room `#FFC864` scute tooltip line using `TextStyle.color` and `u32::MAX`
+/// so rendering does not depend on packed `rgba` byte order.
+pub fn apply_scute_tooltip(lines: &mut Vec<(Text, u32)>) {
+    let mut text = Text::literal(rules::SCUTE_TOOLTIP_TEXT);
+    text.style.color = Some(rules::SCUTE_TOOLTIP_HEX.to_owned());
+    lines.push((text, rules::SCUTE_TOOLTIP_LINE_COLOR));
+}
+
 /// Returns `true` when `entity` is a live, adult `minecraft:armadillo`.
 pub fn is_adult_armadillo(host: &dyn ServerHost, entity: EntityRef) -> bool {
     let Some(kind) = entity.kind(host) else {

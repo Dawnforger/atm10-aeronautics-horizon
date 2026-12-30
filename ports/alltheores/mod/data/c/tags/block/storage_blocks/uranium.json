@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:uranium_block",
-      "required": false
-    }
+    "alltheores:uranium_block"
   ]
 }

@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
@@ -23,11 +25,13 @@ PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 CATALOG_RS = MOD_DIR / "src" / "catalog.rs"
 ITEMS_DIR = MOD_DIR / "assets" / "mcwroofs" / "items"
+BLOCKSTATES_DIR = MOD_DIR / "assets" / "mcwroofs" / "blockstates"
+ATLAS_FILE = MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json"
+RECIPE_DIR = MOD_DIR / "data" / "mcwroofs" / "recipe"
+ADVANCEMENT_DIR = MOD_DIR / "data" / "mcwroofs" / "advancement"
 TAKE_PREFIXES = [
     "assets/mcwroofs",
-    "data/mcwroofs/recipe",
     "data/mcwroofs/loot_table",
-    "data/mcwroofs/advancement",
     "data/minecraft/tags/block/mineable",
 ]
 
@@ -302,15 +306,186 @@ def ensure_use_jar() -> None:
         cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
 
 
+def flatten_ingredient(ing: object) -> object:
+    """Convert MC 1.21.1 `{"item": "ns:id"}` / `{"tag": "ns:id"}` to Horizon 26.4.1 string form."""
+    if isinstance(ing, dict):
+        if "item" in ing and len(ing) == 1:
+            return ing["item"]
+        if "tag" in ing and len(ing) == 1:
+            return f"#{ing['tag']}"
+    if isinstance(ing, list):
+        return [flatten_ingredient(x) for x in ing]
+    return ing
+
+
+def write_recipes_26_4_1() -> int:
+    """Emit all 607 MC 26.4.1 flat-string recipes into `mod/data/mcwroofs/recipe/`."""
+    if RECIPE_DIR.exists():
+        shutil.rmtree(RECIPE_DIR)
+    RECIPE_DIR.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with zipfile.ZipFile(JAR_PATH) as z:
+        for name in sorted(z.namelist()):
+            if not name.startswith("data/mcwroofs/recipe/") or not name.endswith(".json"):
+                continue
+            obj = json.loads(z.read(name).decode("utf-8"))
+            out: dict[str, object] = {"type": obj["type"]}
+            if "category" in obj:
+                out["category"] = obj["category"]
+            if "group" in obj:
+                out["group"] = obj["group"]
+            if "pattern" in obj:
+                out["pattern"] = obj["pattern"]
+            if "key" in obj:
+                out["key"] = {k: flatten_ingredient(v) for k, v in obj["key"].items()}
+            if "ingredient" in obj:
+                out["ingredient"] = flatten_ingredient(obj["ingredient"])
+            if "ingredients" in obj:
+                out["ingredients"] = [flatten_ingredient(v) for v in obj["ingredients"]]
+            if "result" in obj:
+                out["result"] = obj["result"]
+            rel = name[len("data/mcwroofs/recipe/"):]
+            cc.write_json(RECIPE_DIR / rel, out)
+            count += 1
+    return count
+
+
+def write_advancements_26_4_1(recipe_ids: set[str]) -> int:
+    """Emit all 42 MC 26.4.1 recipe advancements, fixing upstream `gutters.json` typos."""
+    if ADVANCEMENT_DIR.exists():
+        shutil.rmtree(ADVANCEMENT_DIR)
+    ADVANCEMENT_DIR.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with zipfile.ZipFile(JAR_PATH) as z:
+        for name in sorted(z.namelist()):
+            if not name.startswith("data/mcwroofs/advancement/") or not name.endswith(".json"):
+                continue
+            obj = json.loads(z.read(name).decode("utf-8"))
+            # Fix upstream typo in gutters.json: `mcwroofs:rain_gutter` -> `mcwroofs:gutter`
+            # and second duplicate `mcwroofs:gutter_base` -> `mcwroofs:gutter_middle`.
+            rewards = obj.get("rewards", {})
+            if "recipes" in rewards and isinstance(rewards["recipes"], list):
+                fixed: list[str] = []
+                seen_base = False
+                for rid in rewards["recipes"]:
+                    if rid == "mcwroofs:rain_gutter":
+                        rid = "mcwroofs:gutter"
+                    elif rid == "mcwroofs:gutter_base":
+                        if seen_base:
+                            rid = "mcwroofs:gutter_middle"
+                        seen_base = True
+                    if rid in recipe_ids and rid not in fixed:
+                        fixed.append(rid)
+                rewards["recipes"] = fixed
+                obj["rewards"] = rewards
+            # Normalize MC 1.21.1 `"items": ["id"]` singleton list to MC 26.4.1 `"items": "id"`.
+            for crit in obj.get("criteria", {}).values():
+                if crit.get("trigger") == "minecraft:inventory_changed":
+                    cond = crit.get("conditions", {})
+                    for it in cond.get("items", []):
+                        if isinstance(it.get("items"), list) and len(it["items"]) == 1:
+                            it["items"] = it["items"][0]
+            rel = name[len("data/mcwroofs/advancement/"):]
+            cc.write_json(ADVANCEMENT_DIR / rel, obj)
+            count += 1
+    return count
+
+
+def write_expanded_gutter_middle_blockstates(blocks: list[dict]) -> int:
+    """Emit clean-room full-key blockstates for all 17 `GutterTall` blocks.
+
+    Upstream `gutter_middle*.json` omits `water` or `above` on some variant keys;
+    explicitly expanding all 32 `(above, below, facing, water)` tuples prevents
+    partial-key matching failures in Horizon.
+    """
+    if BLOCKSTATES_DIR.exists():
+        shutil.rmtree(BLOCKSTATES_DIR)
+    BLOCKSTATES_DIR.mkdir(parents=True, exist_ok=True)
+    y_rot = {"east": None, "south": 90, "west": 180, "north": 270}
+    count = 0
+    for b in blocks:
+        if b["kind"] != "GutterTall":
+            continue
+        bid = b["id"]
+        # `gutter_middle` -> suffix `base`; `gutter_middle_<color>` -> suffix `<color>`.
+        suffix = "base" if bid == "gutter_middle" else bid.removeprefix("gutter_middle_")
+        mid_model = (
+            "mcwroofs:block/gutter/gutter_middle"
+            if suffix == "base"
+            else f"mcwroofs:block/gutter/gutter_middle_{suffix}"
+        )
+        variants: dict[str, dict[str, object]] = {}
+        for above in (False, True):
+            for below in (False, True):
+                for facing in ("east", "north", "south", "west"):
+                    for water in (False, True):
+                        if above and below:
+                            model = mid_model
+                        elif not below:
+                            model = (
+                                f"mcwroofs:block/gutter/gutter_bot_{suffix}0"
+                                if water
+                                else f"mcwroofs:block/gutter/gutter_bot_{suffix}"
+                            )
+                        else:
+                            model = (
+                                f"mcwroofs:block/gutter/gutter_top_{suffix}"
+                                if water
+                                else f"mcwroofs:block/gutter/gutter_top_{suffix}0"
+                            )
+                        entry: dict[str, object] = {"model": model}
+                        rot = y_rot[facing]
+                        if rot is not None:
+                            entry["y"] = rot
+                        key = (
+                            f"above={'true' if above else 'false'},"
+                            f"below={'true' if below else 'false'},"
+                            f"facing={facing},"
+                            f"water={'true' if water else 'false'}"
+                        )
+                        variants[key] = entry
+        cc.write_json(BLOCKSTATES_DIR / f"{bid}.json", {"variants": variants})
+        count += 1
+    return count
+
+
+def write_blocks_atlas() -> int:
+    """List every referenced non-GUI `mcwroofs:*` texture in `assets/minecraft/atlases/blocks.json`."""
+    refs: set[str] = set()
+    with zipfile.ZipFile(JAR_PATH) as z:
+        available = {
+            f"mcwroofs:{n[len('assets/mcwroofs/textures/'):-4]}"
+            for n in z.namelist()
+            if n.startswith("assets/mcwroofs/textures/") and n.endswith(".png")
+        }
+        for n in z.namelist():
+            if not n.startswith("assets/mcwroofs/models/") or not n.endswith(".json"):
+                continue
+            obj = json.loads(z.read(n).decode("utf-8"))
+            for val in obj.get("textures", {}).values():
+                if isinstance(val, str) and val.startswith("mcwroofs:") and val in available:
+                    refs.add(val)
+    sources = [{"type": "minecraft:single", "resource": r} for r in sorted(refs)]
+    cc.write_json(ATLAS_FILE, {"sources": sources})
+    return len(sources)
+
+
 def main() -> None:
     ensure_use_jar()
     fuel_items = parse_fuel_items()
     blocks = parse_blocks(fuel_items)
     write_catalog_rs(blocks)
     item_defs = write_clean_item_definitions(blocks)
+    recipes = write_recipes_26_4_1()
+    recipe_ids = {f"mcwroofs:{p.stem}" for p in RECIPE_DIR.glob("*.json")}
+    advs = write_advancements_26_4_1(recipe_ids)
+    gutter_bs = write_expanded_gutter_middle_blockstates(blocks)
+    atlas_entries = write_blocks_atlas()
     print(
-        f"[ARR_USE_JAR] generated catalog.rs ({len(blocks)} blocks, {len(fuel_items)} fuel items) "
-        f"and {item_defs} clean-room item definition pointers (0 upstream assets copied)."
+        f"[ARR_USE_JAR] generated catalog.rs ({len(blocks)} blocks, {len(fuel_items)} fuel items), "
+        f"{item_defs} item defs, {recipes} flat recipes, {advs} advancements, "
+        f"{gutter_bs} expanded gutter_middle blockstates, and {atlas_entries} atlas sources "
+        f"(0 upstream textures/models/sounds/lang copied)."
     )
 
 

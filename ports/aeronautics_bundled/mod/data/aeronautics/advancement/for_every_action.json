@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:wooden_propeller"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.for_every_action"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.for_every_action.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "aeronautics:head_in_the_clouds",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

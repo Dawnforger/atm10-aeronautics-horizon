@@ -5,6 +5,8 @@
 
 pub mod charms;
 pub mod commands;
+pub mod notice;
+pub mod optional_data;
 pub mod rules;
 
 mod game;
@@ -16,6 +18,7 @@ use rules::{
     WarpNexusRegistry, XpJarState,
 };
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Custom recipe types owned by Ars Additions.
@@ -35,6 +38,8 @@ fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 #[derive(Default)]
 pub struct State {
     pub config: ServerConfig,
+    /// True when `ars_nouveau` is loaded (gates cross-mod recipes, advancements, and loot).
+    pub ars_nouveau_loaded: AtomicBool,
     pub tick: Mutex<u64>,
     pub ender_source: Mutex<EnderSourcePool>,
     pub chunks: Mutex<ChunkLoadRegistry>,
@@ -267,14 +272,15 @@ impl BlockPart for EnderSourceJarPart {
             let mut owners = lock(&self.0.jar_owners);
             *owners.entry((dim, pos)).or_insert(player)
         };
-        let (bal, cap) = {
+        let (bal, cap, fill) = {
             let pool = lock(&self.0.ender_source);
-            (pool.get(owner), pool.capacity())
+            (pool.get(owner), pool.capacity(), pool.fill_level(owner))
         };
+        let _ = host.set_block_property(pos, "fill", &fill.to_string());
         game::tell(
             host,
             player,
-            format!("[Ars Additions] Ender Source Jar: {bal}/{cap} source"),
+            format!("[Ars Additions] Ender Source Jar: {bal}/{cap} source (fill={fill})"),
         );
         Some(InteractionResult::Success)
     }
@@ -346,7 +352,10 @@ impl BlockPart for SourceSpawnerPart {
 
 #[mod_api::horizon_mod]
 impl Hooks for ArsAdditions {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.state
+            .ars_nouveau_loaded
+            .store(ctx.mods().get("ars_nouveau").is_some(), Ordering::Relaxed);
         // Register custom Ars Additions recipe types & raw serializers so data packs load cleanly.
         for kind in RECIPE_TYPES {
             r.register_recipe_type(kind);
@@ -397,6 +406,14 @@ impl Hooks for ArsAdditions {
             game::HAVERSACK_COMPONENT,
         ] {
             event.types.push(id.to_string());
+        }
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        if self.state.ars_nouveau_loaded.load(Ordering::Relaxed) {
+            event
+                .files
+                .extend(optional_data::entries_for_mods(&["ars_nouveau"]));
         }
     }
 
@@ -526,9 +543,14 @@ impl Hooks for ArsAdditions {
                 let Some(CommandArgumentValue::BlockPos(to)) = event.command.argument("to") else {
                     return Flow::Cancel;
                 };
+                let loot = match event.command.argument("loot") {
+                    Some(CommandArgumentValue::Id(id)) => id.to_string(),
+                    Some(CommandArgumentValue::String(s)) => s.clone(),
+                    _ => return Flow::Cancel,
+                };
                 let vol = commands::box_volume(*from, *to);
                 format!(
-                    "set_loot_tables scanned {vol} block(s) from {:?} to {:?} (block-entity LootTable NBT write gap documented).",
+                    "set_loot_tables scanned {vol} block(s) from {:?} to {:?} for {loot} (block-entity LootTable NBT write gap documented).",
                     from, to
                 )
             }
@@ -906,5 +928,74 @@ mod tests {
         assert!(rules::ITEM_IDS.contains(&"xp_jar"));
         assert!(rules::ITEM_IDS.contains(&"memory_crystal"));
         assert!(rules::ITEM_IDS.contains(&"advanced_dominion_wand"));
+    }
+
+    #[test]
+    fn optional_data_and_notice_are_bundled_and_gated() {
+        assert!(notice::NOTICE.contains("Ars Additions"));
+        assert!(notice::NOTICE.contains("Jarva"));
+        assert!(notice::NOTICE.contains("LGPLv3"));
+        assert!(!optional_data::ENTRIES.is_empty());
+        assert!(optional_data::entries_for_mods(&[]).is_empty());
+
+        let with_ars = optional_data::entries_for_mods(&["ars_nouveau"]);
+        assert!(!with_ars.is_empty());
+        for (key, bytes) in &with_ars {
+            assert!(
+                key.starts_with("recipe/")
+                    || key.starts_with("advancement/")
+                    || key.starts_with("loot_table/"),
+                "unexpected overlay key: {key}"
+            );
+            let txt = std::str::from_utf8(bytes).expect("utf-8 json");
+            assert!(txt.trim_start().starts_with('{'), "not json object: {key}");
+            if key.starts_with("advancement/") {
+                assert!(!txt.contains("\"recipe\":"), "1.21.1 singular recipe key in {key}");
+            }
+            if key.starts_with("loot_table/") {
+                assert!(!txt.contains("\"conditions\":"), "1.21.1 conditions in {key}");
+                assert!(!txt.contains("\"functions\":"), "1.21.1 functions in {key}");
+                assert!(!txt.contains("\"bonus_rolls\":"), "1.21.1 bonus_rolls in {key}");
+            }
+        }
+    }
+
+    #[test]
+    fn data_pack_files_hook_gates_on_ars_nouveau_flag() {
+        let mod_impl = ArsAdditions::default();
+        let mut host = FakeHost::new();
+        let mut files = Vec::new();
+        mod_impl
+            .state
+            .ars_nouveau_loaded
+            .store(false, Ordering::Relaxed);
+        mod_impl.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert!(files.is_empty(), "standalone FakeHost must emit 0 gated entries");
+
+        mod_impl
+            .state
+            .ars_nouveau_loaded
+            .store(true, Ordering::Relaxed);
+        mod_impl.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert!(!files.is_empty(), "expected ars_nouveau-gated entries when flag is set");
+    }
+
+    #[test]
+    fn ender_source_fill_level_and_command_placeholders() {
+        let mut pool = EnderSourcePool::new(10_000);
+        assert_eq!(pool.fill_level(1), 0);
+        pool.set(1, 500);
+        assert_eq!(pool.fill_level(1), 1); // sliver
+        pool.set(1, 1_000);
+        assert_eq!(pool.fill_level(1), 2); // 10%
+        pool.set(1, 5_000);
+        assert_eq!(pool.fill_level(1), 6); // 50%
+        pool.set(1, 10_000);
+        assert_eq!(pool.fill_level(1), 11); // 100%
+
+        for usage in commands::COMMAND_USAGES {
+            assert!(!usage.contains(":word>"), "use :id or :text instead of :word: {usage}");
+            assert!(!usage.contains(":greedy>"), "use :text instead of :greedy: {usage}");
+        }
     }
 }

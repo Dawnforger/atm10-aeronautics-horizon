@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/sponge_4x"
+        "recipes": [
+          "allthecompressed:decompress/sponge_4x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

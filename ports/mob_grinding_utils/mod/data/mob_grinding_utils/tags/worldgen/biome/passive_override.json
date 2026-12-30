@@ -1,9 +1,6 @@
 {
   "values": [
-    {
-      "id": "#c:is_cave",
-      "required": false
-    },
+    "#c:is_cave",
     "#minecraft:is_river"
   ]
 }

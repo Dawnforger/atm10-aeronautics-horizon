@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/aluminum"
-  },
+  "ingredient": "#c:ores/aluminum",
   "result": {
     "id": "alltheores:aluminum_ingot",
     "count": 1

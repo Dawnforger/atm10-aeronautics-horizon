@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_terrace_stairs",
+  "pattern": [
+    "W  ",
+    "ZW ",
+    " ZW"
+  ],
+  "key": {
+    "W": "minecraft:stripped_birch_log",
+    "Z": "minecraft:birch_log"
+  },
+  "result": {
+    "count": 5,
+    "id": "mcwstairs:birch_terrace_stairs"
+  }
+}

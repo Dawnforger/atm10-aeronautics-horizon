@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:white_wool",
+    "#minecraft:wool",
     "minecraft:note_block"
   ],
   "result": {

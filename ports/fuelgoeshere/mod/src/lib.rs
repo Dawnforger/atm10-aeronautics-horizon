@@ -102,8 +102,12 @@ mod tests {
                 "unexpected feedback: {feedback}"
             );
             assert!(
-                feedback.contains("minecraft:coal") && feedback.contains("minecraft:charcoal"),
-                "expected default forced fuels in feedback: {feedback}"
+                feedback.contains("menus=minecraft:furnace,minecraft:blast_furnace,minecraft:smoker"),
+                "expected all three vanilla furnace menus in feedback: {feedback}"
+            );
+            assert!(
+                feedback.contains("#fuelgoeshere:forced_fuels (fallback)=[minecraft:coal, minecraft:charcoal]"),
+                "expected fallback forced fuels in feedback: {feedback}"
             );
         });
     }
@@ -132,6 +136,23 @@ mod tests {
         )];
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
+            let mod_impl = Fuelgoeshere::default();
+            // Already cancelled event must not run
+            let mut ev_cancelled = ContainerClickEvent {
+                player: 1,
+                window: 1,
+                slot: 30,
+                button: 0,
+                mode: rules::QUICK_MOVE_MODE,
+                carried: None,
+                clicked: None,
+                cancelled: true,
+            };
+            assert_eq!(
+                mod_impl.container_click(&mut host, &mut ev_cancelled),
+                Flow::Continue
+            );
+
             // Player inventory window 0
             let mut ev_inv = ContainerClickEvent {
                 player: 1,
@@ -144,41 +165,81 @@ mod tests {
                 cancelled: false,
             };
             assert_eq!(
-                game::handle_server_container_click(&mut host, &mut ev_inv),
+                mod_impl.container_click(&mut host, &mut ev_inv),
                 Flow::Continue
             );
 
-            // Normal pickup click in furnace window
-            let mut ev_pickup = ContainerClickEvent {
-                player: 1,
-                window: 1,
-                slot: 10,
-                button: 0,
-                mode: 0,
-                carried: None,
-                clicked: None,
-                cancelled: false,
-            };
-            assert_eq!(
-                game::handle_server_container_click(&mut host, &mut ev_pickup),
-                Flow::Continue
-            );
+            // Non-quick-move click modes (pickup, swap, clone, throw, pickup_all)
+            for mode in [0, 2, 3, 4, 6] {
+                let mut ev_mode = ContainerClickEvent {
+                    player: 1,
+                    window: 1,
+                    slot: 10,
+                    button: 0,
+                    mode,
+                    carried: None,
+                    clicked: None,
+                    cancelled: false,
+                };
+                assert_eq!(
+                    mod_impl.container_click(&mut host, &mut ev_mode),
+                    Flow::Continue
+                );
+            }
 
-            // Quick move from furnace fuel slot itself (slot 1 < 3)
-            let mut ev_furnace_slot = ContainerClickEvent {
-                player: 1,
-                window: 1,
-                slot: 1,
-                button: 0,
-                mode: rules::QUICK_MOVE_MODE,
-                carried: None,
-                clicked: None,
-                cancelled: false,
-            };
-            assert_eq!(
-                game::handle_server_container_click(&mut host, &mut ev_furnace_slot),
-                Flow::Continue
-            );
+            // Middle click and outside clicks
+            for (button, slot) in [(2, 10), (0, -999), (0, -1)] {
+                let mut ev_bad = ContainerClickEvent {
+                    player: 1,
+                    window: 1,
+                    slot,
+                    button,
+                    mode: rules::QUICK_MOVE_MODE,
+                    carried: None,
+                    clicked: None,
+                    cancelled: false,
+                };
+                assert_eq!(
+                    mod_impl.container_click(&mut host, &mut ev_bad),
+                    Flow::Continue
+                );
+            }
+
+            // Quick move from furnace own slots (0, 1, 2 < 3)
+            for slot in [0, 1, 2] {
+                let mut ev_furnace_slot = ContainerClickEvent {
+                    player: 1,
+                    window: 1,
+                    slot,
+                    button: 0,
+                    mode: rules::QUICK_MOVE_MODE,
+                    carried: None,
+                    clicked: None,
+                    cancelled: false,
+                };
+                assert_eq!(
+                    mod_impl.container_click(&mut host, &mut ev_furnace_slot),
+                    Flow::Continue
+                );
+            }
+
+            // Valid candidate slot with no live player/menu gracefully continues
+            for button in [0, 1] {
+                let mut ev_candidate = ContainerClickEvent {
+                    player: 999,
+                    window: 1,
+                    slot: 30,
+                    button,
+                    mode: rules::QUICK_MOVE_MODE,
+                    carried: None,
+                    clicked: None,
+                    cancelled: false,
+                };
+                assert_eq!(
+                    mod_impl.container_click(&mut host, &mut ev_candidate),
+                    Flow::Continue
+                );
+            }
         });
     }
 
@@ -191,13 +252,40 @@ mod tests {
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
             let coal = Identifier::parse("minecraft:coal").unwrap();
+            let charcoal = Identifier::parse("minecraft:charcoal").unwrap();
+            let coal_block = Identifier::parse("minecraft:coal_block").unwrap();
+            let planks = Identifier::parse("minecraft:oak_planks").unwrap();
             let iron = Identifier::parse("minecraft:iron_ore").unwrap();
             host.registries
-                .resolve_items([coal.clone(), iron.clone()])
+                .resolve_items([
+                    coal.clone(),
+                    charcoal.clone(),
+                    coal_block.clone(),
+                    planks.clone(),
+                    iron.clone(),
+                ])
                 .unwrap();
             let coal_key = host.item_key(&coal).unwrap();
+            let charcoal_key = host.item_key(&charcoal).unwrap();
+            let coal_block_key = host.item_key(&coal_block).unwrap();
+            let planks_key = host.item_key(&planks).unwrap();
             let iron_key = host.item_key(&iron).unwrap();
             assert!(game::is_forced_fuel(&host, coal_key, "minecraft:coal"));
+            assert!(game::is_forced_fuel(
+                &host,
+                charcoal_key,
+                "minecraft:charcoal"
+            ));
+            assert!(!game::is_forced_fuel(
+                &host,
+                coal_block_key,
+                "minecraft:coal_block"
+            ));
+            assert!(!game::is_forced_fuel(
+                &host,
+                planks_key,
+                "minecraft:oak_planks"
+            ));
             assert!(!game::is_forced_fuel(&host, iron_key, "minecraft:iron_ore"));
             let (bound, members) = game::forced_fuel_members(&host);
             assert!(!bound);

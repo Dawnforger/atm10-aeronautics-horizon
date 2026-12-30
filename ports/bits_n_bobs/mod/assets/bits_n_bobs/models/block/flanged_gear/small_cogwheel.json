@@ -5,9 +5,9 @@
   "textures": {
     "0": "minecraft:block/stripped_spruce_log",
     "3": "minecraft:block/stripped_spruce_log_top",
-    "5": "block/spruce_planks",
-    "6": "block/stripped_spruce_log_top",
-    "particle": "block/stripped_spruce_log_top"
+    "5": "minecraft:block/spruce_planks",
+    "6": "minecraft:block/stripped_spruce_log_top",
+    "particle": "minecraft:block/stripped_spruce_log_top"
   },
   "elements": [
     {

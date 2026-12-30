@@ -14,11 +14,35 @@
     },
     {
       "action": "command",
+      "cmd": "luminax list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Luminax colors (16):"
+    },
+    {
+      "action": "command",
+      "cmd": "luminax list cyan"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Luminax cyan (12):"
+    },
+    {
+      "action": "command",
+      "cmd": "luminax list ultraviolet"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown Luminax color 'ultraviolet'"
+    },
+    {
+      "action": "command",
       "cmd": "luminax block luminax:white_luminax_block"
     },
     {
       "action": "assert_message",
-      "contains": "light=15"
+      "contains": "luminax:white_luminax_block [registered] template=minecraft:stone light=15"
     },
     {
       "action": "command",
@@ -26,51 +50,190 @@
     },
     {
       "action": "assert_message",
-      "contains": "light=0"
+      "contains": "luminax:dim_cyan_luminax_slab [registered] template=minecraft:stone_slab light=0"
     },
     {
       "action": "command",
-      "cmd": "give @p luminax:white_luminax_block 4"
+      "cmd": "luminax block dim_blue_luminax_button"
+    },
+    {
+      "action": "assert_message",
+      "contains": "luminax:dim_blue_luminax_button [registered] template=minecraft:stone_button light=0 fullbright_model=true pickaxe=no"
+    },
+    {
+      "action": "command",
+      "cmd": "luminax block minecraft:stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Not a Luminax block id: 'minecraft:stone'"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p luminax:magenta_luminax_block 4"
     },
     {
       "action": "assert_inventory",
-      "item": "luminax:white_luminax_block",
+      "item": "luminax:magenta_luminax_block",
       "min": 4
     },
     {
       "action": "command",
-      "cmd": "setblock 0 90 0 luminax:red_luminax_block"
-    },
-    {
-      "action": "wait",
-      "seconds": 0.5
-    },
-    {
-      "action": "assert_block",
-      "x": 0,
-      "y": 90,
-      "z": 0,
-      "contains": "luminax:red_luminax_block"
+      "cmd": "setblock 10 100 10 luminax:white_luminax_block"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 90 0 luminax:dim_blue_luminax_stairs[facing=east,half=bottom,shape=straight]"
+      "cmd": "setblock 11 100 10 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 10 luminax:orange_luminax_slab[type=bottom]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 10 luminax:dim_blue_luminax_stairs[facing=east,half=bottom,shape=straight]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 10 luminax:lime_luminax_wall[up=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 10 luminax:dim_purple_luminax_pressure_plate[powered=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 10 luminax:yellow_luminax_button[face=floor,facing=north,powered=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 30 100 30 luminax:dim_cyan_luminax_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 31 100 30 minecraft:air"
     },
     {
       "action": "wait",
-      "seconds": 0.5
+      "seconds": 1.0
     },
     {
       "action": "assert_block",
-      "x": 1,
-      "y": 90,
-      "z": 0,
-      "contains": "luminax:dim_blue_luminax_stairs"
+      "x": 10,
+      "y": 100,
+      "z": 10,
+      "contains": "luminax:white_luminax_block"
+    },
+    {
+      "action": "assert_block",
+      "x": 12,
+      "y": 100,
+      "z": 10,
+      "contains": "luminax:orange_luminax_slab[type=bottom"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 100,
+      "z": 10,
+      "contains": "luminax:dim_blue_luminax_stairs[facing=east,half=bottom,shape=straight"
+    },
+    {
+      "action": "assert_block",
+      "x": 16,
+      "y": 100,
+      "z": 10,
+      "contains": "luminax:lime_luminax_wall["
+    },
+    {
+      "action": "assert_block",
+      "x": 18,
+      "y": 100,
+      "z": 10,
+      "contains": "luminax:dim_purple_luminax_pressure_plate[powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "x": 20,
+      "y": 100,
+      "z": 10,
+      "contains": "luminax:yellow_luminax_button[face=floor,facing=north,powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "x": 30,
+      "y": 100,
+      "z": 30,
+      "contains": "luminax:dim_cyan_luminax_block"
+    },
+    {
+      "action": "raw",
+      "args": [
+        "light",
+        "11",
+        "100",
+        "10",
+        "11",
+        "100",
+        "10"
+      ],
+      "contains": "\"block\":\"e\""
+    },
+    {
+      "action": "raw",
+      "args": [
+        "light",
+        "31",
+        "100",
+        "30",
+        "31",
+        "100",
+        "30"
+      ],
+      "contains": "\"block\":\"0\""
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 10 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "luminax:white_luminax_block",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 30 100 30 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "luminax:dim_cyan_luminax_block",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 12 100 10 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "luminax:orange_luminax_slab",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 20 100 10"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "luminax:yellow_luminax_button",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*luminax",
     "panicked at.*luminax",
-    "error.*luminax"
+    "error.*luminax",
+    "invalid data file.*luminax",
+    "luminax.*unknown kind"
   ]
 }

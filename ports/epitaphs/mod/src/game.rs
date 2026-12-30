@@ -4,6 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use mod_api::text::{TextClick, TextStyle};
 use mod_api::*;
 
 use crate::rules::{
@@ -20,9 +21,15 @@ pub fn now_epoch_ms() -> i64 {
 }
 
 /// Send a plain chat message to a player.
+#[allow(dead_code)]
 pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
+    tell_text(host, player, Text::literal(text.into()));
+}
+
+/// Send a rich `Text` component chat message to a player.
+pub fn tell_text(host: &mut dyn ServerHost, player: u128, text: Text) {
     if let Some(p) = host.player(player) {
-        let _ = p.tell(host, Text::literal(text.into()));
+        let _ = p.tell(host, text);
     }
 }
 
@@ -36,15 +43,133 @@ pub fn tell_action_bar(host: &mut dyn ServerHost, player: u128, text: impl Into<
     }
 }
 
-/// Send a message back to a command source (player chat or console feedback).
+/// Send a plain message back to a command source (player chat or console feedback).
 pub fn reply(host: &mut dyn ServerHost, source: &CommandSource, text: impl Into<String>) {
-    let msg = text.into();
+    reply_text(host, source, Text::literal(text.into()));
+}
+
+/// Send a rich `Text` component back to a command source (player chat or console feedback).
+pub fn reply_text(host: &mut dyn ServerHost, source: &CommandSource, text: Text) {
     match source {
         CommandSource::Player { player, .. } => {
-            let _ = player.tell(host, Text::literal(msg));
+            let _ = player.tell(host, text);
         }
         _ => {
-            let _ = host.commands().feedback(Text::literal(msg));
+            let _ = host.commands().feedback(text);
+        }
+    }
+}
+
+/// Build a colored, clickable, hoverable text component.
+fn styled_link(label: String, color: &str, click: TextClick, hover_label: &str) -> Text {
+    let mut hover_style = TextStyle::default();
+    hover_style.color = Some("dark_gray".to_owned());
+    let hover_text = Text::literal(hover_label).with_style(hover_style);
+    let mut style = TextStyle::default();
+    style.color = Some(color.to_owned());
+    style.click = Some(click);
+    style.hover = Some(TextHover::Text(Box::new(hover_text)));
+    Text::literal(label).with_style(style)
+}
+
+/// Build `message.epitaphs.grave_created` with green styling and clickable teleport coordinates.
+pub fn grave_created_text(dimension: &str, pos: [i32; 3]) -> Text {
+    let coords = styled_link(
+        rules::format_coords(pos),
+        "gold",
+        TextClick::SuggestCommand(rules::teleport_command(dimension, pos)),
+        rules::msg_autofill_command(),
+    );
+    let mut style = TextStyle::default();
+    style.color = Some("green".to_owned());
+    Text::literal("Created a grave with your items at ")
+        .with_style(style)
+        .append(coords)
+}
+
+/// Build `message.epitaphs.highlight_info` with a clickable `/epitaphs highlight latest` link.
+pub fn highlight_info_text() -> Text {
+    let link = styled_link(
+        format!("[{}]", rules::highlight_latest_command()),
+        "gold",
+        TextClick::SuggestCommand(rules::highlight_latest_command().to_owned()),
+        rules::msg_autofill_command(),
+    );
+    Text::literal("Use ")
+        .append(link)
+        .append(Text::literal(" to find your way back to your grave"))
+}
+
+/// Build `command.epitaphs.uuid.result` with a clickable copy-to-clipboard UUID.
+pub fn uuid_result_text(player_name: &str, uuid: u128) -> Text {
+    let uuid_str = rules::format_uuid_dashed(uuid);
+    let link = styled_link(
+        uuid_str.clone(),
+        "gold",
+        TextClick::CopyToClipboard(uuid_str),
+        rules::msg_copy_to_clipboard(),
+    );
+    Text::literal(format!("Player {player_name} has the following uuid ")).append(link)
+}
+
+/// Build `command.epitaphs.list.latest` with clickable teleport coordinates.
+pub fn list_latest_text(dimension: &str, pos: [i32; 3]) -> Text {
+    let coords = styled_link(
+        rules::format_coords(pos),
+        "gold",
+        TextClick::SuggestCommand(rules::teleport_command(dimension, pos)),
+        rules::msg_autofill_command(),
+    );
+    Text::literal("Your latest death was at ")
+        .append(coords)
+        .append(Text::literal(format!(" in {dimension}")))
+}
+
+/// Build a `/epitaphs list` entry line with clickable teleport coordinates.
+pub fn list_entry_text(timestamp_ms: i64, dimension: &str, pos: [i32; 3]) -> Text {
+    let coords = styled_link(
+        rules::format_coords(pos),
+        "gold",
+        TextClick::SuggestCommand(rules::teleport_command(dimension, pos)),
+        rules::msg_autofill_command(),
+    );
+    Text::literal(format!(" - {timestamp_ms}: "))
+        .append(coords)
+        .append(Text::literal(format!(" in {dimension}")))
+}
+
+/// Build a `/epitaphs files` entry line with a clickable `/epitaphs recover` link.
+pub fn file_entry_text(name: &str, kind: BackupType, timestamp_ms: i64, is_uuid: bool, target: &str) -> Text {
+    let link = styled_link(
+        format!("{name} ({}{timestamp_ms})", kind.prefix()),
+        "gold",
+        TextClick::SuggestCommand(rules::recover_command(is_uuid, target, timestamp_ms)),
+        rules::msg_autofill_command(),
+    );
+    Text::literal(" - ").append(link)
+}
+
+/// Reset a player's visible experience progress and level counters to zero.
+pub fn clear_player_xp(host: &mut dyn ServerHost, player: PlayerRef) {
+    let _ = player.set_experience_points(host, 0);
+    let _ = player.set_experience_levels(host, 0);
+}
+
+/// Remove a grave's timestamp from `owner_uuid`'s location history and clear tracking if it matched.
+pub fn remove_grave_location(
+    host: &mut dyn ServerHost,
+    owner_uuid: u128,
+    timestamp_ms: i64,
+    dim: &str,
+    pos: [i32; 3],
+) {
+    let mut owner_locs = load_locations(host, owner_uuid);
+    if owner_locs.remove(timestamp_ms) {
+        save_locations(host, owner_uuid, &owner_locs);
+    }
+    if let Some(tracked) = load_tracked(host, owner_uuid) {
+        if tracked.matches(dim, pos) {
+            save_tracked(host, owner_uuid, None);
         }
     }
 }
@@ -374,8 +499,7 @@ pub fn restore_record_to_player(
 
     if clear_existing {
         let _ = player.take_inventory(host);
-        let _ = player.set_experience_points(host, 0);
-        let _ = player.set_experience_levels(host, 0);
+        clear_player_xp(host, player);
     }
 
     let mut overflow: Vec<ItemStack> = Vec::new();
@@ -525,10 +649,28 @@ pub fn save_tracked(host: &mut dyn ServerHost, player: u128, tracked: Option<&Tr
     }
 }
 
-/// Collect all online players across standard dimensions (deduplicated by UUID).
-pub fn all_online_players(host: &dyn Host) -> Vec<PlayerRef> {
+/// Return the player currently executing the active hook (if any) and whether they are in Creative mode.
+pub fn acting_player_is_creative(host: &dyn ServerHost) -> (Option<PlayerRef>, bool) {
+    let acting = host.players().acting_player();
+    let is_creative = acting
+        .and_then(|p| p.game_mode(host))
+        .is_some_and(|m| m == GameMode::Creative);
+    (acting, is_creative)
+}
+
+/// Collect all online players via `ServerHost::players().server_players()`, falling back to
+/// standard dimension scans when `server_players()` is empty.
+pub fn all_online_players(host: &dyn ServerHost) -> Vec<PlayerRef> {
     let mut out = Vec::new();
     let mut seen = std::collections::HashSet::new();
+    for p in host.players().server_players() {
+        if seen.insert(p.uuid()) {
+            out.push(p);
+        }
+    }
+    if !out.is_empty() {
+        return out;
+    }
     for dim in ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end", host.dimension()] {
         let Some(level) = host.level(dim) else {
             continue;
@@ -546,7 +688,7 @@ pub fn all_online_players(host: &dyn Host) -> Vec<PlayerRef> {
 }
 
 /// Find an online player by exact name (case-insensitive).
-pub fn find_online_player_by_name(host: &dyn Host, name: &str) -> Option<PlayerRef> {
+pub fn find_online_player_by_name(host: &dyn ServerHost, name: &str) -> Option<PlayerRef> {
     all_online_players(host).into_iter().find(|p| {
         p.name(host)
             .map(|n| n.eq_ignore_ascii_case(name))

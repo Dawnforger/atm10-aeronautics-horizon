@@ -103,7 +103,8 @@ impl BlockPart for RgbLampPart {
 
 /// BlockPart for `glass_viewer_rgb_*` and `glass_viewer_rgb_glowing_*` (32 blocks).
 ///
-/// Mirrors `RGBGlassBlock`: right-clicking with a dye recolors the glass block.
+/// Mirrors `RGBGlassBlock`: right-clicking with a dye recolors the glass block, and
+/// right-clicking non-glowing RGB glass with glowstone dust upgrades it to glowing.
 struct RgbGlassPart {
     dye: rules::DyeColor,
     glowing: bool,
@@ -118,11 +119,54 @@ impl BlockPart for RgbGlassPart {
     ) -> Option<InteractionResult> {
         let stack = event.click.stack?;
         let held_id = stack.item().id(&*host);
-        let new_dye = rules::DyeColor::from_dye_item_id(&held_id)?;
-        if new_dye == self.dye {
+        let target_id = if let Some(new_dye) = rules::DyeColor::from_dye_item_id(&held_id) {
+            if new_dye == self.dye {
+                return None;
+            }
+            rules::rgb_glass_id(new_dye, self.glowing)
+        } else if held_id == "minecraft:glowstone_dust" && !self.glowing {
+            rules::rgb_glass_id(self.dye, true)
+        } else {
             return None;
+        };
+        let level = host.level(event.click.dimension.key().id())?;
+        if game::set_block(host, level, event.click.pos, &target_id) {
+            Some(InteractionResult::Success)
+        } else {
+            None
         }
-        let target_id = rules::rgb_glass_id(new_dye, self.glowing);
+    }
+}
+
+/// BlockPart for `aurey_block_{fx,matte}[_glowing]_<dye>` (64 blocks).
+///
+/// Mirrors `AureyBlock`: dye recolors while preserving finish (`fx`/`matte`) and glow state;
+/// glowstone dust upgrades non-glowing Aurey blocks to their glowing counterpart.
+struct AureyBlockPart {
+    dye: rules::DyeColor,
+    is_fx: bool,
+    glowing: bool,
+}
+
+#[mod_api::horizon_part]
+impl BlockPart for AureyBlockPart {
+    fn use_item_on(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut UseItemOnEvent<'_>,
+    ) -> Option<InteractionResult> {
+        let stack = event.click.stack?;
+        let held_id = stack.item().id(&*host);
+        let target_id = if let Some(new_dye) = rules::DyeColor::from_dye_item_id(&held_id) {
+            if new_dye == self.dye {
+                return None;
+            }
+            rules::aurey_block_id(new_dye, self.is_fx, self.glowing)
+        } else if held_id == "minecraft:glowstone_dust" && !self.glowing {
+            rules::aurey_block_id(self.dye, self.is_fx, true)
+        } else {
+            return None;
+        };
         let level = host.level(event.click.dimension.key().id())?;
         if game::set_block(host, level, event.click.pos, &target_id) {
             Some(InteractionResult::Success)
@@ -251,6 +295,16 @@ impl Hooks for XycraftWorld {
                         );
                     }
                 }
+                rules::BlockKind::AureyBlock => {
+                    if let Some((dye, is_fx, glowing)) = rules::aurey_block_info(&spec.id) {
+                        let key = r.block_key(&spec.id);
+                        r.attach_block_part(
+                            key,
+                            "xycraft_world:aurey_block",
+                            Arc::new(AureyBlockPart { dye, is_fx, glowing }),
+                        );
+                    }
+                }
                 rules::BlockKind::ImmortalBlock | rules::BlockKind::ImmortalGlass => {
                     let key = r.block_key(&spec.id);
                     r.attach_block_part(key, "xycraft_world:immortal", immortal_part.clone());
@@ -285,7 +339,12 @@ impl Hooks for XycraftWorld {
         host: &mut dyn ServerHost,
         event: &mut RunModCommandEvent<'_>,
     ) -> Flow {
-        let Some(reply) = handle_command(&self.state, event.command) else {
+        let dim = event
+            .command
+            .dimension
+            .id(&*host)
+            .unwrap_or_else(|| "minecraft:overworld".into());
+        let Some(reply) = handle_command(&self.state, &dim, event.command) else {
             return Flow::Continue;
         };
         let _ = host.commands().feedback(Text::literal(reply));
@@ -294,7 +353,7 @@ impl Hooks for XycraftWorld {
 }
 
 /// Dispatch `/xycraft_world` subcommands cleanly.
-fn handle_command(state: &State, command: &CommandInvocation) -> Option<String> {
+fn handle_command(state: &State, dim: &str, command: &CommandInvocation) -> Option<String> {
     let words: Vec<&str> = command.literals.iter().map(String::as_str).collect();
     if words.first() != Some(&rules::MOD_ID) {
         return None;
@@ -343,9 +402,9 @@ fn handle_command(state: &State, command: &CommandInvocation) -> Option<String> 
             let matches = state
                 .atmospheres
                 .lock()
-                .map(|c| c.find("minecraft:overworld", [*x, *y, *z]).len())
+                .map(|c| c.find(dim, [*x, *y, *z]).len())
                 .unwrap_or(0);
-            format!("atmosphere at ({x}, {y}, {z}): {matches} active volume(s)")
+            format!("atmosphere at ({x}, {y}, {z}) in {dim}: {matches} active volume(s)")
         }
         _ => "Usage: /xycraft_world <info|catalog|lamp_power|atmosphere>".into(),
     };
@@ -375,7 +434,7 @@ mod tests {
                 assert!(
                     !matches!(
                         spec.sounds,
-                        "minecraft:iron_block" | "minecraft:oak_planks" | "minecraft:white_wool" | "minecraft:grass_block"
+                        "minecraft:metal" | "minecraft:wood" | "minecraft:wool" | "minecraft:grass"
                     ),
                     "invalid sound-group name used on {}",
                     spec.id
@@ -432,6 +491,108 @@ mod tests {
             .unwrap();
         assert_eq!(geyser.properties.hardness, Some(50.0));
         assert_eq!(geyser.properties.explosion_resistance, Some(1200.0));
+
+        let aurey = blocks
+            .iter()
+            .find(|b| b.id == "xycraft_world:aurey_block_fx_blue")
+            .unwrap();
+        assert_eq!(aurey.properties.hardness, Some(0.0));
+        assert_eq!(
+            aurey.pick_item.as_deref(),
+            Some("xycraft_world:aurey_block_matte_pink")
+        );
+
+        let aurey_glow = blocks
+            .iter()
+            .find(|b| b.id == "xycraft_world:aurey_block_fx_glowing_red")
+            .unwrap();
+        assert_eq!(aurey_glow.properties.light, Some(15));
+        assert_eq!(
+            aurey_glow.pick_item.as_deref(),
+            Some("xycraft_world:aurey_block_matte_glowing_pink")
+        );
+
+        let rgb_glass = blocks
+            .iter()
+            .find(|b| b.id == "xycraft_world:glass_viewer_rgb_red")
+            .unwrap();
+        assert!(rgb_glass.state_properties.contains_key("allow_spawns"));
+        assert_eq!(
+            rgb_glass.pick_item.as_deref(),
+            Some("xycraft_world:glass_viewer_rgb_white")
+        );
+
+        let lamp_cube = blocks
+            .iter()
+            .find(|b| b.id == "xycraft_world:lamp_cube_red")
+            .unwrap();
+        assert_eq!(lamp_cube.properties.hardness, Some(2.0));
+        assert_eq!(
+            lamp_cube.pick_item.as_deref(),
+            Some("xycraft_world:lamp_cube_white")
+        );
+    }
+
+    #[test]
+    fn command_dispatch_covers_all_subcommands() {
+        let state = State::default();
+        let make_cmd = |literals: &[&str], args: Vec<(&str, CommandArgumentValue)>| {
+            CommandInvocation::new(
+                literals.iter().map(|s| (*s).to_owned()).collect(),
+                args.into_iter()
+                    .map(|(k, v)| CommandArgument::new(k.to_owned(), v))
+                    .collect(),
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            )
+        };
+
+        let info = handle_command(
+            &state,
+            "minecraft:overworld",
+            &make_cmd(&["xycraft_world", "info"], vec![]),
+        )
+        .unwrap();
+        assert!(info.contains("332 blocks"));
+        assert!(info.contains("12 standalone items"));
+
+        let cat = handle_command(
+            &state,
+            "minecraft:overworld",
+            &make_cmd(
+                &["xycraft_world", "catalog"],
+                vec![("category", CommandArgumentValue::String("ores".into()))],
+            ),
+        )
+        .unwrap();
+        assert!(cat.contains("xycraft_world/ores: 18 blocks"));
+
+        let pwr = handle_command(
+            &state,
+            "minecraft:overworld",
+            &make_cmd(
+                &["xycraft_world", "lamp_power"],
+                vec![("signal", CommandArgumentValue::Integer(12))],
+            ),
+        )
+        .unwrap();
+        assert!(pwr.contains("normal=12"));
+        assert!(pwr.contains("inverted=3"));
+
+        let atm = handle_command(
+            &state,
+            "minecraft:overworld",
+            &make_cmd(
+                &["xycraft_world", "atmosphere"],
+                vec![
+                    ("x", CommandArgumentValue::Integer(0)),
+                    ("y", CommandArgumentValue::Integer(100)),
+                    ("z", CommandArgumentValue::Integer(0)),
+                ],
+            ),
+        )
+        .unwrap();
+        assert!(atm.contains("0 active volume(s)"));
     }
 
     #[test]

@@ -354,5 +354,7 @@
   "tag.item.c.buckets.dye.white": "White Dye Buckets",
   "tag.item.c.buckets.dye.yellow": "Yellow Dye Buckets",
   "tag.item.create_dragons_plus.not_applicable_for_coloring": "Not applicable for automatic Coloring Recipe",
-  "upgrade.create_dragons_plus.blaze_upgrade": "Blaze Upgrade"
+  "upgrade.create_dragons_plus.blaze_upgrade": "Blaze Upgrade",
+  "item.create_dragons_plus.rare_blaze_package": "Rare Blaze Package",
+  "item.create_dragons_plus.rare_marble_gate_package": "Rare Marble Gate Package"
 }

@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "#c:ingots/uru_metal",
-      "required": false
-    }
+    "#c:ingots/uru_metal"
   ]
 }

@@ -1,6 +1,6 @@
 {
-    "parent": "item/generated",
-    "textures": {
-        "layer0": "explorerscompass:item/explorerscompass_06"
-    }
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "explorerscompass:item/explorerscompass_06"
+  }
 }

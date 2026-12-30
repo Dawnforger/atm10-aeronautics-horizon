@@ -239,15 +239,18 @@ pub enum CompareRuleKind {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct CompareSettings {
-    pub ignore_fields: Vec<String>,
+    #[serde(rename = "ignored_fields", alias = "ignore_fields")]
+    pub ignored_fields: Vec<String>,
     pub rules: BTreeMap<String, CompareRuleKind>,
+    pub handle_implicit_counts: bool,
 }
 
 impl Default for CompareSettings {
     fn default() -> Self {
         Self {
-            ignore_fields: DEFAULT_IGNORED_FIELDS.iter().map(|s| (*s).to_owned()).collect(),
+            ignored_fields: DEFAULT_IGNORED_FIELDS.iter().map(|s| (*s).to_owned()).collect(),
             rules: BTreeMap::new(),
+            handle_implicit_counts: false,
         }
     }
 }
@@ -262,11 +265,12 @@ impl CompareSettings {
         s
     }
 
-    /// Upstream default duplicate overrides (`minecraft:crafting_shaped` ignores `pattern`/`key`).
+    /// Upstream default duplicate overrides (`minecraft:crafting_shaped` ignores `pattern`/`key`
+    /// in raw field comparison, then compares the resolved shaped matrix via `compareShaped`).
     pub fn default_duplicate_overrides() -> BTreeMap<String, CompareSettings> {
         let mut shaped = Self::default();
-        shaped.ignore_fields.push("pattern".to_owned());
-        shaped.ignore_fields.push("key".to_owned());
+        shaped.ignored_fields.push("pattern".to_owned());
+        shaped.ignored_fields.push("key".to_owned());
         let mut map = BTreeMap::new();
         map.insert("minecraft:crafting_shaped".to_owned(), shaped);
         map
@@ -274,7 +278,7 @@ impl CompareSettings {
 
     /// Return whether `field` should be stripped/ignored during duplicate comparison.
     pub fn is_ignored(&self, field: &str) -> bool {
-        self.ignore_fields.iter().any(|f| f == field)
+        self.ignored_fields.iter().any(|f| f == field)
     }
 }
 
@@ -314,9 +318,15 @@ pub enum InheritanceMode {
     Deny,
 }
 
-/// `config/almostunified/tags.json`
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+/// Nested EMI section matching upstream `tags.json` (`"emi": { "emi_strict_hiding": false }`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(default)]
+struct TagEmiConfig {
+    emi_strict_hiding: bool,
+}
+
+/// `config/almostunified/tags.json`
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TagConfig {
     pub custom_tags: BTreeMap<String, BTreeSet<String>>,
     pub tag_substitutions: BTreeMap<String, BTreeSet<String>>,
@@ -325,6 +335,67 @@ pub struct TagConfig {
     pub block_tag_inheritance_mode: InheritanceMode,
     pub block_tag_inheritance: BTreeMap<String, BTreeSet<String>>,
     pub emi_strict_hiding: bool,
+}
+
+#[derive(Serialize)]
+struct TagConfigSer<'a> {
+    custom_tags: &'a BTreeMap<String, BTreeSet<String>>,
+    tag_substitutions: &'a BTreeMap<String, BTreeSet<String>>,
+    item_tag_inheritance_mode: InheritanceMode,
+    item_tag_inheritance: &'a BTreeMap<String, BTreeSet<String>>,
+    block_tag_inheritance_mode: InheritanceMode,
+    block_tag_inheritance: &'a BTreeMap<String, BTreeSet<String>>,
+    emi: TagEmiConfig,
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct TagConfigDe {
+    custom_tags: BTreeMap<String, BTreeSet<String>>,
+    tag_substitutions: BTreeMap<String, BTreeSet<String>>,
+    item_tag_inheritance_mode: InheritanceMode,
+    item_tag_inheritance: BTreeMap<String, BTreeSet<String>>,
+    block_tag_inheritance_mode: InheritanceMode,
+    block_tag_inheritance: BTreeMap<String, BTreeSet<String>>,
+    emi: Option<TagEmiConfig>,
+    emi_strict_hiding: Option<bool>,
+}
+
+impl Serialize for TagConfig {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        TagConfigSer {
+            custom_tags: &self.custom_tags,
+            tag_substitutions: &self.tag_substitutions,
+            item_tag_inheritance_mode: self.item_tag_inheritance_mode,
+            item_tag_inheritance: &self.item_tag_inheritance,
+            block_tag_inheritance_mode: self.block_tag_inheritance_mode,
+            block_tag_inheritance: &self.block_tag_inheritance,
+            emi: TagEmiConfig {
+                emi_strict_hiding: self.emi_strict_hiding,
+            },
+        }
+        .serialize(serializer)
+    }
+}
+
+impl<'de> Deserialize<'de> for TagConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let de = TagConfigDe::deserialize(deserializer)?;
+        let emi_strict_hiding = de
+            .emi
+            .map(|e| e.emi_strict_hiding)
+            .or(de.emi_strict_hiding)
+            .unwrap_or(false);
+        Ok(Self {
+            custom_tags: de.custom_tags,
+            tag_substitutions: de.tag_substitutions,
+            item_tag_inheritance_mode: de.item_tag_inheritance_mode,
+            item_tag_inheritance: de.item_tag_inheritance,
+            block_tag_inheritance_mode: de.block_tag_inheritance_mode,
+            block_tag_inheritance: de.block_tag_inheritance,
+            emi_strict_hiding,
+        })
+    }
 }
 
 impl Default for TagConfig {
@@ -968,13 +1039,30 @@ impl TagInheritancePolicy {
     }
 
     /// Return whether target item of `unified_tag` should inherit `other_tag`.
+    /// Matches upstream `TagInheritance$Options.shouldInherit(otherTag, unifiedTags)`:
+    /// rule keys are the inherited `other_tag`, and patterns match `unified_tag`.
     pub fn should_inherit(&self, unified_tag: &str, other_tag: &str) -> bool {
         let u = normalize_id(unified_tag);
         let o = normalize_id(other_tag);
         let matched = self
             .rules
-            .get(&u)
-            .is_some_and(|pats| pats.iter().any(|p| pattern_matches(p, &o)));
+            .get(&o)
+            .is_some_and(|pats| pats.iter().any(|p| pattern_matches(p, &u)));
+        match self.mode {
+            InheritanceMode::Allow => matched,
+            InheritanceMode::Deny => !matched,
+        }
+    }
+
+    /// Return whether `other_tag` should be inherited given a collection of `unified_tags`.
+    pub fn should_inherit_any(&self, unified_tags: &[&str], other_tag: &str) -> bool {
+        let o = normalize_id(other_tag);
+        let matched = self.rules.get(&o).is_some_and(|pats| {
+            unified_tags.iter().any(|u| {
+                let norm_u = normalize_id(u);
+                pats.iter().any(|p| pattern_matches(p, &norm_u))
+            })
+        });
         match self.mode {
             InheritanceMode::Allow => matched,
             InheritanceMode::Deny => !matched,
@@ -1073,6 +1161,8 @@ pub struct UnificationLookup {
     substitutions: TagSubstitutions,
     ignored_items: Vec<String>,
     ignored_loot_tables: Vec<String>,
+    ignored_recipe_types: Vec<String>,
+    ignored_recipe_ids: Vec<String>,
     tags_to_entries: BTreeMap<String, Vec<String>>,
     item_to_tag: BTreeMap<String, String>,
     /// Precomputed `item_id -> target_item_id` for fast lookup on hot hooks.
@@ -1208,6 +1298,8 @@ impl UnificationLookup {
             substitutions,
             ignored_items: config.unify.ignored_items.clone(),
             ignored_loot_tables: config.unify.ignored_loot_tables.clone(),
+            ignored_recipe_types: config.unify.ignored_recipe_types.clone(),
+            ignored_recipe_ids: config.unify.ignored_recipe_ids.clone(),
             tags_to_entries,
             item_to_tag,
             variant_targets,
@@ -1261,6 +1353,36 @@ impl UnificationLookup {
     pub fn is_ignored_loot_table(&self, loot_table_id: &str) -> bool {
         let norm = normalize_id(loot_table_id);
         matches_any(&self.ignored_loot_tables, &norm)
+    }
+
+    /// Return whether `recipe_type` is excluded from recipe unification.
+    pub fn is_ignored_recipe_type(&self, recipe_type: &str) -> bool {
+        let norm = normalize_id(recipe_type);
+        matches_any(&self.ignored_recipe_types, &norm)
+    }
+
+    /// Return whether `recipe_id` is excluded from recipe unification.
+    pub fn is_ignored_recipe_id(&self, recipe_id: &str) -> bool {
+        if recipe_id.is_empty() {
+            return false;
+        }
+        let norm = normalize_id(recipe_id);
+        matches_any(&self.ignored_recipe_ids, &norm)
+    }
+
+    /// Return whether a recipe (by optional type and optional id) is excluded from unification.
+    pub fn is_ignored_recipe(&self, recipe_type: Option<&str>, recipe_id: Option<&str>) -> bool {
+        if let Some(rt) = recipe_type
+            && self.is_ignored_recipe_type(rt)
+        {
+            return true;
+        }
+        if let Some(rid) = recipe_id
+            && self.is_ignored_recipe_id(rid)
+        {
+            return true;
+        }
+        false
     }
 
     /// Pick the winning recipe index among matching crafting recipes (`results`).
@@ -1396,14 +1518,91 @@ pub struct DuplicateReport {
     pub total_duplicates: usize,
 }
 
-/// Normalize a recipe JSON object by removing ignored fields and sorting object keys.
+/// Normalize a recipe JSON object by removing ignored fields, optionally collapsing implicit
+/// `"count": 1` on `item`/`tag`/`id` objects, and sorting object keys.
 pub fn canonicalize_recipe_json(value: &Value, settings: &CompareSettings) -> Value {
     canonicalize_inner(value, settings, true)
+}
+
+/// Normalize a recipe JSON object taking `recipe_type` into account.
+/// For `minecraft:crafting_shaped` when `pattern` and `key` are in `ignored_fields`
+/// (upstream default override), matches upstream `JsonCompare.compareShaped` by replacing
+/// raw pattern characters and key symbols with the canonical resolved ingredient matrix.
+/// Returns `None` if a shaped recipe references an undefined key character.
+pub fn canonicalize_recipe_for_type(
+    recipe_type: &str,
+    value: &Value,
+    settings: &CompareSettings,
+) -> Option<Value> {
+    let mut canon = canonicalize_inner(value, settings, true);
+    let norm_type = normalize_id(recipe_type);
+    if norm_type == "minecraft:crafting_shaped"
+        && settings.is_ignored("pattern")
+        && settings.is_ignored("key")
+        && let Some(obj) = value.as_object()
+        && obj.contains_key("pattern")
+        && obj.contains_key("key")
+    {
+        let matrix = canonicalize_shaped_matrix(obj, settings)?;
+        if let Some(out_obj) = canon.as_object_mut() {
+            out_obj.insert("__almostunified_shaped_matrix__".to_owned(), matrix);
+        }
+    }
+    Some(canon)
+}
+
+fn canonicalize_shaped_matrix(obj: &Map<String, Value>, settings: &CompareSettings) -> Option<Value> {
+    let pattern_rows: Vec<&str> = match obj.get("pattern")? {
+        Value::Array(arr) => arr.iter().map(Value::as_str).collect::<Option<Vec<_>>>()?,
+        Value::String(s) => vec![s.as_str()],
+        _ => return None,
+    };
+    let key_obj = obj.get("key")?.as_object()?;
+    let mut key_map: BTreeMap<char, Value> = BTreeMap::new();
+    for (k, v) in key_obj {
+        let mut chars = k.chars();
+        let ch = chars.next()?;
+        if chars.next().is_some() {
+            return None;
+        }
+        key_map.insert(ch, canonicalize_inner(v, settings, false));
+    }
+
+    let mut rows_out = Vec::with_capacity(pattern_rows.len());
+    for row in pattern_rows {
+        let mut cells = Vec::with_capacity(row.len());
+        for ch in row.chars() {
+            if ch == ' ' {
+                cells.push(Value::Null);
+            } else if let Some(val) = key_map.get(&ch) {
+                cells.push(val.clone());
+            } else {
+                return None;
+            }
+        }
+        rows_out.push(Value::Array(cells));
+    }
+    Some(Value::Array(rows_out))
+}
+
+fn is_implicit_count_one(map: &Map<String, Value>) -> bool {
+    let sanitize_keys = map
+        .keys()
+        .filter(|k| matches!(k.as_str(), "item" | "tag" | "id"))
+        .count();
+    if sanitize_keys != 1 {
+        return false;
+    }
+    map.get("count")
+        .and_then(|v| v.as_u64())
+        .is_some_and(|c| c == 1)
 }
 
 fn canonicalize_inner(value: &Value, settings: &CompareSettings, is_root: bool) -> Value {
     match value {
         Value::Object(map) => {
+            let strip_count_one =
+                !is_root && settings.handle_implicit_counts && is_implicit_count_one(map);
             let mut out = Map::new();
             let mut keys: Vec<&String> = map.keys().collect();
             keys.sort();
@@ -1413,6 +1612,9 @@ fn canonicalize_inner(value: &Value, settings: &CompareSettings, is_root: bool) 
                 }
                 if is_root && settings.rules.contains_key(k) {
                     // Rule-compared numeric fields are resolved during winner selection, not equality.
+                    continue;
+                }
+                if strip_count_one && k == "count" {
                     continue;
                 }
                 out.insert(k.clone(), canonicalize_inner(&map[k], settings, false));
@@ -1464,7 +1666,10 @@ pub fn detect_duplicates(
             .override_duplicate_rules
             .get(&rtype)
             .unwrap_or(&config.default_duplicate_rules);
-        let canon = canonicalize_recipe_json(&r.json, settings);
+        let Some(canon) = canonicalize_recipe_for_type(&rtype, &r.json, settings) else {
+            total_recipes += 1;
+            continue;
+        };
         let key = serde_json::to_string(&canon).unwrap_or_default();
         let group_type = if config.compare_all {
             "almostunified:all".to_owned()
@@ -1518,6 +1723,24 @@ pub fn detect_duplicates(
 pub fn is_ore_block_id_heuristic(block_id: &str) -> bool {
     let path = id_path(block_id);
     path.ends_with("_ore") || path == "ancient_debris"
+}
+
+/// Return whether a block tag name identifies an ore block (matches upstream `WorldStripper`
+/// predicate `tag.location().toString().startsWith("c:ores")`).
+pub fn is_ore_block_tag_name(tag_name: &str) -> bool {
+    normalize_id(tag_name).starts_with("c:ores")
+}
+
+/// Map a Horizon `prepare_block_craft` block kind id to its corresponding recipe type id.
+pub fn block_kind_to_recipe_type(kind: &str) -> Option<&'static str> {
+    match normalize_id(kind).as_str() {
+        "minecraft:furnace" => Some("minecraft:smelting"),
+        "minecraft:blast_furnace" => Some("minecraft:blasting"),
+        "minecraft:smoker" => Some("minecraft:smoking"),
+        "minecraft:campfire" | "minecraft:soul_campfire" => Some("minecraft:campfire_cooking"),
+        "minecraft:crafter" => Some("minecraft:crafting_shaped"),
+        _ => None,
+    }
 }
 
 /// Exact upstream removal predicate for `/almostunified strip`:
@@ -1630,11 +1853,14 @@ pub fn format_help_lines() -> Vec<String> {
         "/almostunified status - show unification lookup and runtime counters".to_owned(),
         "/almostunified lookup <item:id> - inspect unified target for an item".to_owned(),
         "/almostunified tag <tag:id> - inspect tag members and winning item".to_owned(),
+        "/almostunified duplicates - list detected duplicate recipe groups".to_owned(),
+        "/almostunified dump - write overview/tags/duplicates/unification dump files".to_owned(),
         "/almostunified reload - reload configs and rebuild lookup".to_owned(),
         "--------------------".to_owned(),
     ]
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn format_status(
     stats: LookupStats,
     priorities_count: usize,
@@ -1644,12 +1870,37 @@ pub fn format_status(
     duplicates_found: usize,
     strip_remaining: Option<u64>,
 ) -> String {
+    format_status_extended(
+        stats,
+        priorities_count,
+        loot_unification,
+        loot_tables_unified,
+        loot_drops_remapped,
+        0,
+        0,
+        duplicates_found,
+        strip_remaining,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn format_status_extended(
+    stats: LookupStats,
+    priorities_count: usize,
+    loot_unification: bool,
+    loot_tables_unified: u64,
+    loot_drops_remapped: u64,
+    crafts_unified: u64,
+    block_crafts_unified: u64,
+    duplicates_found: usize,
+    strip_remaining: Option<u64>,
+) -> String {
     let strip = match strip_remaining {
         Some(rem) => format!("active({rem} left)"),
         None => "idle".to_owned(),
     };
     format!(
-        "AlmostUnified: tags={} entries={} unified={} substitutions={} priorities={} loot_unification={} loot_tables={} loot_drops={} duplicates={} strip={}",
+        "AlmostUnified: tags={} entries={} unified={} substitutions={} priorities={} loot_unification={} loot_tables={} loot_drops={} crafts={} block_crafts={} duplicates={} strip={}",
         stats.active_tags,
         stats.total_entries,
         stats.unified_mappings,
@@ -1658,9 +1909,132 @@ pub fn format_status(
         loot_unification,
         loot_tables_unified,
         loot_drops_remapped,
+        crafts_unified,
+        block_crafts_unified,
         duplicates_found,
         strip,
     )
+}
+
+/// Summarize duplicate recipes for `/almostunified duplicates`.
+pub fn format_duplicates(report: &DuplicateReport, limit: usize) -> Vec<String> {
+    let mut lines = vec![format!(
+        "AlmostUnified duplicates: groups={} duplicates={} scanned={}",
+        report.duplicate_groups.len(),
+        report.total_duplicates,
+        report.total_recipes,
+    )];
+    for group in report.duplicate_groups.iter().take(limit) {
+        lines.push(format!(
+            "  [{}] winner={} shadowed=[{}]",
+            group.recipe_type,
+            group.winner,
+            group.duplicates.join(", ")
+        ));
+    }
+    if report.duplicate_groups.len() > limit {
+        lines.push(format!(
+            "  ... and {} more groups (use /almostunified dump)",
+            report.duplicate_groups.len() - limit
+        ));
+    }
+    lines
+}
+
+/// Format `dumps/overview.txt` matching upstream `DebugHandler`.
+#[allow(clippy::too_many_arguments)]
+pub fn format_debug_overview(
+    stats: LookupStats,
+    priorities: &[String],
+    duplicates: &DuplicateReport,
+    loot_unification: bool,
+    crafts_unified: u64,
+    block_crafts_unified: u64,
+    loot_tables_unified: u64,
+    loot_drops_remapped: u64,
+) -> String {
+    format!(
+        "# Statistics:\n\
+         Active Tags: {}\n\
+         Total Tag Entries: {}\n\
+         Unified Mappings: {}\n\
+         Substituted Tags: {}\n\
+         Mod Priorities: {}\n\
+         Recipes Scanned: {}\n\
+         Duplicate Groups: {}\n\
+         Total Duplicates: {}\n\
+         Loot Unification: {}\n\
+         Loot Tables Unified: {}\n\
+         Loot Drops Remapped: {}\n\
+         Crafts Unified: {}\n\
+         Block Crafts Unified: {}\n",
+        stats.active_tags,
+        stats.total_entries,
+        stats.unified_mappings,
+        stats.substituted_tags,
+        priorities.join(", "),
+        duplicates.total_recipes,
+        duplicates.duplicate_groups.len(),
+        duplicates.total_duplicates,
+        loot_unification,
+        loot_tables_unified,
+        loot_drops_remapped,
+        crafts_unified,
+        block_crafts_unified,
+    )
+}
+
+/// Format `dumps/tags.txt` matching upstream `DebugHandler`.
+pub fn format_debug_tags(lookup: &UnificationLookup) -> String {
+    let mut out = String::new();
+    for tag in lookup.tags() {
+        let target = lookup.tag_target_item(tag).unwrap_or("none");
+        let members = lookup.tag_entries(tag).unwrap_or(&[]);
+        out.push_str(&format!("#{tag} (target={target}) {{\n"));
+        for m in members {
+            out.push_str(&format!("\t{m}\n"));
+        }
+        out.push_str("}\n\n");
+    }
+    out
+}
+
+/// Format `dumps/duplicates.txt` matching upstream `DebugHandler`.
+pub fn format_debug_duplicates(report: &DuplicateReport) -> String {
+    let mut out = format!(
+        "# Statistics:\nRecipes Scanned: {}\nDuplicate Groups: {}\nTotal Duplicates: {}\n\n",
+        report.total_recipes,
+        report.duplicate_groups.len(),
+        report.total_duplicates
+    );
+    for group in &report.duplicate_groups {
+        out.push_str(&format!("{} -> {} {{\n", group.recipe_type, group.winner));
+        for dup in &group.duplicates {
+            out.push_str(&format!("\t{dup}\n"));
+        }
+        out.push_str("}\n\n");
+    }
+    out
+}
+
+/// Format `dumps/unification.txt` matching upstream `DebugHandler`.
+pub fn format_debug_unification(lookup: &UnificationLookup) -> String {
+    let mut out = String::new();
+    for (from, to) in &lookup.variant_targets {
+        let tag = lookup.relevant_tag(from).unwrap_or("unknown");
+        out.push_str(&format!("#{tag}: {from} -> {to}\n"));
+    }
+    out
+}
+
+/// Format an optional advanced (F3+H) client tooltip line for items belonging to a unified tag.
+pub fn format_tooltip_line(item_id: &str, lookup: &UnificationLookup) -> Option<String> {
+    let norm = normalize_id(item_id);
+    let tag = lookup.relevant_tag(&norm)?;
+    match lookup.variant_item_target(&norm) {
+        Some(target) if target != norm => Some(format!("AlmostUnified: #{tag} -> {target}")),
+        _ => Some(format!("AlmostUnified: Unified (#{tag})")),
+    }
 }
 
 pub fn format_lookup(item_id: &str, lookup: &UnificationLookup) -> String {

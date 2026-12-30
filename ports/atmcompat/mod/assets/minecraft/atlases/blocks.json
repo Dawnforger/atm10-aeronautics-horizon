@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "atmcompat:block/source_jar_frame"
+    },
+    {
+      "type": "single",
+      "resource": "atmcompat:block/source_jar_source"
+    },
+    {
+      "type": "single",
+      "resource": "atmcompat:item/allthemodium_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "atmcompat:item/vibranium_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "atmcompat:item/unobtainium_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "atmcompat:item/allthemodium_grinding_ball"
+    },
+    {
+      "type": "single",
+      "resource": "atmcompat:item/vibranium_grinding_ball"
+    },
+    {
+      "type": "single",
+      "resource": "atmcompat:item/unobtainium_grinding_ball"
+    }
+  ]
+}

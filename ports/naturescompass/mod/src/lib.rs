@@ -14,10 +14,11 @@ use mod_api::*;
 use rules::{
     bar_width_and_color, biome_source_mod, climate_label, fix_biome_name, format_biome_name,
     is_distinct_location, is_repair_grid, is_valid_biome_id, next_search_origins, overlay_entries,
-    precipitation_label, rainfall_label, should_search_3d, sort_biomes, tooltip_lines,
-    vanilla_biome_catalog, BiomeInfo, BiomeSearchPlan, CompassConfig, CompassData, CompassState,
-    NeedleState, OverlaySide, SortMode, ANGLE_PROPERTY, BIOME_SIZE, CLIENT_CONFIG_FILE,
-    COMMON_CONFIG_FILE, COMPONENT_ID, DEFAULT_BUILD_HEIGHT, ITEM_ID, MOD_ID, OVERLAY_LAYER_ID,
+    precipitation_label, rainfall_label, should_draw_overlay, should_search_3d, sort_biomes,
+    tooltip_lines, vanilla_biome_catalog, BiomeInfo, BiomeSearchPlan, CompassConfig, CompassData,
+    CompassState, NeedleState, OverlaySide, SortMode, ANGLE_PROPERTY, BIOME_SIZE,
+    CLIENT_CONFIG_FILE, COMMON_CONFIG_FILE, COMPONENT_ID, DEFAULT_BUILD_HEIGHT, ITEM_ID, MOD_ID,
+    OVERLAY_LAYER_ID,
 };
 use std::sync::{Arc, Mutex};
 
@@ -79,6 +80,15 @@ impl ItemPart for CompassItemPart {
         };
         let config = self.0.config_snapshot();
         let data = read_compass_data(event.stack);
+
+        if data.is_broken(&config) && !is_sneaking(&*host, player) {
+            tell(
+                host,
+                event.player,
+                "[Nature's Compass] Compass is broken. Repair it by crafting with a vanilla compass.",
+            );
+            return Some(InteractionResult::Pass);
+        }
 
         if data.state == CompassState::Found && is_sneaking(&*host, player) {
             let msg = search_for_next(host, player, &config);
@@ -516,7 +526,7 @@ fn dispatch_command(
                 }
                 let level = player
                     .and_then(|p| p.level(host))
-                    .or_else(|| host.level(host.dimension()));
+                    .or_else(|| cmd.dimension.id(host).and_then(|d| host.level(&d)));
                 let pos = player
                     .and_then(|p| p.entity().position(host))
                     .map(|p| [p[0].floor() as i32, p[1].floor() as i32, p[2].floor() as i32])
@@ -730,7 +740,14 @@ impl Hooks for Naturescompass {
             return;
         }
         let config = self.state.config_snapshot();
-        if !config.display_with_f3 && host.debug_overlay_visible() {
+        let hud_visible = host.hud_mode() == HudMode::AllVisible;
+        let screen_id = host.current_screen().map(|s| s.id);
+        if !should_draw_overlay(
+            &config,
+            hud_visible,
+            host.debug_overlay_visible(),
+            screen_id.as_deref(),
+        ) {
             return;
         }
         let held = host
@@ -750,7 +767,7 @@ impl Hooks for Naturescompass {
             return;
         }
         let size = event.draw.size();
-        let line_height = 10.0_f32;
+        let line_height = 9.0_f32;
         let base_y = (config.overlay_line_offset.max(0) as f32) * line_height + 5.0;
         for entry in &entries {
             let y = base_y + (entry.line_offset as f32) * line_height;
@@ -989,5 +1006,155 @@ mod tests {
             let other = CommandInvocation::new(vec!["say".into()], vec![], dim, [0.0, 64.0, 0.0]);
             assert!(dispatch_command(&m.state, &mut host, &src, &other).is_none());
         });
+    }
+
+    #[test]
+    fn cmd_str_accepts_string_id_and_resource_or_tag() {
+        let dim = DimensionKey::OVERWORLD;
+        let id = Identifier::parse("minecraft:cherry_grove").expect("valid id");
+        let cmd = CommandInvocation::new(
+            vec!["naturescompass".into(), "search".into()],
+            vec![
+                CommandArgument::new(
+                    "biome".into(),
+                    CommandArgumentValue::Id(id.clone()),
+                ),
+                CommandArgument::new(
+                    "tag".into(),
+                    CommandArgumentValue::ResourceOrTag {
+                        tag: true,
+                        id: Identifier::parse("minecraft:is_forest").expect("valid tag id"),
+                    },
+                ),
+                CommandArgument::new(
+                    "entry".into(),
+                    CommandArgumentValue::ResourceOrTag { tag: false, id },
+                ),
+                CommandArgument::new(
+                    "sort".into(),
+                    CommandArgumentValue::String("rainfall".into()),
+                ),
+                CommandArgument::new("num".into(), CommandArgumentValue::Integer(42)),
+            ],
+            dim,
+            [0.0, 64.0, 0.0],
+        );
+        assert_eq!(cmd_str(&cmd, "biome").as_deref(), Some("minecraft:cherry_grove"));
+        assert_eq!(cmd_str(&cmd, "tag").as_deref(), Some("#minecraft:is_forest"));
+        assert_eq!(cmd_str(&cmd, "entry").as_deref(), Some("minecraft:cherry_grove"));
+        assert_eq!(cmd_str(&cmd, "sort").as_deref(), Some("rainfall"));
+        assert_eq!(cmd_str(&cmd, "num"), None);
+    }
+
+    #[test]
+    fn command_info_rejects_bad_id_and_console_guards_player_cmds() {
+        with_mod(|m| {
+            let mut host = FakeHost::new();
+            let dim = DimensionKey::OVERWORLD;
+            let src = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+            // `info` with an invalid Identifier returns an explicit error before touching world state.
+            let info_cmd = CommandInvocation::new(
+                vec!["naturescompass".into(), "info".into()],
+                vec![CommandArgument::new(
+                    "biome".into(),
+                    CommandArgumentValue::String("NOT_A_BIOME_ID".into()),
+                )],
+                dim,
+                [0.0, 64.0, 0.0],
+            );
+            let out = dispatch_command(&m.state, &mut host, &src, &info_cmd).unwrap();
+            assert!(out.contains("Invalid biome id"));
+
+            // `info` with no biome argument prints usage for console.
+            let info_empty = CommandInvocation::new(
+                vec!["naturescompass".into(), "info".into()],
+                vec![],
+                dim,
+                [0.0, 64.0, 0.0],
+            );
+            let empty_out = dispatch_command(&m.state, &mut host, &src, &info_empty).unwrap();
+            assert!(empty_out.contains("Usage: /naturescompass info"));
+
+            for sub in ["search", "search_tag", "next", "teleport", "tp", "here", "status", "reset"] {
+                let args = match sub {
+                    "search" => vec![CommandArgument::new(
+                        "biome".into(),
+                        CommandArgumentValue::String("minecraft:plains".into()),
+                    )],
+                    "search_tag" => vec![CommandArgument::new(
+                        "tag".into(),
+                        CommandArgumentValue::String("minecraft:is_forest".into()),
+                    )],
+                    _ => vec![],
+                };
+                let cmd = CommandInvocation::new(
+                    vec!["naturescompass".into(), sub.into()],
+                    args,
+                    dim,
+                    [0.0, 64.0, 0.0],
+                );
+                let res = dispatch_command(&m.state, &mut host, &src, &cmd).unwrap();
+                assert!(res.contains("requires a player"), "sub={sub} got={res}");
+            }
+        });
+    }
+
+    #[test]
+    fn registered_configs_parse_cleanly_to_defaults() {
+        with_mod(|m| {
+            let mut host = FakeHost::new();
+            let mut configs = Vec::new();
+            let mut ev = RegisterConfigsEvent {
+                configs: &mut configs,
+            };
+            m.register_configs(HostSide::Server(&mut host), &mut ev);
+            assert_eq!(configs.len(), 2);
+            let mut parsed = CompassConfig::default();
+            for c in &configs {
+                assert_eq!(c.mod_id, MOD_ID);
+                parsed.apply_toml(&c.default);
+            }
+            assert_eq!(parsed, CompassConfig::default());
+        });
+    }
+
+    #[test]
+    fn client_tick_advances_and_item_model_range_property_stays_unit_interval() {
+        with_mod(|m| {
+            let mut host = FakeHost::new();
+            let mut tick_ev = ClientTickPostEvent {};
+            m.client_tick_post(&mut host, &mut tick_ev);
+            m.client_tick_post(&mut host, &mut tick_ev);
+            assert_eq!(*m.state.client_tick.lock().unwrap(), 2);
+
+            let mut data = CompassData::default();
+            let cfg = CompassConfig::default();
+            data.record_found(
+                "minecraft:plains",
+                "minecraft:overworld",
+                [100, 64, 0],
+                1000,
+                100,
+                &cfg,
+                false,
+            );
+            let mut needle = NeedleState::default();
+            let v1 = needle.property_value(&data, "minecraft:overworld", [0.0, 64.0, 0.0], 0.0, 1);
+            let v2 = needle.property_value(&data, "minecraft:overworld", [0.0, 64.0, 0.0], 90.0, 2);
+            assert!((0.0..1.0).contains(&v1));
+            assert!((0.0..1.0).contains(&v2));
+            assert_ne!(v1, v2);
+        });
+    }
+
+    #[test]
+    fn commands_do_not_shadow_with_duplicate_literals() {
+        // Verify every COMMANDS entry parses cleanly and no literal-only prefix appears after its sibling.
+        for usage in COMMANDS {
+            assert!(usage.starts_with("naturescompass "));
+            assert!(!usage.contains("greedy"), "deprecated greedy token in {usage}");
+        }
     }
 }

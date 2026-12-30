@@ -2,6 +2,36 @@
 mod tests {
     use std::fs;
     use std::path::PathBuf;
+    use std::process::Command;
+
+    const EXPECTED_SHA512: &str = "d8a5602b82f4dcfb3f0ce29d11b658a6d141d67b8363290a68e965c9da016b79e8daa5e20627537833d59f12f4f67732a1d692772382d544b6ec8c013b689da8";
+    const WORKING_LOOT_TABLES: &[&str] = &[
+        "structory_towers:basic/forager_basic",
+        "structory_towers:basic/nomad_basic",
+        "structory_towers:basic/ocean_pillar_basic",
+        "structory_towers:basic/small_firetower_basic",
+        "structory_towers:top/ocean_pillar_top",
+        "structory_towers:horse_equipment",
+        "structory_towers:potions",
+        "structory_towers:potions/bad_omen",
+        "structory_towers:potions/darkness",
+        "structory_towers:potions/death",
+        "structory_towers:potions/eternal_glowing",
+        "structory_towers:potions/heroism",
+    ];
+    const FORBIDDEN_COMPAT_NAMESPACES: &[&str] = &[
+        "curios",
+        "jei",
+        "emi",
+        "rei",
+        "patchouli",
+        "kubejs",
+        "waystones",
+        "fwaystones",
+        "terralith",
+        "structory\"",
+        "data/c",
+    ];
 
     fn port_dir() -> PathBuf {
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -12,9 +42,9 @@ mod tests {
             .to_path_buf()
     }
 
-    fn read_manifest() -> String {
-        fs::read_to_string(port_dir().join("mod/horizon-mod.toml"))
-            .expect("mod/horizon-mod.toml must exist")
+    fn read_file(rel: &str) -> String {
+        fs::read_to_string(port_dir().join(rel))
+            .unwrap_or_else(|e| panic!("failed to read {rel}: {e}"))
     }
 
     fn list_files_recursive(root: &std::path::Path) -> Vec<PathBuf> {
@@ -37,9 +67,22 @@ mod tests {
         out
     }
 
+    fn parse_manifest_take() -> Vec<String> {
+        let manifest = read_file("mod/horizon-mod.toml");
+        let take_line = manifest
+            .lines()
+            .find(|l| l.trim_start().starts_with("take ="))
+            .expect("take list must exist in [[jar]]");
+        assert!(take_line.starts_with("take = [") && take_line.ends_with(']'));
+        take_line["take = [".len()..take_line.len() - 1]
+            .split(',')
+            .map(|raw| raw.trim().trim_matches('"').to_string())
+            .collect()
+    }
+
     #[test]
     fn manifest_declares_valid_content_mod_identity() {
-        let manifest = read_manifest();
+        let manifest = read_file("mod/horizon-mod.toml");
         assert!(manifest.contains("id = \"structory_towers\""));
         assert!(manifest.contains("api = \"0.2\""));
         assert!(manifest.contains("side = \"both\""));
@@ -50,15 +93,23 @@ mod tests {
 
     #[test]
     fn manifest_wires_expected_arr_use_jar_layer() {
-        let manifest = read_manifest();
+        let manifest = read_file("mod/horizon-mod.toml");
         assert!(manifest.contains("[[jar]]"), "ARR_USE_JAR mod must declare [[jar]]");
         assert!(manifest.contains("version = \"1.0.16\""));
-        assert!(manifest.contains(
-            "sha512 = \"d8a5602b82f4dcfb3f0ce29d11b658a6d141d67b8363290a68e965c9da016b79e8daa5e20627537833d59f12f4f67732a1d692772382d544b6ec8c013b689da8\""
-        ));
-        assert!(manifest.contains("\"data/structory_towers\""));
-        assert!(manifest.contains("\"data/minecraft\""));
-        assert!(!manifest.contains("\"data/c\""), "data/c/worldgen/structure_icons.json is not read by Horizon");
+        assert!(manifest.contains(&format!("sha512 = \"{EXPECTED_SHA512}\"")));
+        let take = parse_manifest_take();
+        assert_eq!(take, vec!["data/structory_towers", "data/minecraft"]);
+    }
+
+    #[test]
+    fn manifest_forbids_compat_and_foreign_namespaces() {
+        let manifest = read_file("mod/horizon-mod.toml");
+        for ns in FORBIDDEN_COMPAT_NAMESPACES {
+            assert!(
+                !manifest.contains(ns),
+                "forbidden compat/foreign namespace token {ns:?} found in horizon-mod.toml"
+            );
+        }
     }
 
     #[test]
@@ -78,14 +129,7 @@ mod tests {
 
     #[test]
     fn manifest_take_prefixes_are_valid_segments() {
-        let manifest = read_manifest();
-        let take_line = manifest
-            .lines()
-            .find(|l| l.trim_start().starts_with("take ="))
-            .expect("take list must exist in [[jar]]");
-        assert!(take_line.starts_with("take = [") && take_line.ends_with(']'));
-        for raw in take_line["take = [".len()..take_line.len() - 1].split(',') {
-            let entry = raw.trim().trim_matches('"');
+        for entry in parse_manifest_take() {
             assert!(
                 entry.starts_with("data/") || entry.starts_with("assets/"),
                 "invalid take prefix: {entry}"
@@ -102,5 +146,84 @@ mod tests {
         let mod_dir = port_dir().join("mod");
         assert!(!mod_dir.join("Cargo.toml").exists());
         assert!(list_files_recursive(&mod_dir.join("src")).is_empty());
+    }
+
+    #[test]
+    fn build_content_take_prefixes_match_manifest() {
+        let script = read_file("tools/build_content.py");
+        for pref in parse_manifest_take() {
+            assert!(
+                script.contains(&format!("\"{pref}\"")),
+                "tools/build_content.py missing take prefix {pref:?}"
+            );
+        }
+        assert!(
+            !script.contains("\"data/c\""),
+            "tools/build_content.py must not stage data/c"
+        );
+    }
+
+    #[test]
+    fn headless_spec_covers_all_12_working_loot_tables_and_templates() {
+        let spec = read_file("tests/headless_spec.json");
+        for lt in WORKING_LOOT_TABLES {
+            let cmd = format!("loot give @s loot {lt}");
+            assert!(spec.contains(&cmd), "headless_spec.json missing {cmd}");
+        }
+        for tmpl in [
+            "structory_towers:lighthouse",
+            "structory_towers:farmer_outpost",
+            "structory_towers:small_firetower",
+            "structory_towers:ocean_pillar",
+            "structory_towers:fortress_tower",
+            "structory_towers:end_tower_1",
+            "structory_towers:wizard_tower",
+            "structory_towers:warped_outpost",
+        ] {
+            assert!(
+                spec.contains(&format!("place template {tmpl} ")),
+                "headless_spec.json missing place template for {tmpl}"
+            );
+        }
+        assert!(spec.contains("function structory_towers:fix_pillager"));
+        let loot_cmds = spec.matches("loot give @s loot ").count();
+        assert_eq!(loot_cmds, WORKING_LOOT_TABLES.len());
+    }
+
+    #[test]
+    fn status_and_metadata_match_honest_parity_and_license() {
+        let status = read_file("STATUS.json");
+        assert!(status.contains("\"mode\": \"content\""));
+        assert!(status.contains("\"asset_policy\": \"ARR_USE_JAR\""));
+        assert!(status.contains("37/49"));
+        assert!(status.contains("121/148"));
+        assert!(status.contains("toadstool.json"));
+        assert!(status.contains("any_tower"));
+        assert!(status.contains("birch_biomes.json"));
+        assert!(status.contains("Uncraftable Potion"));
+        assert!(!status.contains("\"parity_pct\": 100"));
+
+        let notice = read_file("NOTICE");
+        assert!(notice.contains("Stardust Labs License"));
+        assert!(notice.contains("ARR_USE_JAR"));
+    }
+
+    #[test]
+    fn upstream_jar_audit_matches_documented_parity_findings() {
+        let script = port_dir().join("tools/audit_upstream.py");
+        let output = Command::new("python3")
+            .arg(&script)
+            .output()
+            .expect("python3 must be available to run tools/audit_upstream.py");
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(
+            output.status.success(),
+            "audit_upstream.py failed:\nstdout:\n{stdout}\nstderr:\n{stderr}"
+        );
+        assert!(
+            stdout.contains("AUDIT OK:") || stdout.contains("SKIP:"),
+            "unexpected audit_upstream.py output: {stdout}"
+        );
     }
 }

@@ -1,0 +1,15 @@
+{
+  "port_id": "integratedscripting",
+  "verdict": "APPROVED",
+  "parity_pct": 66,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "GraalJS runtime is replaced by a clean-room JS subset (supports functions, arrays, strings, objects, JSON.parse, console.log/warn/error, idContext.ops; excludes full ECMAScript/GraalVM APIs).",
+    "IntegratedDynamics dependency items, recipes, advancements, variable cards, and interactive GUIs are omitted in standalone mode.",
+    "No live filesystem WatchService hot-reload; scripts persist via in-world disk NBT and flush logs on save via dirty_logs."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT, NOTICE + license-graal.txt bundled). Verified dist/integratedscripting.hmod (107,595 B, 81 entries, SHA-256 e18cebc7855947d66587c95a211d821403f0a1ed2ad7f157b5cb8a2a2e1bac2f, 3 declared blocks, 4 items, 1 BE, texture_audit 100% ok=True arr=0, STATIC_OK #243). Live wave_verify.py passed 47/47 steps in 8.33s with 0 log_errors: clear/give all 4 items, 3/3 setblock + loot give mine + assert_inventory min=1 (mendesite, scripting_drive, part_terminal_scripting), /testscript => 10 (stdout verified), /iscript typings, create/edit/run demo.js::triple => 42, create/edit/run arr.js::sum => 10 (stdout len=4), status scripts=2, delete arr.js, exec => 8. Visual check PASS 3/3 (integratedscripting_blocks.png): mendesite, part_terminal_scripting, scripting_drive all crisp, 0 texture warnings."
+}

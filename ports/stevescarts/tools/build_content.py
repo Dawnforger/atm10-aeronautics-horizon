@@ -69,6 +69,40 @@ UPGRADE_BLOCKS = [
 ALL_BLOCKS = CORE_MACHINE_BLOCKS + RAIL_BLOCKS + STORAGE_METAL_BLOCKS + UPGRADE_BLOCKS
 
 
+TAG_ITEM_FALLBACKS = {
+    "c:ingots/iron": "minecraft:iron_ingot",
+    "c:ingots/gold": "minecraft:gold_ingot",
+    "c:gems/diamond": "minecraft:diamond",
+    "c:dusts/redstone": "minecraft:redstone",
+    "c:chests/wooden": "minecraft:chest",
+}
+
+RAIL_SHAPES = (
+    "north_south",
+    "east_west",
+    "ascending_east",
+    "ascending_west",
+    "ascending_north",
+    "ascending_south",
+    "south_east",
+    "south_west",
+    "north_west",
+    "north_east",
+)
+
+# Clean-room acronym casing for ID-derived en_us display names.
+ACRONYMS = {
+    "pcb": "PCB",
+    "tnt": "TNT",
+    "co2": "CO2",
+    "cotwo": "CO2",
+    "xp": "XP",
+    "sc": "SC",
+    "adv": "Advanced",
+    "sctank": "Tank",
+}
+
+
 def normalize_ingredient(ing: object) -> object:
     """Convert a 1.21.1 recipe ingredient object to MC 26.4.1 string/list form."""
     if isinstance(ing, str):
@@ -80,6 +114,8 @@ def normalize_ingredient(ing: object) -> object:
             return ing["item"]
         if "tag" in ing and isinstance(ing["tag"], str):
             tag = ing["tag"]
+            if tag in TAG_ITEM_FALLBACKS:
+                return TAG_ITEM_FALLBACKS[tag]
             if ":" not in tag:
                 tag = f"minecraft:{tag}"
             return f"#{tag}"
@@ -159,6 +195,17 @@ def write_blocks() -> None:
                     "requires_tool": True,
                     "occludes": False,
                 },
+                "state_properties": {
+                    "facing": {
+                        "type": "enum",
+                        "values": ["north", "south", "west", "east"],
+                        "default": "north",
+                    },
+                    "connected": {
+                        "type": "boolean",
+                        "default": False,
+                    },
+                },
             },
         )
 
@@ -208,7 +255,110 @@ def write_items(modules: list[str], components: list[str]) -> list[str]:
 def write_item_model_defs(all_item_ids: list[str]) -> None:
     """Emit minimal clean-room MC 26.4.1 item definitions (no upstream assets copied)."""
     for item_id in all_item_ids:
-        cc.write_item_definition(MOD_DIR, "stevescarts", item_id, f"stevescarts:item/{item_id}")
+        # Upstream models/item/modularcart.json uses builtin/entity (renders invisible);
+        # point to vanilla minecraft:item/minecart for a visible clean-room icon.
+        model_id = "minecraft:item/minecart" if item_id == "modularcart" else f"stevescarts:item/{item_id}"
+        cc.write_item_definition(MOD_DIR, "stevescarts", item_id, model_id)
+
+
+def write_clean_room_asset_overrides() -> None:
+    """Emit clean-room JSON overrides fixing MC 26.4.1 schema bugs in the upstream jar layer.
+
+    Zero upstream textures, models, sounds, or lang text are copied — only minimal JSON
+    structure referencing stevescarts:* texture IDs or minecraft:* parents.
+    """
+    # 1. Strip legacy Forge `forge_marker: 1` from 4 machine blockstates.
+    forge_marker_models = {
+        "blockcargomanager": "stevescarts:block/cargo_manager",
+        "blockliquidmanager": "stevescarts:block/liquid_manager",
+        "blockactivator": "stevescarts:block/activator",
+        "blockdistributor": "stevescarts:block/distributor",
+    }
+    for block_id, model_id in forge_marker_models.items():
+        cc.write_json(
+            MOD_DIR / "assets" / "stevescarts" / "blockstates" / f"{block_id}.json",
+            {"variants": {"": {"model": model_id}}},
+        )
+
+    # 2. Match exact MC 26.4.1 `minecraft:rail` blockstate properties (10 shapes, no waterlogged).
+    rail_models = {
+        "blockjunction": "stevescarts:block/junction_rail",
+        "blockadvdetector": "stevescarts:block/advanced_detector_rail",
+    }
+    for block_id, model_id in rail_models.items():
+        variants: dict[str, dict[str, object]] = {}
+        for shape in RAIL_SHAPES:
+            entry: dict[str, object] = {"model": model_id}
+            if shape in ("east_west", "ascending_east", "ascending_west"):
+                entry["y"] = 90
+            variants[f"shape={shape}"] = entry
+        cc.write_json(
+            MOD_DIR / "assets" / "stevescarts" / "blockstates" / f"{block_id}.json",
+            {"variants": variants},
+        )
+
+    # 3. Fix `cube_bottom_top` key mismatch (`down` -> `bottom`) on Cart Assembler & Module Toggler.
+    cc.write_json(
+        MOD_DIR / "assets" / "stevescarts" / "models" / "block" / "cart_assembler.json",
+        {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {
+                "particle": "stevescarts:block/cart_assembler_top",
+                "top": "stevescarts:block/cart_assembler_top",
+                "bottom": "stevescarts:block/cart_assembler_bot",
+                "side": "stevescarts:block/cart_assembler_side_1",
+            },
+        },
+    )
+    cc.write_json(
+        MOD_DIR / "assets" / "stevescarts" / "models" / "block" / "activator.json",
+        {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {
+                "particle": "stevescarts:block/module_toggler_top",
+                "top": "stevescarts:block/module_toggler_top",
+                "bottom": "stevescarts:block/module_toggler_bot",
+                "side": "stevescarts:block/module_toggler_side",
+            },
+        },
+    )
+
+
+def _humanize_id(raw_id: str) -> str:
+    """Clean-room display name derived solely from a registry ID (never from upstream lang)."""
+    fixed = raw_id
+    for prefix in ("component_", "module_", "upgrade_"):
+        if fixed.startswith(prefix):
+            fixed = fixed[len(prefix):]
+            break
+    if fixed == "modularcart":
+        return "Modular Cart"
+    explicit_blocks = {
+        "blockcartassembler": "Cart Assembler",
+        "blockcargomanager": "Cargo Manager",
+        "blockliquidmanager": "Liquid Manager",
+        "blockdistributor": "External Distributor",
+        "blockactivator": "Module Toggler",
+        "blockjunction": "Junction Rail",
+        "blockadvdetector": "Advanced Detector Rail",
+    }
+    if raw_id in explicit_blocks:
+        return explicit_blocks[raw_id]
+    parts = [ACRONYMS.get(p, p.capitalize()) for p in fixed.split("_") if p]
+    label = " ".join(parts)
+    if raw_id.startswith("upgrade_"):
+        return f"Upgrade: {label}"
+    return label
+
+
+def write_clean_room_lang(standalone: list[str]) -> None:
+    """Emit clean-room ID-derived en_us.json (zero upstream lang strings copied)."""
+    lang: dict[str, str] = {"itemGroup.stevescarts.main": "StevesCarts2"}
+    for b in ALL_BLOCKS:
+        lang[f"block.stevescarts.{b}"] = _humanize_id(b)
+    for item_id in standalone:
+        lang[f"item.stevescarts.{item_id}"] = _humanize_id(item_id)
+    cc.write_json(MOD_DIR / "assets" / "stevescarts" / "lang" / "en_us.json", lang)
 
 
 def write_creative_tab(all_item_ids: list[str]) -> None:
@@ -230,9 +380,8 @@ def write_loot_tables() -> None:
                 "type": "minecraft:block",
                 "pools": [
                     {
-                        "rolls": 1.0,
-                        "bonus_rolls": 0.0,
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
+                        "rolls": 1,
+                        "condition": {"type": "minecraft:survives_explosion"},
                         "entries": [{"type": "minecraft:item", "name": f"stevescarts:{b}"}],
                     }
                 ],
@@ -304,6 +453,8 @@ def main() -> None:
     standalone = write_items(modules, components)
     all_item_ids = ALL_BLOCKS + standalone
     write_item_model_defs(all_item_ids)
+    write_clean_room_asset_overrides()
+    write_clean_room_lang(standalone)
     write_creative_tab(all_item_ids)
     write_loot_tables()
     write_tags()

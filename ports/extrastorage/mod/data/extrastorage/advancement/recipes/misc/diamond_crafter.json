@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extrastorage:diamond_crafter"
+        "recipes": "extrastorage:diamond_crafter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

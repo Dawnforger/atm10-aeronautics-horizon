@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/light_blue_creative_constructor"
+        "recipes": "cabletiers:coloring/light_blue_creative_constructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

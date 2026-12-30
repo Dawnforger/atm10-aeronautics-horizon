@@ -7,12 +7,8 @@
     "a  "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/steel"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/steel",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:steel_plate",

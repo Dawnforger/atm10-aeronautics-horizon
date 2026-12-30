@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/lasagna_pan"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/dinner/lasagna/lasagna_8"
+      }
     }
-  }
+  ]
 }

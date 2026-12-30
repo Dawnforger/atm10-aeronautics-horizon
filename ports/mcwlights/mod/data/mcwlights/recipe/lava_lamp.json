@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "NLN",
+    " I "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "L": "minecraft:lava_bucket",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "mcwlights:lava_lamp"
+  }
+}

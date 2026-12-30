@@ -529,7 +529,7 @@ impl Default for TravelPolicy {
     }
 }
 
-/// Reason a Timedoor cannot open.
+/// Reason a Timedoor cannot open or a device operation failed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TravelError {
     PositionUninitialized,
@@ -540,6 +540,7 @@ pub enum TravelError {
     NotEnoughChronons,
     AlreadyOpen,
     DynamicLocationNotAllowed,
+    WalletFull,
 }
 
 impl TravelError {
@@ -559,6 +560,7 @@ impl TravelError {
             Self::DynamicLocationNotAllowed => {
                 "You may not add player, spatial anchor, or other dynamic locations to this device"
             }
+            Self::WalletFull => "Error: Card Wallet is full (18/18)",
         }
     }
 }
@@ -722,7 +724,7 @@ impl WalletState {
             return Err(TravelError::DynamicLocationNotAllowed);
         }
         if self.is_full() {
-            return Err(TravelError::AlreadyOpen);
+            return Err(TravelError::WalletFull);
         }
         self.cards.push(entry);
         Ok(())
@@ -762,10 +764,10 @@ impl ScreeningMode {
     }
 
     pub fn parse(s: &str) -> Option<Self> {
-        match s.to_ascii_lowercase().as_str() {
-            "off" | "tempad:off" => Some(Self::Off),
-            "whitelist" | "tempad:whitelist" => Some(Self::Whitelist),
-            "everyone" | "tempad:everyone" => Some(Self::Everyone),
+        match short_id(s).to_ascii_lowercase().as_str() {
+            "off" => Some(Self::Off),
+            "whitelist" => Some(Self::Whitelist),
+            "everyone" => Some(Self::Everyone),
             _ => None,
         }
     }
@@ -907,6 +909,38 @@ pub fn normalize_dim(dim: &str) -> String {
 /// Strips namespace prefix from simple command ids (`tempad:home` -> `home`).
 pub fn short_id(id: &str) -> &str {
     id.rsplit(':').next().unwrap_or(id)
+}
+
+/// Computes horizontal facing facing back toward the placer (upstream `getHorizontalDirection().getOpposite()`).
+pub fn facing_from_yaw(yaw_deg: f32) -> &'static str {
+    let wrapped = yaw_deg.rem_euclid(360.0);
+    // Player looking south (0) -> block faces north; west (90) -> east; north (180) -> south; east (270) -> west.
+    if !(45.0..315.0).contains(&wrapped) {
+        "north"
+    } else if wrapped < 135.0 {
+        "east"
+    } else if wrapped < 225.0 {
+        "south"
+    } else {
+        "west"
+    }
+}
+
+/// Computes marker `up` property from placer pitch (upstream `getNearestLookingVerticalDirection() == DOWN`).
+pub fn up_from_pitch(pitch_deg: f32) -> bool {
+    pitch_deg >= 0.0
+}
+
+/// Relative block offset from a `workstation` to its paired `workstation_child` terminal.
+/// Matches upstream `WorkstationBlock.getPos` (`Direction.fromYRot(facing.toYRot() - 90.0)`).
+pub fn workstation_child_offset(facing: &str) -> [i32; 3] {
+    match facing {
+        "south" => [1, 0, 0],  // south (0) - 90 = east
+        "west" => [0, 0, 1],   // west (90) - 90 = south
+        "north" => [-1, 0, 0], // north (180) - 90 = west
+        "east" => [0, 0, -1],  // east (270) - 90 = north
+        _ => [-1, 0, 0],
+    }
 }
 
 /// Anchor marker (Timedoor Marker / Chronomark).

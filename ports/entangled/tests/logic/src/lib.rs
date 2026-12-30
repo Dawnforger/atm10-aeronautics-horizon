@@ -290,4 +290,69 @@ mod tests {
         }
         assert_eq!(tracker.depth(), 0);
     }
+
+    #[test]
+    fn nbt_key_helpers_and_direction_names_match_upstream() {
+        assert_eq!(rules::DIRECTION_NAMES, ["down", "up", "north", "south", "west", "east"]);
+        for i in 0..6 {
+            assert_eq!(rules::nbt_keys::redstone_key(i), format!("redstone{i}"));
+            assert_eq!(
+                rules::nbt_keys::direct_redstone_key(i),
+                format!("directRedstone{i}")
+            );
+        }
+    }
+
+    #[test]
+    fn config_summary_and_zero_max_distance_edge_cases() {
+        let mut cfg = EntangledConfig::default();
+        assert!(cfg.summary().contains("maxDistance=infinite"));
+        cfg.set_max_distance(0).unwrap();
+        assert!(cfg.summary().contains("maxDistance=0"));
+        assert!(cfg.summary().contains("allowDimensional=true"));
+        // With max_distance=0, same block is SelfBind, adjacent block (distance 1 >= 0.5) is TooFar.
+        assert_eq!(
+            rules::can_bind_to(&cfg, true, "minecraft:overworld", [0, 100, 0], "minecraft:overworld", [0, 100, 0]),
+            Err(BindError::SelfBind)
+        );
+        assert_eq!(
+            rules::can_bind_to(&cfg, true, "minecraft:overworld", [0, 100, 0], "minecraft:overworld", [1, 100, 0]),
+            Err(BindError::TooFar { max_distance: 0 })
+        );
+        // Negative coordinates compute Euclidean distance accurately.
+        cfg.set_max_distance(5).unwrap();
+        assert!(
+            rules::can_bind_to(&cfg, true, "minecraft:overworld", [-2, 100, -2], "minecraft:overworld", [1, 100, 2]).is_ok()
+        );
+    }
+
+    #[test]
+    fn comparator_handles_zero_capacity_and_overflow_slots() {
+        assert_eq!(rules::container_comparator_signal(&[(10, 0), (0, 64)]), 0);
+        assert_eq!(rules::container_comparator_signal(&[(200, 64), (200, 64)]), 15);
+        assert_eq!(rules::container_comparator_signal(&[(64, 64), (0, 64)]), 8);
+        assert_eq!(rules::ratio_comparator_signal(u64::MAX, u64::MAX), 15);
+        assert_eq!(rules::ratio_comparator_signal(1, u64::MAX), 1);
+    }
+
+    #[test]
+    fn bind_error_messages_and_inspect_invalid_state() {
+        assert!(BindError::UnknownDimension("foo:bar".into()).message().contains("foo:bar"));
+        assert!(BindError::WrongDimension.message().contains("same dimension"));
+        assert!(BindError::SelfBind.message().contains("itself"));
+        assert!(BindError::TooFar { max_distance: 16 }.message().contains("too far"));
+
+        let mut bs = BindingState::default();
+        bs.bind("minecraft:the_nether".into(), [-10, 64, 20]);
+        assert!(bs.inspect_line([0, 100, 0]).contains("unloaded"));
+        assert!(bs.apply_refresh(Some("minecraft:obsidian".into()), false, [0, 0, 0, 0, 0, 9], [0; 6], 4));
+        let line = bs.inspect_line([0, 100, 0]);
+        assert!(line.contains("invalid"));
+        assert!(line.contains("redstone=9"));
+        assert!(line.contains("analog=4"));
+        // Redstone-only change must return true.
+        assert!(bs.apply_refresh(Some("minecraft:obsidian".into()), false, [0, 0, 0, 0, 0, 10], [0; 6], 4));
+        // Unchanged must return false.
+        assert!(!bs.apply_refresh(Some("minecraft:obsidian".into()), false, [0, 0, 0, 0, 0, 10], [0; 6], 4));
+    }
 }

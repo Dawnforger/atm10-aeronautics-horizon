@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:lapis_lazuli",
+    "not_enough_glyphs:glyph_overhead"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_propagate_overhead",
+    "count": 1
+  }
+}

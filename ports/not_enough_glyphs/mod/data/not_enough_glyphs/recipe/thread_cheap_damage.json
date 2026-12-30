@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:ghast_tear",
+    "minecraft:feather",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_cheap_damage",
+    "count": 1
+  }
+}

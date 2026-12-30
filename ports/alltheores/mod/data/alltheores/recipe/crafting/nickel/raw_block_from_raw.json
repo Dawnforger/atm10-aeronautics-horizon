@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:raw_materials/nickel"
-    }
+    "a": "#c:raw_materials/nickel"
   },
   "result": {
     "id": "alltheores:raw_nickel_block",

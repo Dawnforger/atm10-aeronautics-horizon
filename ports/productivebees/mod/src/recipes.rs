@@ -46,11 +46,11 @@ const OUT_LAPIS: &[CentrifugeOutput] = &[
     CentrifugeOutput { item: "productivebees:wax", min: 1, max: 1, chance: 1.0 },
 ];
 const OUT_DIAMOND: &[CentrifugeOutput] = &[
-    CentrifugeOutput { item: "minecraft:diamond_block", min: 1, max: 1, chance: 0.20 },
+    CentrifugeOutput { item: "minecraft:diamond", min: 1, max: 1, chance: 0.20 },
     CentrifugeOutput { item: "productivebees:wax", min: 1, max: 1, chance: 1.0 },
 ];
 const OUT_EMERALD: &[CentrifugeOutput] = &[
-    CentrifugeOutput { item: "minecraft:emerald_block", min: 1, max: 1, chance: 0.20 },
+    CentrifugeOutput { item: "minecraft:emerald", min: 1, max: 1, chance: 0.20 },
     CentrifugeOutput { item: "productivebees:wax", min: 1, max: 1, chance: 1.0 },
 ];
 const OUT_AMETHYST: &[CentrifugeOutput] = &[
@@ -132,7 +132,7 @@ const OUT_WITHERED: &[CentrifugeOutput] = &[
     CentrifugeOutput { item: "productivebees:wax", min: 1, max: 1, chance: 1.0 },
 ];
 const OUT_GLOWSTONE: &[CentrifugeOutput] = &[
-    CentrifugeOutput { item: "minecraft:glowstone_dust", min: 1, max: 2, chance: 0.40 },
+    CentrifugeOutput { item: "minecraft:glowstone_dust", min: 1, max: 1, chance: 1.0 },
     CentrifugeOutput { item: "productivebees:wax", min: 1, max: 1, chance: 1.0 },
 ];
 
@@ -168,11 +168,16 @@ pub const CENTRIFUGE_RECIPES: &[CentrifugeRecipe] = &[
     CentrifugeRecipe { comb: "glowing", outputs: OUT_GLOWSTONE, honey_mb: 50 },
 ];
 
+/// Strip an optional `productivebees:` or `minecraft:` prefix.
+fn strip_ns(s: &str) -> &str {
+    s.strip_prefix("productivebees:")
+        .or_else(|| s.strip_prefix("minecraft:"))
+        .unwrap_or(s)
+}
+
 /// Look up a centrifuge recipe by comb name (accepts `iron`, `honeycomb_iron`, or `productivebees:honeycomb_iron`).
 pub fn lookup_centrifuge(comb_raw: &str) -> Option<&'static CentrifugeRecipe> {
-    let short = comb_raw
-        .strip_prefix("productivebees:")
-        .unwrap_or(comb_raw);
+    let short = strip_ns(comb_raw);
     let key = short.strip_prefix("honeycomb_").unwrap_or(short);
     CENTRIFUGE_RECIPES.iter().find(|r| r.comb == key)
 }
@@ -208,8 +213,8 @@ pub const BREEDING_RECIPES: &[BeeBreedingRecipe] = &[
 
 /// Look up breeding results for two parents (order-independent).
 pub fn lookup_breeding(a_raw: &str, b_raw: &str) -> Vec<&'static BeeBreedingRecipe> {
-    let a = a_raw.strip_prefix("productivebees:").unwrap_or(a_raw);
-    let b = b_raw.strip_prefix("productivebees:").unwrap_or(b_raw);
+    let a = strip_ns(a_raw);
+    let b = strip_ns(b_raw);
     BREEDING_RECIPES
         .iter()
         .filter(|r| (r.parent1 == a && r.parent2 == b) || (r.parent1 == b && r.parent2 == a))

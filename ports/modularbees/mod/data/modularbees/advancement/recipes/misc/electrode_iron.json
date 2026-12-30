@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:electrode_iron"
+        "recipes": "modularbees:electrode_iron"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -222,8 +222,54 @@ mod tests {
         assert_eq!(clamped.len(), 64);
 
         let target = TargetRef::new([10, 64, -20], "minecraft:the_nether");
-        assert!(target.is_cross_dimensional("minecraft:overworld"));
+        assert_eq!(target.is_cross_dimensional("minecraft:overworld"), true);
         assert!(!target.is_cross_dimensional("minecraft:the_nether"));
         assert_eq!(target.format_short(), "minecraft:the_nether @ [10, 64, -20]");
+    }
+
+    #[test]
+    fn infested_amethyst_silk_touch_and_creative_rules() {
+        assert!(should_spawn_amethyst_fish(false, &[]));
+        assert!(should_spawn_amethyst_fish(
+            false,
+            &[("minecraft:efficiency".into(), 5)]
+        ));
+        assert!(!should_spawn_amethyst_fish(
+            false,
+            &[("minecraft:silk_touch".into(), 1)]
+        ));
+        assert!(should_spawn_amethyst_fish(
+            false,
+            &[("minecraft:silk_touch".into(), 0)]
+        ));
+        assert!(!should_spawn_amethyst_fish(true, &[]));
+        assert!(has_silk_touch(&[("minecraft:silk_touch".into(), 1)]));
+        assert!(!has_silk_touch(&[("minecraft:fortune".into(), 3)]));
+    }
+
+    #[test]
+    fn speed_sensor_observed_speed_and_world_cleanup() {
+        let mut ws = WorldState::default();
+        let pos = [4, 100, 0];
+        {
+            let s = ws.sensor_mut(pos);
+            s.link_controller(pos, [0, 100, 0]).unwrap();
+            assert_eq!(s.set_observed_speed(999), 0);
+            assert_eq!(s.current_redstone_power(), 0);
+            assert_eq!(s.set_observed_speed(1000), 15);
+            assert_eq!(s.current_redstone_power(), 15);
+            s.check_greater = false;
+            assert_eq!(s.set_observed_speed(1200), 0);
+            assert_eq!(s.set_observed_speed(-50), 15);
+            assert_eq!(s.last_speed, 0);
+        }
+        assert!(ws.remove_sensor(pos).is_some());
+        assert!(ws.remove_sensor(pos).is_none());
+
+        let mag_pos = [0, 100, 0];
+        ws.mag_field_mut(mag_pos).insert_energy(20_000);
+        assert_eq!(ws.mag_field_mut(mag_pos).comparator_output(), 1);
+        assert!(ws.remove_mag_field(mag_pos).is_some());
+        assert!(ws.remove_mag_field(mag_pos).is_none());
     }
 }

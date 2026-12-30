@@ -563,11 +563,12 @@ impl FilterRule {
     }
 }
 
-/// Evaluates Pipez's `canInsert` filter rule semantics:
-/// - If filter mode cannot be used (no Advanced+ upgrade), all resources are allowed.
-/// - Empty filter list: WHITELIST allows all (matching Pipez default), BLACKLIST allows all.
-/// - BLACKLIST: reject if any non-inverted filter matches OR all inverted filters fail to match.
-/// - WHITELIST: allow if any non-inverted filter matches (and no inverted filter matches).
+/// Evaluates upstream Pipez's `PipeType.canInsert` filter semantics:
+/// - If filter mode cannot be used (no Advanced+ upgrade) or filter list is empty, allow all.
+/// - First check inverted filters scoped to `(dest_pos, dest_face)`: if any matches, `matched = false`.
+/// - Next collect normal (non-inverted) filters scoped to `(dest_pos, dest_face)`:
+///   if none apply to this destination, `matched = true`; else `matched = any matches`.
+/// - WHITELIST inserts when `matched`; BLACKLIST inserts when `!matched`.
 pub fn can_insert(
     upgrade: Option<Upgrade>,
     mode: FilterMode,
@@ -582,43 +583,36 @@ pub fn can_insert(
         return true;
     }
 
-    let matched_any_normal = filters.iter().filter(|f| !f.invert).any(|f| {
-        f.matches(
-            resource_id,
-            resource_tags,
-            has_extra_components,
-            dest_pos,
-            dest_face,
-        )
-    });
-    let has_normal = filters.iter().any(|f| !f.invert);
-    let matched_any_invert = filters.iter().filter(|f| f.invert).any(|f| {
-        f.matches(
-            resource_id,
-            resource_tags,
-            has_extra_components,
-            dest_pos,
-            dest_face,
-        )
-    });
+    let matched_any_invert = filters
+        .iter()
+        .filter(|f| f.invert && f.matches_destination(dest_pos, dest_face))
+        .any(|f| f.matches_resource(resource_id, resource_tags, has_extra_components));
+
+    let matched = if matched_any_invert {
+        false
+    } else {
+        let mut has_normal_for_dest = false;
+        let mut matched_any_normal = false;
+        for f in filters
+            .iter()
+            .filter(|f| !f.invert && f.matches_destination(dest_pos, dest_face))
+        {
+            has_normal_for_dest = true;
+            if f.matches_resource(resource_id, resource_tags, has_extra_components) {
+                matched_any_normal = true;
+                break;
+            }
+        }
+        if has_normal_for_dest {
+            matched_any_normal
+        } else {
+            true
+        }
+    };
 
     match mode {
-        FilterMode::Whitelist => {
-            if matched_any_invert {
-                return false;
-            }
-            if has_normal {
-                matched_any_normal
-            } else {
-                true
-            }
-        }
-        FilterMode::Blacklist => {
-            if matched_any_invert {
-                return true;
-            }
-            !matched_any_normal
-        }
+        FilterMode::Whitelist => matched,
+        FilterMode::Blacklist => !matched,
     }
 }
 

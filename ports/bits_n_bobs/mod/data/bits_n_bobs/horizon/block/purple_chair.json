@@ -42,7 +42,7 @@
     "facing": "north",
     "forced_back_flat": "false",
     "inverted_corner": "false",
-    "left_arm": "false",
-    "right_arm": "false"
+    "left_arm": "true",
+    "right_arm": "true"
   }
 }

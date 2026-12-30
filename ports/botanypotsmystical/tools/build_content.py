@@ -193,10 +193,29 @@ def write_catalog_rs(crops: list[dict], soils: list[dict], dirt_tag_entries: lis
     CATALOG_RS.write_text("\n".join(lines), encoding="utf-8")
 
 
+def copy_attribution_and_icon() -> list[str]:
+    licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Preserve upstream LGPL-2.1 license and attribution inside the packaged .hmod.
+    lic_dir = DATA_DIR / "botanypotsmystical" / "license"
+    lic_dir.mkdir(parents=True, exist_ok=True)
+    upstream_lic = PORT_DIR / "UPSTREAM-license_botanypotsmystical.txt"
+    notice_file = PORT_DIR / "NOTICE"
+    if upstream_lic.exists():
+        shutil.copy2(upstream_lic, lic_dir / "license.txt")
+        shutil.copy2(upstream_lic, MOD_DIR / "LICENSE")
+    if notice_file.exists():
+        shutil.copy2(notice_file, lic_dir / "notice.txt")
+        shutil.copy2(notice_file, MOD_DIR / "NOTICE")
+    with zipfile.ZipFile(JAR_PATH) as z:
+        if "logo_botanypotsmystical.png" in z.namelist():
+            (MOD_DIR / "icon.png").write_bytes(z.read("logo_botanypotsmystical.png"))
+    return licenses
+
+
 def main() -> None:
     crops, soils, dirt_tag_entries = extract_crop_and_tag_data()
     write_catalog_rs(crops, soils, dirt_tag_entries)
-    licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    licenses = copy_attribution_and_icon()
     print(
         f"[PERMISSIVE] crops={len(crops)} soils={len(soils)} "
         f"dirt_tag_entries={len(dirt_tag_entries)} licenses={licenses}"

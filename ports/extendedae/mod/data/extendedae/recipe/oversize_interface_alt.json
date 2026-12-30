@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "extendedae:oversize_interface_part"
-    }
+    "extendedae:oversize_interface_part"
   ],
   "result": {
     "count": 1,

@@ -1,0 +1,19 @@
+{
+  "port_id": "craftingtweaks",
+  "verdict": "APPROVED",
+  "parity_pct": 93,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 screen_init_post_v2 only populates event.children on title and paused screens (not crafting/inventory screens) and does not allow mutating child bounds, so hide_vanilla_crafting_guide and vanilla_crafting_guide_offset_x/y cannot currently hide or reposition the vanilla recipe book button on crafting screens.",
+    "ARR_USE_JAR policy: upstream assets/craftingtweaks/gui.png and lang files are never copied into mod/assets/ or .hmod; buttons use clean-room Horizon native button art with glyph labels (R, =, X) and runtime en_us translations via ClientHost::set_translations (37 clean-room keys incl. 6 tooltip keys).",
+    "ScreenWidget in Horizon 0342a42 does not expose a tooltip field yet, so tooltip.craftingtweaks.* clean-room keys are registered in translations but not rendered on hover.",
+    "Compressing outside an open crafting grid (compress_requires_crafting_grid=false) and multi-stack CompressAll across separate inventory slots are not supported without a server-side custom packet equivalent to Balm/NeoForge CompressMessage; compression executes via validated MenuClick sequences on the hovered stack inside an open crafting grid.",
+    "Compat grid definitions for extendedcrafting, storagenetwork, toms_storage, and disabled-by-default ae2 are registered (incl. extendedcrafting:advanced_auto_table buttonOffsetY=36), but depend on those mods exposing matching Horizon menu_kind ids and grid slot layouts.",
+    "Server-to-client config sync packet (SyncCraftingTweaksConfigMessage) is not sent over the network; singleplayer shares server debug_mode and client reads Horizon client settings.",
+    "Client-side custom widget button rendering/clicks for crafting screens require live GUI interaction."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 0 items, 8 commands, 14 grids). Verified dist/craftingtweaks.hmod (40,521 B, 7 entries, SHA-256 e1a2b80f..., texture_audit 100% ok=True, STATIC_OK #605). Live wave_verify.py passed 28/28 steps in 5.99s (0 log_errors), verifying status, debug on/off, mode default/hotkeys/buttons/disabled/bogus, denylist add/show/remove (glowstone), grids (14), and refill guard. Visual check n/a (0 declared blocks)."
+}

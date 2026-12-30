@@ -253,4 +253,110 @@ mod tests {
             CommandAction::LensInfo { lens: PrismLens::Piercing }
         );
     }
+
+    #[test]
+    fn all_armor_foci_bangles_lenses_and_catalogs_valid() {
+        let schools = [
+            ("fire", School::Fire),
+            ("aqua", School::Water),
+            ("earth", School::Earth),
+            ("air", School::Air),
+        ];
+        let slots = [
+            ("hat", ArmorTier::Light, ArmorSlot::Head),
+            ("robes", ArmorTier::Light, ArmorSlot::Chest),
+            ("pants", ArmorTier::Light, ArmorSlot::Legs),
+            ("shoes", ArmorTier::Light, ArmorSlot::Feet),
+            ("hood", ArmorTier::Medium, ArmorSlot::Head),
+            ("tunic", ArmorTier::Medium, ArmorSlot::Chest),
+            ("leggings", ArmorTier::Medium, ArmorSlot::Legs),
+            ("boots", ArmorTier::Medium, ArmorSlot::Feet),
+            ("helmet", ArmorTier::Heavy, ArmorSlot::Head),
+            ("chestplate", ArmorTier::Heavy, ArmorSlot::Chest),
+            ("leggings_heavy", ArmorTier::Heavy, ArmorSlot::Legs),
+            ("boots_heavy", ArmorTier::Heavy, ArmorSlot::Feet),
+        ];
+        let mut parsed_armor = 0;
+        for (prefix, school) in schools {
+            for (suffix, tier, slot) in slots {
+                let id = format!("ars_elemental:{prefix}_{suffix}");
+                assert_eq!(parse_armor_item(&id), Some((school, tier, slot)), "failed on {id}");
+                parsed_armor += 1;
+            }
+        }
+        assert_eq!(parsed_armor, 48);
+
+        let all_foci = [
+            "fire_focus", "water_focus", "air_focus", "earth_focus", "necrotic_focus",
+            "lesser_fire_focus", "lesser_water_focus", "lesser_air_focus", "lesser_earth_focus",
+        ];
+        for f in all_foci {
+            assert!(parse_focus_item(f).is_some(), "focus should parse: {f}");
+        }
+
+        let all_bangles = [
+            "fire_bangle", "water_bangle", "air_bangle", "earth_bangle", "summon_bangle", "anima_bangle",
+        ];
+        for b in all_bangles {
+            assert!(parse_bangle_item(b).is_some(), "bangle should parse: {b}");
+        }
+
+        let all_lenses = [
+            "homing", "arc", "acceleration", "deceleration", "piercing", "chaining", "rainbow",
+        ];
+        for l in all_lenses {
+            let parsed = PrismLens::parse(l).expect("lens should parse");
+            assert!(is_valid_id(parsed.id()));
+            assert_eq!(PrismLens::parse(parsed.id()), Some(parsed));
+        }
+
+        let mut seen_eff = std::collections::HashSet::new();
+        for eff in MOB_EFFECTS {
+            assert!(is_valid_id(eff.id));
+            assert!(seen_eff.insert(eff.id), "duplicate effect {}", eff.id);
+        }
+        let mut seen_rit = std::collections::HashSet::new();
+        for rit in RITUALS {
+            assert!(is_valid_id(rit));
+            assert!(seen_rit.insert(*rit), "duplicate ritual {rit}");
+        }
+    }
+
+    #[test]
+    fn edge_cases_mana_shield_mirror_and_commands() {
+        let mut pool = ManaPool { current: 50.0, max: 100.0, regen_per_sec: 10.0 };
+        pool.add(f64::NAN);
+        assert_eq!(pool.current, 50.0);
+        assert_eq!(pool.consume(-5.0), 0.0);
+        assert_eq!(pool.consume(f64::INFINITY), 0.0);
+        assert_eq!(pool.current, 50.0);
+
+        // Zero / NaN incoming damage does not drain shield
+        let z = apply_mana_shield(0.0, 2, 0.0, &mut pool);
+        assert_eq!(z.absorbed_damage, 0.0);
+        assert_eq!(z.mana_spent, 0.0);
+        assert!(!z.shield_depleted);
+
+        // Discount clamps at 0.75x min cost multiplier (15 mana/hp instead of 20)
+        let d = apply_mana_shield(2.0, 0, 0.99, &mut pool);
+        assert!((d.absorbed_damage - 2.0).abs() < 1e-5);
+        assert!((d.mana_spent - 30.0).abs() < 1e-5);
+        assert!((pool.current - 20.0).abs() < 1e-5);
+
+        // Mirror shield level > max sets ignores_homing_owner
+        let over = mirror_shield_stats(4, 90.0).unwrap();
+        assert!(over.ignores_homing_owner);
+        assert_eq!(over.chance, 0.75);
+        assert_eq!(over.cooldown_ticks, 60);
+
+        // Invalid command inputs
+        assert!(matches!(parse_command("unknown", &[]), CommandAction::Invalid(_)));
+        assert!(matches!(parse_command("mana", &["add", "abc"]), CommandAction::Invalid(_)));
+        assert!(matches!(parse_command("mana", &["bogus"]), CommandAction::Invalid(_)));
+        assert!(matches!(parse_command("focus", &["void"]), CommandAction::Invalid(_)));
+        assert!(matches!(parse_command("focus", &["fire", "ultra"]), CommandAction::Invalid(_)));
+        assert!(matches!(parse_command("shield", &["x", "y"]), CommandAction::Invalid(_)));
+        assert!(matches!(parse_command("siren", &["nope"]), CommandAction::Invalid(_)));
+        assert!(matches!(parse_command("lens", &["prism"]), CommandAction::Invalid(_)));
+    }
 }

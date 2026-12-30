@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modularbees:fill_dragon_breath_bucket"
+        "recipes": "modularbees:fill_dragon_breath_bucket"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

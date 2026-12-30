@@ -1,6 +1,6 @@
 {
   "mod_id": "expandedae",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-17964bf6daa9/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":14,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,135 +23,250 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='1m=1048576' matched=True seen=['expandedae ok blocks=24 items=7 tiers=21 max_controller=7', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='blocks=24 items=7' matched=True seen=['expandedae ok blocks=24 items=7 tiers=21 max_controller=7', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='power=2103 AE/t' matched=True seen=['expandedae ok blocks=24 items=7 tiers=21 max_controller=7', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='1m=1048576' matched=True seen=['expandedae ok blocks=24 items=7 tiers=21 max_controller=7', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"scaled(8): [2, 4] -> [16, 32]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='[2, 4] -> [16, 32]' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='power=2103 AE/t' matched=True seen=['IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"scaled(-2): rejected (overflow or non-divisible)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"scaled(8): [2, 4] -> [16, 32]\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='rejected' matched=True seen=['scaled(-2): rejected (overflow or non-divisible)', 'scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='[2, 4] -> [16, 32]' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"format(4194303) = 4.19M\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"scaled(-2): rejected (overflow or non-divisible)\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='4.19M' matched=True seen=['scaled(-2): rejected (overflow or non-divisible)', 'scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='rejected' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"blockmode=smart target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=false (Allows same pattern to be pushed)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"format(4194303) = 4.19M\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='blocked=false' matched=True seen=['scaled(-2): rejected (overflow or non-divisible)', 'scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='4.19M' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"blockmode=all target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=true (Blocks if target contains anything)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"blockmode=default target=minecraft:gold_ingot input=minecraft:iron_ingot -> blocked=false (Blocks if target contains any pattern input)\"],\"ok\":true}"
     },
     {
       "step": "15:assert_message",
       "ok": true,
-      "detail": "needle='blocked=true' matched=True seen=['scaled(-2): rejected (overflow or non-divisible)', 'scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='blockmode=default target=minecraft:gold_ingot input=minecraft:iron_ingot -> blocked=false' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"upgrades(exp_io_port): ae2:speed_card (max 5), ae2:redstone_card (max 1), expandedae:greater_accel_card (max 5)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"blockmode=default target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=true (Blocks if target contains any pattern input)\"],\"ok\":true}"
     },
     {
       "step": "17:assert_message",
       "ok": true,
-      "detail": "needle='greater_accel_card' matched=True seen=['scaled(-2): rejected (overflow or non-divisible)', 'scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='blockmode=default target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=true' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "18:command",
       "ok": true,
-      "detail": "{\"chat\":[\"controller config updated: max_controller_size=12 ignore_controller_rules=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"blockmode=smart target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=false (Allows same pattern to be pushed)\"],\"ok\":true}"
     },
     {
       "step": "19:assert_message",
       "ok": true,
-      "detail": "needle='max_controller_size=12 ignore_controller_rules=true' matched=True seen=['scaled(-2): rejected (overflow or non-divisible)', 'scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
+      "detail": "needle='blockmode=smart target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=false' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "20:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.expandedae.exp_pattern_provider] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"blockmode=all target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=true (Blocks if target contains anything)\"],\"ok\":true}"
     },
     {
-      "step": "21:assert_inventory",
+      "step": "21:assert_message",
       "ok": true,
-      "detail": "expandedae:exp_pattern_provider count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
+      "detail": "needle='blockmode=all target=minecraft:iron_ingot input=minecraft:iron_ingot -> blocked=true' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "22:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [item.expandedae.greater_accel_card] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"upgrades(exp_io_port): ae2:speed_card (max 5), ae2:redstone_card (max 1), expandedae:greater_accel_card (max 5)\"],\"ok\":true}"
     },
     {
-      "step": "23:assert_inventory",
+      "step": "23:assert_message",
       "ok": true,
-      "detail": "expandedae:greater_accel_card count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
+      "detail": "needle='greater_accel_card' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "24:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"controller config updated: max_controller_size=12 ignore_controller_rules=true\"],\"ok\":true}"
     },
     {
-      "step": "25:assert_block",
+      "step": "25:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"expandedae:exp_pattern_provider\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"expandedae:exp_pattern_provider\"}"
+      "detail": "needle='max_controller_size=12 ignore_controller_rules=true' matched=True seen=['scaled(8): [2, 4] -> [16, 32]', 'IO Port (speed=5, greater=5): 35.18T B/tick (35184363700224), power=2103 AE/t', 'Expanded AE crafting tiers (21): exp_crafting_unit=0 2=2 4=4 8=8 16=16 32=32 64=64 128=128 256=256 512=512 1k=1024 2k=2048 4k=4096 8k=8192 16k=16384 32k=32768 64k=65536 128k=131072 256k=262144 512k=524288 1m=1048576', 'Expanded AE: blocks=24 items=7 active_be(pp=0, io=0, drive=0) controller(max=7, ignore_rules=false)', 'expandedae ok blocks=24 items=7 tiers=21 max_controller=7']"
     },
     {
       "step": "26:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
     },
     {
-      "step": "27:assert_block",
+      "step": "27:command",
       "ok": true,
-      "detail": "{\"block\":\"expandedae:exp_crafting_accelerator_1m\",\"loaded\":true,\"pos\":[1,70,0],\"state\":\"expandedae:exp_crafting_accelerator_1m\"}"
+      "detail": "{\"chat\":[\"Gave 1 [block.expandedae.exp_pattern_provider] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_inventory",
+      "ok": true,
+      "detail": "expandedae:exp_pattern_provider count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [item.expandedae.greater_accel_card] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_inventory",
+      "ok": true,
+      "detail": "expandedae:greater_accel_card count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 3 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"expandedae:exp_pattern_provider\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"expandedae:exp_pattern_provider\"}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"expandedae:exp_io_port\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"expandedae:exp_io_port\"}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "38:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"expandedae:colorable_drive\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"expandedae:colorable_drive\"}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"expandedae:exp_crafting_unit\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"expandedae:exp_crafting_unit\"}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"expandedae:exp_crafting_accelerator_1m\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"expandedae:exp_crafting_accelerator_1m\"}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.expandedae.exp_pattern_provider] from loot table expandedae:blocks/exp_pattern_provider\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_inventory",
+      "ok": true,
+      "detail": "expandedae:exp_pattern_provider count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.expandedae.exp_io_port] from loot table expandedae:blocks/exp_io_port\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_inventory",
+      "ok": true,
+      "detail": "expandedae:exp_io_port count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.expandedae.colorable_drive] from loot table expandedae:blocks/colorable_drive\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "expandedae:colorable_drive count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.expandedae.exp_crafting_accelerator_1m] from loot table expandedae:blocks/exp_crafting_accelerator_1m\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_inventory",
+      "ok": true,
+      "detail": "expandedae:exp_crafting_accelerator_1m count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"expand"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 8.17
+  "log_tail": "Horizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_8: assets/expandedae/models/block/crafting/exp_crafting_accelerator_8.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_64k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_64k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_64: assets/expandedae/models/block/crafting/exp_crafting_accelerator_64.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_512k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_512k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_512: assets/expandedae/models/block/crafting/exp_crafting_accelerator_512.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_4k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_4k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_4: assets/expandedae/models/block/crafting/exp_crafting_accelerator_4.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_32k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_32k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_32: assets/expandedae/models/block/crafting/exp_crafting_accelerator_32.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_2k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_2k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_256k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_256k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_256: assets/expandedae/models/block/crafting/exp_crafting_accelerator_256.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_2: assets/expandedae/models/block/crafting/exp_crafting_accelerator_2.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_1m: assets/expandedae/models/block/crafting/exp_crafting_accelerator_1m.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_1k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_1k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_16k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_16k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_16: assets/expandedae/models/block/crafting/exp_crafting_accelerator_16.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_128k: assets/expandedae/models/block/crafting/exp_crafting_accelerator_128k.json\nHorizon: missing block model expandedae:block/crafting/exp_crafting_accelerator_128: assets/expandedae/models/block/crafting/exp_crafting_accelerator_128.json\nHorizon: using the missing texture for expandedae:block/generics/front: assets/expandedae/textures/block/generics/front.png\nHorizon: using the missing texture for expandedae:block/generics/bottom: assets/expandedae/textures/block/generics/bottom.png\nHorizon: using the missing texture for expandedae:block/generics/top: assets/expandedae/textures/block/generics/top.png\nHorizon: using the missing texture for expandedae:block/generics/back: assets/expandedae/textures/block/generics/back.png\nHorizon: using the missing texture for expandedae:block/generics/side: assets/expandedae/textures/block/generics/side.png\nHorizon: block sprites: 1328 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.47s\nload pack tables: 0.56s\nload items: 0.71s\nHorizon: resources loaded in 0.8s; 39166 block states, 1719 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-expandedae-324169-46454.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 112.857225ms\nHorizon: live features ready in 150.845106ms\nHorizon: network recipes key: mods=8bed64 features=de5b96 packs=8c9ea4 resources=21f5ba defaults=bf195f recipes=4190e1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=1f7bb0 features=c30702 packs=ef4cd6 resources=930b4d defaults=563331 recipes=86c126\nHorizon: the network recipes are built (76 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.61
 }

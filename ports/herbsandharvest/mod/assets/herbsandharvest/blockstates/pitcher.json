@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/pitcher"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/pitcher/pitcher_empty"
+      }
     }
-  }
+  ]
 }

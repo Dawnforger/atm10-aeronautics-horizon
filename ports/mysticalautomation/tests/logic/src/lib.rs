@@ -261,4 +261,87 @@ mod tests {
         assert_eq!(MachineKind::parse("mysticalautomation:farmer"), Some(MachineKind::Farmer));
         assert_eq!(MachineKind::parse("infuser"), Some(MachineKind::Infuser));
     }
+
+    #[test]
+    fn infuser_output_slot_chains_intermediate_tiers() {
+        // Target = Insanium (5): Inf->Pru(2), Pru->Ter(3), Ter->Imp(4), Imp->Sup(5), Sup->Out(8)
+        assert_eq!(infuser_output_slot(0, 5), 2);
+        assert_eq!(infuser_output_slot(1, 5), 3);
+        assert_eq!(infuser_output_slot(2, 5), 4);
+        assert_eq!(infuser_output_slot(3, 5), 5);
+        assert_eq!(infuser_output_slot(4, 5), 8);
+        // Target = Tertium (2): Inf->Pru(2), Pru->Out(8)
+        assert_eq!(infuser_output_slot(0, 2), 2);
+        assert_eq!(infuser_output_slot(1, 2), 8);
+        // Target = Prudentium (1): Inf->Out(8)
+        assert_eq!(infuser_output_slot(0, 1), 8);
+        // Progressing index >= selected_index resets progress
+        assert_eq!(infuser_next_index(2, Some(2), 50, [4, 4, 4, 0, 0, 0]), (Some(1), true));
+        assert_eq!(infuser_next_index(0, Some(0), 50, [4, 0, 0, 0, 0, 0]), (None, true));
+    }
+
+    #[test]
+    fn button_hit_regions_cover_all_controls_without_overlap() {
+        for i in 0..6 {
+            let x = 28.0 + (i as f32) * 18.0 + 6.0;
+            assert_eq!(infuser_button_hit(x, 46.0), Some(i));
+        }
+        assert_eq!(infuser_button_hit(10.0, 46.0), None);
+        assert_eq!(infuser_button_hit(34.0, 20.0), None);
+
+        assert_eq!(enchanternator_button_hit(94.0, 56.0), Some(ENCHANTERNATOR_BTN_DEC));
+        assert_eq!(enchanternator_button_hit(110.0, 56.0), Some(ENCHANTERNATOR_BTN_INC));
+        assert_eq!(enchanternator_button_hit(102.0, 56.0), None);
+        assert_eq!(clamp_enchanternator_level_with_off(-3), 0);
+        assert_eq!(clamp_enchanternator_level_with_off(0), 0);
+        assert_eq!(clamp_enchanternator_level_with_off(9), 5);
+    }
+
+    #[test]
+    fn machine_config_roundtrips_toml_and_defaults_enabled() {
+        let def = MachineConfig::default();
+        for kind in MachineKind::ALL {
+            assert!(def.is_enabled(kind));
+        }
+        assert!(def.farmer_dynamic_mystical_agriculture_recipes);
+
+        let mut custom = MachineConfig::default();
+        custom.set_enabled(MachineKind::Crafter, false);
+        custom.set_enabled(MachineKind::Enchanternator, false);
+        custom.farmer_dynamic_mystical_agriculture_recipes = false;
+        let toml = custom.to_toml();
+        let parsed = MachineConfig::parse_toml(&toml);
+        assert_eq!(parsed, custom);
+        assert!(parsed.summary().contains("crafter=off"));
+        assert!(parsed.summary().contains("dynamicMA=false"));
+    }
+
+    #[test]
+    fn optional_recipe_gating_matches_dependencies() {
+        assert!(optional_recipe_keys(false, false).is_empty());
+        assert!(optional_recipe_keys(false, true).is_empty());
+        assert_eq!(optional_recipe_keys(true, false).len(), 13);
+        let both = optional_recipe_keys(true, true);
+        assert_eq!(both.len(), 14);
+        assert!(both.contains(&"recipe/mysticalautomation:farmer"));
+        assert!(both.contains(&"recipe/mysticalautomation:farmer/inferium_seeds_tier_6"));
+    }
+
+    #[test]
+    fn status_codes_roundtrip_including_redstone_and_disabled() {
+        for status in [
+            MachineStatus::Idle,
+            MachineStatus::Running,
+            MachineStatus::NoFuel,
+            MachineStatus::NoRecipe,
+            MachineStatus::NoCrystal,
+            MachineStatus::OutputFull,
+            MachineStatus::Scanning,
+            MachineStatus::RedstonePaused,
+            MachineStatus::Disabled,
+        ] {
+            assert_eq!(MachineStatus::from_code(status as i32), status);
+            assert!(status.lang_key().starts_with("gui.mysticalautomation.status."));
+        }
+    }
 }

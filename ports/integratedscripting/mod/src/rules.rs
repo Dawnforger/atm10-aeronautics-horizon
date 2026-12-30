@@ -55,6 +55,72 @@ pub const JS_SYMBOLS: [&str; 9] = ["{", "}", "(", ")", "[", "]", ".", ";", "="];
 /// Sentinel ID for an unassigned Scripting Disk or empty Scripting Drive.
 pub const NO_DISK: i32 = -1;
 
+/// NBT key storing the exposed disk ID on `BlockEntityScriptingDrive`.
+pub const NBT_EXPOSED_DISK_ID: &str = "exposedDiskId";
+
+/// Maps a player/placer yaw (degrees) to Minecraft's `HORIZONTAL_FACING` direction,
+/// matching `BlockScriptingDrive.getStateForPlacement` (`context.getHorizontalDirection()`).
+pub fn horizontal_facing_from_yaw(yaw: f32) -> &'static str {
+    let norm = yaw.rem_euclid(360.0);
+    if !(45.0..315.0).contains(&norm) {
+        "south"
+    } else if norm < 135.0 {
+        "west"
+    } else if norm < 225.0 {
+        "north"
+    } else {
+        "east"
+    }
+}
+
+/// Splits `/iscript eval` argument text into individual literal arguments while respecting
+/// `"..."`/`'...'` quotes and nested `[...]`/`{...}` delimiters.
+pub fn split_eval_args(input: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut cur = String::new();
+    let mut quote: Option<char> = None;
+    let mut depth: usize = 0;
+    let mut escaped = false;
+
+    for ch in input.chars() {
+        if let Some(q) = quote {
+            cur.push(ch);
+            if escaped {
+                escaped = false;
+            } else if ch == '\\' {
+                escaped = true;
+            } else if ch == q {
+                quote = None;
+            }
+            continue;
+        }
+        match ch {
+            '"' | '\'' => {
+                quote = Some(ch);
+                cur.push(ch);
+            }
+            '[' | '{' | '(' => {
+                depth += 1;
+                cur.push(ch);
+            }
+            ']' | '}' | ')' => {
+                depth = depth.saturating_sub(1);
+                cur.push(ch);
+            }
+            c if c.is_whitespace() && depth == 0 => {
+                if !cur.is_empty() {
+                    out.push(std::mem::take(&mut cur));
+                }
+            }
+            c => cur.push(c),
+        }
+    }
+    if !cur.is_empty() {
+        out.push(cur);
+    }
+    out
+}
+
 /// Returns whether a string is a valid namespaced or bare resource ID.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -328,6 +394,7 @@ pub struct ScriptingData {
     stdout_logs: BTreeMap<(i32, String), ScriptLogBuffer>,
     stderr_logs: BTreeMap<(i32, String), ScriptLogBuffer>,
     dirty: BTreeSet<(i32, String)>,
+    dirty_logs: BTreeSet<(i32, String)>,
     deleted: BTreeSet<(i32, String)>,
     revision: u64,
     max_log_lines: usize,
@@ -347,6 +414,7 @@ impl ScriptingData {
             stdout_logs: BTreeMap::new(),
             stderr_logs: BTreeMap::new(),
             dirty: BTreeSet::new(),
+            dirty_logs: BTreeSet::new(),
             deleted: BTreeSet::new(),
             revision: 0,
             max_log_lines: max_log_lines.max(1),
@@ -459,6 +527,7 @@ impl ScriptingData {
         if removed {
             let key = (disk_id, path.to_string());
             self.dirty.remove(&key);
+            self.dirty_logs.remove(&key);
             self.deleted.insert(key.clone());
             self.stdout_logs.remove(&key);
             self.stderr_logs.remove(&key);
@@ -469,23 +538,33 @@ impl ScriptingData {
 
     pub fn append_stdout(&mut self, disk_id: i32, path: &str, lines: impl IntoIterator<Item = String>) {
         let key = (disk_id, path.to_string());
+        let mut appended = false;
         let buf = self
             .stdout_logs
-            .entry(key)
+            .entry(key.clone())
             .or_insert_with(|| ScriptLogBuffer::new(self.max_log_lines));
         for line in lines {
             buf.push(line);
+            appended = true;
+        }
+        if appended {
+            self.dirty_logs.insert(key);
         }
     }
 
     pub fn append_stderr(&mut self, disk_id: i32, path: &str, lines: impl IntoIterator<Item = String>) {
         let key = (disk_id, path.to_string());
+        let mut appended = false;
         let buf = self
             .stderr_logs
-            .entry(key)
+            .entry(key.clone())
             .or_insert_with(|| ScriptLogBuffer::new(self.max_log_lines));
         for line in lines {
             buf.push(line);
+            appended = true;
+        }
+        if appended {
+            self.dirty_logs.insert(key);
         }
     }
 
@@ -506,6 +585,12 @@ impl ScriptingData {
     pub fn drain_dirty(&mut self) -> Vec<(i32, String)> {
         let out: Vec<_> = self.dirty.iter().cloned().collect();
         self.dirty.clear();
+        out
+    }
+
+    pub fn drain_dirty_logs(&mut self) -> Vec<(i32, String)> {
+        let out: Vec<_> = self.dirty_logs.iter().cloned().collect();
+        self.dirty_logs.clear();
         out
     }
 
@@ -614,9 +699,13 @@ declare interface IdOps {
   arithmeticSubtraction(a: number, b: number): number;
   arithmeticMultiplication(a: number, b: number): number;
   arithmeticDivision(a: number, b: number): number;
+  arithmeticModulus(a: number, b: number): number;
   relationalEquals(a: any, b: any): boolean;
+  relationalNotEquals(a: any, b: any): boolean;
   relationalLt(a: number, b: number): boolean;
+  relationalLte(a: number, b: number): boolean;
   relationalGt(a: number, b: number): boolean;
+  relationalGte(a: number, b: number): boolean;
   logicalAnd(a: boolean, b: boolean): boolean;
   logicalOr(a: boolean, b: boolean): boolean;
   logicalNot(a: boolean): boolean;

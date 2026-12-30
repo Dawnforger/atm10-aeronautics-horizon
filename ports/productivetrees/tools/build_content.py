@@ -75,6 +75,15 @@ SOUND_SAPLING = "minecraft:oak_sapling"
 SOUND_METAL = "minecraft:iron_block"
 SOUND_HONEY = "minecraft:honey_block"
 
+# Upstream trees.json references `minecraft:firework`, which does not exist in MC 1.21.1 / 26.4.1.
+FRUIT_ITEM_REMAPPING = {
+    "minecraft:firework": "minecraft:firework_rocket",
+}
+
+
+def remap_fruit_item(item_id: str) -> str:
+    return FRUIT_ITEM_REMAPPING.get(item_id, item_id)
+
 
 def parse_hex_color(s: str | None) -> int:
     if not s:
@@ -229,7 +238,7 @@ def generate_catalog_rs(trees: dict, poll_recipes: list[dict], saw_recipes: list
         mut_chance = float(mut.get("chance", 0.0)) if mut_target else 0.0
         fruit_raw = data.get("fruit")
         if isinstance(fruit_raw, dict) and fruit_raw.get("item") and fruit_raw["item"] != "minecraft:air":
-            f_item = fruit_raw["item"]
+            f_item = remap_fruit_item(fruit_raw["item"])
             f_count = int(fruit_raw.get("count", 1))
             f_speed = float(fruit_raw.get("growthSpeed", 0.5))
             f_unripe = parse_hex_color(fruit_raw.get("unripeColor"))
@@ -279,42 +288,98 @@ def write_loot_simple(block_id: str, drop_id: str | None = None) -> None:
         "pools": [
             {
                 "rolls": 1,
-                "bonus_rolls": 0,
                 "entries": [{"type": "minecraft:item", "name": item}],
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
+                "condition": {"type": "minecraft:survives_explosion"},
             }
         ],
+        "random_sequence": f"{NS}:blocks/{block_id}",
     }
     cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
 
 
-def write_loot_fruit(block_id: str, leaf_drop: str, fruit_item: str, fruit_count: int) -> None:
+def write_loot_slab(block_id: str) -> None:
+    item = f"{NS}:{block_id}"
     table = {
         "type": "minecraft:block",
         "pools": [
             {
                 "rolls": 1,
-                "entries": [{"type": "minecraft:item", "name": leaf_drop}],
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
-            },
-            {
-                "rolls": 1,
                 "entries": [
                     {
                         "type": "minecraft:item",
-                        "name": fruit_item,
-                        "functions": [{"function": "minecraft:set_count", "count": fruit_count}],
+                        "name": item,
+                        "modifier": [
+                            {
+                                "type": "minecraft:set_count",
+                                "count": 2,
+                                "condition": {
+                                    "type": "minecraft:match_block",
+                                    "blocks": item,
+                                    "state": {"type": "double"},
+                                },
+                            },
+                            {"type": "minecraft:explosion_decay"},
+                        ],
                     }
                 ],
-                "conditions": [
-                    {
-                        "condition": "minecraft:match_block",
-                        "block": f"{NS}:{block_id}",
-                        "properties": {"age": "7"},
-                    }
-                ],
-            },
+            }
         ],
+        "random_sequence": f"{NS}:blocks/{block_id}",
+    }
+    cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
+
+
+def write_loot_door(block_id: str) -> None:
+    item = f"{NS}:{block_id}"
+    table = {
+        "type": "minecraft:block",
+        "pools": [
+            {
+                "rolls": 1,
+                "condition": {"type": "minecraft:survives_explosion"},
+                "entries": [
+                    {
+                        "type": "minecraft:item",
+                        "name": item,
+                        "condition": {
+                            "type": "minecraft:match_block",
+                            "blocks": item,
+                            "state": {"half": "lower"},
+                        },
+                    }
+                ],
+            }
+        ],
+        "random_sequence": f"{NS}:blocks/{block_id}",
+    }
+    cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
+
+
+def write_loot_fruit(block_id: str, leaf_drop: str, fruit_item: str, fruit_count: int) -> None:
+    pools: list[dict] = [
+        {
+            "rolls": 1,
+            "entries": [{"type": "minecraft:item", "name": leaf_drop}],
+            "condition": {"type": "minecraft:survives_explosion"},
+        }
+    ]
+    if fruit_item != "minecraft:air":
+        pools.append(
+            {
+                "rolls": 1,
+                "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": f"{NS}:{block_id}",
+                    "state": {"age": "7"},
+                },
+                "entries": [{"type": "minecraft:item", "name": fruit_item}],
+                "modifier": [{"type": "minecraft:set_count", "count": fruit_count}],
+            }
+        )
+    table = {
+        "type": "minecraft:block",
+        "pools": pools,
+        "random_sequence": f"{NS}:blocks/{block_id}",
     }
     cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
 
@@ -465,7 +530,16 @@ def generate_horizon_data(trees: dict) -> dict[str, int]:
             props: dict[str, object] = {"hardness": hardness, "sounds": sound}
             if suffix in ("leaves", "sapling", "door", "trapdoor", "fence", "fence_gate"):
                 props["occludes"] = False
-            add_block(bid, {"template": template, "item": True, "properties": props})
+            if suffix == "slab":
+                add_block(bid, {"template": template, "item": True, "properties": props}, loot_drop="")
+                write_loot_slab(bid)
+                counts["loot"] += 1
+            elif suffix == "door":
+                add_block(bid, {"template": template, "item": True, "properties": props}, loot_drop="")
+                write_loot_door(bid)
+                counts["loot"] += 1
+            else:
+                add_block(bid, {"template": template, "item": True, "properties": props})
             fq = f"{NS}:{bid}"
             tags_blocks[tag].append(fq)
             tags_items[tag].append(fq)
@@ -516,7 +590,7 @@ def generate_horizon_data(trees: dict) -> dict[str, int]:
 
         fruit_raw = data.get("fruit")
         if isinstance(fruit_raw, dict) and fruit_raw.get("item"):
-            f_item = fruit_raw["item"]
+            f_item = remap_fruit_item(fruit_raw["item"])
             f_count = int(fruit_raw.get("count", 1))
             if f_item.startswith(f"{NS}:"):
                 fruit_item_ids.add(f_item.split(":", 1)[1])
@@ -534,9 +608,8 @@ def generate_horizon_data(trees: dict) -> dict[str, int]:
                 },
                 loot_drop="",
             )
-            if f_item != "minecraft:air":
-                write_loot_fruit(fid, f"{NS}:{tid}_leaves", f_item, f_count)
-                counts["loot"] += 1
+            write_loot_fruit(fid, f"{NS}:{tid}_leaves", f_item, f_count)
+            counts["loot"] += 1
             tags_blocks["leaves"].append(f"{NS}:{fid}")
 
     # 3. Standalone items + unique fruit items + roasted nuts
@@ -641,6 +714,33 @@ def generate_horizon_data(trees: dict) -> dict[str, int]:
         cc.write_json(recipe_dir / f"{rname}.json", rdata)
         counts["recipes"] += 1
 
+    # 4b. Roasting recipes (13 smelting + 13 smoking) for all declared `roasted_*` items
+    for roasted in ROASTED_ITEMS:
+        raw_item = roasted.removeprefix("roasted_")
+        cc.write_json(
+            recipe_dir / f"{roasted}_smelting.json",
+            {
+                "type": "minecraft:smelting",
+                "category": "food",
+                "ingredient": f"{NS}:{raw_item}",
+                "result": {"id": f"{NS}:{roasted}", "count": 1},
+                "experience": 0.1,
+                "cookingtime": 120,
+            },
+        )
+        cc.write_json(
+            recipe_dir / f"{roasted}_smoking.json",
+            {
+                "type": "minecraft:smoking",
+                "category": "food",
+                "ingredient": f"{NS}:{raw_item}",
+                "result": {"id": f"{NS}:{roasted}", "count": 1},
+                "experience": 0.1,
+                "cookingtime": 20,
+            },
+        )
+        counts["recipes"] += 2
+
     # 5. Vanilla block & item tags
     for tname, values in tags_blocks.items():
         cc.write_json(mc_block_tags / f"{tname}.json", {"replace": False, "values": sorted(set(values))})
@@ -658,9 +758,246 @@ def ensure_use_jar() -> None:
         cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/productivetrees"])
 
 
+def generate_cleanroom_assets() -> dict[str, int]:
+    """Emit clean-room MC 26.4.1 items/*.json and minimal unqualified-ref model fixes (zero ARR PNGs)."""
+    assets_ns = MOD_DIR / "assets" / NS
+    items_out = assets_ns / "items"
+    models_blk = assets_ns / "models" / "block"
+    models_itm = assets_ns / "models" / "item"
+
+    item_defs = 0
+    item_model_overrides = {
+        "brown_amber_puddle": f"{NS}:block/brown_amber/puddle2",
+        "entity_spawner": f"{NS}:block/entity_spawner",
+    }
+
+    declared_block_items = [
+        p.stem
+        for p in sorted((DATA_DIR / NS / "horizon" / "block").glob("*.json"))
+        if json.loads(p.read_text(encoding="utf-8")).get("item", True) is not False
+    ]
+    declared_standalone_items = [
+        p.stem for p in sorted((DATA_DIR / NS / "horizon" / "item").glob("*.json"))
+    ]
+    for name in sorted(set(declared_block_items) | set(declared_standalone_items)):
+        model_ref = item_model_overrides.get(name, f"{NS}:item/{name}")
+        cc.write_json(
+            items_out / f"{name}.json",
+            {"model": {"type": "minecraft:model", "model": model_ref}},
+        )
+        item_defs += 1
+
+    model_fixes = 0
+
+    def write_model(path: Path, data: dict) -> None:
+        nonlocal model_fixes
+        cc.write_json(path, data)
+        model_fixes += 1
+
+    # Clean-room snow-height puddle models with qualified minecraft: parent
+    for height in (2, 4, 6, 8, 10, 12, 14):
+        write_model(
+            models_blk / "brown_amber" / f"puddle{height}.json",
+            {
+                "parent": f"minecraft:block/snow_height{height}",
+                "textures": {
+                    "particle": f"{NS}:block/leaves/brown_amber",
+                    "texture": f"{NS}:block/leaves/brown_amber",
+                },
+            },
+        )
+
+    # Clean-room entity spawner model with qualified minecraft: parent
+    write_model(
+        models_blk / "entity_spawner.json",
+        {
+            "parent": "minecraft:block/cube_all",
+            "textures": {"all": f"{NS}:block/empty"},
+        },
+    )
+
+    # Clean-room tinted cube_column / cube_column_horizontal parents (preserving #end / #side vars)
+    cube_faces_vertical = {
+        "down": {"texture": "#down", "cullface": "down", "tintindex": 0},
+        "up": {"texture": "#up", "cullface": "up", "tintindex": 0},
+        "north": {"texture": "#north", "cullface": "north", "tintindex": 0},
+        "south": {"texture": "#south", "cullface": "south", "tintindex": 0},
+        "west": {"texture": "#west", "cullface": "west", "tintindex": 0},
+        "east": {"texture": "#east", "cullface": "east", "tintindex": 0},
+    }
+    write_model(
+        models_blk / "cube_column.json",
+        {
+            "parent": "minecraft:block/block",
+            "textures": {
+                "particle": "#side",
+                "down": "#end",
+                "up": "#end",
+                "north": "#side",
+                "east": "#side",
+                "south": "#side",
+                "west": "#side",
+            },
+            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": cube_faces_vertical}],
+        },
+    )
+    cube_faces_horiz = {
+        **cube_faces_vertical,
+        "up": {"texture": "#up", "rotation": 180, "cullface": "up", "tintindex": 0},
+    }
+    write_model(
+        models_blk / "cube_column_horizontal.json",
+        {
+            "parent": "minecraft:block/block",
+            "textures": {
+                "particle": "#side",
+                "down": "#end",
+                "up": "#end",
+                "north": "#side",
+                "east": "#side",
+                "south": "#side",
+                "west": "#side",
+            },
+            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": cube_faces_horiz}],
+        },
+    )
+
+    # Clean-room two-layer fruiting leaves base model (preserving #all / #plant vars)
+    write_model(
+        models_blk / "fruit" / "base_fruit.json",
+        {
+            "parent": "minecraft:block/block",
+            "textures": {"fruit": "#plant", "particle": "#all"},
+            "elements": [
+                {
+                    "from": [0, 0, 0],
+                    "to": [16, 16, 16],
+                    "faces": {
+                        d: {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": d}
+                        for d in ("down", "up", "north", "south", "west", "east")
+                    },
+                },
+                {
+                    "from": [0, 0, 0],
+                    "to": [16, 16, 16],
+                    "faces": {
+                        d: {"uv": [0, 0, 16, 16], "texture": "#fruit", "tintindex": 1, "cullface": d}
+                        for d in ("down", "up", "north", "south", "west", "east")
+                    },
+                },
+            ],
+        },
+    )
+
+    # Clean-room machine block models fixing unqualified vanilla texture refs in jar
+    write_model(
+        models_blk / "stripper.json",
+        {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {
+                "bottom": "minecraft:block/beehive_end",
+                "side": "minecraft:block/stripped_spruce_log",
+                "top": "minecraft:block/cauldron_top",
+            },
+        },
+    )
+    write_model(
+        models_blk / "pollen_sifter.json",
+        {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {
+                "bottom": "minecraft:block/beehive_end",
+                "side": "minecraft:block/cauldron_side",
+                "top": "minecraft:block/piston_top_sticky",
+            },
+        },
+    )
+
+    # Clean-room generated item models fixing unqualified `item/generated` parent in jar
+    for item_name, tex_name in (
+        ("pollen", "pollen"),
+        ("sawdust", "sawdust"),
+        ("upgrade_pollen_sieve", "pollen_sieve"),
+    ):
+        write_model(
+            models_itm / f"{item_name}.json",
+            {
+                "parent": "minecraft:item/generated",
+                "textures": {"layer0": f"{NS}:item/{tex_name}"},
+            },
+        )
+
+    # Clean-room MC 26.4.1 block/item texture atlas listing all referenced jar textures
+    atlas_textures = collect_referenced_textures(items_out)
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": res}
+                for res in atlas_textures
+            ]
+        },
+    )
+
+    return {"item_defs": item_defs, "model_fixes": model_fixes, "atlas_sprites": len(atlas_textures)}
+
+
+def collect_referenced_textures(items_out: Path) -> list[str]:
+    """Walk all declared blockstates and item defs (preferring mod/ overrides over jar) to list referenced sprites."""
+    used_models: set[str] = set()
+    sprites: set[str] = set()
+    with zipfile.ZipFile(JAR_PATH) as zf:
+        znames = set(zf.namelist())
+
+        def walk_model(mref: str) -> None:
+            ns, path = mref.split(":", 1) if ":" in mref else (NS, mref)
+            if ns != NS or path.startswith("builtin/") or path in used_models:
+                return
+            used_models.add(path)
+            mod_p = MOD_DIR / "assets" / NS / "models" / f"{path}.json"
+            if mod_p.is_file():
+                mj = json.loads(mod_p.read_text(encoding="utf-8"))
+            elif f"assets/{NS}/models/{path}.json" in znames:
+                mj = json.loads(zf.read(f"assets/{NS}/models/{path}.json"))
+            else:
+                return
+            parent = mj.get("parent")
+            if isinstance(parent, str):
+                walk_model(parent)
+            for tv in (mj.get("textures") or {}).values():
+                if isinstance(tv, str) and not tv.startswith("#"):
+                    tns, tpath = tv.split(":", 1) if ":" in tv else ("minecraft", tv)
+                    if tns == NS and (tpath.startswith("block/") or tpath.startswith("item/")):
+                        if f"assets/{NS}/textures/{tpath}.png" in znames:
+                            sprites.add(f"{NS}:{tpath}")
+
+        for bf in sorted((DATA_DIR / NS / "horizon" / "block").glob("*.json")):
+            bsp = f"assets/{NS}/blockstates/{bf.stem}.json"
+            if bsp not in znames:
+                continue
+            bs = json.loads(zf.read(bsp))
+            for v in (bs.get("variants") or {}).values():
+                for it in (v if isinstance(v, list) else [v]):
+                    if isinstance(it, dict) and isinstance(it.get("model"), str):
+                        walk_model(it["model"])
+            for p in bs.get("multipart") or []:
+                app = p.get("apply")
+                for it in (app if isinstance(app, list) else [app]):
+                    if isinstance(it, dict) and isinstance(it.get("model"), str):
+                        walk_model(it["model"])
+
+        for itf in sorted(items_out.glob("*.json")):
+            idef = json.loads(itf.read_text(encoding="utf-8"))
+            model_obj = idef.get("model")
+            if isinstance(model_obj, dict) and isinstance(model_obj.get("model"), str):
+                walk_model(model_obj["model"])
+
+    return sorted(sprites)
+
+
 def main() -> None:
     assert ASSET_POLICY == "ARR_USE_JAR"
-    # Never place upstream assets inside mod/assets/
+    # Rebuild mod/assets/ from scratch with strictly clean-room JSON definitions (zero ARR PNGs/lang/sounds)
     assets_dir = MOD_DIR / "assets"
     if assets_dir.exists():
         shutil.rmtree(assets_dir)
@@ -669,10 +1006,11 @@ def main() -> None:
     trees, poll_recipes, saw_recipes = load_facts(JAR_PATH)
     generate_catalog_rs(trees, poll_recipes, saw_recipes)
     counts = generate_horizon_data(trees)
+    asset_counts = generate_cleanroom_assets()
     ensure_use_jar()
     print(
         f"[ARR_USE_JAR] catalog: trees={len(trees)} pollination={len(poll_recipes)} "
-        f"sawmill={len(saw_recipes)} | data={counts} | jar=assets/productivetrees"
+        f"sawmill={len(saw_recipes)} | data={counts} | cleanroom_assets={asset_counts} | jar=assets/productivetrees"
     )
 
 

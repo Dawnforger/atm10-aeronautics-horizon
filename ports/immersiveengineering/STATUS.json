@@ -3,18 +3,18 @@
   "pkg_id": "immersiveengineering",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 28,
-  "tests_summary": "10 logic + 7 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (118 blocks, 166 items, 28 damage types, 1 creative tab; mod/assets empty)",
+  "status": "approved",
+  "parity_pct": 34,
+  "tests_summary": "10 logic + 8 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (118 blocks, 39 with state_properties & 0 variant mismatches, 166 standalone items / 284 total items, 28 damage types, 118 MC 26.4.1 block loot tables, 117 clean-room model overrides, mod/NOTICE bundled, 1 creative tab); texture_audit tex=100% ok=True blk=118/118 itm=284/284 furn=0 fb=0 ldr=0(up:280) mtex=0 arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/immersiveengineering.hmod",
   "gaps": [
-    "118/390 blockstates and 166/691 item models declared (decorative slabs/stairs/walls/signs/cloth/turrets/conveyor variants/shaders/manual items remaining)",
+    "118/390 upstream blockstates and 284/691 item models declared (decorative slabs/stairs/walls/signs/cloth/turrets/conveyor variants/shaders/manual items remaining)",
     "4/17 multiblock 3D formation patterns implemented (Coke Oven, Crude Blast Furnace, Improved Blast Furnace, Alloy Kiln); remaining 13 controllers are registered without full assembly validators",
-    "Client-side catenary wire rendering, custom OBJ models/shaders, Engineer's Manual GUI, machine screens/menus, and custom entities/projectiles (Commando/Fusilier/Bulwark/revolver/railgun/chemthrower) not yet ported",
-    "Wire network/capacitor/machine state is in-memory only; BlockEntity NBT save/load persistence across restarts not yet wired",
-    "Full 1,268-recipe datapack set, worldgen ore features, structures, advancements, and fluid world blocks not emitted under ARR_USE_JAR (20 custom recipe types registered as raw JSON serializers)",
-    "Weapon firing (revolver/railgun/chemthrower), skyhook zipline physics, conveyor belt transport, armor trims, and JEI/Curios/ComputerCraft compat not yet ported",
-    "Live headless run pending orchestrator wave-level native-build"
+    "4 legacy pre-1.21.1 item IDs (faraday_suit_head/chest/legs/feet) have no upstream lang entries or data recipes; kept with clean-room model redirects to real armor_faraday_* textures for compatibility with tests/logic",
+    "Client-side catenary wire rendering, custom OBJ/composite/split geometry fidelity, Engineer's Manual GUI, machine screens/menus, and custom entities/projectiles (Commando/Fusilier/Bulwark/revolver/railgun/chemthrower) not yet ported",
+    "Wire network/capacitor/machine/core-drill state is in-memory only; BlockEntity NBT save/load persistence across restarts not yet wired",
+    "Full 1,268-recipe datapack set, worldgen ore features, structures, advancements, and fluid world blocks not yet emitted under ARR_USE_JAR (20 custom recipe types registered as raw JSON serializers)",
+    "Weapon firing (revolver/railgun/chemthrower), skyhook zipline physics, conveyor belt transport, armor trims, and JEI/Curios/ComputerCraft compat not yet ported"
   ]
 }

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "tag": "minecraft:diamond_ores"
-    }
+    "#alltheores:ore_hammers",
+    "#minecraft:diamond_ores"
   ],
   "result": {
     "id": "alltheores:diamond_dust",

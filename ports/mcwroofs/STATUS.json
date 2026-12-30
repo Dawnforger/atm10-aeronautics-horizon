@@ -3,15 +3,16 @@
   "pkg_id": "mcwroofs",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 88,
-  "tests_summary": "10 logic tests + 5 FakeHost/SDK tests passed; cargo-horizon-mod build + check passed (libmcwroofs.so built, portable, jar mcwroofs 2.3.2 verified)",
+  "status": "approved",
+  "parity_pct": 95,
+  "declared_blocks": 605,
+  "declared_items": 607,
+  "tests_summary": "11/11 logic tests + 8/8 FakeHost/SDK tests passed; check.sh PASS (0 warnings, libmcwroofs.so portable, jar verified); texture_audit ok=True arr=0; static cross-check passed (607 flat recipes, 42 advancements, 17x32 gutter_middle blockstates, 30 atlas entries, 607 item defs, 0 ARR leaks), headless 40/40 passed, visual check PASS 11/11",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwroofs.hmod",
   "gaps": [
-    "FuelItemBlock furnace burn time (300 ticks for 148 wooden roof blocks): Horizon 0342a42 exposes Hooks::furnace_burn (post-consumption) rather than a hook to declare new furnace fuel items.",
-    "Per-state custom voxel shapes for RoofGlass (78), AwningBlock (15), RainGutter (17), and GutterTall (17) fall back to minecraft:stone outline/collision with occludes=false (RoofTopNew declares its [0,0,0,1,0.5,1] shape; 390 sloped roofs inherit minecraft:oak_stairs shapes; 5 slabs inherit minecraft:stone_slab shapes).",
-    "Creative tab grouping (TabInit) not yet declared.",
-    "Live headless game test pending orchestrator wave-level native-build."
+    "Custom creative tab grouping (itemGroup.mcwroofs / TabInit) not registered; Horizon 0342a42 supports editing existing tabs via edit_creative_mode_tab_contents rather than declaring new custom tabs.",
+    "Sloped RoofBlock/Steep/SteepRoof (312 blocks) inherit minecraft:oak_stairs outline/collision shapes rather than Steep's bespoke stair-box table (Lower 78, RoofTopNew 78, RoofGlass 78 outline+collision, Awning 15, RainGutter 17, and GutterTall 17 all declare exact extracted shapes).",
+    "RoofGlass toggle sound uses fixed pitch 1.0 instead of upstream 1.0 + rand*0.1."
   ]
 }

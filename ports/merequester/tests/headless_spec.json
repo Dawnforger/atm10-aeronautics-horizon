@@ -14,6 +14,10 @@
     },
     {
       "action": "command",
+      "cmd": "give @p merequester:wireless_requester_terminal 1"
+    },
+    {
+      "action": "command",
       "cmd": "setblock 0 100 0 merequester:requester"
     },
     {
@@ -38,15 +42,63 @@
     },
     {
       "action": "assert_message",
-      "contains": "1/5 configured"
+      "contains": "status=link"
     },
     {
       "action": "command",
-      "cmd": "merequester list"
+      "cmd": "merequester tick"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester status 0 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "ME Requester Terminal"
+      "contains": "stock=16"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester tick"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester status 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "stock=32"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester rename 0 100 0 Lab"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester list Lab"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Lab"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester clear 0 100 0 0"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester status 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0/5 configured"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped 1 [ME Requester]"
     }
   ],
   "forbidden_log_patterns": [

@@ -43,10 +43,147 @@
     {
       "action": "assert_message",
       "contains": "100 XP"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 mob_grinding_utils:saw"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 0, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p mob_grinding_utils:saw 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 mob_grinding_utils:tank"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 1, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p mob_grinding_utils:tank 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mob_grinding_utils:ender_inhibitor_off"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 2, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p mob_grinding_utils:ender_inhibitor_on 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 mob_grinding_utils:dreadful_dirt"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 3, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p minecraft:dirt 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Found 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mob_grinding_utils:jumbo_tank"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 4, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "mgu fill_tank 4 100 0 50000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "50000/1024000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 mob_grinding_utils:xpsolidifier"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 5, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mob_grinding_utils:fan"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 6, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 mob_grinding_utils:delightful_dirt"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 7, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mob_grinding_utils:spikes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Changed the block at 8, 100, 0"
+    },
+    {
+      "action": "command",
+      "cmd": "mgu stats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dirt="
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mob_grinding_utils",
-    "panicked at.*mob_grinding_utils"
+    "panicked at.*mob_grinding_utils",
+    "mod mob_grinding_utils: invalid data file"
   ]
 }

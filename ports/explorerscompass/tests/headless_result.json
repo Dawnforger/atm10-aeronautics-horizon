@@ -1,6 +1,6 @@
 {
   "mod_id": "explorerscompass",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-78938630366a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -38,55 +38,155 @@
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Explorer's Compass config.durability = 50\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"No structure selected yet.\"],\"ok\":true}"
     },
     {
       "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='config.durability = 50' matched=True seen=[\"Explorer's Compass config.durability = 50\", \"Explorer's Compass config.durability = 50\", 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+      "detail": "needle='No structure selected yet.' matched=True seen=['No structure selected yet.', 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Explorer's Compass config.durability = 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Explorer's Compass config.radius = 5000\"],\"ok\":true}"
     },
     {
       "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='config.durability = 0' matched=True seen=[\"Explorer's Compass config.durability = 0\", \"Explorer's Compass config.durability = 50\", 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+      "detail": "needle='config.radius = 5000' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Explorer's Compass config.radius = 5000\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Village Plains not found within 5000 blocks.\"],\"ok\":true}"
     },
     {
       "step": "10:assert_message",
       "ok": true,
-      "detail": "needle='config.radius = 5000' matched=True seen=[\"Explorer's Compass config.durability = 0\", \"Explorer's Compass config.durability = 50\", 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+      "detail": "needle='Village Plains' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Explorer's Compass config.radius = 10000\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Explorer's Compass config.xp = 1\"],\"ok\":true}"
     },
     {
       "step": "12:assert_message",
       "ok": true,
-      "detail": "needle='config.radius = 10000' matched=True seen=[\"Explorer's Compass config.durability = 0\", \"Explorer's Compass config.durability = 50\", 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+      "detail": "needle='config.xp = 1' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
     },
     {
       "step": "13:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Explorer's Compass reset.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Explorer's Compass config.xp = 0\"],\"ok\":true}"
     },
     {
       "step": "14:assert_message",
       "ok": true,
-      "detail": "needle=\"Explorer's Compass reset\" matched=True seen=[\"Explorer's Compass config.durability = 0\", \"Explorer's Compass config.durability = 50\", 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+      "detail": "needle='config.xp = 0' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass config.teleport = false\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='config.teleport = false' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass config.teleport = true\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='config.teleport = true' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass config.coords = false\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='config.coords = false' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass config.coords = true\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='config.coords = true' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass config.durability = 50\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='config.durability = 50' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass repaired.\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle=\"Explorer's Compass repaired.\" matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass config.durability = 0\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='config.durability = 0' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass config.radius = 10000\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='config.radius = 10000' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Explorer's Compass reset.\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle=\"Explorer's Compass reset\" matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No structure has been found yet.\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='No structure has been found yet.' matched=True seen=[\"Explorer's Compass config.radius = 5000\", 'No structure selected yet.', 'Status: Inactive | Structure: None', 'Allowed structures (34): minecraft:ancient_city, minecraft:bastion_remnant, minecraft:buried_treasure, minecraft:desert_pyramid, minecraft:end_city, minecraft:fortress, minecraft:igloo, minecraft:jungle_pyramid, minecraft:mansion, minecraft:mineshaft, minecraft:mineshaft_mesa, minecraft:monument, minecraft:nether_fossil, minecraft:ocean_ruin_cold, minecraft:ocean_ruin_warm, minecraft:pillager_outpost, minecraft:ruined_portal, minecraft:ruined_portal_desert, minecraft:ruined_portal_jungle, minecraft:ruined_portal_mountain ... (+14 more)', \"Gave 1 [Explorer's Compass] to Player93151\"]"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/d26114f54c4df64f\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.22s\nload pack tables: 5.47s\nload items: 5.90s\nHorizon: resources loaded in 6.0s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-explorerscompass-935597-38255.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=d82f8f defaults=064dee recipes=dd367d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 771.792275ms\nHorizon: live features ready in 952.515507ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=558510 defaults=2f6600 recipes=89af9f\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
-  "elapsed_s": 11.23
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/4e475348cf2d4a56\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4745 images in 4550 places (195 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.35s\nload pack tables: 2.44s\nload items: 2.59s\nHorizon: resources loaded in 2.6s; 37840 block states, 1687 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-explorerscompass-213603-29285.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=ffbd4b features=b3c8b1 packs=f92f39 resources=81a365 defaults=67a5f3 recipes=78d633\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 746.181628ms\nHorizon: live features ready in 805.629674ms\nHorizon: network recipes key: mods=afedee features=3d7b02 packs=7e845b resources=24fa28 defaults=324ea6 recipes=dadb8b\nHorizon: the network recipes are built (7 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.81
 }

@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "tempad:time_steel",
-    "minecraft:paper"
+    "#minecraft:dyes"
   ],
   "result": {
     "id": "tempad:location_card",

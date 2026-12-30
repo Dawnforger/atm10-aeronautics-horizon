@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_delightful_dirt_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_delightful_dirt_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_dreadful_dirt_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_dreadful_dirt_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_jumbo_tank_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_jumbo_tank_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_saw_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_saw_blade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_tank_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_tank_sink_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_tank_sink_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_tank_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_xpsolidifier_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_xpsolidifier_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "mob_grinding_utils:block/mgu_xpsolidifier_top"
+    }
+  ]
+}

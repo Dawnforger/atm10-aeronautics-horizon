@@ -1,0 +1,17 @@
+{
+  "port_id": "colorfulhearts",
+  "verdict": "APPROVED",
+  "parity_pct": 88,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "PlayerTabOverlayMixin / TabHeartRenderer: Horizon 0342a42 has no hook to replace Tab-list scoreboard health hearts (tab_list_latency_draw only covers the latency column).",
+    "Custom non-default hex colors use multiplicative GuiDraw::Texture tinting over extracted base PNGs rather than runtime Photoshop Overlay + Screen atlas synthesis; all default palettes (health, absorption, poisoned, withered, frozen) are pre-baked with exact upstream Overlay + Screen math.",
+    "Upstream ColorSelectionScreen GUI replaced by Horizon native Options -> Mods SettingSpec::toggle/color widgets and /colorfulhearts (plus client /ch) commands.",
+    "Upstream third-party compat mixins (AppleSkin, FarmersDelight, OverflowingBars, Undergarden) and NeoForge HeartRegistry/HeartRender Java addon events have no Horizon equivalent.",
+    "horizon-mod-vocab current_phase() defaults to ModPhase::Packages in external FakeHost unit tests (dispatch_scope is private), so config_files/play_local_sound/chat_line are guarded with access_allowed() (always true in runtime World/Setup/Config)."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled inside dist/colorfulhearts.hmod; 0 declared blocks, 114 base assets + 236 baked GUI heart sprites). Verified dist/colorfulhearts.hmod (166,923 B, 358 entries, SHA-256 63055007..., texture_audit 100% ok=True, STATIC_OK #550). Live wave_verify.py passed 12/12 steps in 3.34s (0 log_errors, 0 client command collisions after moving to /ch), verifying status, preview 85/100/16, vanilla toggle, color hex command, enabled toggle, and reset. Visual check n/a (0 declared blocks)."
+}

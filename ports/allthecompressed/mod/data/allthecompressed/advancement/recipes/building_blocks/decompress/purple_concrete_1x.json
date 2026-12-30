@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/purple_concrete_1x"
+        "recipes": [
+          "allthecompressed:decompress/purple_concrete_1x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,0 +1,93 @@
+{
+  "port_id": "mob_grinding_utils",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-a836d2c2d73a/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "mob_grinding_utils:tank",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "mob_grinding_utils:tank_sink",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "mob_grinding_utils:tinted_glass",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "mob_grinding_utils:wither_muffler",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "mob_grinding_utils:xp_solidifier",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'mob_grinding_utils:xp_solidifier'\",\"...ck 8 80 0 mob_grinding_utils:xp_solidifier<--[HERE]"
+    },
+    {
+      "block": "mob_grinding_utils:xp_tap",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "mob_grinding_utils:spikes",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "mob_grinding_utils:golden_egg_block",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'mob_grinding_utils:golden_egg_block'\",\"...ck 2 80 2 mob_grinding_utils:golden_egg_block<--"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/mob_grinding_utils_extra.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: block models incomplete (assets/minecraft/models/builtin/entity.json); using the missing model",
+    "Horizon: missing block model minecraft:builtin/entity: assets/minecraft/models/builtin/entity.json"
+  ],
+  "error": null
+}

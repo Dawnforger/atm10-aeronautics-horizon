@@ -1,0 +1,18 @@
+{
+  "port_id": "rechiseledcreate",
+  "verdict": "APPROVED",
+  "parity_pct": 85,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Clean-room explicit-elements block models UV-crop 64x64/128x128 Fusion sheets to standalone tile (0,0) without dynamic neighbor stitching (coordinator noted in #128 Horizon 0342a42 also supports native fusion:model going forward).",
+    "Create kinetic network and Flywheel rotating renderers absent standalone (speed defaults to 32 RPM, configurable via /rechiseledcreate set_speed; stress impact 3.0 SU/RPM recorded in rules).",
+    "Create DirectBeltInputBehaviour/funnel export and SawFilterSlot UI replaced by Horizon ITEMS capability, sneak-right-click filter assignment, and commands.",
+    "MechanicalChiselBlock.updateEntityAfterFallOn pickup hook and Create PlacementHelper chain placement unavailable on BlockPart 0342a42.",
+    "Upstream mechanical_chisel recipe uses standalone vanilla ingredients (andesite + iron_ingot + stonecutter).",
+    "JEI/REI plugins and Rechiseled interactive chisel GUI absent standalone."
+  ],
+  "notes": "Verified SHA-512 of rechiseledcreate-1.1.1-neoforge-mc1.21.jar, dist/rechiseledcreate.hmod (763,258 B, 1,520 entries, 0 ARR leaks, 180-entry clean-room blocks.json, 242 clean-room blockstates, mechanical_chisel item override), texture_audit 100% ok=True blk=242/242 itm=242/242 arr=0, 242/242 MC 26.4.1 loot tables, wave_verify.py 36/36 (7.35s, 0 log errors; live 8 assert_block + loot give mine dropped 1 Rose Quartz Bricks & 2 Andesite Cut Polished Slab), and 2 visual_block_check.py passes (18/18 blocks crisp incl. calcite_cut_polished_connecting, rose_quartz_tiles_connecting, mechanical_chisel, jungle_window_bars, andesite slab/stairs, 12 acacia windows, 0 texture warnings). Note: Horizon logs 'using the missing texture' during an early pre-pack pass, while all live rendered sprites are 100% crisp."
+}

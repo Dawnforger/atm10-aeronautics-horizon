@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:rope_coupling"
+    },
+    "title": {
+      "translate": "advancement.simulated.learning_the_ropes"
+    },
+    "description": {
+      "translate": "advancement.simulated.learning_the_ropes.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:applied_kinematics",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

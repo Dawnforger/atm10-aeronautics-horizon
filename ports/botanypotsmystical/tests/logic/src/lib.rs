@@ -324,4 +324,150 @@ mod tests {
             "{\"values\":[\"mysticalagriculture:inferium_farmland\",{\"id\":\"mysticalagradditions:insanium_farmland\",\"required\":false}]}"
         );
     }
+
+    #[test]
+    fn crux_block_mapping_covers_all_six_agradditions_crops() {
+        let expected = [
+            (
+                "mysticalagradditions:awakened_draconium",
+                "mysticalagradditions:awakened_draconium_crux",
+            ),
+            (
+                "mysticalagradditions:dragon_egg",
+                "mysticalagradditions:dragon_egg_crux",
+            ),
+            (
+                "mysticalagradditions:gaia_spirit",
+                "mysticalagradditions:gaia_spirit_crux",
+            ),
+            (
+                "mysticalagradditions:nether_star",
+                "mysticalagradditions:nether_star_crux",
+            ),
+            (
+                "mysticalagradditions:neutronium",
+                "mysticalagradditions:neutronium_crux",
+            ),
+            (
+                "mysticalagradditions:nitro_crystal",
+                "mysticalagradditions:nitro_crystal_crux",
+            ),
+        ];
+        for (crop_id, crux_id) in expected {
+            assert_eq!(rules::crux_block_for_crop(crop_id), Some(crux_id));
+        }
+        assert_eq!(rules::crux_block_for_crop("mysticalagriculture:inferium"), None);
+        assert_eq!(
+            rules::crux_block_for_crop("mysticalcustomization:allthemodium"),
+            None
+        );
+    }
+
+    #[test]
+    fn zero_fertilized_essence_chance_omits_drop() {
+        let mut cfg = GeneralConfig::default();
+        cfg.fertilized_essence_drop_chance = 0.0;
+        let tiers = TierConfigStore::default();
+        let crop = CropDescriptor::from_crop_id(
+            "mysticalagriculture:redstone",
+            CropTier::builtin("mysticalagriculture:3").unwrap(),
+        );
+        let resolved = rules::resolve_mystical_crop(&crop, &cfg, &tiers, true);
+        assert_eq!(resolved.drops.len(), 4);
+        assert!(resolved
+            .drops
+            .iter()
+            .all(|d| d.item_id != FERTILIZED_ESSENCE_ID));
+    }
+
+    #[test]
+    fn set_key_covers_all_five_general_config_keys() {
+        let mut cfg = GeneralConfig::default();
+        assert_eq!(
+            cfg.set_key("require_soil_tier", "false").unwrap(),
+            "require_soil_tier = false"
+        );
+        assert_eq!(
+            cfg.set_key("allow_fertilized_essence_drops", "false").unwrap(),
+            "allow_fertilized_essence_drops = false"
+        );
+        assert_eq!(
+            cfg.set_key("allow_seed_drops", "false").unwrap(),
+            "allow_seed_drops = false"
+        );
+        assert_eq!(
+            cfg.set_key("secondary_seed_drops", "false").unwrap(),
+            "secondary_seed_drops = false"
+        );
+        assert_eq!(
+            cfg.set_key("fertilized_essence_drop_chance", "0.25").unwrap(),
+            "fertilized_essence_drop_chance = 0.25"
+        );
+        assert!(!cfg.require_soil_tier);
+        assert!(!cfg.allow_fertilized_essence_drops);
+        assert!(!cfg.allow_seed_drops);
+        assert!(!cfg.secondary_seed_drops);
+        assert!((cfg.fertilized_essence_drop_chance - 0.25).abs() < 1e-9);
+    }
+
+    #[test]
+    fn tier_config_merge_toml_rejects_invalid_ids_and_non_positive_ticks() {
+        let mut tiers = TierConfigStore::default();
+        tiers.merge_toml(
+            "# comment\n\
+             \"invalid_no_colon\" = 100\n\
+             \"mysticalagriculture:1\" = 0\n\
+             \"mysticalagriculture:2\" = -50\n\
+             \"mysticalagriculture:3\" = 900\n\
+             \"custom:9\" = 3333\n",
+        );
+        assert_eq!(
+            tiers
+                .get(&CropTier::builtin("mysticalagriculture:1").unwrap())
+                .tier_tick_rate,
+            1200
+        );
+        assert_eq!(
+            tiers
+                .get(&CropTier::builtin("mysticalagriculture:2").unwrap())
+                .tier_tick_rate,
+            1500
+        );
+        assert_eq!(
+            tiers
+                .get(&CropTier::builtin("mysticalagriculture:3").unwrap())
+                .tier_tick_rate,
+            900
+        );
+        assert_eq!(tiers.get(&CropTier::by_value(9)).tier_tick_rate, 1200 + (8.0 * 0.25 * 1200.0) as i32);
+        assert_eq!(
+            tiers
+                .get(&CropTier {
+                    id: "custom:9".into(),
+                    value: 9,
+                    farmland_id: "custom:farmland".into(),
+                    has_secondary_seed_drop: true,
+                    base_secondary_chance: 0.1,
+                })
+                .tier_tick_rate,
+            3333
+        );
+    }
+
+    #[test]
+    fn parse_recipe_handles_whitespace_nested_objects_and_all_optional_dirt_tag() {
+        let nested = "{\n  \"nested\": { \"crop_id\": \"wrong:nested\" },\n  \"crop_id\" : \"mysticalagriculture:gold\"\n}";
+        assert_eq!(
+            rules::parse_mystical_crop_recipe(nested).unwrap(),
+            "mysticalagriculture:gold"
+        );
+        let optional_tag = rules::build_dirt_tag_json(&[
+            ("mysticalagriculture:inferium_farmland", false),
+            ("mysticalagradditions:insanium_farmland", false),
+        ]);
+        assert_eq!(
+            optional_tag,
+            "{\"values\":[{\"id\":\"mysticalagriculture:inferium_farmland\",\"required\":false},{\"id\":\"mysticalagradditions:insanium_farmland\",\"required\":false}]}"
+        );
+    }
 }

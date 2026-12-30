@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/dirt_9x"
+        "recipes": [
+          "allthecompressed:compress/dirt_9x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

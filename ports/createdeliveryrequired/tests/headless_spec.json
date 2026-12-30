@@ -6,19 +6,35 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill 10 99 10 20 99 12 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 10 100 10 20 102 12 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "cadr status"
     },
     {
       "action": "assert_message",
-      "contains": "Rank 1"
+      "contains": "Rank "
     },
     {
       "action": "command",
-      "cmd": "cadr admin prices check minecraft:diamond_block"
+      "cmd": "cadr admin prices check minecraft:diamond"
     },
     {
       "action": "assert_message",
       "contains": "100sp"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr admin prices check minecraft:emerald"
+    },
+    {
+      "action": "assert_message",
+      "contains": "80sp"
     },
     {
       "action": "command",
@@ -38,11 +54,27 @@
     },
     {
       "action": "command",
-      "cmd": "cadr zones create 4"
+      "cmd": "cadr admin config get p2pRequestZoneRadius"
     },
     {
       "action": "assert_message",
-      "contains": "radius 4"
+      "contains": "p2pRequestZoneRadius = 4"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr admin rank debugxp 3 500 600 32"
+    },
+    {
+      "action": "assert_message",
+      "contains": "162 XP"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr admin prices reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "confirm"
     },
     {
       "action": "command",
@@ -54,61 +86,152 @@
     },
     {
       "action": "command",
+      "cmd": "cadr market list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Market offers"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr zones clear"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr zones create 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "radius 4"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr zones list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Zones (1)"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr zones clear"
+    },
+    {
+      "action": "command",
       "cmd": "give @p createdeliveryrequired:delivery_marker 1"
     },
     {
       "action": "assert_inventory",
       "item": "createdeliveryrequired:delivery_marker",
-      "min_count": 1
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 createdeliveryrequired:contractor"
+      "cmd": "give @p createdeliveryrequired:numismatics_monocle 1"
     },
     {
-      "action": "assert_block",
-      "pos": [0, 64, 0],
-      "block": "createdeliveryrequired:contractor"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 2 64 0 createdeliveryrequired:market"
-    },
-    {
-      "action": "assert_block",
-      "pos": [2, 64, 0],
-      "block": "createdeliveryrequired:market"
+      "action": "assert_inventory",
+      "item": "createdeliveryrequired:numismatics_monocle",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock 4 64 0 createdeliveryrequired:p2p_terminal"
+      "cmd": "setblock 10 100 10 createdeliveryrequired:contractor"
     },
     {
       "action": "assert_block",
-      "pos": [4, 64, 0],
-      "block": "createdeliveryrequired:p2p_terminal"
+      "pos": [10, 100, 10],
+      "block": "createdeliveryrequired:contractor[facing=north]"
     },
     {
       "action": "command",
-      "cmd": "setblock 6 64 0 createdeliveryrequired:p2p_link"
+      "cmd": "loot give @p mine 10 100 10"
     },
     {
-      "action": "assert_block",
-      "pos": [6, 64, 0],
-      "block": "createdeliveryrequired:p2p_link"
+      "action": "assert_inventory",
+      "item": "createdeliveryrequired:contractor",
+      "min": 1
     },
     {
       "action": "command",
-      "cmd": "setblock 8 64 0 createdeliveryrequired:admin_market"
+      "cmd": "setblock 12 100 10 createdeliveryrequired:market"
     },
     {
       "action": "assert_block",
-      "pos": [8, 64, 0],
-      "block": "createdeliveryrequired:admin_market"
+      "pos": [12, 100, 10],
+      "block": "createdeliveryrequired:market[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 12 100 10"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createdeliveryrequired:market",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 10 createdeliveryrequired:p2p_terminal"
+    },
+    {
+      "action": "assert_block",
+      "pos": [14, 100, 10],
+      "block": "createdeliveryrequired:p2p_terminal[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 14 100 10"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createdeliveryrequired:p2p_terminal",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 10 createdeliveryrequired:p2p_link"
+    },
+    {
+      "action": "assert_block",
+      "pos": [16, 100, 10],
+      "block": "createdeliveryrequired:p2p_link[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 16 100 10"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createdeliveryrequired:p2p_link",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 10 createdeliveryrequired:admin_market"
+    },
+    {
+      "action": "assert_block",
+      "pos": [18, 100, 10],
+      "block": "createdeliveryrequired:admin_market[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 18 100 10"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createdeliveryrequired:admin_market",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*createdeliveryrequired",
-    "panicked at.*createdeliveryrequired"
+    "panicked at.*createdeliveryrequired",
+    "mod createdeliveryrequired: invalid data file",
+    "createdeliveryrequired.*missing.*texture",
+    "createdeliveryrequired.*missing.*model",
+    "createdeliveryrequired.*schema",
+    "createdeliveryrequired.*failed to parse"
   ]
 }

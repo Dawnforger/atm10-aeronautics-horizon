@@ -245,6 +245,42 @@ mod tests {
     #[test]
     fn smoke_mod_id_valid() {
         assert!(rules::is_valid_id(rules::MOD_ID));
+        assert!(rules::is_valid_id(rules::STORAGE_COMPONENT_ID));
+        assert!(rules::is_valid_id(rules::STORAGE_BLOCK_ENTITY_ID));
         assert!(!rules::is_valid_id(""));
+    }
+
+    #[test]
+    fn from_block_id_and_block_upgrade_paths() {
+        for v in V::ALL {
+            assert_eq!(V::from_block_id(v.block_id()), Some(v));
+            assert_eq!(V::from_block_id(v.disk_id()), None);
+        }
+        assert_eq!(V::from_block_id("minecraft:iron_block"), None);
+
+        let mut src = ChemicalStorage::new(V::TwoHundredFiftySixB);
+        src.insert("mekanism:sulfuric_acid", 123_456, TransferAction::Execute);
+        let matched = rules::match_upgrade_craft(&[
+            (V::TwoHundredFiftySixB.block_id(), Some(&src)),
+            (V::EightThousandNinetyTwoB.part_id().unwrap(), None),
+        ])
+        .expect("block upgrade match");
+        assert_eq!(matched.kind, StorageKind::Block);
+        assert_eq!(matched.from, V::TwoHundredFiftySixB);
+        assert_eq!(matched.to, V::EightThousandNinetyTwoB);
+        assert_eq!(matched.upgraded.amount_of("mekanism:sulfuric_acid"), 123_456);
+    }
+
+    #[test]
+    fn creative_codec_and_summary_format() {
+        let mut c = ChemicalStorage::new(V::Creative);
+        c.insert("mekanism:antimatter", 1, TransferAction::Execute);
+        let encoded = c.encode_contents();
+        let mut decoded = ChemicalStorage::decode_contents(V::Creative, &encoded);
+        assert_eq!(decoded, c);
+        assert!(decoded.summary(StorageKind::Block).contains("Infinite"));
+        assert!(decoded.summary(StorageKind::Block).contains("16 FE/t"));
+        assert_eq!(decoded.clear(), 1);
+        assert!(decoded.summary(StorageKind::Disk).contains("empty (disassemblable)"));
     }
 }

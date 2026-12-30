@@ -1,0 +1,19 @@
+{
+  "port_id": "sable",
+  "verdict": "APPROVED",
+  "parity_pct": 40,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No bytecode Mixins in Horizon 0342a42: true isolated sub-level plot chunks, block interaction inside moving sub-levels, entity riding/sticking/walking on rotated sub-levels, and sign/container/enchanting redirects cannot be replicated.",
+    "Full Rapier 3D rigid-body voxel-to-voxel and sub-level-to-world mesh collision (bundled sable_rapier native library) is approximated with deterministic pure-Rust rigid-body integration, floor contact, and iterative fixed/rotary joint projection.",
+    "Veil/Flywheel GLSL shaders and custom instanced sub-level rendering (bundled veil jar) are replaced with minecraft:block_display proxy entities (capped at 256 per sub-level, pose-deduplicated).",
+    "Custom contraption camera rotation/zoom types and UDP high-frequency snapshot interpolation networking are not available via Horizon 0342a42 hooks.",
+    "Upstream Create/ComputerCraft/etc. compatibility mixins (frogports, schematics, belts, deployers, mechanical arm, super glue, tracks) are out of scope for standalone sable.",
+    "Upstream schematic NBT loading (/sable spawn schematic) and debug gizmo/UDP test commands are not implemented.",
+    "No upstream assets/data files copied per ARR_USE_JAR (PolyForm Shield License 1.0.0); physics property tables and floating materials are clean-room Rust implementations."
+  ],
+  "notes": "Verified clean via wave_verify.py (48/48 steps ok, 0 log_errors, 4.65s), texture_audit.py (100%, ok=True, 0 declared blocks, 0 items, arr=0), visual n/a (0 declared blocks). PolyForm Shield 1.0.0 verified, 0 assets/data bundled, [[jar]] SHA-512 verified. dist/sable.hmod (43,826 B, sha256=2ef1dfe66b63740db07ff968cce646734a2e8db119d069838b83049c8cf9bdf0). Parity 40% reflects missing Mixin sub-level plot chunks/entity sticking, full Rapier voxel collision, Veil/Flywheel instanced rendering, contraption camera/UDP interpolation, Create/CC compat, schematic loader."
+}

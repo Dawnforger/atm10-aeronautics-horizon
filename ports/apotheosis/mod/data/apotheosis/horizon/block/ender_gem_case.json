@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:ender_chest",
+  "template": "minecraft:obsidian",
   "item": true,
   "properties": {
     "hardness": 22.5,

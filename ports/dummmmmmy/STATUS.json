@@ -3,19 +3,21 @@
   "pkg_id": "dummmmmmy",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "11/11 logic unit tests, 7/7 FakeHost SDK tests, clean ARR content build, cargo-horizon-mod build + check passed (portable, 49165 bytes, libdummmmmmy.so built)",
+  "status": "approved",
+  "parity_pct": 78,
+  "tests_summary": "14/14 logic unit tests, 10/10 FakeHost SDK tests, clean ARR content build, cargo-horizon-mod build + check passed (portable, 54,795 bytes, jar verified)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/dummmmmmy.hmod",
   "gaps": [
     "Custom 3D entity model/wobble animation and armor/cape/elytra/shield render layers use minecraft:husk template (no custom entity renderer geometry wired)",
     "Floating 3D DamageNumberParticle and HayParticle replaced with vanilla crit/damage_indicator/block particle bursts, entity nameplate, and action-bar readouts",
     "EntityInteractEvent lacks hit world Y position, so empty-hand unequip defaults to height band 1.2 (chest fallback order) instead of exact raycast height",
-    "EnchantmentMixin (Smite/Bane/Impaling vulnerability), LivingEntityMixin (freeze extra damage on NetherMob, inverted heal/harm on Undead), and SwordItemMixin/ToolItemMixin (durability suppression) require mixin/API hooks not present in Horizon 0342a42",
+    "EnchantmentMixin (Smite/Bane/Impaling vulnerability) and LivingEntityMixin inverted heal/harm on Undead dummies require mixin/API hooks not present in Horizon 0342a42 (freeze 5x on NetherMob dummies IS implemented via living_incoming_damage; durability suppression IS implemented via item_durability_cancel)",
     "Scarecrow flee AI (AvoidEntityGoal) and decoy monster-attraction AI (NearestAttackableTargetGoal) require mob-goal injection hooks (natural spawn blocking via mob_spawn_position_check is implemented)",
-    "LivingShieldBlockEvent receives LevelRandomHost without attacker weapon info, so axe shield disables track attacking players via attack_entity (mob-held axes not detected)",
-    "Dispenser SpawnDummyBehavior and external mod CritCompat hooks not yet ported",
-    "FakeHost in Horizon 0342a42 leaves BackendMut::level_send_particles unimplemented (tested with synthetic unregistered dimension id); live headless verification awaits orchestrator wave-level native-build"
-  ]
+    "Optional foreign entries in upstream item/damage-type tags (attributeslib, moremobheads, piglinproliferation) are omitted from data tags (no required:false on foreign namespaces); head classification by item id in Rust still covers them",
+    "FakeHost leaves BackendMut::level_send_particles and Host::item_keys unimplemented (tests use a synthetic dimension and pre-set axe key cache); live headless verification awaits verifier"
+  ],
+  "declared_blocks": 0,
+  "declared_items": 1,
+  "declared_entities": 1
 }

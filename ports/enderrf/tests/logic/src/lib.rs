@@ -323,4 +323,60 @@ mod tests {
             "Ender Flask set to: Input"
         );
     }
+
+    #[test]
+    fn frequency_separators_and_decode_text_resilience() {
+        assert_eq!(
+            Frequency::parse("  orange , light_gray - purple @ bob "),
+            Some(Frequency::private(
+                Color::Orange,
+                Color::LightGray,
+                Color::Purple,
+                "bob"
+            ))
+        );
+        // Trailing empty @ owner stays public.
+        assert_eq!(
+            Frequency::parse("red:white:blue@"),
+            Some(Frequency::public(Color::Red, Color::White, Color::Blue))
+        );
+
+        let raw = "\
+E\tred:red:red\t999999
+E\tbad\tnotanumber
+E\tzero:zero:zero\t0
+C\tcyan:cyan:cyan\tmekanism:steam\t999999
+C\tempty:chem:id\t\t100
+garbage line
+";
+        let net = EnderNetwork::decode_text(raw);
+        assert_eq!(net.energy_channel_count(), 1);
+        assert_eq!(
+            net.energy_stored(&Frequency::public(Color::Red, Color::Red, Color::Red)),
+            ENDER_BATTERY_CAPACITY
+        );
+        assert_eq!(net.chemical_channel_count(), 1);
+        assert_eq!(
+            net.chemical_stored(&Frequency::public(Color::Cyan, Color::Cyan, Color::Cyan))
+                .unwrap()
+                .amount,
+            ENDER_FLASK_CAPACITY
+        );
+    }
+
+    #[test]
+    fn tile_state_placed_rotate_and_summary() {
+        let mut tile = TileState::placed(180.0);
+        assert_eq!(tile.rotation, 0);
+        assert_eq!(tile.rotate(), 1);
+        assert_eq!(tile.rotate(), 2);
+        let summary = tile.summary(DeviceKind::Battery, 50_000, u64::from(ENDER_BATTERY_CAPACITY));
+        assert!(summary.contains("Ender Battery [white/white/white]"));
+        assert!(summary.contains("mode=Input rot=2"));
+        assert!(summary.contains("50000/100000 FE (cmp=8)"));
+
+        let fsum = tile.summary(DeviceKind::Flask, 16_000, ENDER_FLASK_CAPACITY);
+        assert!(fsum.contains("Ender Flask [white/white/white]"));
+        assert!(fsum.contains("16000/64000 mB (cmp=4)"));
+    }
 }

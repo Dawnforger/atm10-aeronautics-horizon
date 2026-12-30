@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:prismarine_shard",
+    "minecraft:heart_of_the_sea"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_water_focus",
+    "count": 1
+  }
+}

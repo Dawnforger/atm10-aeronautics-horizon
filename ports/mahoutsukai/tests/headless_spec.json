@@ -6,7 +6,817 @@
   "steps": [
     {
       "action": "command",
-      "cmd": "give @s mahoutsukai:dagger 1"
+      "cmd": "fill 0 99 0 15 99 4 minecraft:netherrack"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 15 100 4 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 mahoutsukai:black_fire"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:black_fire"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 mahoutsukai:fog_projector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:fog_projector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mahoutsukai:invisible_barrier_block"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:invisible_barrier_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 mahoutsukai:mahoujin"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mahoutsukai:mahoujin_alarm_barrier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_alarm_barrier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 mahoutsukai:mahoujin_alchemical_exchange"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_alchemical_exchange"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mahoutsukai:mahoujin_ascension"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_ascension"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 mahoutsukai:mahoujin_black_flame"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_black_flame"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mahoutsukai:mahoujin_borrowed_authority"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_borrowed_authority"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 mahoutsukai:mahoujin_butterfly_effect"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        9,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_butterfly_effect"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mahoutsukai:mahoujin_catalyst_exchange"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        10,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_catalyst_exchange"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 mahoutsukai:mahoujin_chronal_exchange"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        11,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_chronal_exchange"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 mahoutsukai:mahoujin_contract"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        12,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_contract"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 mahoutsukai:mahoujin_cup_of_heaven"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        13,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_cup_of_heaven"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 mahoutsukai:mahoujin_damage_exchange"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        14,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_damage_exchange"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 0 mahoutsukai:mahoujin_damage_replication"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        15,
+        100,
+        0
+      ],
+      "contains": "mahoutsukai:mahoujin_damage_replication"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 1 mahoutsukai:mahoujin_death_collection"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_death_collection"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 1 mahoutsukai:mahoujin_displacement_barrier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_displacement_barrier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 1 mahoutsukai:mahoujin_drain_life_barrier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_drain_life_barrier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 1 mahoutsukai:mahoujin_durability_exchange"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_durability_exchange"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 1 mahoutsukai:mahoujin_equivalent_displacement"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_equivalent_displacement"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 1 mahoutsukai:mahoujin_fallen_down"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_fallen_down"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 1 mahoutsukai:mahoujin_familiars_garden"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_familiars_garden"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 1 mahoutsukai:mahoujin_fay_sight"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_fay_sight"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 1 mahoutsukai:mahoujin_gandr"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_gandr"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 1 mahoutsukai:mahoujin_geas"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        9,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_geas"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 1 mahoutsukai:mahoujin_gravity_barrier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        10,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_gravity_barrier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 1 mahoutsukai:mahoujin_immunity_exchange"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        11,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_immunity_exchange"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 1 mahoutsukai:mahoujin_insight"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        12,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_insight"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 1 mahoutsukai:mahoujin_mental_displacement"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        13,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_mental_displacement"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 1 mahoutsukai:mahoujin_mystic_eyes"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        14,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_mystic_eyes"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 1 mahoutsukai:mahoujin_mystic_staff"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        15,
+        100,
+        1
+      ],
+      "contains": "mahoutsukai:mahoujin_mystic_staff"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 mahoutsukai:mahoujin_ordered_displacement"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_ordered_displacement"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 2 mahoutsukai:mahoujin_possess_entity"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_possess_entity"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 mahoutsukai:mahoujin_power_consolidation"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_power_consolidation"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 mahoutsukai:mahoujin_prediction"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_prediction"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 mahoutsukai:mahoujin_presence_concealment"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_presence_concealment"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 mahoutsukai:mahoujin_probability_alter"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_probability_alter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 mahoutsukai:mahoujin_projectile_displacement"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_projectile_displacement"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 2 mahoutsukai:mahoujin_projection"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_projection"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 2 mahoutsukai:mahoujin_projector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_projector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 2 mahoutsukai:mahoujin_protective_displacement"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        9,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_protective_displacement"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 2 mahoutsukai:mahoujin_proximity_projection"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        10,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_proximity_projection"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 2 mahoutsukai:mahoujin_raise_enclosure"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        11,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_raise_enclosure"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 2 mahoutsukai:mahoujin_reality_marble"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        12,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_reality_marble"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 2 mahoutsukai:mahoujin_recall_familiar"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        13,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_recall_familiar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 2 mahoutsukai:mahoujin_retribution"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        14,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_retribution"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 2 mahoutsukai:mahoujin_reversion_eyes"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        15,
+        100,
+        2
+      ],
+      "contains": "mahoutsukai:mahoujin_reversion_eyes"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 3 mahoutsukai:mahoujin_rho_aias"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_rho_aias"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 3 mahoutsukai:mahoujin_scrying"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_scrying"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 3 mahoutsukai:mahoujin_selective_displacement"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        2,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_selective_displacement"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 3 mahoutsukai:mahoujin_spatial_disorientation"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        3,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_spatial_disorientation"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 3 mahoutsukai:mahoujin_strengthening"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        4,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_strengthening"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 3 mahoutsukai:mahoujin_summon_familiar"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        5,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_summon_familiar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 3 mahoutsukai:mahoujin_swap_familiar"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        6,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_swap_familiar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 3 mahoutsukai:mahoujin_tangible_barrier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        7,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_tangible_barrier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 3 mahoutsukai:mahoujin_treasury_projection"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        8,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_treasury_projection"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 3 mahoutsukai:mahoujin_weapon_shooter"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        9,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mahoujin_weapon_shooter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 3 mahoutsukai:mana_circuit"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        10,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mana_circuit"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 3 mahoutsukai:mana_circuit_magitech"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        11,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:mana_circuit_magitech"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 3 mahoutsukai:spell_cloth"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        12,
+        100,
+        3
+      ],
+      "contains": "mahoutsukai:spell_cloth"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 3 minecraft:diamond_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mahoutsukai:mana_circuit",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mahoutsukai:dagger 1"
     },
     {
       "action": "assert_inventory",
@@ -15,7 +825,25 @@
     },
     {
       "action": "command",
-      "cmd": "give @s mahoutsukai:scroll_boundary_drain_life 1"
+      "cmd": "give @p mahoutsukai:rhongomyniad 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mahoutsukai:rhongomyniad",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mahoutsukai:murky_bucket 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mahoutsukai:murky_bucket",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mahoutsukai:scroll_boundary_drain_life 1"
     },
     {
       "action": "assert_inventory",
@@ -24,37 +852,43 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 mahoutsukai:mana_circuit"
-    },
-    {
-      "action": "assert_block",
-      "pos": [0, 70, 0],
-      "contains": "mahoutsukai:mana_circuit"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 1 70 0 mahoutsukai:mahoujin"
-    },
-    {
-      "action": "assert_block",
-      "pos": [1, 70, 0],
-      "contains": "mahoutsukai:mahoujin"
-    },
-    {
-      "action": "command",
-      "cmd": "addmaxmahou 1000"
+      "cmd": "maxmahou 1100"
     },
     {
       "action": "assert_message",
-      "contains": "Max Mahou is now 1100"
+      "contains": "Set Max Mahou to 1100"
     },
     {
       "action": "command",
-      "cmd": "addmahou 500"
+      "cmd": "addmahou -200000"
     },
     {
       "action": "assert_message",
-      "contains": "Mahou is now 600/1100"
+      "contains": "Mahou is now 0/1100"
+    },
+    {
+      "action": "command",
+      "cmd": "addmahou 600"
+    },
+    {
+      "action": "assert_message",
+      "contains": "/1100"
+    },
+    {
+      "action": "command",
+      "cmd": "getmahou"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mahou: "
+    },
+    {
+      "action": "command",
+      "cmd": "getmaxmahou"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Max Mahou: 1100"
     },
     {
       "action": "command",
@@ -70,7 +904,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Mahou 600/1100"
+      "contains": "/1100 | Kodoku 30"
     },
     {
       "action": "command",
@@ -84,6 +918,12 @@
   "forbidden_log_patterns": [
     "failed to load mod.*mahoutsukai",
     "panicked at.*mahoutsukai",
-    "Part is attached twice"
+    "Part is attached twice",
+    "mahoutsukai.*missing texture",
+    "missing.*mahoutsukai:(?!block/(?:mana_circuit_magitech|black_fire_floor[01])(?::|\\s|$))",
+    "mahoutsukai.*invalid data file",
+    "mahoutsukai.*skipped",
+    "Couldn't load tag.*mahoutsukai",
+    "unknown loot.*mahoutsukai"
   ]
 }

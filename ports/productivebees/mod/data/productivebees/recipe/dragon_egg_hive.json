@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ECE",
+    "EBE",
+    "EDE"
+  ],
+  "key": {
+    "E": "minecraft:end_stone",
+    "C": "minecraft:dragon_egg",
+    "B": "productivebees:advanced_oak_beehive",
+    "D": "productivebees:draconic_chunk"
+  },
+  "result": {
+    "id": "productivebees:dragon_egg_hive"
+  }
+}

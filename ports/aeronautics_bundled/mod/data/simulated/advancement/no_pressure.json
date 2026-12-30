@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:altitude_sensor"
+    },
+    "title": {
+      "translate": "advancement.simulated.no_pressure"
+    },
+    "description": {
+      "translate": "advancement.simulated.no_pressure.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "simulated:altitude_sensor"
+        }
+      }
+    }
+  },
+  "parent": "simulated:applied_kinematics",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

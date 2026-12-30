@@ -3,9 +3,9 @@
   "pkg_id": "sophisticatedstoragecreateintegration",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 55,
-  "tests_summary": "13 logic tests passed, 3 FakeHost/SDK tests passed, 0 warnings, .hmod checked (23024 bytes, portable)",
+  "status": "approved",
+  "parity_pct": 60,
+  "tests_summary": "16 logic tests passed, 5 FakeHost/SDK tests passed, 0 warnings, texture_audit 100% ok=True (blk=0/0 itm=0/0 arr=0), .hmod checked (26805 bytes, portable, SHA-256 340aae6d629e847883952296a6211518abc9f48f28b7de782489f1bfc6b5446a), headless 30/30 passed",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sophisticatedstoragecreateintegration.hmod",
   "gaps": [

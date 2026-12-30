@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IFI",
+    "IGI",
+    "ICI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "F": "xycraft_machines:port_fluid",
+    "G": "minecraft:glass",
+    "C": "xycraft_machines:port_chemical"
+  },
+  "result": {
+    "id": "xycraft_machines:mekanical_condenser",
+    "count": 1
+  }
+}

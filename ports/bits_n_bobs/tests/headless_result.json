@@ -1,6 +1,6 @@
 {
   "mod_id": "bits_n_bobs",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-850d4f40045f/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-691608ccf205/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":113,\"creative\":true,\"day_time\":3,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,45 +23,170 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[bits_n_bobs] flywheel_storage=false storage_factor=1 transfer_per_mass=5 max_rpm_factor=0.25 chain_cost_factor=1 headlamp_cc_range=32 max_bounds=64 max_nodes=64 suppress_wooden_cogs=true\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='transfer_cap=50.0 SU/t' matched=True seen=['[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0', '[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t', '[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0']"
+      "detail": "needle='headlamp_cc_range=32' matched=True seen=['[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0', '[bits_n_bobs] flywheel_storage=false storage_factor=1 transfer_per_mass=5 max_rpm_factor=0.25 chain_cost_factor=1 headlamp_cc_range=32 max_bounds=64 max_nodes=64 suppress_wooden_cogs=true', '[bits_n_bobs] flywheel_storage=false storage_factor=1 transfer_per_mass=5 max_rpm_factor=0.25 chain_cost_factor=1 headlamp_cc_range=32 max_bounds=64 max_nodes=64 suppress_wooden_cogs=true', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='5 chain(s)' matched=True seen=['[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0', '[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)', '[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)', '[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0']"
+      "detail": "needle='transfer_cap=50.0 SU/t' matched=True seen=['[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0', '[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t', '[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t', '[bits_n_bobs] flywheel_storage=false storage_factor=1 transfer_per_mass=5 max_rpm_factor=0.25 chain_cost_factor=1 headlamp_cc_range=32 max_bounds=64 max_nodes=64 suppress_wooden_cogs=true', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Brass Lamp] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [Andesite Tiles] to Player93151\"],\"ok\":true}"
+      "detail": "needle='5 chain(s)' matched=True seen=['[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)', '[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)', '[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t', '[bits_n_bobs] flywheel_storage=false storage_factor=1 transfer_per_mass=5 max_rpm_factor=0.25 chain_cost_factor=1 headlamp_cc_range=32 max_bounds=64 max_nodes=64 suppress_wooden_cogs=true', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0']"
     },
     {
       "step": "8:command",
       "ok": true,
+      "detail": "{\"chat\":[\"[bits_n_bobs] cogwheel chain peek requires Create's kinetic network (unavailable standalone on Horizon 0342a42).\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle=\"Create's kinetic network\" matched=True seen=[\"[bits_n_bobs] cogwheel chain peek requires Create's kinetic network (unavailable standalone on Horizon 0342a42).\", '[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)', '[bits_n_bobs] flywheel mass=10.0 cg\u00b7m\u00b2 (light) rpm=64.0 stored=14745.6 SU max_stored=14745.6 SU transfer_cap=50.0 SU/t max_w=19.2 deg/t', '[bits_n_bobs] flywheel_storage=false storage_factor=1 transfer_per_mass=5 max_rpm_factor=0.25 chain_cost_factor=1 headlamp_cc_range=32 max_bounds=64 max_nodes=64 suppress_wooden_cogs=true', '[bits_n_bobs] 148 blocks (14 stone families, 16 dye colors) | active: lights=0 levers=0 headlamps=0 flywheels=0']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Brass Lamp] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Andesite Tiles] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Test Rope] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "14:command",
       "ok": true,
       "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Andesite Tiles] from loot table bits_n_bobs:blocks/andesite_tiles\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='Andesite Tiles' matched=True seen=['Gave 1 [Test Rope] to Player93151', 'Gave 4 [Andesite Tiles] to Player93151', 'Gave 1 [Brass Lamp] to Player93151', \"[bits_n_bobs] cogwheel chain peek requires Create's kinetic network (unavailable standalone on Horizon 0342a42).\", '[bits_n_bobs] chain_cost length=25.00 factor=1 => 5 chain(s)']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [White Chair] from loot table bits_n_bobs:blocks/white_chair\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='White Chair' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Test Rope] to Player93151', 'Gave 4 [Andesite Tiles] to Player93151', 'Gave 1 [Brass Lamp] to Player93151', \"[bits_n_bobs] cogwheel chain peek requires Create's kinetic network (unavailable standalone on Horizon 0342a42).\"]"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Industrial Iron Encased Cogwheel] from loot table bits_n_bobs:blocks/industrial_iron_encased_cogwheel\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='Industrial Iron Encased Cogwheel' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Test Rope] to Player93151', 'Gave 4 [Andesite Tiles] to Player93151', 'Gave 1 [Brass Lamp] to Player93151']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Weathered Metal Girder] from loot table bits_n_bobs:blocks/weathered_metal_girder_encased_shaft\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='Weathered Metal Girder' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Test Rope] to Player93151', 'Gave 4 [Andesite Tiles] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Couldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nload items: 1.89s\nHorizon: resources loaded in 2.0s; 134231 block states, 4504 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-bits_n_bobs-876988-6903.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: network recipes key: mods=75d064 features=c824d7 packs=8807c2 resources=9b9e3d defaults=503f08 recipes=261ab1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: worldgen data loaded in 895.385703ms\nHorizon: live features ready in 1.044743464s\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/andesite_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/brass_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_large_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:large_cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_truss_pipe.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:fluid_pipe\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_truss_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_large_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:large_cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_metal_girder_encased_shaft.json skipped: .pools[1].entries[0].name: Unknown minecraft:item create:shaft\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: network recipes key: mods=46f7cd features=bb774d packs=4eb2e2 resources=3ce583 defaults=661a25 recipes=b820f6\nHorizon: the network recipes are built (3515 pack files, inert packs: false)\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 6.13
+  "log_tail": "Horizon 0.1.0\nDetected unexpected shutdown during last game startup: resetting fullscreen mode and MSAA\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/a202b92595553f4d\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5118 images in 4923 places (195 repeats share one)\nHorizon: block sprites: 1400 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.07s\nload pack tables: 3.20s\nload items: 3.38s\nHorizon: resources loaded in 3.4s; 59017 block states, 1835 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-bits_n_bobs-384236-31709.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=840c4c features=c26f62 packs=e224b4 resources=1906cd defaults=02f6fd recipes=930f9e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 402.775282ms\nHorizon: live features ready in 447.981015ms\nHorizon: network recipes key: mods=b26a43 features=ef49ca packs=d7c1d0 resources=97d815 defaults=fdcf2a recipes=47b320\nHorizon: the network recipes are built (259 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.62
 }

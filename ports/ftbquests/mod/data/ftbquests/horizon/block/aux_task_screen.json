@@ -1,10 +1,11 @@
 {
-  "template": "minecraft:iron_block",
+  "template": "minecraft:white_glazed_terracotta",
   "item": false,
   "properties": {
     "hardness": 0.3,
     "explosion_resistance": 0.3,
     "sounds": "minecraft:iron_block",
-    "requires_tool": true
+    "requires_tool": true,
+    "push_reaction": "IMMOVEABLE"
   }
 }

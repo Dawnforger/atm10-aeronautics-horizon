@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EPE",
+    "PBP",
+    "EPE"
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "P": "minecraft:amethyst_shard",
+    "B": "productivebees:upgrade_base"
+  },
+  "result": {
+    "id": "productivebees:upgrade_simulator"
+  }
+}

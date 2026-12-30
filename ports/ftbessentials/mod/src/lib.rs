@@ -105,6 +105,8 @@ fn all_commands() -> Vec<Command> {
         Command::op("kit delete <name:word>", 2),
         Command::op("kit create_from_player_inv <name:word> [cooldown:word]", 2),
         Command::op("kit create_from_player_hotbar <name:word> [cooldown:word]", 2),
+        Command::op("kit create_from_block_inv <name:word> [cooldown:word]", 2),
+        Command::op("kit put_in_block_inv <name:word>", 2),
         Command::op("kit give <players:players> <name:word>", 2),
         Command::op("kit cooldown <name:word> [cooldown:word]", 2),
         Command::op("kit reset_cooldown <name:word>", 2),
@@ -122,10 +124,16 @@ fn all_commands() -> Vec<Command> {
         Command::new("anvil"),
         Command::new("smithing"),
         Command::new("stonecutter"),
+        Command::op("open anvil", 2),
+        Command::op("open crafting", 2),
+        Command::op("open smithing", 2),
+        Command::op("open stonecutter", 2),
         Command::new("near [radius:integer]"),
+        Command::op("near <player:player> [radius:integer]", 2),
         Command::new("leaderboard [kind:word]"),
-        // Mod summary / status probe
+        // Mod summary / status probe & config reload
         Command::new("ftbessentials"),
+        Command::op("ftbessentials reload", 2),
     ]
 }
 
@@ -225,11 +233,13 @@ fn initiate_timed_teleport(
     };
 
     if warmup_secs > 0 && !admin {
+        let start_health = game::player_health(host, player);
         let mut s = state.lock().unwrap();
         s.warmups.schedule(WarmupEntry {
             player: uuid,
             command_key: command_key.to_owned(),
             start_pos: cur,
+            start_health,
             target,
             ready_at_ms: now.saturating_add(warmup_secs.saturating_mul(1_000)),
             pop_history,
@@ -240,10 +250,16 @@ fn initiate_timed_teleport(
         ));
     }
 
-    // Immediate teleport
+    // Immediate teleport: only mutate history/cooldowns if the teleport succeeds.
     {
         let mut s = state.lock().unwrap();
-        if !pop_history && !back_on_death_only {
+        s.suppress_back(uuid);
+    }
+    if game::teleport_player(host, player, &target) {
+        let mut s = state.lock().unwrap();
+        if pop_history {
+            let _ = s.world.player_mut(uuid).pop_history();
+        } else if !back_on_death_only {
             s.world.player_mut(uuid).push_history(cur, max_back);
         }
         if cd_secs > 0 {
@@ -252,13 +268,10 @@ fn initiate_timed_teleport(
                 .cooldowns
                 .insert(command_key.to_owned(), now);
         }
-        s.suppress_back(uuid);
         s.dirty = true;
-    }
-
-    if game::teleport_player(host, player, &target) {
         Ok(format!("Teleported to {}.", target.format_short()))
     } else {
+        let _ = state.lock().unwrap().consume_suppress_back(uuid);
         Err("Teleport failed.".to_owned())
     }
 }
@@ -279,6 +292,18 @@ fn dispatch_command(
 
     match root {
         "ftbessentials" => {
+            if sub == Some("reload") {
+                let (cfg, loaded) = game::load_config(host);
+                if !loaded {
+                    game::save_config(host, &cfg);
+                }
+                state.lock().unwrap().config = cfg;
+                return Some(Ok(if loaded {
+                    "Reloaded FTB Essentials config.toml.".to_owned()
+                } else {
+                    "Created default FTB Essentials config.toml.".to_owned()
+                }));
+            }
             let s = state.lock().unwrap();
             Some(Ok(format!(
                 "FTB Essentials (Horizon clean-room port): {} warps, {} kits, {} tracked players.",
@@ -498,11 +523,11 @@ fn dispatch_command(
             let player = sender_player?;
             let uuid = game::player_uuid(host, player)?;
             let (timed, target) = {
-                let mut s = state.lock().unwrap();
-                let pos = s.world.player_mut(uuid).pop_history();
-                if pos.is_some() {
-                    s.dirty = true;
-                }
+                let s = state.lock().unwrap();
+                let pos = s
+                    .world
+                    .player(uuid)
+                    .and_then(|p| p.teleport_history.last().cloned());
                 (s.config.back.clone(), pos)
             };
             let Some(target) = target else {
@@ -547,9 +572,10 @@ fn dispatch_command(
             let player = sender_player?;
             let target_uuid = game::player_uuid(host, player)?;
             let id = arg_str(cmd, "id");
+            let now = game::now_ms();
             let req = {
                 let mut s = state.lock().unwrap();
-                s.tpa.take_for_target(target_uuid, id)
+                s.tpa.take_for_target_at(target_uuid, id, now, rules::TPA_TIMEOUT_MS)
             };
             let Some(req) = req else {
                 return Some(Err("No matching pending teleport request.".to_owned()));
@@ -562,9 +588,13 @@ fn dispatch_command(
                 let Some(dest) = game::player_pos(host, src_player) else {
                     return Some(Err("Requester position unavailable.".to_owned()));
                 };
-                Some(initiate_timed_teleport(
+                let res = initiate_timed_teleport(
                     state, host, player, target_uuid, admin, "tpa", &timed, dest, false,
-                ))
+                );
+                if let Err(ref e) = res {
+                    game::tell(host, req.source, format!("Teleport request failed: {e}"));
+                }
+                Some(res)
             } else {
                 let Some(dest) = game::player_pos(host, player) else {
                     return Some(Err("Your position unavailable.".to_owned()));
@@ -580,8 +610,9 @@ fn dispatch_command(
                     dest,
                     false,
                 );
-                if let Ok(ref m) = src_res {
-                    game::tell(host, req.source, m.clone());
+                match &src_res {
+                    Ok(m) => game::tell(host, req.source, m.clone()),
+                    Err(e) => game::tell(host, req.source, format!("Teleport request failed: {e}")),
                 }
                 Some(src_res.map(|_| "Teleport request accepted.".to_owned()))
             }
@@ -590,9 +621,10 @@ fn dispatch_command(
             let player = sender_player?;
             let target_uuid = game::player_uuid(host, player)?;
             let id = arg_str(cmd, "id");
+            let now = game::now_ms();
             let req = {
                 let mut s = state.lock().unwrap();
-                s.tpa.take_for_target(target_uuid, id)
+                s.tpa.take_for_target_at(target_uuid, id, now, rules::TPA_TIMEOUT_MS)
             };
             let Some(req) = req else {
                 return Some(Err("No matching pending teleport request.".to_owned()));
@@ -960,14 +992,18 @@ fn dispatch_command(
             Some(Ok(format!("Unmuted {name}.")))
         }
         "nicknamefor" => {
-            if !state.lock().unwrap().config.nick {
-                return Some(Err("/nicknamefor is disabled.".to_owned()));
-            }
+            let max_len = {
+                let s = state.lock().unwrap();
+                if !s.config.nick {
+                    return Some(Err("/nicknamefor is disabled.".to_owned()));
+                }
+                s.config.max_nickname_len
+            };
             let target = arg_player(cmd, "player")?;
             let uuid = game::player_uuid(host, target)?;
             let name = game::player_name(host, target);
             let raw = arg_str(cmd, "nickname").unwrap_or("");
-            let nick = match rules::validate_nickname(raw, rules::MAX_NICKNAME_LEN) {
+            let nick = match rules::validate_nickname(raw, max_len) {
                 Ok(n) => n,
                 Err(e) => return Some(Err(e)),
             };
@@ -1016,6 +1052,9 @@ fn dispatch_command(
                 kit
             };
             let count = game::give_kit_items(host, player, &kit);
+            if count == 0 && !kit.items.is_empty() {
+                return Some(Err(format!("Failed to give items from kit '{}'.", kit.name)));
+            }
             {
                 let mut s = state.lock().unwrap();
                 s.world.player_mut(uuid).mark_kit_claimed(&kit.name, now);
@@ -1091,7 +1130,10 @@ fn dispatch_command(
             Some("create_from_player_inv") | Some("create_from_player_hotbar") => {
                 let player = sender_player?;
                 let name = arg_str(cmd, "name")?;
-                let key = name.trim().to_ascii_lowercase();
+                let key = match rules::validate_kit_name(name) {
+                    Ok(k) => k,
+                    Err(e) => return Some(Err(e.to_owned())),
+                };
                 let hotbar_only = sub == Some("create_from_player_hotbar");
                 let cooldown_secs = match arg_str(cmd, "cooldown") {
                     Some(raw) => match DurationSpec::parse(raw) {
@@ -1113,27 +1155,86 @@ fn dispatch_command(
                     return Some(Err("No items found to save into kit.".to_owned()));
                 }
                 let item_count = items.len();
-                let created = {
-                    let mut s = state.lock().unwrap();
-                    if s.world.kits.contains_key(&key) {
-                        return Some(Err(format!("Kit '{name}' already exists.")));
-                    }
-                    s.world.kits.insert(
-                        key.clone(),
-                        Kit {
-                            name: key,
-                            items,
-                            cooldown_secs,
-                            autogrant: false,
-                        },
-                    );
-                    s.dirty = true;
-                    true
+                let mut s = state.lock().unwrap();
+                if s.world.kits.contains_key(&key) {
+                    return Some(Err(format!("Kit '{name}' already exists.")));
+                }
+                s.world.kits.insert(
+                    key.clone(),
+                    Kit {
+                        name: key,
+                        items,
+                        cooldown_secs,
+                        autogrant: false,
+                    },
+                );
+                s.dirty = true;
+                Some(Ok(format!("Created kit '{name}' with {item_count} item stacks.")))
+            }
+            Some("create_from_block_inv") => {
+                let player = sender_player?;
+                let name = arg_str(cmd, "name")?;
+                let key = match rules::validate_kit_name(name) {
+                    Ok(k) => k,
+                    Err(e) => return Some(Err(e.to_owned())),
                 };
-                if created {
-                    Some(Ok(format!("Created kit '{name}' with {item_count} item stacks.")))
-                } else {
-                    Some(Err("Failed to create kit.".to_owned()))
+                let cooldown_secs = match arg_str(cmd, "cooldown") {
+                    Some(raw) => match DurationSpec::parse(raw) {
+                        Ok(d) => d.to_secs_i64(),
+                        Err(e) => return Some(Err(e.to_owned())),
+                    },
+                    None => 0,
+                };
+                let Some((level, pos)) = game::focused_block(host, player, 6.0) else {
+                    return Some(Err("Not looking at a block.".to_owned()));
+                };
+                let items = match game::read_block_container_items(host, level, pos) {
+                    Ok(items) => items,
+                    Err(e) => return Some(Err(e.to_owned())),
+                };
+                if items.is_empty() {
+                    return Some(Err("No items found in focused block inventory.".to_owned()));
+                }
+                let item_count = items.len();
+                let mut s = state.lock().unwrap();
+                if s.world.kits.contains_key(&key) {
+                    return Some(Err(format!("Kit '{name}' already exists.")));
+                }
+                s.world.kits.insert(
+                    key.clone(),
+                    Kit {
+                        name: key,
+                        items,
+                        cooldown_secs,
+                        autogrant: false,
+                    },
+                );
+                s.dirty = true;
+                Some(Ok(format!(
+                    "Created kit '{name}' from block inventory with {item_count} item stacks."
+                )))
+            }
+            Some("put_in_block_inv") => {
+                let player = sender_player?;
+                let name = arg_str(cmd, "name")?;
+                let key = name.trim().to_ascii_lowercase();
+                let kit = state.lock().unwrap().world.kits.get(&key).cloned();
+                let Some(kit) = kit else {
+                    return Some(Err(format!("Kit '{name}' does not exist.")));
+                };
+                let Some((level, pos)) = game::focused_block(host, player, 6.0) else {
+                    return Some(Err("Not looking at a block.".to_owned()));
+                };
+                match game::put_kit_in_block_container(host, level, pos, &kit) {
+                    Ok((inserted, skipped)) if skipped == 0 => Some(Ok(format!(
+                        "Added {inserted} item(s) from kit '{}' to focused inventory.",
+                        kit.name
+                    ))),
+                    Ok((inserted, skipped)) => Some(Ok(format!(
+                        "Added {inserted} item(s) from kit '{}' to focused inventory ({skipped} did not fit).",
+                        kit.name
+                    ))),
+                    Err(e) => Some(Err(e)),
                 }
             }
             Some("give") => {
@@ -1221,13 +1322,17 @@ fn dispatch_command(
 
         // ---- Chat & Misc ----
         "nickname" | "nick" => {
-            if !state.lock().unwrap().config.nick {
-                return Some(Err("/nickname is disabled.".to_owned()));
-            }
+            let max_len = {
+                let s = state.lock().unwrap();
+                if !s.config.nick {
+                    return Some(Err("/nickname is disabled.".to_owned()));
+                }
+                s.config.max_nickname_len
+            };
             let player = sender_player?;
             let uuid = game::player_uuid(host, player)?;
             let raw = arg_str(cmd, "nickname").unwrap_or("");
-            let nick = match rules::validate_nickname(raw, rules::MAX_NICKNAME_LEN) {
+            let nick = match rules::validate_nickname(raw, max_len) {
                 Ok(n) => n,
                 Err(e) => return Some(Err(e)),
             };
@@ -1377,15 +1482,36 @@ fn dispatch_command(
             let player = sender_player?;
             Some(game::open_virtual_station(host, player, "minecraft:stonecutter").map(|_| "Opened stonecutter.".to_owned()))
         }
-        "near" => {
-            if !state.lock().unwrap().config.near {
-                return Some(Err("/near is disabled.".to_owned()));
-            }
+        "open" => {
             let player = sender_player?;
-            let self_uuid = game::player_uuid(host, player)?;
-            let self_pos = game::player_pos(host, player)?;
+            let (enabled, menu_id, label) = {
+                let s = state.lock().unwrap();
+                match sub {
+                    Some("crafting") => (s.config.crafting, "minecraft:crafting", "crafting table"),
+                    Some("anvil") => (s.config.anvil, "minecraft:anvil", "anvil"),
+                    Some("smithing") => (s.config.smithing, "minecraft:smithing", "smithing table"),
+                    Some("stonecutter") => (s.config.stonecutter, "minecraft:stonecutter", "stonecutter"),
+                    _ => return None,
+                }
+            };
+            if !enabled {
+                return Some(Err(format!("/open {} is disabled.", sub.unwrap_or(""))));
+            }
+            Some(game::open_virtual_station(host, player, menu_id).map(|_| format!("Opened {label}.")))
+        }
+        "near" => {
+            let max_non_op = {
+                let s = state.lock().unwrap();
+                if !s.config.near {
+                    return Some(Err("/near is disabled.".to_owned()));
+                }
+                s.config.near_non_op_max_radius
+            };
+            let target = arg_player(cmd, "player").or(sender_player)?;
+            let target_uuid = game::player_uuid(host, target)?;
+            let target_pos = game::player_pos(host, target)?;
             let requested = arg_int(cmd, "radius").unwrap_or(rules::NEAR_DEFAULT_RADIUS);
-            let (radius, clamped) = rules::resolve_near_radius(requested, admin);
+            let (radius, clamped) = rules::resolve_near_radius_with_max(requested, admin, max_non_op);
             let r_sq = f64::from(radius) * f64::from(radius);
             let online = host.players().server_players();
             let mut found = Vec::new();
@@ -1393,14 +1519,14 @@ fn dispatch_command(
                 let Some(ou) = game::player_uuid(host, other) else {
                     continue;
                 };
-                if ou == self_uuid {
+                if ou == target_uuid {
                     continue;
                 }
                 let Some(op) = game::player_pos(host, other) else {
                     continue;
                 };
-                if op.same_dimension(&self_pos) && op.distance_sq(&self_pos) <= r_sq {
-                    let dist = op.distance_to(&self_pos);
+                if op.same_dimension(&target_pos) && op.distance_sq(&target_pos) <= r_sq {
+                    let dist = op.distance_to(&target_pos);
                     found.push((dist, game::player_name(host, other)));
                 }
             }
@@ -1437,14 +1563,26 @@ fn dispatch_command(
                 },
             };
             let online = host.players().server_players();
-            let mut entries = Vec::new();
+            let mut entries: Vec<(f64, String, String)> = Vec::new();
             for p in online {
-                let val = p.stat(host, StatType::Custom, kind.stat_key()).unwrap_or(0);
-                if val > 0 {
-                    entries.push((val, game::player_name(host, p)));
+                if kind == LeaderboardKind::DeathsPerHour {
+                    let deaths = p.stat(host, StatType::Custom, "minecraft:deaths").unwrap_or(0);
+                    let play_time = p.stat(host, StatType::Custom, "minecraft:play_time").unwrap_or(0);
+                    if let Some((score, formatted)) = rules::compute_deaths_per_hour(deaths, play_time) {
+                        entries.push((score, formatted, game::player_name(host, p)));
+                    }
+                } else {
+                    let val = p.stat(host, StatType::Custom, kind.stat_key()).unwrap_or(0);
+                    if val > 0 {
+                        entries.push((
+                            f64::from(val),
+                            kind.format_value(val),
+                            game::player_name(host, p),
+                        ));
+                    }
                 }
             }
-            entries.sort_by(|a, b| b.0.cmp(&a.0));
+            entries.sort_by(|a, b| b.0.total_cmp(&a.0));
             if entries.is_empty() {
                 Some(Ok(format!("== {} ==\nNo data yet.", kind.display_name())))
             } else {
@@ -1452,7 +1590,7 @@ fn dispatch_command(
                     .into_iter()
                     .take(20)
                     .enumerate()
-                    .map(|(i, (val, name))| format!("{:02}. {name}: {}", i + 1, kind.format_value(val)))
+                    .map(|(i, (_, formatted, name))| format!("{:02}. {name}: {formatted}", i + 1))
                     .collect();
                 Some(Ok(format!("== {} ==\n{}", kind.display_name(), lines.join("\n"))))
             }
@@ -1466,8 +1604,13 @@ impl Hooks for Ftbessentials {
     fn register(&self, _r: &mut dyn Registrar, _ctx: &RegistrationContext) {}
 
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
+        let (cfg, cfg_loaded) = game::load_config(host);
+        if !cfg_loaded {
+            game::save_config(host, &cfg);
+        }
         let loaded = game::load_world_data(host);
         let mut s = self.state.lock().unwrap();
+        s.config = cfg;
         s.world = loaded;
         s.dirty = false;
     }
@@ -1526,6 +1669,9 @@ impl Hooks for Ftbessentials {
         event: &mut PlayerLoggedInEvent<'_>,
     ) {
         let now = game::now_ms();
+        let login_pos = host
+            .player(event.player)
+            .and_then(|p| game::player_pos(host, p));
         let (nick, fly, god, autogrants) = {
             let mut s = self.state.lock().unwrap();
             let kits_snapshot: Vec<Kit> = s
@@ -1537,6 +1683,9 @@ impl Hooks for Ftbessentials {
                 .collect();
             let p = s.world.player_mut(event.player);
             p.last_known_name = event.name.to_owned();
+            if let Some(pos) = login_pos {
+                p.last_seen = Some(pos);
+            }
             let nick = p.nickname.clone();
             let fly = p.fly;
             let god = p.god;
@@ -1586,16 +1735,27 @@ impl Hooks for Ftbessentials {
     }
 
     fn player_died(&self, host: &mut dyn ServerHost, event: &mut PlayerDiedEvent<'_>) {
-        let Some(pos) = host
+        let pos = host
             .player(event.player)
-            .and_then(|p| game::player_pos(host, p))
-        else {
-            return;
-        };
+            .and_then(|p| game::player_pos(host, p));
         let mut s = self.state.lock().unwrap();
-        let max_back = s.config.max_back;
-        s.world.player_mut(event.player).push_history(pos, max_back);
-        s.dirty = true;
+        let _ = s.warmups.cancel(event.player);
+        if let Some(pos) = pos {
+            let max_back = s.config.max_back;
+            s.world.player_mut(event.player).push_history(pos, max_back);
+            s.dirty = true;
+        }
+    }
+
+    fn player_changed_dimension(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PlayerChangedDimensionEvent<'_>,
+    ) {
+        let cancelled = self.state.lock().unwrap().warmups.cancel(event.player).is_some();
+        if cancelled {
+            game::tell(host, event.player, "Teleportation interrupted!");
+        }
     }
 
     fn player_teleport_cause(
@@ -1661,9 +1821,33 @@ impl Hooks for Ftbessentials {
         };
 
         if do_prune {
-            let expired = self.state.lock().unwrap().tpa.prune_expired(now, rules::TPA_TIMEOUT_MS);
+            let (expired, persist_flags) = {
+                let mut s = self.state.lock().unwrap();
+                let expired = s.tpa.prune_expired(now, rules::TPA_TIMEOUT_MS);
+                let persist_flags: Vec<(u128, bool, bool)> = s
+                    .world
+                    .players
+                    .iter()
+                    .filter(|(_, p)| p.fly || p.god)
+                    .map(|(&u, p)| (u, p.fly, p.god))
+                    .collect();
+                (expired, persist_flags)
+            };
             for req in expired {
                 game::tell(host, req.source, format!("Teleport request #{} expired.", req.id));
+            }
+            // Match upstream FTBEEventHandler.playerTickPost: keep fly/god enabled if cleared.
+            for (uuid, fly, god) in persist_flags {
+                if let Some(player) = host.player(uuid)
+                    && let Some(abilities) = player.abilities(host)
+                {
+                    if god && !abilities.invulnerable {
+                        game::apply_god(host, player, true);
+                    }
+                    if fly && !abilities.may_fly {
+                        game::apply_fly(host, player, true);
+                    }
+                }
             }
         }
 
@@ -1673,43 +1857,59 @@ impl Hooks for Ftbessentials {
 
         let online = host.players().server_players();
         let mut positions = BTreeMap::new();
+        let mut healths = BTreeMap::new();
         for p in online {
             if let (Some(u), Some(pos)) = (game::player_uuid(host, p), game::player_pos(host, p)) {
                 positions.insert(u, pos);
+                if let Some(hp) = game::player_health(host, p) {
+                    healths.insert(u, hp);
+                }
             }
         }
 
         let result = {
             let mut s = self.state.lock().unwrap();
             let threshold = rules::WARMUP_MOVE_THRESHOLD;
-            s.warmups.tick(now, &positions, threshold)
+            s.warmups.tick_with_health(now, &positions, &healths, threshold)
         };
 
         for entry in result.cancelled_moved {
             game::tell(host, entry.player, "Teleport cancelled because you moved.");
         }
 
+        for entry in result.cancelled_damaged {
+            game::tell(host, entry.player, "Teleportation interrupted!");
+        }
+
         for entry in result.completed {
             let Some(player) = host.player(entry.player) else {
                 continue;
             };
-            let max_back = {
+            {
                 let mut s = self.state.lock().unwrap();
-                let max_back = s.config.max_back;
-                if !entry.pop_history && !s.config.back_on_death_only {
-                    s.world.player_mut(entry.player).push_history(entry.start_pos.clone(), max_back);
-                }
-                s.world
-                    .player_mut(entry.player)
-                    .cooldowns
-                    .insert(entry.command_key.clone(), now);
                 s.suppress_back(entry.player);
-                s.dirty = true;
-                max_back
-            };
-            let _ = max_back;
+            }
             if game::teleport_player(host, player, &entry.target) {
+                {
+                    let mut s = self.state.lock().unwrap();
+                    let max_back = s.config.max_back;
+                    let back_on_death_only = s.config.back_on_death_only;
+                    if entry.pop_history {
+                        let _ = s.world.player_mut(entry.player).pop_history();
+                    } else if !back_on_death_only {
+                        s.world
+                            .player_mut(entry.player)
+                            .push_history(entry.start_pos.clone(), max_back);
+                    }
+                    s.world
+                        .player_mut(entry.player)
+                        .cooldowns
+                        .insert(entry.command_key.clone(), now);
+                    s.dirty = true;
+                }
                 game::tell(host, entry.player, format!("Teleported to {}.", entry.target.format_short()));
+            } else {
+                let _ = self.state.lock().unwrap().consume_suppress_back(entry.player);
             }
         }
     }
@@ -1734,6 +1934,14 @@ mod tests {
             assert!(cmds.iter().any(|c| c.usage == "sethome [name:word]"));
             assert!(cmds.iter().any(|c| c.usage == "rtp [first:integer] [second:integer]"));
             assert!(cmds.iter().any(|c| c.usage == "kit create_from_player_inv <name:word> [cooldown:word]"));
+            assert!(cmds.iter().any(|c| c.usage == "kit create_from_block_inv <name:word> [cooldown:word]"));
+            assert!(cmds.iter().any(|c| c.usage == "kit put_in_block_inv <name:word>"));
+            assert!(cmds.iter().any(|c| c.usage == "open anvil"));
+            assert!(cmds.iter().any(|c| c.usage == "open crafting"));
+            assert!(cmds.iter().any(|c| c.usage == "open smithing"));
+            assert!(cmds.iter().any(|c| c.usage == "open stonecutter"));
+            assert!(cmds.iter().any(|c| c.usage == "near <player:player> [radius:integer]"));
+            assert!(cmds.iter().any(|c| c.usage == "ftbessentials reload"));
             assert!(cmds.iter().any(|c| c.usage == "trashcan"));
             assert!(cmds.iter().any(|c| c.usage == "enderchest"));
         });
@@ -1968,5 +2176,138 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn leaderboard_lists_and_accepts_all_nine_upstream_kinds() {
+        let mod_inst = Ftbessentials::default();
+        let entries = vec![ModEntry::new("ftbessentials", Box::new(mod_inst.clone()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let dim = host.level.level().dimension();
+            let src = CommandSource::Console {
+                permission: PermissionLevel::from_level(4),
+            };
+            let list_inv = CommandInvocation::new(
+                vec!["leaderboard".to_owned()],
+                vec![],
+                dim,
+                [0.0, 64.0, 0.0],
+            );
+            let res = dispatch_command(&mod_inst.state, &mut host, &src, &list_inv);
+            let msg = res.unwrap().unwrap();
+            for kind in LeaderboardKind::ALL {
+                assert!(msg.contains(kind.id()), "missing leaderboard {} in '{msg}'", kind.id());
+                let inv = CommandInvocation::new(
+                    vec!["leaderboard".to_owned()],
+                    vec![CommandArgument::new(
+                        "kind".to_owned(),
+                        CommandArgumentValue::String(kind.id().to_owned()),
+                    )],
+                    dim,
+                    [0.0, 64.0, 0.0],
+                );
+                let out = dispatch_command(&mod_inst.state, &mut host, &src, &inv).unwrap().unwrap();
+                assert!(out.contains(kind.display_name()), "unexpected output for {}: {out}", kind.id());
+            }
+            let bad = CommandInvocation::new(
+                vec!["leaderboard".to_owned()],
+                vec![CommandArgument::new(
+                    "kind".to_owned(),
+                    CommandArgumentValue::String("nonexistent".to_owned()),
+                )],
+                dim,
+                [0.0, 64.0, 0.0],
+            );
+            assert!(matches!(dispatch_command(&mod_inst.state, &mut host, &src, &bad), Some(Err(_))));
+        });
+    }
+
+    #[test]
+    fn warmup_cancelled_by_dimension_change_and_death() {
+        let mod_inst = Ftbessentials::default();
+        let entries = vec![ModEntry::new("ftbessentials", Box::new(mod_inst.clone()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let uuid = 0xCAFE_BABE_u128;
+            let start = TeleportPos::new("minecraft:overworld", 0.0, 64.0, 0.0, 0.0, 0.0);
+            let dest = TeleportPos::new("minecraft:overworld", 20.0, 64.0, 20.0, 0.0, 0.0);
+            mod_inst.state.lock().unwrap().warmups.schedule(WarmupEntry {
+                player: uuid,
+                command_key: "home".to_owned(),
+                start_pos: start.clone(),
+                start_health: Some(20.0),
+                target: dest.clone(),
+                ready_at_ms: 999_999,
+                pop_history: false,
+            });
+            let mut dim_ev = PlayerChangedDimensionEvent {
+                player: uuid,
+                name: "Tester",
+                from: "minecraft:overworld",
+                to: "minecraft:the_nether",
+            };
+            mod_inst.player_changed_dimension(&mut host, &mut dim_ev);
+            assert!(!mod_inst.state.lock().unwrap().warmups.is_pending(uuid));
+
+            mod_inst.state.lock().unwrap().warmups.schedule(WarmupEntry {
+                player: uuid,
+                command_key: "spawn".to_owned(),
+                start_pos: start,
+                start_health: Some(20.0),
+                target: dest,
+                ready_at_ms: 999_999,
+                pop_history: false,
+            });
+            let mut death_ev = PlayerDiedEvent {
+                player: uuid,
+                cause: Some("fell"),
+            };
+            mod_inst.player_died(&mut host, &mut death_ev);
+            assert!(!mod_inst.state.lock().unwrap().warmups.is_pending(uuid));
+        });
+    }
+
+    #[test]
+    fn open_command_and_block_kit_guards() {
+        let mod_inst = Ftbessentials::default();
+        let entries = vec![ModEntry::new("ftbessentials", Box::new(mod_inst.clone()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let dim = host.level.level().dimension();
+            let src = CommandSource::Console {
+                permission: PermissionLevel::from_level(4),
+            };
+            // Console has no player ref, so /open and /kit *_block_inv return None cleanly.
+            let open_inv = CommandInvocation::new(
+                vec!["open".to_owned(), "crafting".to_owned()],
+                vec![],
+                dim,
+                [0.0, 64.0, 0.0],
+            );
+            assert!(dispatch_command(&mod_inst.state, &mut host, &src, &open_inv).is_none());
+
+            let block_inv = CommandInvocation::new(
+                vec!["kit".to_owned(), "create_from_block_inv".to_owned()],
+                vec![CommandArgument::new(
+                    "name".to_owned(),
+                    CommandArgumentValue::String("chest_kit".to_owned()),
+                )],
+                dim,
+                [0.0, 64.0, 0.0],
+            );
+            assert!(dispatch_command(&mod_inst.state, &mut host, &src, &block_inv).is_none());
+
+            let put_inv = CommandInvocation::new(
+                vec!["kit".to_owned(), "put_in_block_inv".to_owned()],
+                vec![CommandArgument::new(
+                    "name".to_owned(),
+                    CommandArgumentValue::String("missing".to_owned()),
+                )],
+                dim,
+                [0.0, 64.0, 0.0],
+            );
+            assert!(dispatch_command(&mod_inst.state, &mut host, &src, &put_inv).is_none());
+        });
     }
 }

@@ -1,7 +1,9 @@
 {
+  "itemGroup.ars_technica": "Ars Technica",
   "block.ars_technica.source_motor": "Source Motor",
   "block.ars_technica.precise_relay": "Precise Relay",
   "block.ars_technica.transmutation_turret": "Transmutation Turret",
+  "item.ars_technica.transmutation_turret": "Transmutation Turret",
   "item.ars_technica.technomancer_helmet": "Technomancer Helmet",
   "item.ars_technica.technomancer_chestplate": "Technomancer Chestplate",
   "item.ars_technica.technomancer_leggings": "Technomancer Leggings",
@@ -16,6 +18,7 @@
   "item.ars_technica.machinaguard_boots": "Machinaguard Boots",
   "item.ars_technica.runic_spanner": "Arcane Wrench",
   "item.ars_technica.spy_monocle": "Spy Monocle",
+  "item.ars_technica.spy_monocle.tooltip": "Use %s to magnify view",
   "item.ars_technica.transmutation_focus": "Focus of Transmutation",
   "item.ars_technica.thread_pressure": "Thread of Pressure",
   "item.ars_technica.mark_of_technomancy": "Mark of Technomancy",

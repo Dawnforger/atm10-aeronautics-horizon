@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/bronze"
-  },
+  "ingredient": "#c:dusts/bronze",
   "result": {
     "id": "alltheores:bronze_ingot",
     "count": 1

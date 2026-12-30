@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "mcwstairs_platform",
+  "pattern": [
+    " ZZ",
+    " WW",
+    "   "
+  ],
+  "key": {
+    "W": "minecraft:oak_log",
+    "Z": "minecraft:oak_slab"
+  },
+  "result": {
+    "count": 12,
+    "id": "mcwstairs:oak_platform"
+  }
+}

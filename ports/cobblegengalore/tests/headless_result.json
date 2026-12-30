@@ -1,6 +1,6 @@
 {
   "mod_id": "cobblegengalore",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e82ee1800cc7/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f6b82c852ee4/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,65 +23,215 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Netherite Block Generator] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "3:assert_message",
+      "step": "3:assert_inventory",
       "ok": true,
-      "detail": "needle='7 tiers' matched=True seen=['Gave 1 [Stone Block Generator] to Player93151', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Stone Block Generator] to Player93151']"
+      "detail": "cobblegengalore:block_gen_netherite count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"cobble"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Cobblegen tickRate set to 5 ticks\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='5 ticks' matched=True seen=['Gave 1 [Stone Block Generator] to Player93151', 'Cobblegen tickRate set to 5 ticks', 'Cobblegen tickRate set to 5 ticks', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Stone Block Generator] to Player93151']"
+      "detail": "needle='7 tiers' matched=True seen=['Gave 1 [Stone Block Generator] to Player93151', 'Gave 1 [Netherite Block Generator] to Player93151', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Netherite Block Generator] to Player93151', 'Gave 1 [Stone Block Generator] to Player93151']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 105, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Cobblegen recipes (14): cobblestone(2x), stone(1x,consume), obsidian(1x,consume), andesite(2x), diorite(2x), granite(2x), tuff(2x), calcite(1x), end_stone(1x), basalt(1x), cobbled_deepslate(1x), blackstone(1x), netherrack(2x), mud(1x)\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_block",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"cobblegengalore:block_gen_stone\",\"loaded\":true,\"pos\":[2,105,0],\"state\":\"cobblegengalore:block_gen_stone\"}"
+      "detail": "needle='stone(1x,consume)' matched=True seen=['Gave 1 [Stone Block Generator] to Player93151', 'Cobblegen recipes (14): cobblestone(2x), stone(1x,consume), obsidian(1x,consume), andesite(2x), diorite(2x), granite(2x), tuff(2x), calcite(1x), end_stone(1x), basalt(1x), cobbled_deepslate(1x), blackstone(1x), netherrack(2x), mud(1x)', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Netherite Block Generator] to Player93151', 'Gave 1 [Stone Block Generator] to Player93151']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 104, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Invalid tickRate (expected 0..=12000)\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 105, -1\"],\"ok\":true}"
+      "detail": "needle='Invalid tickRate' matched=True seen=['Invalid tickRate (expected 0..=12000)', 'Cobblegen recipes (14): cobblestone(2x), stone(1x,consume), obsidian(1x,consume), andesite(2x), diorite(2x), granite(2x), tuff(2x), calcite(1x), end_stone(1x), basalt(1x), cobbled_deepslate(1x), blackstone(1x), netherrack(2x), mud(1x)', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Netherite Block Generator] to Player93151', 'Gave 1 [Stone Block Generator] to Player93151']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 105, 1\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Cobblegen tickRate set to 5 ticks\"],\"ok\":true}"
     },
     {
-      "step": "11:wait",
+      "step": "11:assert_message",
       "ok": true,
-      "detail": "slept 2.0s"
+      "detail": "needle='5 ticks' matched=True seen=['Invalid tickRate (expected 0..=12000)', 'Cobblegen recipes (14): cobblestone(2x), stone(1x,consume), obsidian(1x,consume), andesite(2x), diorite(2x), granite(2x), tuff(2x), calcite(1x), end_stone(1x), basalt(1x), cobbled_deepslate(1x), blackstone(1x), netherrack(2x), mud(1x)', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Netherite Block Generator] to Player93151', 'Gave 1 [Stone Block Generator] to Player93151']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Generator at (2, 105, 0): cobblegengalore:block_gen_stone (1x) | recipe: cobblegengalore:blockgen/andesite | buffer: 16x minecraft:andesite\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 105, 0\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "13:assert_block",
       "ok": true,
-      "detail": "needle='andesite' matched=True seen=['Changed the block at 2, 104, 0', 'Changed the block at 2, 105, 0', 'Cobblegen tickRate set to 5 ticks', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Stone Block Generator] to Player93151']"
+      "detail": "{\"block\":\"cobblegengalore:block_gen_stone\",\"loaded\":true,\"pos\":[2,105,0],\"state\":\"cobblegengalore:block_gen_stone\"}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 104, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 105, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 105, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "17:wait",
+      "ok": true,
+      "detail": "slept 1.5s"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Generator at (2, 105, 0): cobblegengalore:block_gen_stone (1x) | recipe: cobblegengalore:blockgen/andesite | buffer: 12x minecraft:andesite\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='andesite' matched=True seen=['Invalid tickRate (expected 0..=12000)', 'Cobblegen recipes (14): cobblestone(2x), stone(1x,consume), obsidian(1x,consume), andesite(2x), diorite(2x), granite(2x), tuff(2x), calcite(1x), end_stone(1x), basalt(1x), cobbled_deepslate(1x), blackstone(1x), netherrack(2x), mud(1x)', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Netherite Block Generator] to Player93151', 'Gave 1 [Stone Block Generator] to Player93151']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 104, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:wait",
+      "ok": true,
+      "detail": "slept 1.5s"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Generator at (2, 105, 0): cobblegengalore:block_gen_stone (1x) | recipe: cobblegengalore:blockgen/granite | buffer: 12x minecraft:granite\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='granite' matched=True seen=['Invalid tickRate (expected 0..=12000)', 'Cobblegen recipes (14): cobblestone(2x), stone(1x,consume), obsidian(1x,consume), andesite(2x), diorite(2x), granite(2x), tuff(2x), calcite(1x), end_stone(1x), basalt(1x), cobbled_deepslate(1x), blackstone(1x), netherrack(2x), mud(1x)', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Netherite Block Generator] to Player93151', 'Gave 1 [Stone Block Generator] to Player93151']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 105, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 19, 105, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 17, 105, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:wait",
+      "ok": true,
+      "detail": "slept 1.5s"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Generator at (18, 105, 0): cobblegengalore:block_gen_diamond (32x) | recipe: cobblegengalore:blockgen/cobblestone | buffer: 64x minecraft:cobblestone\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='32x' matched=True seen=['Invalid tickRate (expected 0..=12000)', 'Cobblegen recipes (14): cobblestone(2x), stone(1x,consume), obsidian(1x,consume), andesite(2x), diorite(2x), granite(2x), tuff(2x), calcite(1x), end_stone(1x), basalt(1x), cobbled_deepslate(1x), blackstone(1x), netherrack(2x), mud(1x)', 'Cobblegen Galore (Horizon clean-room port): 7 tiers, 14/23 recipes active, tickRate=20', 'Gave 1 [Netherite Block Generator] to Player93151', 'Gave 1 [Stone Block Generator] to Player93151']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 34, 105, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 34, 104, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 34, 105, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 34, 105, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "34:wait",
+      "ok": true,
+      "detail": "slept 1.5s"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:air\",\"loaded\":true,\"pos\":[34,105,-1],\"state\":\"minecraft:air\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 105, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 105, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 105, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 105, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 105, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 105, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 105, 12\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"cobblegengalore:block_gen_netherite\",\"loaded\":true,\"pos\":[6,105,12],\"state\":\"cobblegengalore:block_gen_netherite\"}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/61671c15071a1a59\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4734 images in 4543 places (191 repeats share one)\nHorizon: block sprites: 1344 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.38s\nload pack tables: 2.48s\nload items: 2.64s\nHorizon: resources loaded in 2.7s; 37847 block states, 1693 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-cobblegengalore-302924-94790.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 141.063053ms\nHorizon: network recipes key: mods=3d1c73 features=2bbfa0 packs=458fff resources=dbf0d8 defaults=4c9e20 recipes=067111\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 194.480566ms\nHorizon: network recipes key: mods=4735d1 features=6228a0 packs=f77b0f resources=4e1ed7 defaults=e7d374 recipes=4a3bed\nHorizon: the network recipes are built (30 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 8.78
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9b79c7136a4d23f2\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4734 images in 4543 places (191 repeats share one)\nHorizon: block sprites: 1344 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.42s\nload pack tables: 0.50s\nload items: 0.63s\nHorizon: resources loaded in 0.7s; 37847 block states, 1695 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-cobblegengalore-114634-44270.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 107.437694ms\nHorizon: live features ready in 144.916348ms\nHorizon: network recipes key: mods=ec8aae features=c3976e packs=b6057d resources=a65bf2 defaults=7a643c recipes=345a1b\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=af6ddf features=469076 packs=9064f1 resources=8f8ea6 defaults=476334 recipes=ef74bc\nHorizon: the network recipes are built (32 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 11.56
 }

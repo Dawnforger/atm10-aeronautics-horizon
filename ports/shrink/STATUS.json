@@ -3,15 +3,15 @@
   "pkg_id": "shrink",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 92,
-  "tests_summary": "11/11 logic tests, 7/7 FakeHost SDK tests, content build OK (1 recipe, 8 assets), .hmod pack & check OK (38417 bytes, libshrink.so)",
+  "status": "approved",
+  "parity_pct": 94,
+  "tests_summary": "13/13 logic tests, 10/10 FakeHost SDK tests, content build OK (1 recipe, 8 assets, NOTICE bundled, blocks.json atlas), .hmod pack & check OK (40998 bytes, portable, libshrink.so), headless 26/26 passed",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/shrink.hmod",
   "gaps": [
     "PolyLib shrink.json5 config file not loaded from disk (defaults match upstream: capacity=100000, cost=100, maxSize=10.0, minSize=-1.0)",
     "PolyEnergyItem FE charging capability not exposed to external chargers yet; energy is stored in shrink:energy component and rechargeable via OP /shrink charge (creative mode ignores cost, matching upstream)",
-    "Horizon 0342a42 requires menu slots in 1..=256, so the blockless shrinking_device menu declares 1 locked placeholder slot (may_place=false) and renders custom buttons (^, v, +1, -1, 0.0) + energy bar instead of PolyLib's ModularGui",
-    "Legacy 1.20.x NBT-to-component migration (verifyComponentsAfterLoad) omitted for clean 26.4.1 worlds"
+    "Horizon 0342a42 requires menu slots in 1..=256, so the blockless shrinking_device menu declares 1 locked placeholder slot (may_place=false, max_stack=0) and renders custom buttons (^, v, +1, -1, 0.0) + energy bar instead of PolyLib's ModularGui",
+    "Legacy 1.20.x NBT-to-component migration (shrink:entity -> minecraft:entity_data in verifyComponentsAfterLoad) omitted for clean 26.4.1 worlds"
   ]
 }

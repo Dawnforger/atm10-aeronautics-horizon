@@ -1,0 +1,15 @@
+{
+  "port_id": "ars_polymorphia",
+  "verdict": "APPROVED",
+  "parity_pct": 88,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Java Mixin access to Ars Nouveau's CraftingLecternTile / CraftingTerminalMenu / StorageLecternTile or Polymorph's Java PolymorphWidgets API; depends on parent mods adopting Horizon menu ids (ars_nouveau:crafting_terminal, storage_lectern, crafting_lectern, storage_terminal) and firing crafting_recipe_choice.",
+    "SyncPayload syncs recipe ids only (not serialized result ItemStacks); output button item icons render from the client-side crafting_recipe_choice event.results cache and fall back to numbered labels when no cached stack is available.",
+    "Source jar does not bundle a LICENSE file; GNU LGPL 3.0 (declared in META-INF/neoforge.mods.toml) is preserved in the NOTICE bundled inside the .hmod."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 0 declared blocks, 0 declared items, 0 data files). Verified dist/ars_polymorphia.hmod (32,259 B, 15 entries, SHA-256 afebc614f0eb0aa17480561a967fc642e098c74450870b8d6ff69ea965e5eaf5, texture_audit 100% ok=True, STATIC_OK #336). Live wave_verify.py passed 17/17 steps in 4.76s with 0 log_errors (status/list/cycle/select/reset/clear). Visual check n/a (0 declared blocks)."
+}

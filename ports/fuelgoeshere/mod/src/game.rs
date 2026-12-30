@@ -46,7 +46,8 @@ pub fn forced_fuel_members(host: &dyn Host) -> (bool, Vec<String>) {
         && let Some(tag_key) = host.tags().key(&tag_id)
         && let Some(items) = host.tags().items(tag_key)
     {
-        let names = items.into_iter().map(|key| key.id(host)).collect();
+        let mut names: Vec<String> = items.into_iter().map(|key| key.id(host)).collect();
+        names.sort();
         return (true, names);
     }
     (
@@ -199,7 +200,9 @@ pub fn handle_server_container_click(
     host: &mut dyn ServerHost,
     event: &mut ContainerClickEvent<'_>,
 ) -> Flow {
-    if !rules::should_intercept_server_click(event.window, event.mode, event.button, event.slot) {
+    if event.cancelled
+        || !rules::should_intercept_server_click(event.window, event.mode, event.button, event.slot)
+    {
         return Flow::Continue;
     }
     let Some(player) = host.player(event.player) else {
@@ -259,9 +262,12 @@ pub fn handle_server_container_click(
         if inserted == 0 {
             return Err(());
         }
-        let remainder = if inserted < src_count {
+        let Some(new_count) = src_count.checked_sub(inserted) else {
+            return Err(());
+        };
+        let remainder = if new_count > 0 {
             let mut left = src_stack.clone();
-            if left.set_count(src_count - inserted).is_err() {
+            if left.set_count(new_count).is_err() {
                 return Err(());
             }
             Some(left)

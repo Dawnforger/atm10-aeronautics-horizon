@@ -9,11 +9,6 @@ pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Send a plain chat message to a player.
-pub fn tell(host: &mut dyn ServerHost, player: PlayerRef, text: impl Into<String>) {
-    let _ = player.tell(host, Text::literal(text.into()));
-}
-
 /// Give `count` of `item_id` to `player`. Returns true if the stack was accepted.
 pub fn give_item(host: &mut dyn ServerHost, player: PlayerRef, item_id: &str, count: u32) -> bool {
     let Some(ident) = Identifier::parse_namespaced(item_id) else {

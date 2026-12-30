@@ -1,0 +1,18 @@
+{
+  "port_id": "aeronautics_bundled",
+  "verdict": "APPROVED",
+  "parity_pct": 48,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Sable sub-level / rigid-body physics entity engine in Horizon 0342a42; simulated via pure-Rust VirtualContraption + FlightState (no moving world block grids or player riding)",
+    "No Create kinetic SU/RPM shaft network dependency in Horizon; propellers, swivel bearings, boreheads, gearshifts, and transmissions use local interactive RPM/state instead of live Create shaft links",
+    "ARR upstream assets excluded (outer jar wraps nested META-INF/jarjar/*.jar): 158 procedural 16x16 PNGs, cube models, 26.4.1 item definitions, and clean-room en_us lang replace upstream OBJ meshes, animated models, and sounds (e.g. cloud_skipper disc audio, plunger fwoomp)",
+    "85 of 124 upstream recipes skipped (require absent create:* items, c:plates/* tags, or Create processing types: deploying, mechanical_crafting, mixing, splashing, crushing, filling, sequenced_assembly)",
+    "27 of 40 advancements use custom NeoForge/mod triggers mapped to minecraft:impossible (13 vanilla-triggered advancements active in MC 26.4.1 schema)",
+    "No custom launched plunger entity, physical rope/zipline entities, Forge Energy pipe transfer on docking connectors, fluid flow/bucket mechanics for levitite_blend, airship_ready/end_sea worldgen presets, or custom creative tab JSON"
+  ],
+  "notes": "Verified clean via wave_verify.py (51/51 steps ok, 0 log_errors, 9.49s, sprites=1448), texture_audit.py (100%, ok=True, 141/141 blocks, 156/156 items, furn=0, fb=0, ldr=0, mtex=0, arr=0), deep nested-jar ARR check (0 leaks across 1370 outer+nested asset hashes), NOTICE bundled (split license: assets ARR, code/data MIT), and visual_block_check.py aeronautics_bundled_blocks.png (12/12 crisp procedural blocks, 0 missing/X-ray/warnings). dist/aeronautics_bundled.hmod (386,492 B, sha256=b9752c15a1daf6cb7710ab240468f4f4fabca2c887499777ead114c8662acbca). Parity 48% reflects missing Sable sub-level physics, Create SU/RPM networks, procedural assets replacing ARR OBJ/audio, 85 skipped Create recipes, 27 impossible adv triggers, and unported entities/FE pipes/fluid flow/worldgen."
+}

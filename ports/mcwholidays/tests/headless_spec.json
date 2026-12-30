@@ -22,25 +22,164 @@
     },
     {
       "action": "command",
+      "cmd": "mcwholidays lookup mcwholidays:blue_string_lights"
+    },
+    {
+      "action": "assert_message",
+      "contains": "string_lights(twinkle)"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays lookup mcwholidays:garland"
+    },
+    {
+      "action": "assert_message",
+      "contains": "garland(auto-shape)"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays lookup mcwholidays:candy_cane"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nutrition=2"
+    },
+    {
+      "action": "command",
       "cmd": "give @p mcwholidays:candy_cane 4"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 mcwholidays:ghost[facing=east]"
+      "cmd": "setblock 0 100 0 mcwholidays:ghost[facing=east]"
     },
     {
       "action": "command",
-      "cmd": "mcwholidays toggle 0 64 0"
+      "cmd": "mcwholidays toggle 0 100 0"
     },
     {
       "action": "assert_message",
       "contains": "mcwholidays:happy_ghost"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays toggle 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwholidays:haunting_ghost"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays toggle 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "toggled mcwholidays:haunting_ghost -> mcwholidays:ghost"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 mcwholidays:bat_sleeping[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays toggle 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwholidays:bat_awake"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mcwholidays:red_stocking[facing=west]"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays toggle 2 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwholidays:couple_red_stockings"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 mcwholidays:blue_string_lights[facing=north,twinkle=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays toggle 3 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "twinkle=true"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mcwholidays:orn_red_garland[facing=north,shape=straight]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 mcwholidays:white_orn_blue_wavy_garland[facing=east,shape=inner_left]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mcwholidays:blue_candy_cane_slim[facing=north,part=top]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 mcwholidays:lit_friendly_pumpkin[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 99 0 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mcwholidays:unmeltable_snow[layers=3]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 mcwholidays:pyramid_cobweb[face=wall,facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mcwholidays:snowy_oak_leaves_carpet[face=floor,facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 mcwholidays:big_red_present[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "orn_red_garland"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "unmeltable_snow"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 11 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "big_red_present"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mcwholidays",
     "panicked at.*mcwholidays",
     "Part is attached twice",
-    "unknown sound block"
+    "unknown sound block",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for mcwholidays:"
   ]
 }

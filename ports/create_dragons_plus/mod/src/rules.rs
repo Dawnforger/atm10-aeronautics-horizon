@@ -66,6 +66,12 @@ pub const CAULDRON_CONTENT_BASE_HEIGHT: f64 = 4.0;
 pub const FRAGILE_TANK_CAPACITY_MB: u32 = 1000;
 /// Unit volume that amplifies break effects (`CDPSEFluidConfig.fragileFluidTankEffectAmplifiedUnit`).
 pub const FRAGILE_TANK_AMPLIFIED_UNIT_MB: u32 = 250;
+/// `CDPSEFluidConfig.fragileFluidTankExplosiveFluidMinPower`.
+pub const FRAGILE_TANK_EXPLOSION_MIN_POWER: f32 = 1.0;
+/// `CDPSEFluidConfig.fragileFluidTankExplosiveFluidMaxPower`.
+pub const FRAGILE_TANK_EXPLOSION_MAX_POWER: f32 = 4.0;
+/// `CDPSEFluidConfig.fragileFluidTankExplosiveFluidCausesFire`.
+pub const FRAGILE_TANK_EXPLOSION_CAUSES_FIRE: bool = true;
 /// Levitite Fragile Fluid Tank lift strength (`floating_materials/fragile_fluid_tank.json`).
 pub const LEVITITE_TANK_LIFT_STRENGTH: f32 = 5.0;
 
@@ -240,6 +246,11 @@ pub fn concrete_for_dye_fluid(fluid_id: &str) -> Option<&'static str> {
         .iter()
         .find(|d| d.fluid_id == fluid_id || d.flowing_fluid_id == fluid_id)
         .map(|d| d.concrete_block_id)
+}
+
+/// Convert a 24-bit RGB hex dye color to the opaque signed ARGB integer used by MC 26.4.1 item tints.
+pub const fn dye_bucket_tint_argb(rgb_hex: u32) -> i32 {
+    (0xFF00_0000 | (rgb_hex & 0x00FF_FFFF)) as i32
 }
 
 /// Check if an item or block ID belongs to a dyeable vanilla family, returning its suffix.
@@ -464,6 +475,29 @@ pub fn hatch_target_pos(pos: [i32; 3], facing: HorizontalFacing) -> [i32; 3] {
     [pos[0] + d[0], pos[1] + d[1], pos[2] + d[2]]
 }
 
+/// Compute the placement facing for a Fluid Hatch from the clicked face name.
+///
+/// Mirrors `FluidHatchBlock.getStateForPlacement`: vertical faces (`up`/`down`) refuse placement,
+/// while horizontal faces orient the hatch opposite the clicked face (facing out from the tank).
+pub fn hatch_placement_facing(clicked_face: &str) -> Option<HorizontalFacing> {
+    match clicked_face {
+        "north" => Some(HorizontalFacing::South),
+        "south" => Some(HorizontalFacing::North),
+        "west" => Some(HorizontalFacing::East),
+        "east" => Some(HorizontalFacing::West),
+        _ => None,
+    }
+}
+
+/// Comparator analog output signal (0..=15) for a Fragile Fluid Tank matching Create's `ComparatorUtil.levelOfSmartFluidTank`.
+pub fn comparator_signal_for_tank(amount_mb: u32, capacity_mb: u32) -> i32 {
+    if amount_mb == 0 || capacity_mb == 0 {
+        return 0;
+    }
+    let ratio = (amount_mb as f64 / capacity_mb as f64).clamp(0.0, 1.0);
+    (1 + (ratio * 14.0).floor() as i32).clamp(1, 15)
+}
+
 // ---------------------------------------------------------------------------
 // Fragile Fluid Tank state & break effect engine
 // ---------------------------------------------------------------------------
@@ -582,8 +616,10 @@ pub fn classify_fragile_break_effect(fluid_id: &str, amount_mb: u32) -> FragileB
         };
     }
     if is_explosive_fluid(fluid_id) {
-        let units = (amount_mb as f32 / FRAGILE_TANK_AMPLIFIED_UNIT_MB as f32).max(1.0);
-        return FragileBreakEffect::Explosion { power: units };
+        let fullness = (amount_mb as f32 / FRAGILE_TANK_CAPACITY_MB as f32).clamp(0.0, 1.0);
+        let power = FRAGILE_TANK_EXPLOSION_MIN_POWER
+            + fullness * (FRAGILE_TANK_EXPLOSION_MAX_POWER - FRAGILE_TANK_EXPLOSION_MIN_POWER);
+        return FragileBreakEffect::Explosion { power };
     }
     FragileBreakEffect::None
 }

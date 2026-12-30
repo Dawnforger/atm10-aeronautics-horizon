@@ -327,12 +327,86 @@ mod tests {
         assert_eq!(scale_pattern_amount(10, 3, false), None);
         assert_eq!(scale_pattern_amount(10, 0, true), None);
 
+        assert_eq!(CUTTER_RECIPES.len(), 7);
+        assert_eq!(find_cutter_recipe("ae2:quartz_block").unwrap().count, 4);
         assert_eq!(find_cutter_recipe("extendedae:entro_block").unwrap().count, 4);
         assert_eq!(find_cutter_recipe("extendedae:fishbig").unwrap().output, "minecraft:pufferfish");
+        assert_eq!(find_cutter_recipe("extendedae:mddyue").unwrap().output, "minecraft:egg");
         assert!(find_cutter_recipe("minecraft:dirt").is_none());
 
         assert!(is_packable_device("extendedae:crystal_assembler"));
         assert!(is_packable_device("extendedae:wireless_hub"));
         assert!(!is_packable_device("minecraft:stone"));
+    }
+
+    #[test]
+    fn entro_budding_cave_and_void_air_and_matrix_errors() {
+        assert_eq!(
+            next_entro_cluster_stage("minecraft:cave_air"),
+            Some("extendedae:entro_cluster_small")
+        );
+        assert_eq!(
+            next_entro_cluster_stage("minecraft:void_air"),
+            Some("extendedae:entro_cluster_small")
+        );
+        // Unloaded block inside matrix fails cleanly
+        assert!(validate_matrix([0, 0, 0], [2, 2, 2], 6, |_| None).is_err());
+        // Wrong face block fails cleanly
+        let bad_face = validate_matrix([0, 0, 0], [2, 2, 2], 6, |p| {
+            Some(match matrix_cell_role(p, [0, 0, 0], [2, 2, 2]) {
+                MatrixCellRole::Edge => "extendedae:assembler_matrix_frame".into(),
+                MatrixCellRole::Face => "minecraft:glass".into(),
+                MatrixCellRole::Interior => "extendedae:assembler_matrix_speed".into(),
+            })
+        });
+        assert!(bad_face.is_err());
+        // Wrong interior block fails cleanly
+        let bad_core = validate_matrix([0, 0, 0], [2, 2, 2], 6, |p| {
+            Some(match matrix_cell_role(p, [0, 0, 0], [2, 2, 2]) {
+                MatrixCellRole::Edge => "extendedae:assembler_matrix_frame".into(),
+                MatrixCellRole::Face => "extendedae:assembler_matrix_wall".into(),
+                MatrixCellRole::Interior => "minecraft:air".into(),
+            })
+        });
+        assert!(bad_core.is_err());
+    }
+
+    #[test]
+    fn crystal_fixer_all_recipes_and_idle_on_zero_fuel() {
+        for r in FIXER_RECIPES {
+            assert_eq!(find_fixer_recipe(r.input), Some(r));
+            let mut st = CrystalFixerState {
+                progress: 0,
+                energy: CRYSTAL_FIXER_POWER_MAX,
+                fuel_count: 0,
+            };
+            assert_eq!(st.tick(r.input, 50, 0), FixerTickResult::Idle);
+        }
+        // Unknown target resets partial progress
+        let mut st = CrystalFixerState {
+            progress: 42,
+            energy: 100,
+            fuel_count: 3,
+        };
+        assert_eq!(st.tick("minecraft:stone", 10, 0), FixerTickResult::Idle);
+        assert_eq!(st.progress, 0);
+        assert_eq!(st.fuel_count, 3);
+    }
+
+    #[test]
+    fn wireless_greater_cards_and_hub_power() {
+        let base = wireless_link_power(100.0, 0, 0, 1.0);
+        let greater = wireless_link_power(100.0, 0, 2, 1.0); // 40% discount
+        assert!((greater - base * 0.6).abs() < 1e-6);
+
+        let mut hub = WirelessHubState {
+            energy_cards: 2,
+            greater_energy_cards: 1, // 40% discount
+            ..Default::default()
+        };
+        hub.allocate_port("minecraft:overworld".into(), [100, 0, 0]).unwrap();
+        hub.allocate_port("minecraft:overworld".into(), [0, 0, 100]).unwrap();
+        assert!((hub.total_power_usage([0, 0, 0], 1.0) - base * 0.6 * 2.0).abs() < 1e-5);
+        assert!(hub.kill_port(99).is_none());
     }
 }

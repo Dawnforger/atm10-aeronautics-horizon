@@ -76,9 +76,13 @@ def convert_recipe_26(recipe: dict) -> dict:
 def loot_26(node: object) -> object:
     """Convert 1.21.1 loot table JSON to Horizon 26.4.1 format (matching occultism-port).
 
-    Also rewrites `minecraft:copy_components` include from the NeoForge custom component
-    `solargeneration:energy` to `minecraft:custom_data`, matching our Horizon
-    `block_entity_collect_components` hook.
+    Fixes MC 1.21.1 -> 26.4.1 schema differences:
+    - Integer `rolls` (`1.0` -> `1`) matching vanilla 26.4.1 loot tables.
+    - Replaces removed `minecraft:copy_name` modifier by including `minecraft:custom_name`
+      in `minecraft:copy_components`.
+    - Rewrites `solargeneration:energy` -> `minecraft:custom_data`, matching our Horizon
+      `block_entity_collect_components` hook.
+    - Emits single-element `modifier` lists as an object matching vanilla 26.4.1.
     """
     if isinstance(node, list):
         return [loot_26(n) for n in node]
@@ -95,10 +99,17 @@ def loot_26(node: object) -> object:
                 if len(conditions) == 1
                 else {"type": "minecraft:all_of", "terms": conditions}
             )
+        elif key == "rolls" and isinstance(value, float) and value.is_integer():
+            out[key] = int(value)
         elif key == "functions":
             funcs = []
+            copy_components_idx: int | None = None
+            wants_custom_name = False
             for f in value:
                 converted = loot_26({("type" if k == "function" else k): v for k, v in f.items()})
+                if isinstance(converted, dict) and converted.get("type") == "minecraft:copy_name":
+                    wants_custom_name = True
+                    continue
                 if (
                     isinstance(converted, dict)
                     and converted.get("type") == "minecraft:copy_components"
@@ -108,8 +119,26 @@ def loot_26(node: object) -> object:
                         "minecraft:custom_data" if c == "solargeneration:energy" else c
                         for c in converted["include"]
                     ]
+                    copy_components_idx = len(funcs)
                 funcs.append(converted)
-            out["modifier"] = funcs
+            if wants_custom_name:
+                if copy_components_idx is not None:
+                    inc = funcs[copy_components_idx]["include"]
+                    if "minecraft:custom_name" not in inc:
+                        inc.insert(0, "minecraft:custom_name")
+                else:
+                    funcs.insert(
+                        0,
+                        {
+                            "type": "minecraft:copy_components",
+                            "source": "block_entity",
+                            "include": ["minecraft:custom_name"],
+                        },
+                    )
+            if len(funcs) == 1:
+                out["modifier"] = funcs[0]
+            elif funcs:
+                out["modifier"] = funcs
         elif key == "bonus_rolls" and not value:
             continue
         else:
@@ -137,9 +166,27 @@ def loot_condition_26(condition: dict) -> object:
 
 
 def convert_advancement_26(adv: dict) -> dict:
-    """Keep advancement structure clean for 26.4.1 (strip neoforge:conditions)."""
+    """Convert 1.21.1 advancement JSON to Horizon 26.4.1 schema."""
     out = dict(adv)
     out.pop("neoforge:conditions", None)
+    if isinstance(out.get("display"), dict):
+        display = dict(out["display"])
+        bg = display.get("background")
+        if isinstance(bg, str) and bg.startswith(f"{MOD_ID}:textures/") and bg.endswith(".png"):
+            display["background"] = f"{MOD_ID}:" + bg[len(f"{MOD_ID}:textures/") : -len(".png")]
+        out["display"] = display
+    if isinstance(out.get("criteria"), dict):
+        criteria = {}
+        for cname, cdata in out["criteria"].items():
+            if isinstance(cdata, dict) and cdata.get("trigger") == "minecraft:recipe_unlocked":
+                cdata = dict(cdata)
+                cond = cdata.get("conditions")
+                if isinstance(cond, dict) and "recipe" in cond and "recipes" not in cond:
+                    cond = dict(cond)
+                    cond["recipes"] = cond.pop("recipe")
+                    cdata["conditions"] = cond
+            criteria[cname] = cdata
+        out["criteria"] = criteria
     return out
 
 
@@ -214,12 +261,8 @@ def main() -> None:
                 write_json(dst, raw)
                 counts["tags"] += 1
 
-            # 5. Extract non-recipe advancements (root + 7 panels + 7 helmets)
-            elif (
-                name.startswith(f"data/{MOD_ID}/advancement/")
-                and "/recipes/" not in name
-                and name.endswith(".json")
-            ):
+            # 5. Extract and convert all advancements (root + 7 panels + 7 helmets + 31 recipe unlocks)
+            elif name.startswith(f"data/{MOD_ID}/advancement/") and name.endswith(".json"):
                 raw = json.loads(z.read(name).decode("utf-8"))
                 dst = data_out / name[len("data/"):]
                 write_json(dst, convert_advancement_26(raw))
@@ -254,8 +297,11 @@ def main() -> None:
         )
         counts["equipment"] += 1
 
-    # 8. Copy upstream LICENSE/NOTICE files if present
+    # 8. Copy upstream LICENSE/NOTICE files if present (and bundle NOTICE inside mod/ for .hmod)
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    port_notice = PORT_DIR / "NOTICE"
+    if port_notice.exists():
+        shutil.copy2(port_notice, MOD_DIR / "NOTICE")
 
     print(f"[PERMISSIVE_EXTRACT] SolarGeneration content built: {counts}")
 

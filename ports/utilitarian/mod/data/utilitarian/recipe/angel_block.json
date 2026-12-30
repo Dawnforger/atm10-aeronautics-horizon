@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " F ",
-    "FOF",
-    " G "
+    "GOG",
+    " F "
   ],
   "key": {
     "F": "minecraft:feather",

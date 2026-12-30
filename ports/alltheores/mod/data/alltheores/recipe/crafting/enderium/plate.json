@@ -7,12 +7,8 @@
     "a  "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/enderium"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/enderium",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:enderium_plate",

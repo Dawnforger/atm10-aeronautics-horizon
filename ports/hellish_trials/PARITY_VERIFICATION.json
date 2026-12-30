@@ -1,0 +1,14 @@
+{
+  "port_id": "hellish_trials",
+  "verdict": "APPROVED",
+  "parity_pct": 97,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "3 upstream templates (nether_trial_corridor_2_trap, nether_trial_corridor_center_0, nether_trial_corridor_center_1) are unreferenced by any template pool in the upstream jar (44 pooled + 3 unreferenced = 47 total).",
+    "Worldgen data (including processor_list/nether_trial_main.json) loaded in 342ms with 0 warnings/errors, though live Nether jigsaw generation via /locate & /place structure was not tested under --test-terrain."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (1a8034fab1a8...529e) and dist/hellish_trials.hmod (34,629 B, 9 entries, 0 assets, 0 data; strict ARR_USE_JAR, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 19/19 local tests (9 logic + 7 mod unit + 3 FakeHost). wave_verify.py passed 42/42 steps (7.13s, 0 log errors): all 9 subcommands, loot_seen=9 loot_upgraded=9, both vaults (damage_resistant + red/aqua custom_name) auto-upgraded by Horizon and skipped idempotently, trial_spawner_0 live-migrated in place (equipment/drop_chances/enchantments/minecraft:max_health, spawners_upgraded=1 then 0 on re-scan), and 3/3 loot give dropped items (3/4/5). visual: n/a (0 declared blocks)."
+}

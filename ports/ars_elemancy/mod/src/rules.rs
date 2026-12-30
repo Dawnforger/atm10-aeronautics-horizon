@@ -159,6 +159,19 @@ impl ElemancySchool {
     pub fn has_earth(self) -> bool {
         self.has_element(BaseElement::Earth)
     }
+
+    /// Exact armor equip sound matching `AAMaterials.java`.
+    pub const fn equip_sound(self) -> &'static str {
+        match self {
+            ElemancySchool::Tempest => "minecraft:entity.lightning_bolt.thunder",
+            ElemancySchool::Mire => "minecraft:entity.slime.jump",
+            ElemancySchool::Silt => "minecraft:entity.breeze.shoot",
+            ElemancySchool::Lava => "minecraft:block.lava.ambient",
+            ElemancySchool::Vapor => "minecraft:block.brewing_stand.brew",
+            ElemancySchool::Cinder => "minecraft:entity.generic.burn",
+            ElemancySchool::Elemancer => "minecraft:block.amethyst_block.resonate",
+        }
+    }
 }
 
 /// Armor weight tier matching `LightArmorE`, `MediumArmorE`, `HeavyArmorE`.
@@ -216,7 +229,8 @@ impl ArmorTier {
         }
     }
 
-    /// `ArmorMaterial.knockbackResistance()` (Earth-containing sets double Medium/Heavy KB res).
+    /// `ArmorMaterial.knockbackResistance()` (Earth-containing sets double Medium/Heavy KB res,
+    /// except upstream `heavy_elemancer` which is explicitly `0.05`).
     pub const fn knockback_resistance(self, has_earth: bool) -> f64 {
         match (self, has_earth) {
             (ArmorTier::Light, _) => 0.0,
@@ -224,6 +238,15 @@ impl ArmorTier {
             (ArmorTier::Medium, false) => 0.025,
             (ArmorTier::Heavy, true) => 0.10,
             (ArmorTier::Heavy, false) => 0.05,
+        }
+    }
+
+    /// Exact per-school `ArmorMaterial.knockbackResistance()` matching `AAMaterials.java`.
+    pub fn knockback_resistance_for(self, school: ElemancySchool) -> f64 {
+        if self == ArmorTier::Heavy && school == ElemancySchool::Elemancer {
+            0.05
+        } else {
+            self.knockback_resistance(school.has_earth())
         }
     }
 
@@ -693,6 +716,16 @@ pub struct BangleModifiers {
 
 /// Compute bangle attribute modifiers for a school and local biome temperature.
 pub fn bangle_modifiers(school: ElemancySchool, biome_temperature: f32) -> BangleModifiers {
+    bangle_modifiers_with_env(school, biome_temperature, false)
+}
+
+/// Compute bangle attribute modifiers including the upstream Water wet-state speed bonus
+/// (`ElemancyBangle.getAttributeModifiers`: `+0.035` movement speed when `isInWaterOrRain`).
+pub fn bangle_modifiers_with_env(
+    school: ElemancySchool,
+    biome_temperature: f32,
+    in_water_or_rain: bool,
+) -> BangleModifiers {
     let mut m = BangleModifiers::default();
     for &sub in school.sub_schools() {
         match sub {
@@ -710,6 +743,9 @@ pub fn bangle_modifiers(school: ElemancySchool, biome_temperature: f32) -> Bangl
             }
             BaseElement::Water => {
                 m.swim_speed += 0.5;
+                if in_water_or_rain {
+                    m.movement_speed += 0.035;
+                }
             }
         }
     }
@@ -862,7 +898,7 @@ pub fn item_tooltip_lines(item: ElemancyItem, cfg: &Config) -> Vec<TooltipLine> 
         ItemKind::Focus => {
             let disc = (cfg.major_focus_discount * 100.0).round() as i32;
             lines.push(TooltipLine {
-                text: format!("Major Focus: -{disc}% mana cost, 2x school amplify"),
+                text: format!("Major Focus: -{disc}% mana cost, 2x school amplify (fireproof)"),
                 argb: 0xFFD9A6FF,
             });
             if item.school.has_earth() {
@@ -877,10 +913,13 @@ pub fn item_tooltip_lines(item: ElemancyItem, cfg: &Config) -> Vec<TooltipLine> 
             });
         }
         ItemKind::Bangle => {
-            let m = bangle_modifiers(item.school, 2.0);
+            let m = bangle_modifiers_with_env(item.school, 2.0, true);
             if m.movement_speed > 0.0 {
                 lines.push(TooltipLine {
-                    text: format!("+{:.3} Speed (Air / Fire in hot biomes)", m.movement_speed),
+                    text: format!(
+                        "+{:.3} Speed (Air / Fire in hot biomes / Water when wet)",
+                        m.movement_speed
+                    ),
                     argb: 0xFF55FF55,
                 });
             }
@@ -903,7 +942,7 @@ pub fn item_tooltip_lines(item: ElemancyItem, cfg: &Config) -> Vec<TooltipLine> 
                 });
             }
             lines.push(TooltipLine {
-                text: "Carry in offhand/mainhand (Curios slot unavailable)".into(),
+                text: "Fireproof; carry in offhand/mainhand (Curios slot unavailable)".into(),
                 argb: 0xFF888888,
             });
         }

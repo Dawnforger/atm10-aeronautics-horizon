@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "herbsandharvest:block/roast_pan"
+  "multipart": [
+    {
+      "apply": {
+        "model": "herbsandharvest:block/dinner/roast/roast_8"
+      }
     }
-  }
+  ]
 }

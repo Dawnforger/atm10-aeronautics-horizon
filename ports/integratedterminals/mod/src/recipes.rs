@@ -22,9 +22,16 @@ pub struct EnderUpgradeKind {
 
 impl EnderUpgradeKind {
     pub fn new(r: &mut dyn Registrar) -> Self {
+        Self::from_keys(
+            r.item_key(rules::ITEM_TERMINAL_STORAGE_PORTABLE),
+            r.item_key("minecraft:ender_eye"),
+        )
+    }
+
+    pub(crate) fn from_keys(portable_key: ItemKey, ender_eye_key: ItemKey) -> Self {
         Self {
-            portable_key: r.item_key(rules::ITEM_TERMINAL_STORAGE_PORTABLE),
-            ender_eye_key: r.item_key("minecraft:ender_eye"),
+            portable_key,
+            ender_eye_key,
         }
     }
 

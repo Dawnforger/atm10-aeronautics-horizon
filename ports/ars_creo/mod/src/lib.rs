@@ -5,15 +5,18 @@
 
 pub mod rules;
 mod game;
+mod optional_data;
 
-use game::{from_direction, lock, nbt_bool, nbt_float, read_facing_level, tell};
+use game::{from_direction, lock, nbt_bool, nbt_double, nbt_float, read_facing_level, tell};
 use mod_api::*;
 use rules::{
-    add_pos, compute_wheel_status, format_source_display, gold_block_offset, is_gold_block_id,
-    mb_to_potion_ceil, placement_facing, potion_to_mb, source_jar_fill_state, Facing, WheelConfig,
-    WheelStatus, STARBUNCLE_WHEEL_ID,
+    add_pos, compute_wheel_status, format_source_display, format_turret_display,
+    gold_block_offset, is_gold_block_id, mb_to_potion_ceil, placement_facing, potion_to_mb,
+    source_jar_fill_state, Facing, WheelConfig, WheelStatus, SOURCE_JAR_MAX,
+    SOURCE_JAR_MAX_FILL_STATE, STARBUNCLE_WHEEL_ID,
 };
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// NBT keys persisted on the Starbuncle Wheel block entity.
@@ -23,17 +26,21 @@ const NBT_SPEED: &str = "speed";
 const NBT_STRESS_CAPACITY: &str = "stress_capacity";
 
 /// Registered server commands for inspecting Ars Creo mechanics and conversions.
-const COMMANDS: [&str; 4] = [
+const COMMANDS: [&str; 6] = [
     "ars_creo info",
     "ars_creo wheel <pos:block_pos>",
     "ars_creo convert potion_to_mb <amount:integer>",
     "ars_creo convert mb_to_potion <mb:integer>",
+    "ars_creo source <amount:integer>",
+    "ars_creo display turret <spell:text>",
 ];
 
 /// Shared mod state across hooks and Parts.
 #[derive(Default)]
 pub struct State {
     config: WheelConfig,
+    /// True when both `ars_nouveau` and `create` are present (gates cross-mod recipe).
+    deps_loaded: AtomicBool,
     /// Last known kinetic status for loaded Starbuncle Wheels, keyed by `(dimension, pos)`.
     wheels: Mutex<HashMap<(String, [i32; 3]), WheelStatus>>,
 }
@@ -126,6 +133,22 @@ impl BlockPart for WheelPart {
     }
 }
 
+fn initial_wheel_nbt(cfg: &WheelConfig) -> Compound {
+    let mut nbt = Compound::new();
+    let initial = compute_wheel_status(Facing::North, false, cfg);
+    nbt.insert(NBT_FACING.into(), Tag::String(initial.facing.as_str().into()));
+    nbt.insert(NBT_GOLD_BONUS.into(), Tag::Byte(0));
+    nbt.insert(
+        NBT_SPEED.into(),
+        Tag::Float(initial.signed_rpm.to_bits()),
+    );
+    nbt.insert(
+        NBT_STRESS_CAPACITY.into(),
+        Tag::Double(initial.stress_capacity.to_bits()),
+    );
+    nbt
+}
+
 #[mod_api::horizon_part]
 impl BlockEntityPart for WheelPart {
     fn block_entity(
@@ -133,20 +156,8 @@ impl BlockEntityPart for WheelPart {
         _level: LevelSide,
         event: &mut BlockEntityEvent<'_>,
     ) -> Option<Compound> {
-        let mut nbt = Compound::new();
-        let initial = compute_wheel_status(Facing::North, false, &self.0.config);
-        nbt.insert(NBT_FACING.into(), Tag::String(initial.facing.as_str().into()));
-        nbt.insert(NBT_GOLD_BONUS.into(), Tag::Byte(0));
-        nbt.insert(
-            NBT_SPEED.into(),
-            Tag::Float(initial.signed_rpm.to_bits()),
-        );
-        nbt.insert(
-            NBT_STRESS_CAPACITY.into(),
-            Tag::Double(initial.stress_capacity.to_bits()),
-        );
         let _ = event.block;
-        Some(nbt)
+        Some(initial_wheel_nbt(&self.0.config))
     }
 
     fn block_entity_ticks(&self, _host: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) {
@@ -166,6 +177,7 @@ impl BlockEntityPart for WheelPart {
         let nbt = &event.entity.nbt;
         let prev_bonus = nbt_bool(nbt, NBT_GOLD_BONUS).unwrap_or(false);
         let prev_speed = nbt_float(nbt, NBT_SPEED);
+        let prev_capacity = nbt_double(nbt, NBT_STRESS_CAPACITY);
         let new_facing = status.facing.as_str();
         let prev_facing = match nbt.get(&NBT_FACING.into()) {
             Some(Tag::String(s)) => s.to_string_lossy(),
@@ -173,7 +185,8 @@ impl BlockEntityPart for WheelPart {
         };
         let changed = prev_bonus != status.has_gold_block
             || prev_facing != new_facing
-            || prev_speed != Some(status.signed_rpm);
+            || prev_speed != Some(status.signed_rpm)
+            || prev_capacity != Some(status.stress_capacity);
 
         if !changed {
             *event.reply = BlockEntityTickReply::Unchanged;
@@ -242,9 +255,25 @@ fn run_command(
                 return Some(Text::literal("ars_creo convert mb_to_potion: missing mB"));
             };
             let units = mb_to_potion_ceil(*mb);
-            let fill = source_jar_fill_state((*mb).clamp(0, 10_000));
-            let _ = format_source_display(2, false, fill);
             format!("{mb} mB = {units} potion units")
+        }
+        ["ars_creo", "source"] => {
+            let Some(CommandArgumentValue::Integer(amount)) = command.argument("amount") else {
+                return Some(Text::literal("ars_creo source: missing source amount"));
+            };
+            let clamped = (*amount).clamp(0, SOURCE_JAR_MAX);
+            let fill = source_jar_fill_state(clamped);
+            let label = format_source_display(2, false, clamped).join(" | ");
+            format!("{label} (fill={fill}/{SOURCE_JAR_MAX_FILL_STATE}, max={SOURCE_JAR_MAX})")
+        }
+        ["ars_creo", "display", "turret"] => {
+            let spell = match command.argument("spell") {
+                Some(CommandArgumentValue::String(s)) => Some(s.as_str().to_owned()),
+                Some(CommandArgumentValue::Id(s)) => Some(s.to_string()),
+                _ => None,
+            };
+            let lines = format_turret_display(2, false, spell.as_deref());
+            lines.join(" | ")
         }
         _ => return None,
     };
@@ -253,13 +282,26 @@ fn run_command(
 
 #[mod_api::horizon_mod]
 impl Hooks for ArsCreo {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
         let s = self.s.clone();
+        let deps_ok =
+            ctx.mods().get("ars_nouveau").is_some() && ctx.mods().get("create").is_some();
+        s.deps_loaded.store(deps_ok, Ordering::Relaxed);
         let wheel_be = r
             .block_entity_type("starbuncle_wheel")
             .blocks(&[STARBUNCLE_WHEEL_ID])
             .build();
         let _ = r.block_entity_part(&wheel_be, WheelPart(s));
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        // Gate the cross-mod recipe so standalone Horizon logs zero invalid ingredients.
+        if self.s.deps_loaded.load(Ordering::Relaxed) {
+            event.files.push((
+                optional_data::STARBUNCLE_WHEEL_RECIPE_KEY.to_owned(),
+                optional_data::STARBUNCLE_WHEEL_RECIPE.to_vec(),
+            ));
+        }
     }
 
     fn register_commands(
@@ -309,8 +351,55 @@ mod tests {
         testing::with_mods(entries.into(), || {
             let _host = FakeHost::new();
             assert!(rules::is_valid_id(STARBUNCLE_WHEEL_ID));
-            assert_eq!(COMMANDS.len(), 4);
+            assert_eq!(COMMANDS.len(), 6);
         });
+    }
+
+    #[test]
+    fn all_commands_use_typed_placeholders() {
+        for usage in COMMANDS {
+            let mut rest = usage;
+            while let Some(start) = rest.find('<') {
+                let after = &rest[start + 1..];
+                let end = after.find('>').expect("unclosed placeholder");
+                let token = &after[..end];
+                assert!(
+                    token.contains(':'),
+                    "placeholder <{token}> in `{usage}` must be <name:kind>"
+                );
+                if token.ends_with(":text") {
+                    assert!(
+                        after[end + 1..].trim().is_empty(),
+                        "<x:text> must be last in `{usage}`"
+                    );
+                }
+                rest = &after[end + 1..];
+            }
+        }
+    }
+
+    #[test]
+    fn data_pack_files_gated_on_deps_presence() {
+        let mod_inst = ArsCreo::default();
+        let mut host = FakeHost::new();
+
+        // Standalone (missing ars_nouveau / create): emit 0 files.
+        mod_inst.s.deps_loaded.store(false, Ordering::Relaxed);
+        let mut files = Vec::new();
+        mod_inst.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert!(files.is_empty());
+
+        // With both dependencies loaded: emit authentic normalized shapeless recipe.
+        mod_inst.s.deps_loaded.store(true, Ordering::Relaxed);
+        mod_inst.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].0, "recipe/ars_creo:starbuncle_wheel");
+        let text = std::str::from_utf8(&files[0].1).expect("utf-8 recipe");
+        assert!(text.contains("\"minecraft:crafting_shapeless\""), "got: {text}");
+        assert!(text.contains("\"ars_nouveau:starbuncle_charm\""), "got: {text}");
+        assert!(text.contains("\"create:water_wheel\""), "got: {text}");
+        assert!(text.contains("\"ars_creo:starbuncle_wheel\""), "got: {text}");
+        assert!(!text.contains("\"item\":"), "expected flat string ingredients: {text}");
     }
 
     #[test]
@@ -338,6 +427,60 @@ mod tests {
         );
         let msg = run_command(&mod_inst.s, &mut host, &mb2p).expect("handled");
         assert!(format!("{msg:?}").contains("101 potion units"));
+
+        let src = make_cmd(
+            &["ars_creo", "source"],
+            vec![("amount", CommandArgumentValue::Integer(5500))],
+        );
+        let msg = run_command(&mod_inst.s, &mut host, &src).expect("handled");
+        let s = format!("{msg:?}");
+        assert!(s.contains("Source: 5500 (fill=6/11, max=10000)"), "got: {s}");
+
+        let src_clamp = make_cmd(
+            &["ars_creo", "source"],
+            vec![("amount", CommandArgumentValue::Integer(99_999))],
+        );
+        let msg = run_command(&mod_inst.s, &mut host, &src_clamp).expect("handled");
+        let s = format!("{msg:?}");
+        assert!(s.contains("Source: 10000 (fill=11/11, max=10000)"), "got: {s}");
+
+        let turret = make_cmd(
+            &["ars_creo", "display", "turret"],
+            vec![("spell", CommandArgumentValue::String("Break".to_owned()))],
+        );
+        let msg = run_command(&mod_inst.s, &mut host, &turret).expect("handled");
+        let s = format!("{msg:?}");
+        assert!(s.contains("Spell: Break"), "got: {s}");
+
+        let turret_empty = make_cmd(
+            &["ars_creo", "display", "turret"],
+            vec![("spell", CommandArgumentValue::String(String::new()))],
+        );
+        let msg = run_command(&mod_inst.s, &mut host, &turret_empty).expect("handled");
+        let s = format!("{msg:?}");
+        assert!(s.contains("No Spell set."), "got: {s}");
+    }
+
+    #[test]
+    fn wheel_command_handles_missing_pos() {
+        let mod_inst = ArsCreo::default();
+        let mut host = FakeHost::new();
+
+        let missing = make_cmd(&["ars_creo", "wheel"], vec![]);
+        let msg = run_command(&mod_inst.s, &mut host, &missing).expect("handled");
+        assert!(format!("{msg:?}").contains("missing block position"));
+    }
+
+    #[test]
+    fn block_entity_initial_nbt_keys_match_schema() {
+        let nbt = initial_wheel_nbt(&WheelConfig::default());
+        assert_eq!(nbt_bool(&nbt, NBT_GOLD_BONUS), Some(false));
+        assert_eq!(nbt_float(&nbt, NBT_SPEED), Some(-16.0));
+        assert_eq!(nbt_double(&nbt, NBT_STRESS_CAPACITY), Some(256.0));
+        match nbt.get(&NBT_FACING.into()) {
+            Some(Tag::String(s)) => assert_eq!(s.to_string_lossy(), "north"),
+            other => panic!("unexpected facing tag: {other:?}"),
+        }
     }
 
     #[test]

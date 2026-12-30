@@ -1026,13 +1026,12 @@ impl QuestFile {
         let mut rewards = Vec::new();
         if let Some(list) = val.get_list("rewards") {
             for entry in list {
-                let item = entry
-                    .get("item")
-                    .and_then(|v| v.as_str().or_else(|| v.get_str("id")))
-                    .unwrap_or("minecraft:air")
-                    .to_owned();
-                let count = entry.get_i64("count").unwrap_or(1).max(1) as u32;
-                let weight = entry.get_i64("weight").unwrap_or(1).max(1) as u32;
+                let (item, embedded_count) = parse_item_and_count(entry);
+                let count = entry.get_i64("count").map(|c| c.max(1) as u64).unwrap_or(embedded_count) as u32;
+                let weight = entry
+                    .get_f64("weight")
+                    .map(|w| w.round().max(1.0) as u32)
+                    .unwrap_or(1);
                 rewards.push(WeightedReward { item, count, weight });
             }
         }
@@ -1133,15 +1132,57 @@ impl QuestFile {
     }
 }
 
+/// Extract `(item_id, count)` supporting both flat (`item: "id", count: N`)
+/// and MC 1.21+/26.4.1 compound (`item: { id: "id", count: N }`) SNBT forms.
+fn parse_item_and_count(v: &SnbtValue) -> (String, u64) {
+    let Some(iv) = v.get("item") else {
+        return ("minecraft:air".to_owned(), 1);
+    };
+    if let Some(s) = iv.as_str() {
+        let count = v.get_i64("count").unwrap_or(1).max(1) as u64;
+        return (s.to_owned(), count);
+    }
+    let item = iv.get_str("id").unwrap_or("minecraft:air").to_owned();
+    let count = iv
+        .get_i64("count")
+        .or_else(|| v.get_i64("count"))
+        .unwrap_or(1)
+        .max(1) as u64;
+    (item, count)
+}
+
+/// Extract an `[x, y, z]` integer triple from an SNBT `IntArray` or `List`.
+fn parse_int_triple(v: Option<&SnbtValue>, default: [i32; 3]) -> [i32; 3] {
+    match v {
+        Some(SnbtValue::IntArray(arr)) if arr.len() >= 3 => [arr[0], arr[1], arr[2]],
+        Some(SnbtValue::List(list)) if list.len() >= 3 => [
+            list[0].as_i64().unwrap_or(i64::from(default[0])) as i32,
+            list[1].as_i64().unwrap_or(i64::from(default[1])) as i32,
+            list[2].as_i64().unwrap_or(i64::from(default[2])) as i32,
+        ],
+        Some(scalar) => match scalar.as_i64() {
+            Some(n) => [n as i32, default[1], default[2]],
+            None => default,
+        },
+        None => default,
+    }
+}
+
+/// Parse a reward table reference (hex code string or integer ID).
+fn parse_table_id(v: &SnbtValue) -> u64 {
+    v.get("table_id")
+        .and_then(|tv| {
+            tv.as_str()
+                .and_then(parse_code_string)
+                .or_else(|| tv.as_i64().map(|n| n as u64))
+        })
+        .unwrap_or(0)
+}
+
 fn parse_task_kind(v: &SnbtValue) -> TaskKind {
     match v.get_str("type").unwrap_or("checkmark") {
         "item" => {
-            let item = v
-                .get("item")
-                .and_then(|iv| iv.as_str().or_else(|| iv.get_str("id")))
-                .unwrap_or("minecraft:air")
-                .to_owned();
-            let count = v.get_i64("count").unwrap_or(1).max(1) as u64;
+            let (item, count) = parse_item_and_count(v);
             let consume_items = v.get_bool("consume_items").unwrap_or(false);
             TaskKind::Item { item, count, consume_items }
         }
@@ -1153,7 +1194,7 @@ fn parse_task_kind(v: &SnbtValue) -> TaskKind {
             dimension: v.get_str("dimension").unwrap_or("minecraft:overworld").to_owned(),
         },
         "stat" => TaskKind::Stat {
-            stat_type: "minecraft:custom".to_owned(),
+            stat_type: v.get_str("stat_type").unwrap_or("minecraft:custom").to_owned(),
             stat: v.get_str("stat").unwrap_or("minecraft:play_time").to_owned(),
             value: v.get_i64("value").unwrap_or(1).max(1) as u64,
         },
@@ -1161,15 +1202,19 @@ fn parse_task_kind(v: &SnbtValue) -> TaskKind {
             entity: v.get_str("entity").unwrap_or("minecraft:zombie").to_owned(),
             value: v.get_i64("value").unwrap_or(1).max(1) as u64,
         },
-        "location" => TaskKind::Location {
-            dimension: v.get_str("dimension").unwrap_or("minecraft:overworld").to_owned(),
-            x: v.get_i64("position").unwrap_or(0) as i32,
-            y: 64,
-            z: 0,
-            w: 8,
-            h: 8,
-            d: 8,
-        },
+        "location" => {
+            let pos = parse_int_triple(v.get("position"), [0, 64, 0]);
+            let size = parse_int_triple(v.get("size"), [8, 8, 8]);
+            TaskKind::Location {
+                dimension: v.get_str("dimension").unwrap_or("minecraft:overworld").to_owned(),
+                x: pos[0],
+                y: pos[1],
+                z: pos[2],
+                w: size[0].max(1),
+                h: size[1].max(1),
+                d: size[2].max(1),
+            }
+        }
         "advancement" => TaskKind::Advancement {
             advancement: v.get_str("advancement").unwrap_or("").to_owned(),
             criterion: v.get_str("criterion").map(str::to_owned),
@@ -1192,7 +1237,11 @@ fn parse_task_kind(v: &SnbtValue) -> TaskKind {
             amount: v.get_i64("amount").unwrap_or(1000).max(1) as u64,
         },
         "custom" => TaskKind::Custom {
-            id: v.get_str("id").unwrap_or("").to_owned(),
+            id: v
+                .get_str("custom_id")
+                .or_else(|| v.get_str("custom"))
+                .unwrap_or("")
+                .to_owned(),
             max_progress: v.get_i64("value").unwrap_or(1).max(1) as u64,
         },
         _ => TaskKind::Checkmark,
@@ -1202,13 +1251,8 @@ fn parse_task_kind(v: &SnbtValue) -> TaskKind {
 fn parse_reward_kind(v: &SnbtValue) -> RewardKind {
     match v.get_str("type").unwrap_or("item") {
         "item" => {
-            let item = v
-                .get("item")
-                .and_then(|iv| iv.as_str().or_else(|| iv.get_str("id")))
-                .unwrap_or("minecraft:air")
-                .to_owned();
-            let count = v.get_i64("count").unwrap_or(1).max(1) as u32;
-            RewardKind::Item { item, count }
+            let (item, count) = parse_item_and_count(v);
+            RewardKind::Item { item, count: count as u32 }
         }
         "xp" => RewardKind::Xp {
             amount: v.get_i64("xp").unwrap_or(100) as i32,
@@ -1217,16 +1261,16 @@ fn parse_reward_kind(v: &SnbtValue) -> RewardKind {
             levels: v.get_i64("xp_levels").unwrap_or(1) as i32,
         },
         "loot" => RewardKind::Loot {
-            table_id: v.get_str("table_id").and_then(parse_code_string).unwrap_or(0),
+            table_id: parse_table_id(v),
         },
         "random" => RewardKind::Random {
-            table_id: v.get_str("table_id").and_then(parse_code_string).unwrap_or(0),
+            table_id: parse_table_id(v),
         },
         "choice" => RewardKind::Choice {
-            table_id: v.get_str("table_id").and_then(parse_code_string).unwrap_or(0),
+            table_id: parse_table_id(v),
         },
         "all_table" => RewardKind::AllTable {
-            table_id: v.get_str("table_id").and_then(parse_code_string).unwrap_or(0),
+            table_id: parse_table_id(v),
         },
         "command" => RewardKind::Command {
             command: v.get_str("command").unwrap_or("").to_owned(),
@@ -1246,7 +1290,11 @@ fn parse_reward_kind(v: &SnbtValue) -> RewardKind {
             amount: v.get_i64("value").unwrap_or(1),
         },
         _ => RewardKind::Custom {
-            id: v.get_str("id").unwrap_or("").to_owned(),
+            id: v
+                .get_str("custom_id")
+                .or_else(|| v.get_str("custom"))
+                .unwrap_or("")
+                .to_owned(),
         },
     }
 }
@@ -1447,10 +1495,52 @@ impl TeamData {
         }
     }
 
+    fn update_chapter_completion(&mut self, file: &QuestFile, chapter_id: u64, now_secs: u64) {
+        let Some(ch) = file.chapters.get(&chapter_id) else {
+            return;
+        };
+        let req_quests: Vec<u64> = ch
+            .quests
+            .iter()
+            .copied()
+            .filter(|qid| file.quests.get(qid).is_some_and(|qq| !qq.optional))
+            .collect();
+        if !req_quests.is_empty() && req_quests.iter().all(|qid| self.completed.contains_key(qid)) {
+            self.completed.entry(ch.id).or_insert(now_secs);
+        } else {
+            self.completed.remove(&ch.id);
+        }
+    }
+
+    /// Evaluate all `TaskKind::GameStage` tasks matching `stage`.
+    pub fn check_game_stage(&mut self, file: &QuestFile, stage: &str, now_secs: u64) -> ProgressUpdate {
+        let mut combined = ProgressUpdate::default();
+        if stage.is_empty() {
+            return combined;
+        }
+        let tids: Vec<u64> = file
+            .tasks
+            .values()
+            .filter_map(|t| match &t.kind {
+                TaskKind::GameStage { stage: target } if target == stage => Some(t.id),
+                _ => None,
+            })
+            .collect();
+        for tid in tids {
+            let u = self.set_task_progress(file, tid, 1, now_secs);
+            combined.completed_tasks.extend(u.completed_tasks);
+            combined.completed_quests.extend(u.completed_quests);
+            combined.auto_claim_rewards.extend(u.auto_claim_rewards);
+        }
+        combined
+    }
+
     /// Force-complete an object (file, chapter group, chapter, quest, or task).
     /// Returns number of tasks completed.
     pub fn force_complete(&mut self, file: &QuestFile, object_id: u64, now_secs: u64) -> usize {
         let task_ids = file.collect_tasks(object_id);
+        let is_single_task = matches!(file.find_object(object_id), Some(QuestObjectRef::Task(_)));
+        let mut affected_chapters = BTreeSet::new();
         let mut count = 0;
         for tid in task_ids {
             if let Some(t) = file.tasks.get(&tid) {
@@ -1461,13 +1551,27 @@ impl TeamData {
                     self.completed.insert(tid, now_secs);
                     count += 1;
                 }
-                self.started.entry(t.quest_id).or_insert(now_secs);
-                self.completed.insert(t.quest_id, now_secs);
+                if is_single_task {
+                    let mut dummy = ProgressUpdate::default();
+                    self.try_complete_quest(file, t.quest_id, now_secs, &mut dummy);
+                } else {
+                    self.started.entry(t.quest_id).or_insert(now_secs);
+                    self.completed.insert(t.quest_id, now_secs);
+                }
+                if let Some(q) = file.quests.get(&t.quest_id) {
+                    affected_chapters.insert(q.chapter_id);
+                }
             }
         }
         for qid in file.collect_quests(object_id) {
             self.started.entry(qid).or_insert(now_secs);
             self.completed.insert(qid, now_secs);
+            if let Some(q) = file.quests.get(&qid) {
+                affected_chapters.insert(q.chapter_id);
+            }
+        }
+        for cid in affected_chapters {
+            self.update_chapter_completion(file, cid, now_secs);
         }
         count
     }
@@ -1485,7 +1589,13 @@ impl TeamData {
         }
         let task_ids = file.collect_tasks(object_id);
         let count = task_ids.len();
+        let mut affected_chapters = BTreeSet::new();
         for tid in task_ids {
+            if let Some(t) = file.tasks.get(&tid)
+                && let Some(q) = file.quests.get(&t.quest_id)
+            {
+                affected_chapters.insert(q.chapter_id);
+            }
             self.task_progress.remove(&tid);
             self.started.remove(&tid);
             self.completed.remove(&tid);
@@ -1494,6 +1604,7 @@ impl TeamData {
             self.started.remove(&qid);
             self.completed.remove(&qid);
             if let Some(q) = file.quests.get(&qid) {
+                affected_chapters.insert(q.chapter_id);
                 for rid in &q.rewards {
                     self.claimed_rewards.retain(|(r, _), _| r != rid);
                 }
@@ -1501,6 +1612,9 @@ impl TeamData {
         }
         if let Some(QuestObjectRef::Chapter(cid)) = file.find_object(object_id) {
             self.started.remove(&cid);
+            self.completed.remove(&cid);
+        }
+        for cid in affected_chapters {
             self.completed.remove(&cid);
         }
         count

@@ -1100,16 +1100,30 @@ impl Runtime {
 
         let mut console = BTreeMap::new();
         console.insert("log".to_string(), JsValue::NativeFn("console.log"));
+        console.insert("warn".to_string(), JsValue::NativeFn("console.warn"));
         console.insert("error".to_string(), JsValue::NativeFn("console.error"));
         globals.insert("console".to_string(), JsValue::Object(console));
 
         let mut json = BTreeMap::new();
         json.insert("stringify".to_string(), JsValue::NativeFn("JSON.stringify"));
+        json.insert("parse".to_string(), JsValue::NativeFn("JSON.parse"));
         globals.insert("JSON".to_string(), JsValue::Object(json));
 
         let mut object_ns = BTreeMap::new();
         object_ns.insert("keys".to_string(), JsValue::NativeFn("Object.keys"));
+        object_ns.insert("values".to_string(), JsValue::NativeFn("Object.values"));
+        object_ns.insert("entries".to_string(), JsValue::NativeFn("Object.entries"));
         globals.insert("Object".to_string(), JsValue::Object(object_ns));
+
+        let mut array_ns = BTreeMap::new();
+        array_ns.insert("isArray".to_string(), JsValue::NativeFn("Array.isArray"));
+        globals.insert("Array".to_string(), JsValue::Object(array_ns));
+
+        globals.insert("parseInt".to_string(), JsValue::NativeFn("parseInt"));
+        globals.insert("parseFloat".to_string(), JsValue::NativeFn("parseFloat"));
+        globals.insert("Number".to_string(), JsValue::NativeFn("Number"));
+        globals.insert("String".to_string(), JsValue::NativeFn("String"));
+        globals.insert("Boolean".to_string(), JsValue::NativeFn("Boolean"));
 
         let mut math = BTreeMap::new();
         for name in ["abs", "floor", "ceil", "round", "min", "max", "sqrt"] {
@@ -1135,9 +1149,13 @@ impl Runtime {
             ("arithmeticSubtraction", "id.sub"),
             ("arithmeticMultiplication", "id.mul"),
             ("arithmeticDivision", "id.div"),
+            ("arithmeticModulus", "id.mod"),
             ("relationalEquals", "id.eq"),
+            ("relationalNotEquals", "id.ne"),
             ("relationalLt", "id.lt"),
+            ("relationalLte", "id.lte"),
             ("relationalGt", "id.gt"),
+            ("relationalGte", "id.gte"),
             ("logicalAnd", "id.and"),
             ("logicalOr", "id.or"),
             ("logicalNot", "id.not"),
@@ -1508,6 +1526,81 @@ impl Runtime {
                     }
                     Ok(Some(acc))
                 }
+                "forEach" => {
+                    let Some(cb) = args.first().cloned() else {
+                        return Ok(Some(JsValue::Undefined));
+                    };
+                    for (idx, it) in items.into_iter().enumerate() {
+                        self.call_value(cb.clone(), vec![it, JsValue::Int(idx as i64)])?;
+                    }
+                    Ok(Some(JsValue::Undefined))
+                }
+                "some" => {
+                    let Some(cb) = args.first().cloned() else {
+                        return Ok(Some(JsValue::Bool(false)));
+                    };
+                    for (idx, it) in items.into_iter().enumerate() {
+                        if self.call_value(cb.clone(), vec![it, JsValue::Int(idx as i64)])?.is_truthy() {
+                            return Ok(Some(JsValue::Bool(true)));
+                        }
+                    }
+                    Ok(Some(JsValue::Bool(false)))
+                }
+                "every" => {
+                    let Some(cb) = args.first().cloned() else {
+                        return Ok(Some(JsValue::Bool(true)));
+                    };
+                    for (idx, it) in items.into_iter().enumerate() {
+                        if !self.call_value(cb.clone(), vec![it, JsValue::Int(idx as i64)])?.is_truthy() {
+                            return Ok(Some(JsValue::Bool(false)));
+                        }
+                    }
+                    Ok(Some(JsValue::Bool(true)))
+                }
+                "find" => {
+                    let Some(cb) = args.first().cloned() else {
+                        return Ok(Some(JsValue::Undefined));
+                    };
+                    for (idx, it) in items.into_iter().enumerate() {
+                        if self.call_value(cb.clone(), vec![it.clone(), JsValue::Int(idx as i64)])?.is_truthy() {
+                            return Ok(Some(it));
+                        }
+                    }
+                    Ok(Some(JsValue::Undefined))
+                }
+                "indexOf" => {
+                    let needle = args.first().cloned().unwrap_or(JsValue::Undefined);
+                    let pos = items.iter().position(|x| x == &needle).map(|i| i as i64).unwrap_or(-1);
+                    Ok(Some(JsValue::Int(pos)))
+                }
+                "slice" => {
+                    let len = items.len() as i64;
+                    let norm = |idx: i64| -> usize {
+                        if idx < 0 { (len + idx).max(0) as usize } else { idx.min(len) as usize }
+                    };
+                    let start = args.first().map(|v| norm(v.as_f64() as i64)).unwrap_or(0);
+                    let end = args.get(1).map(|v| norm(v.as_f64() as i64)).unwrap_or(items.len());
+                    if start >= end {
+                        Ok(Some(JsValue::Array(Vec::new())))
+                    } else {
+                        Ok(Some(JsValue::Array(items[start..end].to_vec())))
+                    }
+                }
+                "concat" => {
+                    let mut out = items;
+                    for a in args {
+                        match a {
+                            JsValue::Array(more) => out.extend(more.iter().cloned()),
+                            other => out.push(other.clone()),
+                        }
+                    }
+                    Ok(Some(JsValue::Array(out)))
+                }
+                "reverse" => {
+                    let mut out = items;
+                    out.reverse();
+                    Ok(Some(JsValue::Array(out)))
+                }
                 _ => Ok(None),
             },
             JsValue::Str(s) => match prop {
@@ -1525,6 +1618,49 @@ impl Runtime {
                 "endsWith" => {
                     let sub = args.first().map(|v| v.to_js_string()).unwrap_or_default();
                     Ok(Some(JsValue::Bool(s.ends_with(&sub))))
+                }
+                "split" => {
+                    let Some(sep) = args.first().map(|v| v.to_js_string()) else {
+                        return Ok(Some(JsValue::Array(vec![JsValue::Str(s)])));
+                    };
+                    if sep.is_empty() {
+                        Ok(Some(JsValue::Array(s.chars().map(|c| JsValue::Str(c.to_string())).collect())))
+                    } else {
+                        Ok(Some(JsValue::Array(s.split(&sep).map(|p| JsValue::Str(p.to_string())).collect())))
+                    }
+                }
+                "indexOf" => {
+                    let sub = args.first().map(|v| v.to_js_string()).unwrap_or_default();
+                    let pos = s.find(&sub).map(|b| s[..b].chars().count() as i64).unwrap_or(-1);
+                    Ok(Some(JsValue::Int(pos)))
+                }
+                "replace" => {
+                    let pat = args.first().map(|v| v.to_js_string()).unwrap_or_default();
+                    let rep = args.get(1).map(|v| v.to_js_string()).unwrap_or_default();
+                    Ok(Some(JsValue::Str(s.replacen(&pat, &rep, 1))))
+                }
+                "slice" | "substring" => {
+                    let chars: Vec<char> = s.chars().collect();
+                    let len = chars.len() as i64;
+                    let norm = |idx: i64| -> usize {
+                        if prop == "slice" && idx < 0 {
+                            (len + idx).max(0) as usize
+                        } else {
+                            idx.clamp(0, len) as usize
+                        }
+                    };
+                    let start = args.first().map(|v| norm(v.as_f64() as i64)).unwrap_or(0);
+                    let end = args.get(1).map(|v| norm(v.as_f64() as i64)).unwrap_or(chars.len());
+                    let (a, b) = if prop == "substring" && start > end {
+                        (end, start)
+                    } else {
+                        (start, end)
+                    };
+                    if a >= b {
+                        Ok(Some(JsValue::Str(String::new())))
+                    } else {
+                        Ok(Some(JsValue::Str(chars[a..b].iter().collect())))
+                    }
                 }
                 _ => Ok(None),
             },
@@ -1592,7 +1728,7 @@ impl Runtime {
                 self.stdout.push(line);
                 JsValue::Undefined
             }
-            "console.error" => {
+            "console.error" | "console.warn" => {
                 let line = args.iter().map(|v| v.to_js_string()).collect::<Vec<_>>().join(" ");
                 self.stderr.push(line);
                 JsValue::Undefined
@@ -1600,12 +1736,46 @@ impl Runtime {
             "JSON.stringify" => {
                 JsValue::Str(args.first().unwrap_or(&JsValue::Undefined).to_json_string())
             }
+            "JSON.parse" => {
+                let raw = args.first().map(|v| v.to_js_string()).unwrap_or_default();
+                parse_json_value(&raw).unwrap_or(JsValue::Undefined)
+            }
             "Object.keys" => match args.first() {
                 Some(JsValue::Object(map)) => {
                     JsValue::Array(map.keys().map(|k| JsValue::Str(k.clone())).collect())
                 }
                 _ => JsValue::Array(Vec::new()),
             },
+            "Object.values" => match args.first() {
+                Some(JsValue::Object(map)) => JsValue::Array(map.values().cloned().collect()),
+                _ => JsValue::Array(Vec::new()),
+            },
+            "Object.entries" => match args.first() {
+                Some(JsValue::Object(map)) => JsValue::Array(
+                    map.iter()
+                        .map(|(k, v)| JsValue::Array(vec![JsValue::Str(k.clone()), v.clone()]))
+                        .collect(),
+                ),
+                _ => JsValue::Array(Vec::new()),
+            },
+            "Array.isArray" => JsValue::Bool(matches!(args.first(), Some(JsValue::Array(_)))),
+            "parseInt" => {
+                let raw = args.first().map(|v| v.to_js_string()).unwrap_or_default();
+                let s = raw.trim();
+                let prefix_len = s
+                    .char_indices()
+                    .take_while(|(i, c)| c.is_ascii_digit() || (*i == 0 && matches!(c, '+' | '-')))
+                    .map(|(i, c)| i + c.len_utf8())
+                    .last()
+                    .unwrap_or(0);
+                s[..prefix_len].parse::<i64>().map(JsValue::Int).unwrap_or(JsValue::Float(f64::NAN))
+            }
+            "parseFloat" | "Number" => {
+                let f = args.first().map(|v| v.as_f64()).unwrap_or(0.0);
+                JsValue::Float(f)
+            }
+            "String" => JsValue::Str(args.first().map(|v| v.to_js_string()).unwrap_or_default()),
+            "Boolean" => JsValue::Bool(args.first().is_some_and(|v| v.is_truthy())),
             "Math.abs" => JsValue::Float(args.first().map(|v| v.as_f64().abs()).unwrap_or(f64::NAN)),
             "Math.floor" => JsValue::Int(args.first().map(|v| v.as_f64().floor() as i64).unwrap_or(0)),
             "Math.ceil" => JsValue::Int(args.first().map(|v| v.as_f64().ceil() as i64).unwrap_or(0)),
@@ -1628,9 +1798,13 @@ impl Runtime {
             "id.sub" => eval_binary(BinOp::Sub, args.first().cloned().unwrap_or(JsValue::Int(0)), args.get(1).cloned().unwrap_or(JsValue::Int(0))),
             "id.mul" => eval_binary(BinOp::Mul, args.first().cloned().unwrap_or(JsValue::Int(0)), args.get(1).cloned().unwrap_or(JsValue::Int(0))),
             "id.div" => eval_binary(BinOp::Div, args.first().cloned().unwrap_or(JsValue::Int(0)), args.get(1).cloned().unwrap_or(JsValue::Int(1))),
+            "id.mod" => eval_binary(BinOp::Mod, args.first().cloned().unwrap_or(JsValue::Int(0)), args.get(1).cloned().unwrap_or(JsValue::Int(1))),
             "id.eq" => JsValue::Bool(args.first() == args.get(1)),
+            "id.ne" => JsValue::Bool(args.first() != args.get(1)),
             "id.lt" => JsValue::Bool(args.first().map(|v| v.as_f64()).unwrap_or(0.0) < args.get(1).map(|v| v.as_f64()).unwrap_or(0.0)),
+            "id.lte" => JsValue::Bool(args.first().map(|v| v.as_f64()).unwrap_or(0.0) <= args.get(1).map(|v| v.as_f64()).unwrap_or(0.0)),
             "id.gt" => JsValue::Bool(args.first().map(|v| v.as_f64()).unwrap_or(0.0) > args.get(1).map(|v| v.as_f64()).unwrap_or(0.0)),
+            "id.gte" => JsValue::Bool(args.first().map(|v| v.as_f64()).unwrap_or(0.0) >= args.get(1).map(|v| v.as_f64()).unwrap_or(0.0)),
             "id.and" => JsValue::Bool(args.first().is_some_and(|v| v.is_truthy()) && args.get(1).is_some_and(|v| v.is_truthy())),
             "id.or" => JsValue::Bool(args.first().is_some_and(|v| v.is_truthy()) || args.get(1).is_some_and(|v| v.is_truthy())),
             "id.not" => JsValue::Bool(!args.first().is_some_and(|v| v.is_truthy())),
@@ -1684,6 +1858,146 @@ fn get_member(base: &JsValue, prop: &str) -> JsValue {
         JsValue::Str(s) if prop == "length" => JsValue::Int(s.chars().count() as i64),
         _ => JsValue::Undefined,
     }
+}
+
+/// Safe, non-executing recursive-descent JSON parser for `JSON.parse`.
+fn parse_json_value(src: &str) -> Option<JsValue> {
+    struct JsonParser<'a> {
+        bytes: &'a [u8],
+        src: &'a str,
+        pos: usize,
+    }
+    impl<'a> JsonParser<'a> {
+        fn ws(&mut self) {
+            while self.pos < self.bytes.len() && self.bytes[self.pos].is_ascii_whitespace() {
+                self.pos += 1;
+            }
+        }
+        fn parse_str(&mut self) -> Option<String> {
+            self.ws();
+            if self.bytes.get(self.pos) != Some(&b'"') {
+                return None;
+            }
+            self.pos += 1;
+            let mut out = String::new();
+            while self.pos < self.bytes.len() {
+                let b = self.bytes[self.pos];
+                if b == b'"' {
+                    self.pos += 1;
+                    return Some(out);
+                }
+                if b == b'\\' {
+                    self.pos += 1;
+                    let esc = *self.bytes.get(self.pos)?;
+                    self.pos += 1;
+                    match esc {
+                        b'"' => out.push('"'),
+                        b'\\' => out.push('\\'),
+                        b'/' => out.push('/'),
+                        b'n' => out.push('\n'),
+                        b'r' => out.push('\r'),
+                        b't' => out.push('\t'),
+                        _ => return None,
+                    }
+                    continue;
+                }
+                let ch = self.src[self.pos..].chars().next()?;
+                out.push(ch);
+                self.pos += ch.len_utf8();
+            }
+            None
+        }
+        fn parse_val(&mut self, depth: usize) -> Option<JsValue> {
+            if depth > 64 {
+                return None;
+            }
+            self.ws();
+            let rest = &self.src[self.pos..];
+            if rest.starts_with("null") {
+                self.pos += 4;
+                return Some(JsValue::Null);
+            }
+            if rest.starts_with("true") {
+                self.pos += 4;
+                return Some(JsValue::Bool(true));
+            }
+            if rest.starts_with("false") {
+                self.pos += 5;
+                return Some(JsValue::Bool(false));
+            }
+            match self.bytes.get(self.pos)? {
+                b'"' => self.parse_str().map(JsValue::Str),
+                b'[' => {
+                    self.pos += 1;
+                    self.ws();
+                    let mut arr = Vec::new();
+                    if self.bytes.get(self.pos) == Some(&b']') {
+                        self.pos += 1;
+                        return Some(JsValue::Array(arr));
+                    }
+                    loop {
+                        arr.push(self.parse_val(depth + 1)?);
+                        self.ws();
+                        match self.bytes.get(self.pos)? {
+                            b',' => self.pos += 1,
+                            b']' => {
+                                self.pos += 1;
+                                return Some(JsValue::Array(arr));
+                            }
+                            _ => return None,
+                        }
+                    }
+                }
+                b'{' => {
+                    self.pos += 1;
+                    self.ws();
+                    let mut map = BTreeMap::new();
+                    if self.bytes.get(self.pos) == Some(&b'}') {
+                        self.pos += 1;
+                        return Some(JsValue::Object(map));
+                    }
+                    loop {
+                        let k = self.parse_str()?;
+                        self.ws();
+                        if self.bytes.get(self.pos) != Some(&b':') {
+                            return None;
+                        }
+                        self.pos += 1;
+                        let v = self.parse_val(depth + 1)?;
+                        map.insert(k, v);
+                        self.ws();
+                        match self.bytes.get(self.pos)? {
+                            b',' => self.pos += 1,
+                            b'}' => {
+                                self.pos += 1;
+                                return Some(JsValue::Object(map));
+                            }
+                            _ => return None,
+                        }
+                    }
+                }
+                b'-' | b'0'..=b'9' => {
+                    let start = self.pos;
+                    while self.pos < self.bytes.len()
+                        && matches!(self.bytes[self.pos], b'-' | b'+' | b'.' | b'e' | b'E' | b'0'..=b'9')
+                    {
+                        self.pos += 1;
+                    }
+                    let num = &self.src[start..self.pos];
+                    if let Ok(i) = num.parse::<i64>() {
+                        Some(JsValue::Int(i))
+                    } else {
+                        num.parse::<f64>().ok().map(JsValue::Float)
+                    }
+                }
+                _ => None,
+            }
+        }
+    }
+    let mut p = JsonParser { bytes: src.as_bytes(), src, pos: 0 };
+    let val = p.parse_val(0)?;
+    p.ws();
+    (p.pos == p.bytes.len()).then_some(val)
 }
 
 fn apply_assign_op(op: AssignOp, cur: JsValue, rhs: JsValue) -> JsValue {

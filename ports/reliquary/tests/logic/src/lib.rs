@@ -193,4 +193,82 @@ mod tests {
         assert!(p.void_tear_item.is_none());
         assert_eq!(p.void_tear_store("dirt", 12), Ok(12));
     }
+
+    #[test]
+    fn all_alkahestry_recipes_and_charge_items_consistent() {
+        assert_eq!(rules::ALKAHESTRY_RECIPES.len(), 19);
+        assert_eq!(rules::alkahestry_charge_value("minecraft:redstone"), Some(1));
+        assert_eq!(rules::alkahestry_charge_value("minecraft:glowstone_dust"), Some(1));
+        assert_eq!(rules::alkahestry_charge_value("minecraft:glowstone"), Some(4));
+        assert_eq!(rules::alkahestry_charge_value("minecraft:redstone_block"), Some(9));
+        for r in rules::ALKAHESTRY_RECIPES {
+            assert!(r.item_id.starts_with("minecraft:"), "bad recipe id {}", r.item_id);
+            assert!(r.charge_cost > 0 && r.charge_cost <= config::TOME_CHARGE_LIMIT);
+            assert!(r.result_count >= 2);
+            assert_eq!(rules::find_alkahestry_recipe(r.item_id), Some(*r));
+        }
+        assert!(rules::find_alkahestry_recipe("minecraft:diamond_block").is_none());
+        assert!(rules::find_alkahestry_recipe("minecraft:emerald_block").is_none());
+    }
+
+    #[test]
+    fn all_ten_bullet_types_and_infernal_tear_table_complete() {
+        let mags = [
+            "reliquary:neutral_magazine",
+            "reliquary:sand_magazine",
+            "reliquary:storm_magazine",
+            "reliquary:blaze_magazine",
+            "reliquary:ender_magazine",
+            "reliquary:concussive_magazine",
+            "reliquary:buster_magazine",
+            "reliquary:seeker_magazine",
+            "reliquary:exorcism_magazine",
+            "reliquary:potion_magazine",
+        ];
+        for m in mags {
+            let b = BulletType::from_magazine_item(m).expect(m);
+            assert!(b.base_damage() > 0.0);
+        }
+        assert!(BulletType::from_magazine_item("reliquary:empty_magazine").is_none());
+
+        // Verify all 32 Infernal Tear entries match Reliquary 2.0.81 values.
+        let expected: &[(&str, u32)] = &[
+            ("minecraft:nether_star", 192),
+            ("minecraft:netherite_scrap", 96),
+            ("minecraft:diamond", 32),
+            ("minecraft:emerald", 16),
+            ("minecraft:wither_skeleton_skull", 16),
+            ("minecraft:shulker_shell", 10),
+            ("minecraft:ghast_tear", 8),
+            ("minecraft:gold_ingot", 6),
+            ("minecraft:iron_ingot", 6),
+            ("minecraft:copper_ingot", 5),
+            ("minecraft:quartz", 5),
+            ("minecraft:blaze_rod", 4),
+            ("minecraft:clay", 4),
+            ("minecraft:gunpowder", 4),
+            ("minecraft:lapis_lazuli", 4),
+            ("minecraft:obsidian", 4),
+            ("minecraft:prismarine_crystals", 4),
+            ("minecraft:honeycomb", 3),
+            ("minecraft:magma_cream", 3),
+            ("minecraft:phantom_membrane", 3),
+            ("minecraft:charcoal", 2),
+            ("minecraft:chorus_fruit", 2),
+            ("minecraft:ender_pearl", 2),
+            ("minecraft:flint", 2),
+            ("minecraft:soul_sand", 2),
+            ("minecraft:end_stone", 1),
+            ("minecraft:gravel", 1),
+            ("minecraft:netherrack", 1),
+            ("minecraft:prismarine_shard", 1),
+            ("minecraft:sandstone", 1),
+            ("minecraft:slime_ball", 1),
+            ("minecraft:spider_eye", 1),
+        ];
+        assert_eq!(expected.len(), 32);
+        for (item, xp) in expected {
+            assert_eq!(rules::infernal_tear_xp(item), Some(*xp), "mismatch for {item}");
+        }
+    }
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:deepslate",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:deepslate_attic_roof"
+  }
+}

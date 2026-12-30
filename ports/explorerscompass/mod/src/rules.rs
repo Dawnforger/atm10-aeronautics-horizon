@@ -697,6 +697,40 @@ pub fn can_teleport(
     allow_teleport_cfg && (is_creative || permission_level >= 2 || cheats_enabled)
 }
 
+/// Matches `TeleportPacket.isFree`: air, fire, liquids, and replaceable vegetation/cover.
+/// Used both to verify feet/head space is passable and to reject standing on fire, liquids,
+/// or non-solid replaceable blocks.
+pub fn is_teleport_free_block(id: &str) -> bool {
+    matches!(
+        id,
+        "minecraft:air"
+            | "minecraft:cave_air"
+            | "minecraft:void_air"
+            | "minecraft:water"
+            | "minecraft:lava"
+            | "minecraft:bubble_column"
+            | "minecraft:fire"
+            | "minecraft:soul_fire"
+            | "minecraft:short_grass"
+            | "minecraft:tall_grass"
+            | "minecraft:fern"
+            | "minecraft:large_fern"
+            | "minecraft:dead_bush"
+            | "minecraft:short_dry_grass"
+            | "minecraft:tall_dry_grass"
+            | "minecraft:snow"
+            | "minecraft:vine"
+            | "minecraft:glow_lichen"
+            | "minecraft:hanging_roots"
+            | "minecraft:seagrass"
+            | "minecraft:tall_seagrass"
+            | "minecraft:kelp"
+            | "minecraft:kelp_plant"
+            | "minecraft:light"
+            | "minecraft:structure_void"
+    )
+}
+
 /// Safe teleport Y search matching `TeleportPacket.findValidTeleportHeight`:
 /// expands outward from `sea_level` (`up = sea_level + i`, `down = sea_level - i`).
 pub fn find_safe_y<F>(sea_level: i32, min_y: i32, max_y: i32, mut is_valid: F) -> i32

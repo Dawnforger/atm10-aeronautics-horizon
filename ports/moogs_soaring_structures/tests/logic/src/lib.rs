@@ -1,5 +1,6 @@
 #[cfg(test)]
 mod tests {
+    use std::collections::BTreeSet;
     use std::fs;
     use std::path::{Path, PathBuf};
 
@@ -48,8 +49,34 @@ mod tests {
         rest[..end].parse::<i64>().ok()
     }
 
+    fn extract_all_string_fields(text: &str, key: &str) -> Vec<String> {
+        let needle = format!("\"{key}\":");
+        let mut out = Vec::new();
+        let mut pos = 0;
+        while let Some(rel) = text[pos..].find(&needle) {
+            let start = pos + rel + needle.len();
+            let rest = text[start..].trim_start();
+            if let Some(after_q) = rest.strip_prefix('"') {
+                if let Some(end_q) = after_q.find('"') {
+                    out.push(after_q[..end_q].to_string());
+                }
+            }
+            pos = start;
+        }
+        out
+    }
+
+    fn rel_id(base: &Path, p: &Path) -> String {
+        let rel = p
+            .strip_prefix(base)
+            .expect("strip_prefix")
+            .to_string_lossy()
+            .replace('\\', "/");
+        format!("mss:{}", rel.strip_suffix(".json").unwrap_or(&rel))
+    }
+
     #[test]
-    fn manifest_uses_arr_jar_layer_without_assets() {
+    fn manifest_uses_arr_jar_layer_without_assets_or_foreign_namespaces() {
         let manifest =
             fs::read_to_string(port_dir().join("mod/horizon-mod.toml")).expect("horizon-mod.toml");
         assert!(manifest.contains("id = \"moogs_soaring_structures\""));
@@ -58,6 +85,9 @@ mod tests {
         assert!(manifest.contains("[[jar]]"));
         assert!(manifest.contains("id = \"mss\""));
         assert!(manifest.contains("version = \"2.2.0\""));
+        assert!(manifest.contains(
+            "sha512 = \"1460cbb932e8f39c00bc7f980322696107c965094e00b9a05aa6b4ce6bc9babff5c3444b2135b8a6e7b88285dabbe3426cc4780fd1e3a8b64cc1b2cd8adb9dca\""
+        ));
         for prefix in [
             "data/mss/structure",
             "data/mss/loot_table",
@@ -73,6 +103,20 @@ mod tests {
             !manifest.contains("assets/mss"),
             "ARR policy: must not take upstream assets/mss"
         );
+        for forbidden_ns in [
+            "\"curios\"",
+            "\"jei\"",
+            "\"emi\"",
+            "\"rei\"",
+            "\"patchouli\"",
+            "\"kubejs\"",
+            "\"moogs_structures\"",
+        ] {
+            assert!(
+                !manifest.contains(forbidden_ns),
+                "manifest must not declare compat/foreign namespace {forbidden_ns}"
+            );
+        }
     }
 
     #[test]
@@ -85,7 +129,7 @@ mod tests {
             "ARR violation: mod/assets/ contains files: {assets:?}"
         );
 
-        for forbidden in ["structure", "tags", "trial_spawner"] {
+        for forbidden in ["structure", "trial_spawner"] {
             let mut found = Vec::new();
             collect_files(&mod_dir.join("data/mss").join(forbidden), &mut found);
             assert!(
@@ -93,6 +137,14 @@ mod tests {
                 "expected {forbidden} to come from [[jar]] layer, found: {found:?}"
             );
         }
+
+        // Only the 1 biome tag override (swampy_biomes.json) should live in mod/data/mss/tags/.
+        let tag_overrides = count_json(&mod_dir.join("data/mss/tags"));
+        assert_eq!(
+            tag_overrides.len(),
+            1,
+            "expected only swampy_biomes.json tag override, found: {tag_overrides:?}"
+        );
 
         // Only the 8 loot tables that needed explicit `"type": "minecraft:uniform"`
         // overrides should live in mod/data/mss/loot_table/; the other 20 come from [[jar]].
@@ -109,7 +161,32 @@ mod tests {
                 "{} missing explicit minecraft:uniform provider type",
                 p.display()
             );
+            assert!(
+                !txt.contains("neoforge:conditions"),
+                "{} still has neoforge:conditions",
+                p.display()
+            );
         }
+    }
+
+    #[test]
+    fn swampy_biomes_override_adds_vanilla_swamps() {
+        let p = port_dir()
+            .join("mod/data/mss/tags/worldgen/biome/has_structure/swampy_biomes.json");
+        let txt = fs::read_to_string(&p).expect("swampy_biomes.json override");
+        assert!(txt.contains("\"minecraft:swamp\""), "missing minecraft:swamp");
+        assert!(
+            txt.contains("\"minecraft:mangrove_swamp\""),
+            "missing minecraft:mangrove_swamp"
+        );
+        assert!(
+            txt.contains("\"#c:is_swamp\""),
+            "must preserve upstream #c:is_swamp optional entry"
+        );
+        assert!(
+            txt.contains("\"byg:bayou\""),
+            "must preserve upstream byg:* optional entries"
+        );
     }
 
     #[test]
@@ -142,13 +219,30 @@ mod tests {
                 "leftover neoforge:conditions in {}",
                 p.display()
             );
+            assert!(
+                !txt.contains("forge:conditions"),
+                "leftover forge:conditions in {}",
+                p.display()
+            );
         }
     }
 
     #[test]
-    fn structures_and_sets_match_horizon_26_4_1_rules() {
+    fn structures_and_sets_cover_every_entry_and_match_horizon_rules() {
         let wg = port_dir().join("mod/data/mss/worldgen");
-        for p in count_json(&wg.join("structure")) {
+        let struct_dir = wg.join("structure");
+        let pool_dir = wg.join("template_pool");
+        let set_dir = wg.join("structure_set");
+
+        let pool_ids: BTreeSet<String> = count_json(&pool_dir)
+            .iter()
+            .map(|p| rel_id(&pool_dir, p))
+            .collect();
+        let mut struct_ids = BTreeSet::new();
+
+        for p in count_json(&struct_dir) {
+            let sid = rel_id(&struct_dir, &p);
+            struct_ids.insert(sid.clone());
             let txt = fs::read_to_string(&p).expect("read structure");
             assert!(
                 txt.contains("\"type\": \"minecraft:jigsaw\""),
@@ -165,6 +259,13 @@ mod tests {
                 "{} still has cannot_spawn_in_liquid",
                 p.display()
             );
+            let start_pools = extract_all_string_fields(&txt, "start_pool");
+            assert_eq!(start_pools.len(), 1, "{sid} start_pool count");
+            assert!(
+                pool_ids.contains(&start_pools[0]),
+                "{sid} start_pool {} not found in template_pool/",
+                start_pools[0]
+            );
             let size = parse_i64_field(&txt, "size").expect("size");
             assert!(
                 (0..=20).contains(&size),
@@ -180,7 +281,8 @@ mod tests {
             }
         }
 
-        for p in count_json(&wg.join("structure_set")) {
+        let mut covered_structs = BTreeSet::new();
+        for p in count_json(&set_dir) {
             let txt = fs::read_to_string(&p).expect("read structure_set");
             assert!(
                 txt.contains("\"type\": \"minecraft:random_spread\""),
@@ -194,19 +296,40 @@ mod tests {
             );
             let spacing = parse_i64_field(&txt, "spacing").expect("spacing");
             let separation = parse_i64_field(&txt, "separation").expect("separation");
+            let salt = parse_i64_field(&txt, "salt").expect("salt");
+            assert!(salt >= 0, "{} negative salt {salt}", p.display());
             assert!(spacing >= 1, "{} invalid spacing {spacing}", p.display());
             assert!(
                 separation < spacing && separation >= 0,
                 "{} invalid separation {separation} for spacing {spacing}",
                 p.display()
             );
+            for sref in extract_all_string_fields(&txt, "structure") {
+                assert!(
+                    struct_ids.contains(&sref),
+                    "{} references missing structure {sref}",
+                    p.display()
+                );
+                covered_structs.insert(sref);
+            }
         }
+        assert_eq!(
+            covered_structs, struct_ids,
+            "every structure must be referenced by a structure_set"
+        );
     }
 
     #[test]
-    fn pools_and_processors_converted_accurately() {
+    fn pools_use_26_4_1_locations_and_valid_processors() {
         let wg = port_dir().join("mod/data/mss/worldgen");
-        for p in count_json(&wg.join("template_pool")) {
+        let pool_dir = wg.join("template_pool");
+        let proc_dir = wg.join("processor_list");
+        let proc_ids: BTreeSet<String> = count_json(&proc_dir)
+            .iter()
+            .map(|p| rel_id(&proc_dir, p))
+            .collect();
+
+        for p in count_json(&pool_dir) {
             let txt = fs::read_to_string(&p).expect("read template_pool");
             assert!(
                 txt.contains("\"element_type\": \"minecraft:single_pool_element\""),
@@ -218,11 +341,62 @@ mod tests {
                 "{} still has versioned locations map",
                 p.display()
             );
+            for pref in extract_all_string_fields(&txt, "processors") {
+                assert!(
+                    pref == "minecraft:empty" || proc_ids.contains(&pref),
+                    "{} references missing processor_list {pref}",
+                    p.display()
+                );
+            }
         }
 
-        let arena = fs::read_to_string(wg.join("processor_list/spawners/arena.json"))
+        // All 8 templates with 1.21.9+ variants (which replace deprecated minecraft:chain
+        // with minecraft:iron_chain in MC 26.4.1) must resolve to mss:1_21_9/*.
+        for pool_rel in [
+            "arena/2_side_pool.json",
+            "arena/3_side_pool.json",
+            "arena/4_side_pool.json",
+            "castle_tower/start_pool.json",
+            "desert_pyramid/start_pool.json",
+            "large_tower/start_pool.json",
+            "large_tower/top_side_pool.json",
+            "taiga/start_pool.json",
+        ] {
+            let txt = fs::read_to_string(pool_dir.join(pool_rel)).expect("read 1_21_9 pool");
+            assert!(
+                txt.contains("\"location\": \"mss:1_21_9/"),
+                "{pool_rel} must use mss:1_21_9/ template for MC 26.4.1"
+            );
+        }
+    }
+
+    #[test]
+    fn all_22_processor_lists_valid_and_arena_covers_trial_and_vault() {
+        let proc_dir = port_dir().join("mod/data/mss/worldgen/processor_list");
+        for p in count_json(&proc_dir) {
+            let txt = fs::read_to_string(&p).expect("read processor_list");
+            assert!(
+                txt.contains("\"processor_type\": \"horizon:spawner_mobs\""),
+                "{} missing horizon:spawner_mobs",
+                p.display()
+            );
+            let ids = extract_all_string_fields(&txt, "id");
+            assert!(
+                !ids.is_empty(),
+                "{} has no entity/block IDs",
+                p.display()
+            );
+            for id in ids {
+                assert!(
+                    id.starts_with("minecraft:"),
+                    "{} has non-vanilla entity/block id {id}",
+                    p.display()
+                );
+            }
+        }
+
+        let arena = fs::read_to_string(proc_dir.join("spawners/arena.json"))
             .expect("arena processor list");
-        assert!(arena.contains("\"processor_type\": \"horizon:spawner_mobs\""));
         assert!(arena.contains("\"type\": \"horizon:edit\""));
         assert!(arena.contains("\"normal_config\": \"mss:arena/normal\""));
         assert!(arena.contains("\"ominous_config\": \"mss:arena/ominous\""));
@@ -233,5 +407,26 @@ mod tests {
             12 + 32,
             "expected 12 trial_spawner rules + 32 vault rules"
         );
+    }
+
+    #[test]
+    fn loot_overrides_have_no_shorthand_min_max_objects() {
+        let loot_dir = port_dir().join("mod/data/mss/loot_table");
+        for p in count_json(&loot_dir) {
+            let txt = fs::read_to_string(&p).expect("read loot table");
+            let mut pos = 0;
+            while let Some(rel) = txt[pos..].find("\"min\":") {
+                let abs = pos + rel;
+                let window_start = txt[..abs].rfind('{').unwrap_or(0);
+                let window_end = txt[abs..].find('}').map(|i| abs + i).unwrap_or(txt.len());
+                let block = &txt[window_start..window_end];
+                assert!(
+                    block.contains("\"type\": \"minecraft:uniform\""),
+                    "{} has shorthand min/max without explicit type: {block}",
+                    p.display()
+                );
+                pos = abs + 6;
+            }
+        }
     }
 }

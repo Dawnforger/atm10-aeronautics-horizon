@@ -1,0 +1,110 @@
+{
+  "port_id": "aeroworks",
+  "pkg_id": "aeroworks",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "aeroworks"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 69,
+  "blocks": {
+    "total": 8,
+    "blockstates_present": 8,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 42,
+    "item_defs_present": 42,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 20,
+    "samples": [
+      {
+        "path": "assets/aeroworks/models/block/controls/throttle/quadrant.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/red.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/copper.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/pink.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/lime.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/magenta.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/light_blue.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/blue.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/purple.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/gray.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/brown.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/aeroworks/models/block/controls/wheel/white.json",
+        "loader": "neoforge:obj"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/aeroworks/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

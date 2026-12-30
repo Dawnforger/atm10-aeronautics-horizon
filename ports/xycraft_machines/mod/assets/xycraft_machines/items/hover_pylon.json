@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/hover_pylon"
+    "model": "xycraft_machines:block/hover_pylon"
   }
 }

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:emerald",
+    "minecraft:emerald_block",
     "mahoutsukai:mortar_and_pestle"
   ],
   "result": {

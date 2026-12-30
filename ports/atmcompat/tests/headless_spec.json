@@ -39,6 +39,24 @@
     },
     {
       "action": "command",
+      "cmd": "give @s atmcompat:allthemodium_capacitor 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:allthemodium_capacitor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s atmcompat:vibranium_capacitor 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:vibranium_capacitor",
+      "min": 1
+    },
+    {
+      "action": "command",
       "cmd": "give @s atmcompat:unobtainium_capacitor 1"
     },
     {
@@ -57,18 +75,44 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 atmcompat:allthemodium_source_jar"
+      "cmd": "give @s atmcompat:vibranium_grinding_ball 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:vibranium_grinding_ball",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @s atmcompat:unobtainium_grinding_ball 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:unobtainium_grinding_ball",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 atmcompat:allthemodium_source_jar"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 65,
+      "y": 100,
       "z": 0,
-      "contains": "atmcompat:allthemodium_source_jar"
+      "contains": "atmcompat:allthemodium_source_jar[fill=0]"
     },
     {
       "action": "command",
-      "cmd": "atmcompat setsource 0 65 0 25000"
+      "cmd": "atmcompat source 0 101 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No atmcompat:allthemodium_source_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat setsource 0 100 0 25000"
     },
     {
       "action": "assert_message",
@@ -79,8 +123,15 @@
       "contains": "fill=3"
     },
     {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "fill=3"
+    },
+    {
       "action": "command",
-      "cmd": "atmcompat addsource 0 65 0 50000"
+      "cmd": "atmcompat addsource 0 100 0 50000"
     },
     {
       "action": "assert_message",
@@ -91,17 +142,68 @@
       "contains": "fill=8"
     },
     {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "fill=8"
+    },
+    {
       "action": "command",
-      "cmd": "atmcompat source 0 65 0"
+      "cmd": "atmcompat source 0 100 0"
     },
     {
       "action": "assert_message",
       "contains": "75000/100000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cmp=11"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat setsource 0 100 0 999999"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100% full"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fill=11"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat setsource 0 100 0 -50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0% full"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fill=0"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat setsource 0 100 0 50000"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:allthemodium_source_jar",
+      "min": 2
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*atmcompat",
     "panicked at.*atmcompat",
-    "both use the namespace"
+    "both use the namespace",
+    "recipes: invalid ingredient",
+    "invalid data file.*atmcompat",
+    "using the missing texture for atmcompat:"
   ]
 }

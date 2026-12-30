@@ -1,0 +1,75 @@
+{
+  "port_id": "bits_n_bobs",
+  "pkg_id": "bits_n_bobs",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "bits_n_bobs",
+    "c"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 1400,
+  "blocks": {
+    "total": 148,
+    "blockstates_present": 148,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 149,
+    "item_defs_present": 149,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 3,
+    "samples": [
+      {
+        "path": "assets/bits_n_bobs/models/block/flanged_gear/encased_large_cogwheel.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/bits_n_bobs/models/block/flanged_gear/large_cogwheel.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/bits_n_bobs/models/block/gigantic_cogwheel/cogwheel.json",
+        "loader": "neoforge:obj"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "mod:assets/bits_n_bobs/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

@@ -4,7 +4,6 @@
   "properties": {
     "hardness": 1.5,
     "explosion_resistance": 1.5,
-    "sounds": "minecraft:amethyst_block",
-    "requires_tool": true
+    "sounds": "minecraft:amethyst_block"
   }
 }

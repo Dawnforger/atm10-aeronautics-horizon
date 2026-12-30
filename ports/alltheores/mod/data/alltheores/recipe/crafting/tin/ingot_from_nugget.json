@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/tin"
-    }
+    "a": "#c:nuggets/tin"
   },
   "result": {
     "id": "alltheores:tin_ingot",

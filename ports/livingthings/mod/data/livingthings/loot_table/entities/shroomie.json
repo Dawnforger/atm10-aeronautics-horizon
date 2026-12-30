@@ -7,18 +7,28 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:red_mushroom",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
+              }
+            },
+            {
+              "type": "minecraft:enchanted_count_increase",
+              "enchantment": "minecraft:looting",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0.0,
+                "max": 2.0
               }
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "livingthings:entities/shroomie"
 }

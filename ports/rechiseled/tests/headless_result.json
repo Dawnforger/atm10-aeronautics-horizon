@@ -1,6 +1,6 @@
 {
   "mod_id": "rechiseled",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-549dd42fd274/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5e22627f307c/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":9,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,90 +18,245 @@
     {
       "step": "1:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.rechiseled.chisel] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Successfully filled 8 block(s)\"],\"ok\":true}"
     },
     {
-      "step": "2:assert_inventory",
+      "step": "2:command",
       "ok": true,
-      "detail": "rechiseled:chisel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Chisel] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "4:assert_block",
+      "step": "4:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"rechiseled:oak_planks_bricks\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"rechiseled:oak_planks_bricks\"}"
+      "detail": "rechiseled:chisel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "6:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"rechiseled:oak_planks_bricks_slab\",\"loaded\":true,\"pos\":[1,70,0],\"state\":\"rechiseled:oak_planks_bricks_slab[type=double,waterlogged=false]\"}"
+      "detail": "{\"block\":\"rechiseled:oak_planks_bricks\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"rechiseled:oak_planks_bricks\"}"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "8:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"rechiseled:glowstone_tiles\",\"loaded\":true,\"pos\":[2,70,0],\"state\":\"rechiseled:glowstone_tiles\"}"
+      "detail": "{\"block\":\"rechiseled:oak_planks_bricks_connecting\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"rechiseled:oak_planks_bricks_connecting\"}"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Rechiseled: 44 families, 708 entries, 3790 indexed blocks (3627 rechiseled)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "10:assert_block",
       "ok": true,
-      "detail": "needle='44 families, 708 entries' matched=True seen=['Changed the block at 2, 70, 0', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.rechiseled.chisel] to Player93151', 'No items were found on player Player93151']"
+      "detail": "{\"block\":\"rechiseled:oak_planks_bricks_slab\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"rechiseled:oak_planks_bricks_slab[type=bottom,waterlogged=false]\"}"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Rechiseled families (44): acacia_planks, amethyst_block, andesite, bamboo_planks, basalt, birch_planks, blackstone, blue_ice, bone_block, cherry_planks, coal_block, cobbled_deepslate, cobblestone, copper_block, crimson_planks, dark_oak_planks, dark_prismarine, diamond_block, diorite, dirt,"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "12:assert_message",
+      "step": "12:assert_block",
       "ok": true,
-      "detail": "needle='oak_planks' matched=True seen=['Changed the block at 2, 70, 0', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.rechiseled.chisel] to Player93151', 'No items were found on player Player93151']"
+      "detail": "{\"block\":\"rechiseled:oak_planks_bricks_slab\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"rechiseled:oak_planks_bricks_slab[type=double,waterlogged=false]\"}"
     },
     {
       "step": "13:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"rechiseled:oak_planks_bricks_stairs\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"rechiseled:oak_planks_bricks_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"rechiseled:bone_block_connecting_connecting\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"rechiseled:bone_block_connecting_connecting[axis=y]\"}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"rechiseled:diamond_block_connecting_connecting\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"rechiseled:diamond_block_connecting_connecting\"}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"rechiseled:glowstone_tiles\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"rechiseled:glowstone_tiles\"}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Planks Bricks] from loot table rechiseled:blocks/oak_planks_bricks\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_inventory",
+      "ok": true,
+      "detail": "rechiseled:oak_planks_bricks count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Planks Bricks Slab] from loot table rechiseled:blocks/oak_planks_bricks_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_inventory",
+      "ok": true,
+      "detail": "rechiseled:oak_planks_bricks_slab count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 [Oak Planks Bricks Slab] from loot table rechiseled:blocks/oak_planks_bricks_slab\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "rechiseled:oak_planks_bricks_slab count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 2 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Oak Planks Bricks Stairs] from loot table rechiseled:blocks/oak_planks_bricks_stairs\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_inventory",
+      "ok": true,
+      "detail": "rechiseled:oak_planks_bricks_stairs count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Rechiseled: 44 families, 708 entries, 3790 indexed blocks (3627 rechiseled)\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='44 families, 708 entries' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [Chisel] to Player93151', 'No blocks were filled', 'Successfully filled 8 block(s)', 'No items were found on player Player93151']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Rechiseled families (44): acacia_planks, amethyst_block, andesite, bamboo_planks, basalt, birch_planks, blackstone, blue_ice, bone_block, cherry_planks, coal_block, cobbled_deepslate, cobblestone, copper_block, crimson_planks, dark_oak_planks, dark_prismarine, diamond_block, diorite, dirt,"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='oak_planks' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Chisel] to Player93151', 'No blocks were filled', 'Successfully filled 8 block(s)']"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Replaced 1 slot(s) on Player93151 with [Chisel]\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Selected Stone Tiles.\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Selected Stone Tiles.' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [Chisel] to Player93151']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Selected Oak Planks Bricks (Connecting).\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Oak Planks Bricks (Connecting)' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Replaced 1 slot(s) on Player93151 with [Oak Planks]\"],\"ok\":true}"
     },
     {
-      "step": "14:command",
+      "step": "43:command",
       "ok": true,
       "detail": "{\"chat\":[\"Converted 8x Oak Planks -> 16x Oak Planks Bricks Slab.\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_inventory",
+      "step": "44:assert_inventory",
       "ok": true,
       "detail": "rechiseled:oak_planks_bricks_slab count=16 (need>=16) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
     },
     {
-      "step": "16:command",
+      "step": "45:command",
       "ok": true,
       "detail": "{\"chat\":[\"Cycled to Oak Planks Crate Slab.\"],\"ok\":true}"
     },
     {
-      "step": "17:assert_message",
+      "step": "46:assert_message",
       "ok": true,
-      "detail": "needle='Cycled to' matched=True seen=['Changed the block at 2, 70, 0', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.rechiseled.chisel] to Player93151', 'No items were found on player Player93151']"
+      "detail": "needle='Cycled to' matched=True seen=['Changed the block at 7, 100, 0', 'Changed the block at 6, 100, 0', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0']"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Converted 16x Oak Planks Crate Slab -> 8x Oak Planks Bricks.\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "rechiseled:oak_planks_bricks count=8 (need>=8) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"rechis"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_coffee_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_coffee_table.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_covered_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_covered_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_cupboard_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_cupboard_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_end_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_end_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_end_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_sink.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_sink.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_large_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_large_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_stool_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_stool_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_striped_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_striped_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_coffee_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nHorizon: resources loaded in 6.7s; 185554 block states, 6575 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-rechiseled-1153553-26220.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a976b features=cd21c8 packs=6afffa resources=e86aa9 defaults=ec5558 recipes=b6da5e\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 415.226912ms\nHorizon: live features ready in 530.611505ms\nHorizon: network recipes key: mods=7207e0 features=2ae3b8 packs=e1325b resources=81dfc8 defaults=847cda recipes=e070bb\nHorizon: the network recipes are built (5242 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 12.12
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/bed7dd6a09725f46\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 7.84s\nload pack tables: 8.12s\nload items: 8.47s\nHorizon: resources loaded in 8.5s; 143103 block states, 5314 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-rechiseled-611378-17162.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6d3759 features=0a42b7 packs=cef6e6 resources=9512fb defaults=ba3fa9 recipes=7da910\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.421896629s\nHorizon: live features ready in 1.517936922s\nHorizon: network recipes key: mods=1eb11f features=83bb7f packs=77200c resources=2b6c94 defaults=a157a2 recipes=f3f6cb\nHorizon: the network recipes are built (3900 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 17.97
 }

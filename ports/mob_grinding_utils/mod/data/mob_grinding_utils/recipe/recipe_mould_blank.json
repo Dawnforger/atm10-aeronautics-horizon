@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "G G",
-    "G G",
-    "GGG"
+    "XXX",
+    "XBX",
+    "XXX"
   ],
   "key": {
-    "G": "minecraft:gold_ingot"
+    "X": "#c:nuggets/gold",
+    "B": "mob_grinding_utils:fluid_xp_bucket"
   },
   "result": {
     "id": "mob_grinding_utils:solid_xp_mould_blank",

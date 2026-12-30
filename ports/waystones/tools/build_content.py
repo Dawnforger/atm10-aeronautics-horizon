@@ -341,7 +341,7 @@ def build_recipes() -> int:
 
     # Core item & utility recipes (clean-room Horizon 26.4.1 format using vanilla item ids)
     shaped = [
-        ("warp_stone", "misc", {"D": "minecraft:amethyst_shard", "E": "minecraft:ender_pearl", "G": "minecraft:emerald_block"}, ["DED", "EGE", "DED"], f"{NS}:warp_stone", 1),
+        ("warp_stone", "misc", {"D": "minecraft:amethyst_shard", "E": "minecraft:ender_pearl", "G": "minecraft:emerald"}, ["DED", "EGE", "DED"], f"{NS}:warp_stone", 1),
         ("warp_plate", "misc", {"F": f"{NS}:dormant_shard", "S": "minecraft:stone_bricks", "W": f"{NS}:warp_dust"}, ["SWS", "WFW", "SWS"], f"{NS}:warp_plate", 1),
         ("blank_scroll", "misc", {"F": "minecraft:feather", "G": "minecraft:gold_nugget", "P": "minecraft:paper"}, ["GFG", "PPP"], f"{NS}:blank_scroll", 3),
         ("return_scroll", "misc", {"E": "minecraft:ink_sac", "G": "minecraft:gold_nugget", "P": "minecraft:paper"}, ["GEG", "PPP"], f"{NS}:return_scroll", 3),
@@ -410,6 +410,115 @@ def build_tags(
     write_tag(NS, "item", "warp_stones", [f"{NS}:warp_stone"])
     write_tag(NS, "item", "warp_shards", [f"{NS}:dormant_shard", f"{NS}:attuned_shard", f"{NS}:deepslate_shard", f"{NS}:crumbling_attuned_shard"])
     write_tag(NS, "item", "single_use_warp_shards", [f"{NS}:crumbling_attuned_shard"])
+    write_tag("minecraft", "item", "enchantable/durability", [f"{NS}:warp_stone"])
+    write_tag(
+        NS,
+        "item",
+        "warp_modifiers",
+        [
+            "minecraft:blaze_powder",
+            "minecraft:poisonous_potato",
+            "minecraft:ink_sac",
+            "minecraft:milk_bucket",
+            "minecraft:honey_block",
+            "minecraft:diamond",
+            "minecraft:feather",
+            "minecraft:magma_cream",
+            "minecraft:wither_rose",
+            "minecraft:quartz",
+            "minecraft:spider_eye",
+            "minecraft:redstone_torch",
+        ],
+    )
+    write_tag(NS, "item", "warp_modifiers/redstone_sensitive", ["minecraft:redstone_torch"])
+
+
+BLOCK_ATLAS_TEXTURES: list[str] = [
+    "waystones:block/andesite_waystone",
+    "waystones:block/blackstone_waystone",
+    "waystones:block/chiseled_sandstone_waystone",
+    "waystones:block/deepslate_waystone",
+    "waystones:block/end_stone_waystone",
+    "waystones:block/fleeting_memorial",
+    "waystones:block/moss_template",
+    "waystones:block/mossy_andesite_waystone",
+    "waystones:block/mud_bricks_waystone",
+    "waystones:block/portstone_runes",
+    "waystones:block/prismarine_waystone",
+    "waystones:block/purpur_waystone",
+    "waystones:block/red_nether_bricks_waystone",
+    "waystones:block/sharestone_runes",
+    "waystones:block/warp_plate",
+    "waystones:block/warp_plate_base",
+    "waystones:block/warp_plate_inner",
+    "waystones:block/warp_plate_lock",
+    "waystones:block/warp_plate_runes",
+    "waystones:block/warp_portal",
+    "waystones:block/warp_stone",
+    "waystones:block/waystone_runes",
+    "waystones:item/attuned_shard",
+    "waystones:item/blank_scroll",
+    "waystones:item/bound_scroll",
+    "waystones:item/crumbling_attuned_shard",
+    "waystones:item/deepslate_shard",
+    "waystones:item/dormant_shard",
+    "waystones:item/epitaph",
+    "waystones:item/portal_scroll",
+    "waystones:item/return_scroll",
+    "waystones:item/twinbound_feather",
+    "waystones:item/warp_dust",
+    "waystones:item/warp_scroll",
+    "waystones:item/warp_stone",
+]
+
+
+def build_block_atlas() -> None:
+    """Write clean-room atlas source declarations listing all texture IDs (no jar bytes copied)."""
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": [{"type": "minecraft:single", "resource": tex} for tex in BLOCK_ATLAS_TEXTURES]},
+    )
+
+
+def build_recipe_advancements() -> int:
+    """Generate clean-room MC 26.4.1 recipe-unlock advancements from our generated recipes."""
+    import json
+
+    rec_dir = MOD_DIR / "data" / NS / "recipe"
+    count = 0
+    for rec_path in sorted(rec_dir.glob("*.json")):
+        rec = json.loads(rec_path.read_text(encoding="utf-8"))
+        name = rec_path.stem
+        rec_id = f"{NS}:{name}"
+        if rec.get("type") == "minecraft:crafting_shaped":
+            raw_ings = list((rec.get("key") or {}).values())
+        else:
+            raw_ings = list(rec.get("ingredients") or [])
+        unlock_item = next(
+            (i for i in raw_ings if isinstance(i, str) and i.startswith(f"{NS}:")),
+            next((i for i in raw_ings if isinstance(i, str) and not i.startswith("#")), "minecraft:stone"),
+        )
+        crit_name = f"has_{unlock_item.split(':', 1)[-1]}"
+        cc.write_json(
+            MOD_DIR / "data" / NS / "advancement" / "recipes" / "misc" / f"{name}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": {
+                    crit_name: {
+                        "conditions": {"items": [{"items": unlock_item}]},
+                        "trigger": "minecraft:inventory_changed",
+                    },
+                    "has_the_recipe": {
+                        "conditions": {"recipes": [rec_id]},
+                        "trigger": "minecraft:recipe_unlocked",
+                    },
+                },
+                "requirements": [["has_the_recipe", crit_name]],
+                "rewards": {"recipes": [rec_id]},
+            },
+        )
+        count += 1
+    return count
 
 
 def wire_use_jar() -> None:
@@ -441,12 +550,16 @@ def main() -> None:
     build_items()
     recipe_count = build_recipes()
     build_tags(waystones, sharestones, portstones, all_mineable)
+    build_block_atlas()
+    adv_count = build_recipe_advancements()
     wire_use_jar()
     print(
         f"[ARR] Generated clean-room content: "
         f"blocks={len(waystones) + len(sharestones) + len(portstones) + 3}, "
         f"standalone_items={len(STANDALONE_ITEMS)}, "
         f"recipes={recipe_count}, "
+        f"advancements={adv_count}, "
+        f"atlas_textures={len(BLOCK_ATLAS_TEXTURES)}, "
         f"loot_tables={len(waystones) + len(sharestones) + len(portstones) + 1}, "
         f"item_model_pointers={len(waystones) + len(sharestones) + len(portstones) + 1 + len(STANDALONE_ITEMS)}"
     )

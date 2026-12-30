@@ -1,6 +1,6 @@
 {
   "credit": "Made with Blockbench by Sea_Kerman",
-  "parent": "block/orientable",
+  "parent": "minecraft:block/orientable",
   "texture_size": [
     64,
     64

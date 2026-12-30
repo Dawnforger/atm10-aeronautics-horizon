@@ -1,6 +1,6 @@
 {
   "mod_id": "starbunclemania",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-57edc734aa81/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -33,22 +33,22 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Direction Scroll set to: NORTH (index 2)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Fluid sourcelink rate for create:chocolate: 0.5 source/mB\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='NORTH' matched=True seen=['Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7', 'Direction Scroll set to: NORTH (index 2)', 'Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7']"
+      "detail": "needle='0.5' matched=True seen=['Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7', 'Fluid sourcelink rate for create:chocolate: 0.5 source/mB', 'Fluid sourcelink rate for create:chocolate: 0.5 source/mB', 'Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.starbunclemania.direction_scroll] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Direction Scroll set to: NORTH (index 2)\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "needle='NORTH' matched=True seen=['Direction Scroll set to: NORTH (index 2)', 'Direction Scroll set to: NORTH (index 2)', 'Fluid sourcelink rate for create:chocolate: 0.5 source/mB', 'Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7']"
     },
     {
       "step": "8:command",
@@ -58,10 +58,180 @@
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:water' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [item.starbunclemania.direction_scroll] to Player93151', 'Direction Scroll set to: NORTH (index 2)', 'Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7']"
+      "detail": "needle='minecraft:water' matched=True seen=['Fluid Scroll (Allow): added minecraft:water | list=[minecraft:water]', 'Direction Scroll set to: NORTH (index 2)', 'Fluid sourcelink rate for create:chocolate: 0.5 source/mB', 'Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fluid Scroll (Deny): added minecraft:lava | list=[minecraft:water, minecraft:lava]\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:lava' matched=True seen=['Fluid Scroll (Allow): added minecraft:water | list=[minecraft:water]', 'Direction Scroll set to: NORTH (index 2)', 'Fluid sourcelink rate for create:chocolate: 0.5 source/mB', 'Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fluid Scroll filter cleared.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='cleared' matched=True seen=['Fluid Scroll (Allow): added minecraft:water | list=[minecraft:water]', 'Direction Scroll set to: NORTH (index 2)', 'Fluid sourcelink rate for create:chocolate: 0.5 source/mB', 'Fluid sourcelink rate for minecraft:lava: 1.6 source/mB', 'Starbunclemania status: jars=0 sourcelinks=0 condensers=0 mixers=0 total_source=0 rates=7']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Fluid Containment Jar] from loot table starbunclemania:blocks/fluid_jar\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Fluid Sourcelink] from loot table starbunclemania:blocks/fluid_sourcelink\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Source Condenser] from loot table starbunclemania:blocks/source_condenser\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Furnace] from loot table starbunclemania:blocks/smelting_wixie_cauldron\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Wixie's Crucible] from loot table starbunclemania:blocks/crucible_wixie_cauldron\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Direction Scroll] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.starbunclemania.wyrm_degree] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.starbunclemania.alak_hat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Glyph: Pickup Fluid] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Glyph: Place Fluid] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.starbunclemania.star_balloon] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Sword of the Starb] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Wand of Sacred Nug] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Starbucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [StarbAttery] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Filled 2000 mB of minecraft:lava at (2, 100, 0).\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='2000 mB' matched=True seen=['Dropped 1 [Fluid Containment Jar] from loot table starbunclemania:blocks/fluid_jar', 'Changed the block at 16, 100, 0', 'Changed the block at 14, 100, 0', 'Changed the block at 12, 100, 0', 'Changed the block at 10, 100, 0']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"(2, 100, 0) Fluid Sourcelink: source 0/5000 | tank 2000/6000 mB minecraft:lava\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Fluid Sourcelink' matched=True seen=['Dropped 1 [Fluid Sourcelink] from loot table starbunclemania:blocks/fluid_sourcelink', 'Dropped 1 [Fluid Containment Jar] from loot table starbunclemania:blocks/fluid_jar', 'Changed the block at 16, 100, 0', 'Changed the block at 14, 100, 0', 'Changed the block at 12, 100, 0']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No Starbunclemania machine tracked at (99, 100, 99).\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='No Starbunclemania machine tracked' matched=True seen=['Dropped 1 [Source Condenser] from loot table starbunclemania:blocks/source_condenser', 'Dropped 1 [Fluid Sourcelink] from loot table starbunclemania:blocks/fluid_sourcelink', 'Dropped 1 [Fluid Containment Jar] from loot table starbunclemania:blocks/fluid_jar', 'Changed the block at 16, 100, 0', 'Changed the block at 14, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null",
-  "elapsed_s": 4.47
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/3da836595da0db89\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block models incomplete (assets/starbunclemania/models/block/wixie_mixer.json); using the missing model\nHorizon: missing block model starbunclemania:block/wixie_mixer: assets/starbunclemania/models/block/wixie_mixer.json\nHorizon: missing block model starbunclemania:block/wixie_grill_full: assets/starbunclemania/models/block/wixie_grill_full.json\nHorizon: missing block model starbunclemania:block/wixie_cooking_pot: assets/starbunclemania/models/block/wixie_cooking_pot.json\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.34s\nload pack tables: 2.44s\nload items: 2.62s\nHorizon: resources loaded in 2.7s; 37852 block states, 1718 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-starbunclemania-160880-23939.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=4b8f07 features=5ec94c packs=49dc46 resources=cebaf8 defaults=aea917 recipes=9f174a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 326.237152ms\nHorizon: live features ready in 364.831582ms\nHorizon: network recipes key: mods=8fbb17 features=4ed845 packs=826b62 resources=204c80 defaults=9ca260 recipes=1612e8\nHorizon: the network recipes are built (29 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.92
 }

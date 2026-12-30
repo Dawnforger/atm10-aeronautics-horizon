@@ -18,9 +18,11 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import zipfile
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
@@ -646,6 +648,12 @@ def loot_condition_26(cond: dict):
     return out
 
 
+def _int_if_whole(v):
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    return v
+
+
 def loot_26(node):
     if isinstance(node, list):
         return [loot_26(n) for n in node]
@@ -659,14 +667,332 @@ def loot_26(node):
             conds = [loot_condition_26(c) for c in v]
             out["condition"] = conds[0] if len(conds) == 1 else {"type": "minecraft:all_of", "terms": conds}
         elif k == "functions":
-            out["modifier"] = [
-                loot_26({("type" if fk == "function" else fk): fv for fk, fv in f.items()})
-                for f in v
-            ]
+            mods = []
+            for f in v:
+                mf = loot_26({("type" if fk == "function" else fk): fv for fk, fv in f.items()})
+                if mf.get("type") == "minecraft:set_count":
+                    if mf.get("add") is False:
+                        mf.pop("add", None)
+                    c = mf.get("count")
+                    if isinstance(c, dict) and c.get("type") == "minecraft:uniform":
+                        c["min"] = _int_if_whole(c.get("min"))
+                        c["max"] = _int_if_whole(c.get("max"))
+                    else:
+                        mf["count"] = _int_if_whole(c)
+                mods.append(mf)
+            out["modifier"] = mods
         elif k == "bonus_rolls" and not v:
             continue
+        elif k == "rolls":
+            out[k] = _int_if_whole(v)
         else:
             out[k] = loot_26(v)
+    return out
+
+
+def write_png_rgba(path: Path, width: int, height: int, pixels: list[tuple[int, int, int, int]]) -> None:
+    """Minimal clean-room RGBA PNG encoder using stdlib struct+zlib."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = bytearray()
+    for y in range(height):
+        raw.append(0)
+        for x in range(width):
+            r, g, b, a = pixels[y * width + x]
+            raw.extend((r, g, b, a))
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
+    path.write_bytes(png)
+
+
+def _clamp_u8(v: int) -> int:
+    return max(0, min(255, v))
+
+
+def generate_cleanroom_compat_assets() -> tuple[int, int]:
+    """Generate clean-room procedural PNGs and model overrides replacing absent happyhallows refs.
+
+    Covers all 40 mantel models (20 pine wood variants + 20 Halloween deco garlands) and 9
+    compat textures so zero textures are missing and zero external namespaces are referenced.
+    """
+    compat_dir = ASSETS_DIR / NS / "textures" / "block" / "compat"
+    compat_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Four clean-room stripped pine wood grain 16x16 textures
+    wood_palettes = {
+        "stripped_pine_log": (196, 162, 114),
+        "stripped_exposed_pine_log": (176, 138, 96),
+        "stripped_weathered_pine_log": (132, 120, 102),
+        "stripped_aged_pine_log": (96, 74, 56),
+    }
+    tex_names: list[str] = []
+    for name, (br, bg, bb) in wood_palettes.items():
+        px: list[tuple[int, int, int, int]] = []
+        for y in range(16):
+            for x in range(16):
+                # Subtle vertical grain + knots (deterministic clean-room pattern)
+                streak = ((x * 3 + (y // 3)) % 5) - 2
+                fine = 1 if ((x * 7 + y * 5) % 11 == 0) else 0
+                delta = streak * 5 + fine * 4
+                if x in (0, 15):
+                    delta -= 8
+                px.append((_clamp_u8(br + delta), _clamp_u8(bg + delta), _clamp_u8(bb + delta), 255))
+        write_png_rgba(compat_dir / f"{name}.png", 16, 16, px)
+        tex_names.append(f"{NS}:block/compat/{name}")
+
+    # 2. Clean-room cobweb string (horizontal cord stripe with soft highlight)
+    px = []
+    for y in range(16):
+        for x in range(16):
+            if y in (6, 9):
+                px.append((210, 210, 218, 220))
+            elif y in (7, 8):
+                c = 236 if (x + y) % 2 == 0 else 222
+                px.append((c, c, min(255, c + 6), 255))
+            else:
+                px.append((0, 0, 0, 0))
+    write_png_rgba(compat_dir / "cobweb_string.png", 16, 16, px)
+    tex_names.append(f"{NS}:block/compat/cobweb_string")
+
+    # 3. Clean-room sparse half-cobweb lattice
+    px = []
+    for y in range(16):
+        for x in range(16):
+            on_diag = abs(x - y) == 0 or abs((15 - x) - y) == 0
+            on_arc = y in (2, 7, 12) and (x % 3 != 1)
+            on_edge = x in (0, 15) and y < 12
+            if on_diag or (on_arc and y <= 12) or on_edge:
+                px.append((228, 228, 236, 210))
+            else:
+                px.append((0, 0, 0, 0))
+    write_png_rgba(compat_dir / "cobweb_half.png", 16, 16, px)
+    tex_names.append(f"{NS}:block/compat/cobweb_half")
+
+    # 4. Clean-room bat charm sprite
+    bat_rows = [
+        "................",
+        "................",
+        "...#........#...",
+        "..###..##..###..",
+        ".#####.##.#####.",
+        "####.#.##.#.####",
+        "###..######..###",
+        "##...######...##",
+        "#....#.##.#....#",
+        "......####......",
+        ".......##.......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    px = []
+    for y, row in enumerate(bat_rows):
+        for x, ch in enumerate(row):
+            if ch == "#":
+                eye = y == 6 and x in (6, 9)
+                if eye:
+                    px.append((238, 178, 52, 255))
+                else:
+                    sh = 44 if (x + y) % 3 == 0 else 32
+                    px.append((sh, sh - 4, sh + 10, 255))
+            else:
+                px.append((0, 0, 0, 0))
+    write_png_rgba(compat_dir / "bat.png", 16, 16, px)
+    tex_names.append(f"{NS}:block/compat/bat")
+
+    # 5. Clean-room mini pumpkin charm sprite
+    px = []
+    for y in range(16):
+        for x in range(16):
+            if y in (1, 2) and x in (7, 8):
+                px.append((84, 122, 48, 255))
+            elif 3 <= y <= 13 and 2 <= x <= 13 and not ((y in (3, 13)) and (x in (2, 13))):
+                eye = y in (6, 7) and x in (4, 5, 10, 11)
+                mouth = (y == 10 and x in (5, 7, 8, 10)) or (y == 11 and x in (6, 9))
+                if eye or mouth:
+                    px.append((255, 224, 92, 255))
+                else:
+                    rib = -14 if x in (5, 10) else (10 if x in (7, 8) else 0)
+                    px.append((_clamp_u8(224 + rib), _clamp_u8(116 + rib), _clamp_u8(24 + rib // 2), 255))
+            else:
+                px.append((0, 0, 0, 0))
+    write_png_rgba(compat_dir / "pumpkin_head.png", 16, 16, px)
+    tex_names.append(f"{NS}:block/compat/pumpkin_head")
+
+    # 6. Clean-room mini skull charm sprite
+    px = []
+    for y in range(16):
+        for x in range(16):
+            in_cranium = 2 <= y <= 10 and 3 <= x <= 12 and not (y == 2 and x in (3, 12))
+            in_jaw = 11 <= y <= 13 and 5 <= x <= 10
+            if in_cranium or in_jaw:
+                eye = y in (6, 7) and x in (5, 6, 9, 10)
+                nose = y == 8 and x in (7, 8)
+                tooth_gap = y == 12 and x in (6, 8, 10)
+                if eye or nose or tooth_gap:
+                    px.append((42, 42, 48, 255))
+                else:
+                    sh = -12 if y >= 11 or x in (3, 12) else 0
+                    px.append((_clamp_u8(228 + sh), _clamp_u8(224 + sh), _clamp_u8(208 + sh), 255))
+            else:
+                px.append((0, 0, 0, 0))
+    write_png_rgba(compat_dir / "skele_head.png", 16, 16, px)
+    tex_names.append(f"{NS}:block/compat/skele_head")
+
+    # 7. Clean-room 20 pine mantel wood model overrides (inherit upstream geometry templates)
+    mantel_parts = {
+        "left_leg": "mantel_leg_left",
+        "right_leg": "mantel_leg_right",
+        "top_left": "mantel_top_left",
+        "top_middle": "mantel_top_middle",
+        "top_right": "mantel_top_right",
+    }
+    models_written = 0
+    for variant in ("pine", "exposed_pine", "weathered_pine", "aged_pine"):
+        for suffix, tmpl in mantel_parts.items():
+            out_path = ASSETS_DIR / NS / "models" / "block" / "mantels" / variant / f"{variant}_mantel_{suffix}.json"
+            cc.write_json(
+                out_path,
+                {
+                    "parent": f"{NS}:block/mantels/template/{tmpl}",
+                    "render_type": "cutout",
+                    "textures": {
+                        "wood": f"{NS}:block/compat/stripped_{variant}_log",
+                        "particle": "#wood",
+                    },
+                },
+            )
+            models_written += 1
+
+    # 8. Clean-room 20 Halloween mantel deco model overrides (simple front cord + hanging charms)
+    def flat_quad(f: list[float], t: list[float], tex_ref: str) -> dict:
+        return {
+            "from": f,
+            "to": t,
+            "faces": {
+                "north": {"uv": [0, 0, 16, 16], "texture": tex_ref},
+                "south": {"uv": [0, 0, 16, 16], "texture": tex_ref},
+            },
+        }
+
+    def deco_elements(kind: str, placement: str) -> list[dict]:
+        elems: list[dict] = []
+        if placement == "horizontal":
+            elems.append(flat_quad([0, 12.0, 14.2], [16, 13.0, 14.2], "#string"))
+            if kind != "cobweb":
+                for cx in (2.0, 6.5, 11.0):
+                    elems.append(flat_quad([cx, 8.8, 14.28], [cx + 3.0, 11.8, 14.28], "#charm"))
+            else:
+                elems.append(flat_quad([1.0, 9.0, 14.25], [6.0, 13.0, 14.25], "#particle"))
+                elems.append(flat_quad([10.0, 9.0, 14.25], [15.0, 13.0, 14.25], "#particle"))
+        elif placement == "corner_left":
+            elems.append(flat_quad([1.5, 12.0, 14.2], [16, 13.0, 14.2], "#string"))
+            elems.append(flat_quad([1.5, 0, 14.2], [2.5, 12.5, 14.2], "#string"))
+            if kind != "cobweb":
+                elems.append(flat_quad([7.0, 8.8, 14.28], [10.0, 11.8, 14.28], "#charm"))
+                elems.append(flat_quad([1.0, 4.0, 14.28], [4.0, 7.0, 14.28], "#charm"))
+            else:
+                elems.append(flat_quad([1.5, 7.0, 14.25], [7.5, 13.0, 14.25], "#particle"))
+        elif placement == "corner_right":
+            elems.append(flat_quad([0, 12.0, 14.2], [14.5, 13.0, 14.2], "#string"))
+            elems.append(flat_quad([13.5, 0, 14.2], [14.5, 12.5, 14.2], "#string"))
+            if kind != "cobweb":
+                elems.append(flat_quad([6.0, 8.8, 14.28], [9.0, 11.8, 14.28], "#charm"))
+                elems.append(flat_quad([12.0, 4.0, 14.28], [15.0, 7.0, 14.28], "#charm"))
+            else:
+                elems.append(flat_quad([8.5, 7.0, 14.25], [14.5, 13.0, 14.25], "#particle"))
+        elif placement == "leg_left":
+            elems.append(flat_quad([1.5, 0, 14.2], [2.5, 16, 14.2], "#string"))
+            if kind != "cobweb":
+                elems.append(flat_quad([0.5, 10.0, 14.28], [3.5, 13.0, 14.28], "#charm"))
+                elems.append(flat_quad([0.5, 3.0, 14.28], [3.5, 6.0, 14.28], "#charm"))
+            else:
+                elems.append(flat_quad([1.0, 6.0, 14.25], [5.0, 11.0, 14.25], "#particle"))
+        else:  # leg_right
+            elems.append(flat_quad([13.5, 0, 14.2], [14.5, 16, 14.2], "#string"))
+            if kind != "cobweb":
+                elems.append(flat_quad([12.5, 10.0, 14.28], [15.5, 13.0, 14.28], "#charm"))
+                elems.append(flat_quad([12.5, 3.0, 14.28], [15.5, 6.0, 14.28], "#charm"))
+            else:
+                elems.append(flat_quad([11.0, 6.0, 14.25], [15.0, 11.0, 14.25], "#particle"))
+        return elems
+
+    deco_charms = {
+        "bat": f"{NS}:block/compat/bat",
+        "cobweb": None,
+        "pumpkin": f"{NS}:block/compat/pumpkin_head",
+        "skull": f"{NS}:block/compat/skele_head",
+    }
+    placements = [
+        ("corner", "corner_left"),
+        ("corner", "corner_right"),
+        ("horiz", "horizontal"),
+        ("vert", "leg_left"),
+        ("vert", "leg_right"),
+    ]
+    for kind, charm_tex in deco_charms.items():
+        for subdir, place in placements:
+            tex = {
+                "string": f"{NS}:block/compat/cobweb_string",
+                "particle": f"{NS}:block/compat/cobweb_half",
+            }
+            if charm_tex is not None:
+                tex["charm"] = charm_tex
+            out_path = (
+                ASSETS_DIR / NS / "models" / "block" / "mantels" / "deco" / subdir
+                / f"garland_{kind}_mantel_{place}.json"
+            )
+            cc.write_json(
+                out_path,
+                {
+                    "parent": "minecraft:block/block",
+                    "render_type": "cutout",
+                    "textures": tex,
+                    "elements": deco_elements(kind, place),
+                },
+            )
+            models_written += 1
+
+    # 9. Atlas registration for our clean-room compat sprites
+    cc.write_json(
+        ASSETS_DIR / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": r}
+                for r in tex_names
+            ]
+        },
+    )
+    return len(tex_names), models_written
+
+
+def convert_advancement_26(obj: dict) -> dict | None:
+    """Convert a 1.21.1 recipe-unlock advancement to 26.4.1 format (`recipes` plural)."""
+    out = dict(obj)
+    criteria = out.get("criteria")
+    if isinstance(criteria, dict):
+        new_crit = {}
+        for ck, cv in criteria.items():
+            if not isinstance(cv, dict):
+                new_crit[ck] = cv
+                continue
+            trig = cv.get("trigger", "")
+            if trig.startswith("neoforge:") or trig.startswith("forge:"):
+                return None
+            nv = dict(cv)
+            if trig == "minecraft:recipe_unlocked" and isinstance(nv.get("conditions"), dict):
+                conds = dict(nv["conditions"])
+                if "recipe" in conds and "recipes" not in conds:
+                    conds["recipes"] = conds.pop("recipe")
+                nv["conditions"] = conds
+            new_crit[ck] = nv
+        out["criteria"] = new_crit
     return out
 
 
@@ -757,7 +1083,7 @@ def main() -> None:
         cc.write_json(
             DATA_DIR / NS / "horizon" / "creative_tab" / f"{NS}.json",
             {
-                "title": "itemGroup.merrymaking.merrymaking",
+                "title": "Mama's MerryMaking",
                 "icon": f"{NS}:present",
                 "items": tab_items,
             },
@@ -766,6 +1092,7 @@ def main() -> None:
         # 6. Recipes (move minecraft/recipe/* smithing recipes into merrymaking/recipe/* to avoid foreign ns collision)
         recipes_written = 0
         recipes_skipped = 0
+        emitted_recipes: set[str] = set()
         for n in sorted(names):
             if not n.endswith(".json"):
                 continue
@@ -777,7 +1104,55 @@ def main() -> None:
                 obj = convert_recipe_26(json.loads(raw))
                 fname = Path(n).name
                 cc.write_json(DATA_DIR / NS / "recipe" / fname, obj)
+                emitted_recipes.add(f"{NS}:{Path(n).stem}")
                 recipes_written += 1
+
+        # 6b. Recipe-unlock advancements (26.4.1 `recipes` plural; skip absent-mod & Patchouli book grant)
+        adv_written = 0
+        adv_skipped = 0
+        for n in sorted(names):
+            if not n.endswith(".json"):
+                continue
+            if n.startswith(f"data/{NS}/advancement/") or n.startswith("data/minecraft/advancement/"):
+                if "grant_book_on_first_join" in n:
+                    adv_skipped += 1
+                    continue
+                raw = z.read(n).decode("utf-8")
+                if has_foreign_ref(raw):
+                    adv_skipped += 1
+                    continue
+                obj = convert_advancement_26(json.loads(raw))
+                if obj is None:
+                    adv_skipped += 1
+                    continue
+                # Rewrite smithing recipe IDs moved into merrymaking namespace and skip orphaned recipe unlocks
+                rec_ok = True
+                for ck, cv in (obj.get("criteria") or {}).items():
+                    if isinstance(cv, dict) and cv.get("trigger") == "minecraft:recipe_unlocked":
+                        conds = cv.get("conditions") or {}
+                        rid = conds.get("recipes")
+                        if isinstance(rid, str):
+                            if rid.startswith("minecraft:") and f"{NS}:{rid.split(':', 1)[1]}" in emitted_recipes:
+                                conds["recipes"] = f"{NS}:{rid.split(':', 1)[1]}"
+                            elif rid.startswith(f"{NS}:") and rid not in emitted_recipes:
+                                rec_ok = False
+                rewards = obj.get("rewards")
+                if isinstance(rewards, dict) and isinstance(rewards.get("recipes"), list):
+                    fixed_r = []
+                    for r in rewards["recipes"]:
+                        if r.startswith("minecraft:") and f"{NS}:{r.split(':', 1)[1]}" in emitted_recipes:
+                            fixed_r.append(f"{NS}:{r.split(':', 1)[1]}")
+                        elif r.startswith(f"{NS}:") and r not in emitted_recipes:
+                            rec_ok = False
+                        else:
+                            fixed_r.append(r)
+                    rewards["recipes"] = fixed_r
+                if not rec_ok:
+                    adv_skipped += 1
+                    continue
+                rel = n.split("advancement/", 1)[1]
+                cc.write_json(DATA_DIR / NS / "advancement" / rel, obj)
+                adv_written += 1
 
         # 7. Loot tables (26.4.1 format: match_block, condition, modifier)
         loot_written = 0
@@ -879,17 +1254,29 @@ def main() -> None:
                 cc.write_json(MOD_DIR / out_rel, obj)
                 tags_written += 1
 
-    # Strict ARR audit: confirm NO upstream asset directories were created!
-    forbidden = ("textures", "models", "blockstates", "sounds", "lang", "geo", "animations", "patchouli_books")
+    # Generate clean-room procedural compat textures & mantel model overrides (fixes all 75 happyhallows refs)
+    compat_tex, compat_models = generate_cleanroom_compat_assets()
+
+    # Strict ARR audit: confirm NO forbidden upstream asset directories were created!
+    forbidden = ("blockstates", "sounds", "lang", "geo", "animations", "patchouli_books")
     for sub in forbidden:
         p = ASSETS_DIR / NS / sub
         if p.exists():
             raise RuntimeError(f"ARR VIOLATION: {p} must not exist!")
+    # Only clean-room textures/block/compat/ and models/block/mantels/ are allowed in mod/assets/merrymaking/
+    for p in (ASSETS_DIR / NS).rglob("*"):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(ASSETS_DIR / NS).as_posix()
+        if not (rel.startswith("items/") or rel.startswith("textures/block/compat/") or rel.startswith("models/block/mantels/")):
+            raise RuntimeError(f"ARR VIOLATION: unexpected asset file {rel}")
 
     print(
         f"[ARR_USE_JAR] blocks={len(blocks)} items={len(items)} "
         f"item_defs={len(set(blocks)|set(items))} recipes={recipes_written} (skipped={recipes_skipped}) "
-        f"loot={loot_written} (skipped={loot_skipped}) songs={songs_written} tags={tags_written} worldgen=4"
+        f"advancements={adv_written} (skipped={adv_skipped}) "
+        f"loot={loot_written} (skipped={loot_skipped}) songs={songs_written} tags={tags_written} worldgen=4 "
+        f"compat_tex={compat_tex} compat_models={compat_models}"
     )
 
 

@@ -30,32 +30,112 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 ars_creo:starbuncle_wheel[facing=north]"
+      "cmd": "ars_creo source 5500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Source: 5500 (fill=6/11, max=10000)"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 64 0 minecraft:gold_block"
+      "cmd": "ars_creo display turret Break"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Spell: Break"
     },
     {
       "action": "command",
-      "cmd": "ars_creo wheel 0 64 0"
+      "cmd": "setblock 1 100 0 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 ars_creo:starbuncle_wheel[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_creo:starbuncle_wheel[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_creo wheel 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "speed=16 RPM"
+    },
+    {
+      "action": "assert_message",
+      "contains": "capacity=256 SU"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 minecraft:gold_block"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_creo wheel 0 100 0"
     },
     {
       "action": "assert_message",
       "contains": "speed=24 RPM"
     },
     {
+      "action": "assert_message",
+      "contains": "capacity=384 SU"
+    },
+    {
       "action": "command",
-      "cmd": "give @p ars_creo:starbuncle_wheel 1"
+      "cmd": "setblock 4 100 0 ars_creo:starbuncle_wheel[facing=up]"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "ars_creo:starbuncle_wheel[facing=up]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 minecraft:gold_block"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_creo wheel 4 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "Starbuncle Wheel"
+      "contains": "speed=16 RPM"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s ars_creo:starbuncle_wheel 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_creo:starbuncle_wheel",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_creo:starbuncle_wheel",
+      "min": 2
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_creo",
     "panicked at.*ars_creo",
-    "both use the namespace"
+    "both use the namespace",
+    "recipes: invalid ingredient",
+    "invalid data file.*ars_creo",
+    "a native mod's command was left out.*ars_creo",
+    "using the missing texture for ars_creo:"
   ]
 }

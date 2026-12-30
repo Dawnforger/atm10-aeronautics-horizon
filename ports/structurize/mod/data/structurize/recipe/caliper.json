@@ -6,10 +6,10 @@
     "C N"
   ],
   "key": {
-    "I": "#c:ingots/iron",
-    "S": "#c:rods/wooden",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick",
     "C": "#minecraft:coals",
-    "N": "#c:nuggets/iron"
+    "N": "minecraft:iron_nugget"
   },
   "result": {
     "id": "structurize:caliper",

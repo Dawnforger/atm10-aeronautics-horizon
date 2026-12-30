@@ -6,11 +6,15 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill -3 99 -3 5 103 5 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "enderrf status"
     },
     {
       "action": "assert_message",
-      "contains": "enderrf:"
+      "contains": "0 energy ch (0 FE), 0 chemical ch (0 mB)"
     },
     {
       "action": "command",
@@ -18,7 +22,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "50000/100000 FE"
+      "contains": "red/green/blue energy set to 50000/100000 FE"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf battery add \"red:green:blue\" 5000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "now 55000/100000 FE"
     },
     {
       "action": "command",
@@ -26,7 +38,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "cmp=8"
+      "contains": "55000/100000 FE (cmp=8)"
     },
     {
       "action": "command",
@@ -34,7 +46,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "16000/64000 mB"
+      "contains": "mekanism:steam 16000/64000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf flask get \"cyan:cyan:cyan\""
+    },
+    {
+      "action": "assert_message",
+      "contains": "mekanism:steam 16000/64000 mB (cmp=4)"
     },
     {
       "action": "command",
@@ -46,31 +66,107 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 enderrf:ender_battery"
+      "cmd": "setblock 0 100 0 enderrf:ender_battery"
     },
     {
       "action": "command",
-      "cmd": "enderrf at 0 64 0 info"
-    },
-    {
-      "action": "assert_message",
-      "contains": "Ender Battery"
+      "cmd": "setblock 2 100 0 enderrf:ender_flask"
     },
     {
       "action": "command",
-      "cmd": "enderrf at 0 64 0 mode"
+      "cmd": "enderrf at 0 100 0 info"
     },
     {
       "action": "assert_message",
-      "contains": "Output"
+      "contains": "Ender Battery [white/white/white] mode=Input rot=0"
     },
     {
       "action": "command",
-      "cmd": "enderrf at 0 64 0 freq red green blue"
+      "cmd": "enderrf at 0 100 0 mode"
     },
     {
       "action": "assert_message",
-      "contains": "red/green/blue"
+      "contains": "Ender Battery: Mode set to: Output"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 0 100 0 freq red green blue"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Battery: Frequency set to: red/green/blue"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 0 100 0 rotate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Battery: Rotation set to: 1"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 0 100 0 lock"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Battery: Frequency locked: red/green/blue [private]"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 0 100 0 unlock"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Battery: Frequency unlocked: red/green/blue"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 2 100 0 info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Flask [white/white/white] mode=Input rot=0"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 2 100 0 freq \"cyan:cyan:cyan\""
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Flask: Frequency set to: cyan/cyan/cyan"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 2 100 0 mode"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Flask: Mode set to: Output"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 4 100 4 info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no Ender Battery/Flask at 4 100 4"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf battery clear \"red:green:blue\""
+    },
+    {
+      "action": "assert_message",
+      "contains": "red/green/blue energy cleared"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf flask clear \"cyan:cyan:cyan\""
+    },
+    {
+      "action": "assert_message",
+      "contains": "cyan/cyan/cyan chemical cleared"
     }
   ],
   "forbidden_log_patterns": [

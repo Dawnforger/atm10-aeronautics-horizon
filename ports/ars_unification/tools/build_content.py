@@ -21,7 +21,10 @@ def main():
         counts = cc.extract_filtered_data(JAR_PATH, MOD_DIR, NAMESPACES, convert_loot=True)
         assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
         cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
-        print(f"[PERMISSIVE] data={counts} assets={assets}")
+        notice = PORT_DIR / "NOTICE"
+        if notice.is_file():
+            (MOD_DIR / "NOTICE").write_bytes(notice.read_bytes())
+        print(f"[PERMISSIVE] data={counts} assets={assets} notice={(MOD_DIR / 'NOTICE').is_file()}")
     else:
         # ARR: never copy assets/data into mod/. Wire jar via [[jar]] external layer if needed.
         print(f"[ARR] Skipping asset extraction for {JAR_PATH.name}. Use cc.stage_use_jar() if external layer needed.")

@@ -4,55 +4,71 @@
     "refurbished_furniture"
   ],
   "steps": [
-    {
-      "action": "command",
-      "cmd": "rf status"
-    },
-    {
-      "action": "assert_message",
-      "contains": "449 blocks"
-    },
-    {
-      "action": "command",
-      "cmd": "rf recipes refurbished_furniture:workbench_constructing"
-    },
-    {
-      "action": "assert_message",
-      "contains": "444"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p refurbished_furniture:wrench 1"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p refurbished_furniture:cheese_toastie 4"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 64 0 refurbished_furniture:light_electricity_generator"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 3 64 0 refurbished_furniture:white_lamp"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 5 64 0 refurbished_furniture:oak_chair"
-    },
-    {
-      "action": "command",
-      "cmd": "rf power"
-    },
-    {
-      "action": "assert_message",
-      "contains": "radius=80"
-    }
+    { "action": "command", "cmd": "rf status" },
+    { "action": "assert_message", "contains": "449 blocks" },
+    { "action": "command", "cmd": "rf recipes refurbished_furniture:workbench_constructing" },
+    { "action": "assert_message", "contains": "444" },
+    { "action": "command", "cmd": "rf recipes refurbished_furniture:cutting_board_slicing" },
+    { "action": "assert_message", "contains": "41" },
+    { "action": "command", "cmd": "rf recipes refurbished_furniture:oven_baking" },
+    { "action": "assert_message", "contains": "4" },
+    { "action": "command", "cmd": "rf mail" },
+    { "action": "assert_message", "contains": "No mailboxes" },
+    { "action": "command", "cmd": "rf fluid" },
+    { "action": "assert_message", "contains": "Tracked fluid fixtures:" },
+    { "action": "command", "cmd": "rf recycle" },
+    { "action": "assert_message", "contains": "0 XP" },
+    { "action": "command", "cmd": "give @p refurbished_furniture:wrench 1" },
+    { "action": "command", "cmd": "give @p refurbished_furniture:cheese_toastie 4" },
+    { "action": "command", "cmd": "give @p refurbished_furniture:knife 1" },
+    { "action": "command", "cmd": "setblock 0 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "setblock 2 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "setblock 4 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "setblock 6 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "setblock 8 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "setblock 10 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "setblock 0 100 0 refurbished_furniture:light_electricity_generator" },
+    { "action": "command", "cmd": "setblock 2 100 0 refurbished_furniture:dark_stove" },
+    { "action": "command", "cmd": "setblock 4 100 0 refurbished_furniture:dark_fridge" },
+    { "action": "command", "cmd": "setblock 6 100 0 refurbished_furniture:dark_microwave" },
+    { "action": "command", "cmd": "setblock 8 100 0 refurbished_furniture:dark_toaster" },
+    { "action": "command", "cmd": "setblock 10 100 0 refurbished_furniture:white_lamp" },
+    { "action": "command", "cmd": "setblock 0 100 2 refurbished_furniture:oak_chair" },
+    { "action": "command", "cmd": "setblock 2 100 2 refurbished_furniture:white_sofa" },
+    { "action": "command", "cmd": "setblock 4 100 2 refurbished_furniture:oak_table" },
+    { "action": "command", "cmd": "setblock 6 100 2 refurbished_furniture:oak_bath" },
+    { "action": "command", "cmd": "setblock 8 100 2 refurbished_furniture:oak_crate" },
+    { "action": "command", "cmd": "setblock 10 100 2 refurbished_furniture:computer" },
+    { "action": "command", "cmd": "setblock 0 100 4 refurbished_furniture:frying_pan" },
+    { "action": "command", "cmd": "setblock 2 100 4 refurbished_furniture:stone_stepping_stones" },
+    { "action": "command", "cmd": "setblock 4 100 4 refurbished_furniture:oak_dark_ceiling_fan" },
+    { "action": "command", "cmd": "setblock 6 100 4 refurbished_furniture:dark_range_hood" },
+    { "action": "command", "cmd": "setblock 8 100 4 refurbished_furniture:workbench" },
+    { "action": "command", "cmd": "setblock 10 100 4 refurbished_furniture:blue_trampoline" },
+    { "action": "command", "cmd": "rf power" },
+    { "action": "assert_message", "contains": "radius=80" },
+    { "action": "command", "cmd": "rf link 0 100 0 10 100 0" },
+    { "action": "assert_message", "contains": "Linked" },
+    { "action": "command", "cmd": "rf power" },
+    { "action": "assert_message", "contains": "links=1" },
+    { "action": "command", "cmd": "loot give @p mine 0 100 2" },
+    { "action": "assert_message", "contains": "oak_chair" },
+    { "action": "command", "cmd": "loot give @p mine 8 100 2" },
+    { "action": "assert_message", "contains": "oak_crate" },
+    { "action": "command", "cmd": "loot give @p mine 2 100 0" },
+    { "action": "assert_message", "contains": "dark_stove" },
+    { "action": "command", "cmd": "loot give @p mine 4 100 0" },
+    { "action": "assert_message", "contains": "dark_fridge" },
+    { "action": "command", "cmd": "loot give @p mine 0 100 4" },
+    { "action": "assert_message", "contains": "frying_pan" }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*refurbished_furniture",
     "panicked at.*refurbished_furniture",
     "Part is attached twice",
-    "unregistered serializer"
+    "unregistered serializer",
+    "recipes: invalid ingredient",
+    "invalid data file.*refurbished_furniture",
+    "using the missing texture for refurbished_furniture:"
   ]
 }

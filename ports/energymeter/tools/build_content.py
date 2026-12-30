@@ -59,6 +59,46 @@ def main() -> None:
         {"model": {"type": "minecraft:model", "model": "energymeter:block/normal"}},
     )
 
+    # Clean-room block atlas manifest registering all 32 jar block textures for Horizon 0342a42.
+    block_textures = [
+        "energymeter:block/corner_d",
+        "energymeter:block/corner_d_front",
+        "energymeter:block/corner_dl",
+        "energymeter:block/corner_dl_front",
+        "energymeter:block/corner_dr",
+        "energymeter:block/corner_dr_front",
+        "energymeter:block/corner_l",
+        "energymeter:block/corner_l_front",
+        "energymeter:block/corner_r",
+        "energymeter:block/corner_r_front",
+        "energymeter:block/corner_u",
+        "energymeter:block/corner_u_front",
+        "energymeter:block/corner_ul",
+        "energymeter:block/corner_ul_front",
+        "energymeter:block/corner_ur",
+        "energymeter:block/corner_ur_front",
+        "energymeter:block/horizontal",
+        "energymeter:block/horizontal_front",
+        "energymeter:block/middle",
+        "energymeter:block/middle_front",
+        "energymeter:block/normal",
+        "energymeter:block/normal_front",
+        "energymeter:block/side_d",
+        "energymeter:block/side_d_front",
+        "energymeter:block/side_l",
+        "energymeter:block/side_l_front",
+        "energymeter:block/side_r",
+        "energymeter:block/side_r_front",
+        "energymeter:block/side_u",
+        "energymeter:block/side_u_front",
+        "energymeter:block/vertical",
+        "energymeter:block/vertical_front",
+    ]
+    write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": [{"type": "minecraft:single", "resource": res} for res in block_textures]},
+    )
+
     # Horizon 26.4.1 block declarations (matching upstream Registration.registerBlock:
     # strength 2.0f, MapColor.METAL, SoundType.METAL, simple block item).
     write_json(
@@ -137,7 +177,7 @@ def main() -> None:
         },
     )
 
-    # Block loot tables (self-drop with survives_explosion).
+    # Block loot tables (MC 26.4.1 schema: singular `condition: {type}`, int `rolls`).
     for block_name in ("meter", "monitor"):
         write_json(
             MOD_DIR / "data" / "energymeter" / "loot_table" / "blocks" / f"{block_name}.json",
@@ -145,17 +185,16 @@ def main() -> None:
                 "type": "minecraft:block",
                 "pools": [
                     {
-                        "bonus_rolls": 0.0,
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
+                        "condition": {"type": "minecraft:survives_explosion"},
                         "entries": [{"type": "minecraft:item", "name": f"energymeter:{block_name}"}],
-                        "rolls": 1.0,
+                        "rolls": 1,
                     }
                 ],
                 "random_sequence": f"energymeter:blocks/{block_name}",
             },
         )
 
-    # Recipe unlock advancements.
+    # Recipe unlock advancements (MC 26.4.1 schema: `conditions.recipes`).
     write_json(
         MOD_DIR / "data" / "energymeter" / "advancement" / "recipes" / "misc" / "meter.json",
         {
@@ -166,7 +205,7 @@ def main() -> None:
                     "trigger": "minecraft:inventory_changed",
                 },
                 "has_the_recipe": {
-                    "conditions": {"recipe": "energymeter:meter"},
+                    "conditions": {"recipes": "energymeter:meter"},
                     "trigger": "minecraft:recipe_unlocked",
                 },
             },
@@ -184,7 +223,7 @@ def main() -> None:
                     "trigger": "minecraft:inventory_changed",
                 },
                 "has_the_recipe": {
-                    "conditions": {"recipe": "energymeter:monitor"},
+                    "conditions": {"recipes": "energymeter:monitor"},
                     "trigger": "minecraft:recipe_unlocked",
                 },
             },

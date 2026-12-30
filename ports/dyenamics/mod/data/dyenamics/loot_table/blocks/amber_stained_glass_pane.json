@@ -3,11 +3,11 @@
   "pools": [
     {
       "rolls": 1,
+      "condition": "minecraft:tool/can_silk_touch",
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dyenamics:amber_stained_glass_pane",
-          "condition": "minecraft:tool/can_silk_touch"
+          "name": "dyenamics:amber_stained_glass_pane"
         }
       ]
     }

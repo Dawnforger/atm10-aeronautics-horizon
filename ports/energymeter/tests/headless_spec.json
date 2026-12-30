@@ -24,26 +24,38 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 energymeter:meter[facing=north]"
+      "cmd": "fill -2 99 -2 5 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 energymeter:meter[facing=north]"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 64,
+      "y": 100,
       "z": 0,
       "contains": "energymeter:meter"
     },
     {
       "action": "command",
-      "cmd": "energymeter io 0 64 0 south in"
+      "cmd": "energymeter io 0 100 0 north in"
     },
     {
       "action": "assert_message",
-      "contains": "IN"
+      "contains": "front face is reserved"
     },
     {
       "action": "command",
-      "cmd": "energymeter io 0 64 0 east out 4"
+      "cmd": "energymeter io 0 100 0 south in"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set south = IN"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter io 0 100 0 east out 4"
     },
     {
       "action": "assert_message",
@@ -51,7 +63,7 @@
     },
     {
       "action": "command",
-      "cmd": "energymeter set 0 64 0 limit 1000*2"
+      "cmd": "energymeter set 0 100 0 limit 1000*2"
     },
     {
       "action": "assert_message",
@@ -59,19 +71,27 @@
     },
     {
       "action": "command",
-      "cmd": "energymeter inject 0 64 0 5000"
+      "cmd": "energymeter inject 0 100 0 5000"
     },
     {
       "action": "assert_message",
       "contains": "Injected 2000 FE"
     },
     {
+      "action": "assert_message",
+      "contains": "est. 400.0 FE/t"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.4
+    },
+    {
       "action": "command",
-      "cmd": "energymeter status 0 64 0"
+      "cmd": "energymeter status 0 100 0"
     },
     {
       "action": "assert_message",
-      "contains": "400.0 FE/t"
+      "contains": "Total: 2.0 kFE"
     },
     {
       "action": "command",
@@ -83,23 +103,63 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 1 64 0 energymeter:monitor[facing=north,bottom=down,multiblock_type=normal,controller=false]"
+      "cmd": "energymeter format 2500000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2.5 MFE/t"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 64 0 energymeter:monitor[facing=north,bottom=down,multiblock_type=normal,controller=false]"
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "energymeter:meter",
+      "min": 3
     },
     {
       "action": "command",
-      "cmd": "energymeter monitor 1 64 0"
+      "cmd": "setblock 1 100 0 energymeter:monitor[facing=north,bottom=down,multiblock_type=normal,controller=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 energymeter:monitor[facing=north,bottom=down,multiblock_type=normal,controller=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 energymeter:monitor[facing=east,bottom=down,multiblock_type=normal,controller=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter monitor 1 100 0"
     },
     {
       "action": "assert_message",
       "contains": "2x1 monitor"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "energymeter:monitor",
+      "min": 5
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter reset 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reset total energy"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*energymeter",
-    "panicked at.*energymeter"
+    "panicked at.*energymeter",
+    "invalid data file.*energymeter",
+    "using the missing texture for energymeter:"
   ]
 }

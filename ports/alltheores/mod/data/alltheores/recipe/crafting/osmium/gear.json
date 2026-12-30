@@ -7,12 +7,8 @@
     " a "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/osmium"
-    },
-    "n": {
-      "item": "minecraft:iron_nugget"
-    }
+    "a": "#c:ingots/osmium",
+    "n": "minecraft:iron_nugget"
   },
   "result": {
     "id": "alltheores:osmium_gear",

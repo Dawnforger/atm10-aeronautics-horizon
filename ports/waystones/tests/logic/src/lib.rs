@@ -428,4 +428,60 @@ mod tests {
         assert_eq!(format_distance(&overworld(0, 64, 0), &overworld(3, 64, 4)), "5m");
         assert_eq!(format_distance(&overworld(0, 64, 0), &nether(0, 64, 0)), "in The Nether");
     }
+
+    #[test]
+    fn two_block_portal_placement_plates_and_extended_save() {
+        // Two-block classification
+        assert!(is_two_block("waystones:waystone"));
+        assert!(is_two_block("waystones:blackstone_waystone"));
+        assert!(is_two_block("waystones:red_sharestone"));
+        assert!(is_two_block("waystones:white_portstone"));
+        assert!(is_two_block("waystones:warp_portal"));
+        assert!(!is_two_block("waystones:warp_plate"));
+        assert!(!is_two_block("waystones:fleeting_memorial"));
+
+        // Portal placement requires both lower and upper air blocks
+        let placed = find_portal_placement([0, 64, 0], |p| {
+            // Block [1,65,0] (upper of first offset) and [-1,64,0] (lower of second offset)
+            p != [1, 65, 0] && p != [-1, 64, 0]
+        });
+        assert_eq!(placed, Some([0, 64, 1]));
+        let none = find_portal_placement([0, 64, 0], |_| false);
+        assert_eq!(none, None);
+
+        // Linked plates tracking & removal cleanup
+        let mut reg = WaystoneRegistry::new();
+        let w = reg
+            .register_waystone("waystones:waystone", overworld(0, 64, 0), Some("Hub".into()), Some(P1), WaystoneOrigin::Player, WaystoneVisibility::Activation)
+            .unwrap();
+        let p_pos = overworld(2, 64, 0);
+        let _plate = reg
+            .register_waystone("waystones:warp_plate", p_pos.clone(), None, Some(P1), WaystoneOrigin::Player, WaystoneVisibility::Activation)
+            .unwrap();
+        reg.link_warp_plate(&p_pos, w).unwrap();
+        assert_eq!(reg.linked_plates_targeting(w), vec![p_pos.clone()]);
+
+        // Extended save persists bound_scroll_target, attuned_shard_target, and groups
+        let pd = reg.players.entry(P1).or_default();
+        pd.bound_scroll_target = Some(w);
+        pd.attuned_shard_target = Some((w, Some(3)));
+        pd.add_to_group("Bases", w);
+        let saved = reg.to_save_string();
+        let loaded = WaystoneRegistry::from_save_string(&saved);
+        assert_eq!(loaded.players[&P1].bound_scroll_target, Some(w));
+        assert_eq!(loaded.players[&P1].attuned_shard_target, Some((w, Some(3))));
+        assert_eq!(loaded.players[&P1].groups.get("Bases"), Some(&vec![w]));
+
+        // Legacy save (without B/G lines) loads cleanly
+        let legacy = format!(
+            "NEXT_ID\t2\nW\t1\tLegacy\twaystone\twaystone\tplayer\tactivation\tminecraft:overworld\t0\t64\t0\t{P1:032x}\t-\nP\t{P1:032x}\t1\t1\t-\t\n"
+        );
+        let loaded_legacy = WaystoneRegistry::from_save_string(&legacy);
+        assert_eq!(loaded_legacy.waystones.len(), 1);
+        assert_eq!(loaded_legacy.players[&P1].bound_scroll_target, None);
+
+        // Removing target clears warp plate link
+        reg.remove_at(&overworld(0, 64, 0)).unwrap();
+        assert!(reg.get_by_pos(&p_pos).unwrap().linked_target.is_none());
+    }
 }

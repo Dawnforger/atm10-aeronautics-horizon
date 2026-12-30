@@ -35,6 +35,9 @@ mod tests {
         assert_eq!(CAULDRON_MB_PER_LEVEL * u32::from(CAULDRON_MAX_LEVEL), BUCKET_MB);
         assert_eq!(FRAGILE_TANK_CAPACITY_MB, 1000);
         assert_eq!(FRAGILE_TANK_AMPLIFIED_UNIT_MB, 250);
+        assert_eq!(FRAGILE_TANK_EXPLOSION_MIN_POWER, 1.0);
+        assert_eq!(FRAGILE_TANK_EXPLOSION_MAX_POWER, 4.0);
+        assert!(FRAGILE_TANK_EXPLOSION_CAUSES_FIRE);
         assert_eq!(FAN_PRIORITY_FREEZING, 600);
         assert_eq!(FAN_PRIORITY_COLORING, 500);
         assert_eq!(FAN_PRIORITY_ENDING, 350);
@@ -146,10 +149,43 @@ mod tests {
 
         assert!(is_explosive_fluid("immersiveengineering:biodiesel"));
         assert!(!is_explosive_fluid("minecraft:water"));
+        // Exact upstream lerp(fullness, minPower=1.0, maxPower=4.0)
+        assert_eq!(
+            classify_fragile_break_effect("c:crude_oil", 250),
+            FragileBreakEffect::Explosion { power: 1.75 }
+        );
+        assert_eq!(
+            classify_fragile_break_effect("c:crude_oil", 500),
+            FragileBreakEffect::Explosion { power: 2.5 }
+        );
         assert_eq!(
             classify_fragile_break_effect("c:crude_oil", 750),
-            FragileBreakEffect::Explosion { power: 3.0 }
+            FragileBreakEffect::Explosion { power: 3.25 }
         );
+        assert_eq!(
+            classify_fragile_break_effect("c:crude_oil", 1000),
+            FragileBreakEffect::Explosion { power: 4.0 }
+        );
+
+        // Comparator signal (0..=15)
+        assert_eq!(comparator_signal_for_tank(0, 1000), 0);
+        assert_eq!(comparator_signal_for_tank(1, 1000), 1);
+        assert_eq!(comparator_signal_for_tank(500, 1000), 8);
+        assert_eq!(comparator_signal_for_tank(1000, 1000), 15);
+        assert_eq!(comparator_signal_for_tank(500, 0), 0);
+
+        // Fluid Hatch placement orientation (refuses vertical faces)
+        assert_eq!(hatch_placement_facing("up"), None);
+        assert_eq!(hatch_placement_facing("down"), None);
+        assert_eq!(hatch_placement_facing("north"), Some(HorizontalFacing::South));
+        assert_eq!(hatch_placement_facing("south"), Some(HorizontalFacing::North));
+        assert_eq!(hatch_placement_facing("west"), Some(HorizontalFacing::East));
+        assert_eq!(hatch_placement_facing("east"), Some(HorizontalFacing::West));
+
+        // Dye bucket opaque signed ARGB tints for MC 26.4.1 items/*.json
+        assert_eq!(dye_bucket_tint_argb(0xF9FFFE), -0x06_0002);
+        assert_eq!(dye_bucket_tint_argb(0xB02E26), -0x4F_D1DA);
+        assert_eq!(dye_bucket_tint_argb(0x1D1D21), -0xE2_E2DF);
     }
 
     #[test]

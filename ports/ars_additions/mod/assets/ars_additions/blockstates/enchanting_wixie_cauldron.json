@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "ars_nouveau:block/enchanting_apparatus"
+      "model": "ars_additions:block/enchanting_wixie_cauldron"
     }
   }
 }

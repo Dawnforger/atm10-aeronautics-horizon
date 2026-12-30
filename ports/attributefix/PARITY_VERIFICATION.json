@@ -1,0 +1,16 @@
+{
+  "port_id": "attributefix",
+  "verdict": "APPROVED",
+  "parity_pct": 95,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 widen_attribute_bounds takes the union of bounds and cannot narrow inside vanilla min/max.",
+    "Bounds freeze during Hooks::register; config_reloading flags edits as pending restart.",
+    "RegistrationContext::instance_dir() is data-only (native target reads config/attributefix/ read-only with symlink/traversal/4MiB guards).",
+    "register_configs registers all 40 vanilla MC 26.4.1 attributes (lacks RegistrationContext to auto-generate files for unknown third-party attributes)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (09e1ff6012d5...95ae) and dist/attributefix.hmod (28,075 B, 9 entries, PERMISSIVE_EXTRACT LGPL-2.1, logo.png + 12 lang keys, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 17/17 logic + 5/5 FakeHost tests. wave_verify.py passed 30/30 steps (3.81s, 0 log errors): list, legacy generic.max_health info, unmanaged step_height, errors=0, and live attribute @s base set/get beyond vanilla caps for all 5 core attributes (2000, 100, 150, 5000, 50). Honest parity graded 95%. visual: n/a (0 declared blocks)."
+}

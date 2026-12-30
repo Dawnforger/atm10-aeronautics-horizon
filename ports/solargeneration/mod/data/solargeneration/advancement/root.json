@@ -12,7 +12,7 @@
     }
   },
   "display": {
-    "background": "solargeneration:textures/gui/advancements.png",
+    "background": "solargeneration:gui/advancements",
     "description": {
       "translate": "advancements.solargeneration.root.desc"
     },

@@ -10,7 +10,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -20,7 +20,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Could not find a structure of type \"mvs:cathedral\" nearby' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+      "detail": "needle='mvs:cathedral' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
     },
     {
       "step": "2:command",
@@ -30,7 +30,7 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='Could not find a structure of type \"mvs:ocean_tower\" nearby' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+      "detail": "needle='mvs:ocean_tower' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
     },
     {
       "step": "4:command",
@@ -40,40 +40,180 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+      "detail": "needle='mvs:crimson_enchanting_table' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 10 items\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Could not find a structure of type \\\"mvs:dead_tree_dark_oak\\\" nearby\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Dropped' matched=True seen=['Dropped 10 items', 'Dropped 10 items', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+      "detail": "needle='mvs:dead_tree_dark_oak' matched=True seen=['Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 7 items\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_0/log_pile/acacia_log_pile\\\" at -20, 70, -20\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Dropped' matched=True seen=['Dropped 7 items', 'Dropped 10 items', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+      "detail": "needle='Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
     },
     {
-      "step": "10:command",
+      "step": "10:assert_block",
       "ok": true,
-      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+      "detail": "{\"block\":\"minecraft:coarse_dirt\",\"loaded\":true,\"pos\":[-20,70,-19],\"state\":\"minecraft:coarse_dirt\"}"
     },
     {
-      "step": "11:assert_message",
+      "step": "11:command",
       "ok": true,
-      "detail": "needle='Dropped' matched=True seen=['Dropped 7 items', 'Dropped 10 items', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_0/ocean_tower\\\" at 24, 64, -20\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_0/ocean_tower\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_0/other_decoration/crimson_enchanting_table\\\" at -24, 70, 24\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_0/other_decoration/crimson_enchanting_table\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_5/carts/cart\\\" at -12, 70, -12\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_5/carts/cart\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_5/sunzi_gate\\\" at 16, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_5/sunzi_gate\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_9/well/wells/nether_well\\\" at 0, 70, -20\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_9/well/wells/nether_well\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:nether_bricks\",\"loaded\":true,\"pos\":[0,70,-18],\"state\":\"minecraft:nether_bricks\"}"
+    },
+    {
+      "step": "22:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:red_nether_bricks\",\"loaded\":true,\"pos\":[1,70,-19],\"state\":\"minecraft:red_nether_bricks\"}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_9/cathedral/base/bottom\\\" at -24, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_9/cathedral/base/bottom\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_9/jungle_tower/base\\\" at 0, 70, 20\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_9/jungle_tower/base\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"mvs:1_21_9/cartographer_tower/base\\\" at 20, 70, 24\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"mvs:1_21_9/cartographer_tower/base\"' matched=True seen=['Loaded template \"mvs:1_21_0/log_pile/acacia_log_pile\" at -20, 70, -20', 'Could not find a structure of type \"mvs:dead_tree_dark_oak\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 11 items\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 8 items\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 7 items\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 5 items\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 3 items\"],\"ok\":true}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 items\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 2 items\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 8 items\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 5 items\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 0 items\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Loaded template \"mvs:1_21_9/jungle_tower/base\" at 0, 70, 20', 'Loaded template \"mvs:1_21_9/cathedral/base/bottom\" at -24, 70, 0', 'Loaded template \"mvs:1_21_9/well/wells/nether_well\" at 0, 70, -20', 'Loaded template \"mvs:1_21_5/sunzi_gate\" at 16, 70, 0', 'Loaded template \"mvs:1_21_5/carts/cart\" at -12, 70, -12']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-moogs_voyager_structures-i64_yfad/game/.horizon-cache/mod-content/9d5d6e7067a216d4\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.02s\nload pack tables: 4.10s\nload items: 4.30s\nHorizon: resources loaded in 4.4s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-moogs_voyager_structures-212822-47673.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=d9891a features=5a36f6 packs=039bc7 resources=7d30e6 defaults=e38283 recipes=f94f01\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 244.434948ms\nHorizon: live features ready in 281.956406ms\nHorizon: network recipes key: mods=a00462 features=3306ee packs=ee3727 resources=274f56 defaults=853291 recipes=87066d\nHorizon: the network recipes are built (52 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[12:59:16] [Server thread/INFO]: System chat: Player48608 has made the advancement [Acquire Hardware]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 8.8
+  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-moogs_voyager_structures-2blecljy/game/.horizon-cache/mod-content/a04e917248274af6\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.11s\nload pack tables: 2.20s\nload items: 2.35s\nHorizon: resources loaded in 2.4s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-moogs_voyager_structures-121319-28052.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=d9891a features=5a36f6 packs=039bc7 resources=933ed8 defaults=bcb565 recipes=da9e76\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 245.227471ms\nHorizon: live features ready in 282.367158ms\nHorizon: network recipes key: mods=a00462 features=3306ee packs=ee3727 resources=d9b2a0 defaults=6ed6f6 recipes=bea844\nHorizon: the network recipes are built (52 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[18:50:34] [Server thread/INFO]: System chat: Player29308 has made the advancement [Acquire Hardware]\n[18:50:34] [Server thread/INFO]: System chat: Player29308 has made the advancement [Diamonds!]\n[18:50:34] [Server thread/INFO]: System chat: Player29308 has made the advancement [Suit Up]\n[18:50:34] [Server thread/INFO]: System chat: Player29308 has made the advancement [Cover Me with Diamonds]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.74
 }

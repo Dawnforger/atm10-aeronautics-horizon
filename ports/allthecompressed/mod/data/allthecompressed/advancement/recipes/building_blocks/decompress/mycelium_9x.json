@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/mycelium_9x"
+        "recipes": [
+          "allthecompressed:decompress/mycelium_9x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

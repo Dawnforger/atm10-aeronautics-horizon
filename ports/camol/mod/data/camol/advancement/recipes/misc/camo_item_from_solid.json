@@ -6,7 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": "camol:camo_item"
+            "items": "camol:solid_camo_item"
           }
         ]
       }
@@ -14,7 +14,9 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "camol:convert_solid_camo_item"
+        "recipes": [
+          "camol:convert_solid_camo_item"
+        ]
       }
     }
   },

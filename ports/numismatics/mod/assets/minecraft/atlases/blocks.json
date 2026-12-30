@@ -1,1 +1,364 @@
-{"sources":[{"type":"single","resource":"numismatics:entity/tophat"}]}
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "numismatics:block/bank_terminal/bank_terminal_back"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/bank_terminal/bank_terminal_drum"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/bank_terminal/bank_terminal_drum_endcap"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/bank_terminal/bank_terminal_front"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/bank_terminal/bank_terminal_reading_comb"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/bank_terminal/bank_terminal_side"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/bank_terminal/industrial_iron_block_top"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/compat/andesite_casing"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/compat/blaze_banker_cage"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/compat/blaze_banker_core"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/compat/brass_casing"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/depositor/andesite_depositor_select"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/depositor/andesite_depositor_slot"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/depositor/andesite_depositor_slot_locked"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/depositor/brass_depositor_select"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/depositor/brass_depositor_slot"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/depositor/brass_depositor_slot_locked"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/register/brass_casing_short"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/register/smart_register_back"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/register/smart_register_drum"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/register/smart_register_drum_endcap"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/register/smart_register_face"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/register/smart_register_reading_comb"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/register/smart_register_side"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/salepoint/brass_casing_xshort"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/salepoint/salepoint_face"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/brass_casing_short"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/creative_casing"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/creative_casing_short"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/creative_display_case_front"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/creative_display_case_plate"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/display_case_front"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/display_case_plate"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:block/shop/vendor/framed_glass_small"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:entity/tophat"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/black_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/blue_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/brown_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/cyan_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/gray_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/green_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/light_blue_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/light_gray_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/lime_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/magenta_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/orange_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/pink_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/purple_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/red_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/white_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/authorized_card/yellow_authorized_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/banking_guide"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/black_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/blue_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/brown_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/cyan_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/gray_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/green_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/light_blue_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/light_gray_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/lime_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/magenta_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/orange_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/pink_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/purple_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/red_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/white_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/card/yellow_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/coin/bevel"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/coin/cog"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/coin/crown"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/coin/sprocket"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/coin/spur"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/coin/sun"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/black_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/blue_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/brown_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/cyan_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/gray_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/green_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/light_blue_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/light_gray_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/lime_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/magenta_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/orange_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/pink_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/purple_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/red_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/white_id_card"
+    },
+    {
+      "type": "single",
+      "resource": "numismatics:item/id_card/yellow_id_card"
+    }
+  ]
+}

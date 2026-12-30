@@ -19,8 +19,22 @@ pub const AE2_WIRELESS_BOOSTER_ID: &str = "ae2:wireless_booster";
 /// Mod ID of Applied Energistics 2 (required upstream for the mixin targets and infinity card recipe).
 pub const AE2_MOD_ID: &str = "ae2";
 
+/// Upstream `new Item.Properties().durability(0)` sets `MAX_STACK_SIZE = 1` in MC 1.16–1.21.1.
+/// (We intentionally do not emit `minecraft:max_damage = 0` in MC 26.4.1.)
+pub const CARD_MAX_STACK_SIZE: u8 = 1;
+
 /// Creative mode tab identifier (`data/aeinfinitybooster/horizon/creative_tab/aebooster.json`).
 pub const CREATIVE_TAB_ID: &str = "aeinfinitybooster:aebooster";
+
+/// Upstream translation key for the creative mode tab (`AEInfinityBooster.java`).
+pub const CREATIVE_TAB_TRANSLATION_KEY: &str = "item_group.aeinfinitybooster.tab";
+
+/// Data-pack overlay key for the conditional `infinity_card` recipe (`Hooks::data_pack_files`).
+pub const INFINITY_CARD_RECIPE_KEY: &str = "recipe/aeinfinitybooster:infinity_card";
+
+/// Data-pack overlay key for the conditional `infinity_card` unlock advancement.
+pub const INFINITY_CARD_ADVANCEMENT_KEY: &str =
+    "advancement/aeinfinitybooster:recipes/misc/infinity_card";
 
 /// Common config filename relative to `config/` (matches NeoForge `ModConfig.Type.COMMON` default).
 pub const CONFIG_FILE: &str = "aeinfinitybooster-common.toml";
@@ -394,31 +408,49 @@ pub struct AccessPointSnapshot<'a> {
     pub slot0_item: &'a str,
 }
 
-/// Evaluate `MixinWirelessTerminalMenuHost.lambda$testWap$0` for a single access point.
-pub fn evaluate_single_wap_signal(
+/// Evaluate `MixinWirelessTerminalMenuHost.lambda$testWap$0` for one grid machine (`machine`)
+/// while testing connectivity against a target access point located in `tested_wap_dimension`.
+///
+/// Upstream bytecode semantics:
+/// 1. If `machine`'s slot 0 holds `aeinfinitybooster:dimension_card`, return `(1024.0, 1024.0)`
+///    regardless of player or access-point dimensions.
+/// 2. Otherwise, check `player_dimension == tested_wap_dimension` (the *tested* `IWirelessAccessPoint`,
+///    not necessarily `machine`'s dimension).
+/// 3. If equal and `machine`'s slot 0 holds `aeinfinitybooster:infinity_card`, return `(256.0, 256.0)`.
+pub fn evaluate_grid_machine_signal(
     player_dimension: &str,
-    wap: &AccessPointSnapshot<'_>,
+    tested_wap_dimension: &str,
+    machine: &AccessPointSnapshot<'_>,
 ) -> Option<AccessPointSignal> {
-    match CardKind::from_item_id(wap.slot0_item) {
+    match CardKind::from_item_id(machine.slot0_item) {
         CardKind::DimensionCard => Some(AccessPointSignal::DIMENSION),
-        CardKind::InfinityCard if player_dimension == wap.dimension => {
+        CardKind::InfinityCard if player_dimension == tested_wap_dimension => {
             Some(AccessPointSignal::INFINITY)
         }
         _ => None,
     }
 }
 
-/// Evaluate the grid signal across all Wireless Access Points with Dimension Card priority.
-///
-/// A Dimension Card anywhere on the grid grants cross-dimensional access `(1024.0, 1024.0)` and
-/// dominates any same-dimension Infinity Card `(256.0, 256.0)`.
-pub fn evaluate_wap_signal(
+/// Convenience wrapper when testing a single access point against itself
+/// (`tested_wap_dimension == wap.dimension`).
+pub fn evaluate_single_wap_signal(
     player_dimension: &str,
-    waps: &[AccessPointSnapshot<'_>],
+    wap: &AccessPointSnapshot<'_>,
+) -> Option<AccessPointSignal> {
+    evaluate_grid_machine_signal(player_dimension, wap.dimension, wap)
+}
+
+/// Evaluate the grid signal when testing an access point in `tested_wap_dimension`,
+/// scanning every `WirelessAccessPointBlockEntity` on the same AE2 grid with deterministic
+/// Dimension Card priority.
+pub fn evaluate_wap_signal_for_tested_wap(
+    player_dimension: &str,
+    tested_wap_dimension: &str,
+    grid_waps: &[AccessPointSnapshot<'_>],
 ) -> Option<AccessPointSignal> {
     let mut best: Option<AccessPointSignal> = None;
-    for wap in waps {
-        match evaluate_single_wap_signal(player_dimension, wap) {
+    for machine in grid_waps {
+        match evaluate_grid_machine_signal(player_dimension, tested_wap_dimension, machine) {
             Some(sig) if sig == AccessPointSignal::DIMENSION => return Some(sig),
             Some(sig) => best = Some(sig),
             None => {}
@@ -428,31 +460,142 @@ pub fn evaluate_wap_signal(
 }
 
 /// Reproduces the exact `Set.forEach` overwrite order of the upstream Java bytecode in
-/// `MixinWirelessTerminalMenuHost.testWap`, where a later same-dimension Infinity Card can
-/// overwrite an earlier Dimension Card's `cir.setReturnValue(...)`.
-///
-/// Kept for parity testing and documentation; prefer [`evaluate_wap_signal`] for deterministic priority.
-pub fn evaluate_wap_signal_upstream_foreach_order(
+/// `MixinWirelessTerminalMenuHost.testWap` for a tested access point in `tested_wap_dimension`,
+/// where a later `INFINITY_CARD` on the grid can overwrite an earlier `DIMENSION_CARD`'s
+/// `cir.setReturnValue(...)` when `player_dimension == tested_wap_dimension`.
+pub fn evaluate_wap_signal_for_tested_wap_upstream_order(
     player_dimension: &str,
-    waps: &[AccessPointSnapshot<'_>],
+    tested_wap_dimension: &str,
+    grid_waps: &[AccessPointSnapshot<'_>],
 ) -> Option<AccessPointSignal> {
     let mut result = None;
-    for wap in waps {
-        if let Some(sig) = evaluate_single_wap_signal(player_dimension, wap) {
+    for machine in grid_waps {
+        if let Some(sig) =
+            evaluate_grid_machine_signal(player_dimension, tested_wap_dimension, machine)
+        {
             result = Some(sig);
         }
     }
     result
 }
 
+/// Evaluate the grid signal when testing an access point assumed to be in `waps[0]`'s dimension
+/// (or empty if `waps` is empty), with deterministic Dimension Card priority.
+pub fn evaluate_wap_signal(
+    player_dimension: &str,
+    waps: &[AccessPointSnapshot<'_>],
+) -> Option<AccessPointSignal> {
+    let tested_dim = waps.first()?.dimension;
+    evaluate_wap_signal_for_tested_wap(player_dimension, tested_dim, waps)
+}
+
+/// Reproduces the exact upstream `Set.forEach` overwrite order assuming `waps[0]` is the tested WAP.
+pub fn evaluate_wap_signal_upstream_foreach_order(
+    player_dimension: &str,
+    waps: &[AccessPointSnapshot<'_>],
+) -> Option<AccessPointSignal> {
+    let tested_dim = waps.first()?.dimension;
+    evaluate_wap_signal_for_tested_wap_upstream_order(player_dimension, tested_dim, waps)
+}
+
+/// Clean-room MC 26.4.1 JSON for `data/aeinfinitybooster/recipe/infinity_card.json`
+/// (pattern `ERE`/`RSR`/`NNN`, requiring `ae2:wireless_booster`).
+pub fn infinity_card_recipe_json() -> String {
+    format!(
+        r#"{{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {{
+    "E": "minecraft:ender_eye",
+    "N": "minecraft:netherite_ingot",
+    "R": "{AE2_WIRELESS_BOOSTER_ID}",
+    "S": "minecraft:nether_star"
+  }},
+  "pattern": [
+    "ERE",
+    "RSR",
+    "NNN"
+  ],
+  "result": {{
+    "count": 1,
+    "id": "{INFINITY_CARD_ID}"
+  }}
+}}
+"#
+    )
+}
+
+/// Clean-room MC 26.4.1 JSON for
+/// `data/aeinfinitybooster/advancement/recipes/misc/infinity_card.json`.
+pub fn infinity_card_advancement_json() -> String {
+    format!(
+        r#"{{
+  "parent": "minecraft:recipes/root",
+  "criteria": {{
+    "has_item": {{
+      "conditions": {{
+        "items": [
+          {{
+            "items": "minecraft:netherite_ingot"
+          }}
+        ]
+      }},
+      "trigger": "minecraft:inventory_changed"
+    }},
+    "has_the_recipe": {{
+      "conditions": {{
+        "recipe": "{INFINITY_CARD_ID}"
+      }},
+      "trigger": "minecraft:recipe_unlocked"
+    }}
+  }},
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_item"
+    ]
+  ],
+  "rewards": {{
+    "recipes": [
+      "{INFINITY_CARD_ID}"
+    ]
+  }}
+}}
+"#
+    )
+}
+
+/// Build the conditional data-pack overlay files emitted when AE2 (`ae2` mod or
+/// `ae2:wireless_booster` item) is available.
+pub fn conditional_data_pack_files(ae2_available: bool) -> Vec<(String, Vec<u8>)> {
+    if !ae2_available {
+        return Vec::new();
+    }
+    vec![
+        (
+            INFINITY_CARD_RECIPE_KEY.to_string(),
+            infinity_card_recipe_json().into_bytes(),
+        ),
+        (
+            INFINITY_CARD_ADVANCEMENT_KEY.to_string(),
+            infinity_card_advancement_json().into_bytes(),
+        ),
+    ]
+}
+
 /// Format a concise status report for `/aeinfinitybooster status`.
-pub fn format_status_report(config: &BoosterConfig, ae2_loaded: bool) -> String {
+pub fn format_status_report(
+    config: &BoosterConfig,
+    ae2_loaded: bool,
+    config_warnings: usize,
+) -> String {
     let inf_scaled = config.scaled_drain(CardKind::InfinityCard).unwrap_or(0);
     let dim_scaled = config.scaled_drain(CardKind::DimensionCard).unwrap_or(0);
     format!(
         "[AEInfinityBooster] items=[{INFINITY_CARD_ID}, {DIMENSION_CARD_ID}] \
+         stack={CARD_MAX_STACK_SIZE} \
          infinityCardDrain={} ({}) dimensionCardDrain={} ({}) range={} \
-         ae2_loaded={ae2_loaded} config={CONFIG_FILE}",
+         ae2_loaded={ae2_loaded} config={CONFIG_FILE} warnings={config_warnings}",
         config.infinity_card_drain,
         format_power_drain(inf_scaled),
         config.dimension_card_drain,
@@ -469,7 +612,7 @@ pub fn format_card_check(item_id: &str, config: &BoosterConfig) -> String {
     match compute_menu_stats(kind, config) {
         Some(stats) => format!(
             "[AEInfinityBooster] item={item_id} kind={kind:?} wap_allowed={allowed} \
-             restricted_override={slot_override:?} foil={} range={} drain={} (raw={})",
+             restricted_override={slot_override:?} stack={CARD_MAX_STACK_SIZE} foil={} range={} drain={} (raw={})",
             kind.is_foil(),
             format_range_label(stats.range),
             format_power_drain(stats.drain),
@@ -485,28 +628,42 @@ pub fn format_card_check(item_id: &str, config: &BoosterConfig) -> String {
 
 /// Format a signal evaluation report for `/aeinfinitybooster signal <mode> <card>`.
 pub fn format_signal_check(mode: &str, card_id: &str) -> Result<String, String> {
-    let (player_dim, wap_dim) = match mode.trim().to_ascii_lowercase().as_str() {
-        "same" => ("minecraft:overworld", "minecraft:overworld"),
-        "other" | "cross" => ("minecraft:the_nether", "minecraft:overworld"),
+    let (player_dim, tested_wap_dim, grid_card_dim) = match mode.trim().to_ascii_lowercase().as_str()
+    {
+        "same" => (
+            "minecraft:overworld",
+            "minecraft:overworld",
+            "minecraft:overworld",
+        ),
+        "other" | "cross" => (
+            "minecraft:the_nether",
+            "minecraft:overworld",
+            "minecraft:overworld",
+        ),
+        "remote_card" => (
+            "minecraft:overworld",
+            "minecraft:overworld",
+            "minecraft:the_nether",
+        ),
         other => {
             return Err(format!(
-                "[AEInfinityBooster] unknown mode '{other}'; expected 'same' or 'other'"
+                "[AEInfinityBooster] unknown mode '{other}'; expected 'same', 'other', or 'remote_card'"
             ));
         }
     };
-    let snap = AccessPointSnapshot {
-        dimension: wap_dim,
+    let machine = AccessPointSnapshot {
+        dimension: grid_card_dim,
         slot0_item: card_id,
     };
-    match evaluate_single_wap_signal(player_dim, &snap) {
+    match evaluate_grid_machine_signal(player_dim, tested_wap_dim, &machine) {
         Some(sig) => Ok(format!(
-            "[AEInfinityBooster] signal mode={mode} ({player_dim} -> {wap_dim}) card={card_id} \
-             result=connected distance={} drain={}",
+            "[AEInfinityBooster] signal mode={mode} (player={player_dim} wap={tested_wap_dim} card_wap={grid_card_dim}) \
+             card={card_id} result=connected distance={} drain={}",
             sig.distance, sig.drain
         )),
         None => Ok(format!(
-            "[AEInfinityBooster] signal mode={mode} ({player_dim} -> {wap_dim}) card={card_id} \
-             result=none"
+            "[AEInfinityBooster] signal mode={mode} (player={player_dim} wap={tested_wap_dim} card_wap={grid_card_dim}) \
+             card={card_id} result=none"
         )),
     }
 }

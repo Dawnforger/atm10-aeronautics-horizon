@@ -1,0 +1,40 @@
+{
+  "port_id": "integratedscripting",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-b2d12d270d4e/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "integratedscripting:mendesite",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "integratedscripting:part_terminal_scripting",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "integratedscripting:scripting_drive",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/integratedscripting_blocks.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

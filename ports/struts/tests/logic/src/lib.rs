@@ -22,7 +22,16 @@ mod tests {
         assert!(!is_valid_id("Bad:ID"));
         assert_eq!(MAX_SPAN, 30);
         assert_eq!(MAX_SPAN_SQR, 900.0);
-        assert_eq!(DEFAULT_VOXEL_SHAPE_RESOLUTION, 16);
+        assert_eq!(DEFAULT_VOXEL_SHAPE_RESOLUTION, 4);
+        assert_eq!(PROTOCOL_VERSION, "1.0.0");
+        assert_eq!(MAP_COLOR_METAL, 6);
+        assert_eq!(TENSION_SOUND_VOLUME, 0.5);
+        assert_eq!(TENSION_TIGHT_PITCH, 1.5);
+        assert_eq!(TENSION_SLACK_PITCH, 0.8);
+        assert!(approx(RAY_EPSILON, 1.0e-7, 1e-15));
+        assert!(approx(SURFACE_CLIP_EPSILON, 1.0e-4, 1e-12));
+        assert!(approx(TANGENT_EXTENSION, 8.0, 1e-12));
+        assert_eq!(ADJACENT_BLOCK_TOLERANCE, 0.3);
         assert_eq!(LANG_MISSING_ANCHORS, "message.bits_n_bobs.girder_strut.missing_anchors");
         assert!(approx(SURFACE_OFFSET, 0.376, 1e-12));
         assert!(approx(CLIP_PLANE_OFFSET, -0.626, 1e-12));
@@ -357,18 +366,25 @@ mod tests {
         assert_eq!(g.connection_count(), 2);
         assert_eq!(g.structure_block_count(), 8);
 
-        // Tension toggle tightens then slackens all cables on anchor `a`.
+        // Tension toggle tightens then slackens all cables on anchor `a` AND syncs peers.
         assert_eq!(g.toggle_all_cable_tension(a), Some(true));
         assert_eq!(g.anchor(a).unwrap().tensioned_offsets.len(), 2);
+        assert_eq!(g.anchor(b).unwrap().tensioned_offsets.len(), 1);
+        assert!(g.anchor(b).unwrap().tensioned_offsets.contains(&a.subtract(b)));
+        assert_eq!(g.anchor(c).unwrap().tensioned_offsets.len(), 1);
+        assert!(g.anchor(c).unwrap().tensioned_offsets.contains(&a.subtract(c)));
         assert_eq!(g.toggle_all_cable_tension(a), Some(false));
         assert_eq!(g.anchor(a).unwrap().tensioned_offsets.len(), 0);
+        assert_eq!(g.anchor(b).unwrap().tensioned_offsets.len(), 0);
+        assert_eq!(g.anchor(c).unwrap().tensioned_offsets.len(), 0);
         assert_eq!(g.toggle_all_cable_tension(BlockPos::new(99, 99, 99)), None);
 
-        // Breaking k1 destroys ONLY `b`, keeps shared anchor `a` alive with k2.
-        let out1 = g.break_strut(k1, false);
+        // Breaking k1 with wrench marks drops for player inventory first.
+        let out1 = g.break_strut_with_mode(k1, false, true);
         assert_eq!(out1.removed_connections, vec![k1]);
         assert_eq!(out1.destroyed_anchors, vec![b]);
         assert_eq!(out1.drop_count, 1);
+        assert!(out1.deliver_to_inventory);
         assert_eq!(out1.cleared_structures.len(), 4);
         assert!(g.anchor(a).is_some());
         assert_eq!(g.connection_count(), 1);
@@ -378,6 +394,7 @@ mod tests {
         assert_eq!(out2.removed_connections, vec![k2]);
         assert_eq!(out2.destroyed_anchors.len(), 2);
         assert_eq!(out2.drop_count, 2);
+        assert!(!out2.deliver_to_inventory);
         assert_eq!(g.anchor_count(), 0);
         assert_eq!(g.connection_count(), 0);
         assert_eq!(g.structure_block_count(), 0);
@@ -429,10 +446,59 @@ mod tests {
     }
 
     #[test]
-    fn model_type_default_resolution() {
+    fn model_type_default_resolution_and_clamping() {
         let m = StrutModelType::new("struts:block/segment", "struts:block/cap", 6, 6);
-        assert_eq!(m.voxel_shape_resolution_px, 16);
+        assert_eq!(m.voxel_shape_resolution_px, 4);
         assert_eq!(m.shape_size_x_px, 6);
         assert_eq!(m.shape_size_y_px, 6);
+        assert_eq!(StrutModelType::DEFAULT_WIDTH_PX, 8);
+        assert_eq!(StrutModelType::DEFAULT_HEIGHT_PX, 12);
+
+        let clamped = StrutModelType::with_resolution("struts:block/segment", "struts:block/cap", 8, 12, 0);
+        assert_eq!(clamped.voxel_shape_resolution_px, 1);
+        let neg = StrutModelType::with_resolution("struts:block/segment", "struts:block/cap", 8, 12, -5);
+        assert_eq!(neg.voxel_shape_resolution_px, 1);
+    }
+
+    #[test]
+    fn resolve_placement_pos_matches_upstream() {
+        let clicked = BlockPos::new(10, 100, 10);
+        assert_eq!(resolve_placement_pos(clicked, Direction::East, true, false), Some(clicked));
+        assert_eq!(resolve_placement_pos(clicked, Direction::East, false, true), Some(BlockPos::new(11, 100, 10)));
+        assert_eq!(resolve_placement_pos(clicked, Direction::Up, false, true), Some(BlockPos::new(10, 101, 10)));
+        assert_eq!(resolve_placement_pos(clicked, Direction::East, false, false), None);
+    }
+
+    #[test]
+    fn perpendicular_unit_matches_upstream_handedness() {
+        // Upstream computes (0, 1, 0) x dir; for dir = +X that gives (0, 0, -1).
+        let p = perpendicular_unit(Vec3::new(1.0, 0.0, 0.0));
+        assert!(approx(p.x, 0.0, 1e-9));
+        assert!(approx(p.y, 0.0, 1e-9));
+        assert!(approx(p.z, -1.0, 1e-9));
+
+        // Vertical fallback uses (1, 0, 0) x (0, 1, 0) = (0, 0, +1).
+        let v = perpendicular_unit(Vec3::new(0.0, 1.0, 0.0));
+        assert!(approx(v.x, 0.0, 1e-9));
+        assert!(approx(v.y, 0.0, 1e-9));
+        assert!(approx(v.z, 1.0, 1e-9));
+    }
+
+    #[test]
+    fn validate_connection_exact_pythagorean_span_and_negatives() {
+        // 18^2 + 24^2 = 324 + 576 = 900 == MAX_SPAN_SQR (exact boundary allowed).
+        let a = BlockPos::new(-5, 100, -5);
+        let b = BlockPos::new(13, 124, -5);
+        assert_eq!(validate_connection(a, Direction::East, b, Direction::West), Ok(()));
+        assert!(approx(a.dist(b), 30.0, 1e-9));
+
+        // Parallel segment at exact plane distance returns None for denom <= MIN_LENGTH_SQR.
+        let plane = SurfacePlane { point: Vec3::ZERO, normal: Vec3::new(0.0, 1.0, 0.0) };
+        assert!(clip_segment_to_plane(
+            Vec3::new(0.0, -0.5, 0.0),
+            Vec3::new(1.0, -0.5, 0.0),
+            plane,
+            INTERSECTION_EPSILON,
+        ).is_none());
     }
 }

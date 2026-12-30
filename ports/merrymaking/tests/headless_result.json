@@ -1,6 +1,6 @@
 {
   "mod_id": "merrymaking",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8aae5d1e798b/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-74312c0121fc/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -18,17 +18,17 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='headless_probe_merrymaking' matched=True seen=['[Player93151] headless_probe_merrymaking']"
+      "detail": "needle='headless_probe_merrymaking' matched=True seen=['[Player93151] headless_probe_merrymaking', '[Player93151] headless_probe_merrymaking']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"MerryMaking v0.1: date=12-28 armor=true drop=true creeper=true snow=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='MerryMaking v0.1:' matched=True seen=['[Player93151] headless_probe_merrymaking', 'MerryMaking v0.1: date=12-28 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
+      "detail": "needle='MerryMaking v0.1:' matched=True seen=['[Player93151] headless_probe_merrymaking', '[Player93151] headless_probe_merrymaking', 'MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true', 'MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
     },
     {
       "step": "4:command",
@@ -38,30 +38,225 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Dreidel landed on' matched=True seen=['MerryMaking v0.1: date=12-28 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking', 'Dreidel landed on Nun: Nothing happens', 'MerryMaking v0.1: date=12-28 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
+      "detail": "needle='Dreidel landed on' matched=True seen=['[Player93151] headless_probe_merrymaking', 'Dreidel landed on Nun: Nothing happens', 'Dreidel landed on Nun: Nothing happens', 'MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.merrymaking.present] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set christmas_creeper_spawn = false\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_inventory",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "merrymaking:present count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
+      "detail": "needle='Set christmas_creeper_spawn = false' matched=True seen=['Set christmas_creeper_spawn = false', 'Set christmas_creeper_spawn = false', 'Dreidel landed on Nun: Nothing happens', 'MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set christmas_creeper_spawn = true\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_block",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"merrymaking:christmas_tree_spruce\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"merrymaking:christmas_tree_spruce[deco=0,garland=false,lights=0,lit=false,section=0]\"}"
+      "detail": "needle='Set christmas_creeper_spawn = true' matched=True seen=['Set christmas_creeper_spawn = true', 'Set christmas_creeper_spawn = false', 'Dreidel landed on Nun: Nothing happens', 'MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Christmas date override set to 12-25 (trees will spawn presents)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Christmas date override set to 12-25' matched=True seen=['Set christmas_creeper_spawn = true', 'Set christmas_creeper_spawn = false', 'Dreidel landed on Nun: Nothing happens', 'MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Christmas date override cleared\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Christmas date override cleared' matched=True seen=['Set christmas_creeper_spawn = true', 'Set christmas_creeper_spawn = false', 'Dreidel landed on Nun: Nothing happens', 'MerryMaking v0.1: date=12-29 armor=true drop=true creeper=true snow=true', '[Player93151] headless_probe_merrymaking']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.merrymaking.present] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "merrymaking:present count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [item.merrymaking.candy_cane] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "merrymaking:candy_cane count=2 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.merrymaking.hot_cocoa] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_inventory",
+      "ok": true,
+      "detail": "merrymaking:hot_cocoa count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.merrymaking.red_santa_hat_leather] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_inventory",
+      "ok": true,
+      "detail": "merrymaking:red_santa_hat_leather count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:christmas_tree_spruce\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"merrymaking:christmas_tree_spruce[deco=0,garland=false,lights=0,lit=false,section=0]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:christmas_tree_snowy\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"merrymaking:christmas_tree_snowy[deco=0,garland=false,lights=0,lit=false,section=0]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:present\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"merrymaking:present\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:menorah\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"merrymaking:menorah[candles=0,facing=north,lit=false,lit_candles=0]\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:kinara\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"merrymaking:kinara[candles=0,facing=north,lit=false,lit_candles=0,mkeka=false]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:aged_pine_mantel\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"merrymaking:aged_pine_mantel[corner=false,facing=north,lit=false,section=0,stocking=false,type=empty]\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:oak_mantel\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"merrymaking:oak_mantel[corner=false,facing=north,lit=false,section=2,stocking=false,type=garland_bat]\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:roof_spruce_stairs\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"merrymaking:roof_spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:holly_sapling\",\"loaded\":true,\"pos\":[16,100,0],\"state\":\"merrymaking:holly_sapling[stage=0]\"}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"merrymaking:fruitcake\",\"loaded\":true,\"pos\":[18,100,0],\"state\":\"merrymaking:fruitcake[bites=0,facing=north]\"}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.merrymaking.roof_spruce_stairs] from loot table merrymaking:blocks/roof_spruce_stairs\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_inventory",
+      "ok": true,
+      "detail": "merrymaking:roof_spruce_stairs count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.merrymaking.holly_sapling] from loot table merrymaking:blocks/holly_sapling\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_inventory",
+      "ok": true,
+      "detail": "merrymaking:holly_sapling count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.merrymaking.aged_pine_mantel] from loot table merrymaking:blocks/aged_pine_mantel\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_inventory",
+      "ok": true,
+      "detail": "merrymaking:aged_pine_mantel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"merrym"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_pier.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:deepslate_tile_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge.json skipped: recipe data/mcwbridges/recipe/diorite_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_pier.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_pier.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge.json skipped: recipe data/mcwbridges/recipe/glass_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_pier.json skipped: recipe data/mcwbridges/recipe/glass_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_stair.json skipped: recipe data/mcwbridges/recipe/glass_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:glass_bridge\"}\nHorizon: resources loaded in 5.1s; 103164 block states, 3101 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-merrymaking-1162395-28376.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=9f12ae features=1f7d0d packs=a47598 resources=16b2ff defaults=3d762c recipes=5aae9d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 624.198277ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: live features ready in 733.85964ms\nHorizon: network recipes key: mods=9e52e6 features=d80165 packs=842f88 resources=955b6d defaults=ea8a48 recipes=e180d4\nHorizon: the network recipes are built (2265 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 9.04
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6bd3f3cc85235938\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4722 images in 4531 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.29s\nload pack tables: 4.50s\nload items: 4.70s\nHorizon: resources loaded in 4.8s; 88468 block states, 2142 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-merrymaking-365942-33661.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=8228cf features=d93e95 packs=920dbc resources=88e501 defaults=1f0f9e recipes=3ee4f7\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.434929718s\nHorizon: live features ready in 1.49427024s\nHorizon: network recipes key: mods=03f242 features=9f08e0 packs=0bd951 resources=ea1b9f defaults=2d2e42 recipes=2c655c\nHorizon: the network recipes are built (1181 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 16.26
 }

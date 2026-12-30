@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "tag": "c:gems/peridot"
-    }
+    "#alltheores:ore_hammers",
+    "#c:gems/peridot"
   ],
   "result": {
     "id": "alltheores:peridot_dust",

@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:swivel_bearing"
+    },
+    "title": {
+      "translate": "advancement.simulated.you_spin_me_right_round"
+    },
+    "description": {
+      "translate": "advancement.simulated.you_spin_me_right_round.desc"
+    }
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:applied_kinematics",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

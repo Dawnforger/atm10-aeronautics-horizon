@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "herbsandharvest:block/potted_lemon_fruit_sapling"
-  }
-}

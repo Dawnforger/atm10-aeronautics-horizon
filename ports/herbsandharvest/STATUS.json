@@ -3,18 +3,24 @@
   "pkg_id": "herbsandharvest",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "13 logic unit tests passed, 4 FakeHost/SDK tests passed, cargo-horizon-mod build + check passed (0 warnings)",
+  "status": "approved",
+  "parity_pct": 82,
+  "tests_summary": "15/15 logic + 6/6 FakeHost SDK tests; 54/54 live headless steps passed (log_errors=[]); visual checks clean incl. unobstructed cheese_wheel (texture_warnings=[]); texture_audit ok=True arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/herbsandharvest.hmod",
+  "declared_blocks": 143,
+  "declared_items_total": 389,
+  "declared_items_standalone": 344,
+  "declared_block_items": 45,
   "gaps": [
-    "ARR assets: herbsandharvest-1.21.1-24.jar (SHA-512 b2e404800392...) is CurseForge-only (not indexed on Modrinth by SHA-512), so [[jar]] without --url fails cargo-horizon-mod check; shipped 100% clean-room procedural 16x16 textures, models, blockstates, item definitions, and title-cased en_us.json instead. Players with the local jar may layer original assets via `cargo horizon-mod use-jar <jar> --take assets/herbsandharvest --url <cdn_url>`.",
-    "Custom BlockEntityRenderers (ChurnDasherModel, CropBasket, DinnerPlate, Jar, SpiceJar), custom container GUI screens (CheeseShelfScreen, JarScreen, SpiceJarScreen), and interactive guide-book client UI are not ported yet (server-side interaction & chat feedback implemented instead).",
+    "CurseForge-only jar: herbsandharvest-1.21.1-24.jar (SHA-512 b2e404800392...) is locally staged for [[jar]] layering, so cargo-horizon-mod check <file.hmod> fails only on online Modrinth SHA-512 lookup.",
+    "Custom BlockEntityRenderers (ChurnDasherModel, CropBasket, DinnerPlate, Jar, SpiceJar), custom container GUI screens (CheeseShelfScreen, JarScreen, SpiceJarScreen), and interactive guide-book client UI are not ported yet (server-side interaction & chat feedback implemented).",
     "Worldgen biome modifiers (9 fruit/cinnamon trees, thistle, 5 village trellis NBT structures), 2,438 NeoForge global loot modifiers (chest seeds / bacon drops), and villager/wandering trader trades are not ported yet.",
-    "Full 196 crafting/smelting recipes (26 core station/smelting/wedge recipes generated clean-room; remaining food/meal recipes rely on c: tags and can be expanded), 53 farmersdelight:cutting recipes, and 47 botanypots recipes omitted per foreign-namespace exclusion rules.",
+    "53 farmersdelight:cutting recipes and 47 botanypots recipes omitted per foreign-namespace exclusion rules (all 196 herbsandharvest crafting/smelting recipes ARE converted to MC 26.4.1 flat format with zero unresolved #c: tags).",
+    "Multi-serving cookware, dessert, drinkware, and plate interactive serving state transitions are rendered with clean-room full/bites blockstate overrides rather than full per-dish/per-serving NBT states.",
     "Salt Basin rain/water-drip refill check in random_tick currently passes (false, false) because LevelWriteHost does not expose is_raining_at/neighbor drip checks; players refill via water bucket.",
-    "Food nutrition/saturation component patches and multi-serving meal pan/pot/dessert placement states use vanilla templates rather than per-item custom nutrition tables.",
-    "Cheese Shelf blockstate omits output_0/output_1 properties (kept in BE NBT) to stay compact (50 states vs 1250)."
+    "Cheese Shelf blockstate omits output_0/output_1 properties (kept in BE NBT) via clean-room override to stay compact (50 states vs 1250).",
+    "Food nutrition/saturation component patches use vanilla item templates rather than per-item custom nutrition tables.",
+    "Headless pre-pack load logs benign missing-model lines for the 44 clean-room blockstate overrides before [[jar]] mounts; all sampled blocks incl. cheese_wheel, cheese_cauldron, salt_basin, cheese_shelf, crop_basket, butter_churn, cup, jar, chicken_pan, cake_block, cake_stand, avocado_fruit_leaves, charcuterie_board render cleanly in GUI."
   ]
 }

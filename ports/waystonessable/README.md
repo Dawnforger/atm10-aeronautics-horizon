@@ -1,7 +1,7 @@
 # WaystonesSable (Horizon Port)
 
 An unofficial, alpha port to [Horizon](https://playhorizon.dev) of **WaystonesSable** (`waystonessable`)
-by Shinonome Shakusora (https://github.com/).
+by Shinonome Shakusora.
 
 - **Mode:** `native`
 - **License:** MIT (`PERMISSIVE_EXTRACT`)

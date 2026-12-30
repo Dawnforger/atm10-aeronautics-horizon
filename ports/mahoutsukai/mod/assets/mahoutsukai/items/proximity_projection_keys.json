@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mahoutsukai:item/proximity_projection_keys"
+    "model": "mahoutsukai:item/proximity_projection_key"
   }
 }

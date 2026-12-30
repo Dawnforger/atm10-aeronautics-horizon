@@ -7,12 +7,8 @@
     "ha "
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/lead"
-    },
-    "h": {
-      "tag": "alltheores:ore_hammers"
-    }
+    "a": "#c:ingots/lead",
+    "h": "#alltheores:ore_hammers"
   },
   "result": {
     "id": "alltheores:lead_rod",

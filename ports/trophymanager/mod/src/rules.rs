@@ -417,6 +417,7 @@ pub fn is_vanilla_boss(entity_type: &str) -> bool {
 }
 
 /// Vanilla entity NBT keys preserved when creating a trophy (`data_maps/entity_type/nbt_map.json`).
+/// Mod-gated entries (`shiny` on `ender_dragon`, `sussysniffers` on `sniffer`, etc.) are omitted.
 pub fn preserved_nbt_keys(entity_type: &str) -> &'static [&'static str] {
     match normalize_id(entity_type).as_str() {
         "minecraft:axolotl" => &["Variant"],
@@ -425,7 +426,6 @@ pub fn preserved_nbt_keys(entity_type: &str) -> &'static [&'static str] {
         "minecraft:cat" => &["variant", "CollarColor"],
         "minecraft:creeper" => &["powered"],
         "minecraft:drowned" => &["IsBaby"],
-        "minecraft:ender_dragon" => &["neoforge:attachments"],
         "minecraft:fox" => &["Type"],
         "minecraft:frog" => &["variant"],
         "minecraft:goat" => &["HasLeftHorn", "HasRightHorn", "IsScreamingGoat"],
@@ -440,7 +440,6 @@ pub fn preserved_nbt_keys(entity_type: &str) -> &'static [&'static str] {
         "minecraft:rabbit" => &["RabbitType"],
         "minecraft:sheep" => &["Color", "Sheared"],
         "minecraft:shulker" => &["Color", "Peek"],
-        "minecraft:sniffer" => &["variant"],
         "minecraft:snow_golem" => &["Pumpkin"],
         "minecraft:strider" => &["Suffocating"],
         "minecraft:trader_llama" => &["Variant"],
@@ -888,8 +887,23 @@ where
     config.drop_chance_players.clamp(0.0, 1.0) >= next_unit_f64()
 }
 
+/// Sound source channel used by `TrophyBlock.neighborChanged`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RedstoneSoundSource {
+    Hostile,
+    Neutral,
+}
+
+/// Sound channel matching upstream `TrophyBlock.neighborChanged` (`NEUTRAL` for iron golem & goat, `HOSTILE` otherwise).
+pub fn redstone_sound_source_for_entity(entity_type: &str) -> RedstoneSoundSource {
+    match normalize_id(entity_type).as_str() {
+        "minecraft:iron_golem" | "minecraft:goat" => RedstoneSoundSource::Neutral,
+        _ => RedstoneSoundSource::Hostile,
+    }
+}
+
 /// Sound event played when a powered redstone signal reaches an entity trophy.
-/// Mirrors `TrophyBlock.neighborChanged`.
+/// Mirrors `TrophyBlock.neighborChanged` (15 special overrides + `Mob.getAmbientSound()` fallback).
 pub fn redstone_sound_for_entity(entity_type: &str, screaming: bool, alt_variant: bool) -> Option<&'static str> {
     let sound = match normalize_id(entity_type).as_str() {
         "minecraft:creeper" => "minecraft:entity.creeper.primed",
@@ -917,24 +931,218 @@ pub fn redstone_sound_for_entity(entity_type: &str, screaming: bool, alt_variant
                 "minecraft:entity.goat.ambient"
             }
         }
-        "minecraft:zombie" => "minecraft:entity.zombie.ambient",
-        "minecraft:skeleton" => "minecraft:entity.skeleton.ambient",
-        "minecraft:spider" | "minecraft:cave_spider" => "minecraft:entity.spider.ambient",
-        "minecraft:enderman" => "minecraft:entity.enderman.ambient",
+        // Vanilla Mob.getAmbientSound() fallbacks for the remaining CREATIVE_ENTITY_TROPHIES.
+        "minecraft:allay" => "minecraft:entity.allay.ambient_without_item",
+        "minecraft:axolotl" => "minecraft:entity.axolotl.idle_water",
+        "minecraft:bat" => "minecraft:entity.bat.ambient",
         "minecraft:blaze" => "minecraft:entity.blaze.ambient",
+        "minecraft:bogged" => "minecraft:entity.bogged.ambient",
+        "minecraft:breeze" => "minecraft:entity.breeze.idle_ground",
+        "minecraft:camel" => "minecraft:entity.camel.ambient",
+        "minecraft:cat" => "minecraft:entity.cat.ambient",
+        "minecraft:chicken" => "minecraft:entity.chicken.ambient",
+        "minecraft:cow" | "minecraft:mooshroom" => "minecraft:entity.cow.ambient",
+        "minecraft:dolphin" => "minecraft:entity.dolphin.ambient",
+        "minecraft:donkey" => "minecraft:entity.donkey.ambient",
+        "minecraft:drowned" => "minecraft:entity.drowned.ambient",
+        "minecraft:elder_guardian" => "minecraft:entity.elder_guardian.ambient",
+        "minecraft:enderman" => "minecraft:entity.enderman.ambient",
+        "minecraft:endermite" => "minecraft:entity.endermite.ambient",
+        "minecraft:evoker" => "minecraft:entity.evoker.ambient",
+        "minecraft:fox" => "minecraft:entity.fox.ambient",
+        "minecraft:frog" => "minecraft:entity.frog.ambient",
+        "minecraft:glow_squid" => "minecraft:entity.glow_squid.ambient",
+        "minecraft:guardian" => "minecraft:entity.guardian.ambient",
+        "minecraft:horse" => "minecraft:entity.horse.ambient",
+        "minecraft:husk" => "minecraft:entity.husk.ambient",
+        "minecraft:illusioner" => "minecraft:entity.illusioner.ambient",
+        "minecraft:magma_cube" => "minecraft:entity.magma_cube.squish",
+        "minecraft:mule" => "minecraft:entity.mule.ambient",
+        "minecraft:ocelot" => "minecraft:entity.ocelot.ambient",
+        "minecraft:panda" => "minecraft:entity.panda.ambient",
+        "minecraft:parrot" => "minecraft:entity.parrot.ambient",
+        "minecraft:phantom" => "minecraft:entity.phantom.ambient",
+        "minecraft:pig" => "minecraft:entity.pig.ambient",
+        "minecraft:piglin" => "minecraft:entity.piglin.ambient",
+        "minecraft:piglin_brute" => "minecraft:entity.piglin_brute.ambient",
+        "minecraft:pillager" => "minecraft:entity.pillager.ambient",
+        "minecraft:polar_bear" => "minecraft:entity.polar_bear.ambient",
+        "minecraft:rabbit" => "minecraft:entity.rabbit.ambient",
+        "minecraft:ravager" => "minecraft:entity.ravager.ambient",
+        "minecraft:sheep" => "minecraft:entity.sheep.ambient",
+        "minecraft:shulker" => "minecraft:entity.shulker.ambient",
+        "minecraft:silverfish" => "minecraft:entity.silverfish.ambient",
+        "minecraft:skeleton" => "minecraft:entity.skeleton.ambient",
+        "minecraft:skeleton_horse" => "minecraft:entity.skeleton_horse.ambient",
+        "minecraft:sniffer" => "minecraft:entity.sniffer.idle",
+        "minecraft:spider" | "minecraft:cave_spider" => "minecraft:entity.spider.ambient",
+        "minecraft:squid" => "minecraft:entity.squid.ambient",
+        "minecraft:stray" => "minecraft:entity.stray.ambient",
+        "minecraft:strider" => "minecraft:entity.strider.ambient",
+        "minecraft:vex" => "minecraft:entity.vex.ambient",
+        "minecraft:villager" => "minecraft:entity.villager.ambient",
+        "minecraft:vindicator" => "minecraft:entity.vindicator.ambient",
+        "minecraft:wandering_trader" => "minecraft:entity.wandering_trader.ambient",
+        "minecraft:warden" => "minecraft:entity.warden.ambient",
         "minecraft:witch" => "minecraft:entity.witch.ambient",
         "minecraft:wither" => "minecraft:entity.wither.ambient",
-        "minecraft:warden" => "minecraft:entity.warden.ambient",
-        "minecraft:pig" => "minecraft:entity.pig.ambient",
-        "minecraft:cow" | "minecraft:mooshroom" => "minecraft:entity.cow.ambient",
-        "minecraft:sheep" => "minecraft:entity.sheep.ambient",
-        "minecraft:chicken" => "minecraft:entity.chicken.ambient",
+        "minecraft:wither_skeleton" => "minecraft:entity.wither_skeleton.ambient",
         "minecraft:wolf" => "minecraft:entity.wolf.ambient",
-        "minecraft:cat" => "minecraft:entity.cat.ambient",
-        "minecraft:villager" => "minecraft:entity.villager.ambient",
+        "minecraft:zombie" => "minecraft:entity.zombie.ambient",
+        "minecraft:zombie_horse" => "minecraft:entity.zombie_horse.ambient",
+        "minecraft:zombie_villager" => "minecraft:entity.zombie_villager.ambient",
+        "minecraft:zombified_piglin" => "minecraft:entity.zombified_piglin.ambient",
         _ => return None,
     };
     Some(sound)
+}
+
+/// Complete list of vanilla Minecraft 1.21.1 slab block/item IDs accepted as trophy bases.
+pub const VANILLA_SLAB_IDS: &[&str] = &[
+    "minecraft:oak_slab",
+    "minecraft:spruce_slab",
+    "minecraft:birch_slab",
+    "minecraft:jungle_slab",
+    "minecraft:acacia_slab",
+    "minecraft:dark_oak_slab",
+    "minecraft:mangrove_slab",
+    "minecraft:cherry_slab",
+    "minecraft:bamboo_slab",
+    "minecraft:bamboo_mosaic_slab",
+    "minecraft:crimson_slab",
+    "minecraft:warped_slab",
+    "minecraft:stone_slab",
+    "minecraft:smooth_stone_slab",
+    "minecraft:sandstone_slab",
+    "minecraft:cut_sandstone_slab",
+    "minecraft:petrified_oak_slab",
+    "minecraft:cobblestone_slab",
+    "minecraft:brick_slab",
+    "minecraft:stone_brick_slab",
+    "minecraft:mud_brick_slab",
+    "minecraft:nether_brick_slab",
+    "minecraft:quartz_slab",
+    "minecraft:red_sandstone_slab",
+    "minecraft:cut_red_sandstone_slab",
+    "minecraft:purpur_slab",
+    "minecraft:prismarine_slab",
+    "minecraft:prismarine_brick_slab",
+    "minecraft:dark_prismarine_slab",
+    "minecraft:polished_granite_slab",
+    "minecraft:smooth_red_sandstone_slab",
+    "minecraft:mossy_stone_brick_slab",
+    "minecraft:polished_diorite_slab",
+    "minecraft:mossy_cobblestone_slab",
+    "minecraft:end_stone_brick_slab",
+    "minecraft:smooth_sandstone_slab",
+    "minecraft:smooth_quartz_slab",
+    "minecraft:granite_slab",
+    "minecraft:andesite_slab",
+    "minecraft:red_nether_brick_slab",
+    "minecraft:polished_andesite_slab",
+    "minecraft:diorite_slab",
+    "minecraft:cobbled_deepslate_slab",
+    "minecraft:polished_deepslate_slab",
+    "minecraft:deepslate_brick_slab",
+    "minecraft:deepslate_tile_slab",
+    "minecraft:blackstone_slab",
+    "minecraft:polished_blackstone_slab",
+    "minecraft:polished_blackstone_brick_slab",
+    "minecraft:tuff_slab",
+    "minecraft:polished_tuff_slab",
+    "minecraft:tuff_brick_slab",
+    "minecraft:cut_copper_slab",
+    "minecraft:exposed_cut_copper_slab",
+    "minecraft:weathered_cut_copper_slab",
+    "minecraft:oxidized_cut_copper_slab",
+    "minecraft:waxed_cut_copper_slab",
+    "minecraft:waxed_exposed_cut_copper_slab",
+    "minecraft:waxed_weathered_cut_copper_slab",
+    "minecraft:waxed_oxidized_cut_copper_slab",
+];
+
+/// Compute the minimal bounding box `(min_x, min_y, trim_w, trim_h)` of occupied cells.
+pub fn trim_grid_bounds<T>(width: usize, height: usize, cells: &[Option<T>]) -> Option<(usize, usize, usize, usize)> {
+    if width == 0 || height == 0 || cells.len() != width * height {
+        return None;
+    }
+    let mut min_x = width;
+    let mut max_x = 0usize;
+    let mut min_y = height;
+    let mut max_y = 0usize;
+    let mut any = false;
+    for y in 0..height {
+        for x in 0..width {
+            if cells[y * width + x].is_some() {
+                any = true;
+                min_x = min_x.min(x);
+                max_x = max_x.max(x);
+                min_y = min_y.min(y);
+                max_y = max_y.max(y);
+            }
+        }
+    }
+    if !any {
+        return None;
+    }
+    Some((min_x, min_y, max_x - min_x + 1, max_y - min_y + 1))
+}
+
+/// Lightweight check whether a top-level JSON object contains `"<key>"` mapped to a non-null value.
+pub fn json_has_non_null_key(json: &str, key: &str) -> bool {
+    let needle = format!("\"{key}\"");
+    let bytes = json.as_bytes();
+    let mut depth = 0i32;
+    let mut in_str = false;
+    let mut escape = false;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if in_str {
+            if escape {
+                escape = false;
+            } else if b == b'\\' {
+                escape = true;
+            } else if b == b'"' {
+                in_str = false;
+            }
+            i += 1;
+            continue;
+        }
+        match b {
+            b'{' | b'[' => {
+                depth += 1;
+                i += 1;
+            }
+            b'}' | b']' => {
+                depth -= 1;
+                i += 1;
+            }
+            b'"' if depth == 1 => {
+                if json[i..].starts_with(&needle) {
+                    let mut j = i + needle.len();
+                    while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                        j += 1;
+                    }
+                    if j < bytes.len() && bytes[j] == b':' {
+                        j += 1;
+                        while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                            j += 1;
+                        }
+                        return !json[j..].starts_with("null");
+                    }
+                }
+                in_str = true;
+                i += 1;
+            }
+            b'"' => {
+                in_str = true;
+                i += 1;
+            }
+            _ => i += 1,
+        }
+    }
+    false
 }
 
 /// Match result for the `trophymanager:item_trophy` crafting recipe.
@@ -966,12 +1174,13 @@ where
     FSide: Fn(&str) -> bool,
     FSpin: Fn(&str) -> bool,
 {
+    let (min_x, min_y, trim_w, trim_h) = trim_grid_bounds(width, height, cells)?;
     let expected_width = if has_side { 3 } else { 1 };
-    if width != expected_width || cells.len() != width * height {
+    if trim_w != expected_width {
         return None;
     }
-    let spin = height == 3;
-    if height != 2 && !spin {
+    let spin = trim_h == 3;
+    if trim_h != 2 && !spin {
         return None;
     }
     if spin && !has_spin {
@@ -982,7 +1191,7 @@ where
     if non_empty != expected_count {
         return None;
     }
-    let get = |x: usize, y: usize| cells[y * width + x];
+    let get = |x: usize, y: usize| cells[(min_y + y) * width + (min_x + x)];
     let center = expected_width / 2;
 
     if expected_width == 3 && (get(0, 0).is_some() || get(2, 0).is_some()) {

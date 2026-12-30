@@ -24,7 +24,7 @@ import content_converter as cc
 JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/createstockbridge-1.21.1-0.2.0.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
-NAMESPACES = ["createstockbridge", "ae2"]
+NAMESPACES = ["createstockbridge"]
 ASSET_POLICY = "PERMISSIVE_EXTRACT"
 
 
@@ -184,14 +184,28 @@ def write_models_and_blockstates() -> None:
     if edit_model.exists():
         edit_model.unlink()
 
-    # Blockstate: matches minecraft:barrel template (`open=false` / `open=true`, ignoring facing)
+    # Blockstate: matches minecraft:iron_block template (no missing facing/open/lit properties).
+    # Upstream uses `powered=false`/`powered=true`; `ae_bridge_powered.json` is retained for future
+    # redstone state wiring.
     cc.write_json(
         base_dir / "blockstates" / "ae_bridge.json",
         {
             "variants": {
-                "open=false": {"model": "createstockbridge:block/ae_bridge"},
-                "open=true": {"model": "createstockbridge:block/ae_bridge_powered"},
+                "": {"model": "createstockbridge:block/ae_bridge"},
             }
+        },
+    )
+
+    # Explicit block atlas entries (Horizon 26.4.1 / vanilla atlas source format).
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": "createstockbridge:block/ae_bridge_bottom"},
+                {"type": "minecraft:single", "resource": "createstockbridge:block/ae_bridge_side"},
+                {"type": "minecraft:single", "resource": "createstockbridge:block/ae_bridge_top"},
+                {"type": "minecraft:single", "resource": "createstockbridge:block/ae_bridge_top_powered"},
+            ]
         },
     )
 
@@ -217,7 +231,7 @@ def write_horizon_registries() -> None:
     cc.write_json(
         hz / "block" / "ae_bridge.json",
         {
-            "template": "minecraft:barrel",
+            "template": "minecraft:iron_block",
             "item": True,
             "properties": {
                 "hardness": 2.0,
@@ -246,6 +260,55 @@ def write_horizon_registries() -> None:
             ],
         },
     )
+
+
+def write_loot_table_26() -> None:
+    """Write Horizon 26.4.1 block loot table (int rolls, nested condition:{type})."""
+    cc.write_json(
+        MOD_DIR / "data" / "createstockbridge" / "loot_table" / "blocks" / "ae_bridge.json",
+        {
+            "type": "minecraft:block",
+            "pools": [
+                {
+                    "rolls": 1,
+                    "condition": {
+                        "type": "minecraft:survives_explosion",
+                    },
+                    "entries": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "createstockbridge:ae_bridge",
+                        }
+                    ],
+                }
+            ],
+            "random_sequence": "createstockbridge:blocks/ae_bridge",
+        },
+    )
+
+
+def remove_cross_mod_static_data() -> None:
+    """Remove static recipe/advancement referencing unported ae2:/create: items.
+
+    These are emitted conditionally at runtime via `Hooks::data_pack_files` only when
+    both `ae2` and `create` are loaded, keeping standalone runs at 0 invalid data errors.
+    """
+    for rel in (
+        "data/createstockbridge/recipe/ae_bridge.json",
+        "data/createstockbridge/advancement/recipes/misc/ae_bridge.json",
+    ):
+        p = MOD_DIR / rel
+        if p.exists():
+            p.unlink()
+    # Prune now-empty parent directories cleanly
+    for sub in (
+        MOD_DIR / "data" / "createstockbridge" / "recipe",
+        MOD_DIR / "data" / "createstockbridge" / "advancement" / "recipes" / "misc",
+        MOD_DIR / "data" / "createstockbridge" / "advancement" / "recipes",
+        MOD_DIR / "data" / "createstockbridge" / "advancement",
+    ):
+        if sub.is_dir() and not any(sub.iterdir()):
+            sub.rmdir()
 
 
 def extract_minecraft_tags() -> int:
@@ -285,8 +348,10 @@ def main() -> None:
         MOD_DIR,
         NAMESPACES,
         available_namespaces={"minecraft", "createstockbridge", "ae2", "create", "c"},
-        convert_loot=True,
+        convert_loot=False,
     )
+    remove_cross_mod_static_data()
+    write_loot_table_26()
     mc_tags = extract_minecraft_tags()
     assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
     tex_count = make_cleanroom_textures()
@@ -294,9 +359,13 @@ def main() -> None:
     write_horizon_registries()
     patch_lang()
     cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Bundle NOTICE inside mod/ so MIT attribution ships inside the .hmod archive.
+    port_notice = PORT_DIR / "NOTICE"
+    if port_notice.is_file():
+        shutil.copy2(port_notice, MOD_DIR / "NOTICE")
     print(
         f"[PERMISSIVE] data={counts} mc_tags={mc_tags} extracted_assets={assets} "
-        f"cleanroom_textures={tex_count}"
+        f"cleanroom_textures={tex_count} notice={'yes' if port_notice.is_file() else 'no'}"
     )
 
 

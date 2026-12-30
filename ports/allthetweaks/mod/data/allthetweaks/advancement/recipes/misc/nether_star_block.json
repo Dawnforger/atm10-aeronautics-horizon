@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:nether_stars"
+            "items": "minecraft:nether_star"
           }
         ]
       },
@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthetweaks:nether_star_block"
+        "recipes": [
+          "allthetweaks:nether_star_block"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

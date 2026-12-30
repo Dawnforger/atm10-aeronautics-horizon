@@ -1,6 +1,6 @@
 {
   "mod_id": "allthetweaks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-26d18dd36978/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":15,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -33,45 +33,410 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"AllTheTweaks packmode 2: ATM10: To The Sky (key=tts10, app_id=1369851158025343006)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"AllTheTweaks blocks (8): ender_pearl_block, nether_star_block, atm_star_block, greg_star_block, mini_end, mini_exit, mini_nether, trophy_atm\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='ATM10: To The Sky' matched=True seen=['AllTheTweaks (allthetweaks) - 8 blocks, 13 standalone items, 9 packmode profiles', 'AllTheTweaks packmode 2: ATM10: To The Sky (key=tts10, app_id=1369851158025343006)', 'AllTheTweaks packmode 2: ATM10: To The Sky (key=tts10, app_id=1369851158025343006)', 'AllTheTweaks items (13): atm_star, greg_star, atm_star_shard, allthecatalystium, dimensional_seed, dragon_soul, improbable_probability_device, nexium_emitter, oblivion_shard, patrick_star, philosophers_fuel, pulsating_black_hole, withers_compass', 'AllTheTweaks (allthetweaks) - 8 blocks, 13 standalone items, 9 packmode profiles']"
+      "detail": "needle='mini_nether' matched=True seen=['AllTheTweaks (allthetweaks) - 8 blocks, 13 standalone items, 9 packmode profiles', 'AllTheTweaks blocks (8): ender_pearl_block, nether_star_block, atm_star_block, greg_star_block, mini_end, mini_exit, mini_nether, trophy_atm', 'AllTheTweaks blocks (8): ender_pearl_block, nether_star_block, atm_star_block, greg_star_block, mini_end, mini_exit, mini_nether, trophy_atm', 'AllTheTweaks items (13): atm_star, greg_star, atm_star_shard, allthecatalystium, dimensional_seed, dragon_soul, improbable_probability_device, nexium_emitter, oblivion_shard, patrick_star, philosophers_fuel, pulsating_black_hole, withers_compass', 'AllTheTweaks (allthetweaks) - 8 blocks, 13 standalone items, 9 packmode profiles']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.atm_star] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"AllTheTweaks packmode 0: All The Mods 10 (key=atm10, app_id=1252859134282432572)\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_inventory",
+      "step": "7:command",
       "ok": true,
-      "detail": "allthetweaks:atm_star count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+      "detail": "{\"chat\":[\"AllTheTweaks packmode 2: ATM10: To The Sky (key=tts10, app_id=1369851158025343006)\"],\"ok\":true}"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "needle='ATM10: To The Sky' matched=True seen=['AllTheTweaks packmode 2: ATM10: To The Sky (key=tts10, app_id=1369851158025343006)', 'AllTheTweaks packmode 0: All The Mods 10 (key=atm10, app_id=1252859134282432572)', 'AllTheTweaks blocks (8): ender_pearl_block, nether_star_block, atm_star_block, greg_star_block, mini_end, mini_exit, mini_nether, trophy_atm', 'AllTheTweaks items (13): atm_star, greg_star, atm_star_shard, allthecatalystium, dimensional_seed, dragon_soul, improbable_probability_device, nexium_emitter, oblivion_shard, patrick_star, philosophers_fuel, pulsating_black_hole, withers_compass', 'AllTheTweaks (allthetweaks) - 8 blocks, 13 standalone items, 9 packmode profiles']"
     },
     {
-      "step": "9:assert_block",
+      "step": "9:command",
       "ok": true,
-      "detail": "{\"block\":\"allthetweaks:atm_star_block\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"allthetweaks:atm_star_block\"}"
+      "detail": "{\"chat\":[\"AllTheTweaks packmode 5: AllTheMods: Gravitas\u00b2 (key=atmg2, app_id=1167635066638323832)\"],\"ok\":true}"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "11:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"allthetweaks:mini_nether\",\"loaded\":true,\"pos\":[1,64,0],\"state\":\"allthetweaks:mini_nether[facing=south]\"}"
+      "detail": "{\"block\":\"allthetweaks:ender_pearl_block\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"allthetweaks:ender_pearl_block\"}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.ender_pearl_block] from loot table allthetweaks:blocks/ender_pearl_block\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:ender_pearl_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:nether_star_block\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"allthetweaks:nether_star_block\"}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.nether_star_block] from loot table allthetweaks:blocks/nether_star_block\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:nether_star_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:atm_star_block\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"allthetweaks:atm_star_block\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.atm_star_block] from loot table allthetweaks:blocks/atm_star_block\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:atm_star_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:greg_star_block\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"allthetweaks:greg_star_block\"}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.greg_star_block] from loot table allthetweaks:blocks/greg_star_block\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:greg_star_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:mini_end\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"allthetweaks:mini_end\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.mini_end] from loot table allthetweaks:blocks/mini_end\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:mini_end count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:mini_exit\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"allthetweaks:mini_exit\"}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.mini_exit] from loot table allthetweaks:blocks/mini_exit\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:mini_exit count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:mini_nether\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"allthetweaks:mini_nether[facing=north]\"}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.mini_nether] from loot table allthetweaks:blocks/mini_nether\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:mini_nether count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:trophy_atm\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"allthetweaks:trophy_atm\"}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.allthetweaks.trophy_atm] from loot table allthetweaks:blocks/trophy_atm\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:trophy_atm count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 20, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:mini_nether\",\"loaded\":true,\"pos\":[20,100,0],\"state\":\"allthetweaks:mini_nether[facing=north]\"}"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 22, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:mini_nether\",\"loaded\":true,\"pos\":[22,100,0],\"state\":\"allthetweaks:mini_nether[facing=east]\"}"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 24, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "55:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:mini_nether\",\"loaded\":true,\"pos\":[24,100,0],\"state\":\"allthetweaks:mini_nether[facing=south]\"}"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 26, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"allthetweaks:mini_nether\",\"loaded\":true,\"pos\":[26,100,0],\"state\":\"allthetweaks:mini_nether[facing=west]\"}"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 1 item(s) from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "59:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.atm_star] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "60:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:atm_star count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "61:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.greg_star] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "62:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:greg_star count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "63:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.allthecatalystium] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "64:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:allthecatalystium count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "65:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.atm_star_shard] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "66:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:atm_star_shard count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "67:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.philosophers_fuel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "68:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:philosophers_fuel count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "69:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.nexium_emitter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "70:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:nexium_emitter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "71:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.dragon_soul] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "72:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:dragon_soul count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "73:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.withers_compass] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "74:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:withers_compass count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "75:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.pulsating_black_hole] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "76:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:pulsating_black_hole count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "77:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.oblivion_shard] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "78:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:oblivion_shard count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "79:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.improbable_probability_device] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "80:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:improbable_probability_device count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "81:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.dimensional_seed] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "82:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:dimensional_seed count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
+    },
+    {
+      "step": "83:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.allthetweaks.patrick_star] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "84:assert_inventory",
+      "ok": true,
+      "detail": "allthetweaks:patrick_star count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"allthe"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 7.43
+  "log_tail": "Horizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sulfur_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: network recipes key: mods=301ef1 features=59a887 packs=364457 resources=09b3d1 defaults=2216b9 recipes=693ed1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 689.194392ms\nHorizon: live features ready in 751.970427ms\nHorizon: network recipes key: mods=f283d0 features=2f61e3 packs=6645be resources=693f9f defaults=02d0d0 recipes=2df610\nHorizon: the network recipes are built (1455 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 19.72
 }

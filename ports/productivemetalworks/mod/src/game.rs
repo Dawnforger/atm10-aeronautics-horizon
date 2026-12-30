@@ -142,3 +142,37 @@ pub fn facing_property(host: &dyn Host, level: LevelRef, pos: [i32; 3]) -> Strin
         .block_property(host, pos, "facing")
         .unwrap_or_else(|| "north".to_string())
 }
+
+/// Update a single blockstate property on the server when the block declares it.
+pub fn set_block_prop(host: &mut dyn ServerHost, pos: [i32; 3], key: &str, value: &str) -> bool {
+    host.set_block_property(pos, key, value)
+}
+
+/// Compute horizontal facing toward the placing player from `PlacementContext::yaw` (degrees).
+pub fn placement_facing(ctx: &PlacementContext) -> &'static str {
+    let yaw = ctx.yaw.rem_euclid(360.0);
+    if !(45.0..315.0).contains(&yaw) {
+        // Player looks south (+Z), so block front faces north (-Z).
+        "north"
+    } else if yaw < 135.0 {
+        // Player looks west (-X), so block front faces east (+X).
+        "east"
+    } else if yaw < 225.0 {
+        // Player looks north (-Z), so block front faces south (+Z).
+        "south"
+    } else {
+        // Player looks east (+X), so block front faces west (-X).
+        "west"
+    }
+}
+
+/// Compute `facing` state override for horizontal-facing blocks.
+pub fn state_with_horizontal_facing(
+    level: &dyn LevelHost,
+    event: &StateForPlacementEvent<'_>,
+) -> Option<Option<BlockState>> {
+    let facing = placement_facing(event.context);
+    level
+        .state_with_property(event.state, "facing", facing)
+        .map(Some)
+}

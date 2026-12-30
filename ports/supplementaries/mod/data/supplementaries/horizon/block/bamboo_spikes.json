@@ -7,5 +7,29 @@
     "sounds": "minecraft:bamboo_block",
     "requires_tool": false,
     "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "east",
+        "south",
+        "west",
+        "up",
+        "down"
+      ]
+    },
+    "tipped": {
+      "type": "enum",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "up",
+    "tipped": "false"
   }
 }

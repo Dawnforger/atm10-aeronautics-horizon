@@ -1,14 +1,16 @@
 {
-  "template": "minecraft:netherite_helmet",
+  "template": "minecraft:diamond_helmet",
   "max_stack_size": 1,
-  "rarity": "rare",
+  "rarity": "epic",
   "components": {
     "minecraft:max_damage": 330,
     "minecraft:enchantable": {
       "value": 50
     },
     "minecraft:equippable": {
-      "slot": "head"
+      "slot": "head",
+      "equip_sound": "minecraft:entity.breeze.shoot",
+      "asset_id": "minecraft:diamond"
     },
     "minecraft:attribute_modifiers": [
       {

@@ -1,8 +1,7 @@
 {
   "mod_id": "ae2netanalyser",
   "namespaces": [
-    "ae2netanalyser",
-    "ae2"
+    "ae2netanalyser"
   ],
   "steps": [
     {
@@ -23,11 +22,11 @@
     },
     {
       "action": "command",
-      "cmd": "ae2net size 0.6"
+      "cmd": "ae2net size 0.95"
     },
     {
       "action": "assert_message",
-      "contains": "0.60"
+      "contains": "0.90"
     },
     {
       "action": "command",
@@ -36,6 +35,30 @@
     {
       "action": "assert_message",
       "contains": "x2 Channels"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net color node normal 8000ff88"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#00ff88 (alpha=0.50)"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reset Color complete."
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net profile filter 1 false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "<5us:OFF"
     },
     {
       "action": "command",
@@ -55,23 +78,34 @@
     },
     {
       "action": "command",
+      "cmd": "ae2net scan"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Scan complete"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared analyzer and profiler overlays."
+    },
+    {
+      "action": "command",
       "cmd": "give @p ae2netanalyser:network_analyser 1"
     },
     {
       "action": "command",
       "cmd": "give @p ae2netanalyser:tick_analyser 1"
-    },
-    {
-      "action": "command",
-      "cmd": "ae2net reset"
-    },
-    {
-      "action": "assert_message",
-      "contains": "Reset Color complete."
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ae2netanalyser",
-    "panicked at.*ae2netanalyser"
+    "panicked at.*ae2netanalyser",
+    "invalid data file.*ae2netanalyser",
+    "Couldn't parse data file.*ae2netanalyser",
+    "command was left out.*ae2netanalyser"
   ]
 }

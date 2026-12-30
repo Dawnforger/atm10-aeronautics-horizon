@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:laser_sensor"
+    },
+    "title": {
+      "translate": "advancement.simulated.my_eye"
+    },
+    "description": {
+      "translate": "advancement.simulated.my_eye.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:big_beam",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

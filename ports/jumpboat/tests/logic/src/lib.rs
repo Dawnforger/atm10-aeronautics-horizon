@@ -188,7 +188,119 @@ mod tests {
         assert!(pts.contains(&[0, 62, 1]));
         assert!(pts.contains(&[1, 62, 1]));
         let above = sample_above_points_for_boat([0.2, 62.0, 0.2], [1.575, 62.5625, 1.575]);
-        assert!(above.iter().all(|p| p[1] == 62 || p[1] == 63));
+        assert!(above.iter().all(|p| p[1] == 62));
         assert!(!above.is_empty());
+
+        // Right at an integer boundary, both the block containing max_y and the block above are checked.
+        let boundary = sample_above_points_for_boat([0.2, 62.437, 0.2], [1.575, 62.9995, 1.575]);
+        assert!(boundary.iter().any(|p| p[1] == 62));
+        assert!(boundary.iter().any(|p| p[1] == 63));
+    }
+
+    #[test]
+    fn surface_floating_boat_is_in_water_not_under_water() {
+        // Source water in y=62 has surface at 62 + 8/9 = 62.8888...
+        approx(fluid_surface_height(0, false), 0.0);
+        approx(fluid_surface_height(8, false), 8.0 / 9.0);
+        approx(fluid_surface_height(4, false), 4.0 / 9.0);
+        approx(fluid_surface_height(8, true), 1.0);
+
+        // Regression test: boat floating at surface with min_y=62.4, max_y=62.9625.
+        let min_y = 62.4;
+        let max_y = min_y + 0.5625;
+        assert!(fluid_overlaps_body(62, 8, false, min_y));
+        assert!(!fluid_covers_top(62, 8, false, max_y));
+        assert_eq!(
+            infer_boat_status_detailed(true, false, false, false),
+            BoatStatus::InWater
+        );
+
+        // Boat submerged beneath source water surface (max_y=62.6 < 62.8889).
+        assert!(fluid_covers_top(62, 8, false, 62.6));
+        assert_eq!(
+            infer_boat_status_detailed(true, true, false, false),
+            BoatStatus::UnderWater
+        );
+
+        // Boat submerged beneath falling/flowing water.
+        assert!(fluid_covers_top(62, 8, true, 62.95));
+        assert_eq!(
+            infer_boat_status_detailed(true, true, true, false),
+            BoatStatus::UnderFlowingWater
+        );
+        assert_eq!(
+            compute_jump_delta_y(&JumpConfig::default(), BoatStatus::UnderFlowingWater, 100),
+            0.0
+        );
+
+        // Boat resting in air just above water surface (min_y=62.92 > 62.8889).
+        assert!(!fluid_overlaps_body(62, 8, false, 62.92));
+    }
+
+    #[test]
+    fn key_repeat_does_not_reset_jump_charge_and_scale_matches_curve() {
+        let mut charge = JumpChargeState::default();
+        assert_eq!(charge.scale(), 0.0);
+        charge.begin_if_idle();
+        assert!(charge.charging);
+        for _ in 0..5 {
+            charge.tick();
+        }
+        // OS key repeat arrives while already charging: ticks must be preserved.
+        charge.begin_if_idle();
+        assert_eq!(charge.ticks, 5);
+        assert!((charge.scale() - 0.5).abs() < 1e-6);
+        for _ in 0..5 {
+            charge.tick();
+        }
+        assert_eq!(charge.finish(), Some(100));
+        assert_eq!(charge.scale(), 0.0);
+    }
+
+    #[test]
+    fn zero_boost_in_water_still_plays_splash_like_mixin_boat() {
+        let cfg = JumpConfig::default();
+        let mut state = BoatJumpState::default();
+        let out = state.trigger_jump(&cfg, BoatStatus::InWater, [0.1, 0.0, 0.0], 0);
+        approx(out.delta_y, 0.0);
+        assert!(out.play_splash);
+        assert!(!state.has_jumped_from_water);
+    }
+
+    #[test]
+    fn all_vanilla_boat_and_raft_variants_match() {
+        for kind in [
+            "minecraft:boat",
+            "minecraft:chest_boat",
+            "minecraft:oak_boat",
+            "minecraft:spruce_boat",
+            "minecraft:birch_boat",
+            "minecraft:jungle_boat",
+            "minecraft:acacia_boat",
+            "minecraft:dark_oak_boat",
+            "minecraft:mangrove_boat",
+            "minecraft:cherry_boat",
+            "minecraft:pale_oak_boat",
+            "minecraft:pale_oak_chest_boat",
+            "minecraft:bamboo_raft",
+            "minecraft:bamboo_chest_raft",
+        ] {
+            assert!(is_boat_entity_id(kind), "expected boat match for {kind}");
+        }
+        assert!(!is_boat_entity_id("minecraft:oak_log"));
+        assert!(!is_boat_entity_id("minecraft:chest_minecart"));
+    }
+
+    #[test]
+    fn jump_bar_rects_center_and_clamp() {
+        let (border, track, fill_half) = jump_bar_rects(427.0, 240.0, 0.5);
+        assert_eq!(track, [122.0, 211.0, 182.0, 5.0]);
+        assert_eq!(border, [121.0, 210.0, 184.0, 7.0]);
+        assert_eq!(fill_half, [122.0, 211.0, 91.0, 5.0]);
+
+        let (_, _, fill_over) = jump_bar_rects(427.0, 240.0, 5.0);
+        assert_eq!(fill_over[2], 182.0);
+        let (_, _, fill_neg) = jump_bar_rects(427.0, 240.0, -1.0);
+        assert_eq!(fill_neg[2], 0.0);
     }
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extrastorage:gold_crafter"
+        "recipes": "extrastorage:gold_crafter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

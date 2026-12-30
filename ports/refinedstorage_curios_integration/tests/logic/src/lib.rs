@@ -196,6 +196,14 @@ mod tests {
             SlotMutationError::ItemNotEligible("minecraft:dirt".into())
         );
         assert_eq!(SlotMutationError::Cancelled, SlotMutationError::Cancelled);
+        assert_eq!(
+            SlotMutationError::InvalidStackCount(2),
+            SlotMutationError::InvalidStackCount(2)
+        );
+        assert_eq!(
+            SlotMutationError::PersistenceFailed("io".into()),
+            SlotMutationError::PersistenceFailed("io".into())
+        );
     }
 
     #[test]
@@ -281,5 +289,146 @@ mod tests {
         let msg = rules::format_reference_list(&[CuriosSlotReference::for_rs(1)]);
         assert!(msg.contains("1 match(es)"));
         assert!(msg.contains("refinedstorage_curios_integration:curios:refinedstorage_curios_integration[1]"));
+    }
+
+    #[test]
+    fn stream_codec_handles_extreme_indices_utf8_and_max_length() {
+        use std::collections::HashSet;
+
+        let max_ref = CuriosSlotReference::new("refinedstorage_curios_integration", i32::MAX);
+        let min_ref = CuriosSlotReference::new("slot_αβγ", i32::MIN);
+        for r in [&max_ref, &min_ref] {
+            let wire = r.encode_stream().unwrap();
+            let decoded = CuriosSlotReference::decode_stream_exact(&wire).unwrap();
+            assert_eq!(&decoded, r);
+        }
+
+        // Hash/Eq contract matches upstream Java record semantics.
+        let mut set = HashSet::new();
+        set.insert(CuriosSlotReference::for_rs(0));
+        assert!(set.contains(&CuriosSlotReference::new(rules::SLOT_IDENTIFIER, 0)));
+        assert!(!set.contains(&CuriosSlotReference::for_rs(1)));
+
+        // Exceeding MAX_UTF8_STRING_BYTES is rejected on both encode and decode.
+        let oversized = CuriosSlotReference::new("x".repeat(rules::MAX_UTF8_STRING_BYTES + 1), 0);
+        assert_eq!(
+            oversized.encode_stream(),
+            Err(CodecError::LengthTooLarge(rules::MAX_UTF8_STRING_BYTES + 1))
+        );
+        let mut bad_len = Vec::new();
+        let over = (rules::MAX_UTF8_STRING_BYTES + 1) as u32;
+        let mut v = over;
+        loop {
+            if (v & !0x7F) == 0 {
+                bad_len.push(v as u8);
+                break;
+            }
+            bad_len.push(((v & 0x7F) | 0x80) as u8);
+            v >>= 7;
+        }
+        assert_eq!(
+            CuriosSlotReference::decode_stream(&bad_len),
+            Err(CodecError::LengthTooLarge(rules::MAX_UTF8_STRING_BYTES + 1))
+        );
+    }
+
+    #[test]
+    fn packaged_manifest_data_assets_and_notice_match_rules() {
+        use std::fs;
+        use std::path::Path;
+
+        let port_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+        // Manifest declares zero foreign/compat namespaces.
+        let manifest = fs::read_to_string(port_root.join("mod/horizon-mod.toml")).unwrap();
+        assert!(manifest.contains("id = \"refinedstorage_curios_integration\""));
+        assert!(
+            !manifest.contains("namespaces"),
+            "horizon-mod.toml must not declare foreign/compat namespaces: {manifest}"
+        );
+
+        // Slot JSON matches SLOT_ORDER / SLOT_SIZE / SLOT_ICON.
+        let slot_json = fs::read_to_string(
+            port_root.join("mod/data/refinedstorage_curios_integration/curios/slots/refinedstorage_curios_integration.json"),
+        )
+        .unwrap();
+        assert!(slot_json.contains(&format!("\"order\": {}", rules::SLOT_ORDER)));
+        assert!(slot_json.contains(&format!("\"size\": {}", rules::SLOT_SIZE)));
+        assert!(slot_json.contains(&format!("\"icon\": \"{}\"", rules::SLOT_ICON)));
+
+        // Entity JSON binds player -> refinedstorage_curios_integration.
+        let entity_json = fs::read_to_string(
+            port_root.join("mod/data/refinedstorage_curios_integration/curios/entities/refinedstorage_curios_integration.json"),
+        )
+        .unwrap();
+        assert!(entity_json.contains("\"player\""));
+        assert!(entity_json.contains(&format!("\"{}\"", rules::SLOT_IDENTIFIER)));
+
+        // Foreign `curios` data directory must not be packaged in mod/data; tag is emitted via
+        // Hooks::data_pack_files instead so horizon-mod.toml never claims the `curios` namespace.
+        assert!(
+            !port_root.join("mod/data/curios").exists(),
+            "mod/data/curios must not exist when `curios` namespace is not owned"
+        );
+        assert_eq!(
+            rules::ITEM_TAG_PACK_KEY,
+            "tags/curios:item/refinedstorage_curios_integration"
+        );
+        let tag_json = rules::item_tag_json();
+        assert!(tag_json.contains("\"replace\": false"));
+        for item in rules::ELIGIBLE_ITEMS {
+            assert!(tag_json.contains(item), "tag JSON missing {item}");
+        }
+        assert_eq!(
+            tag_json.matches("\"required\": false").count(),
+            rules::ELIGIBLE_ITEMS.len()
+        );
+
+        // Lang JSON matches LANG_KEY / LANG_DISPLAY.
+        let lang_json = fs::read_to_string(
+            port_root.join("mod/assets/refinedstorage_curios_integration/lang/en_us.json"),
+        )
+        .unwrap();
+        assert!(lang_json.contains(&format!("\"{}\": \"{}\"", rules::LANG_KEY, rules::LANG_DISPLAY)));
+
+        // Slot icon PNG is valid 16x16 PNG matching upstream jar size.
+        let png = fs::read(
+            port_root.join("mod/assets/refinedstorage_curios_integration/textures/slot/curios.png"),
+        )
+        .unwrap();
+        assert_eq!(png.len(), 257);
+        assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n");
+        let width = u32::from_be_bytes([png[16], png[17], png[18], png[19]]);
+        let height = u32::from_be_bytes([png[20], png[21], png[22], png[23]]);
+        assert_eq!((width, height), (16, 16));
+
+        // MIT NOTICE attribution preserved (PERMISSIVE_EXTRACT).
+        let notice = fs::read_to_string(port_root.join("NOTICE")).unwrap();
+        assert!(notice.contains("MIT"));
+        assert!(notice.contains("Refined Mods"));
+        assert!(notice.contains("PERMISSIVE_EXTRACT"));
+    }
+
+    #[test]
+    fn find_references_skips_ineligible_items_and_preserves_order() {
+        let slots = [
+            Some("minecraft:dirt"),
+            Some("refinedstorage:wireless_grid"),
+        ];
+        let found = rules::find_references(
+            &slots,
+            rules::SLOT_IDENTIFIER,
+            rules::ELIGIBLE_ITEMS,
+            |s| s,
+        );
+        assert_eq!(found, vec![CuriosSlotReference::for_rs(1)]);
+
+        let none = rules::find_references(
+            &slots,
+            rules::SLOT_IDENTIFIER,
+            &["refinedstorage:portable_grid"],
+            |s| s,
+        );
+        assert!(none.is_empty());
     }
 }

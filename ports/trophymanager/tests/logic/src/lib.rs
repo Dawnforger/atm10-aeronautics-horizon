@@ -286,6 +286,41 @@ mod tests {
             Some("minecraft:iron_nugget"),
         ];
         assert!(match_item_trophy_recipe(3, 2, &bad_base, true, true, is_slab, is_nugget, is_dust).is_none());
+
+        // Untrimmed 3x3 grid with bottom row empty matches as non-spinning!
+        let untrimmed_3x3 = [
+            None,
+            Some("minecraft:emerald"),
+            None,
+            Some("minecraft:iron_nugget"),
+            Some("minecraft:tuff_brick_slab"),
+            Some("minecraft:iron_nugget"),
+            None,
+            None,
+            None,
+        ];
+        let m = match_item_trophy_recipe(3, 3, &untrimmed_3x3, true, true, is_slab, is_nugget, is_dust)
+            .expect("untrimmed 3x3 without spin row should match");
+        assert!(!m.spin);
+        assert_eq!(m.subject_item, "minecraft:emerald");
+        assert_eq!(m.base_block, "minecraft:tuff_brick_slab");
+
+        // Narrow (has_side=false) 1x2 and 1x3 inside 3x3 also match.
+        let narrow_3x3 = [
+            None,
+            None,
+            Some("minecraft:gold_ingot"),
+            None,
+            None,
+            Some("minecraft:deepslate_tile_slab"),
+            None,
+            None,
+            Some("minecraft:redstone"),
+        ];
+        let m = match_item_trophy_recipe(3, 3, &narrow_3x3, false, true, is_slab, is_nugget, is_dust)
+            .expect("narrow offset 1x3 should match");
+        assert!(m.spin);
+        assert_eq!(m.base_block, "minecraft:deepslate_tile_slab");
     }
 
     #[test]
@@ -298,6 +333,50 @@ mod tests {
         assert!(preserved_nbt_keys("minecraft:goat").contains(&"IsScreamingGoat"));
         assert!(preserved_nbt_keys("minecraft:creeper").contains(&"powered"));
         assert!(preserved_nbt_keys("minecraft:pig").is_empty());
+        // Mod-gated entries omitted from vanilla table.
+        assert!(preserved_nbt_keys("minecraft:ender_dragon").is_empty());
+        assert!(preserved_nbt_keys("minecraft:sniffer").is_empty());
+        // Every creative trophy entity with a vanilla ambient/override sound has one (`tadpole` has none in vanilla).
+        assert_eq!(redstone_sound_for_entity("minecraft:tadpole", false, false), None);
+        for entity in CREATIVE_ENTITY_TROPHIES {
+            if *entity == "tadpole" {
+                continue;
+            }
+            assert!(
+                redstone_sound_for_entity(entity, false, false).is_some(),
+                "missing redstone sound for {entity}"
+            );
+        }
+        assert_eq!(
+            redstone_sound_source_for_entity("minecraft:iron_golem"),
+            RedstoneSoundSource::Neutral
+        );
+        assert_eq!(
+            redstone_sound_source_for_entity("minecraft:goat"),
+            RedstoneSoundSource::Neutral
+        );
+        assert_eq!(
+            redstone_sound_source_for_entity("minecraft:creeper"),
+            RedstoneSoundSource::Hostile
+        );
+        // Complete vanilla slab list has no duplicates and all pass is_slab_id.
+        assert!(VANILLA_SLAB_IDS.len() >= 55);
+        for (idx, s) in VANILLA_SLAB_IDS.iter().enumerate() {
+            assert!(is_slab_id(s), "not a slab id: {s}");
+            assert!(!VANILLA_SLAB_IDS[idx + 1..].contains(s), "duplicate slab id: {s}");
+        }
+    }
+
+    #[test]
+    fn json_key_helper_and_grid_trim() {
+        assert!(json_has_non_null_key(r#"{"side":{"item":"minecraft:iron_nugget"}}"#, "side"));
+        assert!(!json_has_non_null_key(r#"{"side": null}"#, "side"));
+        assert!(!json_has_non_null_key(r#"{"base":{"tag":"side"}}"#, "side"));
+        assert!(!json_has_non_null_key(r#"{"nested":{"side":1}}"#, "side"));
+        let empty: [Option<&str>; 4] = [None, None, None, None];
+        assert_eq!(trim_grid_bounds(2, 2, &empty), None);
+        let one = [None, None, Some("a"), None];
+        assert_eq!(trim_grid_bounds(2, 2, &one), Some((0, 1, 1, 1)));
     }
 
     #[test]

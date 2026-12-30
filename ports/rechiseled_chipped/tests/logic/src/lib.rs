@@ -350,6 +350,105 @@ mod tests {
     }
 
     #[test]
+    fn parses_bytes_and_handles_null_optional_fields() {
+        let json = br#"{
+            "type": "rechiseled:chiseling",
+            "entries": [
+                {
+                    "block": "minecraft:stone",
+                    "connecting_block": null,
+                    "slab": null,
+                    "stairs": null
+                },
+                {
+                    "item": "chipped:mossy_stone",
+                    "connecting_item": null
+                }
+            ],
+            "overwrite": false
+        }"#;
+        let parsed = parse_chiseling_recipe_bytes("rechiseled_chipped:stone", json).unwrap();
+        assert_eq!(parsed.entries.len(), 2);
+        assert_eq!(parsed.entries[0].connecting_item, None);
+        assert_eq!(parsed.entries[0].slab, None);
+        assert_eq!(parsed.entries[0].stairs, None);
+        assert_eq!(parsed.entries[1].item, "chipped:mossy_stone");
+
+        assert!(matches!(
+            parse_chiseling_recipe_bytes("x:y", &[0xff, 0xfe]),
+            Err(RecipeError::InvalidJson(_))
+        ));
+    }
+
+    #[test]
+    fn normalizes_bases_and_reports_groups_and_shared_groups() {
+        let mut idx = ChiselingIndex::new();
+        idx.insert_recipe(ChiselingRecipe {
+            id: "rechiseled:stone".into(),
+            entries: vec![
+                ChiselingEntry::item("stone"),
+                ChiselingEntry::item("rechiseled:stone_bricks"),
+            ],
+            overwrite: false,
+        });
+        idx.insert_recipe(ChiselingRecipe {
+            id: "rechiseled_chipped:stone".into(),
+            entries: vec![
+                ChiselingEntry::item("minecraft:stone"),
+                ChiselingEntry::item("chipped:alpha_stone"),
+            ],
+            overwrite: false,
+        });
+        idx.insert_recipe(ChiselingRecipe {
+            id: "rechiseled_chipped:torch".into(),
+            entries: vec![
+                ChiselingEntry::item("minecraft:torch"),
+                ChiselingEntry::item("chipped:acacia_torch"),
+            ],
+            overwrite: false,
+        });
+        idx.insert_recipe(ChiselingRecipe {
+            id: "rechiseled_chipped:wall_torch".into(),
+            entries: vec![
+                ChiselingEntry::item("minecraft:torch"),
+                ChiselingEntry::item("chipped:acacia_torch"),
+            ],
+            overwrite: false,
+        });
+
+        assert_eq!(idx.stats().unique_bases, 2);
+        assert_eq!(idx.base_of_group("rechiseled:stone"), Some("minecraft:stone"));
+        assert_eq!(
+            idx.groups_for("stone"),
+            vec!["rechiseled:stone", "rechiseled_chipped:stone"]
+        );
+        assert_eq!(
+            idx.shared_groups("minecraft:torch", "chipped:acacia_torch"),
+            vec!["rechiseled_chipped:torch", "rechiseled_chipped:wall_torch"]
+        );
+        assert!(idx.shared_groups("minecraft:torch", "minecraft:torch").is_empty());
+        assert!(idx.shared_groups("minecraft:stone", "minecraft:torch").is_empty());
+
+        // Overwrite cleans up base_of_group and groups_for
+        idx.insert_recipe(ChiselingRecipe {
+            id: "rechiseled_chipped:wall_torch".into(),
+            entries: vec![
+                ChiselingEntry::item("minecraft:redstone_torch"),
+                ChiselingEntry::item("chipped:blue_redstone_torch"),
+            ],
+            overwrite: true,
+        });
+        assert_eq!(
+            idx.base_of_group("rechiseled_chipped:wall_torch"),
+            Some("minecraft:redstone_torch")
+        );
+        assert_eq!(
+            idx.shared_groups("minecraft:torch", "chipped:acacia_torch"),
+            vec!["rechiseled_chipped:torch"]
+        );
+    }
+
+    #[test]
     fn upstream_constants_match_inspected_jar() {
         assert_eq!(UPSTREAM_RECIPE_COUNT, 275);
         assert_eq!(UPSTREAM_UNIQUE_BASES, 273);

@@ -721,7 +721,7 @@ pub const RELICS: &[RelicSpec] = &[
     },
     RelicSpec {
         id: "chef_hat",
-        display_name: "Chef Hat",
+        display_name: "Chef's Hat",
         slot: RelicSlot::Head,
         loot_pools: &[LootPool::Village],
         initial_cost: DEFAULT_INITIAL_COST,
@@ -1185,6 +1185,46 @@ impl RelicState {
         refunded
     }
 
+    /// Maximize the relic: set level to max, max out every ability, and clear XP overflow.
+    pub fn maximize(&mut self, spec: &RelicSpec) {
+        self.level = spec.max_level();
+        self.experience = 0;
+        self.points = 0;
+        for ab in spec.abilities {
+            let entry = self
+                .abilities
+                .entry(ab.name.to_string())
+                .or_insert_with(|| AbilityState {
+                    level: 0,
+                    researched: true,
+                    stat_qualities: BTreeMap::new(),
+                });
+            entry.level = ab.max_level;
+            entry.researched = true;
+            for st in ab.stats {
+                entry.stat_qualities.insert(st.name.to_string(), MAX_QUALITY);
+            }
+        }
+    }
+
+    /// Minimize the relic: set level, XP, points, and all ability levels to 0.
+    pub fn minimize(&mut self, spec: &RelicSpec) {
+        self.level = 0;
+        self.experience = 0;
+        self.points = 0;
+        for ab in spec.abilities {
+            let entry = self
+                .abilities
+                .entry(ab.name.to_string())
+                .or_insert_with(|| AbilityState {
+                    level: 0,
+                    researched: true,
+                    stat_qualities: BTreeMap::new(),
+                });
+            entry.level = 0;
+        }
+    }
+
     /// Reroll every stat's quality (0..=10) using deterministic `seed`.
     pub fn reroll_stats(&mut self, spec: &RelicSpec, mut seed: u64) -> u8 {
         for ab in spec.abilities {
@@ -1367,4 +1407,54 @@ pub fn eligible_relics_for_loot(dimension: &str, table: &str) -> Vec<&'static Re
 /// Chance for `greed_loot` bonus drop on mob kill.
 pub fn greed_bonus_drop_chance(greed_chance_stat: f64) -> f64 {
     greed_chance_stat.clamp(0.0, 0.5)
+}
+
+/// Returns true during Minecraft nighttime (`13000..23000` ticks of the 24000-tick day cycle).
+pub fn is_night_time(day_time: i64) -> bool {
+    let t = day_time.rem_euclid(24_000);
+    (13_000..23_000).contains(&t)
+}
+
+/// Fall damage multiplier combining Springy Boot bounce cushion and Glitchy Mantle fall scaling.
+/// Returns `0.0` when Springy Boot fully absorbs a fall, otherwise clamped to `[0.0, 1.0]`.
+pub fn relic_fall_multiplier(springy_power: f64, glitchy_fall_stat: f64) -> f32 {
+    let mut mult = 1.0_f64;
+    if springy_power > 0.0 {
+        let cushion = (0.35 + springy_power * 0.25).clamp(0.0, 0.9);
+        mult *= 1.0 - cushion;
+    }
+    if glitchy_fall_stat > 0.0 && glitchy_fall_stat < 1.0 {
+        mult *= glitchy_fall_stat.clamp(0.1, 1.0);
+    }
+    mult.clamp(0.0, 1.0) as f32
+}
+
+/// Outgoing damage multiplier combining Ring of the Seven Deadly Sins (envy + pride)
+/// and Midnight Mantle (`phase.attack_damage`). Clamped cleanly to `[1.0, 2.5]`.
+pub fn outgoing_damage_multiplier(
+    ring_envy_out: f64,
+    ring_pride_mult: f64,
+    midnight_attack_bonus: f64,
+) -> f32 {
+    let bonus = ring_envy_out.max(0.0) + ring_pride_mult.max(0.0) + midnight_attack_bonus.max(0.0) * 0.25;
+    (1.0 + bonus).clamp(1.0, 2.5) as f32
+}
+
+/// Bonus Relic XP distributed to another relic via Experience Disperser.
+pub fn experience_dispersion_share(base_xp: u32, distribution_ratio: f64) -> u32 {
+    if base_xp == 0 || distribution_ratio <= 0.0 {
+        return 0;
+    }
+    ((base_xp as f64) * distribution_ratio.clamp(0.05, 1.0)).round() as u32
+}
+
+/// Safe upward blink distance for Chorus Staff derived from `blink.distance` stat (capped for open-air).
+pub fn chorus_blink_height(distance_stat: f64) -> f64 {
+    (2.5 + distance_stat.clamp(0.0, 30.0) * 0.1).clamp(2.5, 5.5)
+}
+
+/// Determine whether a Glitchy Mantle distortion dodge triggers (`miss_chance` clamped to `[0.0, 0.5]`).
+pub fn glitchy_dodge_triggers(miss_chance: f64, roll_unit: f64) -> bool {
+    let p = miss_chance.clamp(0.0, 0.5);
+    p > 0.0 && roll_unit >= 0.0 && roll_unit < p
 }

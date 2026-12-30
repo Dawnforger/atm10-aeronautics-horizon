@@ -3,17 +3,19 @@
   "pkg_id": "shiny",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 80,
-  "tests_summary": "12/12 logic tests, 9/9 FakeHost SDK tests, clean-room content build (5 items + 1 data map), cargo-horizon-mod build+check PASS (31,969 B, portable)",
+  "status": "approved",
+  "parity_pct": 85,
+  "tests_summary": "15/15 logic tests, 15/15 FakeHost SDK tests, clean-room content build (5 items + 1 data map + 6 en_us keys), texture_audit 100% ok=True arr=0, cargo-horizon-mod build+project-check PASS (34,459 B, 30 entries incl. NOTICE, portable)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/shiny.hmod",
   "gaps": [
     "Horizon 26.4.1 horizon/entity_type templates cover hostile mobs, villager, wandering_trader, wolf, cat, and parrot only (no passive/fish/horse/armor_stand templates); all 82 eligible mobs are instead tagged shiny:shiny with custom name 'Shiny <Mob>', glowing outline, amethyst chime, and animated golden-iridescent render_living_tint (matching upstream's Ender Dragon attachment pattern).",
+    "Horizon 0342a42 EntityRef::set_custom_name doc states custom names are not retained on minecraft:ender_dragon (and UnspawnedMobEdits answers Unsupported for ender_dragon in finalize_spawn), so the dragon receives the shiny:shiny tag, glowing outline, and chime via entity_join_level, while render_living_tint keyed on custom_name will not trigger on the dragon.",
     "ARR_USE_JAR policy: none of the upstream 236 entity textures, 73 Lucent emissive configs, 5 bucket models, or 3 lang files are copied; clean-room procedural 16x16 bucket textures and client render_living_tint shimmer are shipped instead.",
-    "Upstream 75 separate data/shiny/loot_tables/entities/shiny_*.json files are omitted because shiny mobs use their vanilla entity type and automatically retain vanilla loot tables.",
+    "Upstream 75 separate data/shiny/loot_tables/entities/shiny_*.json files are omitted because all 75 contain only vanilla minecraft: items/tags and shiny mobs keep their vanilla entity type, retaining vanilla loot tables automatically. All 25 upstream data/minecraft/tags/entity_type(s)/*.json contain only shiny:* entries.",
     "Upstream TrophyCompat (optional trophymanager OP_BLOCKS creative tab entries) is omitted (trophymanager absent).",
     "Upstream ShinyModConfig TOML file is replaced by the runtime /shiny chance <basis_points:integer> command (default 20 bp = 0.002) and the reloadable shiny:spawn_chance_map data map.",
-    "FakeHost lacks EntityRef tag/custom-name mutation and Backend::data_map_value; end-to-end live testing of breeding inheritance, conversion preservation, bucket capture/release, and data-map reload awaits wave-level native-build + headless client verification."
+    "FakeHost lacks Backend::entity_tags, Host::item_keys, EntityRef tag/custom-name mutation, and Backend::data_map_value; end-to-end live testing of breeding inheritance, conversion preservation, bucket capture/release, creative tab contents, and data-map reload awaits @verifier live run.",
+    "cargo-horizon-mod check <file.hmod> reports 'not found by SHA-512' offline because the upstream ARR jar is not in the tool's offline jar cache; project-level cargo-horizon-mod check passed cleanly (416 API items, portable)."
   ]
 }

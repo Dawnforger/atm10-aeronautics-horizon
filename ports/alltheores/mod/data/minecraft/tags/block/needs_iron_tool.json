@@ -1,112 +1,31 @@
 {
   "values": [
-    {
-      "id": "alltheores:cinnabar_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:deepslate_cinnabar_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:deepslate_fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:deepslate_nickel_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:deepslate_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:deepslate_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_cinnabar_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_nickel_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_cinnabar_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_nickel_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nickel_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_cinnabar_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_fluorite_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_nickel_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_uranium_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:raw_nickel_block",
-      "required": false
-    },
-    {
-      "id": "alltheores:raw_uranium_block",
-      "required": false
-    },
-    {
-      "id": "alltheores:sulfur_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:uranium_ore",
-      "required": false
-    }
+    "alltheores:cinnabar_ore",
+    "alltheores:deepslate_cinnabar_ore",
+    "alltheores:deepslate_fluorite_ore",
+    "alltheores:deepslate_nickel_ore",
+    "alltheores:deepslate_sulfur_ore",
+    "alltheores:deepslate_uranium_ore",
+    "alltheores:end_cinnabar_ore",
+    "alltheores:end_fluorite_ore",
+    "alltheores:end_nickel_ore",
+    "alltheores:end_sulfur_ore",
+    "alltheores:end_uranium_ore",
+    "alltheores:fluorite_ore",
+    "alltheores:nether_cinnabar_ore",
+    "alltheores:nether_fluorite_ore",
+    "alltheores:nether_nickel_ore",
+    "alltheores:nether_sulfur_ore",
+    "alltheores:nether_uranium_ore",
+    "alltheores:nickel_ore",
+    "alltheores:other_cinnabar_ore",
+    "alltheores:other_fluorite_ore",
+    "alltheores:other_nickel_ore",
+    "alltheores:other_sulfur_ore",
+    "alltheores:other_uranium_ore",
+    "alltheores:raw_nickel_block",
+    "alltheores:raw_uranium_block",
+    "alltheores:sulfur_ore",
+    "alltheores:uranium_ore"
   ]
 }

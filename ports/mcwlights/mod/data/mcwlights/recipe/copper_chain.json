@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "chain",
+  "pattern": [
+    " A ",
+    "  A",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "mcwlights:copper_chain",
+    "count": 3
+  }
+}

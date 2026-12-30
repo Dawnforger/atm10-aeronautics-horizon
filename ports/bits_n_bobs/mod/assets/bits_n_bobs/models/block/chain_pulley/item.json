@@ -1,6 +1,6 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "0": "minecraft:block/stripped_spruce_log",
     "1": "bits_n_bobs:block/chain_pulley",

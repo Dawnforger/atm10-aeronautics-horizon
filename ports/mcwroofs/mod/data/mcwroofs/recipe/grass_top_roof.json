@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:grass_block",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:grass_top_roof"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "appmek:part/p2p_tunnel_chemical"
+    }
+  ]
+}

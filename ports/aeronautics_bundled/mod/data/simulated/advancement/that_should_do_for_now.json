@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:red_portable_engine"
+    },
+    "title": {
+      "translate": "advancement.simulated.that_should_do_for_now"
+    },
+    "description": {
+      "translate": "advancement.simulated.that_should_do_for_now.desc"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:steamless_engine",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

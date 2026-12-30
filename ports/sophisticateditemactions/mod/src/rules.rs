@@ -67,6 +67,16 @@ pub const KEY_HIGHLIGHT: &str = "highlight";
 pub const KEY_DEPOSIT: &str = "deposit";
 pub const KEY_RESTOCK: &str = "restock";
 
+/// Default keybind keys verified from `ClientEventHandler.<clinit>` in
+/// `sophisticateditemactions-1.21.1-0.5.18.441.jar`:
+/// GLFW 59 (`;`), GLFW 39 (`'`), GLFW 92 (`\`).
+pub const KEY_HIGHLIGHT_DEFAULT: &str = "key.keyboard.semicolon";
+pub const KEY_DEPOSIT_DEFAULT: &str = "key.keyboard.apostrophe";
+pub const KEY_RESTOCK_DEFAULT: &str = "key.keyboard.backslash";
+
+/// HUD layer ID for the highlight direction compass overlay.
+pub const HUD_LAYER_DIRECTIONS: &str = "sophisticateditemactions:highlight_directions";
+
 /// Custom payload channel IDs (under our own namespace only).
 pub const CHANNEL_HIGHLIGHTS: &str = "sophisticateditemactions:highlights";
 pub const CHANNEL_ACTION: &str = "sophisticateditemactions:action";
@@ -110,6 +120,12 @@ pub fn is_valid_id(id: &str) -> bool {
 /// Convert a 24-bit RGB integer into packed opaque `0xAARRGGBB`.
 pub const fn argb_opaque(rgb: u32) -> u32 {
     0xFF00_0000 | (rgb & 0x00FF_FFFF)
+}
+
+/// Convert a 24-bit RGB integer and normalized `alpha` (`0.0..=1.0`) into packed `0xAARRGGBB`.
+pub fn argb_with_alpha(rgb: u32, alpha: f32) -> u32 {
+    let a = (alpha.clamp(0.0, 1.0) * 255.0).round() as u32;
+    (a << 24) | (rgb & 0x00FF_FFFF)
 }
 
 /// Convert a 24-bit RGB integer into normalized `[r, g, b]` floats in `0.0..=1.0`.
@@ -405,6 +421,31 @@ pub fn compute_direction_dots(
         .collect()
 }
 
+/// Compute fade alpha for `HighlightDirectionOverlay` from remaining ticks using `OVERLAY_FADE_STEP`.
+pub fn overlay_alpha(remaining_ticks: f32) -> f32 {
+    if !remaining_ticks.is_finite() || remaining_ticks <= 0.0 {
+        return 0.0;
+    }
+    (remaining_ticks * OVERLAY_FADE_STEP).clamp(0.0, 1.0)
+}
+
+/// Compute the centered `[x, y, w, h]` rectangle for the direction overlay track in GUI pixels.
+pub fn overlay_bar_rect(gui_size: [f32; 2]) -> [f32; 4] {
+    let w = OVERLAY_LINE_WIDTH as f32;
+    let h = OVERLAY_LINE_HEIGHT as f32;
+    let x = ((gui_size[0] - w) * 0.5).max(0.0);
+    let y = (gui_size[1] - OVERLAY_HUD_Y_OFFSET as f32).max(0.0);
+    [x, y, w, h]
+}
+
+/// Compute the `[x, y, w, h]` rectangle for a single `OVERLAY_DOT_SIZE` dot on the direction bar.
+pub fn overlay_dot_rect(bar_rect: [f32; 4], x_offset: f32) -> [f32; 4] {
+    let s = OVERLAY_DOT_SIZE as f32;
+    let cx = bar_rect[0] + bar_rect[2] * 0.5 + x_offset;
+    let cy = bar_rect[1] + bar_rect[3] * 0.5;
+    [cx - s * 0.5, cy - s * 0.5, s, s]
+}
+
 // ── Scope & transfer planners ───────────────────────────────────────────────────────────────
 
 /// Inventory slot scope for deposit / restock commands.
@@ -529,10 +570,11 @@ pub fn sorted_container_order(
 
 /// Plan depositing items from `player_slots[range]` into nearby containers that already contain them.
 ///
-/// Follows Sophisticated Item Actions priority:
-/// 1. Containers with an exact `MatchingStack` before `MatchingItem`.
-/// 2. Nearest container first, with deterministic coordinate tie-break.
-/// 3. Merge into existing matching stacks before occupying empty slots.
+/// Follows Sophisticated Item Actions priority (`ItemTransferHandler` + `StandardStorageActionHandler`):
+/// 1. Containers with an exact `MatchingStack` tier before `MatchingItem` tier.
+/// 2. Nearest container first within each tier, with deterministic coordinate tie-break.
+/// 3. Pass 1 merges into existing compatible stacks across ALL containers in the tier before
+///    Pass 2 places remainders into empty slots across containers in that tier.
 pub fn plan_deposit(
     player_pos: [f64; 3],
     player_slots: &mut [Option<StackView>],
@@ -554,56 +596,77 @@ pub fn plan_deposit(
         }
         let mut remaining = src.count;
         let order = sorted_container_order(player_pos, containers, &src);
-        for (ci, match_kind) in order {
+        let tiers: &[ItemMatchResult] = if matching_stack_only {
+            &[ItemMatchResult::MatchingStack]
+        } else {
+            &[ItemMatchResult::MatchingStack, ItemMatchResult::MatchingItem]
+        };
+
+        for &tier in tiers {
             if remaining == 0 {
                 break;
             }
-            if matching_stack_only && match_kind != ItemMatchResult::MatchingStack {
+            let tier_indices: Vec<usize> = order
+                .iter()
+                .filter_map(|&(ci, m)| (m == tier).then_some(ci))
+                .collect();
+            if tier_indices.is_empty() {
                 continue;
             }
-            let c = &mut containers[ci];
-            // Pass 1: top up existing compatible stacks.
-            for cs in 0..c.slots.len() {
+            // Pass 1: top up existing compatible stacks across ALL containers in this tier.
+            for &ci in &tier_indices {
                 if remaining == 0 {
                     break;
                 }
-                if let Some(existing) = &mut c.slots[cs]
-                    && existing.can_stack_with(&src)
-                    && existing.count < existing.max_stack
-                {
-                    let space = existing.max_stack - existing.count;
-                    let moved = space.min(remaining);
-                    existing.count += moved;
-                    remaining -= moved;
-                    transfers.push(PlannedTransfer {
-                        player_slot: p_slot,
-                        container_pos: c.pos,
-                        container_slot: cs,
-                        item_id: src.item_id.clone(),
-                        components_key: src.components_key.clone(),
-                        count: moved,
-                    });
+                let c = &mut containers[ci];
+                for cs in 0..c.slots.len() {
+                    if remaining == 0 {
+                        break;
+                    }
+                    if let Some(existing) = &mut c.slots[cs]
+                        && existing.can_stack_with(&src)
+                        && existing.count < existing.max_stack
+                    {
+                        let space = existing.max_stack - existing.count;
+                        let moved = space.min(remaining);
+                        existing.count += moved;
+                        remaining -= moved;
+                        transfers.push(PlannedTransfer {
+                            player_slot: p_slot,
+                            container_pos: c.pos,
+                            container_slot: cs,
+                            item_id: src.item_id.clone(),
+                            components_key: src.components_key.clone(),
+                            count: moved,
+                        });
+                    }
                 }
             }
-            // Pass 2: place remainder into empty slots of the matching container.
-            for cs in 0..c.slots.len() {
+            // Pass 2: place remainder into empty slots across containers in this tier.
+            for &ci in &tier_indices {
                 if remaining == 0 {
                     break;
                 }
-                if c.slots[cs].is_none() {
-                    let moved = src.max_stack.min(remaining);
-                    let mut placed = src.clone();
-                    placed.count = moved;
-                    c.slots[cs] = Some(placed);
-                    remaining -= moved;
-                    transfers.push(PlannedTransfer {
-                        player_slot: p_slot,
-                        container_pos: c.pos,
-                        container_slot: cs,
-                        item_id: src.item_id.clone(),
-                        components_key: src.components_key.clone(),
-                        count: moved,
-                    });
+                let c = &mut containers[ci];
+                for cs in 0..c.slots.len() {
+                    if remaining == 0 {
+                        break;
+                    }
+                    if c.slots[cs].is_none() {
+                        let moved = src.max_stack.min(remaining);
+                        let mut placed = src.clone();
+                        placed.count = moved;
+                        c.slots[cs] = Some(placed);
+                        remaining -= moved;
+                        transfers.push(PlannedTransfer {
+                            player_slot: p_slot,
+                            container_pos: c.pos,
+                            container_slot: cs,
+                            item_id: src.item_id.clone(),
+                            components_key: src.components_key.clone(),
+                            count: moved,
+                        });
+                    }
                 }
             }
         }
@@ -760,6 +823,41 @@ pub fn plan_restock_alternatives(
         failed_slots: usize::from(!candidates.is_empty()),
         ..Default::default()
     }
+}
+
+/// Compute missing recipe ingredient counts after reserving items already held in `player_inventory`.
+///
+/// Each element of `ingredients` is a list of acceptable alternative item IDs for one recipe slot,
+/// paired with the count needed for that slot. Items in `player_inventory` are consumed from a local
+/// reservation map so a single plank isn't counted as satisfying two separate recipe slots.
+pub fn compute_recipe_shortfalls(
+    player_inventory: &BTreeMap<String, u32>,
+    ingredients: &[(Vec<String>, u32)],
+) -> Vec<(Vec<String>, u32)> {
+    let mut reserved = player_inventory.clone();
+    let mut missing = Vec::new();
+    for (alts, needed) in ingredients {
+        if *needed == 0 || alts.is_empty() {
+            continue;
+        }
+        let mut rem = *needed;
+        for id in alts {
+            if rem == 0 {
+                break;
+            }
+            if let Some(avail) = reserved.get_mut(id)
+                && *avail > 0
+            {
+                let used = (*avail).min(rem);
+                *avail -= used;
+                rem -= used;
+            }
+        }
+        if rem > 0 {
+            missing.push((alts.clone(), rem));
+        }
+    }
+    missing
 }
 
 /// Plan restocking one set of recipe ingredients, where each entry is a list of acceptable alternatives.
@@ -1058,13 +1156,14 @@ impl NudgeTracker {
 
 // ── Binary wire codecs (for Horizon custom payloads) ────────────────────────────────────────
 
-/// Client -> server action triggered by a registered key mapping.
+/// Client -> server action triggered by a registered key mapping or container close event.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum ClientAction {
     Highlight = 1,
     Deposit = 2,
     Restock = 3,
+    CloseContainer = 4,
 }
 
 impl ClientAction {
@@ -1080,6 +1179,7 @@ impl ClientAction {
             1 => Some(Self::Highlight),
             2 => Some(Self::Deposit),
             3 => Some(Self::Restock),
+            4 => Some(Self::CloseContainer),
             _ => None,
         }
     }

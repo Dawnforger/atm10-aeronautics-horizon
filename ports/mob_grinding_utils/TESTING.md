@@ -2,38 +2,48 @@
 
 ## Asset Policy (`ARR_USE_JAR`)
 - Zero upstream textures, models, sounds, or lang files are copied into `mod/assets/` or `.hmod`.
-- `mod/horizon-mod.toml` declares a verified `[[jar]]` layer (`take = ["assets/mob_grinding_utils"]`) pinned to `mob_grinding_utils-1.1.10+mc1.21.1.jar` (`sha512: c26927f18957...`) via `https://mediafilez.forgecdn.net/files/6804/869/mob_grinding_utils-1.1.10%2Bmc1.21.1.jar`.
-- Verified `.hmod` audit: 46 `assets/` entries, all minimal 26.4.1 `assets/mob_grinding_utils/items/<id>.json` bindings (0 non-binding upstream files); 122 `data/` entries under `['c', 'minecraft', 'mob_grinding_utils']`.
+- `mod/horizon-mod.toml` declares a verified `[[jar]]` layer (`take = ["assets/mob_grinding_utils"]`) pinned to `mob_grinding_utils-1.1.10+mc1.21.1.jar` (`sha512: c26927f18957...`).
+- Clean-room assets added in `mod/assets/`:
+  - 4 minimal parent shims (`models/block/{block,cube,cube_all}.json`, `models/item/generated.json`) resolving unqualified vanilla parent refs used inside upstream jar models.
+  - 15 clean-room procedural 16×16 RGBA PNGs (`textures/block/mgu_*.png`) registered in `assets/minecraft/atlases/blocks.json`.
+  - Clean-room static 3D models/blockstates/item models for the 5 blocks whose upstream blockstate pointed to invisible `block/blank` (`saw`, `tank`, `jumbo_tank`, `tank_sink`, `xpsolidifier`), plus `dreadful_dirt`, `delightful_dirt`, and `spikes`.
+  - Clean-room blockstates matching declared Horizon block template properties (`fan` maps `facing=*,triggered=*`; 9 static/no-property blocks use `""` variant).
+  - 46 minimal 26.4.1 `assets/mob_grinding_utils/items/<id>.json` item-model bindings.
+- **Texture audit (`scaffold/texture_audit.py mob_grinding_utils`):**
+  - `tex=100% ok=True blk=20/20 itm=45/45 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0` (up from `77% ok=False`, 24 missing textures).
 
 ## Verification Run (`bash ports/mob_grinding_utils/check.sh`)
 - **Result:** PASS (exit code 0)
-- **Output:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mob_grinding_utils.hmod` (82,882 bytes, SHA-256 `4ecb1d6470810a96786bc312077885ea948872885d82c47fb82fd7ecfd7ee71e`)
+- **Output:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mob_grinding_utils.hmod` (108,876 bytes, SHA-256 `96168a9a01e3d6d916b132af9883230eabf0debd30eb21c36a1a2563dc36e99b`)
 - **Native compatibility:** `portable` (Horizon `0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, MC `26.4.1`)
 - **Jar verification:** `jar mob_grinding_utils 1.1.10+mc1.21.1 (c26927f18957): verified`
 
 ### 1. Pure-Rust Logic Tests (`tests/logic/`)
-- **8 passed, 0 failed:**
-  - `registry_counts_match_source_jar` (20 blocks, 26 items, valid IDs, `is_mgu_block`)
-  - `xp_math_matches_vanilla_sink_tank_curves` (level curves, 20 mB/XP, Jelly Baby 50 XP & shift-eat stack math, Solid XP Block 450 XP)
-  - `fluid_tank_fill_drain_and_bottle_logic` (32k / 1024k / 16k capacities, 200 mB Experience Bottle fill, overflow XP leftover)
-  - `fan_push_aabb_and_upgrade_caps` (5-block base range, speed/width/height caps at 10, AABB bounds, push vector)
-  - `saw_upgrade_formulas_and_beheading_table` (Sharpness/Smite/Arthropod/Fire/Looting/Beheading caps at 10, 5 vanilla beheading recipes)
-  - `hopper_tap_solidifier_and_spawner_state_machines` (radius 3.5+, side mode cycling, 20 mB/tick tap pour, 100-tick solidifier speed scaling, spawner radius & tick cycle)
-  - `dirt_spawners_swabbing_eggs_inhibitor_and_mufflers` (light thresholds, density cap 5, 5×5 egg patch, `no_swab` wither/dragon block, 8m inhibitor, 16m mufflers)
-  - `facing_helpers_are_consistent`
+- **9 passed, 0 failed** (added `beheading_roll_spawn_eggs_conveyor_and_block_lifecycle`).
 
 ### 2. Horizon `FakeHost` SDK Tests (`mod/src/lib.rs`)
-- **3 passed, 0 failed (0 warnings):**
-  - `registers_commands_and_handles_mgu_queries_on_fake_host` (`/mgu info`, `stats`, `xp 500`, `fill_tank`, `tank`, `behead`)
+- **5 passed, 0 failed (0 warnings):**
+  - `registers_commands_and_handles_mgu_queries_on_fake_host` (includes `jumbo_tank` capacity & `dirt=0` stats)
   - `ender_inhibitor_and_muffler_state_integration`
+  - `living_death_post_counts_only_saw_kills`
+  - `machine_registration_and_removal_lifecycle`
   - `commands_use_typed_horizon_placeholders`
 
-### 3. Content Generation (`tools/build_content.py`)
-- Generated clean-room Horizon 26.4.1 declarations: 20 blocks (with real block-ID `sounds`, `occludes`, `random_ticks` on dirt blocks), 25 standalone items, 1 fluid (`fluid_xp` with `world.bucket = true`), 1 creative tab, 20 block loot tables, 32 shaped + 9 shapeless recipes, 1 damage type (`spikes`), tags (`minecraft`, `c`, `mob_grinding_utils`), and 46 item-model bindings.
+### 3. Upstream Parity & MC 26.4.1 Schema Fixes
+- **Recipes (matched 1:1 to upstream jar):** fixed `recipe_mould_blank`, `recipe_mould_baby_upgrade`, `recipe_nutritious_feed`, `recipe_saw` (`#c:gems/diamond`), `recipe_saw_upgrade_beheading` (swapped helmets), `recipe_saw_upgrade_looting` (`#c:dyes/blue`), `recipe_saw_upgrade_smite`.
+- **Loot tables (MC 26.4.1 schema):** all 20 block loot tables converted to `"condition": {"type": "minecraft:survives_explosion"}`, int `"rolls": 1`, `"random_sequence"`. Fixed `ender_inhibitor_off` to drop `ender_inhibitor_on`, and `dreadful_dirt`/`delightful_dirt` to use `"minecraft:tool/can_silk_touch"` alternatives dropping `minecraft:dirt` without Silk Touch.
+- **Rust gameplay (`mod/src/`):**
+  - `MachinePart` (`on_place`/`remove_block`) auto-registers and cleans up all 13 machine/utility blocks; `DirtPart` tracks `dreadful_dirt`/`delightful_dirt` coords for `server_tick` light/density-checked spawning (`LevelRef::brightness` + `entities_in`).
+  - `tick_fan` reads real `facing` block property from `minecraft:dispenser` template.
+  - `tick_saw` tracks `recent_saw_hits`; `living_death_post` increments `saw_kills` only on actual deaths; `living_drops` rolls `rules::roll_beheading` using the attacking saw's actual upgrade level.
+  - `tick_hopper` absorbs nearby `minecraft:experience_orb` entities (`XP_ORB_DEFAULT_MB`) and pushes buffered Fluid XP into adjacent tracked MGU tanks.
+  - `entity_interact` supports `mob_swab` (consumes swab, gives labeled `mob_swab_used`), `gm_chicken_feed` (drops swabbed mob's spawn egg via `spawn_egg_for`), and consumes chicken feeds in survival.
+  - `handle_block_click` consumes items / returns empty `minecraft:bucket` in survival, registers egg-converted dirt coords; `execute_command` detects placed `jumbo_tank`/`tank_sink`/`tank` capacity for `/mgu fill_tank`.
+  - `living_entity_use_item_finish` matches the player by `event.entity` entity ID.
 
 ### 4. Headless Live Test Spec (`tests/headless_spec.json`)
-- Pending wave-level `horizon-launcher native-build` (per orchestrator rule, workers do not invoke `native-build` directly).
-- Spec verifies `/mgu info`, `/mgu xp 500`, `/mgu behead minecraft:wither_skeleton`, `/mgu fill_tank 10 64 10 2000`, and `/mgu tank 10 64 10`.
+- Pending `@verifier` run of `wave_verify.py` + `visual_block_check.py`.
+- Tests `/mgu info`, `xp 500`, `behead minecraft:wither_skeleton`, `fill_tank`, `tank`, `stats`, open-air `y=100` placement of 9 blocks, `loot give @p mine` drops (`saw`, `tank`, `ender_inhibitor_off -> on`, `dreadful_dirt -> minecraft:dirt`), and `jumbo_tank` 1,024,000 mB fill capacity.
 
 ## Known Gaps
-- See `STATUS.json["gaps"]` for the full honest list of Horizon 0342a42 API gaps and unported client/compat features.
+- See `STATUS.json["gaps"]` for the full honest list.

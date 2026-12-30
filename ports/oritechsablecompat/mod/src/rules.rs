@@ -27,6 +27,11 @@ pub const SOUND_PITCH_RANDOM_RANGE: f32 = 0.15;
 // BlockOutlineRendererMixin
 pub const OUTLINE_INFLATE: f64 = 0.005;
 pub const OUTLINE_ALPHA: f32 = 0.7;
+pub const UNSTABLE_CONTAINER_SOURCE_TAGS: [&str; 3] = [
+    "oritech:unstable_container_sources_low",
+    "oritech:unstable_container_sources_medium",
+    "oritech:unstable_container_sources_high",
+];
 
 // EndericLaserBlockEntityMixin
 pub const LASER_DIR_MAX_LEN: f64 = 3.2e7;
@@ -49,6 +54,10 @@ pub const BEAM_PULSE_FREQ: f64 = 0.3;
 pub const BEAM_PULSE_AMP: f64 = 0.015;
 pub const BEAM_CORE_WIDTH_FACTOR: f32 = 0.2;
 pub const FULLBRIGHT_LIGHT: i32 = 15_728_880;
+/// Outer beam start ARGB color (`-1718947105` in `LaserArmRendererMixin#postRender`).
+pub const BEAM_OUTER_COLOR_START: u32 = 0x998A_F2DF;
+/// Outer beam end ARGB color (`-1726784688` in `LaserArmRendererMixin#postRender`).
+pub const BEAM_OUTER_COLOR_END: u32 = 0x9913_5B50;
 pub const DEEPDRILL_OFFSET_SCALE: f32 = 0.5;
 pub const IMPACT_PARTICLE_THRESHOLD: f64 = 0.7;
 pub const IMPACT_BACK_OFFSET: f64 = 0.6;
@@ -66,6 +75,9 @@ pub const NUKE_SHADOWED_DEFAULT_SIZE: i32 = 0;
 // NukeBlockMixin
 pub const BORING_NUKE_POWER: f32 = 3.0;
 pub const BORING_NUKE_FIRE: bool = true;
+pub const BORING_NUKE_SOUND_ID: &str = "minecraft:block.lava.pop";
+pub const REACTOR_NUKE_SOUND_ID: &str = "minecraft:entity.tnt.primed";
+pub const REACTOR_EXPLOSION_MEDIUM_BLOCK_ID: &str = "oritech:reactor_explosion_medium";
 
 // ---------------------------------------------------------------------------
 // Basic validation & 3D math
@@ -439,11 +451,11 @@ pub fn parse_sound_keyframe(raw: &str) -> Option<ParsedSoundKeyframe> {
     }
     let base_volume = parts
         .next()
-        .and_then(|s| s.parse::<f32>().ok())
+        .and_then(|s| s.trim().parse::<f32>().ok())
         .unwrap_or(1.0);
     let base_pitch = parts
         .next()
-        .and_then(|s| s.parse::<f32>().ok())
+        .and_then(|s| s.trim().parse::<f32>().ok())
         .unwrap_or(1.0);
     Some(ParsedSoundKeyframe {
         sound_id: sound_id.to_owned(),
@@ -574,6 +586,35 @@ pub fn effective_area_size(area_size: i32, distance: f64) -> i32 {
     area_size.min(max_from_dist)
 }
 
+/// Upstream `findNextBlockBreakTarget` only expands into area mining when `effective_area_size > 1`.
+pub fn should_expand_area_mining(effective_area_size: i32) -> bool {
+    effective_area_size > 1
+}
+
+/// Redirect a used `MachineCoreBlock` hit to its controller position (`trySetNewTarget` lines 936-960).
+pub fn resolve_laser_target_pos(
+    is_used_machine_core: bool,
+    controller_pos: Option<BlockPos>,
+    hit_pos: BlockPos,
+) -> BlockPos {
+    if is_used_machine_core
+        && let Some(ctrl) = controller_pos
+    {
+        ctrl
+    } else {
+        hit_pos
+    }
+}
+
+/// Select the final `basicRaycast` hit: prefer `sublevel_aware_hit` only when `first_hit` is skippable.
+pub fn select_basic_raycast_hit<T>(first_hit: T, skip_first: bool, sublevel_aware_hit: T) -> T {
+    if skip_first {
+        sublevel_aware_hit
+    } else {
+        first_hit
+    }
+}
+
 /// Exact distance helper from `EndericLaserBlockEntityMixin#manhattanDist`.
 /// Note: upstream literally wrote `abs((b.x - a.x) + (b.y - a.y) + (b.z - a.z))`.
 pub fn orig_signed_manhattan_dist(a: Vec3, b: Vec3) -> f32 {
@@ -668,7 +709,15 @@ pub fn visual_target_in_sublevel(
     }
     let center = block_target_local.center();
     match sublevel_render_pose {
-        Some(pose) => pose.transform_position_inverse(pose.transform_position(center)),
+        Some(render_pose) => {
+            // Mirror upstream `getVisualTarget`: project local block center out via
+            // Sable's logical pose, then invert into the client's `renderPose`.
+            let world = match sublevel_last_pose {
+                Some(logical_pose) => logical_pose.transform_position(center),
+                None => center,
+            };
+            render_pose.transform_position_inverse(world)
+        }
         None => center,
     }
 }
@@ -843,6 +892,26 @@ pub enum MachinePreviewKind {
     Other,
 }
 
+/// Resolve multiblock placement preview anchor position (`BlockOutlineRendererMixin` lines 271-285).
+/// Unstable containers preview in-place on `hit_pos`; normal block items offset by `hit_direction`.
+pub fn resolve_preview_anchor(
+    hit_pos: BlockPos,
+    hit_direction: Direction,
+    is_unstable_container: bool,
+) -> BlockPos {
+    if is_unstable_container {
+        hit_pos
+    } else {
+        let (dx, dy, dz) = hit_direction.normal();
+        hit_pos.add(BlockPos::new(dx, dy, dz))
+    }
+}
+
+/// Check whether a target block matches any of Oritech's unstable-container source tags.
+pub fn is_valid_unstable_container_source(has_low: bool, has_medium: bool, has_high: bool) -> bool {
+    has_low || has_medium || has_high
+}
+
 /// Port of facing selection in `BlockOutlineRendererMixin#renderBlockPlacementPreviewOutline`.
 pub fn resolve_preview_facing(
     kind: MachinePreviewKind,
@@ -886,10 +955,12 @@ pub enum NukePrimePlan {
         explode_world_pos: Vec3,
         power: f32,
         fire: bool,
+        sound_id: &'static str,
     },
     ReactorExplosion {
         local_place_pos: BlockPos,
         block_id: &'static str,
+        sound_id: &'static str,
     },
 }
 
@@ -901,11 +972,13 @@ pub fn plan_nuke_prime(boring_nukes: bool, local_pos: BlockPos, pose: Pose3d) ->
             explode_world_pos: pose.transform_position(local_pos.center()),
             power: BORING_NUKE_POWER,
             fire: BORING_NUKE_FIRE,
+            sound_id: BORING_NUKE_SOUND_ID,
         }
     } else {
         NukePrimePlan::ReactorExplosion {
             local_place_pos: local_pos,
-            block_id: "oritech:reactor_explosion_medium",
+            block_id: REACTOR_EXPLOSION_MEDIUM_BLOCK_ID,
+            sound_id: REACTOR_NUKE_SOUND_ID,
         }
     }
 }

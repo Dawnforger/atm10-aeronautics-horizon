@@ -13,7 +13,13 @@
       "id": "#ars_nouveau:wilden_den",
       "required": false
     },
-    "ars_additions:nexus_tower",
-    "ars_additions:arcane_library"
+    {
+      "id": "ars_additions:nexus_tower",
+      "required": false
+    },
+    {
+      "id": "ars_additions:arcane_library",
+      "required": false
+    }
   ]
 }

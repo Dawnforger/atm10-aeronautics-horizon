@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/invar"
-    }
+    "a": "#c:nuggets/invar"
   },
   "result": {
     "id": "alltheores:invar_ingot",

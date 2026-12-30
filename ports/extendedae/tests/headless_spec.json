@@ -1,9 +1,7 @@
 {
   "mod_id": "extendedae",
   "namespaces": [
-    "extendedae",
-    "ae2",
-    "curios"
+    "extendedae"
   ],
   "steps": [
     {
@@ -16,11 +14,27 @@
     },
     {
       "action": "command",
+      "cmd": "extendedae wireless"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No wireless links"
+    },
+    {
+      "action": "command",
       "cmd": "extendedae wireless_calc 100 0"
     },
     {
       "action": "assert_message",
       "contains": "460.52 AE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "extendedae wireless_calc 100 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "276.31 AE/t"
     },
     {
       "action": "command",
@@ -40,19 +54,165 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 extendedae:entro_budding_half"
+      "cmd": "give @p extendedae:me_packing_tape 1"
     },
     {
       "action": "command",
-      "cmd": "extendedae fixer_check 0 65 0"
+      "cmd": "give @p extendedae:infinity_cobblestone_cell 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p extendedae:infinity_water_cell 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p extendedae:ex_interface_part 1"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -1 99 -1 5 106 5 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 extendedae:entro_budding_half"
+    },
+    {
+      "action": "command",
+      "cmd": "extendedae fixer_check 0 100 0"
     },
     {
       "action": "assert_message",
       "contains": "extendedae:entro_budding_mostly"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 extendedae:crystal_assembler"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 extendedae:entro_cluster"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 101 0 extendedae:entro_cluster_small"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 101 0 extendedae:circuit_cutter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 101 0 extendedae:crystal_fixer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 102 0 extendedae:ex_drive"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 102 0 extendedae:wireless_connect"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 102 0 extendedae:wireless_hub"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 103 0 extendedae:fishbig"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 103 0 extendedae:mddyue"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "extendedae:crystal_assembler",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "extendedae:entro_dust",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "extendedae:entro_crystal",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 101 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "extendedae:entro_shard",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "fill 9 99 9 13 103 13 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 10 100 10 12 102 12 extendedae:assembler_matrix_frame"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 11 extendedae:assembler_matrix_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 102 11 extendedae:assembler_matrix_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 101 11 extendedae:assembler_matrix_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 101 11 extendedae:assembler_matrix_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 101 10 extendedae:assembler_matrix_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 101 12 extendedae:assembler_matrix_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 101 11 extendedae:assembler_matrix_crafter"
+    },
+    {
+      "action": "command",
+      "cmd": "extendedae matrix 10 100 10 12 102 12"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Valid Assembler Matrix [3, 3, 3]"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 crafters (8 threads)"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*extendedae",
-    "panicked at.*extendedae"
+    "panicked at.*extendedae",
+    "invalid data file.*extendedae",
+    "recipes: invalid ingredient"
   ]
 }

@@ -1,6 +1,7 @@
 Railcraft Reborn Horizon Port
 Original mod: Railcraft Reborn (railcraft)
 Authors: Sm0keySa1m0n, Edivad99
-License: https://github.com/railcraft-reborn/railcraft/blob/1.21.x/LICENSE.md
+License: Split license — main mod uses custom ARR-style license (https://github.com/railcraft-reborn/railcraft/blob/1.21.x/LICENSE.md);
+         API package (mods.railcraft.api) is licensed under MIT License (src/api/java/mods/railcraft/api/LICENSE.txt).
 URL: https://github.com/railcraft-reborn/railcraft/issues
-Asset policy: ARR_USE_JAR
+Asset policy: ARR_USE_JAR (zero upstream PNG/OGG/asset files redistributed; clean-room JSON overrides only).

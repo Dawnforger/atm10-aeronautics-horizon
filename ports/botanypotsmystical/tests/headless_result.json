@@ -1,6 +1,6 @@
 {
   "mod_id": "botanypotsmystical",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e50b29b33f0f/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-714fe0ce3300/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":29,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,70 +18,235 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='catalog_crops=154' matched=True seen=['botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
+      "detail": "needle='catalog_crops=154 loaded_recipes=154 soils=12' matched=True seen=['botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"botanypotsmystical soils (12):\",\"  mysticalagradditions:awakened_draconium_crux (+50%)\",\"  mysticalagradditions:dragon_egg_crux (+50%)\",\"  mysticalagradditions:gaia_spirit_crux (+50%)\",\"  mysticalagradditions:insanium_farmland (+40%)\",\"  mysticalagradditions:nether_star_crux (+50%)\",\"  mys"
+      "detail": "{\"chat\":[\"botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='mysticalagradditions:dragon_egg_crux (+50%)' matched=True seen=['  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)', 'botanypotsmystical soils (12):', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
+      "detail": "needle='require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10' matched=True seen=['botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"botanypotsmystical tiers:\",\"  mysticalagriculture:elemental (val=1): 1200t (60.0s), soil=#botanypotsmystical:soil/elemental\",\"  mysticalagriculture:1 (val=1): 1200t (60.0s), soil=#botanypotsmystical:soil/inferium\",\"  mysticalagriculture:2 (val=2): 1500t (75.0s), soil=#botanypotsmystical:so"
+      "detail": "{\"chat\":[\"botanypotsmystical soils (12):\",\"  mysticalagradditions:awakened_draconium_crux (+50%)\",\"  mysticalagradditions:dragon_egg_crux (+50%)\",\"  mysticalagradditions:gaia_spirit_crux (+50%)\",\"  mysticalagradditions:insanium_farmland (+40%)\",\"  mysticalagradditions:nether_star_crux (+50%)\",\"  mys"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='mysticalagriculture:5 (val=5): 2400t' matched=True seen=['  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)']"
+      "detail": "needle='mysticalagriculture:inferium_farmland (+15%)' matched=True seen=['  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)', 'botanypotsmystical soils (12):', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
     },
     {
-      "step": "6:command",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"{\\\"bookshelf:load_conditions\\\":[{\\\"type\\\":\\\"bookshelf:block_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:inferium_crop\\\"]},{\\\"type\\\":\\\"bookshelf:item_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:inferium_seeds\\\"]}],\\\"type\\\":\\\"botanypotsmystical:mystical_crop\\\",\\\"crop_id\\\":\\\"mysticalagriculture"
+      "detail": "needle='mysticalagradditions:insanium_farmland (+40%)' matched=True seen=['  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)', 'botanypotsmystical soils (12):', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='\"crop_id\":\"mysticalagriculture:inferium\"' matched=True seen=['  mysticalagradditions:neutronium_crux (+50%)', '  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)']"
+      "detail": "needle='mysticalagradditions:dragon_egg_crux (+50%)' matched=True seen=['  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)', 'botanypotsmystical soils (12):', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
     },
     {
-      "step": "8:command",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Crop mysticalagriculture:diamond (seed: mysticalagriculture:diamond_seeds, block: mysticalagriculture:diamond_crop)\",\"  soil: #botanypotsmystical:soil/supremium | growth_ticks: 2400 (120.0s) | light: 0 | mods: 1.00x/1.00x\",\"  drop: 1x mysticalagriculture:diamond_seeds (100.0%)\",\"  drop: 1x"
+      "detail": "needle='mysticalagradditions:nether_star_crux (+50%)' matched=True seen=['  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)', 'botanypotsmystical soils (12):', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)', 'botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)']"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:command",
       "ok": true,
-      "detail": "needle='#botanypotsmystical:soil/supremium' matched=True seen=['botanypotsmystical tiers:', '  mysticalagriculture:tertium_farmland (+25%)', '  mysticalagriculture:supremium_farmland (+35%)', '  mysticalagriculture:prudentium_farmland (+20%)', '  mysticalagriculture:inferium_farmland (+15%)']"
+      "detail": "{\"chat\":[\"botanypotsmystical tiers:\",\"  mysticalagriculture:elemental (val=1): 1200t (60.0s), soil=#botanypotsmystical:soil/elemental\",\"  mysticalagriculture:1 (val=1): 1200t (60.0s), soil=#botanypotsmystical:soil/inferium\",\"  mysticalagriculture:2 (val=2): 1500t (75.0s), soil=#botanypotsmystical:so"
     },
     {
-      "step": "10:command",
+      "step": "10:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"botanypotsmystical set require_soil_tier = false\"],\"ok\":true}"
+      "detail": "needle='mysticalagriculture:1 (val=1): 1200t' matched=True seen=['  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)']"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='require_soil_tier = false' matched=True seen=['  mysticalagriculture:elemental (val=1): 1200t (60.0s), soil=#botanypotsmystical:soil/elemental', 'botanypotsmystical tiers:', '  mysticalagriculture:tertium_farmland (+25%)', '  mysticalagriculture:supremium_farmland (+35%)', '  mysticalagriculture:prudentium_farmland (+20%)']"
+      "detail": "needle='mysticalagriculture:3 (val=3): 1800t' matched=True seen=['  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)']"
     },
     {
-      "step": "12:command",
+      "step": "12:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Crop mysticalagriculture:diamond (seed: mysticalagriculture:diamond_seeds, block: mysticalagriculture:diamond_crop)\",\"  soil: #botanypots:soil/dirt | growth_ticks: 2400 (120.0s) | light: 0 | mods: 1.00x/1.00x\",\"  drop: 1x mysticalagriculture:diamond_seeds (100.0%)\",\"  drop: 1x mysticalagri"
+      "detail": "needle='mysticalagriculture:5 (val=5): 2400t' matched=True seen=['  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)']"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='#botanypots:soil/dirt' matched=True seen=['{\"bookshelf:load_conditions\":[{\"type\":\"bookshelf:block_exists\",\"values\":[\"mysticalagriculture:inferium_crop\"]},{\"type\":\"bookshelf:item_exists\",\"values\":[\"mysticalagriculture:inferium_seeds\"]}],\"type\":\"botanypotsmystical:mystical_crop\",\"crop_id\":\"mysticalagriculture:inferium\"}', '  mysticalagradditions:6 (val=6): 2700t (135.0s), soil=mysticalagradditions:insanium_farmland', '  mysticalagriculture:5 (val=5): 2400t (120.0s), soil=#botanypotsmystical:soil/supremium', '  mysticalagriculture:4 (val=4): 2100t (105.0s), soil=#botanypotsmystical:soil/imperium', '  mysticalagriculture:3 (val=3): 1800t (90.0s), soil=#botanypotsmystical:soil/tertium']"
+      "detail": "needle='mysticalagradditions:6 (val=6): 2700t' matched=True seen=['  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)', '  mysticalagradditions:awakened_draconium_crux (+50%)']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"{\\\"bookshelf:load_conditions\\\":[{\\\"type\\\":\\\"bookshelf:block_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:inferium_crop\\\"]},{\\\"type\\\":\\\"bookshelf:item_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:inferium_seeds\\\"]}],\\\"type\\\":\\\"botanypotsmystical:mystical_crop\\\",\\\"crop_id\\\":\\\"mysticalagriculture"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='\"crop_id\":\"mysticalagriculture:inferium\"' matched=True seen=['  mysticalagradditions:neutronium_crux (+50%)', '  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)', '  mysticalagradditions:dragon_egg_crux (+50%)']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"{\\\"bookshelf:load_conditions\\\":[{\\\"type\\\":\\\"bookshelf:block_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:nether_star_crop\\\"]},{\\\"type\\\":\\\"bookshelf:item_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:nether_star_seeds\\\"]}],\\\"type\\\":\\\"botanypotsmystical:mystical_crop\\\",\\\"crop_id\\\":\\\"mysticalagrad"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='\"mysticalagriculture:nether_star_crop\"' matched=True seen=['  mysticalagradditions:nitro_crystal_crux (+50%)', '  mysticalagradditions:neutronium_crux (+50%)', '  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)', '  mysticalagradditions:gaia_spirit_crux (+50%)']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"{\\\"bookshelf:load_conditions\\\":[{\\\"type\\\":\\\"bookshelf:block_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:allthemodium_crop\\\"]},{\\\"type\\\":\\\"bookshelf:item_exists\\\",\\\"values\\\":[\\\"mysticalagriculture:allthemodium_seeds\\\"]}],\\\"type\\\":\\\"botanypotsmystical:mystical_crop\\\",\\\"crop_id\\\":\\\"mysticalcus"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='\"crop_id\":\"mysticalcustomization:allthemodium\"' matched=True seen=['  mysticalagriculture:imperium_farmland (+30%)', '  mysticalagradditions:nitro_crystal_crux (+50%)', '  mysticalagradditions:neutronium_crux (+50%)', '  mysticalagradditions:nether_star_crux (+50%)', '  mysticalagradditions:insanium_farmland (+40%)']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crop mysticalagriculture:inferium (seed: mysticalagriculture:inferium_seeds, block: mysticalagriculture:inferium_crop)\",\"  soil: #botanypotsmystical:soil/inferium | growth_ticks: 1200 (60.0s) | light: 0 | mods: 1.00x/1.00x\",\"  drop: 1x mysticalagriculture:inferium_seeds (100.0%)\",\"  drop: "
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='20.0%' matched=True seen=['  mysticalagriculture:supremium_farmland (+35%)', '  mysticalagriculture:prudentium_farmland (+20%)', '  mysticalagriculture:inferium_farmland (+15%)', '  mysticalagriculture:imperium_farmland (+30%)', '  mysticalagradditions:nitro_crystal_crux (+50%)']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crop mysticalagriculture:diamond (seed: mysticalagriculture:diamond_seeds, block: mysticalagriculture:diamond_crop)\",\"  soil: #botanypotsmystical:soil/supremium | growth_ticks: 2400 (120.0s) | light: 0 | mods: 1.00x/1.00x\",\"  drop: 1x mysticalagriculture:diamond_seeds (100.0%)\",\"  drop: 1x"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='#botanypotsmystical:soil/supremium' matched=True seen=['{\"bookshelf:load_conditions\":[{\"type\":\"bookshelf:block_exists\",\"values\":[\"mysticalagriculture:nether_star_crop\"]},{\"type\":\"bookshelf:item_exists\",\"values\":[\"mysticalagriculture:nether_star_seeds\"]}],\"type\":\"botanypotsmystical:mystical_crop\",\"crop_id\":\"mysticalagradditions:nether_star\"}', '{\"bookshelf:load_conditions\":[{\"type\":\"bookshelf:block_exists\",\"values\":[\"mysticalagriculture:inferium_crop\"]},{\"type\":\"bookshelf:item_exists\",\"values\":[\"mysticalagriculture:inferium_seeds\"]}],\"type\":\"botanypotsmystical:mystical_crop\",\"crop_id\":\"mysticalagriculture:inferium\"}', '  mysticalagradditions:6 (val=6): 2700t (135.0s), soil=mysticalagradditions:insanium_farmland', '  mysticalagriculture:5 (val=5): 2400t (120.0s), soil=#botanypotsmystical:soil/supremium', '  mysticalagriculture:4 (val=4): 2100t (105.0s), soil=#botanypotsmystical:soil/imperium']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crop mysticalagradditions:nether_star (seed: mysticalagriculture:nether_star_seeds, block: mysticalagriculture:nether_star_crop)\",\"  soil: mysticalagradditions:insanium_farmland | mysticalagradditions:nether_star_crux | growth_ticks: 2700 (135.0s) | light: 0 | mods: 1.00x/1.00x\",\"  drop: 1"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='mysticalagradditions:nether_star_crux' matched=True seen=['  drop: 1x mysticalagriculture:inferium_essence (20.0%)', '  drop: 1x mysticalagriculture:inferium_essence (100.0%)', '  drop: 1x mysticalagriculture:inferium_seeds (20.0%)', '  drop: 1x mysticalagriculture:inferium_seeds (100.0%)', '  soil: #botanypotsmystical:soil/inferium | growth_ticks: 1200 (60.0s) | light: 0 | mods: 1.00x/1.00x']"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='growth_ticks: 2700' matched=True seen=['  drop: 1x mysticalagriculture:inferium_essence (20.0%)', '  drop: 1x mysticalagriculture:inferium_essence (100.0%)', '  drop: 1x mysticalagriculture:inferium_seeds (20.0%)', '  drop: 1x mysticalagriculture:inferium_seeds (100.0%)', '  soil: #botanypotsmystical:soil/inferium | growth_ticks: 1200 (60.0s) | light: 0 | mods: 1.00x/1.00x']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set require_soil_tier = false\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='require_soil_tier = false' matched=True seen=['  drop: 1x mysticalagriculture:inferium_essence (20.0%)', '  drop: 1x mysticalagriculture:inferium_essence (100.0%)', '  drop: 1x mysticalagriculture:inferium_seeds (20.0%)', '  drop: 1x mysticalagriculture:inferium_seeds (100.0%)', '  soil: #botanypotsmystical:soil/inferium | growth_ticks: 1200 (60.0s) | light: 0 | mods: 1.00x/1.00x']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crop mysticalagriculture:diamond (seed: mysticalagriculture:diamond_seeds, block: mysticalagriculture:diamond_crop)\",\"  soil: #botanypots:soil/dirt | growth_ticks: 2400 (120.0s) | light: 0 | mods: 1.00x/1.00x\",\"  drop: 1x mysticalagriculture:diamond_seeds (100.0%)\",\"  drop: 1x mysticalagri"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='#botanypots:soil/dirt' matched=True seen=['  drop: 1x mysticalagriculture:fertilized_essence (10.0%)', '  drop: 1x mysticalagriculture:diamond_essence (10.0%)', '  drop: 1x mysticalagriculture:diamond_essence (100.0%)', '  drop: 1x mysticalagriculture:diamond_seeds (10.0%)', '  drop: 1x mysticalagriculture:diamond_seeds (100.0%)']"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set fertilized_essence_drop_chance = 0.5\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='fertilized_essence_drop_chance = 0.5' matched=True seen=['Crop mysticalagradditions:nether_star (seed: mysticalagriculture:nether_star_seeds, block: mysticalagriculture:nether_star_crop)', '  drop: 1x mysticalagriculture:fertilized_essence (10.0%)', '  drop: 1x mysticalagriculture:diamond_essence (10.0%)', '  drop: 1x mysticalagriculture:diamond_essence (100.0%)', '  drop: 1x mysticalagriculture:diamond_seeds (10.0%)']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crop mysticalagriculture:diamond (seed: mysticalagriculture:diamond_seeds, block: mysticalagriculture:diamond_crop)\",\"  soil: #botanypots:soil/dirt | growth_ticks: 2400 (120.0s) | light: 0 | mods: 1.00x/1.00x\",\"  drop: 1x mysticalagriculture:diamond_seeds (100.0%)\",\"  drop: 1x mysticalagri"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='50.0%' matched=True seen=['botanypotsmystical set require_soil_tier = false', '  drop: 1x mysticalagriculture:fertilized_essence (10.0%)', '  drop: 1x mysticalagriculture:nether_star_essence (10.0%)', '  drop: 1x mysticalagriculture:nether_star_essence (100.0%)', '  drop: 1x mysticalagriculture:nether_star_seeds (10.0%)']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set allow_seed_drops = false\"],\"ok\":true}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set secondary_seed_drops = false\"],\"ok\":true}"
+    },
+    {
+      "step": "37:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set allow_fertilized_essence_drops = false\"],\"ok\":true}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=false allow_seed_drops=false secondary_seed_drops=false allow_fertilized_essence=false essence_chance=0.50 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='require_soil_tier=false allow_seed_drops=false secondary_seed_drops=false allow_fertilized_essence=false essence_chance=0.50' matched=True seen=['  drop: 1x mysticalagriculture:diamond_seeds (10.0%)', '  drop: 1x mysticalagriculture:diamond_seeds (100.0%)', '  soil: #botanypots:soil/dirt | growth_ticks: 2400 (120.0s) | light: 0 | mods: 1.00x/1.00x', 'Crop mysticalagriculture:diamond (seed: mysticalagriculture:diamond_seeds, block: mysticalagriculture:diamond_crop)', 'botanypotsmystical set require_soil_tier = false']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set require_soil_tier = true\"],\"ok\":true}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set allow_seed_drops = true\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set secondary_seed_drops = true\"],\"ok\":true}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set allow_fertilized_essence_drops = true\"],\"ok\":true}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical set fertilized_essence_drop_chance = 0.1\"],\"ok\":true}"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"botanypotsmystical: catalog_crops=154 loaded_recipes=154 soils=12 | require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10 | mods(botanypots=false, mysticalagriculture=false, mysticalagradditions=false)\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_message",
+      "ok": true,
+      "detail": "needle='require_soil_tier=true allow_seed_drops=true secondary_seed_drops=true allow_fertilized_essence=true essence_chance=0.10' matched=True seen=['  soil: #botanypots:soil/dirt | growth_ticks: 2400 (120.0s) | light: 0 | mods: 1.00x/1.00x', 'Crop mysticalagriculture:diamond (seed: mysticalagriculture:diamond_seeds, block: mysticalagriculture:diamond_crop)', 'botanypotsmystical set fertilized_essence_drop_chance = 0.5', '  drop: 1x mysticalagriculture:fertilized_essence (10.0%)', '  drop: 1x mysticalagriculture:diamond_essence (10.0%)']"
     }
   ],
   "log_errors": [],
-  "log_tail": "mod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/pine.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:pine_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:pine_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:pine_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/rainbow_eucalyptus.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:rainbow_eucalyptus_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/red_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:red_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/redwood.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:redwood_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/silver_maple.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:maple_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:silver_maple_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/skyris.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:skyris_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:green_apple\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/spirit.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:spirit_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_mangrove.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_mangrove_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/white_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:white_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/willow.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:willow_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:willow_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:willow_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/witch_hazel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:witch_hazel_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_birch.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_birch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_sakura.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:sakura_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_sakura_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yellow_spruce.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yellow_spruce_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/yucca.json skipped: .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_leaves; .pools[3].entries[0].name: Unknown minecraft:item biomeswevegone:yucca_fruit\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/biomeswevegone/zelkova.json skipped: .pools[0].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_log; .pools[1].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_sapling; .pools[2].entries[0].name: Unknown minecraft:item biomeswevegone:zelkova_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/aspen.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:aspen_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:aspen_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:aspen_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/baobab.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:baobab_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:baobab_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:baobab_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/blooming_oak.json skipped: .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:blooming_oak_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/chestnut.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:chestnut_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/ebony.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:ebony_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:ebony_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:ebony_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fan_palm_sprout.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_sprout; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fan_palm_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/fir.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:fir_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:fir_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:fir_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/larch.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:larch_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:larch_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:larch_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_cypress.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_cypress_leaves\nmod botanytrees: invalid data file data/botanytrees/loot_table/tree_drops/bloomingnature/swamp_oak.json skipped: .pools[0].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_log; .pools[1].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_sapling; .pools[2].entries[0].name: Unknown minecraft:item bloomingnature:swamp_oak_leaves\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: a native mod's command was left out: `cobblegen tickrate <ticks:int>`: unknown kind `int`\nHorizon: a native mod's command was left out: `cobblegen inspect <x:int> <y:int> <z:int>`: unknown kind `int`\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nHorizon: network recipes key: mods=4c4bbb features=b8acb3 packs=d5dfec resources=7e4204 defaults=90fb64 recipes=24effe\nHorizon: the network recipes are built (1281 pack files, inert packs: false)\nCouldn't load tag botanypots:soil/dirt as it is missing following references: mysticalagriculture:inferium_farmland, mysticalagriculture:prudentium_farmland, mysticalagriculture:tertium_farmland, mysticalagriculture:imperium_farmland, mysticalagriculture:supremium_farmland\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 6.75
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/16693bd20b43aae0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.07s\nload pack tables: 2.17s\nload items: 2.38s\nHorizon: resources loaded in 2.5s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-botanypotsmystical-65890-38460.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=9f20b6 features=c7b850 packs=1af523 resources=d15987 defaults=fa50d7 recipes=9927c0\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 343.645305ms\nHorizon: live features ready in 404.483023ms\nHorizon: network recipes key: mods=e68351 features=2e816c packs=553537 resources=38606d defaults=87999e recipes=09568a\nHorizon: the network recipes are built (162 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 7.05
 }

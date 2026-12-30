@@ -1,0 +1,16 @@
+{
+  "port_id": "naturescompass",
+  "verdict": "APPROVED",
+  "parity_pct": 91,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom interactive biome selection GUI screen (NaturesCompassScreen, BiomeSearchList, search box, sort/teleport buttons) is not yet built; replaced by /naturescompass commands plus right-click info and sneak+right-click Search for Next.",
+    "Horizon 0342a42 LevelRef does not expose full biome registry enumeration, so /naturescompass list uses a built-in vanilla biome catalog (search and info still accept any loaded modded biome id).",
+    "Horizon 0342a42 ClientHost does not expose world shared spawn position, so when state is Inactive/NotFound the needle rests on frame 16 (and spins while Searching) rather than pointing at spawn.",
+    "Async background biome search worker (BiomeSearchWorker) is adapted to synchronous Horizon LevelRef::find_closest_biome bounded by BiomeSearch::MAX_SAMPLES (65,536)."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled inside dist/naturescompass.hmod; 0 declared blocks, 1 item, 2 flat recipes, 4 plural-recipes advancements, 1 tag, 32 atlas sprites). Verified dist/naturescompass.hmod (180,532 B, 105 entries, SHA-256 9ac89267..., texture_audit 100% ok=True, STATIC_OK #515). Live wave_verify.py passed 20/20 steps in 7.48s (0 log_errors), verifying give + assert_inventory, config, list, info cherry_grove, here (Plains), search/search_tag, status, next guard, and reset. Visual check n/a (0 declared blocks)."
+}

@@ -12,7 +12,8 @@ Asset policy: ARR_USE_JAR
       *   1 data/connectedglass/horizon/creative_tab/connectedglass.json
       * 119 assets/connectedglass/items/<name>.json (26.4.1 item model pointer definitions)
       * 119 data/connectedglass/loot_table/blocks/<name>.json (26.4.1 format)
-      * 301 data/connectedglass/recipe/*.json (26.4.1 string ingredient format)
+      * 301 data/connectedglass/recipe/*.json (26.4.1 flat string ingredient format; uses vanilla minecraft:<color>_dye)
+      * 301 data/connectedglass/advancement/recipes/misc/*.json (26.4.1 recipe-unlock schema, plural `recipes`)
       *  12 data/c/tags/{block,item}/glass_*.json
       *   1 data/minecraft/tags/block/impermeable.json
 """
@@ -209,14 +210,51 @@ def build_tags(tags: dict[str, list[str]]) -> int:
     return count
 
 
-def build_recipes() -> int:
+def recipe_unlock_advancement(recipe_name: str, ingredient_items: list[str]) -> dict:
+    """Build a Horizon 26.4.1 recipe-unlock advancement (matches vanilla schema, plural `recipes`)."""
+    recipe_id = f"{MOD_ID}:{recipe_name}"
+    criteria: dict[str, dict] = {
+        "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {"recipes": recipe_id},
+        }
+    }
+    req = ["has_the_recipe"]
+    seen: set[str] = set()
+    for item_id in ingredient_items:
+        if item_id in seen:
+            continue
+        seen.add(item_id)
+        crit_name = f"has_{item_id.split(':', 1)[-1]}"
+        criteria[crit_name] = {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {"items": [{"items": item_id}]},
+        }
+        req.append(crit_name)
+    return {
+        "parent": "minecraft:recipes/root",
+        "criteria": criteria,
+        "requirements": [req],
+        "rewards": {"recipes": [recipe_id]},
+    }
+
+
+def build_recipes() -> tuple[int, int]:
     recipe_dir = MOD_DIR / "data" / MOD_ID / "recipe"
+    adv_dir = MOD_DIR / "data" / MOD_ID / "advancement" / "recipes" / "misc"
     count = 0
+    adv_count = 0
 
     def emit(filename: str, data: dict) -> None:
-        nonlocal count
+        nonlocal count, adv_count
+        # Guard against unresolved #c: tags in active recipes.
+        for val in data.get("key", {}).values():
+            assert not (isinstance(val, str) and val.startswith("#c:")), f"unresolved #c: tag in {filename}: {val}"
         cc.write_json(recipe_dir / f"{filename}.json", data)
         count += 1
+        ingredients = list(data["key"].values())
+        cc.write_json(adv_dir / f"{filename}.json", recipe_unlock_advancement(filename, ingredients))
+        adv_count += 1
 
     # Non-tinted families cycle: vanilla -> borderless -> clear -> scratched -> vanilla
     # (both full blocks and panes, colorless and 16 dyes).
@@ -255,7 +293,9 @@ def build_recipes() -> int:
         shaped_recipe(["AA", "AA"], {"A": f"{MOD_ID}:tinted_borderless_glass"}, "minecraft:tinted_glass", 4),
     )
 
-    # Dye recipes: 8 colorless + 1 #c:dyes/<color> -> 8 colored (all 4 families, plus panes)
+    # Dye recipes: 8 colorless + 1 vanilla minecraft:<color>_dye -> 8 colored (all 4 families, plus panes).
+    # Uses vanilla dye items directly (matching vanilla red_stained_glass.json) because Horizon 26.4.1
+    # does not ship #c:dyes/<color> item tags.
     for base_id, _is_tinted, has_panes in GLASS_TYPES:
         pane_flags = [False, True] if has_panes else [False]
         for is_pane in pane_flags:
@@ -268,7 +308,7 @@ def build_recipes() -> int:
                     f"{out_name}2",
                     shaped_recipe(
                         ["AAA", "ABA", "AAA"],
-                        {"A": src_id, "B": f"#c:dyes/{color}"},
+                        {"A": src_id, "B": f"minecraft:{color}_dye"},
                         out_id,
                         8,
                     ),
@@ -286,7 +326,7 @@ def build_recipes() -> int:
                 shaped_recipe(["AAA", "AAA"], {"A": f"{MOD_ID}:{block_name}"}, f"{MOD_ID}:{pane_name}", 16),
             )
 
-    return count
+    return count, adv_count
 
 
 def wire_arr_use_jar() -> None:
@@ -309,14 +349,15 @@ def main() -> None:
     clean_generated_dirs()
     items, tags = build_blocks_and_items()
     tag_count = build_tags(tags)
-    recipe_count = build_recipes()
+    recipe_count, adv_count = build_recipes()
     wire_arr_use_jar()
     print(
         f"[connectedglass] generated blocks/items={len(items)} loot_tables={len(items)} "
-        f"item_defs={len(items)} recipes={recipe_count} tags={tag_count} creative_tab=1"
+        f"item_defs={len(items)} recipes={recipe_count} advancements={adv_count} tags={tag_count} creative_tab=1"
     )
     assert len(items) == 119, f"expected 119 blocks/items, got {len(items)}"
     assert recipe_count == 301, f"expected 301 recipes, got {recipe_count}"
+    assert adv_count == 301, f"expected 301 advancements, got {adv_count}"
     assert tag_count == 13, f"expected 13 tags, got {tag_count}"
 
 

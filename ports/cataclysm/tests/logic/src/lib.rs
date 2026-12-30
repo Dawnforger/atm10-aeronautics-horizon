@@ -222,9 +222,17 @@ mod tests {
         assert_eq!(inc.attack_damage, 14.0);
         assert_eq!(inc.cooldown_ticks, 400);
 
-        assert_eq!(TRAP_SPECS.len(), 6);
+        assert_eq!(TRAP_SPECS.len(), 8);
         let obs = trap_spec_by_block("cataclysm:obsidian_explosion_trap_bricks").unwrap();
         assert_eq!(obs.damage, 12.0);
+        assert_eq!(obs.damage_type, "minecraft:explosion");
+        let spear_trap = trap_spec_by_block("cataclysm:sandstone_spear_trap").unwrap();
+        assert_eq!(spear_trap.damage, 6.0);
+        assert_eq!(spear_trap.damage_type, "minecraft:cactus");
+        let spear_blk = trap_spec_by_block("cataclysm:spear_block").unwrap();
+        assert_eq!(spear_blk.damage, 5.0);
+        let ignite = trap_spec_by_block("cataclysm:sandstone_ignite_trap").unwrap();
+        assert_eq!(ignite.damage_type, "minecraft:on_fire");
 
         let mut cd = CooldownTracker::new();
         assert!(cd.is_ready(1, "the_incinerator", 100));

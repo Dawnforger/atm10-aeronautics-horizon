@@ -12,7 +12,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_dragons_plus:blaze_upgrade_smithing_template"
+        "recipes": "create_dragons_plus:blaze_upgrade_smithing_template"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

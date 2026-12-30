@@ -23,8 +23,14 @@ pub const MAX_MARKER_LABEL_CHARS: usize = 24;
 /// Maximum coordinate bound accepted by vanilla Minecraft / Horizon servers.
 pub const MAX_WORLD_COORD: i32 = 29_999_984;
 
-/// Persistence format version tag.
+/// Persistence format version tag for waypoints.
 pub const STORE_FORMAT_HEADER: &str = "JM1";
+
+/// Persistence format version tag for server admin permissions.
+pub const PERMS_FORMAT_HEADER: &str = "JMP1";
+
+/// Default maximum minimap render distance bound (0 = unlimited).
+pub const MAX_WAYPOINT_DISTANCE: u32 = 10_000;
 
 /// Owner UUID sentinel used for server-wide global waypoints.
 pub const GLOBAL_OWNER: u128 = 0;
@@ -328,6 +334,224 @@ impl WaypointConfig {
     pub fn clamp_distance(dist: i32) -> u32 {
         dist.clamp(2, 64) as u32
     }
+
+    pub fn clamp_render_distance(dist: i32) -> u32 {
+        dist.clamp(0, MAX_WAYPOINT_DISTANCE as i32) as u32
+    }
+
+    /// Normalize `(min_distance, max_distance)` so min never exceeds a non-zero max.
+    pub fn normalize_render_bounds(&mut self) {
+        self.min_distance = self.min_distance.min(MAX_WAYPOINT_DISTANCE);
+        self.max_distance = self.max_distance.min(MAX_WAYPOINT_DISTANCE);
+        if self.max_distance > 0 && self.min_distance > self.max_distance {
+            self.min_distance = self.max_distance;
+        }
+    }
+}
+
+/// Access level option matching upstream `journeymap.common.properties.ServerOption`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ServerOption {
+    All,
+    Ops,
+    None,
+}
+
+impl ServerOption {
+    pub fn as_key(self) -> &'static str {
+        match self {
+            Self::All => "all",
+            Self::Ops => "ops",
+            Self::None => "none",
+        }
+    }
+
+    pub fn parse(raw: &str) -> Option<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "all" | "everyone" | "true" => Some(Self::All),
+            "op" | "ops" | "admin" | "admins" => Some(Self::Ops),
+            "none" | "off" | "disabled" | "false" => Some(Self::None),
+            _ => None,
+        }
+    }
+
+    /// Whether a player with `op_level` is allowed under this option (op threshold = 2).
+    pub fn allows(self, op_level: u8) -> bool {
+        match self {
+            Self::All => true,
+            Self::Ops => op_level >= 2,
+            Self::None => false,
+        }
+    }
+}
+
+/// Teleport access option matching upstream `journeymap.common.properties.TeleportOption`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TeleportOption {
+    None,
+    Ops,
+    GlobalOnly,
+    WaypointOnly,
+    All,
+}
+
+impl TeleportOption {
+    pub fn as_key(self) -> &'static str {
+        match self {
+            Self::None => "none",
+            Self::Ops => "ops",
+            Self::GlobalOnly => "global_only",
+            Self::WaypointOnly => "waypoint_only",
+            Self::All => "all",
+        }
+    }
+
+    pub fn parse(raw: &str) -> Option<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "none" | "off" | "disabled" => Some(Self::None),
+            "op" | "ops" => Some(Self::Ops),
+            "global" | "global_only" => Some(Self::GlobalOnly),
+            "waypoint" | "waypoint_only" => Some(Self::WaypointOnly),
+            "all" | "everyone" => Some(Self::All),
+            _ => None,
+        }
+    }
+}
+
+/// Server-side admin permissions matching upstream JourneyMap `GlobalProperties`
+/// and `PermissionProperties`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ServerPermissions {
+    pub allow_minimap: ServerOption,
+    pub allow_waypoints: ServerOption,
+    pub allow_death_points: ServerOption,
+    pub global_waypoints_only: bool,
+    pub hide_coordinates: bool,
+    pub teleport: TeleportOption,
+    pub cross_dim_teleport: ServerOption,
+    pub allow_share: bool,
+}
+
+impl Default for ServerPermissions {
+    fn default() -> Self {
+        Self {
+            allow_minimap: ServerOption::All,
+            allow_waypoints: ServerOption::All,
+            allow_death_points: ServerOption::All,
+            global_waypoints_only: false,
+            hide_coordinates: false,
+            teleport: TeleportOption::Ops,
+            cross_dim_teleport: ServerOption::Ops,
+            allow_share: true,
+        }
+    }
+}
+
+impl ServerPermissions {
+    pub const OPTION_KEYS: [&'static str; 8] = [
+        "allow_minimap",
+        "allow_waypoints",
+        "allow_death_points",
+        "global_waypoints_only",
+        "hide_coordinates",
+        "teleport",
+        "cross_dim_teleport",
+        "allow_share",
+    ];
+
+    /// Update one permission option by key. Returns an error message on unknown key or invalid value.
+    pub fn set_field(&mut self, key: &str, value: &str) -> Result<String, &'static str> {
+        let norm_key = key.trim().to_ascii_lowercase();
+        match norm_key.as_str() {
+            "allow_minimap" => {
+                self.allow_minimap = ServerOption::parse(value).ok_or("Expected all|ops|none.")?;
+                Ok(self.allow_minimap.as_key().to_owned())
+            }
+            "allow_waypoints" => {
+                self.allow_waypoints = ServerOption::parse(value).ok_or("Expected all|ops|none.")?;
+                Ok(self.allow_waypoints.as_key().to_owned())
+            }
+            "allow_death_points" => {
+                self.allow_death_points = ServerOption::parse(value).ok_or("Expected all|ops|none.")?;
+                Ok(self.allow_death_points.as_key().to_owned())
+            }
+            "global_waypoints_only" => {
+                self.global_waypoints_only = parse_bool_strict(value).ok_or("Expected true|false.")?;
+                Ok(self.global_waypoints_only.to_string())
+            }
+            "hide_coordinates" => {
+                self.hide_coordinates = parse_bool_strict(value).ok_or("Expected true|false.")?;
+                Ok(self.hide_coordinates.to_string())
+            }
+            "teleport" => {
+                self.teleport = TeleportOption::parse(value)
+                    .ok_or("Expected none|ops|global_only|waypoint_only|all.")?;
+                Ok(self.teleport.as_key().to_owned())
+            }
+            "cross_dim_teleport" => {
+                self.cross_dim_teleport = ServerOption::parse(value).ok_or("Expected all|ops|none.")?;
+                Ok(self.cross_dim_teleport.as_key().to_owned())
+            }
+            "allow_share" => {
+                self.allow_share = parse_bool_strict(value).ok_or("Expected true|false.")?;
+                Ok(self.allow_share.to_string())
+            }
+            _ => Err("Unknown admin option."),
+        }
+    }
+
+    /// Format all fields as readable `key=value` lines.
+    pub fn summary_lines(&self) -> Vec<String> {
+        vec![
+            format!("allow_minimap={}", self.allow_minimap.as_key()),
+            format!("allow_waypoints={}", self.allow_waypoints.as_key()),
+            format!("allow_death_points={}", self.allow_death_points.as_key()),
+            format!("global_waypoints_only={}", self.global_waypoints_only),
+            format!("hide_coordinates={}", self.hide_coordinates),
+            format!("teleport={}", self.teleport.as_key()),
+            format!("cross_dim_teleport={}", self.cross_dim_teleport.as_key()),
+            format!("allow_share={}", self.allow_share),
+        ]
+    }
+
+    /// Serialize to a deterministic `JMP1` key=value text format.
+    pub fn serialize(&self) -> String {
+        let mut out = String::from(PERMS_FORMAT_HEADER);
+        out.push('\n');
+        for line in self.summary_lines() {
+            out.push_str(&line);
+            out.push('\n');
+        }
+        out
+    }
+
+    /// Deserialize a `JMP1` text file, falling back to defaults for omitted fields.
+    pub fn deserialize(input: &str) -> Result<Self, &'static str> {
+        let mut lines = input.lines();
+        let header = lines.next().unwrap_or("").trim();
+        if header != PERMS_FORMAT_HEADER {
+            return Err("invalid permissions header");
+        }
+        let mut perms = Self::default();
+        for line in lines {
+            let trimmed = line.trim();
+            if trimmed.is_empty() {
+                continue;
+            }
+            if let Some((k, v)) = trimmed.split_once('=') {
+                let _ = perms.set_field(k, v);
+            }
+        }
+        Ok(perms)
+    }
+}
+
+fn parse_bool_strict(raw: &str) -> Option<bool> {
+    match raw.trim().to_ascii_lowercase().as_str() {
+        "true" | "1" | "yes" | "on" => Some(true),
+        "false" | "0" | "no" | "off" => Some(false),
+        _ => None,
+    }
 }
 
 /// Parse a Minecraft named color, `#RRGGBB`, `0xRRGGBB`, or bare `RRGGBB` hex string.
@@ -427,6 +651,41 @@ pub fn truncate_marker_label(label: &str) -> String {
     let mut chars = label.chars();
     let taken: String = chars.by_ref().take(MAX_MARKER_LABEL_CHARS).collect();
     taken
+}
+
+/// Sanitize a free-form label into a Brigadier `<name:word>`-safe token.
+pub fn sanitize_word(raw: &str) -> String {
+    let cleaned: String = raw
+        .trim()
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '+' | '.') {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let trimmed = cleaned.trim_matches('_');
+    if trimmed.is_empty() {
+        "waypoint".to_owned()
+    } else {
+        trimmed.to_owned()
+    }
+}
+
+/// Build a copy-pasteable `/jm wp create ...` command string for a detected chat waypoint.
+/// Strips `#` from hex colors so Brigadier `<color:word>` accepts the token cleanly.
+pub fn suggest_create_command(parsed: &ParsedWaypoint) -> String {
+    let safe_name = sanitize_word(&parsed.name);
+    let color = parsed
+        .color
+        .map(|rgb| format!("{:06x}", rgb & 0xFF_FFFF))
+        .unwrap_or_else(|| "aqua".to_owned());
+    format!(
+        "/jm wp create {safe_name} {} {} {} {} {color}",
+        parsed.dimension, parsed.x, parsed.y, parsed.z
+    )
 }
 
 /// A single JourneyMap waypoint.
@@ -657,17 +916,55 @@ pub enum TeleportDecision {
     Deny(&'static str),
 }
 
-/// Validate a teleport request using JourneyMap's privilege & bounds rules.
+/// Validate a teleport request using JourneyMap's privilege, server permission, & bounds rules.
 pub fn validate_teleport(
     wp: &Waypoint,
     op_level: u8,
     is_creative: bool,
     cfg: &WaypointConfig,
 ) -> TeleportDecision {
-    let allowed = is_creative || op_level >= cfg.teleport_op_level;
+    validate_teleport_with_perms(
+        wp,
+        &wp.dimension,
+        op_level,
+        is_creative,
+        cfg,
+        &ServerPermissions::default(),
+    )
+}
+
+/// Validate a teleport request against `ServerPermissions` (`TeleportOption`, `cross_dim_teleport`)
+/// plus world bounds.
+pub fn validate_teleport_with_perms(
+    wp: &Waypoint,
+    current_dim: &str,
+    op_level: u8,
+    is_creative: bool,
+    cfg: &WaypointConfig,
+    perms: &ServerPermissions,
+) -> TeleportDecision {
+    let is_op = op_level >= cfg.teleport_op_level;
+    let allowed = match perms.teleport {
+        TeleportOption::None => false,
+        TeleportOption::Ops => is_op || is_creative,
+        TeleportOption::GlobalOnly => is_op || wp.group == WaypointGroup::Global,
+        TeleportOption::WaypointOnly | TeleportOption::All => true,
+    };
     if !allowed {
+        return TeleportDecision::Deny(match perms.teleport {
+            TeleportOption::None => "Waypoint teleporting is disabled by server admin settings.",
+            TeleportOption::GlobalOnly => {
+                "Teleporting is restricted to global waypoints or operators."
+            }
+            _ => "Teleporting to waypoints requires operator level 2 or creative mode.",
+        });
+    }
+    if normalize_dimension(current_dim) != wp.dimension
+        && !perms.cross_dim_teleport.allows(op_level)
+        && !is_creative
+    {
         return TeleportDecision::Deny(
-            "Teleporting to waypoints requires operator level 2 or creative mode.",
+            "Cross-dimension waypoint teleporting is restricted by server admin settings.",
         );
     }
     if wp.x.abs() > MAX_WORLD_COORD || wp.z.abs() > MAX_WORLD_COORD {
@@ -761,6 +1058,7 @@ impl WaypointStore {
     }
 
     /// Record a player deathpoint matching JourneyMap's red Death waypoint behavior.
+    /// Picks `max(existing Death_N) + 1` so deleting an older deathpoint never creates duplicate names.
     pub fn record_death(
         &mut self,
         owner: u128,
@@ -769,13 +1067,14 @@ impl WaypointStore {
         cause: Option<&str>,
         tick: u64,
     ) -> Waypoint {
-        let count = self
+        let max_num = self
             .waypoints
             .values()
             .filter(|w| w.owner == owner && w.group == WaypointGroup::Death)
-            .count()
-            + 1;
-        let name = format!("Death_{count}");
+            .filter_map(|w| w.name.strip_prefix("Death_")?.parse::<u64>().ok())
+            .max()
+            .unwrap_or(0);
+        let name = format!("Death_{}", max_num.saturating_add(1));
         let origin = cause.unwrap_or("death");
         self.add(
             owner,
@@ -837,17 +1136,16 @@ impl WaypointStore {
         removed
     }
 
-    /// Remove the first matching waypoint owned by `owner` by name.
-    pub fn remove_by_name(
-        &mut self,
+    fn find_owned_id(
+        &self,
         owner: u128,
         name: &str,
         prefer_dim: Option<&str>,
-    ) -> Option<Waypoint> {
-        let id = self
-            .waypoints
+    ) -> Option<u64> {
+        let target = name.trim();
+        self.waypoints
             .values()
-            .filter(|w| w.owner == owner && w.name.eq_ignore_ascii_case(name.trim()))
+            .filter(|w| w.owner == owner && w.name.eq_ignore_ascii_case(target))
             .max_by_key(|w| {
                 let dim_bonus = if prefer_dim.is_some_and(|d| w.dimension == d) {
                     1
@@ -856,7 +1154,17 @@ impl WaypointStore {
                 };
                 (dim_bonus, w.id)
             })
-            .map(|w| w.id)?;
+            .map(|w| w.id)
+    }
+
+    /// Remove the first matching waypoint owned by `owner` by name.
+    pub fn remove_by_name(
+        &mut self,
+        owner: u128,
+        name: &str,
+        prefer_dim: Option<&str>,
+    ) -> Option<Waypoint> {
+        let id = self.find_owned_id(owner, name, prefer_dim)?;
         let removed = self.waypoints.remove(&id);
         if removed.is_some() {
             self.dirty = true;
@@ -864,18 +1172,109 @@ impl WaypointStore {
         removed
     }
 
-    /// Toggle `enabled` on a waypoint owned by `owner`. Returns the new enabled state.
-    pub fn toggle_enabled(&mut self, owner: u128, name: &str) -> Option<(Waypoint, bool)> {
-        let id = self
-            .waypoints
-            .values()
-            .find(|w| w.owner == owner && w.name.eq_ignore_ascii_case(name.trim()))
-            .map(|w| w.id)?;
+    /// Toggle `enabled` on a waypoint owned by `owner`, preferring `prefer_dim`.
+    /// Returns the updated waypoint and its new enabled state.
+    pub fn toggle_enabled(
+        &mut self,
+        owner: u128,
+        name: &str,
+        prefer_dim: Option<&str>,
+    ) -> Option<(Waypoint, bool)> {
+        let id = self.find_owned_id(owner, name, prefer_dim)?;
         let wp = self.waypoints.get_mut(&id)?;
         wp.enabled = !wp.enabled;
         let state = wp.enabled;
         self.dirty = true;
         Some((wp.clone(), state))
+    }
+
+    /// Rename a waypoint owned by `owner`, preferring `prefer_dim`.
+    pub fn rename(
+        &mut self,
+        owner: u128,
+        name: &str,
+        new_name: impl Into<String>,
+        prefer_dim: Option<&str>,
+    ) -> Option<Waypoint> {
+        let new_name = new_name.into().trim().to_owned();
+        if new_name.is_empty() {
+            return None;
+        }
+        let id = self.find_owned_id(owner, name, prefer_dim)?;
+        let wp = self.waypoints.get_mut(&id)?;
+        wp.name = new_name;
+        self.dirty = true;
+        Some(wp.clone())
+    }
+
+    /// Recolor a waypoint owned by `owner`, preferring `prefer_dim`.
+    pub fn set_color(
+        &mut self,
+        owner: u128,
+        name: &str,
+        color: u32,
+        prefer_dim: Option<&str>,
+    ) -> Option<Waypoint> {
+        let id = self.find_owned_id(owner, name, prefer_dim)?;
+        let wp = self.waypoints.get_mut(&id)?;
+        wp.color = color & 0xFF_FFFF;
+        self.dirty = true;
+        Some(wp.clone())
+    }
+
+    /// Move a waypoint owned by `owner` to new block coordinates, preferring `prefer_dim`.
+    pub fn set_pos(
+        &mut self,
+        owner: u128,
+        name: &str,
+        pos: [i32; 3],
+        prefer_dim: Option<&str>,
+    ) -> Option<Waypoint> {
+        let id = self.find_owned_id(owner, name, prefer_dim)?;
+        let wp = self.waypoints.get_mut(&id)?;
+        wp.x = pos[0];
+        wp.y = pos[1];
+        wp.z = pos[2];
+        self.dirty = true;
+        Some(wp.clone())
+    }
+
+    /// Change the group of a waypoint owned by `owner`, preferring `prefer_dim`.
+    /// Updates persistence (`Temp` is non-persistent).
+    pub fn set_group(
+        &mut self,
+        owner: u128,
+        name: &str,
+        group: WaypointGroup,
+        prefer_dim: Option<&str>,
+    ) -> Option<Waypoint> {
+        let id = self.find_owned_id(owner, name, prefer_dim)?;
+        let wp = self.waypoints.get_mut(&id)?;
+        wp.persistent = !matches!(group, WaypointGroup::Temp);
+        wp.group = group;
+        self.dirty = true;
+        Some(wp.clone())
+    }
+
+    /// List waypoints visible to `owner` belonging to a specific group.
+    pub fn list_by_group(
+        &self,
+        owner: u128,
+        group: &WaypointGroup,
+        dimension: Option<&str>,
+    ) -> Vec<&Waypoint> {
+        self.list_visible(owner, dimension)
+            .into_iter()
+            .filter(|w| &w.group == group)
+            .collect()
+    }
+
+    /// Export visible waypoints as JourneyMap share strings.
+    pub fn export_share_lines(&self, owner: u128, dimension: Option<&str>) -> Vec<String> {
+        self.list_visible(owner, dimension)
+            .into_iter()
+            .map(Waypoint::format_share_string)
+            .collect()
     }
 
     /// Clear all waypoints in a specific group for `owner`. Returns removed count.
@@ -1090,7 +1489,7 @@ impl WaypointStore {
                 },
             );
         }
-        store.next_id = max_id + 1;
+        store.next_id = max_id.saturating_add(1);
         store.dirty = false;
         Ok(store)
     }

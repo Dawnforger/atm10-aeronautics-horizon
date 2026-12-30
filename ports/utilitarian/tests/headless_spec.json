@@ -1,11 +1,117 @@
 {
   "mod_id": "utilitarian",
   "namespaces": [
-    "utilitarian",
-    "actuallyadditions",
-    "curios"
+    "utilitarian"
   ],
   "steps": [
+    {
+      "action": "command",
+      "cmd": "fill -2 100 -2 20 103 4 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 utilitarian:snad"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 utilitarian:red_snad"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 utilitarian:soul_snad"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 utilitarian:drit"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 utilitarian:grrass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 utilitarian:cursed_grrass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 utilitarian:angel_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 utilitarian:lapis_lamp"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 utilitarian:inverted_lapis_lamp"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 utilitarian:inverted_redstone_lamp"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 utilitarian:sound_muffler"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 utilitarian:fluid_hopper"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 utilitarian:redstone_clock"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 utilitarian:well_behaved_dropper"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 utilitarian:magnet"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 15 100 0 utilitarian:tps_meter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 utilitarian:no_soliciting_banner"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 17 100 0 utilitarian:no_raider_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 utilitarian:white_soliciting_carpet"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 19 100 0 utilitarian:red_trapped_soliciting_carpet"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:tiny_coal 8"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:tiny_charcoal 8"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:trowel 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:unname_tag 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:slime_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:restraining_order 1"
+    },
     {
       "action": "command",
       "cmd": "utilitarian status"
@@ -28,7 +134,23 @@
     },
     {
       "action": "assert_message",
-      "contains": "snad_height=+3"
+      "contains": "raider_range=200"
+    },
+    {
+      "action": "command",
+      "cmd": "utilitarian mufflers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "range: 8 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "utilitarian slime 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slime chunk"
     },
     {
       "action": "command",
@@ -48,30 +170,6 @@
     },
     {
       "action": "command",
-      "cmd": "give @p utilitarian:trowel 1"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p utilitarian:tiny_coal 8"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p utilitarian:angel_block 1"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 64 0 utilitarian:snad"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 1 64 0 utilitarian:redstone_clock"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 2 64 0 utilitarian:sound_muffler"
-    },
-    {
-      "action": "command",
       "cmd": "say headless_probe_utilitarian"
     },
     {
@@ -81,6 +179,7 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*utilitarian",
-    "panicked at.*utilitarian"
+    "panicked at.*utilitarian",
+    "damage tag minecraft:bypasses_.*unresolved required entries"
   ]
 }

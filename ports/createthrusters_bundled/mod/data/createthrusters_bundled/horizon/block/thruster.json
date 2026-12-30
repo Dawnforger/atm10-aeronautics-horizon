@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:blast_furnace",
+  "template": "minecraft:iron_block",
   "item": true,
   "properties": {
     "hardness": 3.5,

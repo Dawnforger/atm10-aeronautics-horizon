@@ -312,4 +312,57 @@ mod tests {
         assert!(summary.contains("607 items"));
         assert!(summary.contains("148 furnace-fuel blocks @ 300 ticks"));
     }
+
+    #[test]
+    fn rain_gutter_and_tall_gutter_shape_indices_cover_all_states_in_bounds() {
+        let check_box = |b: &[f64; 6], label: &str| {
+            assert!(b[0] >= 0.0 && b[1] >= 0.0 && b[2] >= 0.0, "negative min in {label}: {b:?}");
+            assert!(b[3] <= 1.0 && b[4] <= 1.0 && b[5] <= 1.0, "max > 1 in {label}: {b:?}");
+            assert!(b[0] < b[3] && b[1] < b[4] && b[2] < b[5], "degenerate box in {label}: {b:?}");
+        };
+
+        for (i, group) in RAIN_GUTTER_SHAPES.iter().enumerate() {
+            assert!(!group.is_empty());
+            for b in *group {
+                check_box(b, &format!("RAIN_GUTTER_SHAPES[{i}]"));
+            }
+        }
+        let mut seen_rg = std::collections::HashSet::new();
+        for f in Facing::ALL {
+            for s in StairsShape::ALL {
+                let idx = rain_gutter_shape_index(f, s);
+                assert!(idx < RAIN_GUTTER_SHAPES.len());
+                seen_rg.insert(idx);
+            }
+        }
+        assert_eq!(seen_rg.len(), 12, "all 12 RainGutter shape buckets must be reachable");
+
+        for (i, group) in GUTTER_TALL_SHAPES.iter().enumerate() {
+            assert!(!group.is_empty());
+            for b in *group {
+                check_box(b, &format!("GUTTER_TALL_SHAPES[{i}]"));
+            }
+        }
+        let mut seen_gt = std::collections::HashSet::new();
+        for above in [false, true] {
+            for below in [false, true] {
+                for f in Facing::ALL {
+                    let idx = gutter_tall_shape_index(above, below, f);
+                    assert!(idx < GUTTER_TALL_SHAPES.len());
+                    seen_gt.insert(idx);
+                }
+            }
+        }
+        assert_eq!(seen_gt.len(), 12, "all 12 GutterTall shape buckets must be reachable");
+
+        for f in Facing::ALL {
+            for b in &roof_glass_closed_shapes(f) {
+                check_box(b, &format!("roof_glass_closed_shapes({f:?})"));
+            }
+        }
+        check_box(&AWNING_SHAPE, "AWNING_SHAPE");
+        check_box(&LOWER_BOTTOM_SHAPE, "LOWER_BOTTOM_SHAPE");
+        check_box(&LOWER_TOP_SHAPE, "LOWER_TOP_SHAPE");
+        check_box(&ROOF_TOP_SHAPE, "ROOF_TOP_SHAPE");
+    }
 }

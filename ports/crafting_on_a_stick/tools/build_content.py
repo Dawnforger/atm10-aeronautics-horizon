@@ -8,8 +8,9 @@ Asset policy: ARR_USE_JAR
   creative tab (`data/crafting_on_a_stick/horizon/creative_tab/crafting_on_a_stick.json`),
   18 crafting/uncrafting recipes (`data/crafting_on_a_stick/recipe/*.json`),
   9 clean-room procedural 16x16 PNG icons (`assets/crafting_on_a_stick/textures/item/*.png`),
-  9 handheld item models (`assets/crafting_on_a_stick/models/item/*.json`),
+  9 handheld_rod item models (`assets/crafting_on_a_stick/models/item/*.json`),
   9 26.4.1 item model selectors (`assets/crafting_on_a_stick/items/*.json`),
+  atlas sprite registrations (`assets/minecraft/atlases/blocks.json`),
   and a clean-room `assets/crafting_on_a_stick/lang/en_us.json`.
 - Emits NO files into shared compat namespaces (e.g. `data/curios/`).
 - Optional `--wire-jar` invokes `cargo-horizon-mod horizon-mod use-jar` to record the player's
@@ -184,7 +185,7 @@ def generate_items_and_recipes() -> None:
             },
         )
 
-        # 4) Clean-room procedural 16x16 texture, handheld model, and 26.4.1 item selector.
+        # 4) Clean-room procedural 16x16 texture, handheld_rod model (matching upstream), and 26.4.1 item selector.
         write_procedural_stick_png(
             MOD_DIR / "assets" / NS / "textures" / "item" / f"{item_path}.png",
             palette[0],
@@ -195,13 +196,27 @@ def generate_items_and_recipes() -> None:
         cc.write_json(
             MOD_DIR / "assets" / NS / "models" / "item" / f"{item_path}.json",
             {
-                "parent": "minecraft:item/handheld",
+                "parent": "minecraft:item/handheld_rod",
                 "textures": {
                     "layer0": f"{NS}:item/{item_path}",
                 },
             },
         )
         cc.write_item_definition(MOD_DIR, NS, item_path, f"{NS}:item/{item_path}")
+
+    # Register all 9 item sprites in the blocks atlas so Horizon 0342a42 never logs missing textures.
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {
+                    "type": "minecraft:single",
+                    "resource": f"{NS}:item/{item_path}",
+                }
+                for item_path, _, _, _ in ITEMS
+            ],
+        },
+    )
 
     # Creative tab holding all 9 sticks (Horizon 0342a42 has no hook to inject into vanilla tabs).
     cc.write_json(
@@ -243,8 +258,8 @@ def main() -> None:
 
     print(
         f"[ARR_USE_JAR] Generated {len(ITEMS)} items, {len(ITEMS) * 2} recipes, "
-        f"1 creative tab, {len(ITEMS)} procedural icons/models/selectors, and clean-room en_us.json "
-        f"(0 upstream assets copied)."
+        f"1 creative tab, {len(ITEMS)} procedural icons/handheld_rod models/selectors, "
+        f"blocks.json atlas, and clean-room en_us.json (0 upstream assets copied)."
     )
 
 

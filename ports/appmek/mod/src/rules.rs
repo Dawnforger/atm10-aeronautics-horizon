@@ -271,7 +271,72 @@ impl CellSpec {
             vec![CHEMICAL_CELL_HOUSING, self.tier.component_id()]
         }
     }
+
+    /// AE2 upgrade cards registered by `AppliedMekanistics.initializeUpgrades()`.
+    pub fn supported_upgrades(self) -> &'static [(UpgradeCard, u32)] {
+        if self.portable {
+            &PORTABLE_CELL_UPGRADES
+        } else {
+            &STORAGE_CELL_UPGRADES
+        }
+    }
+
+    /// Maximum total mB storable per distinct chemical type when an Equal Distribution Card
+    /// is installed (`floor((total_bytes - total_types * bytes_per_type) * AMOUNT_PER_BYTE / total_types)`).
+    pub fn equal_distribution_per_type_limit(self) -> u64 {
+        let reserved = (self.total_types() as u64).saturating_mul(self.bytes_per_type());
+        let data_bytes = self.total_bytes().saturating_sub(reserved);
+        data_bytes.saturating_mul(AMOUNT_PER_BYTE) / (self.total_types() as u64)
+    }
 }
+
+/// AE2 upgrade cards accepted by Applied Mekanistics cells (`AppliedMekanistics.initializeUpgrades`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UpgradeCard {
+    /// `ae2:inverter_card` — inverts cell partition filter mode.
+    Inverter,
+    /// `ae2:equal_distribution_card` — limits each chemical type to an equal share of bytes.
+    EqualDistribution,
+    /// `ae2:void_card` — voids excess non-radioactive chemicals when cell is full.
+    Void,
+    /// `ae2:energy_card` — increases portable cell charge rate by +80 AE/t per card (max 2).
+    Energy,
+}
+
+impl UpgradeCard {
+    /// Human-readable upgrade label.
+    pub const fn label(self) -> &'static str {
+        match self {
+            UpgradeCard::Inverter => "Inverter",
+            UpgradeCard::EqualDistribution => "Equal Distribution",
+            UpgradeCard::Void => "Void",
+            UpgradeCard::Energy => "Energy",
+        }
+    }
+
+    /// Registry id in AE2 (`ae2:*_card`).
+    pub const fn item_id(self) -> &'static str {
+        match self {
+            UpgradeCard::Inverter => "ae2:inverter_card",
+            UpgradeCard::EqualDistribution => "ae2:equal_distribution_card",
+            UpgradeCard::Void => "ae2:void_card",
+            UpgradeCard::Energy => "ae2:energy_card",
+        }
+    }
+}
+
+/// Upgrades registered for `ChemicalStorageCell` (1k–256k).
+pub const STORAGE_CELL_UPGRADES: [(UpgradeCard, u32); 3] = [
+    (UpgradeCard::Inverter, 1),
+    (UpgradeCard::EqualDistribution, 1),
+    (UpgradeCard::Void, 1),
+];
+
+/// Upgrades registered for `ChemicalPortableCellItem` (1k–256k).
+pub const PORTABLE_CELL_UPGRADES: [(UpgradeCard, u32); 2] = [
+    (UpgradeCard::Inverter, 1),
+    (UpgradeCard::Energy, 2),
+];
 
 /// Visual fullness state mirroring AE2's `CellState`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -316,7 +381,7 @@ pub fn is_chemical_allowed(chemical_id: &str, radioactive_flag: bool) -> bool {
     if radioactive_flag {
         return false;
     }
-    let normalized = chemical_id.trim().to_ascii_lowercase();
+    let normalized = normalize_chemical_id(chemical_id);
     !KNOWN_RADIOACTIVE_CHEMICALS.contains(&normalized.as_str())
 }
 
@@ -412,7 +477,8 @@ impl ChemicalCellState {
 
     /// Remaining mB that can be inserted for `chemical_id` right now.
     pub fn available_space_for(&self, chemical_id: &str) -> u64 {
-        let has_key = self.entries.contains_key(chemical_id);
+        let normalized = normalize_chemical_id(chemical_id);
+        let has_key = self.entries.contains_key(&normalized);
         let free_amount = if has_key {
             let max_total_bytes = self
                 .spec
@@ -721,6 +787,11 @@ impl QioAdapterState {
         }
         taken
     }
+}
+
+/// Format the upstream `text.appmek.qio_frequency` label (`"QIO Frequency (%s)"`).
+pub fn format_qio_frequency(frequency_name: &str) -> String {
+    format!("QIO Frequency ({frequency_name})")
 }
 
 /// Parse a comma-separated list of non-negative integer capacities for `/appmek p2p`.

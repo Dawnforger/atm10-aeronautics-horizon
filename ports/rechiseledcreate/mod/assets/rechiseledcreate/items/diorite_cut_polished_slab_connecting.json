@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "rechiseledcreate:block/diorite_cut_polished_slab_connecting"
+    "model": "rechiseledcreate:block/diorite_cut_polished_slab_connecting_bottom"
   }
 }

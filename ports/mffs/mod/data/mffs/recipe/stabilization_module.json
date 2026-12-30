@@ -8,7 +8,7 @@
   ],
   "key": {
     "A": "minecraft:diamond_axe",
-    "D": "minecraft:diamond",
+    "D": "minecraft:diamond_block",
     "F": "mffs:focus_matrix",
     "P": "minecraft:diamond_pickaxe",
     "S": "minecraft:diamond_shovel"

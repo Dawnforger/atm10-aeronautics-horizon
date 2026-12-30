@@ -41,16 +41,113 @@ pub fn nbt_str(nbt: &Compound, key: &str) -> Option<String> {
     }
 }
 
-/// Build a canonical deterministic string signature for an item stack's components/durability.
-pub fn item_components_sig(stack: &ItemStack) -> String {
-    match stack.components() {
-        Some(c) => {
-            let s = format!("{c:?}");
-            if s.is_empty() { String::new() } else { s }
+/// Format an NBT `Tag` deterministically with sorted compound keys.
+fn format_tag_canonical(tag: &Tag, out: &mut String) {
+    match tag {
+        Tag::Compound(c) => {
+            let mut keys: Vec<String> = c.keys().map(|k| k.to_string_lossy()).collect();
+            keys.sort();
+            out.push('{');
+            for (i, k) in keys.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str(k);
+                out.push(':');
+                if let Some(v) = c.get(&k.as_str().into()) {
+                    format_tag_canonical(v, out);
+                }
+            }
+            out.push('}');
         }
-        None => String::new(),
+        Tag::List(items) => {
+            out.push('[');
+            for (i, item) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                format_tag_canonical(item, out);
+            }
+            out.push(']');
+        }
+        _ => {
+            use std::fmt::Write;
+            let _ = write!(out, "{tag:?}");
+        }
     }
 }
+
+/// Build a canonical deterministic signature for an item stack's damage and component patch.
+///
+/// Matches Horizon's `ItemStack::same_components` semantics (`damage` is stored separately from
+/// `components` on `ItemStack`, so both must be encoded here).
+pub fn item_components_sig(stack: &ItemStack) -> String {
+    let dmg = stack.damage();
+    let patch_nbt = stack
+        .components()
+        .map(Components::as_nbt)
+        .filter(|c| !c.is_empty());
+    if dmg == 0 && patch_nbt.is_none() {
+        return String::new();
+    }
+    let mut out = String::new();
+    if dmg != 0 {
+        use std::fmt::Write;
+        let _ = write!(out, "dmg={dmg}");
+    }
+    if let Some(c) = patch_nbt {
+        if !out.is_empty() {
+            out.push(';');
+        }
+        let mut keys: Vec<String> = c.keys().map(|k| k.to_string_lossy()).collect();
+        keys.sort();
+        for (i, k) in keys.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            out.push_str(k);
+            out.push('=');
+            if let Some(v) = c.get(&k.as_str().into()) {
+                format_tag_canonical(v, &mut out);
+            }
+        }
+    }
+    out
+}
+
+/// Read the 9 declared internal filter container slots from a loaded block entity.
+#[cfg(not(test))]
+pub fn read_be_items(host: &dyn Host, be: BlockEntityRef) -> Vec<Option<ItemStack>> {
+    (0..FILTER_SLOTS)
+        .map(|slot| be.item_slot(host, slot as u32).ok().flatten())
+        .collect()
+}
+
+/// `FakeHost` leaves `Backend::block_entity_item_slot` unimplemented in SDK `0342a42`.
+#[cfg(test)]
+pub fn read_be_items(_host: &dyn Host, _be: BlockEntityRef) -> Vec<Option<ItemStack>> {
+    Vec::new()
+}
+
+/// Clear a single declared internal filter container slot on a loaded block entity.
+#[cfg(not(test))]
+pub fn clear_be_item_slot(host: &mut dyn ServerHost, be: BlockEntityRef, slot: usize) {
+    let _ = host.transaction(|host, tx| be.set_item_slot(host, tx, slot as u32, None));
+}
+
+/// `FakeHost` leaves `BackendMut::block_entity_set_item_slot` unimplemented in SDK `0342a42`.
+#[cfg(test)]
+pub fn clear_be_item_slot(_host: &mut dyn ServerHost, _be: BlockEntityRef, _slot: usize) {}
+
+/// Queue a block-entity client sync packet on live hosts.
+#[cfg(not(test))]
+pub fn sync_be(host: &mut dyn ServerHost, pos: [i32; 3]) {
+    host.block_entity_sync(pos);
+}
+
+/// `FakeHost` leaves `ServerHost::block_entity_sync` unimplemented in SDK `0342a42`.
+#[cfg(test)]
+pub fn sync_be(_host: &mut dyn ServerHost, _pos: [i32; 3]) {}
 
 /// Read `CollectorState` from a block entity's NBT compound and optional container slots.
 ///
@@ -103,14 +200,23 @@ pub fn read_state(
     state
 }
 
-/// Write `CollectorState` fields into a block entity's NBT compound.
-pub fn write_state(nbt: &mut Compound, state: &CollectorState) {
+/// Write only range and toggle settings to NBT without touching filter slot entries.
+///
+/// Use this from `menu_button` and settings commands so real container filter items are never
+/// shadowed into `filterId*` NBT keys (which would leave ghost filters when the item is removed).
+pub fn write_settings(nbt: &mut Compound, state: &CollectorState) {
     nbt.insert(NBT_RANGE_X.into(), Tag::Int(state.range_x));
     nbt.insert(NBT_RANGE_Y.into(), Tag::Int(state.range_y));
     nbt.insert(NBT_RANGE_Z.into(), Tag::Int(state.range_z));
     nbt.insert(NBT_FILTER_WHITELIST.into(), Tag::Byte(i8::from(state.filter_whitelist)));
     nbt.insert(NBT_FILTER_DURABILITY.into(), Tag::Byte(i8::from(state.filter_durability)));
     nbt.insert(NBT_SHOW_AREA.into(), Tag::Byte(i8::from(state.show_area)));
+}
+
+/// Write `CollectorState` fields (including all 9 filter slots) into a block entity's NBT compound.
+#[cfg_attr(not(test), allow(dead_code))]
+pub fn write_state(nbt: &mut Compound, state: &CollectorState) {
+    write_settings(nbt, state);
     for slot in 0..FILTER_SLOTS {
         let id_key = format!("{NBT_FILTER_ID_PREFIX}{slot}");
         let sig_key = format!("{NBT_FILTER_SIG_PREFIX}{slot}");
@@ -307,6 +413,7 @@ pub struct PreviewBox {
 #[derive(Default)]
 pub struct PreviewCache {
     entries: Mutex<HashMap<(String, [i32; 3]), PreviewBox>>,
+    highlighted: Mutex<Option<((String, [i32; 3]), PreviewBox)>>,
 }
 
 impl PreviewCache {
@@ -325,6 +432,20 @@ impl PreviewCache {
         map.insert(key, PreviewBox { range_x: rx, range_y: ry, range_z: rz });
     }
 
+    /// Record the currently looked-at collector for one-frame highlight preview
+    /// (matches `ItemCollectorsClient.onBlockHighlight`).
+    pub fn set_highlight(&self, dimension: &str, pos: [i32; 3], rx: i32, ry: i32, rz: i32) {
+        *lock(&self.highlighted) = Some((
+            (dimension.to_string(), pos),
+            PreviewBox { range_x: rx.max(1), range_y: ry.max(1), range_z: rz.max(1) },
+        ));
+    }
+
+    /// Clear any active looked-at highlight box.
+    pub fn clear_highlight(&self) {
+        *lock(&self.highlighted) = None;
+    }
+
     /// Remove a collector's preview box when unloaded or removed.
     #[allow(dead_code)]
     pub fn remove(&self, dimension: &str, pos: [i32; 3]) {
@@ -335,15 +456,23 @@ impl PreviewCache {
     #[allow(dead_code)]
     pub fn clear(&self) {
         lock(&self.entries).clear();
+        *lock(&self.highlighted) = None;
     }
 
-    /// Draw translucent box sides and wireframe edges for every active collector in `dimension`.
+    /// Draw translucent box sides and wireframe edges for every active collector in `dimension`
+    /// plus the currently highlighted collector (without double-drawing if `show_area` is on).
     pub fn draw(&self, dimension: &str, draw: &mut dyn WorldDrawContext) {
-        let snapshot: Vec<([i32; 3], PreviewBox)> = lock(&self.entries)
+        let mut snapshot: Vec<([i32; 3], PreviewBox)> = lock(&self.entries)
             .iter()
             .filter(|((d, _), _)| d == dimension)
             .map(|((_, pos), b)| (*pos, *b))
             .collect();
+        if let Some(((hdim, hpos), hbox)) = lock(&self.highlighted).take()
+            && hdim == dimension
+            && !snapshot.iter().any(|(pos, _)| *pos == hpos)
+        {
+            snapshot.push((hpos, hbox));
+        }
         if snapshot.is_empty() {
             return;
         }

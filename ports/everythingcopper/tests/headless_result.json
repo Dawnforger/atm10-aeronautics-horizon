@@ -1,6 +1,6 @@
 {
   "mod_id": "everythingcopper",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cae30a40b9ef/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-32be4ee7d6bc/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -18,7 +18,7 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='blocks=97' matched=True seen=['Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='blocks=97' matched=True seen=['Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0']"
     },
     {
       "step": "2:command",
@@ -28,60 +28,255 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='exposed_copper_lantern' matched=True seen=['[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.', 'everythingcopper:copper_lantern | family=Lantern age=unaffected waxed=false next=everythingcopper:exposed_copper_lantern prev=none wax=everythingcopper:waxed_copper_lantern unwax=none', 'Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='exposed_copper_lantern' matched=True seen=['Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0', 'Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0', 'everythingcopper:copper_lantern | family=Lantern age=unaffected waxed=false next=everythingcopper:exposed_copper_lantern prev=none wax=everythingcopper:waxed_copper_lantern unwax=none', 'Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.everythingcopper.copper_pickaxe] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[],\"ok\":true}"
     },
     {
-      "step": "5:assert_inventory",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "everythingcopper:copper_pickaxe count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
+      "detail": "needle='durability=Some(180)' matched=True seen=['everythingcopper:copper_lantern | family=Lantern age=unaffected waxed=false next=everythingcopper:exposed_copper_lantern prev=none wax=everythingcopper:waxed_copper_lantern unwax=none', 'Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0', 'everythingcopper:copper_pickaxe | template=minecraft:iron_pickaxe oxidizable=true durability=Some(180) stack=Some(1)', 'everythingcopper:copper_lantern | family=Lantern age=unaffected waxed=false next=everythingcopper:exposed_copper_lantern prev=none wax=everythingcopper:waxed_copper_lantern unwax=none', 'Everything is Copper: blocks=97, standalone_items=12, active_golems=0, weather_transitions=0, station_ticks=0, anvil_damage_events=0']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.everythingcopper.copper_pickaxe] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_block",
+      "step": "7:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"everythingcopper:copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:copper_lantern[hanging=false,waterlogged=false]\"}"
+      "detail": "everythingcopper:copper_pickaxe count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.everythingcopper.copper_sword] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_block",
+      "step": "9:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"everythingcopper:exposed_copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:exposed_copper_lantern[hanging=false,waterlogged=false]\"}"
+      "detail": "everythingcopper:copper_sword count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.everythingcopper.copper_helmet] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_block",
+      "step": "11:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"everythingcopper:waxed_exposed_copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:waxed_exposed_copper_lantern[hanging=false,waterlogged=false]\"}"
+      "detail": "everythingcopper:copper_helmet count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 101, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.everythingcopper.copper_chestplate] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_block",
+      "step": "13:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"everythingcopper:weathering_station\",\"loaded\":true,\"pos\":[0,101,0],\"state\":\"everythingcopper:weathering_station\"}"
+      "detail": "everythingcopper:copper_chestplate count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.everythingcopper.copper_shears] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "everythingcopper:copper_shears count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.everythingcopper.copper_nugget] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "everythingcopper:copper_nugget count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:copper_lantern[hanging=true,waterlogged=false]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.everythingcopper.copper_lantern] from loot table everythingcopper:blocks/copper_lantern\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_inventory",
+      "ok": true,
+      "detail": "everythingcopper:copper_lantern count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"everyt"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:exposed_copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:exposed_copper_lantern[hanging=true,waterlogged=false]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:waxed_exposed_copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:waxed_exposed_copper_lantern[hanging=true,waterlogged=false]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:exposed_copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:exposed_copper_lantern[hanging=true,waterlogged=false]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_lantern\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"everythingcopper:copper_lantern[hanging=true,waterlogged=false]\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_chain\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"everythingcopper:copper_chain[axis=x,waterlogged=false]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:exposed_copper_chain\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"everythingcopper:exposed_copper_chain[axis=x,waterlogged=false]\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_bars\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"everythingcopper:copper_bars[east=false,north=false,south=false,waterlogged=false,west=false]\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_soul_lantern\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"everythingcopper:copper_soul_lantern[hanging=false,waterlogged=false]\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 99, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_anvil\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"everythingcopper:copper_anvil[facing=east]\"}"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_hopper\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"everythingcopper:copper_hopper[enabled=true,facing=down]\"}"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_ladder\",\"loaded\":true,\"pos\":[12,100,0],\"state\":\"everythingcopper:copper_ladder[facing=north,waterlogged=false]\"}"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_rail\",\"loaded\":true,\"pos\":[14,100,0],\"state\":\"everythingcopper:copper_rail[shape=north_south,waterlogged=false]\"}"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_button\",\"loaded\":true,\"pos\":[16,100,0],\"state\":\"everythingcopper:copper_button[face=wall,facing=north,powered=false]\"}"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:copper_pressure_plate\",\"loaded\":true,\"pos\":[18,100,0],\"state\":\"everythingcopper:copper_pressure_plate[power=0]\"}"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 102, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"everythingcopper:weathering_station\",\"loaded\":true,\"pos\":[0,102,0],\"state\":\"everythingcopper:weathering_station\"}"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9ea7920cd586f5ac\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5218 images in 5027 places (191 repeats share one)\nHorizon: block models incomplete (assets/minecraft/models/block/template_farmland.json); using the missing model\nHorizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json\nHorizon: block sprites: 1471 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.51s\nload pack tables: 0.60s\nload items: 0.76s\nHorizon: resources loaded in 0.8s; 40024 block states, 2218 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-everythingcopper-1091656-72473.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 312.706145ms\nHorizon: live features ready in 376.752032ms\nHorizon: network recipes key: mods=a410dd features=ebdc84 packs=d1c541 resources=d49dd8 defaults=aa23b7 recipes=a8b9c5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=5ba875 features=ef4ede packs=7b7cf8 resources=ba8de1 defaults=548915 recipes=c60fd4\nHorizon: the network recipes are built (306 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.47
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/dae414e0c8efb693\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17024 images in 16016 places (1008 repeats share one)\nHorizon: using the missing texture for dyenamics:block/amber_wool: assets/dyenamics/textures/block/amber_wool.png\nHorizon: using the missing texture for dyenamics:block/aquamarine_wool: assets/dyenamics/textures/block/aquamarine_wool.png\nHorizon: using the missing texture for dyenamics:block/bubblegum_wool: assets/dyenamics/textures/block/bubblegum_wool.png\nHorizon: using the missing texture for dyenamics:block/cherenkov_wool: assets/dyenamics/textures/block/cherenkov_wool.png\nHorizon: using the missing texture for dyenamics:block/conifer_wool: assets/dyenamics/textures/block/conifer_wool.png\nHorizon: using the missing texture for dyenamics:block/fluorescent_wool: assets/dyenamics/textures/block/fluorescent_wool.png\nHorizon: using the missing texture for dyenamics:block/honey_wool: assets/dyenamics/textures/block/honey_wool.png\nHorizon: using the missing texture for dyenamics:block/icy_blue_wool: assets/dyenamics/textures/block/icy_blue_wool.png\nHorizon: using the missing texture for dyenamics:block/lavender_wool: assets/dyenamics/textures/block/lavender_wool.png\nHorizon: using the missing texture for dyenamics:block/maroon_wool: assets/dyenamics/textures/block/maroon_wool.png\nHorizon: using the missing texture for dyenamics:block/mint_wool: assets/dyenamics/textures/block/mint_wool.png\nHorizon: using the missing texture for dyenamics:block/navy_wool: assets/dyenamics/textures/block/navy_wool.png\nHorizon: using the missing texture for dyenamics:block/peach_wool: assets/dyenamics/textures/block/peach_wool.png\nHorizon: using the missing texture for dyenamics:block/persimmon_wool: assets/dyenamics/textures/block/persimmon_wool.png\nHorizon: using the missing texture for dyenamics:block/rose_wool: assets/dyenamics/textures/block/rose_wool.png\nHorizon: using the missing texture for dyenamics:block/spring_green_wool: assets/dyenamics/textures/block/spring_green_wool.png\nHorizon: using the missing texture for dyenamics:block/ultramarine_wool: assets/dyenamics/textures/block/ultramarine_wool.png\nHorizon: using the missing texture for dyenamics:block/wine_wool: assets/dyenamics/textures/block/wine_wool.png\nHorizon: block sprites: 8245 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.73s\nload pack tables: 5.96s\nload items: 6.44s\nHorizon: resources loaded in 6.5s; 87448 block states, 9020 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-everythingcopper-322971-21462.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=3a7057 features=c64e35 packs=b4d6d6 resources=e9ca13 defaults=3801cd recipes=187f7c\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 693.23087ms\nHorizon: live features ready in 836.892069ms\nHorizon: network recipes key: mods=81c057 features=cd0cce packs=7fd122 resources=c7422a defaults=b34fc3 recipes=7370e7\nHorizon: the network recipes are built (8433 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 20.83
 }

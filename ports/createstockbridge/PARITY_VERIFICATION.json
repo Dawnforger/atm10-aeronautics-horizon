@@ -1,0 +1,17 @@
+{
+  "port_id": "createstockbridge",
+  "verdict": "APPROVED",
+  "parity_pct": 68,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Cross-mod Create integration absent standalone (LogisticallyLinkedBehaviour, GlobalLogisticsManager, PackagerBlockEntity, PackagerBlockEntityMixin).",
+    "Cross-mod AE2 integration absent standalone (IManagedGridNode, MEStorage, ICraftingProvider, MultiCraftingTracker, AERemoteItemKey).",
+    "AEStockBridgeMenu/Screen (csb_bridge.json) and Ponder runtime absent standalone.",
+    "ae_bridge_powered.json retained for future redstone powered state wiring.",
+    "Cross-mod recipe/advancement gated via Hooks::data_pack_files when both ae2 and create are loaded."
+  ],
+  "notes": "Verified SHA-512, dist/createstockbridge.hmod (42,444 B, 33 entries, MIT NOTICE bundled, 0 foreign namespaces), texture_audit 100% ok=True blk=1/1 itm=2/2 arr=0, 1/1 MC 26.4.1 loot table, 0 static cross-mod recipes (gated via data_pack_files), wave_verify.py 28/28 (6.08s, 0 log errors; loot give mine dropped 1 AE Stock Bridge, all /stockbridge commands verified live), and visual_block_check.py PASS (1/1 crisp brass/AE bridge, 0 texture warnings)."
+}

@@ -22,6 +22,22 @@
     },
     {
       "action": "command",
+      "cmd": "colorfulhearts vanilla health false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "health.vanillaHearts = false"
+    },
+    {
+      "action": "command",
+      "cmd": "colorfulhearts color health normal 1 #112233"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set health normal color #1 to #112233"
+    },
+    {
+      "action": "command",
       "cmd": "colorfulhearts toggle"
     },
     {
@@ -39,6 +55,11 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*colorfulhearts",
-    "panicked at.*colorfulhearts"
+    "panicked at.*colorfulhearts",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for colorfulhearts:",
+    "a client command was left out.*colorfulhearts",
+    "a client command was left out.*`ch"
   ]
 }

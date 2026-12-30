@@ -1,45 +1,40 @@
 # Testing — Easy Villagers (`easy_villagers`)
 
 - **Mode:** `native` | **Asset policy:** `ARR_USE_JAR`
-- **Status:** `check_passed` (awaiting wave-level `horizon-launcher native-build` + headless run)
-- **Artifact:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/easy_villagers.hmod` (46,872 bytes, SHA-256 `1f5131ce763e8a9c184fec82a2b832ed9822c4a6a5e76fc1e8553080cec4f7f4`)
-- **External Jar Layer:** `[[jar]]` client-only passive layer (`take = ["assets/easy_villagers"]`, SHA-512 `8d74ed2130cc...` verified). Zero upstream ARR textures, models, sounds, or lang files copied into `mod/` or `.hmod`.
+- **Status:** `check_passed` (awaiting `@verifier-static`, `wave_verify.py`, and visual block check)
+- **Artifact:** `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/easy_villagers.hmod` (48,735 bytes, 43 entries, SHA-256 `3f43615a5892f671fc8f37cf9bbf74fcf74d45859f8ddb3f7a54035ffce0760e`)
+- **External Jar Layer:** `[[jar]]` client-only passive layer (`take = ["assets/easy_villagers"]`, SHA-512 `8d74ed2130cc8b5b...` verified). Zero upstream ARR textures, models, sounds, or lang files copied into `mod/` or `.hmod`.
 
-## Automated Checks Run (`bash check.sh`)
+## Deep Audit Fixes Applied vs `easy-villagers-neoforge-1.21.1-1.1.49.jar`
 
-1. **Pure-Rust Logic Tests (`tests/logic`):** **14/14 passed** (0 warnings)
-   - `mod_id_and_block_kinds`: validates all 8 block IDs, item ID, craftability flags
-   - `config_defaults_and_clamping`: exact `ServerConfig` defaults (`1200t` breed, `6000t` convert, `1/10` farm speed, `4800t` golem spawn, `2x` incubator, phase thresholds, min/max clamps)
-   - `villager_compact_encoding_roundtrip`: full encode/decode roundtrip with profession, biome type, level, XP, age, cured count, trade seed, custom name
-   - `food_points_and_consumption`: vanilla `Villager.FOOD_POINTS` (`bread=4`, `carrot/potato/beetroot=1`) and atomic consumption
-   - `breeder_produces_baby_after_1200_ticks` & `breeder_rejects_baby_parents`
-   - `converter_waits_for_cure_then_converts_and_increments_cured_count`
-   - `farmer_grows_and_harvests_crop`
-   - `iron_farm_phases_and_loot_bounds` (`3..=5` iron ingots, `0..=2` poppies)
-   - `incubator_matures_baby_at_configured_speed`
-   - `trader_workstation_cycling_and_auto_trader` (workstation->profession, cycling before XP, locking after XP)
-   - `cured_discount_reduces_trade_cost_with_floor_of_one`
-   - `inventory_viewer_counts_slots`
-   - `crop_ids_and_catalysts`
+1. **Trade catalog currency bug (`mod/src/rules.rs`):** Fixed all 22 occurrences of `"minecraft:emerald_block"` in `trades_for()` back to `"minecraft:emerald"` (which had broken `trader_workstation_cycling_and_auto_trader`).
+2. **Block entity NBT persistence (`mod/src/game.rs`, `mod/src/lib.rs`):** Added `save_chamber_nbt_if_changed()` and called it in `block_entity_tick()` so in-memory mutations from interactions/commands (`InventoryViewer`, `Breeder` food, `Converter` catalysts, `Trader` workstation, `/easyvillagers cycle|next_trade|advance`) persist to NBT even when `tick_chamber` returns `ChamberEvent::None`.
+3. **Lazy dimension resolution (`mod/src/lib.rs`):** Resolved `cmd.dimension.id(host)` only for subcommands that need a dimension (`status`, `cycle`, `next_trade`, `advance`), avoiding unnecessary host calls and allowing clean `FakeHost` testing via `run_command_in_dim`.
+4. **Block template / blockstate parity (`tools/build_content.py`):** Switched all 8 blocks from `minecraft:glass` (no `facing` property) to `minecraft:white_glazed_terracotta` (`facing=north|south|east|west`, matching upstream `assets/easy_villagers/blockstates/*.json` 1:1, with `occludes: false`, `sounds: "minecraft:iron_block"`, `hardness: 2.5`).
+5. **MC 26.4.1 loot tables (`tools/build_content.py`):** Normalized all 7 block loot tables (int `rolls: 1`, removed `bonus_rolls`, pool-level singular `condition: {"type": "minecraft:survives_explosion"}`, added `random_sequence`).
+6. **Atlas & item models (`tools/build_content.py`):** Added clean-room `assets/minecraft/atlases/blocks.json` registering `easy_villagers:block/farm` so the jar's frame texture stitches cleanly. Pointed all 8 block `items/*.json` directly at `easy_villagers:block/<block>` and `villager.json` at `minecraft:item/villager_spawn_egg` (replacing upstream's empty `parent: "builtin/entity"` pointers).
+7. **Creative tab regression fix (`tools/build_content.py`):** Fixed `"title"` from raw `"itemGroup.easy_villagers.easy_villagers"` to `"Easy Villagers"` (matching upstream `en_us.json` `"itemGroup.easy_villagers"`).
 
-2. **FakeHost SDK Tests (`mod`):** **4/4 passed** (0 warnings)
-   - `registers_all_block_entities_and_item_part_cleanly`: registers all 8 block entity types with `r.block_entity_part` only + `VillagerItemPart` on `easy_villagers:villager`
-   - `chamber_nbt_roundtrip_all_kinds`: NBT save/load roundtrip across all 8 chamber types
-   - `catalyst_and_villager_interaction_flow`: full breeder interaction + 1200-tick production cycle
-   - `command_info_and_config_run_on_fake_host`: `/easyvillagers info` and `/easyvillagers config`
+## Automated Checks Run
 
+1. **Pure-Rust Logic Tests (`tests/logic`):** **19/19 passed** (0 warnings)
+   - Added: `all_professions_trade_in_emeralds_never_emerald_blocks`, `all_vanilla_workstations_map_to_professions`, `auto_trader_exhausts_and_restocks`, `stack_helpers_respect_capacity_and_consume_atomically`, `farmer_supports_all_four_crops_and_breeder_caps_output`
+2. **FakeHost SDK Tests (`mod`):** **9/9 passed** (0 warnings)
+   - Added: `command_status_cycle_next_trade_and_advance`, `command_literals_do_not_shadow_each_other`, `insert_extract_and_catalysts_cover_all_chambers`, `id_arg_accepts_both_id_and_string`, `nbt_diff_detects_in_memory_chamber_updates`
 3. **Content Build (`tools/build_content.py`):**
-   - Clean-room Horizon 26.4.1 JSONs: 8 blocks (`sounds: "minecraft:iron_block"`), 1 item (`villager`, `max_stack_size: 1`), 1 creative tab, 7 recipes (MC 26.4.1 string format), 7 block loot tables, 2 tags (`easy_villagers:invalid_farmer_crop`, `minecraft:mineable/pickaxe`), 9 minimal `items/*.json` model pointers.
-
+   - `blocks=8 items=1 recipes=7 loot=7 tags=2 atlases=1 item_defs=9 (zero upstream assets copied)`
 4. **Pack & Check (`cargo-horizon-mod build` / `check`):**
-   - Native library compiled cleanly: `libeasy_villagers.so`
-   - Manifest, SHA-512 `[[jar]]`, and compatibility checks passed (`Nightly compatibility: portable`)
+   - `libeasy_villagers.so` built cleanly, `[[jar]]` SHA-512 verified, `Nightly compatibility: portable`
+5. **Texture Audit (`scaffold/texture_audit.py easy_villagers`):**
+   - `tex=100% ok=True blk=8/8 itm=9/9 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0`
+   - Lang source: `jar:assets/easy_villagers/lang/en_us.json` (`raw_creative_tab_titles=[]`, `missing_block_keys=0`, `missing_item_keys=0`)
 
 ## Headless Spec (`tests/headless_spec.json`)
 
-Prepared for wave-level native build verification:
-- Runs `/easyvillagers info` (asserts `blocks=8/8`)
-- Runs `/easyvillagers config` (asserts `breed=1200t`)
-- Gives `easy_villagers:villager` (asserts inventory count >= 1)
-- Places `easy_villagers:breeder` (asserts block at `~ ~ ~`)
-- Forbidden log patterns include `failed to load mod.*easy_villagers`, `panicked at.*easy_villagers`, and `Part is attached twice`
+Expanded for live open-air `y=100` verification:
+- `/easyvillagers info` -> asserts `blocks=8/8`
+- `/easyvillagers config` -> asserts `breed=1200t`
+- `/easyvillagers give_villager librarian` -> asserts `Gave` + inventory `easy_villagers:villager >= 1`
+- Places & asserts all 8 blocks at `0 100 0` .. `7 100 0`
+- Runs `loot give @p mine` on all 7 craftable blocks (`trader`, `auto_trader`, `farmer`, `breeder`, `converter`, `iron_farm`, `incubator`) and asserts inventory counts `>= 1`
+- Forbidden log patterns include `failed to load mod.*easy_villagers`, `panicked at.*easy_villagers`, `Part is attached twice`, `recipes: invalid ingredient`, `invalid data file`, `using the missing texture for easy_villagers:`, `missing block model easy_villagers:`

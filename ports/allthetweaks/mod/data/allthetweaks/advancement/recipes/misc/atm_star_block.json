@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthetweaks:atm_star_block"
+        "recipes": [
+          "allthetweaks:atm_star_block"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

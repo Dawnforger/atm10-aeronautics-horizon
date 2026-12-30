@@ -47,6 +47,39 @@ pub fn same_block_neighbors(
     (north, east, south, west)
 }
 
+/// ServerHost variant of [`same_block_neighbors`] used when auto-extending bridges/stairs.
+pub fn same_block_neighbors_server(
+    host: &dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    target_block_id: &str,
+) -> (bool, bool, bool, bool) {
+    let is_same = |p: [i32; 3]| -> bool {
+        let Some(st) = level.block_state(host, p) else {
+            return false;
+        };
+        let Some(full) = host.block_state_string(st) else {
+            return false;
+        };
+        full.split('[').next().unwrap_or(&full) == target_block_id
+    };
+    let [x, y, z] = pos;
+    (
+        is_same([x, y, z - 1]),
+        is_same([x + 1, y, z]),
+        is_same([x, y, z + 1]),
+        is_same([x - 1, y, z]),
+    )
+}
+
+/// Return true if `dir` is a horizontal cardinal direction.
+pub fn is_horizontal_dir(dir: Direction) -> bool {
+    matches!(
+        dir,
+        Direction::North | Direction::East | Direction::South | Direction::West
+    )
+}
+
 /// Resolve the registry id of an `ItemStack`.
 pub fn item_id(host: &dyn Host, stack: &ItemStack) -> String {
     stack.item().id(host)

@@ -1,6 +1,6 @@
 {
   "mod_id": "tempad",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-0ea04a0d5a1d/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,70 +23,215 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.tempad.chronon_battery] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 1, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.tempad.time_twister] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 2, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.tempad.card_wallet] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Tempad: 3000/6000 Ch | pinned=none | saved=0 | history=0 | doors=0 | metronomes=0 (0 Ch) | screening=Off | broadcast=OFF\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.tempad.screening_device] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "6:assert_message",
+      "step": "6:command",
       "ok": true,
-      "detail": "needle='Tempad' matched=True seen=['Changed the block at 2, 65, 0', 'Changed the block at 1, 65, 0', 'Changed the block at 0, 65, 0', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Tempad: saved & pinned home (minecraft:overworld @ 0.5, 69.0, 0.5).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "8:assert_message",
+      "step": "8:command",
       "ok": true,
-      "detail": "needle='home' matched=True seen=['Changed the block at 2, 65, 0', 'Changed the block at 1, 65, 0', 'Changed the block at 0, 65, 0', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "9:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Tempad locations: home (minecraft:overworld @ 0.5, 69.0, 0.5)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "10:command",
       "ok": true,
-      "detail": "needle='home' matched=True seen=['Changed the block at 2, 65, 0', 'Changed the block at 1, 65, 0', 'Changed the block at 0, 65, 0', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "11:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Tempad: opened Timedoor #1 to 'home' (0.5, 69.0, 3.5) for 10s.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "12:assert_message",
+      "step": "12:command",
       "ok": true,
-      "detail": "needle='Timedoor' matched=True seen=['Changed the block at 2, 65, 0', 'Changed the block at 1, 65, 0', 'Changed the block at 0, 65, 0', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151']"
+      "detail": "{\"chat\":[\"Dropped 1 [block.tempad.chronomark] from loot table tempad:blocks/chronomark\"],\"ok\":true}"
     },
     {
-      "step": "13:command",
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='chronomark' matched=True seen=['Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151', 'Player93151 has made the advancement [Tempad]']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.tempad.timedoor_marker] from loot table tempad:blocks/timedoor_marker\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='timedoor_marker' matched=True seen=['Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151', 'Player93151 has made the advancement [Tempad]']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.tempad.timedoor_projector] from loot table tempad:blocks/timedoor_projector\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='timedoor_projector' matched=True seen=['Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151', 'Player93151 has made the advancement [Tempad]']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.tempad.workstation] from loot table tempad:blocks/workstation\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='workstation' matched=True seen=['Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151', 'Player93151 has made the advancement [Tempad]']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.tempad.metronome] from loot table tempad:blocks/metronome\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='metronome' matched=True seen=['Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151', 'Player93151 has made the advancement [Tempad]']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: 3000/6000 Ch | pinned=none | saved=0 | history=0 | doors=0 | metronomes=0 (0 Ch) | screening=Off | broadcast=OFF\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Tempad' matched=True seen=['Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151', 'Player93151 has made the advancement [Tempad]']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: saved & pinned home (minecraft:overworld @ 0.5, 69.0, 0.5).\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='home' matched=True seen=['Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151', 'Player93151 has made the advancement [Tempad]']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: favorited 'home'.\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='favorited' matched=True seen=['Gave 1 [item.tempad.card_wallet] to Player93151', 'Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad locations: * home (minecraft:overworld @ 0.5, 69.0, 0.5)\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='home' matched=True seen=['Gave 1 [item.tempad.screening_device] to Player93151', 'Gave 1 [item.tempad.card_wallet] to Player93151', 'Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151', 'Gave 1 [item.tempad.location_card] to Player93151']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: placement offset set to [1, 0, 2] (clamped \u00b15).\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='1, 0, 2' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [item.tempad.screening_device] to Player93151', 'Gave 1 [item.tempad.card_wallet] to Player93151', 'Gave 1 [item.tempad.time_twister] to Player93151', 'Gave 1 [item.tempad.chronon_battery] to Player93151']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: screening mode set to Whitelist.\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='screening mode set to Whitelist' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.tempad.screening_device] to Player93151', 'Gave 1 [item.tempad.card_wallet] to Player93151', 'Gave 1 [item.tempad.time_twister] to Player93151']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: Location Broadcaster is now ON.\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='ON' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.tempad.screening_device] to Player93151', 'Gave 1 [item.tempad.card_wallet] to Player93151']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: added +500 Ch (3500/6000 Ch).\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='500' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.tempad.screening_device] to Player93151']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: opened Timedoor #1 to 'home' (1.5, 69.0, 5.5) for 10s.\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Timedoor' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "40:command",
       "ok": true,
       "detail": "{\"chat\":[\"Tempad: closed 1 Timedoor(s).\"],\"ok\":true}"
     },
     {
-      "step": "14:assert_message",
+      "step": "41:assert_message",
       "ok": true,
-      "detail": "needle='closed' matched=True seen=['Changed the block at 2, 65, 0', 'Changed the block at 1, 65, 0', 'Changed the block at 0, 65, 0', 'Gave 1 [item.tempad.location_card] to Player93151', 'Gave 1 [item.tempad.tempad] to Player93151']"
+      "detail": "needle='closed' matched=True seen=['Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tempad: deleted 'home'.\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='deleted' matched=True seen=['Dropped 1 [block.tempad.chronomark] from loot table tempad:blocks/chronomark', 'Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.31
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/d73e10ab18267166\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4723 images in 4532 places (191 repeats share one)\nHorizon: block sprites: 1330 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.61s\nload pack tables: 2.70s\nload items: 2.85s\nHorizon: resources loaded in 2.9s; 39798 block states, 1878 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-tempad-205660-32211.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 354.170526ms\nHorizon: network recipes key: mods=fe3c8e features=a6cc49 packs=9f24fe resources=68f6c3 defaults=73b10c recipes=77ace4\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 414.185202ms\nHorizon: network recipes key: mods=45c3fb features=1c6490 packs=a3f8b2 resources=b848ec defaults=769a96 recipes=d7b1f7\nHorizon: the network recipes are built (632 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[07:40:36] [Server thread/INFO]: System chat: Player93151 has made the advancement [Tempad]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.23
 }

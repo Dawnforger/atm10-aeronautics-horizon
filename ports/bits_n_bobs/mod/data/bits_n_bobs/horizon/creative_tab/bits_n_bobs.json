@@ -1,5 +1,5 @@
 {
-  "title": "Create Bits 'n' Bobs",
+  "title": "itemGroup.bits_n_bobs.base",
   "icon": "bits_n_bobs:brass_lamp",
   "items": [
     "bits_n_bobs:andesite_encased_flanged_cogwheel",

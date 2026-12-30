@@ -43,7 +43,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Rejected"
+      "contains": "Rejected mekanism:polonium"
     },
     {
       "action": "command",
@@ -79,6 +79,64 @@
     },
     {
       "action": "command",
+      "cmd": "item replace entity @s weapon.mainhand with appmek:portable_chemical_cell_1k 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "appmek:portable_chemical_cell_1k",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "appmek cell"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0 / 512 bytes"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek fill hydrogen 8000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "9 / 512 bytes"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek fill mekanism:nuclear_waste 500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Rejected mekanism:nuclear_waste"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek upgrade 4k"
+    },
+    {
+      "action": "assert_message",
+      "contains": "from 1k to 4k"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek upgrade 1k"
+    },
+    {
+      "action": "assert_message",
+      "contains": "target tier must be higher"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s appmek:chemical_cell_housing 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "appmek:chemical_cell_housing",
+      "min": 1
+    },
+    {
+      "action": "command",
       "cmd": "give @s appmek:chemical_p2p_tunnel 1"
     },
     {
@@ -89,6 +147,8 @@
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*appmek",
-    "panicked at.*appmek"
+    "panicked at.*appmek",
+    "invalid data file",
+    "skipped: recipe.*appmek"
   ]
 }

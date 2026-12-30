@@ -14,11 +14,47 @@
     },
     {
       "action": "command",
+      "cmd": "setblock 2 99 0 minecraft:grass_block replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 99 0 minecraft:grass_block replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 99 0 minecraft:grass_block replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 1 minecraft:stone replace"
+    },
+    {
+      "action": "command",
       "cmd": "setblock 0 100 0 minecraft:short_grass replace"
     },
     {
       "action": "command",
       "cmd": "setblock 1 100 0 minecraft:torch replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 minecraft:tall_grass[half=lower] replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 101 0 minecraft:tall_grass[half=upper] replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 minecraft:cobweb replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 minecraft:fern replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 1 minecraft:wall_torch[facing=east] replace"
     },
     {
       "action": "wait",
@@ -39,12 +75,56 @@
       "contains": "torch"
     },
     {
-      "action": "command",
-      "cmd": "execute if block 1 100 0 #cleanswing:ignore_block run say cs_ignore_tag_ok"
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "tall_grass"
+    },
+    {
+      "action": "assert_block",
+      "x": 3,
+      "y": 100,
+      "z": 0,
+      "contains": "cobweb"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "fern"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 1,
+      "contains": "wall_torch"
     },
     {
       "action": "command",
-      "cmd": "execute unless block 0 100 0 #cleanswing:ignore_block run say cs_grass_not_ignored_ok"
+      "cmd": "execute if block 1 100 0 #cleanswing:ignore_block run say cs_ignore_tag_torch_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "execute unless block 0 100 0 #cleanswing:ignore_block run say cs_short_grass_eligible_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "execute unless block 2 100 0 #cleanswing:ignore_block run say cs_tall_grass_eligible_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "execute unless block 3 100 0 #cleanswing:ignore_block run say cs_cobweb_eligible_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "execute unless block 4 100 0 #cleanswing:ignore_block run say cs_fern_eligible_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "execute unless block 2 100 1 #cleanswing:ignore_block run say cs_wall_torch_not_ignored_ok"
     },
     {
       "action": "wait",
@@ -52,11 +132,27 @@
     },
     {
       "action": "assert_message",
-      "contains": "cs_ignore_tag_ok"
+      "contains": "cs_ignore_tag_torch_ok"
     },
     {
       "action": "assert_message",
-      "contains": "cs_grass_not_ignored_ok"
+      "contains": "cs_short_grass_eligible_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cs_tall_grass_eligible_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cs_cobweb_eligible_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cs_fern_eligible_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cs_wall_torch_not_ignored_ok"
     },
     {
       "action": "command",
@@ -65,6 +161,30 @@
     {
       "action": "command",
       "cmd": "setblock 1 100 0 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 101 0 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 1 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 1 minecraft:air replace"
     }
   ],
   "forbidden_log_patterns": [

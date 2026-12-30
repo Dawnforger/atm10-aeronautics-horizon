@@ -4,38 +4,19 @@ use crate::rules::{
     self, COMPONENT_TERMINAL_STATE, TAG_PREVENT_REMOTE_MOVEMENT, TerminalState, TerminalType,
 };
 use mod_api::*;
-use std::collections::HashMap;
-use std::sync::{Mutex, MutexGuard, OnceLock};
+use std::sync::{Mutex, MutexGuard};
 
 pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Cached item registry mapping (keys remain stable for the lifetime of the process).
-struct ItemNames {
-    by_key: HashMap<ItemKey, &'static str>,
-}
-
-static ITEM_NAMES: OnceLock<ItemNames> = OnceLock::new();
-
-fn item_names(host: &dyn Host) -> &'static ItemNames {
-    ITEM_NAMES.get_or_init(|| {
-        let mut by_key = HashMap::new();
-        for key in host.item_keys() {
-            let leaked: &'static str = Box::leak(key.id(host).into_boxed_str());
-            by_key.insert(key, leaked);
-        }
-        ItemNames { by_key }
-    })
-}
-
-/// Return the namespaced id of `item` (or `""` if unknown).
-pub fn item_id_of_key(host: &dyn Host, item: ItemKey) -> &'static str {
-    item_names(host).by_key.get(&item).copied().unwrap_or("")
+/// Return the namespaced id of `item` directly from the host registry.
+pub fn item_id_of_key(host: &dyn Host, item: ItemKey) -> String {
+    item.id(host)
 }
 
 /// Return the namespaced id of `stack`.
-pub fn item_id(host: &dyn Host, stack: &ItemStack) -> &'static str {
+pub fn item_id(host: &dyn Host, stack: &ItemStack) -> String {
     item_id_of_key(host, stack.item())
 }
 
@@ -65,8 +46,8 @@ impl Component for StateComponent {
 pub fn read_state(host: &dyn Host, stack: &ItemStack) -> TerminalState {
     let id = item_id(host, stack);
     match stack.get(&StateComponent) {
-        Some(raw) => TerminalState::decode(&raw, id),
-        None => TerminalState::new_for_item(id),
+        Some(raw) => TerminalState::decode(&raw, &id),
+        None => TerminalState::new_for_item(&id),
     }
 }
 
@@ -100,7 +81,7 @@ pub fn find_terminal_slot(
 
     let check = |stack: &ItemStack| -> Option<TerminalState> {
         let id = item_id(host, stack);
-        if !rules::TERMINAL_ITEMS.contains(&id) {
+        if !rules::TERMINAL_ITEMS.contains(&id.as_str()) {
             return None;
         }
         let state = read_state(host, stack);
@@ -181,7 +162,7 @@ pub fn run_magnet_scan(
             continue;
         };
         let dropped_id = item_id(host, &stack);
-        if !rules::matches_filter(dropped_id, &state.pickup_filter, state.pickup_mode) {
+        if !rules::matches_filter(&dropped_id, &state.pickup_filter, state.pickup_mode) {
             continue;
         }
         if player.touch_item(host, item_entity).is_ok() {
@@ -200,9 +181,13 @@ pub fn summarize_state(item_id: &str, state: &TerminalState, range: f64) -> Stri
         .map_or_else(|| "none".to_string(), |s| s.to_string());
     let link = state.link_status(None, None, true).message();
     format!(
-        "[AE2WTLib] {item_id} | installed=[{}] current={current} | magnet={} (range={range:.1}m) | quantum={} (sig={sig}, {link}) | restock={} pick_block={} craft_missing={} | energy={:.0}/{:.0} AE",
+        "[AE2WTLib] {item_id} | installed=[{}] current={current} | magnet={} (range={range:.1}m, pickup={}:{}, insert={}:{}) | quantum={} (sig={sig}, {link}) | restock={} pick_block={} craft_missing={} | energy={:.0}/{:.0} AE",
         installed.join(", "),
         state.effective_magnet_mode().display_name(),
+        state.pickup_mode.as_str(),
+        state.pickup_filter.len(),
+        state.insert_mode.as_str(),
+        state.insert_filter.len(),
         if state.has_quantum_card { "yes" } else { "no" },
         if state.restock { "on" } else { "off" },
         if state.pick_block { "on" } else { "off" },

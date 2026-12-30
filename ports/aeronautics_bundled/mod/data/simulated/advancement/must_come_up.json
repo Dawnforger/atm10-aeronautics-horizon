@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:spring"
+    },
+    "title": {
+      "translate": "advancement.simulated.must_come_up"
+    },
+    "description": {
+      "translate": "advancement.simulated.must_come_up.desc"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:what_goes_down",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

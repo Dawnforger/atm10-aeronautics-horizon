@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "#forge:dirt",
+      "required": false
+    },
+    {
       "id": "#c:dirt",
       "required": false
     },

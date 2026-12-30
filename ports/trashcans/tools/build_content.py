@@ -173,6 +173,122 @@ def write_tags() -> None:
         )
 
 
+def write_creative_tab() -> None:
+    cc.write_json(
+        MOD_DIR / "data" / "trashcans" / "horizon" / "creative_tab" / "trashcans.json",
+        {
+            "title": "itemGroup.trashcans",
+            "icon": "trashcans:ultimate_trash_can",
+            "items": [f"trashcans:{b}" for b in BLOCKS],
+        },
+    )
+
+
+def write_advancements() -> None:
+    """Write clean-room MC 26.4.1 gameplay and recipe advancements."""
+    cc.write_json(
+        MOD_DIR / "data" / "trashcans" / "advancement" / "trash_can.json",
+        {
+            "display": {
+                "icon": {"id": "trashcans:item_trash_can"},
+                "title": {"translate": "trashcans.advancement.trash_can.title"},
+                "description": {"translate": "trashcans.advancement.trash_can.description"},
+                "frame": "task",
+                "background": "minecraft:gui/advancements/backgrounds/stone",
+                "show_toast": True,
+                "announce_to_chat": True,
+                "hidden": False,
+            },
+            "criteria": {
+                "has_item_trash_can": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": "trashcans:item_trash_can"}]},
+                },
+                "has_liquid_trash_can": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": "trashcans:liquid_trash_can"}]},
+                },
+                "has_energy_trash_can": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": "trashcans:energy_trash_can"}]},
+                },
+            },
+            "requirements": [
+                ["has_item_trash_can", "has_liquid_trash_can", "has_energy_trash_can"]
+            ],
+        },
+    )
+    cc.write_json(
+        MOD_DIR / "data" / "trashcans" / "advancement" / "ultimate_trash_can.json",
+        {
+            "parent": "trashcans:trash_can",
+            "display": {
+                "icon": {"id": "trashcans:ultimate_trash_can"},
+                "title": {"translate": "trashcans.advancement.ultimate_trash_can.title"},
+                "description": {"translate": "trashcans.advancement.ultimate_trash_can.description"},
+                "frame": "task",
+                "show_toast": True,
+                "announce_to_chat": True,
+                "hidden": False,
+            },
+            "criteria": {
+                "has_ultimate_trash_can": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": "trashcans:ultimate_trash_can"}]},
+                }
+            },
+            "requirements": [["has_ultimate_trash_can"]],
+        },
+    )
+    recipe_triggers = {
+        "item_trash_can": "#c:chests/wooden",
+        "liquid_trash_can": "#c:buckets/empty",
+        "energy_trash_can": "#c:dusts/redstone",
+        "ultimate_trash_can": "trashcans:item_trash_can",
+    }
+    for block, trigger_item in recipe_triggers.items():
+        cc.write_json(
+            MOD_DIR / "data" / "trashcans" / "advancement" / "recipes" / "misc" / f"{block}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": {
+                    "has_the_recipe": {
+                        "trigger": "minecraft:recipe_unlocked",
+                        "conditions": {"recipes": f"trashcans:{block}"},
+                    },
+                    "has_ingredient": {
+                        "trigger": "minecraft:inventory_changed",
+                        "conditions": {"items": [{"items": trigger_item}]},
+                    },
+                },
+                "requirements": [["has_the_recipe", "has_ingredient"]],
+                "rewards": {"recipes": [f"trashcans:{block}"]},
+            },
+        )
+
+
+def write_lang() -> None:
+    """Write clean-room en_us.json providing MC 26.4.1 block/tab/advancement keys."""
+    cc.write_json(
+        MOD_DIR / "assets" / "trashcans" / "lang" / "en_us.json",
+        {
+            "itemGroup.trashcans": "Trash Cans",
+            "block.trashcans.item_trash_can": "Item Trash Can",
+            "block.trashcans.liquid_trash_can": "Fluid Trash Can",
+            "block.trashcans.energy_trash_can": "Energy Trash Can",
+            "block.trashcans.ultimate_trash_can": "Ultimate Trash Can",
+            "trashcans.block.item_trash_can": "Item Trash Can",
+            "trashcans.block.liquid_trash_can": "Fluid Trash Can",
+            "trashcans.block.energy_trash_can": "Energy Trash Can",
+            "trashcans.block.ultimate_trash_can": "Ultimate Trash Can",
+            "trashcans.advancement.trash_can.title": "Clean Disposal",
+            "trashcans.advancement.trash_can.description": "Craft your first trash can",
+            "trashcans.advancement.ultimate_trash_can.title": "All-in-One Void",
+            "trashcans.advancement.ultimate_trash_can.description": "Craft an ultimate trash can",
+        },
+    )
+
+
 def write_item_definition_pointers() -> None:
     """Write minimal MC 26.4.1 item model pointer JSONs (no upstream assets copied)."""
     for block in BLOCKS:
@@ -203,15 +319,18 @@ def main() -> None:
     clean_dir(MOD_DIR / "data")
     clean_dir(MOD_DIR / "assets")
     write_blocks()
+    write_creative_tab()
     write_loot_tables()
     write_recipes()
+    write_advancements()
     write_tags()
+    write_lang()
     write_item_definition_pointers()
     wire_jar_layer()
     print(
-        f"[ARR] Generated clean-room data for {len(BLOCKS)} blocks, "
-        f"{len(BLOCKS)} loot tables, 4 recipes, pickaxe + 5 c: item tags, "
-        f"and {len(BLOCKS)} item model pointer JSONs."
+        f"[ARR] Generated clean-room data for {len(BLOCKS)} blocks, 1 creative tab, "
+        f"{len(BLOCKS)} loot tables, 4 recipes, 6 advancements, pickaxe + 5 c: item tags, "
+        f"clean-room en_us.json, and {len(BLOCKS)} item model pointer JSONs."
     )
 
 

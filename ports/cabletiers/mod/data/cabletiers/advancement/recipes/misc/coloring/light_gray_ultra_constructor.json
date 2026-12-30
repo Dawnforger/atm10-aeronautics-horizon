@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/light_gray_ultra_constructor"
+        "recipes": "cabletiers:coloring/light_gray_ultra_constructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:honey_glue"
+    },
+    "title": {
+      "translate": "advancement.simulated.not_gonna_sugarcoat_it"
+    },
+    "description": {
+      "translate": "advancement.simulated.not_gonna_sugarcoat_it.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:applied_kinematics",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

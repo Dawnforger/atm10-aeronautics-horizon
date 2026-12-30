@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:beef"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_filter_animal",
+    "count": 1
+  }
+}

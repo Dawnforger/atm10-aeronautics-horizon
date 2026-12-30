@@ -3,15 +3,13 @@
   "pkg_id": "mcwbridges",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 90,
-  "tests_summary": "11 logic tests + 4 FakeHost SDK tests passed; cargo-horizon-mod build+check passed (150,661 bytes, jar mcwbridges 3.1.2 verified)",
+  "status": "approved",
+  "parity_pct": 95,
+  "tests_summary": "12 logic tests + 6 FakeHost SDK tests passed; cargo-horizon-mod build+check passed (299,969 bytes, 701 entries, jar mcwbridges 3.1.2 verified); texture_audit 100% ok=True arr=0, headless 26/26 passed, visual check PASS 12/12",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwbridges.hmod",
   "gaps": [
-    "cargo-horizon-mod recipe_compat only rewrites 1.21.1 {\"item\": \"...\"} ingredient objects in packaged .hmod recipes, not inside a passive [[jar]] layer; crafting/stonecutting recipe loading needs verification during wave native-build/headless test.",
-    "Bridge_Torch/Bridge_Lantern neighborChanged auto-break when support block below is removed is not yet implemented.",
-    "Wave-level native-build and live headless_spec.json run are pending (not run by worker per orchestrator rules).",
-    "Custom rotate/mirror overrides on structure placement fall back to template defaults."
+    "Custom rotate/mirror overrides on structure placement fall back to template defaults.",
+    "Bridge_Torch/Bridge_Lantern animateTick flame/smoke particles are not yet implemented in Rust."
   ]
 }

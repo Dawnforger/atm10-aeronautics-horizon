@@ -1,6 +1,6 @@
 {
   "mod_id": "apothic_attributes",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-da53e0a56b3b/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":15,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -21,27 +21,662 @@
       "detail": "needle='Apothic Attributes (22 registered)' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
     },
     {
-      "step": "2:command",
+      "step": "2:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%\"],\"ok\":true}"
+      "detail": "needle='crit_chance: 5.0%' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='apothic_attributes:crit_chance' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+      "detail": "needle='crit_damage: 150.0%' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
     },
     {
       "step": "4:command",
       "ok": true,
+      "detail": "{\"chat\":[\"apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='apothic_attributes:crit_chance' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='apothic_attributes:life_steal' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unknown Apothic attribute: minecraft:bogus_attribute\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Unknown Apothic attribute' matched=True seen=['Unknown Apothic attribute: minecraft:bogus_attribute', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Added modifier add_value 0.25' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=30.0%\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='current=30.0%' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added modifier add_value 0 (apothic_attributes:bonus_dodge_chance_1) on apothic_attributes:dodge_chance [slot=any]\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='on apothic_attributes:dodge_chance' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Invalid op (expected add_value, add_multiplied_base, add_multiplied_total)\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Invalid op' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "5:command",
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Applied 1 effect' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"apothic_attributes:healing_received (default=100.0%, min=0, max=1000, syncable=true), current=80.0%\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='healing_received' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed every effect from Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "39:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Absorption] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Absorption]' matched=True seen=['Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "41:command",
       "ok": true,
       "detail": "{\"chat\":[\"Gave 1 [Potion of Flying] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "42:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Flying]' matched=True seen=['apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=30.0%', 'Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%']"
+    },
+    {
+      "step": "43:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Mining Fatigue] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "44:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Mining Fatigue]' matched=True seen=['Added modifier add_value 0 (apothic_attributes:bonus_dodge_chance_1) on apothic_attributes:dodge_chance [slot=any]', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=30.0%', 'Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute', 'apothic_attributes:life_steal (default=0.0%, min=0, max=10, syncable=true), current=0.0%']"
+    },
+    {
+      "step": "45:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Flying] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "46:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Flying]' matched=True seen=['Invalid op (expected add_value, add_multiplied_base, add_multiplied_total)', 'Added modifier add_value 0 (apothic_attributes:bonus_dodge_chance_1) on apothic_attributes:dodge_chance [slot=any]', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=30.0%', 'Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]', 'Unknown Apothic attribute: minecraft:bogus_attribute']"
+    },
+    {
+      "step": "47:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Healing Reduction] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "48:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Healing Reduction]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Invalid op (expected add_value, add_multiplied_base, add_multiplied_total)', 'Added modifier add_value 0 (apothic_attributes:bonus_dodge_chance_1) on apothic_attributes:dodge_chance [slot=any]', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=30.0%', 'Added modifier add_value 0.25 (apothic_attributes:bonus_crit_chance_0) on apothic_attributes:crit_chance [slot=any]']"
+    },
+    {
+      "step": "49:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Haste] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "50:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Haste]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Invalid op (expected add_value, add_multiplied_base, add_multiplied_total)', 'Added modifier add_value 0 (apothic_attributes:bonus_dodge_chance_1) on apothic_attributes:dodge_chance [slot=any]', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=30.0%']"
+    },
+    {
+      "step": "51:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Ancient Knowledge] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "52:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Ancient Knowledge]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Invalid op (expected add_value, add_multiplied_base, add_multiplied_total)', 'Added modifier add_value 0 (apothic_attributes:bonus_dodge_chance_1) on apothic_attributes:dodge_chance [slot=any]']"
+    },
+    {
+      "step": "53:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Levitation] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "54:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Levitation]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Invalid op (expected add_value, add_multiplied_base, add_multiplied_total)']"
+    },
+    {
+      "step": "55:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Absorption] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "56:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Absorption]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "57:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Mining Fatigue] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "58:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Mining Fatigue]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "59:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Flying] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "60:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Flying]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "61:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Healing Reduction] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "62:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Healing Reduction]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "63:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Haste] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "64:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Haste]' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "65:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Ancient Knowledge] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "66:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Ancient Knowledge]' matched=True seen=['apothic_attributes:healing_received (default=100.0%, min=0, max=1000, syncable=true), current=80.0%', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "67:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Resistance] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "68:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Resistance]' matched=True seen=['Removed every effect from Player93151', 'apothic_attributes:healing_received (default=100.0%, min=0, max=1000, syncable=true), current=80.0%', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "69:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Sundering] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "70:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Sundering]' matched=True seen=['Gave 1 [Potion of Absorption] to Player93151', 'Removed every effect from Player93151', 'apothic_attributes:healing_received (default=100.0%, min=0, max=1000, syncable=true), current=80.0%', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "71:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Healing Boost] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "72:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Healing Boost]' matched=True seen=['Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Removed every effect from Player93151', 'apothic_attributes:healing_received (default=100.0%, min=0, max=1000, syncable=true), current=80.0%', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "73:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Wither] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "74:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Wither]' matched=True seen=['Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Removed every effect from Player93151', 'apothic_attributes:healing_received (default=100.0%, min=0, max=1000, syncable=true), current=80.0%']"
+    },
+    {
+      "step": "75:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Resistance] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "76:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Resistance]' matched=True seen=['Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Removed every effect from Player93151']"
+    },
+    {
+      "step": "77:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Absorption] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "78:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Absorption]' matched=True seen=['Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151']"
+    },
+    {
+      "step": "79:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Mining Fatigue] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "80:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Mining Fatigue]' matched=True seen=['Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Flying] to Player93151']"
+    },
+    {
+      "step": "81:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Healing Reduction] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "82:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Healing Reduction]' matched=True seen=['Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151']"
+    },
+    {
+      "step": "83:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Haste] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "84:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Haste]' matched=True seen=['Gave 1 [Potion of Levitation] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151']"
+    },
+    {
+      "step": "85:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Ancient Knowledge] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "86:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Ancient Knowledge]' matched=True seen=['Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Levitation] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151']"
+    },
+    {
+      "step": "87:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Resistance] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "88:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Resistance]' matched=True seen=['Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Levitation] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151']"
+    },
+    {
+      "step": "89:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Sundering] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "90:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Sundering]' matched=True seen=['Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Levitation] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151']"
+    },
+    {
+      "step": "91:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Healing Boost] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "92:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Healing Boost]' matched=True seen=['Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Levitation] to Player93151']"
+    },
+    {
+      "step": "93:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Wither] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "94:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Wither]' matched=True seen=['Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151']"
+    },
+    {
+      "step": "95:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Sundering] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "96:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Sundering]' matched=True seen=['Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151']"
+    },
+    {
+      "step": "97:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Healing Boost] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "98:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Healing Boost]' matched=True seen=['Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Flying] to Player93151']"
+    },
+    {
+      "step": "99:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Wither] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "100:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Potion of Wither]' matched=True seen=['Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151']"
+    },
+    {
+      "step": "101:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Splash Potion of Sundering] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "102:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Splash Potion of Sundering]' matched=True seen=['Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151']"
+    },
+    {
+      "step": "103:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Lingering Potion of Sundering] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "104:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Lingering Potion of Sundering]' matched=True seen=['Gave 1 [Potion of Wither] to Player93151', 'Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151']"
+    },
+    {
+      "step": "105:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Splash Potion of Ancient Knowledge] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "106:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Splash Potion of Ancient Knowledge]' matched=True seen=['Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Wither] to Player93151', 'Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151']"
+    },
+    {
+      "step": "107:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Lingering Potion of Ancient Knowledge] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "108:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Lingering Potion of Ancient Knowledge]' matched=True seen=['Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Wither] to Player93151', 'Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151']"
+    },
+    {
+      "step": "109:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Splash Potion of Flying] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "110:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Splash Potion of Flying]' matched=True seen=['Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Wither] to Player93151', 'Gave 1 [Potion of Healing Boost] to Player93151']"
+    },
+    {
+      "step": "111:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Lingering Potion of Flying] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "112:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Lingering Potion of Flying]' matched=True seen=['Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Wither] to Player93151']"
+    },
+    {
+      "step": "113:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Splash Potion of Healing Reduction] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "114:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Splash Potion of Healing Reduction]' matched=True seen=['Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151']"
+    },
+    {
+      "step": "115:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Lingering Potion of Healing Reduction] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "116:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1 [Lingering Potion of Healing Reduction]' matched=True seen=['Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151', 'Gave 1 [Potion of Mining Fatigue] to Player93151', 'Gave 1 [Potion of Absorption] to Player93151']"
+    },
+    {
+      "step": "117:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set own game mode to Survival Mode\"],\"ok\":true}"
+    },
+    {
+      "step": "118:wait",
+      "ok": true,
+      "detail": "slept 1.2s"
+    },
+    {
+      "step": "119:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1.0 damage to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "120:assert_message",
+      "ok": true,
+      "detail": "needle='damage to' matched=True seen=['Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151', 'Gave 1 [Potion of Healing Reduction] to Player93151']"
+    },
+    {
+      "step": "121:wait",
+      "ok": true,
+      "detail": "slept 1.2s"
+    },
+    {
+      "step": "122:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1.0 damage to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "123:assert_message",
+      "ok": true,
+      "detail": "needle='damage to' matched=True seen=['Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151', 'Gave 1 [Potion of Haste] to Player93151']"
+    },
+    {
+      "step": "124:wait",
+      "ok": true,
+      "detail": "slept 1.2s"
+    },
+    {
+      "step": "125:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1.0 damage to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "126:assert_message",
+      "ok": true,
+      "detail": "needle='damage to' matched=True seen=['Gave 1 [Potion of Wither] to Player93151', 'Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151', 'Gave 1 [Potion of Ancient Knowledge] to Player93151']"
+    },
+    {
+      "step": "127:wait",
+      "ok": true,
+      "detail": "slept 1.2s"
+    },
+    {
+      "step": "128:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1.0 damage to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "129:assert_message",
+      "ok": true,
+      "detail": "needle='damage to' matched=True seen=['Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Wither] to Player93151', 'Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Resistance] to Player93151']"
+    },
+    {
+      "step": "130:wait",
+      "ok": true,
+      "detail": "slept 1.2s"
+    },
+    {
+      "step": "131:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1.0 damage to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "132:assert_message",
+      "ok": true,
+      "detail": "needle='damage to' matched=True seen=['Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151', 'Gave 1 [Potion of Wither] to Player93151', 'Gave 1 [Potion of Healing Boost] to Player93151', 'Gave 1 [Potion of Sundering] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 6.96
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/fed06432ce8044f9\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4732 images in 4534 places (198 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.24s\nload pack tables: 2.33s\nload items: 2.47s\nHorizon: resources loaded in 2.5s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-apothic_attributes-105975-2872.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=cd8125 features=0f72f6 packs=6e0f62 resources=9b34fc defaults=a554cd recipes=647370\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 704.90471ms\nHorizon: live features ready in 764.24425ms\nHorizon: network recipes key: mods=cf501d features=4d3ea7 packs=5d7f4f resources=624cb2 defaults=b872a3 recipes=9ea684\nHorizon: the network recipes are built (107 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: release ask 2, answered by 0 of 8 watchers now and 8 within a poll; commit 691 MB (peak 691 MB), resident 614 MB, arenas reserved 1026 MB of 1 arenas, committed 691 MB, purged 5369 MB since start\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 17.58
 }

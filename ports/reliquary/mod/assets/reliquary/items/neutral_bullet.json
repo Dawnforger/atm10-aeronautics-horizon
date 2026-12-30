@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reliquary:item/neutral_bullet"
+    "model": "reliquary:item/bullets/neutral_bullet"
   }
 }

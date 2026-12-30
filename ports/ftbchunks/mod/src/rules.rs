@@ -342,7 +342,7 @@ impl Default for WorldConfig {
             no_wilderness_dimensions: Vec::new(),
             force_disable_minimap: false,
             long_range_tracker_interval: 20,
-            protect_unknown_explosions: false,
+            protect_unknown_explosions: true,
             piston_protection: true,
             flowing_fluid_protection: false,
             fire_spread_protection: false,
@@ -353,8 +353,8 @@ impl Default for WorldConfig {
             hard_team_force_limit: 0,
             party_limit_mode: PartyLimitMode::Largest,
             force_load_mode: ForceLoadMode::Default,
-            max_idle_days_before_unclaim: 3650.0,
-            max_idle_days_before_unforce: 3650.0,
+            max_idle_days_before_unclaim: 0.0,
+            max_idle_days_before_unforce: 0.0,
             claim_dimension_blacklist: Vec::new(),
             claim_dimension_whitelist: Vec::new(),
             waypoint_sharing_server: true,
@@ -625,6 +625,19 @@ impl ChunkManager {
     /// Lookup a player's team id if one exists.
     pub fn team_id_for_player(&self, uuid: u128) -> Option<&str> {
         self.player_team.get(&uuid).map(String::as_str)
+    }
+
+    /// Refresh a player's team's `last_login_secs` (called on login and logout).
+    pub fn touch_team_login(&mut self, uuid: u128, now_secs: u64) {
+        if let Some(tid) = self.player_team.get(&uuid)
+            && let Some(team) = self.teams.get_mut(tid)
+        {
+            let next = team.last_login_secs.max(now_secs);
+            if next != team.last_login_secs {
+                team.last_login_secs = next;
+                self.dirty = true;
+            }
+        }
     }
 
     /// Check whether `player` is treated as an ally of `team`.
@@ -1134,9 +1147,37 @@ impl ChunkManager {
         }
     }
 
+    /// List `(team_id, pos)` for all force-loaded chunks in `dimension`.
+    pub fn force_loaded_in_dimension(&self, dimension: &str) -> Vec<(String, DimChunkPos)> {
+        self.claims
+            .values()
+            .filter(|c| c.is_force_loaded() && c.pos.dimension == dimension)
+            .map(|c| (c.team_id.clone(), c.pos.clone()))
+            .collect()
+    }
+
+    /// List `(team_id, pos)` for all force-loaded chunks across all dimensions.
+    pub fn all_force_loaded(&self) -> Vec<(String, DimChunkPos)> {
+        self.claims
+            .values()
+            .filter(|c| c.is_force_loaded())
+            .map(|c| (c.team_id.clone(), c.pos.clone()))
+            .collect()
+    }
+
     /// Expire idle claims and force-loads based on `now_secs`.
     /// Returns `(unclaimed_positions, unforced_positions)`.
     pub fn expire_idle_claims(&mut self, now_secs: u64) -> (Vec<DimChunkPos>, Vec<DimChunkPos>) {
+        let (unclaimed, unforced) = self.expire_idle_claims_with_owners(now_secs);
+        (unclaimed, unforced.into_iter().map(|(_, p)| p).collect())
+    }
+
+    /// Expire idle claims and force-loads based on `now_secs`, keeping owner team IDs
+    /// for each unforced chunk so host ticket controllers can release them accurately.
+    pub fn expire_idle_claims_with_owners(
+        &mut self,
+        now_secs: u64,
+    ) -> (Vec<DimChunkPos>, Vec<(String, DimChunkPos)>) {
         let mut unclaim_teams = Vec::new();
         let mut unforce_teams = Vec::new();
         for (tid, team) in &self.teams {
@@ -1166,7 +1207,7 @@ impl ChunkManager {
             for k in keys {
                 if let Some(c) = self.claims.remove(&k) {
                     if c.is_force_loaded() {
-                        unforced.push(c.pos.clone());
+                        unforced.push((c.team_id, c.pos.clone()));
                     }
                     unclaimed.push(c.pos);
                 }
@@ -1177,7 +1218,7 @@ impl ChunkManager {
                 if c.team_id == tid && c.is_force_loaded() {
                     c.force_loaded_ticks = None;
                     c.force_load_expires_ticks = None;
-                    unforced.push(c.pos.clone());
+                    unforced.push((c.team_id.clone(), c.pos.clone()));
                 }
             }
         }
@@ -1291,6 +1332,9 @@ impl ChunkManager {
     }
 
     /// Check whether a piston may extend/retract touching `push` and `destroy` blocks.
+    ///
+    /// Matches upstream `PistonHelper`: cross-claim pushes/destroys are allowed when the
+    /// target claim has public `block_edit_mode`.
     pub fn can_piston_move(
         &self,
         dimension: &str,
@@ -1312,6 +1356,10 @@ impl ChunkManager {
                 .map(|c| c.team_id.as_str());
             if let Some(owner) = dst_owner
                 && src_owner != Some(owner)
+                && !self
+                    .teams
+                    .get(owner)
+                    .is_some_and(|t| t.properties.block_edit_mode == PrivacyMode::Public)
             {
                 return false;
             }
@@ -1375,6 +1423,9 @@ impl ChunkManager {
     }
 
     /// Check whether a mob of type `entity_kind` may grief at `pos`.
+    ///
+    /// Matches upstream FTB Chunks 2101.1.22 (`entity_mob_griefing_blacklist`, default
+    /// `minecraft:enderman`). Creeper explosions are handled separately via `allow_explosions`.
     pub fn can_mob_grief(&self, dimension: &str, pos: [i32; 3], entity_kind: &str) -> bool {
         if self.config.disable_protection {
             return true;
@@ -1389,29 +1440,61 @@ impl ChunkManager {
         if team.properties.allow_mob_griefing {
             return true;
         }
-        // Only deny if blacklisted (or deny all mob griefing when allow_mob_griefing is false).
-        let _ = entity_kind;
-        false
+        !self.config.entity_mob_griefing_blacklist.contains(entity_kind)
+    }
+
+    /// Returns whether the chunk at `(dimension, pos)` is PvP-protected under `mode`.
+    ///
+    /// Matches upstream `FTBChunks.isPvPProtectedChunk`: `Never` protects all claimed chunks
+    /// (wilderness remains unprotected), and `PerTeam` checks `team.properties.allow_pvp`.
+    pub fn is_pvp_protected_chunk(&self, dimension: &str, pos: [i32; 3]) -> bool {
+        if self.config.disable_protection {
+            return false;
+        }
+        match self.config.pvp_mode {
+            PvPMode::Always => false,
+            PvPMode::Never | PvPMode::PerTeam => {
+                let dpos = DimChunkPos::from_block_pos(dimension, pos);
+                let Some(claim) = self.claims.get(&dpos) else {
+                    return false;
+                };
+                if self.config.pvp_mode == PvPMode::Never {
+                    return true;
+                }
+                self.teams
+                    .get(&claim.team_id)
+                    .is_some_and(|t| !t.properties.allow_pvp)
+            }
+        }
+    }
+
+    /// Check whether PvP damage from `attacker` at `(attacker_dim, attacker_pos)` to
+    /// `victim` at `(victim_dim, victim_pos)` is allowed.
+    ///
+    /// Matches upstream `FTBChunks.onLivingHurt`: cancels if either player stands in a
+    /// PvP-protected chunk.
+    pub fn can_pvp_between(
+        &self,
+        attacker_dim: &str,
+        attacker_pos: [i32; 3],
+        victim_dim: &str,
+        victim_pos: [i32; 3],
+        attacker: u128,
+        victim: u128,
+    ) -> bool {
+        if attacker == victim || self.config.disable_protection {
+            return true;
+        }
+        if self.config.pvp_mode == PvPMode::Always {
+            return true;
+        }
+        !self.is_pvp_protected_chunk(attacker_dim, attacker_pos)
+            && !self.is_pvp_protected_chunk(victim_dim, victim_pos)
     }
 
     /// Check whether PvP damage from `attacker` to `victim` at `pos` is allowed.
     pub fn can_pvp(&self, dimension: &str, pos: [i32; 3], attacker: u128, victim: u128) -> bool {
-        if attacker == victim || self.config.disable_protection {
-            return true;
-        }
-        match self.config.pvp_mode {
-            PvPMode::Always => true,
-            PvPMode::Never => false,
-            PvPMode::PerTeam => {
-                let dpos = DimChunkPos::from_block_pos(dimension, pos);
-                let Some(claim) = self.claims.get(&dpos) else {
-                    return true;
-                };
-                self.teams
-                    .get(&claim.team_id)
-                    .is_none_or(|t| t.properties.allow_pvp)
-            }
-        }
+        self.can_pvp_between(dimension, pos, dimension, pos, attacker, victim)
     }
 
     /// Check whether a player crossed into a different claim zone and return the transition.
@@ -1470,6 +1553,9 @@ impl ChunkManager {
             "allow_pvp" => team.properties.allow_pvp = parse_bool(value)?,
             "allow_all_fake_players" => {
                 team.properties.allow_all_fake_players = parse_bool(value)?
+            }
+            "allow_fake_players_by_id" => {
+                team.properties.allow_fake_players_by_id = parse_bool(value)?
             }
             "block_edit_mode" => team.properties.block_edit_mode = parse_privacy(value)?,
             "block_interact_mode" => team.properties.block_interact_mode = parse_privacy(value)?,

@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/zinc"
-    }
+    "a": "#c:ingots/zinc"
   },
   "result": {
     "id": "alltheores:zinc_block",

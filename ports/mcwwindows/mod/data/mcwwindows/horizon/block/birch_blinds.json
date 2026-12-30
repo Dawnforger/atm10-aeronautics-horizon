@@ -38,7 +38,7 @@
   },
   "default_state": {
     "facing": "north",
-    "part": "top",
+    "part": "bottom",
     "blindsstate": "open"
   },
   "shapes": {

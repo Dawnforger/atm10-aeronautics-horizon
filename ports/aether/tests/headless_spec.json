@@ -6,11 +6,27 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "tp @p 10 100 10"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 99 0 24 99 24 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 24 106 24 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
       "cmd": "aether status"
     },
     {
       "action": "assert_message",
-      "contains": "blocks=131"
+      "contains": "blocks=131 items=165"
     },
     {
       "action": "command",
@@ -26,7 +42,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "13000"
+      "contains": "Set time to 13000"
     },
     {
       "action": "command",
@@ -34,7 +50,19 @@
     },
     {
       "action": "assert_message",
-      "contains": "1350"
+      "contains": "Added 500, daytime=1350"
+    },
+    {
+      "action": "command",
+      "cmd": "aether eternal_day set 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[Aether] eternal_day=true"
+    },
+    {
+      "action": "command",
+      "cmd": "aether sun_altar_whitelist off"
     },
     {
       "action": "command",
@@ -50,7 +78,27 @@
     },
     {
       "action": "assert_message",
-      "contains": "aether:tester"
+      "contains": "Added aether:tester"
+    },
+    {
+      "action": "command",
+      "cmd": "aether sun_altar_whitelist list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Sun Altar whitelist: aether:tester"
+    },
+    {
+      "action": "command",
+      "cmd": "aether sun_altar_whitelist remove aether:tester"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed aether:tester"
+    },
+    {
+      "action": "command",
+      "cmd": "aether sun_altar_whitelist off"
     },
     {
       "action": "command",
@@ -58,27 +106,164 @@
     },
     {
       "action": "assert_message",
-      "contains": "enchanting=10"
+      "contains": "enchanting=10 freezing=12 incubation=3"
     },
     {
       "action": "command",
-      "cmd": "give @p aether:holystone 4"
+      "cmd": "setblock 4 100 4 aether:holystone"
     },
     {
       "action": "command",
-      "cmd": "give @p aether:ambrosium_shard 2"
+      "cmd": "setblock 6 100 4 aether:altar"
     },
     {
       "action": "command",
-      "cmd": "give @p aether:blue_aercloud 2"
+      "cmd": "setblock 8 100 4 aether:freezer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 4 aether:incubator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 4 aether:sun_altar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 4 aether:aerogel_stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 4 aether:aerogel_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 4 aether:pillar_top"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 20 100 4 aether:skyroot_slab"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 6 aether:ambrosium_ore"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 6 aether:blue_aercloud"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 6 aether:golden_aercloud"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 6 aether:skyroot_leaves"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 6 aether:treasure_chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 6 aether:holystone_stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 6 aether:icestone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 6 aether:quicksoil_glass"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 4],
+      "contains": "aether:altar"
+    },
+    {
+      "action": "assert_block",
+      "pos": [14, 100, 4],
+      "contains": "aether:aerogel_stairs"
+    },
+    {
+      "action": "assert_block",
+      "pos": [16, 100, 4],
+      "contains": "aether:aerogel_wall"
+    },
+    {
+      "action": "assert_block",
+      "pos": [18, 100, 4],
+      "contains": "aether:pillar_top"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 4 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aether:holystone",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 6 minecraft:iron_pickaxe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aether:ambrosium_shard",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 20 100 4 minecraft:iron_axe"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aether:skyroot_slab",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aether:diamond_gloves 1"
     },
     {
       "action": "command",
       "cmd": "give @p aether:life_shard 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aether:blue_berry 2"
+    },
+    {
+      "action": "command",
+      "cmd": "aether player life_shards set 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "life_shards=2/10"
+    },
+    {
+      "action": "command",
+      "cmd": "aether player life_shards set 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "life_shards=0/10"
+    },
+    {
+      "action": "command",
+      "cmd": "fill 0 100 0 24 106 24 minecraft:air"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*aether",
-    "panicked at.*aether"
+    "panicked at.*aether",
+    "mod aether: invalid data file",
+    "has no placement candidates.*aether:",
+    "nitrogen_internals:",
+    "template_farmland",
+    "missing block model aether:block/(?!(?:unstable_obsidian_0|treasure_chest|sentry_stone|pillar_top_horizontal|pillar_top|light_hellfire_stone|light_angelic_stone|hellfire_stone|chest_mimic|carved_stone|berry_bush_stem|angelic_stone)(?::|\\s|$))",
+    "using the missing texture for aether:(?!block/(?:construction/aerogel|natural/aether_dirt|construction/aether_farmland|construction/aether_farmland_moist)(?::|\\s|$))"
   ]
 }

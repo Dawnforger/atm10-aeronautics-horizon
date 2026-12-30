@@ -3,14 +3,13 @@
   "pkg_id": "mcwholidays",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 92,
-  "tests_summary": "12 logic tests passed, 8 FakeHost SDK tests passed, cargo-horizon-mod build + check passed (portable nightly compat, verified client-only [[jar]] layer)",
+  "status": "approved",
+  "parity_pct": 95,
+  "tests_summary": "15 logic tests passed, 11 FakeHost SDK tests passed, 43/43 live headless steps passed (log_errors=[]), visual check 12/12 clean (texture_warnings=[]), tex=100% ok=True mtex=0 arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwholidays.hmod",
   "gaps": [
     "Custom per-block Java VoxelShape selection/collision boxes from individual block classes are not transcribed; non-colliding blocks declare empty collision_shapes and decorative blocks set occludes: false.",
-    "Live headless run against Horizon 0342a42 awaits orchestrator wave-level `horizon-launcher native-build` (tests/headless_spec.json is populated with info/lookup/give/setblock/toggle checks).",
-    "Upstream `FuelItemBlock` (burn time 120 ticks) is an unused class in ItemInit and is documented as a constant in rules.rs without wiring any item."
+    "Upstream FuelItemBlock (burn time 120 ticks) is unused in ItemInit and documented only as a constant in rules.rs."
   ]
 }

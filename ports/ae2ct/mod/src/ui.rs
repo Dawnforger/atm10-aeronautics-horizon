@@ -6,7 +6,7 @@
 
 use crate::game::{lock, save_screenshot_png};
 use crate::rules::{
-    self, Config, CraftingPlan, CraftingTreeBuilder, NavDir, NodeManager, Viewport,
+    self, Config, CraftingPlan, CraftingTreeBuilder, NavDir, NodeManager, StackKind, Viewport,
     get_draw_amount, layout, node_tooltip_lines, render_tree_png,
 };
 use mod_api::*;
@@ -158,6 +158,21 @@ impl TreeUi {
         lock(&self.inner).last_status = Some(msg);
     }
 
+    #[cfg(test)]
+    pub(crate) fn last_status(&self) -> Option<String> {
+        lock(&self.inner).last_status.clone()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn page(&self) -> Page {
+        lock(&self.inner).page
+    }
+
+    #[cfg(test)]
+    pub(crate) fn selected_node(&self) -> Option<usize> {
+        lock(&self.inner).viewport.selected_node
+    }
+
     /// Export the currently displayed tree to a PNG diagram in `screenshots/`.
     pub fn export_png(&self, cfg: Config) -> Result<String, String> {
         let st = lock(&self.inner);
@@ -188,7 +203,7 @@ impl TreeUi {
         draw.fill([0.0, 0.0, size[0], size[1]], palette::BACKDROP);
 
         match st.page {
-            Page::Tree => draw_tree_screen(draw, &st, screen.mouse, cfg),
+            Page::Tree => draw_tree_screen(host, draw, &st, screen.mouse, cfg),
             Page::Settings => draw_settings_screen(draw, screen.mouse, cfg),
         }
     }
@@ -201,16 +216,34 @@ impl TreeUi {
         button: i32,
         cfg_slot: &Mutex<Config>,
     ) -> Flow {
-        if host.mod_screen() != Some(rules::MOD_ID) {
+        let on_screen = host.mod_screen() == Some(rules::MOD_ID);
+        self.press_inner(
+            on_screen,
+            [screen.rect[2], screen.rect[3]],
+            screen.mouse,
+            button,
+            cfg_slot,
+            |key, val| host.set_setting(rules::MOD_ID, key, bool_str(val)),
+        )
+    }
+
+    pub(crate) fn press_inner(
+        &self,
+        on_screen: bool,
+        size: [f32; 2],
+        mouse: [f32; 2],
+        button: i32,
+        cfg_slot: &Mutex<Config>,
+        on_setting: impl FnOnce(&str, bool),
+    ) -> Flow {
+        if !on_screen {
             return Flow::Continue;
         }
         let mut st = lock(&self.inner);
-        let size = screen.rect;
-        let mouse = screen.mouse;
 
         match st.page {
             Page::Tree => {
-                let (ox, oy) = centered_origin([size[2], size[3]], layout::SCREEN_W, layout::SCREEN_H);
+                let (ox, oy) = centered_origin(size, layout::SCREEN_W, layout::SCREEN_H);
                 let lx = mouse[0] - ox;
                 let ly = mouse[1] - oy;
 
@@ -232,6 +265,7 @@ impl TreeUi {
                                     c.use_compact_tree = !c.use_compact_tree;
                                     *c
                                 };
+                                on_setting(Config::KEY_USE_COMPACT_TREE, cfg.use_compact_tree);
                                 if let Some(ref mut mgr) = st.manager {
                                     mgr.relayout(cfg.use_compact_tree);
                                 }
@@ -250,10 +284,34 @@ impl TreeUi {
                     return Flow::Cancel;
                 }
 
+                // Left/right click selects a node and notes EMI/JEI recipe lookup status.
+                if (button == 0 || button == 1)
+                    && let Some(pt) = st.viewport.hit_test_grid(f64::from(lx), f64::from(ly))
+                    && let Some(node_info) = st.manager.as_ref().and_then(|mgr| {
+                        let id = mgr.node_id_at(pt)?;
+                        let node = mgr.nodes.get(id)?;
+                        let idx = node
+                            .parent
+                            .and_then(|p| mgr.nodes.get(p))
+                            .and_then(|p| p.sub_nodes.iter().position(|&c| c == id))
+                            .unwrap_or(0);
+                        Some((id, idx, node.stack.what.id.clone()))
+                    })
+                {
+                    let (id, idx, item_id) = node_info;
+                    st.viewport.selected_node = Some(id);
+                    st.viewport.selected_node_idx = idx;
+                    let action = if button == 0 { "recipes" } else { "uses" };
+                    st.last_status = Some(format!(
+                        "Selected {item_id} (EMI/JEI {action} unavailable in Horizon)"
+                    ));
+                    return Flow::Cancel;
+                }
+
                 Flow::Cancel
             }
             Page::Settings => {
-                let (ox, oy) = centered_origin([size[2], size[3]], layout::SETTING_W, layout::SETTING_H);
+                let (ox, oy) = centered_origin(size, layout::SETTING_W, layout::SETTING_H);
                 let lx = mouse[0] - ox;
                 let ly = mouse[1] - oy;
 
@@ -268,18 +326,29 @@ impl TreeUi {
                 ];
                 for (y, id) in toggles {
                     if inside(lx, ly, [10.0, y, 180.0, 18.0]) {
-                        let cfg = {
+                        let (key, val, cfg) = {
                             let mut c = lock(cfg_slot);
-                            match id {
-                                ButtonId::ToggleCompact => c.use_compact_tree = !c.use_compact_tree,
-                                ButtonId::ToggleShotCount => c.screenshot_show_count = !c.screenshot_show_count,
+                            let (k, v) = match id {
+                                ButtonId::ToggleCompact => {
+                                    c.use_compact_tree = !c.use_compact_tree;
+                                    (Config::KEY_USE_COMPACT_TREE, c.use_compact_tree)
+                                }
+                                ButtonId::ToggleShotCount => {
+                                    c.screenshot_show_count = !c.screenshot_show_count;
+                                    (Config::KEY_SCREENSHOT_SHOW_COUNT, c.screenshot_show_count)
+                                }
                                 ButtonId::ToggleMissingDefault => {
                                     c.show_missing_only_by_default = !c.show_missing_only_by_default;
+                                    (
+                                        Config::KEY_SHOW_MISSING_ONLY_BY_DEFAULT,
+                                        c.show_missing_only_by_default,
+                                    )
                                 }
-                                _ => {}
-                            }
-                            *c
+                                _ => unreachable!(),
+                            };
+                            (k, v, *c)
                         };
+                        on_setting(key, val);
                         if id == ButtonId::ToggleCompact
                             && let Some(ref mut mgr) = st.manager
                         {
@@ -333,7 +402,11 @@ impl TreeUi {
 
     /// Handle arrow-key navigation and Escape back/close.
     pub fn key(&self, host: &dyn ClientHost, key: &str) -> Flow {
-        if host.mod_screen() != Some(rules::MOD_ID) {
+        self.key_inner(host.mod_screen() == Some(rules::MOD_ID), key)
+    }
+
+    pub(crate) fn key_inner(&self, on_screen: bool, key: &str) -> Flow {
+        if !on_screen {
             return Flow::Continue;
         }
         let mut st = lock(&self.inner);
@@ -372,6 +445,10 @@ impl UiState {
     }
 }
 
+fn bool_str(v: bool) -> &'static str {
+    if v { "true" } else { "false" }
+}
+
 fn centered_origin(size: [f32; 2], w: f32, h: f32) -> (f32, f32) {
     (((size[0] - w) * 0.5).floor(), ((size[1] - h) * 0.5).floor())
 }
@@ -385,7 +462,13 @@ fn draw_panel(draw: &mut dyn DrawContext, rect: [f32; 4], bg: u32, border: u32) 
     draw.fill([rect[0] + 1.0, rect[1] + 1.0, rect[2] - 2.0, rect[3] - 2.0], bg);
 }
 
-fn draw_tree_screen(draw: &mut dyn DrawContext, st: &UiState, mouse: [f32; 2], cfg: Config) {
+fn draw_tree_screen(
+    host: &dyn ClientHost,
+    draw: &mut dyn DrawContext,
+    st: &UiState,
+    mouse: [f32; 2],
+    cfg: Config,
+) {
     let (ox, oy) = centered_origin(draw.size(), layout::SCREEN_W, layout::SCREEN_H);
     draw_panel(draw, [ox, oy, layout::SCREEN_W, layout::SCREEN_H], palette::PANEL_BG, palette::PANEL_BORDER);
     draw.text("Crafting Tree", [ox + 8.0, oy + 7.0], palette::TITLE_TEXT, true);
@@ -436,7 +519,7 @@ fn draw_tree_screen(draw: &mut dyn DrawContext, st: &UiState, mouse: [f32; 2], c
     if let Some(ref mgr) = st.manager
         && let Some(root) = mgr.root
     {
-        draw_node_recursive(draw, mgr, root, ox, oy, &st.viewport);
+        draw_node_recursive(host, draw, mgr, root, ox, oy, &st.viewport);
     } else {
         draw.text("No matching nodes", [cx + 12.0, cy + 12.0], palette::CANVAS_BORDER, false);
     }
@@ -475,6 +558,7 @@ fn draw_tree_screen(draw: &mut dyn DrawContext, st: &UiState, mouse: [f32; 2], c
 }
 
 fn draw_node_recursive(
+    host: &dyn ClientHost,
     draw: &mut dyn DrawContext,
     mgr: &NodeManager,
     node_id: usize,
@@ -511,8 +595,21 @@ fn draw_node_recursive(
     };
     draw_panel(draw, [x - 3.0 * s, y - 3.0 * s, slot_size, slot_size], fill, border);
 
-    let badge = node.stack.what.badge();
-    draw.text_scaled(&badge, [x + 2.0 * s, y + 3.0 * s], palette::NODE_BADGE, false, (0.65 * s).max(0.25));
+    // Render live Horizon item icon or fluid swatch when known; fall back to clean-room badge.
+    let drew_icon = match node.stack.what.kind {
+        StackKind::Fluid => {
+            draw.fluid(&node.stack.what.id, [x, y], 16.0 * s);
+            true
+        }
+        StackKind::Item => Identifier::parse(&node.stack.what.id)
+            .ok()
+            .and_then(|ident| host.item_key(&ident))
+            .is_some_and(|key| draw.item(key, [x, y], 16.0 * s)),
+    };
+    if !drew_icon {
+        let badge = node.stack.what.badge();
+        draw.text_scaled(&badge, [x + 2.0 * s, y + 3.0 * s], palette::NODE_BADGE, false, (0.65 * s).max(0.25));
+    }
 
     let amt = get_draw_amount(&node.stack.what, node.amount);
     let amt_scale = (0.45 * s).max(0.2);
@@ -529,6 +626,7 @@ fn draw_node_recursive(
         return;
     }
 
+    let mut min_child_x = node.point.x;
     let mut max_child_x = node.point.x;
     for &child_id in &node.sub_nodes {
         let child = &mgr.nodes[child_id];
@@ -538,15 +636,19 @@ fn draw_node_recursive(
         let top = bus_y.min(cy + sl);
         let bot = bus_y.max(cy + sl);
         draw.fill([cx + sl, top, 1.0, (bot - top).max(1.0)], palette::LINE);
+        if child.point.x < min_child_x {
+            min_child_x = child.point.x;
+        }
         if child.point.x > max_child_x {
             max_child_x = child.point.x;
         }
-        draw_node_recursive(draw, mgr, child_id, ox, oy, vp);
+        draw_node_recursive(host, draw, mgr, child_id, ox, oy, vp);
     }
 
+    let start_x = ox + ((min_child_x * vp.spacing_x + vp.output_x) as f32 * s);
     let end_x = ox + ((max_child_x * vp.spacing_x + vp.output_x) as f32 * s);
-    let h_left = x.min(end_x) + sl;
-    let h_right = x.max(end_x) + sl;
+    let h_left = start_x + sl;
+    let h_right = end_x + sl;
     draw.fill([h_left, y + sl + half_gap, (h_right - h_left).max(1.0), 1.0], palette::LINE);
 }
 

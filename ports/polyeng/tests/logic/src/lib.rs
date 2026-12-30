@@ -40,6 +40,13 @@ mod tests {
         assert!(!is_valid_resource_id("a:b:c"));
         assert!(!is_valid_resource_id(":empty"));
         assert!(!is_valid_resource_id("empty:"));
+        // Total length (including namespace and colon) must respect MAX_RECIPE_ID_LEN.
+        let long_ns = "a".repeat(120);
+        let long_path = "b".repeat(100);
+        assert!(!is_valid_resource_id(&format!("{long_ns}:{long_path}")));
+        let exact_path = "b".repeat(MAX_RECIPE_ID_LEN - 2);
+        assert!(is_valid_resource_id(&format!("a:{exact_path}")));
+        assert!(!is_valid_resource_id(&format!("a:{exact_path}x")));
     }
 
     #[test]
@@ -142,6 +149,31 @@ mod tests {
             false,
         );
         assert!(closed.popup_buttons.is_empty());
+
+        // WCTMenu with ae2wtlib loaded shifts selector Y to output_slot_rel[1] - (-19) = 54.
+        let wct = compute_widget_layout(
+            TerminalKind::WirelessCraftingTerminal,
+            [100.0, 50.0],
+            [124, 35],
+            true,
+            12,
+            true,
+        );
+        assert_eq!(wct.selector.y, 50.0 + 35.0 + 19.0);
+        // UI popup row caps at 9 buttons (remaining indices stay accessible via /polyeng pick).
+        assert_eq!(wct.popup_buttons.len(), 9);
+        // Single or zero recipes produce no popup row even when popup_open is true.
+        let single = compute_widget_layout(
+            TerminalKind::CraftingTerminal,
+            [100.0, 50.0],
+            [124, 35],
+            false,
+            1,
+            true,
+        );
+        assert!(single.popup_buttons.is_empty());
+        // Popup row sits strictly above the selector button.
+        assert!(wct.popup_buttons[0].1.y + wct.popup_buttons[0].1.h <= wct.selector.y);
     }
 
     #[test]
@@ -160,7 +192,64 @@ mod tests {
         assert!(SelectMessage::decode(&[]).is_none());
         assert!(SelectMessage::decode(&[99]).is_none());
         assert!(SelectMessage::decode(&[1, 5, 0, b'a', b':', b'b']).is_none());
+        assert!(SelectMessage::decode(&[1, 3, 0, b'a', b':', b'b', b'x']).is_none());
+        assert!(SelectMessage::decode(&[1, 3, 0, 0xFF, b':', b'b']).is_none());
+        assert!(SelectMessage::decode(&[1, 0, 0]).is_none());
+        assert!(SelectMessage::decode(&[2, 0]).is_none());
         assert!(SelectMessage::decode(&[3, 99]).is_none());
+        assert!(SelectMessage::decode(&vec![0u8; MAX_PAYLOAD_BYTES + 1]).is_none());
+    }
+
+    #[test]
+    fn encoding_mode_parse_aliases_and_reject_unknown() {
+        assert_eq!(EncodingMode::parse("crafting"), Some(EncodingMode::Crafting));
+        assert_eq!(EncodingMode::parse(" CRAFT "), Some(EncodingMode::Crafting));
+        assert_eq!(EncodingMode::parse("process"), Some(EncodingMode::Processing));
+        assert_eq!(EncodingMode::parse("smithing"), Some(EncodingMode::SmithingTable));
+        assert_eq!(EncodingMode::parse("smithing_table"), Some(EncodingMode::SmithingTable));
+        assert_eq!(EncodingMode::parse("stonecutter"), Some(EncodingMode::Stonecutting));
+        assert_eq!(EncodingMode::parse("stonecutting"), Some(EncodingMode::Stonecutting));
+        assert_eq!(EncodingMode::parse("unknown"), None);
+        assert_eq!(EncodingMode::parse(""), None);
+    }
+
+    #[test]
+    fn fnv1a_hasher_is_deterministic_and_sensitive() {
+        use std::hash::Hasher;
+        let mut h1 = Fnv1aHasher::default();
+        h1.write(b"abc");
+        let mut h2 = Fnv1aHasher::default();
+        h2.write_bytes(b"abc");
+        assert_eq!(h1.finish(), h2.finish_u64());
+        let mut h3 = Fnv1aHasher::default();
+        h3.write_bytes(b"abd");
+        assert_ne!(h1.finish(), h3.finish_u64());
+    }
+
+    #[test]
+    fn menu_close_preserves_preference_and_kind_switch_resets_terminal() {
+        let mut store = SelectionStore::new();
+        let p = 77u128;
+        let recipes = vec!["a:one".to_owned(), "b:two".to_owned()];
+        store.record_conflicts(p, &recipes, &recipes, 9, 3);
+        assert_eq!(
+            store.select_recipe(p, "b:two", true),
+            SelectOutcome::Applied("b:two".into())
+        );
+        store.set_encoding_mode(p, EncodingMode::Processing);
+        store.terminal_mut(p, TerminalKind::CraftingTerminal).popup_open = true;
+        // Switching terminal kind resets mode/popup cleanly.
+        assert_eq!(
+            store.terminal(p).unwrap().encoding_mode,
+            EncodingMode::Crafting
+        );
+        store.on_menu_closed(p);
+        assert!(store.last_conflicts(p).is_none());
+        assert!(!store.terminal(p).unwrap().popup_open);
+        assert!(!store.terminal(p).unwrap().output_sync_pending);
+        // Preferred selection persists for future grids.
+        assert_eq!(store.preferred(p), Some("b:two"));
+        assert_eq!(store.override_count(), 1);
     }
 
     #[test]

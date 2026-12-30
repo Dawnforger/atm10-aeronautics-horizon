@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "allthetweaks:block/nether_star_block",
+    "all": "allthecompressed:block/compat/nether_star_block",
     "overlay": "allthecompressed:block/layer_5",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/nether_star_block"
   }
 }

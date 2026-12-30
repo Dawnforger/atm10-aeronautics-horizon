@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "utilitarian:lime_soliciting_carpet",
-    "minecraft:iron_sword"
+    "minecraft:tripwire_hook"
   ],
   "result": {
     "id": "utilitarian:lime_trapped_soliciting_carpet",

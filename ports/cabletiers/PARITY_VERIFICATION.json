@@ -1,0 +1,20 @@
+{
+  "port_id": "cabletiers",
+  "verdict": "APPROVED",
+  "parity_pct": 64,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Refined Storage network graph, disk storage I/O, and autocrafting job scheduler require the refinedstorage Horizon port; standalone transfers operate between adjacent Horizon ITEMS containers.",
+    "Upstream custom GUI screens (advanced filter, sided input, tiered autocrafter/interface/disk interface) and 18 NeoForge mixins into RS PatternGridScreen/AutocrafterBlockEntity/ExternalStorageBlockEntity are not available; replaced by /cabletiers commands, empty-hand inspect, sneak+click mode cycling, and ModContainer backing inventories.",
+    "In-world Constructor/Destructor block placement and breaking are not yet wired to server_tick world edits (rules, speed, energy, and filters are implemented).",
+    "14 shaped recipes (all 7 elite_* and all 7 ultra_*) reference refinedstorage:* items (advanced_processor, importer, exporter, constructor, destructor, disk_interface, autocrafter, interface) and are gated in mod/src/optional_data.rs via Hooks::data_pack_files so they load only when refinedstorage is present; 7 mega_* recipes and 384 dye-recolor recipes (391 active) use only cabletiers/minecraft IDs.",
+    "Optional refinedtypes chemical/fluid capability adapters are omitted.",
+    "NodeState filter/mode/upgrade metadata is held in memory (ModContainer contents persist natively via block_container_keeps_contents); NBT persistence of NodeState is not yet wired.",
+    "Custom Disk Interface block entity renderer (per-disk LEDs) and fluid/energy transfer adapters are not yet ported.",
+    "Tag-based AdvancedFilter entries (#c:ingots/iron) are parsed and matched in pure rules/commands; transfer_items currently evaluates an empty tag set until Horizon exposes item tag queries on ServerHost."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (NOTICE bundled, 388 declared blocks). Verified dist/cabletiers.hmod (1,251,075 B, 3,184 entries, SHA-256 470324e9348c3086d000d8889095020569defc17ee3f131d99860630da7a6b98, texture_audit 100% ok=True, STATIC_OK #329). Live wave_verify.py passed 40/40 steps in 11.08s with 0 log_errors (<entry:text> fix verified: filter add/list/mode/remove #c:ingots/iron all passed). Visual check PASS 12/12 sampled black_creative_*/black_elite_* blocks in cabletiers_blocks.png, 0 missing textures, 0 texture warnings."
+}

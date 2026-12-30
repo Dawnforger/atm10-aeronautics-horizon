@@ -1,6 +1,6 @@
 {
   "mod_id": "camol",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-63763876b8c0/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-da3f1d9c2c37/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -43,55 +43,95 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "7:assert_block",
       "ok": true,
-      "detail": "{\"block\":\"camol:camo_configurator\",\"loaded\":true,\"pos\":[0,80,0],\"state\":\"camol:camo_configurator\"}"
+      "detail": "{\"block\":\"camol:camo_configurator\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"camol:camo_configurator\"}"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Set solid camo at [0, 80, 0] -> minecraft:gold_block\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set solid camo at [0, 100, 0] -> minecraft:gold_block\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Set solid camo at [0, 80, 0] -> minecraft:gold_block' matched=True seen=['Set solid camo at [0, 80, 0] -> minecraft:gold_block', 'Changed the block at 0, 80, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+      "detail": "needle='Set solid camo at [0, 100, 0] -> minecraft:gold_block' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Camo at [0, 80, 0]: solid -> minecraft:gold_block\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Set normal camo at [1, 100, 0] -> minecraft:stone\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='solid -> minecraft:gold_block' matched=True seen=['Set solid camo at [0, 80, 0] -> minecraft:gold_block', 'Changed the block at 0, 80, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+      "detail": "needle='Set normal camo at [1, 100, 0] -> minecraft:stone' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Cleared camo at [0, 80, 0]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=2 | total=2\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='Cleared camo at [0, 80, 0]' matched=True seen=['Set solid camo at [0, 80, 0] -> minecraft:gold_block', 'Changed the block at 0, 80, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+      "detail": "needle='active=2' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"No camo at [0, 80, 0]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Camo at [0, 100, 0]: solid -> minecraft:gold_block\"],\"ok\":true}"
     },
     {
       "step": "15:assert_message",
       "ok": true,
-      "detail": "needle='No camo at [0, 80, 0]' matched=True seen=['Set solid camo at [0, 80, 0] -> minecraft:gold_block', 'Changed the block at 0, 80, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+      "detail": "needle='solid -> minecraft:gold_block' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared camo at [0, 100, 0]\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared camo at [0, 100, 0]' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No camo at [0, 100, 0]\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='No camo at [0, 100, 0]' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared 1 camo entries in minecraft:overworld\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared 1 camo entries' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='active=0' matched=True seen=['Set solid camo at [0, 100, 0] -> minecraft:gold_block', 'Changed the block at 0, 100, 0', 'Gave Solid Camo (minecraft:iron_block)', 'Gave Camo (minecraft:oak_planks)', 'Camol 0.1.0-alpha.1 | dimension=minecraft:overworld | active=0 | total=0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/115ba968e4bfee28\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4846 images in 4649 places (197 repeats share one)\nHorizon: block sprites: 1329 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.61s\nload items: 0.78s\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: resources loaded in 0.8s; 41832 block states, 2073 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-camol-883050-2874.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=8b360d features=9e5aa0 packs=f0b36d resources=6009d0 defaults=74f2df recipes=e7163f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 401.874242ms\nHorizon: live features ready in 466.057107ms\nmod livingthings: invalid data file data/livingthings/loot_table/entities/seahorse.json skipped: .pools[2].rolls: No key type in minecraft:context_int_provider_type {\"max\":1,\"min\":0}\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: network recipes key: mods=49fc71 features=cb42a7 packs=2fbeb7 resources=8f5673 defaults=093083 recipes=4028af\nHorizon: the network recipes are built (137 pack files, inert packs: false)\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.07
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/3a4c829cb857396c\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4839 images in 4648 places (191 repeats share one)\nHorizon: block sprites: 1446 layers at 64 px (largest 64 px, budget 256 MiB)\nHorizon: item definition camol:camo_item not loaded: unknown data component type\nHorizon: item definition camol:solid_camo_item not loaded: unknown data component type\nload core tables: 0.71s\nload pack tables: 0.82s\nload items: 1.09s\nHorizon: resources loaded in 1.2s; 39635 block states, 3483 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-camol-454952-34036.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=a7f1c1 features=af844b packs=8cc351 resources=64313e defaults=da5553 recipes=04b1a6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 399.254101ms\nHorizon: live features ready in 466.447208ms\nHorizon: network recipes key: mods=f4122a features=a05a27 packs=8be112 resources=4e7f56 defaults=b250f8 recipes=02abcb\nHorizon: the network recipes are built (5253 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 6.53
 }

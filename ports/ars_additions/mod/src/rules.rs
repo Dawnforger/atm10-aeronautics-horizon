@@ -459,6 +459,21 @@ impl EnderSourcePool {
     pub fn can_accept(&self, owner: u128, amount: u32) -> bool {
         self.get(owner).saturating_add(amount) <= self.capacity
     }
+
+    /// Blockstate `fill` level (`0..=11`) matching `ender_source_jar`'s 12 jar models:
+    /// `0` empty, `1` sliver (`1..cap/10`), `2..=11` for `10%..=100%`.
+    pub fn fill_level(&self, owner: u128) -> u8 {
+        let bal = self.get(owner);
+        if bal == 0 || self.capacity == 0 {
+            return 0;
+        }
+        let step = (bal as u64 * 10) / (self.capacity as u64);
+        if step == 0 {
+            1
+        } else {
+            (step + 1).min(11) as u8
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------

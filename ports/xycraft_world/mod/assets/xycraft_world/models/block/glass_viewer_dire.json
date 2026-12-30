@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "xycraft_world:block/connected/glass_viewer_dire_single"
+  },
+  "render_type": "minecraft:translucent"
+}

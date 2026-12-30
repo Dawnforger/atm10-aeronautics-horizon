@@ -59,6 +59,8 @@ pub const BLOCK_EXPLOSION_RESISTANCE: f32 = 6.0;
 pub const POCKET_FACTORY_LENGTH_SECS: f32 = 153.6;
 pub const POCKET_FACTORY_COMPARATOR_OUTPUT: u8 = 3;
 pub const POCKET_FACTORY_DUNGEON_CHANCE: f32 = 0.5;
+pub const SIMPLE_DUNGEON_LOOT_TABLE: &str = "minecraft:chests/simple_dungeon";
+pub const POCKET_FACTORY_ITEM_ID: &str = "ars_technica:pocket_factory";
 
 /// Manipulation school discount per armor piece (`TechnomancerArmor.getDiscount`).
 pub const MANIPULATION_DISCOUNT_FRACTION: f64 = 0.2;
@@ -740,4 +742,110 @@ pub fn format_damage_calc(pieces_worn: i32, raw_amount: f64) -> String {
         outcome.mana_regen_duration_ticks,
         outcome.mana_regen_amplifier
     )
+}
+
+/// Clean-room tooltip lines for any Ars Technica item or block item id.
+pub fn tooltip_lines(item_id: &str) -> Vec<String> {
+    let name = strip_mod_ns(item_id);
+    if let Some(g) = find_glyph(name) {
+        return vec![
+            format!(
+                "Tier {} | {} mana | [{}]",
+                g.tier,
+                g.mana_cost,
+                g.schools.join(", ")
+            ),
+            g.summary.to_string(),
+        ];
+    }
+    if let Some(set) = armor_stats_of(name) {
+        let total_prot: u32 = set.protection.iter().sum();
+        return vec![
+            format!(
+                "{} set ({:?}): total prot {}, tough {}, kb {}, ench {}",
+                set.name, set.tier, total_prot, set.toughness, set.knockback_resistance, set.enchantability
+            ),
+            format!(
+                "+{} max mana, +{} regen/s per piece; -10%/pc mech dmg (-80% full + 5x mana)",
+                ARMOR_MAX_MANA_PER_PIECE, ARMOR_MANA_REGEN_PER_PIECE
+            ),
+        ];
+    }
+    match name {
+        "source_motor" => vec![
+            format!(
+                "Generates up to {} RPM (base {} SU, {:.1}x source cost)",
+                SOURCE_MOTOR_MAX_SPEED, SOURCE_MOTOR_DEFAULT_BASE_CAPACITY, SOURCE_MOTOR_DEFAULT_MULTIPLIER
+            ),
+            "Right-click with Arcane Wrench to adjust speed (sneak to decrease).".to_string(),
+        ],
+        "precise_relay" => vec![
+            format!(
+                "Configurable relay cooldown: {}t-{}t (default {}t)",
+                RELAY_MIN_COOLDOWN_TICKS, RELAY_MAX_COOLDOWN_TICKS, DEFAULT_RELAY_COOLDOWN_TICKS
+            ),
+            "Right-click with Arcane Wrench to step by 5t (sneak to decrease).".to_string(),
+        ],
+        "transmutation_turret" => vec![
+            format!(
+                "Spell turret: {:.1}x source cost, {} block range",
+                TRANSMUTATION_TURRET_SOURCE_COST_MULTIPLIER, TRANSMUTATION_TURRET_SOURCE_RANGE
+            ),
+            "Full casting requires Ars Nouveau spell network.".to_string(),
+        ],
+        "runic_spanner" => vec![
+            "Adjusts Source Motor RPM and Precise Relay cooldown.".to_string(),
+            "Right-click block to increase, sneak + right-click to decrease.".to_string(),
+        ],
+        "spy_monocle" => vec![
+            "Optical zoom accessory (Curios slot pending Horizon API).".to_string(),
+        ],
+        "transmutation_focus" => vec![
+            "Adds Fortune augment to transmutation spells (Curios pending).".to_string(),
+        ],
+        "thread_pressure" => vec![
+            "Armor thread storing pressurized air for technomancy tools.".to_string(),
+        ],
+        "mark_of_technomancy" => vec![
+            "High-tier crafting sigil for technomancer armor upgrades.".to_string(),
+        ],
+        "calibrated_precision_mechanism" => vec![
+            "Arcane-calibrated clockwork core used in Source Motors.".to_string(),
+        ],
+        "giant_experience_gem" => vec![
+            format!("Use to absorb +{} experience points.", GIANT_EXPERIENCE_VALUE),
+        ],
+        "gargantuan_experience_gem" => vec![
+            format!("Use to absorb +{} experience points.", GARGANTUAN_EXPERIENCE_VALUE),
+        ],
+        "blank_disc" => vec![
+            "Unrecorded music disc used to craft Pocket Factory.".to_string(),
+        ],
+        "pocket_factory" => vec![
+            format!(
+                "Length {:.1}s | comparator {} | dungeon loot {:.0}%",
+                POCKET_FACTORY_LENGTH_SECS,
+                POCKET_FACTORY_COMPARATOR_OUTPUT,
+                POCKET_FACTORY_DUNGEON_CHANCE * 100.0
+            ),
+            "Plays vanilla cat fallback until local jar audio is layered.".to_string(),
+        ],
+        _ => Vec::new(),
+    }
+}
+
+/// Format `/ars_technica info <item:id>` output for any registered block, item, or glyph.
+pub fn format_item_info(item_id: &str) -> String {
+    let name = strip_mod_ns(item_id);
+    let full = format!("{MOD_ID}:{name}");
+    let known = BLOCK_IDS.contains(&name) || ITEM_IDS.contains(&name) || is_glyph(name);
+    if !known {
+        return format!("Unknown ars_technica id '{item_id}'.");
+    }
+    let lines = tooltip_lines(name);
+    if lines.is_empty() {
+        full
+    } else {
+        format!("{full}: {}", lines.join(" | "))
+    }
 }

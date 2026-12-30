@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:cinnabar_block",
-      "required": false
-    }
+    "alltheores:cinnabar_block"
   ]
 }

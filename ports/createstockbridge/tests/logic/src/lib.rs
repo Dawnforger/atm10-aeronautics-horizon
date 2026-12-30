@@ -253,4 +253,62 @@ mod tests {
         assert_eq!(summary.contributing_links, 0);
         assert!(summary.items.is_empty());
     }
+
+    #[test]
+    fn conditional_data_pack_files_require_both_ae2_and_create() {
+        assert!(rules::conditional_data_pack_files(false, false).is_empty());
+        assert!(rules::conditional_data_pack_files(true, false).is_empty());
+        assert!(rules::conditional_data_pack_files(false, true).is_empty());
+
+        let files = rules::conditional_data_pack_files(true, true);
+        assert_eq!(files.len(), 2);
+        assert_eq!(files[0].0, rules::AE_BRIDGE_RECIPE_KEY);
+        assert_eq!(files[1].0, rules::AE_BRIDGE_ADVANCEMENT_KEY);
+
+        let recipe = String::from_utf8(files[0].1.clone()).unwrap();
+        assert!(recipe.contains("\"bsb\""));
+        assert!(recipe.contains("\"eIe\""));
+        assert!(recipe.contains("\"iti\""));
+        assert!(recipe.contains("\"I\": \"ae2:interface\""));
+        assert!(recipe.contains("\"s\": \"create:stock_link\""));
+        assert!(recipe.contains("\"b\": \"#c:plates/brass\""));
+
+        let adv = String::from_utf8(files[1].1.clone()).unwrap();
+        assert!(adv.contains("\"recipes\": \"createstockbridge:ae_bridge\""));
+        assert!(adv.contains("\"recipes\": [\n      \"createstockbridge:ae_bridge\"\n    ]"));
+    }
+
+    #[test]
+    fn remove_at_pos_matching_prefers_exact_freq_and_handles_unique_pos() {
+        let mut net = BridgeNetwork::new();
+        let ow = BridgePos::new("minecraft:overworld", [5, 100, 5]);
+        let nether = BridgePos::new("minecraft:the_nether", [5, 100, 5]);
+        net.upsert(ow.clone(), BridgeState::new(11));
+        net.upsert(nether.clone(), BridgeState::new(22));
+
+        // Exact frequency match removes only the matching dimension's bridge.
+        assert_eq!(net.remove_at_pos_matching([5, 100, 5], 11), 1);
+        assert!(net.get(&ow).is_none());
+        assert!(net.get(&nether).is_some());
+
+        // Single remaining entry at pos is removed even if freq differs.
+        assert_eq!(net.remove_at_pos_matching([5, 100, 5], 999), 1);
+        assert_eq!(net.bridge_count(), 0);
+    }
+
+    #[test]
+    fn extract_buffer_merges_partial_stacks_and_returns_overflow() {
+        let mut inv = rules::StockBridgeInventory::default();
+        assert_eq!(inv.push_extract("minecraft:iron_ingot", 30, 64), 0);
+        assert_eq!(inv.extract_used(), 1);
+        assert_eq!(inv.push_extract("minecraft:iron_ingot", 50, 64), 0);
+        assert_eq!(inv.extract_used(), 2);
+        assert_eq!(inv.extract[0].as_ref().unwrap().count, 64);
+        assert_eq!(inv.extract[1].as_ref().unwrap().count, 16);
+
+        // Parse freq edge cases
+        assert_eq!(rules::parse_freq_id(""), None);
+        assert_eq!(rules::parse_freq_id("not-a-uuid"), None);
+        assert_eq!(rules::parse_freq_id("12345"), Some(12345));
+    }
 }

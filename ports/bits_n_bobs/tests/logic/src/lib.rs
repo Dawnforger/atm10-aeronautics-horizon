@@ -279,4 +279,66 @@ mod tests {
         let full = vec![([0, 0, 0], Axis::Z), ([2, 0, 0], Axis::Z), ([4, 0, 0], Axis::Z)];
         assert_eq!(validate_chain_node([6, 0, 0], Axis::Z, &full, &cfg), Err(ChainError::TooManyNodes));
     }
+
+    #[test]
+    fn block_state_prop_parsing_and_replacement() {
+        let bulb = "bits_n_bobs:lightbulb[cage=false,facing=up,forced_on=false,power=9]";
+        assert_eq!(parse_block_state_prop(bulb, "facing"), Some("up"));
+        assert_eq!(parse_block_state_prop(bulb, "power"), Some("9"));
+        assert_eq!(parse_block_state_prop(bulb, "missing"), None);
+        assert_eq!(parse_block_state_prop("bits_n_bobs:andesite_tiles", "power"), None);
+
+        let updated = replace_block_state_prop(bulb, "forced_on", "true").unwrap();
+        assert_eq!(
+            updated,
+            "bits_n_bobs:lightbulb[cage=false,facing=up,forced_on=true,power=9]"
+        );
+
+        let caged = replace_block_state_prop(&updated, "cage", "true").unwrap();
+        assert_eq!(
+            caged,
+            "bits_n_bobs:lightbulb[cage=true,facing=up,forced_on=true,power=9]"
+        );
+
+        let inserted = replace_block_state_prop("bits_n_bobs:chair", "back_flat", "true").unwrap();
+        assert_eq!(inserted, "bits_n_bobs:chair[back_flat=true]");
+        assert_eq!(replace_block_state_prop("", "a", "b"), None);
+
+        assert_eq!(effective_light_from_state_str(bulb), Some(9));
+        assert_eq!(effective_light_from_state_str(&updated), Some(15));
+        assert_eq!(
+            effective_light_from_state_str("bits_n_bobs:brass_lamp[facing=north,forced_on=false,power=0]"),
+            Some(0)
+        );
+        assert_eq!(
+            effective_light_from_state_str("bits_n_bobs:andesite_tiles"),
+            None
+        );
+    }
+
+    #[test]
+    fn chair_defaults_and_headlamp_bounds() {
+        let chair = ChairState::new(Facing::North);
+        assert!(chair.left_arm);
+        assert!(chair.right_arm);
+        assert!(!chair.back_flat);
+        assert!(!chair.forced_back_flat);
+
+        let mut mask = HeadlampMask::default();
+        mask.set(2, 0, false); // out of bounds ignored
+        mask.set(0, 2, false);
+        assert_eq!(mask.0, 0b1111);
+        assert!(!mask.is_on(2, 0));
+        assert!(!mask.is_on(0, 3));
+
+        let mut cfg = BnbConfig::default();
+        cfg.flywheel_storage_factor = 0.0;
+        let mut fw = FlywheelState {
+            angular_mass: 10.0,
+            angular_velocity: 5.0,
+            ..Default::default()
+        };
+        fw.tick_storage(100.0, &cfg, CREATE_MAX_ROTATION_SPEED);
+        assert_eq!(fw.angular_velocity, 0.0);
+    }
 }

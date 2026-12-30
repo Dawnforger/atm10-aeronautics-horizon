@@ -22,35 +22,206 @@
     },
     {
       "action": "command",
-      "cmd": "give @p mcwlights:white_lamp 2"
+      "cmd": "mcwlights info mcwlights:double_street_lamp"
+    },
+    {
+      "action": "assert_message",
+      "contains": "tall=true"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 mcwlights:white_lamp[part=base,lit=true,powered=false]"
+      "cmd": "mcwlights info mcwlights:wall_lamp"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dyeable=true"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwlights info mcwlights:copper_chain"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_light=0"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwlights info mcwlights:nonexistent"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unknown mcwlights block"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mcwlights:white_lamp 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwlights:white_lamp",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 mcwlights:white_lamp[part=base,lit=true,powered=false]"
     },
     {
       "action": "assert_block",
-      "pos": [0, 65, 0],
-      "is": "mcwlights:white_lamp"
+      "pos": [0, 100, 0],
+      "is": "mcwlights:white_lamp[lit=true,part=base,powered=false]"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 65 0 mcwlights:wall_lamp[facing=north,dye_color=cyan,lit=true,powered=false]"
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwlights:white_lamp",
+      "min": 3
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 mcwlights:wall_lamp[facing=north,dye_color=cyan,lit=true,powered=false]"
     },
     {
       "action": "assert_block",
-      "pos": [1, 65, 0],
-      "is": "mcwlights:wall_lamp"
+      "pos": [1, 100, 0],
+      "is": "mcwlights:wall_lamp[dye_color=cyan,facing=north,lit=true,powered=false]"
     },
     {
       "action": "command",
-      "cmd": "give @p mcwlights:glowstone_slab 2"
+      "cmd": "setblock 2 100 0 mcwlights:bell_lantern[hanging=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "is": "mcwlights:bell_lantern[hanging=false,waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 mcwlights:bell_wall_lantern[facing=south]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
+      "is": "mcwlights:bell_wall_lantern[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mcwlights:copper_chain[axis=y]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "is": "mcwlights:copper_chain[axis=y,waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 mcwlights:golden_chain[axis=x]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "is": "mcwlights:golden_chain[axis=x,waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mcwlights:oak_tiki_torch[part=base,lit=true,powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "is": "mcwlights:oak_tiki_torch[lit=true,part=base,powered=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 mcwlights:framed_torch[face=floor,facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "is": "mcwlights:framed_torch[face=floor,facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mcwlights:copper_candle_holder[lit=true]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "is": "mcwlights:copper_candle_holder[lit=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 mcwlights:white_paper_lamp[lit=true,powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [9, 100, 0],
+      "is": "mcwlights:white_paper_lamp[lit=true,powered=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mcwlights:double_street_lamp[part=base,lit=true,powered=false,facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "is": "mcwlights:double_street_lamp[facing=north,lit=true,part=base,powered=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 mcwlights:white_ceiling_light[part=base,lit=true,powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [11, 100, 0],
+      "is": "mcwlights:white_ceiling_light[lit=true,part=base,powered=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 mcwlights:glowstone_slab[type=double]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [12, 100, 0],
+      "is": "mcwlights:glowstone_slab[type=double,waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 12 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwlights:glowstone_slab",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 mcwlights:lava_lamp[lit=true,powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [13, 100, 0],
+      "is": "mcwlights:lava_lamp[lit=true,powered=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 13 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mcwlights:lava_lamp",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mcwlights",
     "panicked at.*mcwlights",
     "unknown field",
-    "unknown block.*mcwlights"
+    "unknown block.*mcwlights",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for mcwlights:"
   ]
 }

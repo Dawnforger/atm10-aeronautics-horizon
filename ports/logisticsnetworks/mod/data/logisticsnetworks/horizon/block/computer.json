@@ -2,10 +2,10 @@
   "template": "minecraft:iron_block",
   "item": true,
   "properties": {
-    "hardness": 3.0,
-    "explosion_resistance": 6.0,
+    "hardness": 0.5,
+    "explosion_resistance": 0.5,
     "sounds": "minecraft:iron_block",
-    "requires_tool": true
+    "push_reaction": "IMMOVEABLE"
   },
   "state_properties": {
     "facing": {

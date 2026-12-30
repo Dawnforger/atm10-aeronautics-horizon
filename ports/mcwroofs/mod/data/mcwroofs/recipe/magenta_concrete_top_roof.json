@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "roofs",
+  "ingredient": "minecraft:magenta_concrete",
+  "result": {
+    "count": 1,
+    "id": "mcwroofs:magenta_concrete_top_roof"
+  }
+}

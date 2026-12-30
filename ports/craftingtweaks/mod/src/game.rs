@@ -254,6 +254,15 @@ pub fn clean_room_en_us_translations() -> Vec<(String, String)> {
             "Limit compress/decompress hotkeys to open crafting grids.",
         ),
         ("craftingtweaks.setting.debug_mode", "Debug Mode"),
+        ("tooltip.craftingtweaks.rotate", "Rotate Grid"),
+        ("tooltip.craftingtweaks.balance", "Balance Grid"),
+        ("tooltip.craftingtweaks.spread", "Spread Grid"),
+        ("tooltip.craftingtweaks.clear", "Clear Grid"),
+        ("tooltip.craftingtweaks.forceClear", "Force Clear Grid"),
+        (
+            "tooltip.craftingtweaks.forceClearInfo",
+            "Hold Shift to drop items that do not fit in your inventory.",
+        ),
     ];
     pairs
         .into_iter()
@@ -387,29 +396,41 @@ pub fn build_compression_rules(
             let Some(ings) = json.get("ingredients").and_then(|v| v.as_array()) else {
                 continue;
             };
-            if ings.len() != 1 {
+            let (gw, gh) = match ings.len() {
+                1 => (1, 1),
+                4 => (2, 2),
+                9 => (3, 3),
+                _ => continue,
+            };
+            let mut items: Vec<Option<String>> = Vec::with_capacity(ings.len());
+            let mut valid = true;
+            for val in ings {
+                let id_opt = val
+                    .as_str()
+                    .or_else(|| val.get("item").and_then(|i| i.as_str()));
+                if let Some(raw) = id_opt {
+                    let canonical = if raw.contains(':') {
+                        raw.to_owned()
+                    } else {
+                        format!("minecraft:{raw}")
+                    };
+                    items.push(Some(canonical));
+                } else {
+                    valid = false;
+                    break;
+                }
+            }
+            if !valid {
                 continue;
             }
-            let val = &ings[0];
-            let id_opt = val
-                .as_str()
-                .or_else(|| val.get("item").and_then(|i| i.as_str()));
-            let Some(raw) = id_opt else {
-                continue;
-            };
-            let canonical = if raw.contains(':') {
-                raw.to_owned()
-            } else {
-                format!("minecraft:{raw}")
-            };
-            let refs = [Some(canonical.as_str())];
+            let refs: Vec<Option<&str>> = items.iter().map(|s| s.as_deref()).collect();
             if let Some(rule) = rules::classify_compression_recipe(
                 &recipe.id,
                 &refs,
                 &out_id,
                 out_count,
-                1,
-                1,
+                gw,
+                gh,
                 denylist,
             ) {
                 rules_out.push(rule);

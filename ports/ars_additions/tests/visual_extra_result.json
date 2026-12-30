@@ -1,0 +1,85 @@
+{
+  "port_id": "ars_additions",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-1468d592cb07/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "ars_additions:ender_source_jar",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "ars_additions:warp_nexus",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "ars_additions:source_spawner",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "ars_additions:golden_chain",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "ars_additions:golden_lantern",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "ars_additions:magelight_lantern",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "ars_additions:magebloom_carpet",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/ars_additions_extra.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: block models incomplete (assets/eidolon_repraised/models/item/crucible.json); using the missing model",
+    "Horizon: missing block model eidolon_repraised:item/crucible: assets/eidolon_repraised/models/item/crucible.json",
+    "Horizon: missing block model ars_nouveau:block/empty: assets/ars_nouveau/models/block/empty.json",
+    "Horizon: missing block model minecraft:block/chain: assets/minecraft/models/block/chain.json"
+  ],
+  "error": null
+}

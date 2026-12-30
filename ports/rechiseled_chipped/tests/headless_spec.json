@@ -10,7 +10,15 @@
     },
     {
       "action": "assert_message",
-      "contains": "rechiseled_chipped: jar_layer=data/rechiseled_chipped/chiseling_recipes"
+      "contains": "rechiseled_chipped: jar_layer=data/rechiseled_chipped/chiseling_recipes (275 upstream recipes, 6865 chipped items)"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "reload_applied="
     },
     {
       "action": "command",
@@ -19,6 +27,46 @@
     {
       "action": "assert_message",
       "contains": "rechiseled_chipped:"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped list 999"
+    },
+    {
+      "action": "assert_message",
+      "contains": "page 999 empty"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped lookup minecraft:acacia_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:acacia_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped check minecraft:mud chipped:mud_bricks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:mud -> chipped:mud_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped check minecraft:torch minecraft:torch"
+    },
+    {
+      "action": "assert_message",
+      "contains": "NO shared chiseling group"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped group rechiseled_chipped:redstone_wall_torch"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rechiseled_chipped:redstone_wall_torch"
     }
   ],
   "forbidden_log_patterns": [

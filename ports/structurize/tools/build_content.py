@@ -32,6 +32,9 @@ NAMESPACES = ["structurize"]
 ASSET_POLICY = "PERMISSIVE_EXTRACT"
 
 # Active blocks registered by ModBlocks in structurize-1.0.832-1.21.1.jar
+# All 4 blocks share BlockSubstitution.defaultSubstitutionProperties():
+#   mapColor(WOOD), sound(WOOD), instabreak (hardness=0.0),
+#   explosionResistance(OAK_PLANKS=3.0), noOcclusion (occludes=false).
 BLOCKS = {
     "blocksubstitution": {
         "template": "minecraft:glass",
@@ -50,11 +53,11 @@ BLOCKS = {
         "item": True,
         "use_block_description_prefix": True,
         "properties": {
-            "hardness": 2.0,
+            "hardness": 0.0,
             "explosion_resistance": 3.0,
             "sounds": "minecraft:oak_planks",
             "requires_tool": False,
-            "occludes": True,
+            "occludes": False,
         },
     },
     "blockfluidsubstitution": {
@@ -70,11 +73,11 @@ BLOCKS = {
         },
     },
     "blocktagsubstitution": {
-        "template": "minecraft:oak_planks",
+        "template": "minecraft:glass",
         "item": True,
         "use_block_description_prefix": True,
         "properties": {
-            "hardness": 2.0,
+            "hardness": 0.0,
             "explosion_resistance": 3.0,
             "sounds": "minecraft:oak_planks",
             "requires_tool": False,
@@ -92,6 +95,27 @@ ITEMS = {
     "caliper": {"template": "minecraft:stick", "max_stack_size": 1},
 }
 
+# Common NeoForge `#c:` item tags mapped to vanilla equivalents so Horizon 26.4.1
+# loads all 6 recipes cleanly without unresolved `#c:` ingredients.
+COMMON_TAG_REPLACEMENTS = {
+    "#c:rods/wooden": "minecraft:stick",
+    "#c:ingots/iron": "minecraft:iron_ingot",
+    "#c:nuggets/iron": "minecraft:iron_nugget",
+}
+
+# Active non-GUI textures referenced by block/item models for the blocks atlas.
+ATLAS_BLOCK_SPRITES = [
+    "structurize:block/blocksubstitution",
+    "structurize:block/blocksolidsubstitution",
+    "structurize:block/blockfluidsubstitution",
+    "structurize:block/blocktagsubstitution",
+    "structurize:item/caliper",
+    "structurize:item/sceptergold",
+    "structurize:item/sceptersteel",
+    "structurize:item/sceptertag",
+    "structurize:item/shapetool",
+]
+
 # Legacy 1.16 shingle block IDs present inside bundled big_well.blueprint
 LEGACY_BLOCK_FALLBACKS = {
     "structurize:clay_oak_shingle": "minecraft:brick_stairs",
@@ -103,9 +127,12 @@ def convert_ingredient(ing: object) -> object:
     """Convert a 1.21.1 recipe ingredient object to Horizon 26.4.1 flat string format."""
     if isinstance(ing, dict):
         if "tag" in ing and isinstance(ing["tag"], str):
-            return f"#{ing['tag']}"
+            raw = f"#{ing['tag']}"
+            return COMMON_TAG_REPLACEMENTS.get(raw, raw)
         if "item" in ing and isinstance(ing["item"], str):
             return ing["item"]
+    if isinstance(ing, str):
+        return COMMON_TAG_REPLACEMENTS.get(ing, ing)
     if isinstance(ing, list):
         return [convert_ingredient(x) for x in ing]
     return ing
@@ -193,13 +220,68 @@ def normalize_models() -> None:
         models_item / "multiblock.json",
         models_item / "blockbarreldeco_onside.json",
         models_item / "blockbarreldeco_standing.json",
+        models_item / "buildtoolplusplus.json",
         blockstates / "blockbarreldeco_onside.json",
         blockstates / "blockbarreldeco_standing.json",
         blockstates / "multiblock.json",
+        blockstates / "caliper.json",
+        blockstates / "sceptergold.json",
+        blockstates / "sceptersteel.json",
     ]
     for p in dead_files:
         if p.exists():
             p.unlink()
+
+
+def write_loot_tables() -> int:
+    """Write MC 26.4.1 self-drop loot tables for all 4 declared blocks."""
+    out_dir = MOD_DIR / "data" / "structurize" / "loot_table" / "blocks"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for block_id in sorted(BLOCKS):
+        cc.write_json(
+            out_dir / f"{block_id}.json",
+            {
+                "type": "minecraft:block",
+                "random_sequence": f"structurize:blocks/{block_id}",
+                "pools": [
+                    {
+                        "rolls": 1,
+                        "condition": {
+                            "type": "minecraft:survives_explosion",
+                        },
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "name": f"structurize:{block_id}",
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+    return len(BLOCKS)
+
+
+def write_block_atlas() -> None:
+    """Write assets/minecraft/atlases/blocks.json listing all referenced non-GUI sprites."""
+    atlas_path = MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json"
+    cc.write_json(
+        atlas_path,
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": sprite}
+                for sprite in ATLAS_BLOCK_SPRITES
+            ]
+        },
+    )
+
+
+def bundle_notice() -> None:
+    """Copy NOTICE into mod/ so cargo-horizon-mod packs attribution inside the .hmod."""
+    src = PORT_DIR / "NOTICE"
+    dst = MOD_DIR / "NOTICE"
+    if src.exists():
+        shutil.copy2(src, dst)
 
 
 def write_horizon_declarations() -> None:
@@ -231,7 +313,7 @@ def write_horizon_declarations() -> None:
     cc.write_json(
         base / "creative_tab" / "structurize.json",
         {
-            "title": "itemGroup.structurize",
+            "title": "Structurize",
             "icon": "structurize:sceptergold",
             "items": tab_items,
         },
@@ -412,9 +494,12 @@ def main() -> None:
 
     normalize_tags()
     recipes = convert_recipes()
+    loot_tables = write_loot_tables()
     normalize_models()
     write_horizon_declarations()
+    write_block_atlas()
     bps = convert_bundled_blueprints()
+    bundle_notice()
 
     # Copy bundled lang & add Horizon-specific keys if needed
     import json
@@ -428,7 +513,16 @@ def main() -> None:
         lang.setdefault("item.structurize.blocktagsubstitution", "Tag Anchor Block")
         cc.write_json(lang_path, lang)
 
-    print(f"[PERMISSIVE] data={counts} assets={assets} recipes_converted={recipes} blueprints={bps}")
+    # Assert zero unresolved #c: tags remain in active recipes
+    for rpath in sorted((MOD_DIR / "data" / "structurize" / "recipe").glob("*.json")):
+        txt = rpath.read_text(encoding="utf-8")
+        if "#c:" in txt:
+            raise RuntimeError(f"Unresolved #c: tag in {rpath}")
+
+    print(
+        f"[PERMISSIVE] data={counts} assets={assets} recipes_converted={recipes} "
+        f"loot_tables={loot_tables} blueprints={bps}"
+    )
 
 
 if __name__ == "__main__":

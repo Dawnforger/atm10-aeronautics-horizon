@@ -1,6 +1,6 @@
 {
   "mod_id": "productivemetalworks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-fdc54eab2d31/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -43,20 +43,195 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.productivemetalworks.black_foundry_controller] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"90 mB cools in 23 ticks\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.productivemetalworks.molten_iron_bucket] to Player93151\"],\"ok\":true}"
+      "detail": "needle='23 ticks' matched=True seen=['90 mB cools in 23 ticks', '90 mB cools in 23 ticks', 'Alloys (14): molten_brass, molten_bronze, molten_constantan, molten_electrum, molten_enderium, molten_invar, molten_lumium, molten_magma_cream, molten_netherite, molten_obsidian, molten_refined_glowstone, molten_refined_obsidian, molten_signalum, molten_steel', 'productivemetalworks:molten_iron: 1 block, 1 ingot, 2 nugget (920 mB)', 'Productive Metalworks: 44 fluids, 14 alloys, 75 melting recipes, 44 casting recipes, max foundry vol=1024, max height=20']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"minecraft:iron_ingot melts (>= 1000 C) -> 90 mB productivemetalworks:molten_iron\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='molten_iron' matched=True seen=['minecraft:iron_ingot melts (>= 1000 C) -> 90 mB productivemetalworks:molten_iron', '90 mB cools in 23 ticks', 'Alloys (14): molten_brass, molten_bronze, molten_constantan, molten_electrum, molten_enderium, molten_invar, molten_lumium, molten_magma_cream, molten_netherite, molten_obsidian, molten_refined_glowstone, molten_refined_obsidian, molten_signalum, molten_steel', 'productivemetalworks:molten_iron: 1 block, 1 ingot, 2 nugget (920 mB)', 'Productive Metalworks: 44 fluids, 14 alloys, 75 melting recipes, 44 casting recipes, max foundry vol=1024, max height=20']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Usage: /pmw [info | alloys | unit <fluid:id> <amount:integer> | cooling <amount:integer> | recipe <item:id>]\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Usage: /pmw' matched=True seen=['minecraft:iron_ingot melts (>= 1000 C) -> 90 mB productivemetalworks:molten_iron', '90 mB cools in 23 ticks', 'Alloys (14): molten_brass, molten_bronze, molten_constantan, molten_electrum, molten_enderium, molten_invar, molten_lumium, molten_magma_cream, molten_netherite, molten_obsidian, molten_refined_glowstone, molten_refined_obsidian, molten_signalum, molten_steel', 'productivemetalworks:molten_iron: 1 block, 1 ingot, 2 nugget (920 mB)', 'Productive Metalworks: 44 fluids, 14 alloys, 75 melting recipes, 44 casting recipes, max foundry vol=1024, max height=20']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.productivemetalworks.black_foundry_controller] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.productivemetalworks.molten_iron_bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.productivemetalworks.meat_bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 105 block(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivemetalworks.black_foundry_controller] from loot table productivemetalworks:blocks/black_foundry_controller\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [' matched=True seen=['Changed the block at 0, 100, 0', 'Successfully filled 105 block(s)', 'No blocks were filled', 'Gave 1 [item.productivemetalworks.meat_bucket] to Player93151', 'Gave 1 [item.productivemetalworks.molten_iron_bucket] to Player93151']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivemetalworks.black_foundry_tank] from loot table productivemetalworks:blocks/black_foundry_tank\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Successfully filled 105 block(s)', 'No blocks were filled', 'Gave 1 [item.productivemetalworks.meat_bucket] to Player93151']"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivemetalworks.casting_table] from loot table productivemetalworks:blocks/casting_table\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Successfully filled 105 block(s)', 'No blocks were filled']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivemetalworks.liquid_heating_coil] from loot table productivemetalworks:blocks/liquid_heating_coil\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [' matched=True seen=['Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'Successfully filled 105 block(s)']"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivemetalworks.fire_clay] from loot table productivemetalworks:blocks/fire_clay\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.productivemetalworks.meat_block] from loot table productivemetalworks:blocks/meat_block\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [' matched=True seen=['Changed the block at 5, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 3, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 1, 100, 0']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: network recipes key: mods=ec191e features=c2e5ef packs=54e094 resources=4b32f2 defaults=6adcbb recipes=b557b6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.410738358s\nHorizon: live features ready in 1.558627023s\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 18.28
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/349cb83e64e93541\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: using the missing texture for productivemetalworks:block/fluid/molten_metal: assets/productivemetalworks/textures/block/fluid/molten_metal.png\nHorizon: using the missing texture for productivemetalworks:block/fluid/molten_metal_flow: assets/productivemetalworks/textures/block/fluid/molten_metal_flow.png\nHorizon: block sprites: 1325 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.48s\nload pack tables: 2.57s\nload items: 2.72s\nHorizon: resources loaded in 2.8s; 39035 block states, 1845 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-productivemetalworks-437824-14522.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=bc2d86 features=f66ace packs=2a140a resources=9dca90 defaults=8a31ee recipes=395115\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 703.580199ms\nHorizon: live features ready in 768.747358ms\nHorizon: network recipes key: mods=8f2388 features=f1f28f packs=73dc7d resources=d1aa96 defaults=4bf3a9 recipes=6a26c4\nHorizon: the network recipes are built (250 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.33
 }

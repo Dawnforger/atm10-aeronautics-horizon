@@ -1,0 +1,448 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_color/yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_tier/creative"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_tier/elite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_tier/mega"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/side_tier/ultra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_color/yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_tier/creative"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_tier/elite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_tier/mega"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/cutouts/top_tier/ultra"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/autocrafter/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/creative_constructor_destructor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/creative_part_border"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/elite_constructor_destructor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/elite_part_border"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/mega_constructor_destructor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/mega_part_border"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/ultra_constructor_destructor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/cable/ultra_part_border"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/cable/yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/constructor/cutouts/active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/constructor/cutouts/inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/constructor/front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/destructor/cutouts/active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/destructor/cutouts/inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/destructor/front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/compat/disk_interface/cutouts/yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/creative_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/creative_front_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/elite_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/elite_front_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/mega_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/mega_front_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/ultra_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/disk_interface/ultra_front_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/creative_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/creative_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/elite_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/elite_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/mega_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/mega_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/ultra_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cabletiers:block/interface/ultra_inactive"
+    }
+  ]
+}

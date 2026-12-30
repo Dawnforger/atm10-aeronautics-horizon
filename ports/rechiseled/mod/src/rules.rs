@@ -74,8 +74,8 @@ impl BlockShape {
     pub fn preserved_properties(self) -> &'static [&'static str] {
         match self {
             BlockShape::Block => &["axis"],
-            BlockShape::Slab => &["type"],
-            BlockShape::Stairs => &["facing", "half", "shape"],
+            BlockShape::Slab => &["type", "waterlogged"],
+            BlockShape::Stairs => &["facing", "half", "shape", "waterlogged"],
         }
     }
 }
@@ -243,6 +243,26 @@ impl RecipeIndex {
         self.by_item.get(item_id).copied()
     }
 
+    /// Resolve a user/command item identifier against the index, tolerating bare names
+    /// and Brigadier's default `minecraft:` prefix for `rechiseled:*` blocks.
+    pub fn resolve_id(&self, raw: &str) -> Option<&'static str> {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        if let Some((k, _)) = self.by_item.get_key_value(trimmed) {
+            return Some(*k);
+        }
+        let bare = trimmed.strip_prefix("minecraft:").unwrap_or(trimmed);
+        if !bare.contains(':') {
+            let candidate = format!("rechiseled:{bare}");
+            if let Some((k, _)) = self.by_item.get_key_value(candidate.as_str()) {
+                return Some(*k);
+            }
+        }
+        None
+    }
+
     /// Resolve the item & worth for `(family_idx, entry_idx, shape, connecting)`.
     /// When `allow_fallback` is true, falls back to the opposite connecting flag if missing.
     pub fn entry_item(
@@ -387,6 +407,20 @@ pub fn convert_by_worth(
         consumed_source,
         remainder_count: source_count - consumed_source,
     })
+}
+
+/// Exact source items consumed when `inserted_output` target items were actually inserted
+/// (rounds up so worth is never created out of thin air during partial inventory inserts).
+pub fn partial_consumed_source(
+    source_worth_milli: u32,
+    target_worth_milli: u32,
+    inserted_output: u32,
+) -> u32 {
+    if source_worth_milli == 0 || target_worth_milli == 0 || inserted_output == 0 {
+        return 0;
+    }
+    let used_worth = u64::from(inserted_output) * u64::from(target_worth_milli);
+    used_worth.div_ceil(u64::from(source_worth_milli)) as u32
 }
 
 /// Persisted selection & UI state for a chisel item.

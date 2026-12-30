@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:lime_luminax_wall"
+        "recipes": "luminax:lime_luminax_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

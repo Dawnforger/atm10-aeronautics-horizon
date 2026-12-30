@@ -7,5 +7,13 @@
     "sounds": "minecraft:iron_block",
     "requires_tool": true,
     "occludes": false
+  },
+  "state_properties": {
+    "multiblockslave": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "multiblockslave": "false"
   }
 }

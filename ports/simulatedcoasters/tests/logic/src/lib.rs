@@ -224,8 +224,42 @@ mod tests {
 
         // Re-dye and ensure disconnect clears dye entry
         assert_eq!(net.dye_anchor_edges(b, red), 1);
+        assert_eq!(net.edge_dye(b, a), Some(muted));
+        assert_eq!(net.edge_dye(a, b), Some(muted));
         assert_eq!(net.disconnect_anchor(b), vec![a]);
         assert!(net.anchor_edge_dyes.is_empty());
         assert_eq!(net.anchor_degree(a), 1);
+    }
+
+    #[test]
+    fn dimension_cascade_and_network_cleanup() {
+        let mut q = DimensionCascadeQueue::default();
+        assert!(q.schedule("minecraft:overworld", [0, 100, 0]));
+        assert!(!q.schedule("minecraft:overworld", [0, 100, 0])); // duplicate ignored
+        assert!(q.schedule("minecraft:the_nether", [0, 100, 0])); // separate dim allowed
+        assert_eq!(q.pending_count(), 2);
+        q.clear_dimension("minecraft:the_nether");
+        assert_eq!(q.pending_count(), 1);
+        assert!(q.tick().is_empty());
+        assert!(q.tick().is_empty());
+        assert_eq!(
+            q.tick(),
+            vec![("minecraft:overworld".to_string(), [0, 100, 0])]
+        );
+
+        let mut net = CoasterNetwork::default();
+        assert!(net.connect_anchors([0, 100, 0], [5, 100, 0]).is_ok());
+        assert_eq!(net.cycle_rivet([1, 100, 1]), 15);
+        assert_eq!(net.rivet_angle([1, 100, 1]), 15);
+        assert!(net.remove_rivet([1, 100, 1]));
+        assert_eq!(net.rivet_angle([1, 100, 1]), 0);
+        net.selected_anchor.insert(7, [0, 100, 0]);
+        net.selected_cart.insert(7, [2, 100, 0]);
+        net.dim_balloon_cascade.schedule("minecraft:overworld", [3, 100, 3]);
+        net.clear_all();
+        assert!(net.anchor_edges.is_empty());
+        assert!(net.selected_anchor.is_empty());
+        assert!(net.selected_cart.is_empty());
+        assert_eq!(net.dim_balloon_cascade.pending_count(), 0);
     }
 }

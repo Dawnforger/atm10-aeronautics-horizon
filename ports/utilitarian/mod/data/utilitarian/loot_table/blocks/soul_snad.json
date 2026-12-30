@@ -2,19 +2,17 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "rolls": 1.0,
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:survives_explosion"
-            }
-          ],
           "name": "utilitarian:soul_snad"
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "utilitarian:blocks/soul_snad"
 }

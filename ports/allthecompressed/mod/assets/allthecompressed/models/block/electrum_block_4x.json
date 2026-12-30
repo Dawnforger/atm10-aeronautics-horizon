@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "alltheores:block/electrum_block",
+    "all": "allthecompressed:block/compat/electrum_block",
     "overlay": "allthecompressed:block/layer_4",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/electrum_block"
   }
 }

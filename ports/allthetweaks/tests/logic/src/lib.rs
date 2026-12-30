@@ -261,3 +261,116 @@ mod tests {
         );
     }
 }
+
+/// Static schema checks over the generated MC 26.4.1 data pack (`mod/data`, `mod/assets`).
+#[cfg(test)]
+mod data_schema {
+    use std::fs;
+    use std::path::{Path, PathBuf};
+
+    fn mod_dir() -> PathBuf {
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../mod")
+    }
+
+    fn files(dir: &Path, out: &mut Vec<PathBuf>) {
+        let Ok(rd) = fs::read_dir(dir) else { return };
+        for e in rd.flatten() {
+            let p = e.path();
+            if p.is_dir() {
+                files(&p, out);
+            } else if p.extension().is_some_and(|x| x == "json") {
+                out.push(p);
+            }
+        }
+    }
+
+    fn all(sub: &str) -> Vec<(PathBuf, String)> {
+        let mut v = Vec::new();
+        files(&mod_dir().join(sub), &mut v);
+        v.into_iter()
+            .map(|p| {
+                let t = fs::read_to_string(&p).unwrap();
+                (p, t)
+            })
+            .collect()
+    }
+
+    #[test]
+    fn eight_loot_tables_use_26_schema() {
+        let loot = all("data/allthetweaks/loot_table/blocks");
+        assert_eq!(loot.len(), 8);
+        for (p, t) in loot {
+            assert!(!t.contains("bonus_rolls"), "{p:?}");
+            assert!(!t.contains("\"conditions\""), "{p:?} plural conditions");
+            assert!(t.contains("\"rolls\": 1,"), "{p:?} rolls must be int");
+            assert!(t.contains("\"condition\": {"), "{p:?} pool-level singular condition");
+            assert!(t.contains("minecraft:survives_explosion"), "{p:?}");
+        }
+    }
+
+    #[test]
+    fn eight_recipes_have_no_unresolved_foreign_tags() {
+        let recipes = all("data/allthetweaks/recipe");
+        assert_eq!(recipes.len(), 8);
+        for (p, t) in recipes {
+            assert!(!t.contains("#c:nether_stars") && !t.contains("#c:ender_pearls"), "{p:?} unresolved c: tag");
+            assert!(!t.contains("neoforge:"), "{p:?}");
+            for tag in t.split('"').filter(|s| s.starts_with('#')) {
+                let ok = tag.starts_with("#allthetweaks:")
+                    || tag.starts_with("#c:storage_blocks/")
+                    ;
+                assert!(ok, "{p:?} unexpected tag {tag}");
+            }
+        }
+    }
+
+    #[test]
+    fn eight_advancements_reward_plural_recipes() {
+        let advs = all("data/allthetweaks/advancement");
+        assert_eq!(advs.len(), 8);
+        for (p, t) in advs {
+            assert!(t.contains("\"recipes\""), "{p:?}");
+            assert!(!t.contains("neoforge:"), "{p:?}");
+            assert!(!t.contains("\"recipe\":"), "{p:?} singular recipe criterion");
+            assert!(t.contains("\"recipes\": ["), "{p:?}");
+        }
+    }
+
+    #[test]
+    fn eleven_tags_have_no_optional_entries() {
+        let mut tags = all("data/allthetweaks/tags");
+        tags.extend(all("data/c/tags"));
+        assert_eq!(tags.len(), 11);
+        for (p, t) in tags {
+            assert!(!t.contains("\"required\""), "{p:?}");
+            assert!(!t.contains("\"replace\""), "{p:?}");
+        }
+    }
+
+    #[test]
+    fn block_atlas_registers_all_jar_block_textures() {
+        let atlas = fs::read_to_string(mod_dir().join("assets/minecraft/atlases/blocks.json")).unwrap();
+        for t in ["atm_star_block", "ender_pearl_block", "greg_star_block", "nether_star_block", "trophy_atm"] {
+            assert!(atlas.contains(&format!("allthetweaks:block/{t}")), "{t}");
+        }
+    }
+
+    #[test]
+    fn no_upstream_binary_assets_in_mod_assets() {
+        let mut all_files = Vec::new();
+        fn walk(d: &Path, out: &mut Vec<PathBuf>) {
+            let Ok(rd) = fs::read_dir(d) else { return };
+            for e in rd.flatten() {
+                let p = e.path();
+                if p.is_dir() { walk(&p, out) } else { out.push(p) }
+            }
+        }
+        walk(&mod_dir().join("assets"), &mut all_files);
+        for p in all_files {
+            let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("");
+            assert!(ext == "json", "ARR_USE_JAR: unexpected asset {p:?}");
+            let s = p.to_string_lossy();
+            assert!(!s.contains("/models/") && !s.contains("/textures/") && !s.contains("/blockstates/"), "{s}");
+        }
+    }
+}

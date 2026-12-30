@@ -1,5 +1,7 @@
 {
   "itemGroup.logisticsnetworks": "Logistics Networks",
+  "advancement.logisticsnetworks.root.title": "Logistics Networks",
+  "advancement.logisticsnetworks.root.description": "Build a logistics computer, wrench, or node to begin.",
   "block.logisticsnetworks.computer": "Logistics Computer",
   "block.logisticsnetworks.server_rack": "Logistics Server",
   "item.logisticsnetworks.logistics_node": "Logistics Node",

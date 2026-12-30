@@ -3,9 +3,9 @@
   "pkg_id": "sable",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 38,
-  "tests_summary": "13/13 logic tests, 7/7 SDK/WorldOps tests, ARR clean-room content check, cargo-horizon-mod build+check OK (42514 bytes, portable)",
+  "status": "approved",
+  "parity_pct": 40,
+  "tests_summary": "13/13 logic tests, 8/8 SDK/WorldOps tests, ARR clean-room content check (0 staged, arr=0), cargo-horizon-mod build+check OK (43826 bytes, portable)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sable.hmod",
   "gaps": [

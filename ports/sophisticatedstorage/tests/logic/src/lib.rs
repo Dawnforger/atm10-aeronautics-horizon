@@ -352,4 +352,39 @@ mod tests {
         assert_eq!(decode_upgrades(&encode_upgrades(&u)), u);
         assert!(decode_upgrades("").is_empty());
     }
+
+    #[test]
+    fn all_tier_upgrade_items_and_tool_modes_roundtrip() {
+        assert_eq!(TIER_UPGRADE_ITEMS.len(), 16);
+        for item in TIER_UPGRADE_ITEMS {
+            let parsed = parse_tier_upgrade(item);
+            assert!(parsed.is_some(), "unparsed tier upgrade: {item}");
+        }
+        for mode in StorageToolMode::ALL {
+            assert_eq!(StorageToolMode::from_name(mode.as_str()), Some(mode));
+            assert!(!mode.label().is_empty());
+        }
+    }
+
+    #[test]
+    fn limited_barrel_upgrade_preserves_counts_across_all_sizes() {
+        for n in 1..=4u8 {
+            let iron = format!("sophisticatedstorage:limited_iron_barrel_{n}");
+            let diamond = format!("sophisticatedstorage:limited_diamond_barrel_{n}");
+            let netherite = format!("sophisticatedstorage:limited_netherite_barrel_{n}");
+            assert_eq!(
+                apply_tier_upgrade(&iron, "sophisticatedstorage:iron_to_diamond_tier_upgrade"),
+                Some(diamond.as_str())
+            );
+            assert_eq!(
+                apply_tier_upgrade(&diamond, "sophisticatedstorage:diamond_to_netherite_tier_upgrade"),
+                Some(netherite.as_str())
+            );
+            let spec_iron = storage_spec(&iron).unwrap();
+            let spec_netherite = storage_spec(&netherite).unwrap();
+            assert_eq!(spec_iron.slot_count(), n as usize);
+            assert_eq!(spec_netherite.slot_count(), n as usize);
+            assert!(spec_netherite.base_stack_multiplier() > spec_iron.base_stack_multiplier());
+        }
+    }
 }

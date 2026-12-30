@@ -346,4 +346,92 @@ mod tests {
                 .expect("all 112 GlassBeaconPart registrations should succeed");
         });
     }
+
+    #[test]
+    fn beacon_part_matches_all_16_vanilla_dye_colors() {
+        let host = FakeHost::new();
+        let state = fake_block_state();
+        for dye in rules::DyeColor::ALL {
+            let part = GlassBeaconPart {
+                color_rgb: dye.beacon_rgb(),
+            };
+            let mut color = None;
+            let mut event = BeaconColorMultiplierEvent {
+                state,
+                pos: BlockPos::new(0, 101, 0),
+                beacon_pos: BlockPos::new(0, 100, 0),
+                color: &mut color,
+            };
+            part.beacon_color_multiplier(&host, &mut event);
+            assert_eq!(color, Some(dye.beacon_rgb()), "mismatch for {:?}", dye);
+        }
+    }
+
+    #[test]
+    fn inspect_accepts_string_arg_and_handles_missing_arg_and_colorless() {
+        let entries = vec![ModEntry::new(
+            rules::MOD_ID,
+            Box::new(Connectedglass::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            let string_cmd = test_invocation(
+                &["connectedglass", "inspect"],
+                vec![CommandArgument::new(
+                    "block".to_owned(),
+                    CommandArgumentValue::String("connectedglass:tinted_borderless_glass_blue".to_owned()),
+                )],
+            );
+            let flow = Connectedglass.run_mod_command(
+                &mut host,
+                &mut RunModCommandEvent {
+                    source: &source,
+                    command: &string_cmd,
+                    cancelled: false,
+                },
+            );
+            assert_eq!(flow, Flow::Cancel);
+            let out = format!("{:?}", host.commands.feedback.last().unwrap());
+            assert!(out.contains("light_block=15"), "got {out}");
+            assert!(out.contains("#3C44AA"), "got {out}");
+            assert!(out.contains("silk_touch=false"), "got {out}");
+
+            let colorless_cmd = test_invocation(
+                &["connectedglass", "inspect"],
+                vec![CommandArgument::new(
+                    "block".to_owned(),
+                    CommandArgumentValue::String("connectedglass:borderless_glass".to_owned()),
+                )],
+            );
+            let flow = Connectedglass.run_mod_command(
+                &mut host,
+                &mut RunModCommandEvent {
+                    source: &source,
+                    command: &colorless_cmd,
+                    cancelled: false,
+                },
+            );
+            assert_eq!(flow, Flow::Cancel);
+            let out = format!("{:?}", host.commands.feedback.last().unwrap());
+            assert!(out.contains("beacon=none"), "got {out}");
+            assert!(out.contains("silk_touch=true"), "got {out}");
+
+            let missing_cmd = test_invocation(&["connectedglass", "inspect"], vec![]);
+            let flow = Connectedglass.run_mod_command(
+                &mut host,
+                &mut RunModCommandEvent {
+                    source: &source,
+                    command: &missing_cmd,
+                    cancelled: false,
+                },
+            );
+            assert_eq!(flow, Flow::Cancel);
+            let out = format!("{:?}", host.commands.feedback.last().unwrap());
+            assert!(out.contains("Usage: /connectedglass inspect <block:id>"), "got {out}");
+        });
+    }
 }

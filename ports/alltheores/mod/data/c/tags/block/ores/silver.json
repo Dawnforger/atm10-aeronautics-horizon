@@ -1,24 +1,9 @@
 {
   "values": [
-    {
-      "id": "alltheores:deepslate_silver_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_silver_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_silver_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_silver_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:silver_ore",
-      "required": false
-    }
+    "alltheores:deepslate_silver_ore",
+    "alltheores:end_silver_ore",
+    "alltheores:nether_silver_ore",
+    "alltheores:other_silver_ore",
+    "alltheores:silver_ore"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/peach_banner"
+    "model": "dyenamics:block/peach_banner_icon"
   }
 }

@@ -1,6 +1,6 @@
 {
   "mod_id": "almostunified",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f9831c0af109/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,7 +23,7 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"AlmostUnified: tags=29 entries=36 unified=0 substitutions=0 priorities=10 loot_unification=false loot_tables=0 loot_drops=0 duplicates=0 strip=idle\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"AlmostUnified: tags=29 entries=36 unified=0 substitutions=0 priorities=10 loot_unification=false loot_tables=0 loot_drops=0 crafts=0 block_crafts=0 duplicates=0 strip=idle\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
@@ -53,15 +53,25 @@
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"AlmostUnified Reloaded: tags=29 unified=0 duplicates=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"AlmostUnified duplicates: groups=0 duplicates=0 scanned=2107\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='AlmostUnified duplicates:' matched=True seen=['/almostunified lookup <item:id> - inspect unified target for an item', '/almostunified status - show unification lookup and runtime counters', '/almostunified strip [radius] - removes non-ore, non-bedrock blocks (0..128)', 'AlmostUnified Commands', '--------------------']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"AlmostUnified Reloaded: tags=29 unified=0 duplicates=0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
       "ok": true,
       "detail": "needle='AlmostUnified Reloaded:' matched=True seen=['/almostunified lookup <item:id> - inspect unified target for an item', '/almostunified status - show unification lookup and runtime counters', '/almostunified strip [radius] - removes non-ore, non-bedrock blocks (0..128)', 'AlmostUnified Commands', '--------------------']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/d63c23b48998d2f8\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 6.14s\nload pack tables: 6.45s\nload items: 6.93s\nHorizon: resources loaded in 7.0s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-almostunified-935597-3068.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=996183 defaults=100b62 recipes=a6fcc5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 813.998413ms\nHorizon: live features ready in 981.508178ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=6fcde9 defaults=3f7b00 recipes=439dbb\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
-  "elapsed_s": 12.28
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/d5e3a1b1ba2ca8e0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.64s\nload pack tables: 0.81s\nload items: 0.96s\nHorizon: resources loaded in 1.0s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-almostunified-393405-89913.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=9e6a00 features=6e9d75 packs=0f7e96 resources=e93090 defaults=340bb0 recipes=3b33aa\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 800.45211ms\nHorizon: live features ready in 841.601979ms\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 3.84
 }

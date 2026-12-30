@@ -1,0 +1,15 @@
+{
+  "port_id": "rechiseled_chipped",
+  "verdict": "APPROVED",
+  "parity_pct": 85,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Peer integration gap: Horizon's rechiseled port currently uses a static 44-family index rather than consuming dynamic rechiseled:chiseling recipes via host.recipes_of_type, so in-game Rechiseled menus do not yet show rechiseled_chipped's 6,865 chipped: variants (all 6,865 exist in chipped's catalog).",
+    "Java bytecode mixins (MixinChipped, MixinChippedModBlocks) have no Horizon equivalent; clean-room Rust mirrors their semantics via ServerReloadListener consuming the 275 [[jar]] recipe JSONs.",
+    "Upstream neoforge.mods.toml mentions a scrollbar, though the 1.21.1 jar contains no scrollbar/client mixin class; clean-room ScrollState math is tested in rules.rs."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (4cd04802d016...d4d0) and dist/rechiseled_chipped.hmod (26,776 B, 7 entries, 0 assets, 0 data; strict ARR_USE_JAR, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 12/12 logic + 5/5 FakeHost tests. wave_verify.py passed 17/17 steps (5.2s, 0 log errors): live ServerReloadListener loaded all 275/275 [[jar]] recipes (reload_applied=yes reload_seen=275 reload_invalid=0, unique_bases=273, unique_items=7138); all 5 subcommands (status, list 1/999, lookup, check positive/negative, group) verified live. visual: n/a (0 declared blocks)."
+}

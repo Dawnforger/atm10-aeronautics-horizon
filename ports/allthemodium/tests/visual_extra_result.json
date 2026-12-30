@@ -1,0 +1,130 @@
+{
+  "port_id": "allthemodium",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-384731c3894a/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "allthemodium:ancient_log",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'allthemodium:ancient_log'\",\"...ck 0 80 0 allthemodium:ancient_log<--[HERE]\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:demonic_log",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:soul_log",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:ancient_planks",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:demonic_planks",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:soul_planks",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:ancient_stone",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:demonic_stone",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'allthemodium:demonic_stone'\",\"...ck 2 80 2 allthemodium:demonic_stone<--[HERE]\"],\"ok\":true"
+    },
+    {
+      "block": "allthemodium:soul_stone",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Unknown block type 'allthemodium:soul_stone'\",\"...ck 4 80 2 allthemodium:soul_stone<--[HERE]\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:raw_allthemodium_block",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:raw_vibranium_block",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "allthemodium:raw_unobtainium_block",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/allthemodium_extra.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

@@ -108,16 +108,22 @@ def generate_assets() -> None:
         },
     )
 
+    # Block atlas entry for the item texture (all referenced textures must be atlased)
+    write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "single", "resource": "dummmmmmy:item/target_dummy"},
+            ]
+        },
+    )
+
     # Clean-room English localization
     write_json(
         ASSETS_DIR / "lang" / "en_us.json",
         {
             "item.dummmmmmy.target_dummy": "Target Dummy",
             "entity.dummmmmmy.target_dummy": "Target Dummy",
-            "message.dummmmmmy.dps": "DPS: %s",
-            "message.dummmmmmy.hps": "HPS: %s",
-            "message.dummmmmmy.single": "%s: %s",
-            "message.dummmmmmy.double": "%s: %s | %s",
             "death.attack.dummmmmmy.critical": "%1$s was struck critically",
             "death.attack.dummmmmmy.true": "%1$s took true damage",
             "tag.item.dummmmmmy.aquatic_mob_heads": "Aquatic Mob Heads",
@@ -208,7 +214,7 @@ def generate_data() -> None:
                 "has_the_recipe": {
                     "trigger": "minecraft:recipe_unlocked",
                     "conditions": {
-                        "recipe": "dummmmmmy:dummy_crafting",
+                        "recipes": ["dummmmmmy:dummy_crafting"],
                     },
                 },
             },

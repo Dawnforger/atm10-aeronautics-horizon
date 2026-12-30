@@ -4,12 +4,12 @@
   "pattern": [
     "ESE",
     "DBD",
-    "ESE"
+    "EDE"
   ],
   "key": {
     "E": "minecraft:ender_eye",
     "S": "minecraft:nether_star",
-    "D": "minecraft:diamond_block",
+    "D": "minecraft:diamond",
     "B": "sophisticatedbackpacks:upgrade_base"
   },
   "result": {

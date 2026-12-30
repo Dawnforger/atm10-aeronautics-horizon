@@ -621,7 +621,12 @@ pub fn load_chamber_nbt(kind: BlockKind, nbt: &Compound) -> ChamberState {
     }
 }
 
-/// Write chamber state into a block entity NBT compound.
-pub fn save_chamber_nbt(nbt: &mut Compound, state: &ChamberState) {
-    nbt.insert(CHAMBER_NBT_KEY.into(), Tag::Compound(state.to_nbt()));
+/// Write chamber state into a block entity NBT compound if changed. Returns `true` when updated.
+pub fn save_chamber_nbt_if_changed(nbt: &mut Compound, state: &ChamberState) -> bool {
+    let next = state.to_nbt();
+    if matches!(nbt.get(&CHAMBER_NBT_KEY.into()), Some(Tag::Compound(existing)) if *existing == next) {
+        return false;
+    }
+    nbt.insert(CHAMBER_NBT_KEY.into(), Tag::Compound(next));
+    true
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/extractor"
+    "model": "xycraft_machines:block/extractor"
   }
 }

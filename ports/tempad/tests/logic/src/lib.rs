@@ -166,7 +166,10 @@ mod tests {
             wallet.insert(LocationEntry::new(format!("c{i}"), "minecraft:overworld", [i as f64, 64.0, 0.0], 0.0, 0.0, LocationSource::Card)).unwrap();
         }
         assert!(wallet.is_full());
-        assert!(wallet.insert(LocationEntry::new("overflow", "minecraft:overworld", [0.0; 3], 0.0, 0.0, LocationSource::Card)).is_err());
+        assert_eq!(
+            wallet.insert(LocationEntry::new("overflow", "minecraft:overworld", [0.0; 3], 0.0, 0.0, LocationSource::Card)),
+            Err(TravelError::WalletFull)
+        );
         assert!(wallet.remove_by_name("C0").is_some());
         assert!(!wallet.is_full());
 
@@ -188,6 +191,11 @@ mod tests {
         assert!(ScreeningMode::Everyone.allows(1, 3, &wl));
         assert_eq!(ScreeningMode::Off.next().next().next(), ScreeningMode::Off);
         assert_eq!(ScreeningMode::parse("tempad:whitelist"), Some(ScreeningMode::Whitelist));
+        assert_eq!(ScreeningMode::parse("minecraft:whitelist"), Some(ScreeningMode::Whitelist));
+        assert_eq!(ScreeningMode::parse("minecraft:off"), Some(ScreeningMode::Off));
+        assert_eq!(ScreeningMode::parse("minecraft:everyone"), Some(ScreeningMode::Everyone));
+        assert_eq!(ScreeningMode::parse("whitelist"), Some(ScreeningMode::Whitelist));
+        assert_eq!(ScreeningMode::parse("minecraft:invalid"), None);
 
         let pos = compute_door_placement([0.0, 64.0, 0.0], 0.0, TIMEDOOR_PLACEMENT_DISTANCE, [99, -99, 2]);
         assert!((pos[0] - 5.0).abs() < 1e-6);
@@ -225,5 +233,31 @@ mod tests {
         assert_eq!(normalize_dim("minecraft:the_end"), "minecraft:the_end");
         assert_eq!(short_id("tempad:home"), "home");
         assert_eq!(short_id("home"), "home");
+    }
+
+    #[test]
+    fn placement_orientation_and_workstation_child_offset() {
+        assert_eq!(facing_from_yaw(0.0), "north");
+        assert_eq!(facing_from_yaw(90.0), "east");
+        assert_eq!(facing_from_yaw(180.0), "south");
+        assert_eq!(facing_from_yaw(270.0), "west");
+        assert_eq!(facing_from_yaw(-90.0), "west");
+        assert!(up_from_pitch(45.0));
+        assert!(up_from_pitch(0.0));
+        assert!(!up_from_pitch(-30.0));
+        assert_eq!(workstation_child_offset("south"), [1, 0, 0]);
+        assert_eq!(workstation_child_offset("west"), [0, 0, 1]);
+        assert_eq!(workstation_child_offset("north"), [-1, 0, 0]);
+        assert_eq!(workstation_child_offset("east"), [0, 0, -1]);
+    }
+
+    #[test]
+    fn projector_capacity_and_error_messages() {
+        let mut p = ProjectorState::new("minecraft:overworld", [0, 100, 0], 1);
+        assert_eq!(p.chronons.capacity, RUDIMENTARY_TEMPAD_CAPACITY);
+        assert_eq!(p.chronons.current, 0);
+        assert_eq!(p.chronons.insert(5_000), 4_000);
+        assert_eq!(p.chronons.current, 4_000);
+        assert_eq!(TravelError::WalletFull.message(), "Error: Card Wallet is full (18/18)");
     }
 }

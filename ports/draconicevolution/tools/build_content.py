@@ -52,7 +52,7 @@ BLOCK_SPECS: dict[str, dict] = {
     "energy_pylon": {"template": "minecraft:iron_block", "hardness": 8.0, "resistance": 30.0, "sounds": "minecraft:iron_block", "occludes": False},
     "creative_op_capacitor": {"template": "minecraft:netherite_block", "hardness": 20.0, "resistance": 1200.0, "sounds": "minecraft:netherite_block"},
     "energy_transfuser": {"template": "minecraft:iron_block", "hardness": 6.0, "resistance": 20.0, "sounds": "minecraft:iron_block", "occludes": False},
-    "generator": {"template": "minecraft:furnace", "hardness": 5.0, "resistance": 15.0, "sounds": "minecraft:iron_block"},
+    "generator": {"template": "minecraft:iron_block", "hardness": 5.0, "resistance": 15.0, "sounds": "minecraft:iron_block"},
     # Energy Crystal Network (3 tiers x 3 roles = 9 blocks)
     "basic_io_crystal": {"template": "minecraft:glass", "hardness": 3.0, "resistance": 10.0, "sounds": "minecraft:glass", "occludes": False, "light": 6},
     "basic_relay_crystal": {"template": "minecraft:glass", "hardness": 3.0, "resistance": 10.0, "sounds": "minecraft:glass", "occludes": False, "light": 6},
@@ -214,6 +214,218 @@ def clean_generated_dirs() -> None:
         sub.mkdir(parents=True, exist_ok=True)
 
 
+# Clean-room blockstate overrides for:
+# (a) 13 blocks whose upstream blockstate uses properties/multipart absent from our template
+#     (or contains invalid rotations like y=450, y=360, x=-90, y=-90), and
+# (b) 18 blocks whose upstream blockstate points to draconicevolution:block/dummy.
+# Every entry maps to a verified model without custom loaders or inverted boxes.
+BLOCKSTATE_MODEL_OVERRIDES: dict[str, str] = {
+    # 10 property-based upstream blockstates using valid jar models
+    "awakened_crafting_injector": f"{NS}:block/crafting/crafting_injector_draconic",
+    "basic_crafting_injector": f"{NS}:block/crafting/crafting_injector_draconium",
+    "wyvern_crafting_injector": f"{NS}:block/crafting/crafting_injector_wyvern",
+    "chaotic_crafting_injector": f"{NS}:block/crafting/crafting_injector_chaotic",
+    "dislocator_receptacle": f"{NS}:block/dislocator_receptacle_inactive",
+    "energy_pylon": f"{NS}:block/energy_pylon_input",
+    "fluid_gate": f"{NS}:block/fluid_gate",
+    "flux_gate": f"{NS}:block/flux_gate",
+    "potentiometer": f"{NS}:block/potentiometer",
+    "rain_sensor": f"{NS}:block/rain_sensor",
+    # 3 multipart/inverted-box upstream blockstates using clean-room models
+    "generator": f"{NS}:block/generator",
+    "grinder": f"{NS}:block/grinder",
+    "portal": f"{NS}:block/portal",
+    # 18 dummy.json BER blocks using clean-room models
+    "chaos_crystal": f"{NS}:block/chaos_crystal",
+    "chaos_crystal_part": f"{NS}:block/chaos_crystal_part",
+    "comet_spawner": f"{NS}:block/comet_spawner",
+    "draconium_chest": f"{NS}:block/draconium_chest",
+    "placed_item": f"{NS}:block/placed_item",
+    "reactor_core": f"{NS}:block/reactor_core",
+    "reactor_injector": f"{NS}:block/reactor_injector",
+    "reactor_stabilizer": f"{NS}:block/reactor_stabilizer",
+    "structure_block": f"{NS}:block/structure_block",
+    "basic_io_crystal": f"{NS}:block/basic_io_crystal",
+    "basic_relay_crystal": f"{NS}:block/basic_relay_crystal",
+    "basic_wireless_crystal": f"{NS}:block/basic_wireless_crystal",
+    "wyvern_io_crystal": f"{NS}:block/wyvern_io_crystal",
+    "wyvern_relay_crystal": f"{NS}:block/wyvern_relay_crystal",
+    "wyvern_wireless_crystal": f"{NS}:block/wyvern_wireless_crystal",
+    "draconic_io_crystal": f"{NS}:block/draconic_io_crystal",
+    "draconic_relay_crystal": f"{NS}:block/draconic_relay_crystal",
+    "draconic_wireless_crystal": f"{NS}:block/draconic_wireless_crystal",
+}
+
+# Clean-room block models referencing ONLY verified 16x16 / 32x32 tile textures in [[jar]].
+CLEAN_BLOCK_MODELS: dict[str, dict] = {
+    "generator": {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": f"{NS}:block/parts/machine_fan",
+            "bottom": f"{NS}:block/parts/machine_frame",
+            "side": f"{NS}:block/parts/machine_side",
+        },
+    },
+    "grinder": {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": f"{NS}:block/parts/machine_top",
+            "bottom": f"{NS}:block/parts/black",
+            "side": f"{NS}:block/parts/machine_frame",
+        },
+    },
+    "portal": {
+        "parent": "minecraft:block/cube_all",
+        "textures": {"all": f"{NS}:block/portal"},
+    },
+    "chaos_crystal": {
+        "parent": "minecraft:block/cube_all",
+        "textures": {"all": f"{NS}:block/crafting/injector_core_chaotic"},
+    },
+    "chaos_crystal_part": {
+        "parent": "minecraft:block/cube_all",
+        "textures": {"all": f"{NS}:block/crafting/injector_core_chaotic"},
+    },
+    "comet_spawner": {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": f"{NS}:block/stabilized_spawner",
+            "bottom": f"{NS}:block/infused_obsidian",
+            "side": f"{NS}:block/infused_obsidian",
+        },
+    },
+    "draconium_chest": {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": f"{NS}:block/draconium_block",
+            "bottom": f"{NS}:block/draconium_block",
+            "side": f"{NS}:block/parts/machine_frame",
+        },
+    },
+    "placed_item": {
+        "parent": "minecraft:block/cube_all",
+        "textures": {"all": f"{NS}:block/parts/machine_frame"},
+    },
+    "reactor_core": {
+        "parent": "minecraft:block/cube_all",
+        "textures": {"all": f"{NS}:block/reactor/reactor_core_texture"},
+    },
+    "reactor_injector": {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": f"{NS}:block/crafting/injector_core_draconic",
+            "bottom": f"{NS}:block/parts/machine_frame",
+            "side": f"{NS}:block/parts/machine_side",
+        },
+    },
+    "reactor_stabilizer": {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": f"{NS}:block/energy_core/stabilizer_sphere",
+            "bottom": f"{NS}:block/parts/machine_frame",
+            "side": f"{NS}:block/energy_core_stabilizer",
+        },
+    },
+    "structure_block": {
+        "parent": "minecraft:block/cube_all",
+        "textures": {"all": f"{NS}:block/parts/machine_frame"},
+    },
+}
+
+CRYSTAL_TIER_TEX = {
+    "basic": f"{NS}:block/crafting/injector_core_draconium",
+    "wyvern": f"{NS}:block/crafting/injector_core_wyvern",
+    "draconic": f"{NS}:block/crafting/injector_core_draconic",
+}
+CRYSTAL_ROLE_CAP = {
+    "io": f"{NS}:block/energy_core/energy_core_base",
+    "relay": f"{NS}:block/crafting/injector_ring",
+    "wireless": f"{NS}:block/energy_core/stabilizer_sphere",
+}
+for _tier, _side_tex in CRYSTAL_TIER_TEX.items():
+    for _role, _cap_tex in CRYSTAL_ROLE_CAP.items():
+        _cid = f"{_tier}_{_role}_crystal"
+        CLEAN_BLOCK_MODELS[_cid] = {
+            "parent": "minecraft:block/block",
+            "textures": {
+                "side": _side_tex,
+                "cap": _cap_tex,
+                "particle": _side_tex,
+            },
+            "elements": [
+                {
+                    "from": [4, 2, 4],
+                    "to": [12, 14, 12],
+                    "faces": {
+                        "north": {"uv": [0, 0, 16, 16], "texture": "#side"},
+                        "south": {"uv": [0, 0, 16, 16], "texture": "#side"},
+                        "east": {"uv": [0, 0, 16, 16], "texture": "#side"},
+                        "west": {"uv": [0, 0, 16, 16], "texture": "#side"},
+                        "up": {"uv": [0, 0, 16, 16], "texture": "#cap"},
+                        "down": {"uv": [0, 0, 16, 16], "texture": "#cap"},
+                    },
+                }
+            ],
+        }
+
+# Clean-room item model overrides eliminating ALL 46 codechickenlib:class custom loaders
+# plus pointing generator/grinder/chaos_crystal/portal/structure_block at clean block models.
+CLEAN_ITEM_MODELS: dict[str, dict] = {
+    # 13 block items replacing codechickenlib:class (9 crystals + chest + 3 reactor)
+    **{
+        bid: {"parent": f"{NS}:block/{bid}"}
+        for bid in (
+            "basic_io_crystal", "basic_relay_crystal", "basic_wireless_crystal",
+            "wyvern_io_crystal", "wyvern_relay_crystal", "wyvern_wireless_crystal",
+            "draconic_io_crystal", "draconic_relay_crystal", "draconic_wireless_crystal",
+            "draconium_chest", "reactor_core", "reactor_injector", "reactor_stabilizer",
+        )
+    },
+    # 5 block items replacing missing block parents / inverted models
+    **{
+        bid: {"parent": f"{NS}:block/{bid}"}
+        for bid in ("chaos_crystal", "portal", "structure_block", "generator", "grinder")
+    },
+    # 17 handheld tools/weapons/staffs replacing codechickenlib:class (using verified jar PNGs)
+    **{
+        iid: {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/tools/{iid}"}}
+        for iid in (
+            "wyvern_axe", "wyvern_hoe", "wyvern_pickaxe", "wyvern_shovel", "wyvern_sword",
+            "draconic_axe", "draconic_hoe", "draconic_pickaxe", "draconic_shovel", "draconic_sword", "draconic_staff",
+            "chaotic_axe", "chaotic_hoe", "chaotic_pickaxe", "chaotic_shovel", "chaotic_sword", "chaotic_staff",
+        )
+    },
+    # 6 bows & chestpieces replacing codechickenlib:class (using verified jar PNGs)
+    **{
+        iid: {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/tools/{iid}"}}
+        for iid in (
+            "wyvern_bow", "wyvern_chestpiece",
+            "draconic_bow", "draconic_chestpiece",
+            "chaotic_bow", "chaotic_chestpiece",
+        )
+    },
+    # 10 non-equipment items replacing codechickenlib:class (square 16x16 textures only)
+    "chaos_shard": {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/nether_star"}},
+    "large_chaos_frag": {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/crafting/injector_core_chaotic"}},
+    "medium_chaos_frag": {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/amethyst_shard"}},
+    "small_chaos_frag": {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/echo_shard"}},
+    "mob_soul": {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/ghast_tear"}},
+    "reactor_prt_focus_ring": {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/crafting/injector_ring"}},
+    "reactor_prt_in_rotor": {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/energy_core/stabilizer_sphere"}},
+    "reactor_prt_out_rotor": {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/energy_core/energy_core_base"}},
+    "reactor_prt_rotor_full": {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/reactor/reactor_core_texture"}},
+    "reactor_prt_stab_frame": {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/energy_core_stabilizer"}},
+}
+
+ORE_BLOCKS = {
+    "overworld_draconium_ore",
+    "deepslate_draconium_ore",
+    "nether_draconium_ore",
+    "end_draconium_ore",
+}
+NO_DROP_BLOCKS = {"chaos_crystal", "chaos_crystal_part", "comet_spawner", "portal"}
+
+
 def write_blocks() -> int:
     count = 0
     for block_id, spec in sorted(BLOCK_SPECS.items()):
@@ -237,6 +449,70 @@ def write_blocks() -> int:
         if decl["item"]:
             cc.write_item_definition(MOD_DIR, NS, block_id, f"{NS}:item/{block_id}")
         count += 1
+    return count
+
+
+def write_clean_asset_overrides() -> tuple[int, int, int]:
+    for bid, model_ref in sorted(BLOCKSTATE_MODEL_OVERRIDES.items()):
+        cc.write_json(
+            MOD_DIR / "assets" / NS / "blockstates" / f"{bid}.json",
+            {"variants": {"": {"model": model_ref}}},
+        )
+    for bid, model_json in sorted(CLEAN_BLOCK_MODELS.items()):
+        cc.write_json(
+            MOD_DIR / "assets" / NS / "models" / "block" / f"{bid}.json",
+            model_json,
+        )
+    for iid, model_json in sorted(CLEAN_ITEM_MODELS.items()):
+        cc.write_json(
+            MOD_DIR / "assets" / NS / "models" / "item" / f"{iid}.json",
+            model_json,
+        )
+    return len(BLOCKSTATE_MODEL_OVERRIDES), len(CLEAN_BLOCK_MODELS), len(CLEAN_ITEM_MODELS)
+
+
+def write_clean_loot_and_tags() -> int:
+    count = 0
+    pickaxe_blocks: list[str] = []
+    diamond_blocks: list[str] = []
+    for bid, spec in sorted(BLOCK_SPECS.items()):
+        if bid in NO_DROP_BLOCKS:
+            table: dict = {"type": "minecraft:block"}
+        elif bid in ORE_BLOCKS:
+            table = {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "rolls": 4,
+                        "entries": [{"type": "minecraft:item", "name": f"{NS}:draconium_dust"}],
+                    }
+                ],
+            }
+        else:
+            table = {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "rolls": 1,
+                        "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
+                    }
+                ],
+            }
+        cc.write_json(MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{bid}.json", table)
+        count += 1
+        if spec.get("hardness", 0.0) >= 0.0 and spec.get("sounds") != "minecraft:glass":
+            pickaxe_blocks.append(f"{NS}:{bid}")
+        if spec.get("requires_tool"):
+            diamond_blocks.append(f"{NS}:{bid}")
+
+    cc.write_json(
+        MOD_DIR / "data" / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json",
+        {"replace": False, "values": pickaxe_blocks},
+    )
+    cc.write_json(
+        MOD_DIR / "data" / "minecraft" / "tags" / "block" / "needs_diamond_tool.json",
+        {"replace": False, "values": diamond_blocks},
+    )
     return count
 
 
@@ -264,7 +540,7 @@ def write_creative_tab() -> None:
     cc.write_json(
         MOD_DIR / "data" / NS / "horizon" / "creative_tab" / f"{NS}.json",
         {
-            "title": "itemGroup.draconicevolution",
+            "title": "Draconic Evolution",
             "icon": f"{NS}:draconic_chestpiece",
             "items": items,
         },
@@ -293,8 +569,15 @@ def main() -> None:
     ensure_use_jar()
     blocks = write_blocks()
     items = write_items()
+    bs_ov, bm_ov, im_ov = write_clean_asset_overrides()
+    loot_cnt = write_clean_loot_and_tags()
     write_creative_tab()
-    print(f"[ARR_USE_JAR] Generated clean-room Horizon 26.4.1 declarations: blocks={blocks} items={items} (0 upstream asset files copied)")
+    print(
+        f"[ARR_USE_JAR] Generated clean-room Horizon 26.4.1 declarations: "
+        f"blocks={blocks} items={items} loot_tables={loot_cnt} "
+        f"clean_overrides(bs={bs_ov}, block_models={bm_ov}, item_models={im_ov}) "
+        f"(0 upstream binary assets copied)"
+    )
 
 
 if __name__ == "__main__":

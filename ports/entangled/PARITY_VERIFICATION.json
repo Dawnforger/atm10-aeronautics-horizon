@@ -1,0 +1,18 @@
+{
+  "port_id": "entangled",
+  "verdict": "APPROVED",
+  "parity_pct": 86,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Client-side EntangledBlockEntityRenderer (rotating bound block inside frame), EntangledBlockItemRenderer, and highlight overlay not ported.",
+    "Dynamic proxying of arbitrary custom BlockCapability types unavailable in Horizon 0342a42 (all 4 built-ins ITEMS/FLUIDS/ENERGY/ENERGY_LONG proxied with depth cap 10).",
+    "LevelHost lacks level_analog_output(pos) for arbitrary non-storage vanilla blocks.",
+    "Placing an entangled:block carrying an invalid binding leaves it unbound with an error instead of cancelling placement.",
+    "Runtime config is held in memory only (no TOML persistence).",
+    "Optional Jade/WAILA/TOP plugins omitted."
+  ],
+  "notes": "Verified SHA-512 of entangled-1.3.21-neoforge-mc1.21.jar, dist/entangled.hmod (40,152 B, 20 entries, 0 ARR leaks), texture_audit 100% ok=True blk=1/1 itm=2/2 arr=0, 1/1 MC 26.4.1 loot table, 3/3 clean recipes, 2/2 MC 26.4.1 advancements, wave_verify.py 34/34 (6.32s, 0 log errors; chest-protection, self-bind, maxDistance, unbind, loot give mine dropped 1 Entangled Block), and visual_block_check.py PASS (1/1 crisp crimson-plum riveted block, 0 texture warnings)."
+}

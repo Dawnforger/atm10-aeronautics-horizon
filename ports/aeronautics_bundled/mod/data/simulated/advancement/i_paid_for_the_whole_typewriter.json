@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:linked_typewriter"
+    },
+    "title": {
+      "translate": "advancement.simulated.i_paid_for_the_whole_typewriter"
+    },
+    "description": {
+      "translate": "advancement.simulated.i_paid_for_the_whole_typewriter.desc"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:get_a_grip",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

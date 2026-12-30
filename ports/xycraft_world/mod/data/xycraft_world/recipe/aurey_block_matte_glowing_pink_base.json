@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "xycraft_world:aurey_block_matte_pink",
+    "minecraft:glow_ink_sac"
+  ],
+  "result": {
+    "id": "xycraft_world:aurey_block_matte_glowing_pink",
+    "count": 1
+  }
+}

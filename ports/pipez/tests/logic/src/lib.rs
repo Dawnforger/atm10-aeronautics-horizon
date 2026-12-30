@@ -252,7 +252,8 @@ mod tests {
             Dir::West
         ));
 
-        // Destination-scoped filter
+        // Destination-scoped filter matches upstream PipeType.canInsert:
+        // normal rules only constrain destinations they apply to; p2 has no rule scoped to it.
         let dst_filter = FilterRule {
             target: "minecraft:iron_ingot".into(),
             invert: false,
@@ -272,11 +273,80 @@ mod tests {
         assert!(!can_insert(
             Some(Upgrade::Ultimate),
             FilterMode::Whitelist,
-            &[dst_filter],
+            &[dst_filter.clone()],
+            "minecraft:cobblestone",
+            &[],
+            false,
+            p1,
+            Dir::West
+        ));
+        assert!(can_insert(
+            Some(Upgrade::Ultimate),
+            FilterMode::Whitelist,
+            &[dst_filter.clone()],
             "minecraft:iron_ingot",
             &[],
             false,
             p2,
+            Dir::West
+        ));
+        // Inverted destination-scoped filter blocks cobblestone only at p1 in whitelist mode.
+        let inv_dst = FilterRule {
+            target: "minecraft:cobblestone".into(),
+            invert: true,
+            exact_components: false,
+            destination: Some((p1, Dir::West)),
+        };
+        assert!(!can_insert(
+            Some(Upgrade::Ultimate),
+            FilterMode::Whitelist,
+            &[inv_dst.clone()],
+            "minecraft:cobblestone",
+            &[],
+            false,
+            p1,
+            Dir::West
+        ));
+        assert!(can_insert(
+            Some(Upgrade::Ultimate),
+            FilterMode::Whitelist,
+            &[inv_dst.clone()],
+            "minecraft:cobblestone",
+            &[],
+            false,
+            p2,
+            Dir::West
+        ));
+        // Blacklist with normal filter scoped to p1 blocks iron at p1 and also skips p2 (upstream quirk).
+        assert!(!can_insert(
+            Some(Upgrade::Ultimate),
+            FilterMode::Blacklist,
+            &[dst_filter.clone()],
+            "minecraft:iron_ingot",
+            &[],
+            false,
+            p1,
+            Dir::West
+        ));
+        assert!(can_insert(
+            Some(Upgrade::Ultimate),
+            FilterMode::Blacklist,
+            &[dst_filter],
+            "minecraft:gold_ingot",
+            &[],
+            false,
+            p1,
+            Dir::West
+        ));
+        // Blacklist with inverted rule allows the inverted item while blocking others at p1.
+        assert!(can_insert(
+            Some(Upgrade::Ultimate),
+            FilterMode::Blacklist,
+            &[inv_dst],
+            "minecraft:cobblestone",
+            &[],
+            false,
+            p1,
             Dir::West
         ));
 

@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:netherite_chestplate",
+  "template": "minecraft:diamond_chestplate",
   "max_stack_size": 1,
   "rarity": "epic",
   "components": {
@@ -8,7 +8,9 @@
       "value": 30
     },
     "minecraft:equippable": {
-      "slot": "chest"
+      "slot": "chest",
+      "equip_sound": "minecraft:block.amethyst_block.resonate",
+      "asset_id": "minecraft:diamond"
     },
     "minecraft:attribute_modifiers": [
       {
@@ -28,7 +30,7 @@
       {
         "type": "minecraft:knockback_resistance",
         "id": "ars_elemancy:elemancer_chestplate_knockback_resistance",
-        "amount": 0.1,
+        "amount": 0.05,
         "operation": "add_value",
         "slot": "chest"
       }

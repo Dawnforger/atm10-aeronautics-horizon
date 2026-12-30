@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/blaze_rod_block"
+        "recipes": [
+          "allthecompressed:decompress/blaze_rod_block"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

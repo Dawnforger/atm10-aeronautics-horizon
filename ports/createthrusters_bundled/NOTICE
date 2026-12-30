@@ -1,6 +1,8 @@
 Create Gadgets & Gizmos Bundled Horizon Port
 Original mod: Create Gadgets & Gizmos Bundled (createthrusters_bundled)
 Authors: Rieno
-License: Read attached LICENSE.md
-URL: https://github.com/
-Asset policy: ARR_USE_JAR
+Upstream split license:
+  - Outer wrapper (createthrusters_bundled): All Rights Reserved (LICENSE.md, Copyright (c) 2026 Rieno)
+  - Nested createthrusters-2.0-pre-release-4.jar: All Rights Reserved
+  - Nested gadgetsngizmos-2.0.0-Beta-4.jar: MIT License
+Asset policy: ARR_USE_JAR (100% clean-room procedural assets; zero upstream ARR assets bundled)

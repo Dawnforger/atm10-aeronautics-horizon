@@ -15,6 +15,7 @@ use rules::{
     EXTRACT_SLOTS, INSERT_SLOTS, REQUEST_PATTERN_ITEM, TOTAL_SLOTS,
 };
 use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Shared runtime state across global hooks and block-entity parts.
@@ -27,6 +28,10 @@ pub struct BridgeRuntime {
     pending_redstone: Mutex<BTreeMap<BridgePos, u8>>,
     /// Pending command edits (`address`, `priority`, `freq`, `request`, `stock`) applied on next BE tick.
     pending_ops: Mutex<BTreeMap<BridgePos, Vec<PendingOp>>>,
+    /// Whether `ae2` was detected in `RegistrationContext::mods()`.
+    ae2_loaded: AtomicBool,
+    /// Whether `create` was detected in `RegistrationContext::mods()`.
+    create_loaded: AtomicBool,
 }
 
 #[derive(Clone, Debug)]
@@ -45,6 +50,20 @@ impl BridgeRuntime {
 
     fn take_ops(&self, pos: &BridgePos) -> Vec<PendingOp> {
         lock(&self.pending_ops).remove(pos).unwrap_or_default()
+    }
+
+    fn clear_pos(&self, bpos: &BridgePos) {
+        lock(&self.network).remove(bpos);
+        lock(&self.pending_redstone).remove(bpos);
+        lock(&self.pending_ops).remove(bpos);
+    }
+
+    fn clear_pos_matching(&self, pos: [i32; 3], freq_id: u128) {
+        let removed = lock(&self.network).remove_at_pos_matching(pos, freq_id);
+        if removed > 0 {
+            lock(&self.pending_redstone).retain(|k, _| k.pos != pos);
+            lock(&self.pending_ops).retain(|k, _| k.pos != pos);
+        }
     }
 
     fn apply_ops(&self, pos: &BridgePos, state: &mut BridgeState) -> bool {
@@ -117,6 +136,7 @@ const COMMANDS: &[&str] = &[
     "stockbridge status",
     "stockbridge links",
     "stockbridge info <pos:block_pos>",
+    "stockbridge patterns <pos:block_pos>",
     "stockbridge address <pos:block_pos> <address:text>",
     "stockbridge priority <pos:block_pos> <priority:integer>",
     "stockbridge bind <pos:block_pos> <freq:word>",
@@ -131,7 +151,14 @@ pub struct Createstockbridge {
 
 #[mod_api::horizon_mod]
 impl Hooks for Createstockbridge {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
+        self.runtime
+            .ae2_loaded
+            .store(ctx.mods().get(rules::AE2_MOD_ID).is_some(), Ordering::Relaxed);
+        self.runtime
+            .create_loaded
+            .store(ctx.mods().get(rules::CREATE_MOD_ID).is_some(), Ordering::Relaxed);
+
         let be_key = r
             .block_entity_type("ae_bridge")
             .blocks(&[AE_BRIDGE_BLOCK])
@@ -144,6 +171,14 @@ impl Hooks for Createstockbridge {
 
         let pattern_key = r.item_key(REQUEST_PATTERN_ITEM);
         r.item_part(pattern_key, RequestPatternPart);
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let ae2 = self.runtime.ae2_loaded.load(Ordering::Relaxed);
+        let create = self.runtime.create_loaded.load(Ordering::Relaxed);
+        event
+            .files
+            .extend(rules::conditional_data_pack_files(ae2, create));
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -199,6 +234,18 @@ fn handle_command(rt: &BridgeRuntime, _host: &mut dyn ServerHost, cmd: &CommandI
             let state = lock(&rt.network).get(&bpos).cloned();
             match state {
                 Some(s) => Some(game::format_bridge_summary(pos, &s)),
+                None => Some(format!(
+                    "No active AE Stock Bridge tracked at {},{},{} (place createstockbridge:ae_bridge and let it tick).",
+                    pos[0], pos[1], pos[2]
+                )),
+            }
+        }
+        ["stockbridge", "patterns", ..] => {
+            let pos = arg_block_pos(&cmd.arguments, 0)?;
+            let bpos = BridgePos::new(dim, pos);
+            let state = lock(&rt.network).get(&bpos).cloned();
+            match state {
+                Some(s) => Some(game::format_patterns_list(pos, &s)),
                 None => Some(format!(
                     "No active AE Stock Bridge tracked at {},{},{} (place createstockbridge:ae_bridge and let it tick).",
                     pos[0], pos[1], pos[2]
@@ -353,6 +400,16 @@ impl BlockPart for BridgeBlockEntityPart {
         game::tell(host, event.click.player, msg);
         Some(InteractionResult::SuccessServer)
     }
+
+    fn on_destroyed_by_player(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        let bpos = BridgePos::new(host.dimension().to_owned(), event.pos);
+        self.0.clear_pos(&bpos);
+        None
+    }
 }
 
 #[mod_api::horizon_part]
@@ -365,28 +422,50 @@ impl BlockEntityPart for BridgeBlockEntityPart {
         event.ticks = true;
     }
 
+    fn can_place_item(&self, event: &mut CanPlaceItemEvent<'_>) -> Option<bool> {
+        // Mirror StockBridgeInventory: automation may insert into 0..9 only, never extract slots 9..18.
+        Some((event.slot as usize) < INSERT_SLOTS)
+    }
+
+    fn pre_remove_side_effects(
+        &self,
+        _level: &mut dyn LevelRandomHost,
+        event: &mut PreRemoveSideEffectsEvent<'_>,
+    ) {
+        let state = game::read_bridge_nbt(&event.entity.nbt);
+        self.0
+            .clear_pos_matching([event.pos.x, event.pos.y, event.pos.z], state.freq_id);
+    }
+
+    fn on_chunk_unloaded(&self, _host: HostSide, event: &mut OnChunkUnloadedEvent<'_>) {
+        let state = game::read_bridge_nbt(&event.entity.nbt);
+        self.0.clear_pos_matching(event.pos, state.freq_id);
+    }
+
     fn block_entity_tick(&self, host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
         let dim = host.dimension().to_owned();
         let bpos = BridgePos::new(dim, event.pos);
         let mut state = game::read_bridge_nbt(&event.entity.nbt);
         let mut changed = self.0.apply_ops(&bpos, &mut state);
 
-        // 1. Drain insert slots (0..9) into local stock buffer (mirrors AEStockBridgeBlockEntity.tick()).
-        for slot in 0..INSERT_SLOTS {
-            if let Some(stack) = event.entity.items.get(slot).and_then(Option::as_ref) {
-                let count = stack.count() as i64;
-                if count > 0 {
-                    let item_id = game::stack_item_id(&*host, stack);
-                    if !item_id.is_empty() {
-                        state.ingest_local_stock(&item_id, count);
-                        event.entity.items[slot] = None;
-                        changed = true;
+        // 1. Drain insert slots (0..9) into local stock buffer when online (mirrors AEStockBridgeBlockEntity.tick()).
+        if state.online {
+            for slot in 0..INSERT_SLOTS {
+                if let Some(stack) = event.entity.items.get(slot).and_then(Option::as_ref) {
+                    let count = stack.count() as i64;
+                    if count > 0 {
+                        let item_id = game::stack_item_id(&*host, stack);
+                        if !item_id.is_empty() {
+                            state.ingest_local_stock(&item_id, count);
+                            event.entity.items[slot] = None;
+                            changed = true;
+                        }
                     }
                 }
             }
         }
 
-        // 2. Keep network registry up to date.
+        // 2. Keep network registry up to date and sync staggered every 20 ticks.
         let now = *lock(&self.0.tick);
         let is_sync = rules::should_sync_tick(now, event.pos);
         let fulfilled = {
@@ -397,6 +476,7 @@ impl BlockEntityPart for BridgeBlockEntityPart {
                 changed = true;
             }
             if is_sync && state.freq_id != 0 {
+                let prev_summary = state.remote_summary.clone();
                 let summary = net.aggregate_summary(state.freq_id, &bpos);
                 let dispatched = state.process_sync_tick(&summary.items, |_| DEFAULT_MAX_STACK_SIZE);
                 if !dispatched.is_empty() {
@@ -405,6 +485,9 @@ impl BlockEntityPart for BridgeBlockEntityPart {
                     changed = true;
                     got
                 } else {
+                    if state.remote_summary != prev_summary {
+                        net.upsert(bpos.clone(), state.clone());
+                    }
                     Vec::new()
                 }
             } else {
@@ -412,10 +495,32 @@ impl BlockEntityPart for BridgeBlockEntityPart {
             }
         };
 
-        // 3. Place fulfilled items into extract buffer (9..18); any overflow stays in local stock.
+        // 3. Place fulfilled items into extract buffer (9..18): merge partial stacks first, then empty slots.
         for (item_id, count) in fulfilled {
             let mut rem = count.clamp(0, i64::from(i32::MAX)) as u32;
-            for slot in INSERT_SLOTS..(INSERT_SLOTS + EXTRACT_SLOTS) {
+            let extract_end = (INSERT_SLOTS + EXTRACT_SLOTS).min(event.entity.items.len());
+            // Pass 1: merge into existing matching partial stacks.
+            for slot in INSERT_SLOTS..extract_end {
+                if rem == 0 {
+                    break;
+                }
+                if let Some(existing) = event.entity.items.get(slot).and_then(Option::as_ref)
+                    && game::stack_item_id(&*host, existing) == item_id
+                {
+                    let cur = existing.count();
+                    let cap = DEFAULT_MAX_STACK_SIZE as u32;
+                    if cur < cap {
+                        let add = rem.min(cap - cur);
+                        if let Some(merged) = game::make_stack(&*host, &item_id, cur + add) {
+                            event.entity.items[slot] = Some(merged);
+                            rem -= add;
+                            changed = true;
+                        }
+                    }
+                }
+            }
+            // Pass 2: occupy empty slots.
+            for slot in INSERT_SLOTS..extract_end {
                 if rem == 0 {
                     break;
                 }
@@ -546,5 +651,173 @@ mod tests {
             1,
             "address command should queue pending op for BE at 1,64,2"
         );
+    }
+
+    #[test]
+    fn data_pack_files_gated_on_ae2_and_create() {
+        let mod_inst = Createstockbridge::default();
+        let mut host = FakeHost::new();
+
+        // Standalone: neither ae2 nor create loaded -> 0 overlay files.
+        let mut files = Vec::new();
+        let mut ev = DataPackFilesEvent { files: &mut files };
+        mod_inst.data_pack_files(&mut host, &mut ev);
+        assert!(files.is_empty());
+
+        // Only one mod loaded -> still 0 overlay files.
+        mod_inst.runtime.ae2_loaded.store(true, Ordering::Relaxed);
+        let mut ev2 = DataPackFilesEvent { files: &mut files };
+        mod_inst.data_pack_files(&mut host, &mut ev2);
+        assert!(files.is_empty());
+
+        // Both loaded -> emits recipe + advancement.
+        mod_inst.runtime.create_loaded.store(true, Ordering::Relaxed);
+        let mut ev3 = DataPackFilesEvent { files: &mut files };
+        mod_inst.data_pack_files(&mut host, &mut ev3);
+        assert_eq!(files.len(), 2);
+        assert_eq!(files[0].0, rules::AE_BRIDGE_RECIPE_KEY);
+        assert_eq!(files[1].0, rules::AE_BRIDGE_ADVANCEMENT_KEY);
+    }
+
+    #[test]
+    fn commands_cover_patterns_priority_bind_stock_request_and_links() {
+        let mod_inst = Createstockbridge::default();
+        let mut host = FakeHost::new();
+        let src = CommandSource::Console {
+            permission: PermissionLevel::Admins,
+        };
+        let pos = [0, 100, 0];
+
+        let run = |inst: &Createstockbridge,
+                   host: &mut FakeHost,
+                   lits: Vec<&str>,
+                   args: Vec<CommandArgument>| {
+            let inv = CommandInvocation::new(
+                lits.into_iter().map(String::from).collect(),
+                args,
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ev = RunModCommandEvent {
+                source: &src,
+                command: &inv,
+                cancelled: false,
+            };
+            inst.run_mod_command(host, &mut ev)
+        };
+
+        // Pre-seed a bridge in runtime network so info/patterns/links see live state.
+        let bpos = BridgePos::new("minecraft:overworld", pos);
+        let mut st = BridgeState::new(77);
+        st.remote_summary.insert("minecraft:iron_ingot".into(), 64);
+        lock(&mod_inst.runtime.network).upsert(bpos.clone(), st);
+
+        assert_eq!(
+            run(&mod_inst, &mut host, vec!["stockbridge", "links"], vec![]),
+            Flow::Cancel
+        );
+        assert_eq!(
+            run(
+                &mod_inst,
+                &mut host,
+                vec!["stockbridge", "info"],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos))],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(
+            run(
+                &mod_inst,
+                &mut host,
+                vec!["stockbridge", "patterns"],
+                vec![CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos))],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(
+            run(
+                &mod_inst,
+                &mut host,
+                vec!["stockbridge", "priority"],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new("priority".into(), CommandArgumentValue::Integer(250)),
+                ],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(
+            run(
+                &mod_inst,
+                &mut host,
+                vec!["stockbridge", "bind"],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new("freq".into(), CommandArgumentValue::String("new".into())),
+                ],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(
+            run(
+                &mod_inst,
+                &mut host,
+                vec!["stockbridge", "stock"],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new(
+                        "item".into(),
+                        CommandArgumentValue::String("minecraft:copper_ingot".into()),
+                    ),
+                    CommandArgument::new("count".into(), CommandArgumentValue::Integer(32)),
+                ],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(
+            run(
+                &mod_inst,
+                &mut host,
+                vec!["stockbridge", "request"],
+                vec![
+                    CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos(pos)),
+                    CommandArgument::new(
+                        "item".into(),
+                        CommandArgumentValue::String("minecraft:iron_ingot".into()),
+                    ),
+                    CommandArgument::new("count".into(), CommandArgumentValue::Integer(16)),
+                ],
+            ),
+            Flow::Cancel
+        );
+
+        let updated = lock(&mod_inst.runtime.network).get(&bpos).unwrap().clone();
+        assert_eq!(updated.priority, 250);
+        assert_ne!(updated.freq_id, 77);
+        assert_eq!(updated.local_stock.get("minecraft:copper_ingot"), Some(&32));
+        assert_eq!(updated.item_requests.get("minecraft:iron_ingot"), Some(&16));
+
+        // Verify clear_pos removes both network entry and pending ops.
+        mod_inst.runtime.clear_pos(&bpos);
+        assert!(lock(&mod_inst.runtime.network).get(&bpos).is_none());
+        assert!(lock(&mod_inst.runtime.pending_ops).get(&bpos).is_none());
+    }
+
+    #[test]
+    fn commands_validate_placeholders_and_text_last() {
+        for usage in COMMANDS {
+            for tok in usage.split_whitespace() {
+                if tok.starts_with('<') {
+                    assert!(tok.ends_with('>'), "unclosed placeholder in {usage}");
+                    assert!(tok.contains(':'), "placeholder missing :kind in {usage}");
+                }
+            }
+            if let Some(pos) = usage.find(":text>") {
+                assert!(
+                    pos + ":text>".len() == usage.len(),
+                    "text argument must be last in {usage}"
+                );
+            }
+        }
     }
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "special_lanterns",
+  "pattern": [
+    "I I",
+    " N ",
+    "I I"
+  ],
+  "key": {
+    "N": "minecraft:torch",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "mcwlights:cross_lantern"
+  }
+}

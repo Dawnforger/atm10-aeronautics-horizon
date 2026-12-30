@@ -25,24 +25,95 @@
       "cmd": "give @p mcwbridges:pliers 1"
     },
     {
+      "action": "assert_message",
+      "contains": "pliers"
+    },
+    {
       "action": "command",
       "cmd": "give @p mcwbridges:oak_log_bridge_middle 4"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 mcwbridges:iron_bridge[connection=middle_ns]"
+      "cmd": "setblock 0 100 0 mcwbridges:stone_brick_bridge[connection=middle_ns]"
     },
     {
       "action": "command",
-      "cmd": "setblock 1 70 0 mcwbridges:oak_rail_bridge[facing=east,powered=true]"
+      "cmd": "setblock 1 100 0 mcwbridges:balustrade_andesite_bridge[connection=corner_ne]"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 71 0 mcwbridges:bridge_lantern[facing=east,lightstate=bridge]"
+      "cmd": "setblock 2 100 0 mcwbridges:oak_log_bridge_middle[connection=side_n]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 mcwbridges:iron_bridge[connection=middle_ns]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mcwbridges:rope_oak_bridge[connection=middle_end_n,facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 mcwbridges:bamboo_bridge[connection=end_n_left,facing=east]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mcwbridges:oak_rail_bridge[facing=east,powered=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 mcwbridges:stone_bridge_pier[waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mcwbridges:oak_log_bridge_stair[connection=left,facing=east]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 101 0 mcwbridges:bridge_lantern[facing=east,lightstate=bridge]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 101 0 mcwbridges:bridge_torch[facing=north,lightstate=stair]"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "balustrade"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rail"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 7 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "pier"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 101 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "lantern"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mcwbridges",
-    "panicked at.*mcwbridges"
+    "panicked at.*mcwbridges",
+    "recipes: invalid ingredient",
+    "mod mcwbridges: invalid data file",
+    "using the missing texture for mcwbridges:"
   ]
 }

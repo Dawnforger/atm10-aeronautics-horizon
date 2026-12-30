@@ -229,6 +229,8 @@ pub struct FtbeConfig {
     pub smithing: bool,
     pub leaderboard: bool,
     pub near: bool,
+    pub near_non_op_max_radius: i32,
+    pub max_nickname_len: usize,
 }
 
 impl Default for FtbeConfig {
@@ -280,6 +282,8 @@ impl Default for FtbeConfig {
             smithing: true,
             leaderboard: true,
             near: true,
+            near_non_op_max_radius: NEAR_NON_OP_MAX_RADIUS,
+            max_nickname_len: MAX_NICKNAME_LEN,
         }
     }
 }
@@ -447,16 +451,34 @@ pub fn speed_percent_to_modifier(percent: i32) -> Result<f64, &'static str> {
     Ok(f64::from(percent) / 100.0)
 }
 
-/// Clamp `/near` radius for non-ops vs ops.
-pub fn resolve_near_radius(requested: i32, is_admin: bool) -> (i32, bool) {
+/// Clamp `/near` radius for non-ops vs ops using the configured non-op limit.
+pub fn resolve_near_radius_with_max(requested: i32, is_admin: bool, max_non_op: i32) -> (i32, bool) {
     let r = requested.max(1);
+    let cap = max_non_op.max(1);
     if is_admin {
         (r, false)
-    } else if r > NEAR_NON_OP_MAX_RADIUS {
-        (NEAR_NON_OP_MAX_RADIUS, true)
+    } else if r > cap {
+        (cap, true)
     } else {
         (r, false)
     }
+}
+
+/// Clamp `/near` radius for non-ops vs ops using the upstream default limit.
+pub fn resolve_near_radius(requested: i32, is_admin: bool) -> (i32, bool) {
+    resolve_near_radius_with_max(requested, is_admin, NEAR_NON_OP_MAX_RADIUS)
+}
+
+/// Validate a kit name (non-empty, safe whitespace-free identifier).
+pub fn validate_kit_name(raw: &str) -> Result<String, &'static str> {
+    let key = raw.trim().to_ascii_lowercase();
+    if key.is_empty() {
+        return Err("Kit name cannot be empty.");
+    }
+    if key.chars().any(char::is_whitespace) {
+        return Err("Kit name cannot contain whitespace.");
+    }
+    Ok(key)
 }
 
 /// Clean-room check for blocks that `/rtp` should not land a player on.
@@ -695,12 +717,37 @@ impl PlayerData {
     }
 }
 
+/// Format distance in centimeters as meters or kilometers (matching upstream `Leaderboard.formatDistance`).
+pub fn format_leaderboard_distance(cm: i64) -> String {
+    let meters = (cm.max(0) as f64) / 100.0;
+    if meters >= 1000.0 {
+        format!("{:.2}km", meters / 1000.0)
+    } else {
+        format!("{meters:.1}m")
+    }
+}
+
+/// Format damage dealt (tenths of a HP) as HP with 2 decimal places.
+pub fn format_leaderboard_damage(raw: i64) -> String {
+    format!("{:.2}", (raw.max(0) as f64) * 0.1)
+}
+
+/// Compute deaths per hour from `deaths` and `play_time` ticks (72,000 ticks/hour).
+pub fn compute_deaths_per_hour(deaths: i32, play_time_ticks: i32) -> Option<(f64, String)> {
+    if deaths <= 0 || play_time_ticks <= 0 {
+        return None;
+    }
+    let val = f64::from(deaths) * 72_000.0 / f64::from(play_time_ticks);
+    Some((val, format!("{val:.2}")))
+}
+
 /// Active teleport warmup entry matching upstream `WarmupCooldownTeleporter.Warmup`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct WarmupEntry {
     pub player: u128,
     pub command_key: String,
     pub start_pos: TeleportPos,
+    pub start_health: Option<f32>,
     pub target: TeleportPos,
     pub ready_at_ms: u64,
     pub pop_history: bool,
@@ -711,6 +758,7 @@ pub struct WarmupEntry {
 pub struct WarmupTickResult {
     pub completed: Vec<WarmupEntry>,
     pub cancelled_moved: Vec<WarmupEntry>,
+    pub cancelled_damaged: Vec<WarmupEntry>,
 }
 
 /// Queue of pending teleport warmups.
@@ -740,11 +788,22 @@ impl WarmupQueue {
         self.entries.is_empty()
     }
 
-    /// Tick warmups using current online player positions.
+    /// Tick warmups using current online player positions and optional health snapshots.
     pub fn tick(
         &mut self,
         now_ms: u64,
         positions: &BTreeMap<u128, TeleportPos>,
+        move_threshold: f64,
+    ) -> WarmupTickResult {
+        self.tick_with_health(now_ms, positions, &BTreeMap::new(), move_threshold)
+    }
+
+    /// Tick warmups, cancelling on movement, dimension change, or health drop (damage).
+    pub fn tick_with_health(
+        &mut self,
+        now_ms: u64,
+        positions: &BTreeMap<u128, TeleportPos>,
+        healths: &BTreeMap<u128, f32>,
         move_threshold: f64,
     ) -> WarmupTickResult {
         let mut out = WarmupTickResult::default();
@@ -754,6 +813,13 @@ impl WarmupQueue {
                 remove.push(uuid);
                 continue;
             };
+            if let (Some(start_hp), Some(&cur_hp)) = (entry.start_health, healths.get(&uuid))
+                && cur_hp + 1e-4 < start_hp
+            {
+                out.cancelled_damaged.push(entry.clone());
+                remove.push(uuid);
+                continue;
+            }
             if !cur.same_dimension(&entry.start_pos)
                 || cur.distance_to(&entry.start_pos) > move_threshold
             {
@@ -789,6 +855,7 @@ pub struct TpaStore {
 }
 
 impl TpaStore {
+    /// Create a request after pruning any expired requests using `TPA_TIMEOUT_MS`.
     pub fn create(
         &mut self,
         source: u128,
@@ -796,6 +863,7 @@ impl TpaStore {
         here: bool,
         now_ms: u64,
     ) -> Result<TpaRequest, &'static str> {
+        let _ = self.prune_expired(now_ms, TPA_TIMEOUT_MS);
         if source == target {
             return Err("You cannot send a teleport request to yourself.");
         }
@@ -816,6 +884,19 @@ impl TpaStore {
         };
         self.requests.push(req.clone());
         Ok(req)
+    }
+
+    /// Take an incoming request for `target` by optional `id` (defaults to most recent),
+    /// pruning expired requests first when `now_ms` is provided.
+    pub fn take_for_target_at(
+        &mut self,
+        target: u128,
+        id: Option<&str>,
+        now_ms: u64,
+        timeout_ms: u64,
+    ) -> Option<TpaRequest> {
+        let _ = self.prune_expired(now_ms, timeout_ms);
+        self.take_for_target(target, id)
     }
 
     /// Take an incoming request for `target` by optional `id` (defaults to most recent).
@@ -862,34 +943,43 @@ impl TpaStore {
     }
 }
 
-/// Supported `/leaderboard` categories.
+/// Supported `/leaderboard` categories (all 9 upstream categories).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LeaderboardKind {
     Deaths,
+    TimePlayed,
+    DeathsPerHour,
+    TimeSinceDeath,
+    DistanceWalked,
+    DamageDealt,
     MobKills,
     PlayerKills,
-    TimePlayed,
-    DistanceWalked,
     Jumps,
 }
 
 impl LeaderboardKind {
-    pub const ALL: [Self; 6] = [
+    pub const ALL: [Self; 9] = [
         Self::Deaths,
+        Self::TimePlayed,
+        Self::DeathsPerHour,
+        Self::TimeSinceDeath,
+        Self::DistanceWalked,
+        Self::DamageDealt,
         Self::MobKills,
         Self::PlayerKills,
-        Self::TimePlayed,
-        Self::DistanceWalked,
         Self::Jumps,
     ];
 
     pub fn parse(raw: &str) -> Option<Self> {
         match raw.trim().to_ascii_lowercase().as_str() {
             "deaths" => Some(Self::Deaths),
+            "time_played" | "timeplayed" | "play_time" => Some(Self::TimePlayed),
+            "deaths_per_hour" | "deathsperhour" | "dph" => Some(Self::DeathsPerHour),
+            "time_since_death" | "timesincedeath" => Some(Self::TimeSinceDeath),
+            "distance_walked" | "walked" => Some(Self::DistanceWalked),
+            "damage_dealt" | "damagedealt" => Some(Self::DamageDealt),
             "mob_kills" | "mobkills" => Some(Self::MobKills),
             "player_kills" | "playerkills" => Some(Self::PlayerKills),
-            "time_played" | "timeplayed" | "play_time" => Some(Self::TimePlayed),
-            "distance_walked" | "walked" => Some(Self::DistanceWalked),
             "jumps" => Some(Self::Jumps),
             _ => None,
         }
@@ -898,10 +988,13 @@ impl LeaderboardKind {
     pub fn id(self) -> &'static str {
         match self {
             Self::Deaths => "deaths",
+            Self::TimePlayed => "time_played",
+            Self::DeathsPerHour => "deaths_per_hour",
+            Self::TimeSinceDeath => "time_since_death",
+            Self::DistanceWalked => "distance_walked",
+            Self::DamageDealt => "damage_dealt",
             Self::MobKills => "mob_kills",
             Self::PlayerKills => "player_kills",
-            Self::TimePlayed => "time_played",
-            Self::DistanceWalked => "distance_walked",
             Self::Jumps => "jumps",
         }
     }
@@ -909,10 +1002,13 @@ impl LeaderboardKind {
     pub fn display_name(self) -> &'static str {
         match self {
             Self::Deaths => "Deaths",
+            Self::TimePlayed => "Time Played",
+            Self::DeathsPerHour => "Deaths Per Hour",
+            Self::TimeSinceDeath => "Time Since Death",
+            Self::DistanceWalked => "Distance Walked",
+            Self::DamageDealt => "Damage Dealt",
             Self::MobKills => "Mob Kills",
             Self::PlayerKills => "Player Kills",
-            Self::TimePlayed => "Time Played",
-            Self::DistanceWalked => "Distance Walked",
             Self::Jumps => "Jumps",
         }
     }
@@ -920,18 +1016,23 @@ impl LeaderboardKind {
     pub fn stat_key(self) -> &'static str {
         match self {
             Self::Deaths => "minecraft:deaths",
+            Self::TimePlayed => "minecraft:play_time",
+            Self::DeathsPerHour => "minecraft:deaths",
+            Self::TimeSinceDeath => "minecraft:time_since_death",
+            Self::DistanceWalked => "minecraft:walk_one_cm",
+            Self::DamageDealt => "minecraft:damage_dealt",
             Self::MobKills => "minecraft:mob_kills",
             Self::PlayerKills => "minecraft:player_kills",
-            Self::TimePlayed => "minecraft:play_time",
-            Self::DistanceWalked => "minecraft:walk_one_cm",
             Self::Jumps => "minecraft:jump",
         }
     }
 
     pub fn format_value(self, raw: i32) -> String {
         match self {
-            Self::TimePlayed => format_leaderboard_time(i64::from(raw)),
-            Self::DistanceWalked => format!("{:.1}m", f64::from(raw.max(0)) / 100.0),
+            Self::TimePlayed | Self::TimeSinceDeath => format_leaderboard_time(i64::from(raw)),
+            Self::DistanceWalked => format_leaderboard_distance(i64::from(raw)),
+            Self::DamageDealt => format_leaderboard_damage(i64::from(raw)),
+            Self::DeathsPerHour => format!("{:.2}", f64::from(raw.max(0))),
             _ => raw.max(0).to_string(),
         }
     }
@@ -1245,4 +1346,181 @@ pub fn decode_world_data(input: &str) -> WorldData {
         }
     }
     out
+}
+
+fn format_list(items: &[String]) -> String {
+    items.join(",")
+}
+
+fn parse_list(raw: &str) -> Vec<String> {
+    raw.split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(ToOwned::to_owned)
+        .collect()
+}
+
+fn parse_bool(raw: &str) -> Option<bool> {
+    match raw.trim().to_ascii_lowercase().as_str() {
+        "true" | "1" | "yes" => Some(true),
+        "false" | "0" | "no" => Some(false),
+        _ => None,
+    }
+}
+
+/// Serialize `FtbeConfig` into a simple deterministic key=value TOML-style config file.
+pub fn encode_config(cfg: &FtbeConfig) -> String {
+    let lines = [
+        "# FTB Essentials (Horizon clean-room port) runtime configuration".to_owned(),
+        "# Edit and run /ftbessentials reload (op level 2) to apply changes.".to_owned(),
+        format!("admins_exempt_dimension_blacklists = {}", cfg.admins_exempt_dimension_blacklists),
+        format!("back.enabled = {}", cfg.back.enabled),
+        format!("back.cooldown_secs = {}", cfg.back.cooldown_secs),
+        format!("back.warmup_secs = {}", cfg.back.warmup_secs),
+        format!("back.max = {}", cfg.max_back),
+        format!("back.only_on_death = {}", cfg.back_on_death_only),
+        format!("spawn.enabled = {}", cfg.spawn.enabled),
+        format!("spawn.cooldown_secs = {}", cfg.spawn.cooldown_secs),
+        format!("spawn.warmup_secs = {}", cfg.spawn.warmup_secs),
+        format!("playerspawn.enabled = {}", cfg.playerspawn.enabled),
+        format!("playerspawn.cooldown_secs = {}", cfg.playerspawn.cooldown_secs),
+        format!("playerspawn.warmup_secs = {}", cfg.playerspawn.warmup_secs),
+        format!("warp.enabled = {}", cfg.warp.enabled),
+        format!("warp.cooldown_secs = {}", cfg.warp.cooldown_secs),
+        format!("warp.warmup_secs = {}", cfg.warp.warmup_secs),
+        format!("home.enabled = {}", cfg.home.enabled),
+        format!("home.cooldown_secs = {}", cfg.home.cooldown_secs),
+        format!("home.warmup_secs = {}", cfg.home.warmup_secs),
+        format!("home.max = {}", cfg.max_homes),
+        format!("home.min_y = {}", cfg.home_min_y),
+        format!("tpa.enabled = {}", cfg.tpa.enabled),
+        format!("tpa.cooldown_secs = {}", cfg.tpa.cooldown_secs),
+        format!("tpa.warmup_secs = {}", cfg.tpa.warmup_secs),
+        format!("rtp.enabled = {}", cfg.rtp.enabled),
+        format!("rtp.cooldown_secs = {}", cfg.rtp.cooldown_secs),
+        format!("rtp.warmup_secs = {}", cfg.rtp.warmup_secs),
+        format!("rtp.max_tries = {}", cfg.rtp_max_tries),
+        format!("rtp.min_distance = {}", cfg.rtp_min_distance),
+        format!("rtp.max_distance = {}", cfg.rtp_max_distance),
+        format!("rtp.dimension_whitelist = {}", format_list(&cfg.rtp_dimension_whitelist.patterns)),
+        format!("rtp.dimension_blacklist = {}", format_list(&cfg.rtp_dimension_blacklist.patterns)),
+        format!("rtp.allow_custom_max = {}", cfg.rtp_allow_custom_max),
+        format!("rtp.allow_custom_min_max = {}", cfg.rtp_allow_custom_min_max),
+        format!("teleport.blacklist_from = {}", format_list(&cfg.teleport_blacklist_from.patterns)),
+        format!("teleport.blacklist_to = {}", format_list(&cfg.teleport_blacklist_to.patterns)),
+        format!("tpl.enabled = {}", cfg.tpl),
+        format!("tpx.enabled = {}", cfg.tpx),
+        format!("jump.enabled = {}", cfg.jump),
+        format!("heal.enabled = {}", cfg.heal),
+        format!("feed.enabled = {}", cfg.feed),
+        format!("extinguish.enabled = {}", cfg.extinguish),
+        format!("fly.enabled = {}", cfg.fly),
+        format!("speed.enabled = {}", cfg.speed),
+        format!("god.enabled = {}", cfg.god),
+        format!("invsee.enabled = {}", cfg.invsee),
+        format!("mute.enabled = {}", cfg.mute),
+        format!("kit.enabled = {}", cfg.kit),
+        format!("tp_offline.enabled = {}", cfg.tp_offline),
+        format!("kickme.enabled = {}", cfg.kickme),
+        format!("trashcan.enabled = {}", cfg.trashcan),
+        format!("rec.enabled = {}", cfg.rec),
+        format!("hat.enabled = {}", cfg.hat),
+        format!("nick.enabled = {}", cfg.nick),
+        format!("nick.max_length = {}", cfg.max_nickname_len),
+        format!("enderchest.enabled = {}", cfg.enderchest),
+        format!("crafting.enabled = {}", cfg.crafting),
+        format!("stonecutter.enabled = {}", cfg.stonecutter),
+        format!("anvil.enabled = {}", cfg.anvil),
+        format!("smithing.enabled = {}", cfg.smithing),
+        format!("leaderboard.enabled = {}", cfg.leaderboard),
+        format!("near.enabled = {}", cfg.near),
+        format!("near.non_op_max_radius = {}", cfg.near_non_op_max_radius),
+    ];
+    lines.join("\n")
+}
+
+/// Parse `FtbeConfig` from key=value text, starting from upstream defaults for omitted/invalid keys.
+pub fn decode_config(input: &str) -> FtbeConfig {
+    let mut cfg = FtbeConfig::default();
+    for line in input.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        let Some((k, v)) = trimmed.split_once('=') else {
+            continue;
+        };
+        let key = k.trim();
+        let val = v.trim();
+        match key {
+            "admins_exempt_dimension_blacklists" => {
+                if let Some(b) = parse_bool(val) {
+                    cfg.admins_exempt_dimension_blacklists = b;
+                }
+            }
+            "back.enabled" => if let Some(b) = parse_bool(val) { cfg.back.enabled = b; },
+            "back.cooldown_secs" => if let Ok(n) = val.parse() { cfg.back.cooldown_secs = n; },
+            "back.warmup_secs" => if let Ok(n) = val.parse() { cfg.back.warmup_secs = n; },
+            "back.max" => if let Ok(n) = val.parse() { cfg.max_back = n; },
+            "back.only_on_death" => if let Some(b) = parse_bool(val) { cfg.back_on_death_only = b; },
+            "spawn.enabled" => if let Some(b) = parse_bool(val) { cfg.spawn.enabled = b; },
+            "spawn.cooldown_secs" => if let Ok(n) = val.parse() { cfg.spawn.cooldown_secs = n; },
+            "spawn.warmup_secs" => if let Ok(n) = val.parse() { cfg.spawn.warmup_secs = n; },
+            "playerspawn.enabled" => if let Some(b) = parse_bool(val) { cfg.playerspawn.enabled = b; },
+            "playerspawn.cooldown_secs" => if let Ok(n) = val.parse() { cfg.playerspawn.cooldown_secs = n; },
+            "playerspawn.warmup_secs" => if let Ok(n) = val.parse() { cfg.playerspawn.warmup_secs = n; },
+            "warp.enabled" => if let Some(b) = parse_bool(val) { cfg.warp.enabled = b; },
+            "warp.cooldown_secs" => if let Ok(n) = val.parse() { cfg.warp.cooldown_secs = n; },
+            "warp.warmup_secs" => if let Ok(n) = val.parse() { cfg.warp.warmup_secs = n; },
+            "home.enabled" => if let Some(b) = parse_bool(val) { cfg.home.enabled = b; },
+            "home.cooldown_secs" => if let Ok(n) = val.parse() { cfg.home.cooldown_secs = n; },
+            "home.warmup_secs" => if let Ok(n) = val.parse() { cfg.home.warmup_secs = n; },
+            "home.max" => if let Ok(n) = val.parse() { cfg.max_homes = n; },
+            "home.min_y" => if let Ok(n) = val.parse() { cfg.home_min_y = n; },
+            "tpa.enabled" => if let Some(b) = parse_bool(val) { cfg.tpa.enabled = b; },
+            "tpa.cooldown_secs" => if let Ok(n) = val.parse() { cfg.tpa.cooldown_secs = n; },
+            "tpa.warmup_secs" => if let Ok(n) = val.parse() { cfg.tpa.warmup_secs = n; },
+            "rtp.enabled" => if let Some(b) = parse_bool(val) { cfg.rtp.enabled = b; },
+            "rtp.cooldown_secs" => if let Ok(n) = val.parse() { cfg.rtp.cooldown_secs = n; },
+            "rtp.warmup_secs" => if let Ok(n) = val.parse() { cfg.rtp.warmup_secs = n; },
+            "rtp.max_tries" => if let Ok(n) = val.parse::<u32>() { cfg.rtp_max_tries = n.clamp(1, 1000); },
+            "rtp.min_distance" => if let Ok(n) = val.parse::<i32>() { cfg.rtp_min_distance = n.max(0); },
+            "rtp.max_distance" => if let Ok(n) = val.parse::<i32>() { cfg.rtp_max_distance = n.max(0); },
+            "rtp.dimension_whitelist" => cfg.rtp_dimension_whitelist = DimensionFilter::new(parse_list(val)),
+            "rtp.dimension_blacklist" => cfg.rtp_dimension_blacklist = DimensionFilter::new(parse_list(val)),
+            "rtp.allow_custom_max" => if let Some(b) = parse_bool(val) { cfg.rtp_allow_custom_max = b; },
+            "rtp.allow_custom_min_max" => if let Some(b) = parse_bool(val) { cfg.rtp_allow_custom_min_max = b; },
+            "teleport.blacklist_from" => cfg.teleport_blacklist_from = DimensionFilter::new(parse_list(val)),
+            "teleport.blacklist_to" => cfg.teleport_blacklist_to = DimensionFilter::new(parse_list(val)),
+            "tpl.enabled" => if let Some(b) = parse_bool(val) { cfg.tpl = b; },
+            "tpx.enabled" => if let Some(b) = parse_bool(val) { cfg.tpx = b; },
+            "jump.enabled" => if let Some(b) = parse_bool(val) { cfg.jump = b; },
+            "heal.enabled" => if let Some(b) = parse_bool(val) { cfg.heal = b; },
+            "feed.enabled" => if let Some(b) = parse_bool(val) { cfg.feed = b; },
+            "extinguish.enabled" => if let Some(b) = parse_bool(val) { cfg.extinguish = b; },
+            "fly.enabled" => if let Some(b) = parse_bool(val) { cfg.fly = b; },
+            "speed.enabled" => if let Some(b) = parse_bool(val) { cfg.speed = b; },
+            "god.enabled" => if let Some(b) = parse_bool(val) { cfg.god = b; },
+            "invsee.enabled" => if let Some(b) = parse_bool(val) { cfg.invsee = b; },
+            "mute.enabled" => if let Some(b) = parse_bool(val) { cfg.mute = b; },
+            "kit.enabled" => if let Some(b) = parse_bool(val) { cfg.kit = b; },
+            "tp_offline.enabled" => if let Some(b) = parse_bool(val) { cfg.tp_offline = b; },
+            "kickme.enabled" => if let Some(b) = parse_bool(val) { cfg.kickme = b; },
+            "trashcan.enabled" => if let Some(b) = parse_bool(val) { cfg.trashcan = b; },
+            "rec.enabled" => if let Some(b) = parse_bool(val) { cfg.rec = b; },
+            "hat.enabled" => if let Some(b) = parse_bool(val) { cfg.hat = b; },
+            "nick.enabled" => if let Some(b) = parse_bool(val) { cfg.nick = b; },
+            "nick.max_length" => if let Ok(n) = val.parse::<usize>() { cfg.max_nickname_len = n.max(1); },
+            "enderchest.enabled" => if let Some(b) = parse_bool(val) { cfg.enderchest = b; },
+            "crafting.enabled" => if let Some(b) = parse_bool(val) { cfg.crafting = b; },
+            "stonecutter.enabled" => if let Some(b) = parse_bool(val) { cfg.stonecutter = b; },
+            "anvil.enabled" => if let Some(b) = parse_bool(val) { cfg.anvil = b; },
+            "smithing.enabled" => if let Some(b) = parse_bool(val) { cfg.smithing = b; },
+            "leaderboard.enabled" => if let Some(b) = parse_bool(val) { cfg.leaderboard = b; },
+            "near.enabled" => if let Some(b) = parse_bool(val) { cfg.near = b; },
+            "near.non_op_max_radius" => if let Ok(n) = val.parse::<i32>() { cfg.near_non_op_max_radius = n.max(1); },
+            _ => {}
+        }
+    }
+    cfg
 }

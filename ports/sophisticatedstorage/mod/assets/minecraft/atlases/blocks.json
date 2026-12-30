@@ -1,0 +1,254 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "source": "block",
+      "prefix": "block/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "entity/conduit",
+      "prefix": "entity/conduit/"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/bell/bell_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/enchantment/enchanting_table_book"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/acacia_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/bamboo_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/birch_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/cherry_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/controller_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/controller_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_barrel_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_barrel_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/crimson_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/dark_oak_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/decoration_table"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_barrel_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_barrel_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_barrel_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_barrel_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_barrel_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_barrel_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/jungle_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/limited_oak_barrel_1_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/limited_oak_barrel_2_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/limited_oak_barrel_3_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/limited_oak_barrel_4_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/mangrove_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_barrel_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_barrel_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_barrel_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_barrel_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/spruce_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_input_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_input_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_io_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_io_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_link_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_link_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_link_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_output_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/storage_output_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/warped_storage_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/chest/copper_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/chest/diamond_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/chest/gold_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/chest/iron_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/chest/netherite_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/chest/oak"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/chest/wood_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/shulker_box/copper_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/shulker_box/diamond_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/shulker_box/gold_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/shulker_box/iron_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/shulker_box/netherite_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:entity/shulker_box/no_tint"
+    }
+  ]
+}

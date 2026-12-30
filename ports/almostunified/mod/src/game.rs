@@ -3,7 +3,8 @@
 use crate::rules::{
     AlmostUnifiedConfig, DebugConfig, DuplicateConfig, DuplicateReport, PlaceholderConfig,
     RecipeRecord, StartupConfig, StripJob, TagConfig, UnificationConfig, UnificationLookup,
-    STRIP_BLOCKS_PER_TICK, detect_duplicates, is_ore_block_id_heuristic, should_strip_block,
+    STRIP_BLOCKS_PER_TICK, detect_duplicates, is_ore_block_id_heuristic, is_ore_block_tag_name,
+    should_strip_block,
 };
 use mod_api::*;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -132,16 +133,19 @@ pub fn collect_ore_in_ground_block_tags(host: &dyn Host) -> BTreeMap<String, BTr
     out
 }
 
-/// Snapshot `ItemKey -> canonical item id` for host-less hooks like `crafting_recipe_choice`.
-pub fn collect_item_key_names(host: &dyn Host) -> HashMap<ItemKey, String> {
-    let mut map = HashMap::new();
+/// Snapshot `ItemKey -> canonical item id` and reverse `item id -> ItemKey` for host-less hooks
+/// (`crafting_recipe_choice`, `container_loot_filled`, `item_tooltip`).
+pub fn collect_item_key_maps(host: &dyn Host) -> (HashMap<ItemKey, String>, HashMap<String, ItemKey>) {
+    let mut key_to_name = HashMap::new();
+    let mut name_to_key = HashMap::new();
     for key in host.item_keys() {
         let id = key.id(host);
         if !id.is_empty() {
-            map.insert(key, id);
+            name_to_key.insert(id.clone(), key);
+            key_to_name.insert(key, id);
         }
     }
-    map
+    (key_to_name, name_to_key)
 }
 
 /// Convert a `mod_api::serde_json::Value` from the prebuilt Horizon dylib boundary into
@@ -186,15 +190,59 @@ pub fn remap_stack(host: &dyn Host, stack: &ItemStack, target_id: &str) -> Optio
     ItemStack::from_nbt(host, &nbt)
 }
 
-/// Return whether a block key is in any `c:ores` tag family or matches the ore heuristic.
+/// Remap an `ItemStack` to a pre-resolved `ItemKey` without needing `&dyn Host`
+/// (used in `container_loot_filled`), preserving count, damage, and component patch.
+pub fn remap_stack_with_key(stack: &ItemStack, target_key: ItemKey) -> Option<ItemStack> {
+    let mut replaced = ItemStack::new(target_key, stack.count())?;
+    if let Some(components) = stack.components() {
+        replaced.apply_components(components.as_nbt()).ok()?;
+    }
+    if let Some(damage) = stack.damage_component() {
+        replaced.set_damage(damage);
+    }
+    Some(replaced)
+}
+
+/// Write debug dump text files under `config/almostunified/dumps/`.
+/// Returns the number of files written.
+pub fn write_debug_dumps(
+    host: &dyn Host,
+    cfg: &DebugConfig,
+    overview: &str,
+    tags: &str,
+    duplicates: &str,
+    unification: &str,
+    force: bool,
+) -> usize {
+    let fs = host.config_files();
+    let entries = [
+        (force || cfg.dump_overview, "dumps/overview.txt", overview),
+        (force || cfg.dump_tags, "dumps/tags.txt", tags),
+        (force || cfg.dump_duplicates, "dumps/duplicates.txt", duplicates),
+        (force || cfg.dump_unification, "dumps/unification.txt", unification),
+    ];
+    let mut written = 0usize;
+    for (enabled, rel_path, body) in entries {
+        if !enabled {
+            continue;
+        }
+        if let Ok(path) = ConfigPath::new(rel_path)
+            && fs.write(&path, body.as_bytes()).is_ok()
+        {
+            written += 1;
+        }
+    }
+    written
+}
+
+/// Return whether a block key is in any `c:ores*` tag family or matches the ore heuristic.
 pub fn is_ore_block(host: &dyn Host, block_key: BlockKey, block_id: &str) -> bool {
     if let Some(tag_keys) = host.tags().block_tags(block_key) {
         for tk in tag_keys {
-            if let Some(ident) = host.tags().name(tk) {
-                let name = ident.to_string();
-                if name == "c:ores" || name.starts_with("c:ores/") {
-                    return true;
-                }
+            if let Some(ident) = host.tags().name(tk)
+                && is_ore_block_tag_name(&ident.to_string())
+            {
+                return true;
             }
         }
     }

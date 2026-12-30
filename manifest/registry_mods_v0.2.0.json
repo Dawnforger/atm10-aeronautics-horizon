@@ -1,0 +1,2223 @@
+{
+  "release": "v0.2.0-alpha.1",
+  "target_horizon": "nightly-2026-12-25-0342a42",
+  "target_game": "26.4.1",
+  "ported_count": 173,
+  "registry_count": 127,
+  "local_optional": [
+    {
+      "id": "occultism_horizon",
+      "version": "0.14.0-alpha.1",
+      "filename": "occultism_horizon.hmod",
+      "target_dir": "horizon-native-mods",
+      "source": "https://github.com/Dawnforger/occultism-horizon"
+    }
+  ],
+  "swaps_applied": {
+    "mekanism_horizon": "0.6.1 (replaces AdLf0208 mekanism/mekanismgenerators/mekanismtools/mekanismcovers)",
+    "create_rs": "0.1.10 (replaces AdLf0208 create_reborn; requires create-1.21.1-6.0.10.jar)",
+    "botanypots_wasm": "0.2.8 (replaces AdLf0208 botanypots)",
+    "powah_horizon": "0.1.0 (replaces AdLf0208 powah)"
+  },
+  "registry_mods": [
+    {
+      "id": "additional_lights",
+      "name": "Additional Lights",
+      "version": "3.1.5",
+      "filename": "additional_lights.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 266039,
+      "sha256": "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/additional_lights-3.1.5/additional_lights.hmod",
+      "source": "https://github.com/AdLf0208/additional_lights"
+    },
+    {
+      "id": "ae2_horizon",
+      "name": "Applied Energistics 2 (Horizon preview)",
+      "version": "0.8.7-preview.10",
+      "filename": "ae2_horizon.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 6735281,
+      "sha256": "7f62fc77cd228f45e5da3e6889875946137574dd29b15c109741f3b3800abad5",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ae2_horizon-0.8.7-preview.10/ae2_horizon-0.8.7-preview.10.hmod",
+      "source": "https://github.com/gtlux34/ae2-horizon/tree/843d2b3cfd7fb2fca5b338197de3a95709799080"
+    },
+    {
+      "id": "betterfortresses",
+      "name": "YUNG's Better Nether Fortresses",
+      "version": "0.2.4",
+      "filename": "betterfortresses.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 422875,
+      "sha256": "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterfortresses-0.2.4/betterfortresses.hmod",
+      "source": "https://github.com/AdLf0208/yungs_better_nether_fortresses"
+    },
+    {
+      "id": "betterstrongholds",
+      "name": "YUNG's Better Strongholds",
+      "version": "0.2.6",
+      "filename": "betterstrongholds.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 275262,
+      "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterstrongholds-0.2.6/betterstrongholds.hmod",
+      "source": "https://github.com/AdLf0208/betterstrongholds"
+    },
+    {
+      "id": "betterwitchhuts",
+      "name": "YUNG's Better Witch Huts",
+      "version": "0.2.0",
+      "filename": "betterwitchhuts.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 36403,
+      "sha256": "a3e8391ddc8ccc87a122256e0b10e86751e396dca8829783a16858bc9fda9a87",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterwitchhuts-0.2.0/betterwitchhuts.hmod",
+      "source": "https://github.com/AdLf0208/yungs_better_witch_huts"
+    },
+    {
+      "id": "botanypots_wasm",
+      "name": "Botany Pots (WASM Edition)",
+      "version": "0.2.8",
+      "filename": "botanypots_wasm.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 4606881,
+      "sha256": "6256db36fa392f1114bae4dfb1843598ce72f79df768faf921b68a4178ee65b4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/botanypots_wasm-0.2.8/botanypots_wasm.hmod",
+      "source": "https://github.com/Simopich/horizon-botanypots"
+    },
+    {
+      "id": "clumps",
+      "name": "Clumps",
+      "version": "26.3.2",
+      "filename": "clumps.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 2905828,
+      "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/clumps-26.3.2/clumps.hmod",
+      "source": "https://github.com/GoldenRose01/Clumps/tree/horizon-port/horizon"
+    },
+    {
+      "id": "crystalix",
+      "name": "Crystalix",
+      "version": "0.2.3",
+      "filename": "crystalix.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 54349,
+      "sha256": "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/crystalix-0.2.3/crystalix.hmod",
+      "source": "https://github.com/AdLf0208/crystalix"
+    },
+    {
+      "id": "ench_desc",
+      "name": "Enchantment Descriptions",
+      "version": "1.0.5",
+      "filename": "ench_desc.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 4275893,
+      "sha256": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ench_desc-1.0.5/enchantment_descriptions.hmod",
+      "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon"
+    },
+    {
+      "id": "jade_horizon",
+      "name": "Jade for Horizon",
+      "version": "0.1.4",
+      "filename": "jade_horizon.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 3394322,
+      "sha256": "d6b2738f4410564941aff263f8f552b2fa22805f3bb45051a0bb5a5da84520ad",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/jade_horizon-0.1.4/jade_horizon-0.1.4.hmod",
+      "source": "https://github.com/Pierddev/jade-horizon"
+    },
+    {
+      "id": "jei_horizon",
+      "name": "JEI para Horizon (Just Enough Items)",
+      "version": "0.5.0",
+      "filename": "jei_horizon.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 4637500,
+      "sha256": "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/jei_horizon-0.5.0/jei_horizon-0.5.0.hmod",
+      "source": "https://github.com/redere1234/jei-horizon"
+    },
+    {
+      "id": "mcwdoors",
+      "name": "Macaw's Doors",
+      "version": "0.1.0",
+      "filename": "mcwdoors.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 1244033,
+      "sha256": "c700189996a89e80e350c0c143fa808e8b63fc6f4fa6da5828c7e493e3222142",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwdoors-0.1.0/mcwdoors-0.1.0.hmod",
+      "source": "https://github.com/AdLf0208/mcwdoors"
+    },
+    {
+      "id": "mcwfences",
+      "name": "Macaw's Fences and Walls",
+      "version": "1.0.1",
+      "filename": "mcwfences.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 515365,
+      "sha256": "2613024a492f3a566eedd94c5218876271ded4506871e97a5f4474cf7932ee4b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwfences-1.0.1/mcwfences-1.0.1.hmod",
+      "source": "https://github.com/unnamed0631/mcwfences"
+    },
+    {
+      "id": "mcwpaths",
+      "name": "Macaw's Paths and Pavings",
+      "version": "0.1.0",
+      "filename": "mcwpaths.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 906648,
+      "sha256": "9f4800ee7ed2be45446afc477fcb83b6d8f250b991897d502314e1ed465eefa0",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwpaths-0.1.0/mcwpaths-0.1.0.hmod",
+      "source": "https://github.com/AdLf0208/mcwpaths"
+    },
+    {
+      "id": "mcwtrpdoors",
+      "name": "Macaw's Trapdoors",
+      "version": "1.1.5",
+      "filename": "mcwtrpdoors.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 605483,
+      "sha256": "c75926e47c2649be36cc86880ac3e09a40035b5134ae96dfb4403be3c2d95905",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwtrpdoors-1.1.5/mcwtrpdoors.hmod",
+      "source": "https://github.com/AdLf0208/mcwtrpdoors"
+    },
+    {
+      "id": "mifa",
+      "name": "More Industrial Foregoing Addons",
+      "version": "0.2.4",
+      "filename": "mifa.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 66447,
+      "sha256": "9ae517864a7920541ab12eb896a4e9ea6672837c570c8b87225c0004d32fb499",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mifa-0.2.4/mifa.hmod",
+      "source": "https://github.com/AdLf0208/mifa"
+    },
+    {
+      "id": "refined_storage_horizon",
+      "name": "Refined Storage Horizon",
+      "version": "2.1.7",
+      "filename": "refined_storage_horizon.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 6240730,
+      "sha256": "f33a4605f41ea423ce5a89c513324e56714af92d710f1d95251a119863f2ccdd",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/refined_storage_horizon-2.1.7/refined_storage_horizon-2.1.7.hmod",
+      "source": "https://github.com/redere1234/refined-storage-horizon"
+    },
+    {
+      "id": "regions_unexplored",
+      "name": "Regions Unexplored",
+      "version": "0.5.12",
+      "filename": "regions_unexplored.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 4685551,
+      "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/regions_unexplored-0.5.12/regions_unexplored.hmod",
+      "source": "https://github.com/AdLf0208/regions_unexplored"
+    },
+    {
+      "id": "simplylight",
+      "name": "Simply Light",
+      "version": "0.2.3",
+      "filename": "simplylight.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 697366,
+      "sha256": "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/simplylight-0.2.3/simplylight.hmod",
+      "source": "https://github.com/AdLf0208/simply_light"
+    },
+    {
+      "id": "towns_and_towers_horizon",
+      "name": "Towns and Towers (Horizon loader)",
+      "version": "1.13.13",
+      "filename": "towns_and_towers_horizon.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 3237,
+      "sha256": "e6883e048b2d5990e66623dae0eccad2c2904a75f9e58f96382119356ab0e72b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/towns_and_towers_horizon-1.13.13/towns_and_towers_horizon-1.13.13.hmod",
+      "source": "https://github.com/ImJustJoshiin/towns-and-towers-horizon"
+    },
+    {
+      "id": "xtonesreworked",
+      "name": "Xtones Reworked",
+      "version": "1.1.1-1.21.1",
+      "filename": "xtonesreworked.hmod",
+      "target_dir": "horizon-mods",
+      "game": "wasm",
+      "size": 1465028,
+      "sha256": "5952a00793cfc9b1eb999569a3e69be7a5a1cd4e1fb6e4453e3c06ed1198ea00",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/xtonesreworked-1.1.1-1.21.1/xtonesreworked.hmod",
+      "source": "https://github.com/AdLf0208/xtonesreworked"
+    },
+    {
+      "id": "accelerateddecay",
+      "name": "Accelerated Decay",
+      "version": "0.2.5",
+      "filename": "accelerateddecay.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 39105,
+      "sha256": "e4997a06c0e373a57349b2bfb5aebb256beaff2935d573a24fa4e13192ba6452",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/accelerateddecay-0.2.5/accelerateddecay.hmod",
+      "source": "https://github.com/AdLf0208/accelerated_decay"
+    },
+    {
+      "id": "actuallyadditions",
+      "name": "Actually Additions",
+      "version": "0.2.73",
+      "filename": "actuallyadditions.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 815374,
+      "sha256": "7e9ee5278c6a14ac0d1cae74cebd1809cdff0a7f0e3ec000c3d381391f7141bd",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/actuallyadditions-0.2.73/actuallyadditions.hmod",
+      "source": "https://github.com/AdLf0208/actually_additions"
+    },
+    {
+      "id": "allthearcanistgear",
+      "name": "All The Arcanist Gear",
+      "version": "0.1.5",
+      "filename": "allthearcanistgear.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 52803,
+      "sha256": "de6081562a82cce683a1789c64a93eb8a2d19849c5433b4d3f3e147b4e9fcecd",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/allthearcanistgear-0.1.5/allthearcanistgear.hmod",
+      "source": "https://github.com/AdLf0208/allthearcanistgear"
+    },
+    {
+      "id": "apothic_enchanting",
+      "name": "Apothic Enchanting",
+      "version": "0.1.1",
+      "filename": "apothic_enchanting.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 41570,
+      "sha256": "d84c9af740553b97e5d26d2ac2edfbffb2438b9837dbe08e5ef4004481ae987b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/apothic_enchanting-0.1.1/apothic_enchanting.hmod",
+      "source": "https://github.com/AdLf0208/apothic_enchanting"
+    },
+    {
+      "id": "apothic_spawners",
+      "name": "Apothic Spawners",
+      "version": "0.2.17",
+      "filename": "apothic_spawners.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 68577,
+      "sha256": "01bb13dfdabb04523045a468f547f12ed5d85e82a3d25711186686a95acec60a",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/apothic_spawners-0.2.17/apothic_spawners.hmod",
+      "source": "https://github.com/AdLf0208/apothic_spawners"
+    },
+    {
+      "id": "appleskin_hzn",
+      "name": "AppleSkin (Horizon)",
+      "version": "0.2.1",
+      "filename": "appleskin_hzn.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 12756,
+      "sha256": "c38bfd39127527e9cf6117392613b488ad7e53b41372d0018701001f82503057",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/appleskin_hzn-0.2.1/appleskin_hzn-0.2.1.hmod",
+      "source": "https://github.com/Jorungandr/horizon-rust-mods/tree/main/native/appleskin"
+    },
+    {
+      "id": "artifacts",
+      "name": "Artifacts",
+      "version": "0.2.60",
+      "filename": "artifacts.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 174465,
+      "sha256": "6ec077ce5faeedcfbac301fec75d5396d7ca59123ee017a5f4938ec76e39c882",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/artifacts-0.2.60/artifacts.hmod",
+      "source": "https://github.com/AdLf0208/artifacts"
+    },
+    {
+      "id": "bellsandwhistles",
+      "name": "Bells & Whistles",
+      "version": "0.3.15",
+      "filename": "bellsandwhistles.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 212628,
+      "sha256": "8012dc5da65f758b89344c82ac221ed80b253a71d9478b2faed26a9f9cc7281e",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bellsandwhistles-0.3.15/bellsandwhistles.hmod",
+      "source": "https://github.com/AdLf0208/create_bells_and_whistles"
+    },
+    {
+      "id": "bhc",
+      "name": "Baubley Heart Canisters",
+      "version": "0.2.12",
+      "filename": "bhc.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 83412,
+      "sha256": "c056313bd11476c37a054736303d47ba3dfd0b91905707e14950ef26f9863039",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bhc-0.2.12/bhc.hmod",
+      "source": "https://github.com/AdLf0208/baubley_heart_canisters"
+    },
+    {
+      "id": "bibliocraft",
+      "name": "Bibliocraft Legacy",
+      "version": "0.2.26",
+      "filename": "bibliocraft.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 5019285,
+      "sha256": "9fe6c3e60bc56d8fcd22fa69ff3fe6cc8d2591e08d8ec9a4ac4a729715ee5684",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bibliocraft-0.2.26/bibliocraft.hmod",
+      "source": "https://github.com/AdLf0208/bibliocraft_legacy"
+    },
+    {
+      "id": "bigreactors",
+      "name": "Extreme Reactors",
+      "version": "0.2.38",
+      "filename": "bigreactors.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 416285,
+      "sha256": "30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bigreactors-0.2.38/bigreactors.hmod",
+      "source": "https://github.com/AdLf0208/extreme_reactors"
+    },
+    {
+      "id": "bridgingmod",
+      "name": "Bridging Mod",
+      "version": "0.2.9",
+      "filename": "bridgingmod.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 41973,
+      "sha256": "27aabe2816f5d67898e32d9e73f71cabeda262abd19a4ce9932a2dfd1dd2d46b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bridgingmod-0.2.9/bridgingmod.hmod",
+      "source": "https://github.com/AdLf0208/bridging_mod"
+    },
+    {
+      "id": "buildinggadgets2",
+      "name": "Building Gadgets 2",
+      "version": "0.2.29",
+      "filename": "buildinggadgets2.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 156277,
+      "sha256": "14cc74d7f58d06efacde6955984299d5f852cd9a8b60e6e6f9da35ac0beb1241",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/buildinggadgets2-0.2.29/buildinggadgets2.hmod",
+      "source": "https://github.com/AdLf0208/building_gadgets"
+    },
+    {
+      "id": "bwncr",
+      "name": "Bad Wither No Cookie Reloaded",
+      "version": "0.2.6",
+      "filename": "bwncr.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 27610,
+      "sha256": "bf4f447feff889c6c3b7cc9452c3139d4fd831d5bfb205a9e0c4efd0b85e7129",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bwncr-0.2.6/bwncr.hmod",
+      "source": "https://github.com/AdLf0208/bad_wither_no_cookie_reloaded"
+    },
+    {
+      "id": "charginggadgets",
+      "name": "Charging Gadgets",
+      "version": "0.2.15",
+      "filename": "charginggadgets.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 62485,
+      "sha256": "e54e78b795dc52963e49b99a88f59d57de3ab6ee8ee973f86ad6a613164f299b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/charginggadgets-0.2.15/charginggadgets.hmod",
+      "source": "https://github.com/AdLf0208/charging_gadgets"
+    },
+    {
+      "id": "chisel",
+      "name": "Chisel Reborn",
+      "version": "0.2.74",
+      "filename": "chisel.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 3783292,
+      "sha256": "2e462f4c1d778fcbaa45b3b078da0f43dc0835a8c731ac16dcdafccdc12f49fe",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/chisel-0.2.74/chisel.hmod",
+      "source": "https://github.com/AdLf0208/chisel_reborn"
+    },
+    {
+      "id": "cloudglass",
+      "name": "Cloud Glass",
+      "version": "0.2.6",
+      "filename": "cloudglass.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 73423,
+      "sha256": "457b913c12a9be0bca51096c4410f492223cac0a6bb4adf9cf01c616d2dffb90",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/cloudglass-0.2.6/cloudglass.hmod",
+      "source": "https://github.com/AdLf0208/cloud_glass"
+    },
+    {
+      "id": "comforts",
+      "name": "Comforts",
+      "version": "0.2.15",
+      "filename": "comforts.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 174949,
+      "sha256": "e15255f07b9f919859bcc8da44d30438873f7f93d81701cfa1f9af2f4ff837dd",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/comforts-0.2.15/comforts.hmod",
+      "source": "https://github.com/AdLf0208/comforts"
+    },
+    {
+      "id": "compactmachines",
+      "name": "Compact Machines",
+      "version": "0.2.34",
+      "filename": "compactmachines.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 132481,
+      "sha256": "55decc90a5c5b0919efda592f45cd4a953944ec9b705e7f7f754095c16a46835",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/compactmachines-0.2.34/compactmachines.hmod",
+      "source": "https://github.com/AdLf0208/compact_machines"
+    },
+    {
+      "id": "constructionstick",
+      "name": "Construction Sticks",
+      "version": "0.2.34",
+      "filename": "constructionstick.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 177165,
+      "sha256": "0644364dccfadd716a912e8e81927d1da7611ad1b3bf595a9973738a5af738d0",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/constructionstick-0.2.34/constructionstick.hmod",
+      "source": "https://github.com/AdLf0208/construction_sticks"
+    },
+    {
+      "id": "controlling",
+      "name": "Controlling",
+      "version": "26.3.4",
+      "filename": "controlling.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 92982,
+      "sha256": "c17b632edb73200f0f3032ece2b0d83654b3d612d73e676d3b6835e8f0287012",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/controlling-26.3.4/controlling-26.3.4.hmod",
+      "source": "https://github.com/ItsTheLemon/horizon-controlling"
+    },
+    {
+      "id": "create_rs",
+      "name": "Create",
+      "version": "0.1.10",
+      "filename": "create_rs.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 4428642,
+      "sha256": "f7e3c4b6944a970b091ba50807ccdba6ddf1f1e4fa77426486dd162cd095ff06",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/create_rs-0.1.10/create_rs.hmod",
+      "source": "https://github.com/leanwrldd/Create-Horizon"
+    },
+    {
+      "id": "createaddition",
+      "name": "Create Crafts & Additions",
+      "version": "0.2.20",
+      "filename": "createaddition.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 224640,
+      "sha256": "bde3eb9fa1d6cf6032884de43012878469982b156163f2613c0e1e1291f32950",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/createaddition-0.2.20/createaddition.hmod",
+      "source": "https://github.com/AdLf0208/create_crafts_and_additions"
+    },
+    {
+      "id": "createenchantmentindustry",
+      "name": "Create: Enchantment Industry",
+      "version": "0.1.4",
+      "filename": "createenchantmentindustry.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 51855,
+      "sha256": "0be6ffeb669e38d0d7aa1035c26b4f30d5e091468c8779e6d4577ffe748607e3",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/createenchantmentindustry-0.1.4/createenchantmentindustry.hmod",
+      "source": "https://github.com/AdLf0208/createenchantmentindustry"
+    },
+    {
+      "id": "deeperdarker",
+      "name": "Deeper and Darker",
+      "version": "0.1.33",
+      "filename": "deeperdarker.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 689849,
+      "sha256": "cc51e05b693c1c1f710a453b807654ab358a17aa3d0cc5ee0dbf753731667fb3",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/deeperdarker-0.1.33/deeperdarker.hmod",
+      "source": "https://github.com/AdLf0208/deeperdarker"
+    },
+    {
+      "id": "disenchanting_table",
+      "name": "Dis-Enchanting Table",
+      "version": "0.2.12",
+      "filename": "disenchanting_table.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 70484,
+      "sha256": "3a7e9a85fcc5cd9151d99832f3c210ddaf2247ac5a4f6dc5a0085835cb9721b1",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/disenchanting_table-0.2.12/disenchanting_table.hmod",
+      "source": "https://github.com/AdLf0208/dis_enchanting_table"
+    },
+    {
+      "id": "dysoncubeproject",
+      "name": "Dyson Cube Project",
+      "version": "0.2.7",
+      "filename": "dysoncubeproject.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 97070,
+      "sha256": "695d8d23b864c140dc6e64ce412c41328a9d145c657e8985042a16e903a01cd6",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dysoncubeproject-0.2.7/dysoncubeproject.hmod",
+      "source": "https://github.com/AdLf0208/dyson_cube_project"
+    },
+    {
+      "id": "elevatorid",
+      "name": "ElevatorMod",
+      "version": "0.2.19",
+      "filename": "elevatorid.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 208814,
+      "sha256": "4552fded6713172ee2a2843b2298dec0b10039be7659f5c9534a54ab5c9f0435",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/elevatorid-0.2.19/elevatorid.hmod",
+      "source": "https://github.com/AdLf0208/elevatormod"
+    },
+    {
+      "id": "enderio",
+      "name": "Ender IO",
+      "version": "0.2.42",
+      "filename": "enderio.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 310762,
+      "sha256": "447264208c0b7ceb302593f345d5bc78861c082201293a064bfc4cd9174c00b9",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/enderio-0.2.42/enderio.hmod",
+      "source": "https://github.com/AdLf0208/ender_io"
+    },
+    {
+      "id": "enderstorage",
+      "name": "EnderStorage",
+      "version": "0.2.26",
+      "filename": "enderstorage.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 98606,
+      "sha256": "e49b36ca5728fd5da047ef7747ec97c12d76d0c86f6382c1d6b6c4f4aedfa193",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/enderstorage-0.2.26/enderstorage.hmod",
+      "source": "https://github.com/AdLf0208/ender_storage_1_8"
+    },
+    {
+      "id": "evilcraft",
+      "name": "EvilCraft",
+      "version": "0.2.34",
+      "filename": "evilcraft.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 438054,
+      "sha256": "47ee2f2933f4ba807c4d121bb3c0e77ab724f29669ae5e9309ad9972cf132603",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/evilcraft-0.2.34/evilcraft.hmod",
+      "source": "https://github.com/AdLf0208/evilcraft"
+    },
+    {
+      "id": "extended_industrialization",
+      "name": "Extended Industrialization",
+      "version": "0.1.63",
+      "filename": "extended_industrialization.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 555127,
+      "sha256": "1b468fb13d4436b896971d8448d0d073530c32a31132ab8e01e1fd48bddf3950",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/extended_industrialization-0.1.63/extended_industrialization.hmod",
+      "source": "https://github.com/AdLf0208/extended_industrialization"
+    },
+    {
+      "id": "extradisks",
+      "name": "Extra Disks",
+      "version": "0.2.33",
+      "filename": "extradisks.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 225523,
+      "sha256": "666c8e2b98cb332ec3075d2681c7c09539336fb9f13522c134c600c86d4876c1",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/extradisks-0.2.33/extradisks.hmod",
+      "source": "https://github.com/AdLf0208/extra_disks"
+    },
+    {
+      "id": "extremesoundmuffler",
+      "name": "Extreme Sound Muffler",
+      "version": "4.6.0-horizon.4",
+      "filename": "extremesoundmuffler.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 93238,
+      "sha256": "8d14aaff1b3b64422fe2835d351f6f6e532b9d35cb5cd82ae0b898d31e0e3d23",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/extremesoundmuffler-4.6.0-horizon.4/extremesoundmuffler-4.6.0-horizon.4.hmod",
+      "source": "https://github.com/ItsTheLemon/horizon-extreme-sound-muffler"
+    },
+    {
+      "id": "farmersdelight",
+      "name": "Farmer's Delight",
+      "version": "0.5.6",
+      "filename": "farmersdelight.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 2587852,
+      "sha256": "27d9a267efa44b9d8126bba89efcf259d22f9ffcd6f997148f911cc2bde7d35f",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/farmersdelight-0.5.6/farmersdelight.hmod",
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/farmersdelight"
+    },
+    {
+      "id": "fluxnetworks",
+      "name": "Flux Networks",
+      "version": "0.2.40",
+      "filename": "fluxnetworks.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 241591,
+      "sha256": "05196517312bb0576fb80c76d75542835b2cf8ee8c664be6626578066411f99c",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/fluxnetworks-0.2.40/fluxnetworks.hmod",
+      "source": "https://github.com/AdLf0208/flux_networks"
+    },
+    {
+      "id": "functionalstorage",
+      "name": "Functional Storage",
+      "version": "0.2.30",
+      "filename": "functionalstorage.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 358235,
+      "sha256": "e81bcb36789fe89e51a6b2aa8d553f9a37d1b8140bef5dc9deea8720bf26342a",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/functionalstorage-0.2.30/functionalstorage.hmod",
+      "source": "https://github.com/AdLf0208/functional_storage"
+    },
+    {
+      "id": "gateways",
+      "name": "Gateways to Eternity",
+      "version": "0.2.37",
+      "filename": "gateways.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 114734,
+      "sha256": "81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/gateways-0.2.37/gateways.hmod",
+      "source": "https://github.com/AdLf0208/gateways_to_eternity"
+    },
+    {
+      "id": "gmut",
+      "name": "Gravitational Modulating Additional Unit",
+      "version": "0.2.3",
+      "filename": "gmut.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 23933,
+      "sha256": "5dc434b7466731a6122e2aaf240f116452e475dc3d176410e7f54c5cfbe6a7be",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/gmut-0.2.3/gmut.hmod",
+      "source": "https://github.com/AdLf0208/gravitational_modulating_additional_unit"
+    },
+    {
+      "id": "handcrafted",
+      "name": "Handcrafted",
+      "version": "0.1.23",
+      "filename": "handcrafted.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 652869,
+      "sha256": "845c159177280e4186262638add14aaefe81eacdcbbdfcc4c3fb3eaf99271cd3",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/handcrafted-0.1.23/handcrafted.hmod",
+      "source": "https://github.com/AdLf0208/handcrafted"
+    },
+    {
+      "id": "hostilenetworks",
+      "name": "Hostile Neural Networks",
+      "version": "0.2.67",
+      "filename": "hostilenetworks.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 91048,
+      "sha256": "c6265ef1412af126abcbff8ec47f1ba10d59ea824679adc7519438eb8ec2f70c",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/hostilenetworks-0.2.67/hostilenetworks.hmod",
+      "source": "https://github.com/AdLf0208/hostile_neural_networks"
+    },
+    {
+      "id": "iceandfire",
+      "name": "Ice and Fire: Fire Dragon",
+      "version": "0.2.17",
+      "filename": "iceandfire.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 298856,
+      "sha256": "1d6db00c078357e722ab60e6a3179d0a7b547c9c437e2250a05ee5940e587f31",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/iceandfire-0.2.17/iceandfire.hmod",
+      "source": "https://github.com/AdLf0208/iceandfire_community_edition"
+    },
+    {
+      "id": "imfast",
+      "name": "I'm Fast",
+      "version": "0.2.3",
+      "filename": "imfast.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 10890,
+      "sha256": "dea58d1f648c986c300e3f24ecb4c2803428262269a09af96156f9b22cd91605",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/imfast-0.2.3/imfast.hmod",
+      "source": "https://github.com/AdLf0208/im_fast"
+    },
+    {
+      "id": "incontrol",
+      "name": "InControl!",
+      "version": "0.2.45",
+      "filename": "incontrol.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 150725,
+      "sha256": "24c2caa00f9dbede7ef9a1ed1363e91f83c8178f8767b2f649ac63cd940eaed3",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/incontrol-0.2.45/incontrol.hmod",
+      "source": "https://github.com/AdLf0208/in_control"
+    },
+    {
+      "id": "industrialforegoing",
+      "name": "Industrial Foregoing",
+      "version": "0.2.52",
+      "filename": "industrialforegoing.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 884125,
+      "sha256": "3001f8dcf2e9879b58a30f3644f2ddbaea26d11963b20419fed92ddd555a06f8",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/industrialforegoing-0.2.52/industrialforegoing.hmod",
+      "source": "https://github.com/AdLf0208/industrial_foregoing"
+    },
+    {
+      "id": "industrialization_overdrive",
+      "name": "Industrialization Overdrive",
+      "version": "0.1.7",
+      "filename": "industrialization_overdrive.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 71647,
+      "sha256": "b94c77b09c374588cd1272095fc000904b16d255790d1c9a2362c6d56ee991d5",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/industrialization_overdrive-0.1.7/industrialization_overdrive.hmod",
+      "source": "https://github.com/AdLf0208/industrialization_overdrive"
+    },
+    {
+      "id": "integratedcrafting",
+      "name": "Integrated Crafting",
+      "version": "0.2.24",
+      "filename": "integratedcrafting.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 102321,
+      "sha256": "4a0a8a945b90e2a9107fbe8b2cff738fc79ec3d047e25fcd625f590b9632ab9f",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/integratedcrafting-0.2.24/integratedcrafting.hmod",
+      "source": "https://github.com/AdLf0208/integrated_crafting"
+    },
+    {
+      "id": "integrateddynamics",
+      "name": "Integrated Dynamics",
+      "version": "0.2.49",
+      "filename": "integrateddynamics.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 281238,
+      "sha256": "864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/integrateddynamics-0.2.49/integrateddynamics.hmod",
+      "source": "https://github.com/AdLf0208/integrated_dynamics"
+    },
+    {
+      "id": "integratedtunnels",
+      "name": "Integrated Tunnels",
+      "version": "0.2.34",
+      "filename": "integratedtunnels.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 152663,
+      "sha256": "f0ce705259bdc7e16feaf64e7f206e0ffc9bf9ce16a83c15b72f0eaa6f558916",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/integratedtunnels-0.2.34/integratedtunnels.hmod",
+      "source": "https://github.com/AdLf0208/integrated_tunnels"
+    },
+    {
+      "id": "invtweaks",
+      "name": "Inventory HUD Tweaks",
+      "version": "0.1.10",
+      "filename": "invtweaks.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 35772,
+      "sha256": "2bb784b2f931ef686edfa4c057b8b9d0aea82dee86305c80c419969ddc6bbe85",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/invtweaks-0.1.10/invtweaks.hmod",
+      "source": "https://github.com/AdLf0208/invtweaks"
+    },
+    {
+      "id": "ironfurnaces",
+      "name": "Iron Furnaces",
+      "version": "0.2.30",
+      "filename": "ironfurnaces.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 359563,
+      "sha256": "39c538201eb442f821dabe9c202235699d881d3a5a61271a772a26c8b24ebcfa",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ironfurnaces-0.2.30/ironfurnaces.hmod",
+      "source": "https://github.com/AdLf0208/iron_furnaces"
+    },
+    {
+      "id": "ironjetpacks",
+      "name": "Iron Jetpacks",
+      "version": "0.2.13",
+      "filename": "ironjetpacks.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 107567,
+      "sha256": "97f9581548fe443ae2b957387a11e4c9a219ec7c9caeda2f70557d9fdd0b1cae",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ironjetpacks-0.2.13/ironjetpacks.hmod",
+      "source": "https://github.com/AdLf0208/iron_jetpacks"
+    },
+    {
+      "id": "justdirethings",
+      "name": "Just Dire Things",
+      "version": "0.2.27",
+      "filename": "justdirethings.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 186705,
+      "sha256": "174d322b814f5fd1bcfaba6e747ee3e8d2782c3e6a349965faee43835017f140",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/justdirethings-0.2.27/justdirethings.hmod",
+      "source": "https://github.com/AdLf0208/just_dire_things"
+    },
+    {
+      "id": "keybindbundles",
+      "name": "KeyBind Bundles",
+      "version": "0.1.21",
+      "filename": "keybindbundles.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 66332,
+      "sha256": "e7090ba61b459a6a7849d732a3bf7af759a5ff9c9afb7509390266cdb354db66",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/keybindbundles-0.1.21/keybindbundles.hmod",
+      "source": "https://github.com/AdLf0208/keybindbundles"
+    },
+    {
+      "id": "keybindspurger",
+      "name": "KeybindsPurger",
+      "version": "0.1.11",
+      "filename": "keybindspurger.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 29090,
+      "sha256": "c496f3dec0dd36cdc64434d5c5633bee243aa799b1c8d1b20e4efcdbf1e843fb",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/keybindspurger-0.1.11/keybindspurger.hmod",
+      "source": "https://github.com/AdLf0208/keybindspurger"
+    },
+    {
+      "id": "laserbridges",
+      "name": "Laser Bridges & Doors",
+      "version": "0.2.6",
+      "filename": "laserbridges.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 88040,
+      "sha256": "ead302c40ed0bfff5f411043f99d4233ecc23b97504db41ceb7f1015f7edad45",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/laserbridges-0.2.6/laserbridges.hmod",
+      "source": "https://github.com/AdLf0208/laser_bridges_and_doors_fabric_forge_neoforge"
+    },
+    {
+      "id": "laserio",
+      "name": "LaserIO",
+      "version": "0.2.37",
+      "filename": "laserio.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 140765,
+      "sha256": "f2cca26bae85982b0b6b0def14fd3b572f3b744caaadfad6997467e29eae49db",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/laserio-0.2.37/laserio.hmod",
+      "source": "https://github.com/AdLf0208/laserio"
+    },
+    {
+      "id": "little_big_redstone",
+      "name": "Little Big Redstone",
+      "version": "0.2.26",
+      "filename": "little_big_redstone.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 441883,
+      "sha256": "4262d5798f94a16a6a8a0b6d2d0e86f8e50aafdffc7a9c8eb5c3d093a8169a96",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/little_big_redstone-0.2.26/little_big_redstone.hmod",
+      "source": "https://github.com/AdLf0208/little_big_redstone"
+    },
+    {
+      "id": "lootr",
+      "name": "Lootr for Horizon",
+      "version": "0.4.7",
+      "filename": "lootr.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 147039,
+      "sha256": "107da4bf62e3be1c2e5c7a66324addb76fd94a1507919dea4af86e92d689e04d",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/lootr-0.4.7/lootr-0.4.7.hmod",
+      "source": "https://github.com/allenplay7/lootr-horizon"
+    },
+    {
+      "id": "measurements",
+      "name": "Measurements",
+      "version": "0.2.9",
+      "filename": "measurements.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 33681,
+      "sha256": "817cd7d1b7ebcc2a7d84d9c5da27e59d004f7524b20643095d9ee463dfba5e09",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/measurements-0.2.9/measurements.hmod",
+      "source": "https://github.com/AdLf0208/measurements"
+    },
+    {
+      "id": "mekanism_horizon",
+      "name": "Mekanism: Horizon Edition",
+      "version": "0.6.1",
+      "filename": "mekanism_horizon.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 11810990,
+      "sha256": "f5c43801730fdc2a4b4aaeee1ed665a92844263be5a12025035b457698b7857b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mekanism_horizon-0.6.1/mekanism_horizon-0.6.1.hmod",
+      "source": "https://github.com/thomasxd24/horizon-mekanism"
+    },
+    {
+      "id": "mekmm",
+      "name": "Mekanism: MoreMachine",
+      "version": "0.2.7",
+      "filename": "mekmm.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 80143,
+      "sha256": "5d078a952a7152244b6ab3ade9c6337d629c8c70884b2e0d6197feb15148000c",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mekmm-0.2.7/mekmm.hmod",
+      "source": "https://github.com/AdLf0208/mekanism_more_machine"
+    },
+    {
+      "id": "mininggadgets",
+      "name": "Mining Gadgets",
+      "version": "0.2.25",
+      "filename": "mininggadgets.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 212991,
+      "sha256": "1c4fbc0ad8b5ba695be9ec7256ac2a2bb36e0504267955c16364c49659229efe",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mininggadgets-0.2.25/mininggadgets.hmod",
+      "source": "https://github.com/AdLf0208/mining_gadgets"
+    },
+    {
+      "id": "modern_industrialization",
+      "name": "Modern Industrialization",
+      "version": "0.2.62",
+      "filename": "modern_industrialization.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 1624203,
+      "sha256": "a6ca9f6849c0614235754c6fb8276621dce2f73a3c77646fbbbf3933c9b536f1",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/modern_industrialization-0.2.62/modern_industrialization.hmod",
+      "source": "https://github.com/AdLf0208/modern_industrialization"
+    },
+    {
+      "id": "moderndynamics",
+      "name": "Modern Dynamics",
+      "version": "0.2.24",
+      "filename": "moderndynamics.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 150192,
+      "sha256": "772a2ba5a5e11cbe5ba25af7ff3e3822f6e6525af4433645a317402c2f087d5c",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/moderndynamics-0.2.24/moderndynamics.hmod",
+      "source": "https://github.com/AdLf0208/modern_dynamics"
+    },
+    {
+      "id": "modularrouters",
+      "name": "Modular Routers",
+      "version": "0.2.44",
+      "filename": "modularrouters.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 342134,
+      "sha256": "0580782acbe9317e629d3da52a61a71d8a1fc2c33e0772486fc3b153491fcdfb",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/modularrouters-0.2.44/modularrouters.hmod",
+      "source": "https://github.com/AdLf0208/modular_routers"
+    },
+    {
+      "id": "moredragoneggs",
+      "name": "More Dragon Eggs",
+      "version": "0.2.5",
+      "filename": "moredragoneggs.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 22808,
+      "sha256": "e292c0dbf02c5247eae993eb8b213ac45ad8bdfe184a466648a7e92cb2cce2eb",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/moredragoneggs-0.2.5/moredragoneggs.hmod",
+      "source": "https://github.com/AdLf0208/more_dragon_eggs"
+    },
+    {
+      "id": "moreoverlays",
+      "name": "More Overlays Updated",
+      "version": "0.1.29",
+      "filename": "moreoverlays.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 80692,
+      "sha256": "a11db19b383dd34b6854596ee515eeca16cae32bb385c06686cfe360ec977aef",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/moreoverlays-0.1.29/moreoverlays.hmod",
+      "source": "https://github.com/AdLf0208/moreoverlays"
+    },
+    {
+      "id": "morered",
+      "name": "More Red",
+      "version": "0.2.15",
+      "filename": "morered.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 312329,
+      "sha256": "28353eb8cb7a389f68cfbb209e012027bd5ca1b3e6eae8919f22cfcd14315bf9",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/morered-0.2.15/morered.hmod",
+      "source": "https://github.com/AdLf0208/more_red"
+    },
+    {
+      "id": "mouse_tweaks",
+      "name": "Mouse Tweaks",
+      "version": "2.31.1",
+      "filename": "mouse_tweaks.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 47356,
+      "sha256": "290b54e29b99094833ddbb7025d7a6c510b1896dc38a7d8d9db44be8761883f9",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mouse_tweaks-2.31.1/mouse_tweaks-2.31.1.hmod",
+      "source": "https://github.com/ImJustJoshiin/mouse-tweaks-rust"
+    },
+    {
+      "id": "mysticalagradditions",
+      "name": "Mystical Agradditions",
+      "version": "0.2.13",
+      "filename": "mysticalagradditions.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 223858,
+      "sha256": "9e564902a348ae136c686228e852c7ff181f11adb392cea6fd4d9e96b37f2606",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mysticalagradditions-0.2.13/mysticalagradditions.hmod",
+      "source": "https://github.com/AdLf0208/mystical_agradditions"
+    },
+    {
+      "id": "mysticalagriculture",
+      "name": "Mystical Agriculture",
+      "version": "0.2.46",
+      "filename": "mysticalagriculture.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 368752,
+      "sha256": "1f40873250311f26531556a3b9d53331c1e00bd3dc871219e8128dbf15f6d328",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mysticalagriculture-0.2.46/mysticalagriculture.hmod",
+      "source": "https://github.com/AdLf0208/mystical_agriculture"
+    },
+    {
+      "id": "naturesaura",
+      "name": "Nature's Aura",
+      "version": "0.2.39",
+      "filename": "naturesaura.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 200755,
+      "sha256": "ff1c2a4e5185d6ecd9e17aa27dc26857fc1057602948492657036ac82b10d3fd",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/naturesaura-0.2.39/naturesaura.hmod",
+      "source": "https://github.com/AdLf0208/natures_aura"
+    },
+    {
+      "id": "neovitae",
+      "name": "Neo Vitae",
+      "version": "0.2.41",
+      "filename": "neovitae.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 274180,
+      "sha256": "df6289861efd5f335d4612f26b06fba669616756f34c8bc25a6486efa67c5b5c",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/neovitae-0.2.41/neovitae.hmod",
+      "source": "https://github.com/AdLf0208/neo_vitae"
+    },
+    {
+      "id": "nochatrestrictions",
+      "name": "No Chat Restrictions",
+      "version": "1.4.0-horizon.1",
+      "filename": "nochatrestrictions.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 59951,
+      "sha256": "01fd1f30c6a2cdbd665bf392f9e848bccbf930b5f32f199e5a795dd9e5fca2ea",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/nochatrestrictions-1.4.0-horizon.1/nochatrestrictions-1.4.0-horizon.1.hmod",
+      "source": "https://github.com/ItsTheLemon/horizon-no-chat-restrictions"
+    },
+    {
+      "id": "oritech",
+      "name": "Oritech",
+      "version": "0.2.67",
+      "filename": "oritech.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 677974,
+      "sha256": "aab1d3f190096842e54fe97934632a4673c7139bae73127d3a8ac8d9a081ba06",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/oritech-0.2.67/oritech.hmod",
+      "source": "https://github.com/AdLf0208/oritech"
+    },
+    {
+      "id": "overloadedarmorbar",
+      "name": "Overloaded Armor Bar",
+      "version": "0.1.4",
+      "filename": "overloadedarmorbar.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 18011,
+      "sha256": "eac5577d70d2f797f90d3b0c4f8b3eb19844beda91ee8722218abf5c5512f4f1",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/overloadedarmorbar-0.1.4/overloadedarmorbar.hmod",
+      "source": "https://github.com/AdLf0208/overloadedarmorbar"
+    },
+    {
+      "id": "pneumaticcraft",
+      "name": "PneumaticCraft: Repressurized",
+      "version": "0.2.21",
+      "filename": "pneumaticcraft.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 538107,
+      "sha256": "a1cc589967a49b907822ab8a7b008214c0440973870922f4a7c537c63ec88e29",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/pneumaticcraft-0.2.21/pneumaticcraft.hmod",
+      "source": "https://github.com/AdLf0208/pneumaticcraft_repressurized"
+    },
+    {
+      "id": "pocketstorage",
+      "name": "Pocket Storage",
+      "version": "0.2.21",
+      "filename": "pocketstorage.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 82586,
+      "sha256": "e2f15f5663bb1e2eb63d3f2f875162863a95cdc1589c7c8094d4aeed64345c57",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/pocketstorage-0.2.21/pocketstorage.hmod",
+      "source": "https://github.com/AdLf0208/pocket_storage"
+    },
+    {
+      "id": "powah_horizon",
+      "name": "Powah! Horizon",
+      "version": "0.1.0",
+      "filename": "powah_horizon.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 1612827,
+      "sha256": "9a99c8f571c9b01ffedde14928ef68c8b1e3a6865a449ebf07bb597f9ace8ee4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/powah_horizon-0.1.0/powah_horizon-0.1.0.hmod",
+      "source": "https://github.com/SmileZ115/powah_horizon"
+    },
+    {
+      "id": "rangedpumps",
+      "name": "Ranged Pumps",
+      "version": "0.2.10",
+      "filename": "rangedpumps.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 37927,
+      "sha256": "28ab647b2dacd02a0ff177c45c456c0a245ae89dc78def7f6af445eb8bc104f2",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rangedpumps-0.2.10/rangedpumps.hmod",
+      "source": "https://github.com/AdLf0208/ranged_pumps"
+    },
+    {
+      "id": "redstonepen",
+      "name": "Redstone Pen",
+      "version": "0.2.27",
+      "filename": "redstonepen.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 141022,
+      "sha256": "3b31f0e26579ff3b66ba4903866b5176c8ca0306d1d5e6a2a0e8afa2fc1724d4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/redstonepen-0.2.27/redstonepen.hmod",
+      "source": "https://github.com/AdLf0208/redstone_pen"
+    },
+    {
+      "id": "refinedstorage_quartz_arsenal",
+      "name": "Refined Storage - Quartz Arsenal",
+      "version": "0.2.2",
+      "filename": "refinedstorage_quartz_arsenal.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 29799,
+      "sha256": "86f8f8d0d686b984d39cffda7b4f48c6efcdd208414a1c030bcc35efcbbf5a00",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/refinedstorage_quartz_arsenal-0.2.2/refinedstorage_quartz_arsenal.hmod",
+      "source": "https://github.com/AdLf0208/refined_storage_quartz_arsenal"
+    },
+    {
+      "id": "refinedtypes",
+      "name": "Refined Types",
+      "version": "0.1.11",
+      "filename": "refinedtypes.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 303210,
+      "sha256": "c42428c553dc7affdc0e8bc95fc7f00dddb05c2bc4608bf8e250f90d7250d013",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/refinedtypes-0.1.11/refinedtypes.hmod",
+      "source": "https://github.com/AdLf0208/refinedtypes"
+    },
+    {
+      "id": "repeatable_trial_vaults",
+      "name": "Repeatable Trial Vaults",
+      "version": "0.2.5",
+      "filename": "repeatable_trial_vaults.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 14887,
+      "sha256": "2335f3840c832a55bd22330a7b424ac3bf1a75b35058f15683c9de0ff6c54980",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/repeatable_trial_vaults-0.2.5/repeatable_trial_vaults.hmod",
+      "source": "https://github.com/AdLf0208/repeatable_trial_vaults"
+    },
+    {
+      "id": "restrictions",
+      "name": "Restrictions",
+      "version": "0.2.7",
+      "filename": "restrictions.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 45950,
+      "sha256": "32c0433308a783c1a6e71a091e64bd3adef98cced2e7ce3c263507f20569fc50",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/restrictions-0.2.7/restrictions.hmod",
+      "source": "https://github.com/AdLf0208/restrictions"
+    },
+    {
+      "id": "rftoolsbase",
+      "name": "RFToolsBase",
+      "version": "0.2.34",
+      "filename": "rftoolsbase.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 114644,
+      "sha256": "8ce24f2730137972ffc754b58fcf6530dec03da5f3acd201831b9021f13fe294",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rftoolsbase-0.2.34/rftoolsbase.hmod",
+      "source": "https://github.com/AdLf0208/rftools_base"
+    },
+    {
+      "id": "rftoolsbuilder",
+      "name": "RFTools Builder",
+      "version": "0.2.39",
+      "filename": "rftoolsbuilder.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 227385,
+      "sha256": "d2315173642de6f170703af439dd8c3548561a5811efb2631862fc6328c27cc8",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rftoolsbuilder-0.2.39/rftoolsbuilder.hmod",
+      "source": "https://github.com/AdLf0208/rftools_builder"
+    },
+    {
+      "id": "rftoolspower",
+      "name": "RFTools Power",
+      "version": "0.1.43",
+      "filename": "rftoolspower.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 301795,
+      "sha256": "b38f6cac7f98a58f47b5e2ef449dbad61b8065990bf99429541a504c7d3a794c",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rftoolspower-0.1.43/rftoolspower.hmod",
+      "source": "https://github.com/AdLf0208/rftoolspower"
+    },
+    {
+      "id": "rftoolsutility",
+      "name": "RFTools Utility",
+      "version": "0.2.71",
+      "filename": "rftoolsutility.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 468487,
+      "sha256": "b02fb3f8039b8a5c7330a4d6d6925c4fd524051ef40ba83f32ea8c4979511560",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rftoolsutility-0.2.71/rftoolsutility.hmod",
+      "source": "https://github.com/AdLf0208/rftoolsutility"
+    },
+    {
+      "id": "rootsclassic",
+      "name": "Roots Classic",
+      "version": "0.2.25",
+      "filename": "rootsclassic.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 176811,
+      "sha256": "e19e9fabd9ef984862ea5e9a2722972233cfe92553e4031a4863d0b6e2edb377",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rootsclassic-0.2.25/rootsclassic.hmod",
+      "source": "https://github.com/AdLf0208/roots_classic"
+    },
+    {
+      "id": "securitycraft",
+      "name": "SecurityCraft",
+      "version": "0.3.43",
+      "filename": "securitycraft.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 518992,
+      "sha256": "fad57fa9ae7903d8dd29d77dc2428bd9dfd6c6fc1351a0f4a751ac98d00f2b86",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/securitycraft-0.3.43/securitycraft.hmod",
+      "source": "https://github.com/AdLf0208/security_craft"
+    },
+    {
+      "id": "sfm",
+      "name": "Super Factory Manager",
+      "version": "0.2.30",
+      "filename": "sfm.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 201530,
+      "sha256": "7f1b95ad38f1ec2ee1480728fda40a0ee56bb14b3a225f1bd243367c5a09df0f",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sfm-0.2.30/sfm.hmod",
+      "source": "https://github.com/AdLf0208/super_factory_manager_sfm"
+    },
+    {
+      "id": "silentgear",
+      "name": "Silent Gear",
+      "version": "0.2.45",
+      "filename": "silentgear.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 251484,
+      "sha256": "03494592c416ebbfde5abf86406217c202467ca9aca73dcced57edc8892ed52c",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/silentgear-0.2.45/silentgear.hmod",
+      "source": "https://github.com/AdLf0208/silent_gear"
+    },
+    {
+      "id": "solcarrot",
+      "name": "Spice of Life: Carrot Edition",
+      "version": "0.2.9",
+      "filename": "solcarrot.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 48696,
+      "sha256": "7250f83cd0cc9babe16a00211916a943e066260852208f3875922bdabf4480a2",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/solcarrot-0.2.9/solcarrot.hmod",
+      "source": "https://github.com/AdLf0208/spice_of_life_carrot_edition"
+    },
+    {
+      "id": "storagedelight",
+      "name": "Storage Delight",
+      "version": "0.2.7",
+      "filename": "storagedelight.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 899493,
+      "sha256": "78d97eb4fc5cc91c9cad4d8a219481801d6f339e3ce526a61c29a743a662f5a8",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/storagedelight-0.2.7/storagedelight.hmod",
+      "source": "https://github.com/AdLf0208/storage_delight"
+    },
+    {
+      "id": "sushigocrafting",
+      "name": "Sushi Go Crafting",
+      "version": "0.2.31",
+      "filename": "sushigocrafting.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 435249,
+      "sha256": "56e03e6a39b6c1ce52c3c9174748460b0d800f0b0c409dcf59bcd50a63424a91",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sushigocrafting-0.2.31/sushigocrafting.hmod",
+      "source": "https://github.com/AdLf0208/sushi_go_crafting"
+    },
+    {
+      "id": "theurgy",
+      "name": "Theurgy",
+      "version": "0.2.35",
+      "filename": "theurgy.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 690349,
+      "sha256": "53023e927d3f59fd167925a3eb12abed144475a216f6d3c5b5070ae49a7aa377",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/theurgy-0.2.35/theurgy.hmod",
+      "source": "https://github.com/AdLf0208/theurgy"
+    },
+    {
+      "id": "tiab",
+      "name": "Time in a Bottle",
+      "version": "0.2.18",
+      "filename": "tiab.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 57274,
+      "sha256": "c423ff274d9f5c2ce751ea62a40e63a52e1a60a954fbcd4e7cdde2e94124ab15",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/tiab-0.2.18/tiab.hmod",
+      "source": "https://github.com/AdLf0208/time_in_a_bottle"
+    },
+    {
+      "id": "toolbelt",
+      "name": "Tool Belt",
+      "version": "0.2.16",
+      "filename": "toolbelt.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 82155,
+      "sha256": "f79df2af2ced34634fc0f8a949dd2271c972133643eb6a8ed94efc95fc0dcf76",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/toolbelt-0.2.16/toolbelt.hmod",
+      "source": "https://github.com/AdLf0208/tool_belt"
+    },
+    {
+      "id": "torchmaster",
+      "name": "Torchmaster",
+      "version": "0.2.18",
+      "filename": "torchmaster.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 65179,
+      "sha256": "457c6e4485ea4a5a6dc455c2da12fb987b8b089727899aa01449f097a8a9dc6e",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/torchmaster-0.2.18/torchmaster.hmod",
+      "source": "https://github.com/AdLf0208/torchmaster"
+    },
+    {
+      "id": "undergarden",
+      "name": "The Undergarden",
+      "version": "0.2.26",
+      "filename": "undergarden.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 353502,
+      "sha256": "85f740fc600907ee01e81f3bcce51e2a7ced191fc592c212c4734501645471cd",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/undergarden-0.2.26/undergarden.hmod",
+      "source": "https://github.com/AdLf0208/the_undergarden"
+    },
+    {
+      "id": "utilityvest",
+      "name": "Utility Vest",
+      "version": "0.1.18",
+      "filename": "utilityvest.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 89385,
+      "sha256": "4f33a042dc1389d86e906fdc75cfbe52bac2f71a07cdbaeee74f23dca921367a",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/utilityvest-0.1.18/utilityvest.hmod",
+      "source": "https://github.com/AdLf0208/utilityvest"
+    },
+    {
+      "id": "wstweaks",
+      "name": "Wither Skeleton Tweaks",
+      "version": "0.2.9",
+      "filename": "wstweaks.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 38976,
+      "sha256": "3670b3946d8b3ec94bccedf4de1c1983bdf29c0f140151d5aa96ffc4c66b05fb",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wstweaks-0.2.9/wstweaks.hmod",
+      "source": "https://github.com/AdLf0208/wither_skeleton_tweaks"
+    },
+    {
+      "id": "xnet",
+      "name": "XNet",
+      "version": "0.2.51",
+      "filename": "xnet.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.4.1",
+      "size": 222155,
+      "sha256": "76fb62c73d3dbf469097fe50e8fc0f3eb3e4f59b9fd240f95456523143de93ee",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/xnet-0.2.51/xnet.hmod",
+      "source": "https://github.com/AdLf0208/xnet"
+    },
+    {
+      "id": "yungsextras",
+      "name": "YUNG's Extras",
+      "version": "0.2.10",
+      "filename": "yungsextras.hmod",
+      "target_dir": "horizon-native-mods",
+      "game": "26.3",
+      "size": 137724,
+      "sha256": "d494c44be04d065fc1d9f9e04d7373fe7437b6a4cae453bc7d52d869247b591d",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/yungsextras-0.2.10/yungsextras.hmod",
+      "source": "https://github.com/AdLf0208/yungs_extras"
+    }
+  ],
+  "required_jar_sha512_count": 112,
+  "required_jars": [
+    {
+      "sha512": "e3972c2eadbb643c2be9ad0d4bf409f32c8aa60774084ac7c27593af41be555fc4fceaa7004a6198a14caa8dd878cd7a94a7374408520e3aeaa26231b3470bf6",
+      "id": "ae2ct",
+      "version": "1.21.1-1.1.1",
+      "for_mod": "ae2ct"
+    },
+    {
+      "sha512": "3e09e02562d4764829f9bd106367e550b847407e1edadb9f88cb7f1bf62c3cb2c19ded43aaf3f67a8dfd833b44eb80e34ca06c0d7871e9a9ad1d67ea608057ce",
+      "id": "aeinfinitybooster",
+      "version": "1.21.1-1.0.0.58",
+      "for_mod": "aeinfinitybooster"
+    },
+    {
+      "sha512": "5f42a42ffe2a5b910317939f2602b5ab1605cfe5685fa499852060dea757a45ab9e346a3821e8c0e5801844112e4645d891158b3871d7e34e4facd66ad686b3a",
+      "id": "aeroworks",
+      "version": "1.5.0",
+      "for_mod": "aeroworks"
+    },
+    {
+      "sha512": "6265af9d4bb6595db11909bbe0c8a17898f6630e1ef98b1930d3d7d61a90921fa76f26422535242f284155c6301559312933453d3866b2f480f0110a8a1d07b1",
+      "id": "aether",
+      "version": "1.5.10",
+      "for_mod": "aether"
+    },
+    {
+      "sha512": "c0061c263e1d701e71a75355c3db11c9a975dd1e47da0fe6592973bf12d4f5b44aa476f5daaeec42a3146a8d94fe96f1d57f1a4e37dcd18357e4d752b1a194bb",
+      "id": "akashictome",
+      "version": "1.8-30",
+      "for_mod": "akashictome"
+    },
+    {
+      "sha512": "836967c2e535a27d35bd4db035d5006b122823a70caafe4a5cc1fc87b4b4e1082a30f6dc0794aac2f8be328358f2aa7a66837b15f5fc2acd40de62732f7a4a88",
+      "id": "allthemodium",
+      "version": "3.2.1",
+      "for_mod": "allthemodium"
+    },
+    {
+      "sha512": "91df44b657455ed9ea5d532f5ea8a75bb6d0eff452c70a3aef887b90a4da37e8cb2c60442181001c7a2b56d0e2c0e8e205256eb3327fd6e0f6c96f1a5f38f0c9",
+      "id": "alltheores",
+      "version": "3.2.0",
+      "for_mod": "alltheores"
+    },
+    {
+      "sha512": "0281a730712c191fe02078b0b2b27c9f38483b3d4c04be1c7b2210a3dbe4c1260d8a978747bdebce3035cdfb6270cce7998890ca699cf11ff36fd260d5bf0c55",
+      "id": "allthetweaks",
+      "version": "2.12.1",
+      "for_mod": "allthetweaks"
+    },
+    {
+      "sha512": "82ddfb82b86dcbf62c729ebbb2ed571bf284d31a8ad494b7e10db2da24a87e7887969e6092b78e79053ea0279c75de58dc548d30eca6ba60c2816a9bd3e436fd",
+      "id": "almostunified",
+      "version": "1.21.1-1.4.2",
+      "for_mod": "almostunified"
+    },
+    {
+      "sha512": "b3022bc31f4e9f99d298c36486e09cad308d4aa87e2aa65a341809aeca41f0067e744086768884959036a46685d4c0babc4274600884ad8962fe9d080d8ef3ee",
+      "id": "apotheosis",
+      "version": "8.9.0",
+      "for_mod": "apotheosis"
+    },
+    {
+      "sha512": "1a693c3c05862805bd88cf1265fd4b9b98b2da4efe986c9ff26efa0e675df14373983ffdf7ededb26f07864b6702fabc299ac1a06fb8fa35de0b341b596dbf9b",
+      "id": "appmek",
+      "version": "1.6.3",
+      "for_mod": "appmek"
+    },
+    {
+      "sha512": "e2c545433d6f2ec1473ed6873f8ca352c1fa4824bd3e27f1100a82a2bc495f361faacf181a1624ba9e9ee463b19afece5f46fc958dd088808418a86be0e4f146",
+      "id": "ars_elemancy",
+      "version": "1.18.3",
+      "for_mod": "ars_elemancy"
+    },
+    {
+      "sha512": "2fe0ec56a0f67c466e6f8fe4c83c93075eb79b32262baef5a0f98b8474d9b3707fd0c0ad1e7b6c63e64a4f3ddd3a3da3eb4cc8ea5ad9052def21cc2d238a7278",
+      "id": "ars_elemental",
+      "version": "0.7.10.4",
+      "for_mod": "ars_elemental"
+    },
+    {
+      "sha512": "4a673096a2d0b9a5a83aca2747a8a08211205ed40875b4c22061f774146d9d4fff9c872e2c1b6b59e5fef2d1bf3b3a08732f22743ade4e0a82ba08636dc701a5",
+      "id": "ars_ocultas",
+      "version": "2.6.2",
+      "for_mod": "ars_ocultas"
+    },
+    {
+      "sha512": "5b2e8f46fde75912e5e83fd1871b4d7fad1b020794939b1f564e3d55bc11593074a362d34866be71788524d8fe544b4fb39bd92eab5da1bf9f55c8f517dcc281",
+      "id": "ars_technica",
+      "version": "2.7.6",
+      "for_mod": "ars_technica"
+    },
+    {
+      "sha512": "b3deafd146dc3ea6e879fbc92f00de5797319a1aa620fb3b39be64c19271dab2efa07f824cda7139f8c22f2524ea413949357f5469bb6de584d1386de069c6b7",
+      "id": "betteradvancements",
+      "version": "0.4.3.21",
+      "for_mod": "betteradvancements"
+    },
+    {
+      "sha512": "99bb194ff121b456ed278f4b8cc614fadee7f001298cac844fb1121e93a8b6222d3cd77e729ead7cd0e409e8763528373c72675c43eab3c77a47fcb90bf801c0",
+      "id": "camol",
+      "version": "1.21.1-0.4.0",
+      "for_mod": "camol"
+    },
+    {
+      "sha512": "289f6e8364a6e432f34803a47cff8381899a1df0fdc675170323b43fd1c09579b1320d8b4e0de5df65c609b738d450c13c89e240d6d79f607888da26b7724947",
+      "id": "cataclysm",
+      "version": "3.33",
+      "for_mod": "cataclysm"
+    },
+    {
+      "sha512": "f3083b01267e7c674c4b42f45a317c93ee7723443cba2051fe5bc593638b533b0fe90699e2101661c934dff458eab693cce4e188533bfe977778c249563a2fa5",
+      "id": "chipped",
+      "version": "4.0.2",
+      "for_mod": "chipped"
+    },
+    {
+      "sha512": "73b9ceb4e16d81c9a121271b7c8bebaf25750cedee953a0d2faed43fdf21f2206031691fecfa06807e9e28f8e401c590febfaff71c51a3f73bd3e574dbe861d2",
+      "id": "cleanswing",
+      "version": "1.10",
+      "for_mod": "cleanswing"
+    },
+    {
+      "sha512": "529af287a9cf8ad4aa0d9b423c67e98e4a450875e42161458e663440d0fb7e60b3641a3957da29d22dbeeb1ca266b0c6d41cc05186e831bc115bee85b6068e02",
+      "id": "cobblegengalore",
+      "version": "1.21.1-0.2.9",
+      "for_mod": "cobblegengalore"
+    },
+    {
+      "sha512": "c0db64151d850d568386b4c287e75fa882a4590802a0a9bc0eec7d47240e56dbc3215b4edede97204d7817afc097cba5e438a66eb58b956213b2289e342823a5",
+      "id": "connectedglass",
+      "version": "1.1.14",
+      "for_mod": "connectedglass"
+    },
+    {
+      "sha512": "53ff42b011995b6eb434eaa2979db9a5bfce9b5722cde7706cca859925e019d3448b9385c5f7e522825293d50dbc20112f6017cb297d4d323d351dd07c7fe114",
+      "id": "cookingforblockheads",
+      "version": "21.1.24",
+      "for_mod": "cookingforblockheads"
+    },
+    {
+      "sha512": "0bfae4647f98b172edc8029b782b4d812eb9a439decfb9f30460890e565f5c684b64e2377e1b8a1b820e9dc69f65e6cd48fee5d1d9fcebb8cd3278e9a4b8b318",
+      "id": "cosmeticarmorreworked",
+      "version": "1.21.1-v1-neoforge",
+      "for_mod": "cosmeticarmorreworked"
+    },
+    {
+      "sha512": "cc8c9ab6a3f8ba41787771bbdf3c7610fec7ae4640febb11c5a9b139abbde4e230e19df34543f324e81cb33b4329efac1e7c40dbf467fbd1b51444fb8d681d86",
+      "id": "crafting_on_a_stick",
+      "version": "1.21.0.6",
+      "for_mod": "crafting_on_a_stick"
+    },
+    {
+      "sha512": "e1869211c2e037bdaadbe9b9f592d4ccfb7ab94d7ba6803629d6525945edc05db973db6bd7568f2af4550ae4616ae6cbb832e1684412ba439d37f523b564d9a7",
+      "id": "craftingtweaks",
+      "version": "21.1.11",
+      "for_mod": "craftingtweaks"
+    },
+    {
+      "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+      "id": "create",
+      "version": "6.0.10",
+      "for_mod": "create_rs"
+    },
+    {
+      "sha512": "2a19b78b3f6f12d3e7f60892eefaf853af75e51b68e08f6d3d3067e46ef46e252a975f0e37e55e1834727e17ba1da0f515b397561cbfef8a4c6cfa57bd0c4963",
+      "id": "createdeliveryrequired",
+      "version": "1.0.2",
+      "for_mod": "createdeliveryrequired"
+    },
+    {
+      "sha512": "9740f5750a916db8927d8051430b49eba9ebc37e5545aef09b83872a561a721e7eb8fed82e6ed2aad15ba016d6f8ea2ce566a5cafacc4a2879239119cdbaff31",
+      "id": "draconicevolution",
+      "version": "3.1.4.633",
+      "for_mod": "draconicevolution"
+    },
+    {
+      "sha512": "822fb8cfb22fb64893f3ac9000e6c68f49ffdc2816161bca7b06db6b51d0e6839f2a20ce36cb36518519ec01a04f4f852fe8c253da3020836f99f8bf4fa55609",
+      "id": "dummmmmmy",
+      "version": "1.21-2.1.2",
+      "for_mod": "dummmmmmy"
+    },
+    {
+      "sha512": "276fc939ea4d9b19503d5a34d74240b020efba481b46704193a71aae52705fdcd70e6e419007a0338a945ee11a320239543f580e5af56afa1fad99f438b23d6d",
+      "id": "dyenamics",
+      "version": "1.21.1-3.5.0",
+      "for_mod": "dyenamics"
+    },
+    {
+      "sha512": "0b215893d6695b3eac98fbfd9909ca3725f30aacdf574f8f4eff016bc44948da85d2b161c56e5b4e29f19764a662357217a3f2583c2b8b689a7fa7a22e472ce9",
+      "id": "dyenamicsandfriends",
+      "version": "1.21.1-2.2.2",
+      "for_mod": "dyenamicsandfriends"
+    },
+    {
+      "sha512": "8d74ed2130cc8b5b07b71378abb645f2e6326580b5f3a8ceb5ab3ae7be8a80d17b2e9afb302b82173d572f65e415696786de58676968c818879731404e23806e",
+      "id": "easy_villagers",
+      "version": "1.21.1-1.1.49",
+      "for_mod": "easy_villagers"
+    },
+    {
+      "sha512": "1fc6c79a0ec35c3847aab7511b97f52c8bb4c1ba7171ae70162f1ef57ab0b412fc80f5bbeab90dd07b31ee27175bd084173952acb7153303bf11799cf0b955ca",
+      "id": "energymeter",
+      "version": "1.21.1-0.5.3",
+      "for_mod": "energymeter"
+    },
+    {
+      "sha512": "23c003f4c96435b3faf8a7ec705b6afae768a613d34b09844e5a4944c6c80fe82e7bc56f85f07b0fcf7c6c24844b7327ffba21f82f70c7f32d6d61406798707f",
+      "id": "entangled",
+      "version": "1.3.21",
+      "for_mod": "entangled"
+    },
+    {
+      "sha512": "1ee693866bfd4e059340ff6d609b23bc8e28bd0054c4a980a46d1e7beb90ff361d1201647c1482d2d45be150ba37fbea8861c8d307f3b63b5996ac4804fa201e",
+      "id": "everythingcopper",
+      "version": "1.21.1-2.4.5",
+      "for_mod": "everythingcopper"
+    },
+    {
+      "sha512": "4f3811588428c536cbec8c8f2e1afb0cf9ad8a67073aad983ee447e49dd3b3eedadd6a3564d4044f41acd50812942da28cb1139c639fa64a24fbbf2e84259673",
+      "id": "excessive_utilities",
+      "version": "1.11.0",
+      "for_mod": "excessive_utilities"
+    },
+    {
+      "sha512": "5d6b0c7430d6f1f2bdb2cb38832ee27d0b28402d16171a9fe746d0275ba54c288405b64b9ad269c010aadd729e82ddeb61b9550c0361c6e1ece2c0bdc77a4b23",
+      "id": "expandedae",
+      "version": "2.1.1",
+      "for_mod": "expandedae"
+    },
+    {
+      "sha512": "38628c6d662081c8c21a3316e3219ac1f353f7ed8084c316c6d039e955b1631963a5b48cc255b6650aa909b280d39e4af5a21e933b4e9e69486b0ca3414dc205",
+      "id": "farmingforblockheads",
+      "version": "21.1.14",
+      "for_mod": "farmingforblockheads"
+    },
+    {
+      "sha512": "9222f8abe4da9372e84f14be96f1f68991da93d07ce2552f9d0c197803d0ba86783ec42eed4b31328330c4baa8ea20cd35d40007b7a125f8582fed3c134deff8",
+      "id": "fireproofboats",
+      "version": "1.21.1-1.0.4",
+      "for_mod": "fireproofboats"
+    },
+    {
+      "sha512": "b4a1bab0d4299abe52cafe5f41f299aeb243484d96b5c205f8d937a45f9abd3080353c91d49cc51713083dc144267b186015821b37e92d9a7024fabe963c87cf",
+      "id": "forbidden_arcanus",
+      "version": "2.6.2",
+      "for_mod": "forbidden_arcanus"
+    },
+    {
+      "sha512": "6589c6f9efb86b0f50963143a9c3c5647aeded698825189494455013441bae7973c1b83f95fce35d3f0b5239a8afd153c8b55ce4a3a6b21fd5d44ae47cecb2d8",
+      "id": "ftbchunks",
+      "version": "2101.1.22",
+      "for_mod": "ftbchunks"
+    },
+    {
+      "sha512": "430dfff9d26840d3b08c07dc819deab5c93f3619b83d03b98d448213b4fc9ea87b44680522d55b954fbe5e29d5d05306e6fc0be77bfcdbbef96c4322115ad3dd",
+      "id": "ftbessentials",
+      "version": "2101.1.10",
+      "for_mod": "ftbessentials"
+    },
+    {
+      "sha512": "7c0228b58f7085a3af929052f6baf93a6a29f2c39c51525630745b34d1c5b12fe8364184ad2ba06b7ecd2225e8ee3b577269f6ee0e5266f8e338756f78cce076",
+      "id": "ftbfiltersystem",
+      "version": "21.1.4",
+      "for_mod": "ftbfiltersystem"
+    },
+    {
+      "sha512": "4e38fe5167004e386189483ff2018ce1910720f3068f082f616a25c8183101d7633fbe029cf85067d652e423c9317ef0e6774cdd73f4d9bc48e15e3b33e060d5",
+      "id": "ftbquests",
+      "version": "2101.1.30",
+      "for_mod": "ftbquests"
+    },
+    {
+      "sha512": "203269a3ef53b47f497ab621527c78e7ff1912c488cab9247d68df5fb01f6212530f9929599befca302889257bf3cd6dba9b9ee9070f1ef51785f1e44774639f",
+      "id": "ftbteams",
+      "version": "2101.1.10",
+      "for_mod": "ftbteams"
+    },
+    {
+      "sha512": "5938cf3f58b210769539de86e97769f84fe72d60eec6a6d13ecf9d26da5d24c9863c98b70ae688eea9433aef52d0226fd2c9b6f5196012a3a2cba0792e6e3985",
+      "id": "ftbultimine",
+      "version": "2101.1.15",
+      "for_mod": "ftbultimine"
+    },
+    {
+      "sha512": "a9215451dcbf424ec7fb1c2a13bbc327bd627f5b889aa001746953d6ce92b1f9ec25c18af160c487c84ce60df58ba433994b37b5084ea24dccd53cdff3600efe",
+      "id": "hardenedarmadillos",
+      "version": "1.21.1-0.2.0",
+      "for_mod": "hardenedarmadillos"
+    },
+    {
+      "sha512": "1a8034fab1a8e8240fcf69eed2d65428ea2a20bb4da51cba9104a8bc267cb70de3472014b1c74a351755fd9f8ce8c70c51629387f5c587ad38344855aee1529e",
+      "id": "hellish_trials",
+      "version": "1.0.5",
+      "for_mod": "hellish_trials"
+    },
+    {
+      "sha512": "b2e404800392f8ddbffe3ee47053ef5cd8c8feb6e23581317acffdc683122955ee08e3f304587fdb2b3e403ebc7f30a005cab16a03cd72673c9b341e76eb79ef",
+      "id": "herbsandharvest",
+      "version": "1.21.1-24",
+      "for_mod": "herbsandharvest"
+    },
+    {
+      "sha512": "862523e84747a8b7eaa65f9b3c337fa832ef9efd0545c27f68e350e01f482c7a1242d0e4bdc2caff3d7eb033508b43a353fcd7150c9b544d0c05765ca2a551b3",
+      "id": "immersiveengineering",
+      "version": "12.4.2-194",
+      "for_mod": "immersiveengineering"
+    },
+    {
+      "sha512": "b461d38d4ed846ca2755d33d4d51ce7a58aa30370a175acf65dcaa1226f6faf6c8e724012a42dd58c4f2bd75b7051c09425a0bf52423ccd9424af1eb8e3fb3a6",
+      "id": "itemcollectors",
+      "version": "1.1.10",
+      "for_mod": "itemcollectors"
+    },
+    {
+      "sha512": "8900ee4cdb7d1ffb6559decdeec84ad479d04b2e7b01a60be9f6e328809af2bfd7a80077b7da0e49bc96261fe8fe274ba33c62f6c9f65302c783ed823c4ff746",
+      "id": "journeymap",
+      "version": "1.21.1-6.0.9",
+      "for_mod": "journeymap"
+    },
+    {
+      "sha512": "05e713f49430488a347a61380da279431dbcc1133754023e071f059e1daf3e53bc9d77dbc274c2257a94d150184316567b0b56752bb32e426728c0ec90f220ff",
+      "id": "livingthings",
+      "version": "1.21.1-2.3.2",
+      "for_mod": "livingthings"
+    },
+    {
+      "sha512": "4ec995478936b4b18ba29e0624be74d2d20f7f12d29d56b762216447e3ac67d7ab9f4b45c16641302c4f94eed4bf72266b8b7206e2e17a4b07ff78d98efef6e2",
+      "id": "logisticsnetworks",
+      "version": "1.17.2",
+      "for_mod": "logisticsnetworks"
+    },
+    {
+      "sha512": "32d4e76e1f1a1bce1517aff1b135ae558e0121331bd222f3238880cc153ac802222cf97bd48c0ddb288ae29fd28e2a2c245171f0a5d2f40bb5cd1389c54fcc4f",
+      "id": "mahoutsukai",
+      "version": "1.21.1-v1.36.29",
+      "for_mod": "mahoutsukai"
+    },
+    {
+      "sha512": "e98e476324229564132288f0a59bfcc897cff4cda7d12fe218563ca48d382d880662375687c69d1b4619144262ae09cbef130f4330474d8eacd37a21e8e9afb4",
+      "id": "mcwbridges",
+      "version": "3.1.2",
+      "for_mod": "mcwbridges"
+    },
+    {
+      "sha512": "93103f868a6a7b4fa613dbe908bcf83c4aaabf4719057d484d1636c98e6e3defa00d550a8988ff91d4d0a090463c25b898336e675da52c19bd3bd0ce37e053e4",
+      "id": "mcwfurnitures",
+      "version": "3.4.1",
+      "for_mod": "mcwfurnitures"
+    },
+    {
+      "sha512": "439c93fe0a8ca363898b3d3d85e0413d7988927ae0a2716e2c4deed9a4097607087abc09a7dc60ac726d7cab9491d444e296ee57e5f0708ddb8951df2ac911a2",
+      "id": "mcwholidays",
+      "version": "1.1.2",
+      "for_mod": "mcwholidays"
+    },
+    {
+      "sha512": "a6e1c4419b70a3f9225ad03daafca22c8a7da432ec4939b8029455927e3b44683a20e89a3299da78f124d0438e188dad3735d2018a931ad4d553ec9d3b83a9ca",
+      "id": "mcwlights",
+      "version": "1.1.5",
+      "for_mod": "mcwlights"
+    },
+    {
+      "sha512": "c0e82a3d0a3ab2f2fac5fb0bdd7c7c228f084feaa816540d3d9524f341c8b108c3bb1afecadae2e8118e6c93f0e73280c62da1af4349aca87b6aa337e5e22ae4",
+      "id": "mcwroofs",
+      "version": "2.3.2",
+      "for_mod": "mcwroofs"
+    },
+    {
+      "sha512": "51533899b5e64610a642ee9e9d89eb9f193d0877a8cba16d3bfa262789334c864128b01757bff9d3db2718bd3df1fc177f9b2d45b84f06fc0a6ee15474af2fac",
+      "id": "mcwstairs",
+      "version": "1.0.2",
+      "for_mod": "mcwstairs"
+    },
+    {
+      "sha512": "7628aa390a689a211013e5856cca1c695729b1faa7e20da16fa1f8a3822d5b569631829e91222caa8f1b27c4a7d28ab49110502551551216de2fb471b6f2549f",
+      "id": "mcwwindows",
+      "version": "2.4.2",
+      "for_mod": "mcwwindows"
+    },
+    {
+      "sha512": "59df36d4af6248a391463847f24062cb5197837df53eb53e9ba635f1e1d1045301c901103d0d336c416dbac4d0f5afc39679e678756d85cae7b61dfcf98caace",
+      "id": "merequester",
+      "version": "1.21.1-1.5.0",
+      "for_mod": "merequester"
+    },
+    {
+      "sha512": "07812b79df0a7d710bcbd2751a3b777e938be0b0c27add49ac91f98427b354d4a2493569d77ce0cbe0e01a040cee126c1fafcfd1113f3929e5f47167da9c1707",
+      "id": "merrymaking",
+      "version": "1.21.1-17",
+      "for_mod": "merrymaking"
+    },
+    {
+      "sha512": "a63689819b43d8a73a76ed6bf341cfbf4183841e3165969ba7c1cd6b7f83b5a0205f68075cf2edb48d826e75d1172f51413a580d1287f4130ba05bd1093df70b",
+      "id": "mffs",
+      "version": "5.4.44",
+      "for_mod": "mffs"
+    },
+    {
+      "sha512": "c26927f18957b270b1135c2121ef818a0b90370c5308d87295c2d69292f63dd467b8703af827df3bbd243c59f0f93ba60c4bae731826df319115326816a56e4f",
+      "id": "mob_grinding_utils",
+      "version": "1.1.10+mc1.21.1",
+      "for_mod": "mob_grinding_utils"
+    },
+    {
+      "sha512": "5732c98bf3d1e6aa3c76cf23db77301065dd96f060fb9bf85e8af00769bc6a93e213aad7ff79a3116b3cfd5015fe98437bdadf9fdc0dd829eae1759e3c1fee96",
+      "id": "mes",
+      "version": "2.1.1",
+      "for_mod": "moogs_end_structures"
+    },
+    {
+      "sha512": "1460cbb932e8f39c00bc7f980322696107c965094e00b9a05aa6b4ce6bc9babff5c3444b2135b8a6e7b88285dabbe3426cc4780fd1e3a8b64cc1b2cd8adb9dca",
+      "id": "mss",
+      "version": "2.2.0",
+      "for_mod": "moogs_soaring_structures"
+    },
+    {
+      "sha512": "80e9e4a6543e8fc7d24d7e1fb4d4245d1d30f9aaf02ae2ba1098956106bea411a4502ce1d4b8fa97b935c9421a0eebf42226a46c8172cbbf621cc8ca16a50457",
+      "id": "mvs",
+      "version": "5.1.3",
+      "for_mod": "moogs_voyager_structures"
+    },
+    {
+      "sha512": "b35a9dfdc7180ca851aea378ee4687e18b3aae717c16870a7762afc67dc0c77598fb2c4a62cb12d6ed0eacf7c9166520e0a3e7dce20da09817065d27e62c8b44",
+      "id": "nullscape",
+      "version": "1.2.14",
+      "for_mod": "nullscape"
+    },
+    {
+      "sha512": "a6276ba6e9e57c63d97ba520f37e798cf3c32e08ecbf418c27dc26c2a9b4b0cdc90302244a4ead09d81c56ca65946ca0a69a527c6d571cd63c63c201b881544f",
+      "id": "oritechthings",
+      "version": "0.0.48",
+      "for_mod": "oritechthings"
+    },
+    {
+      "sha512": "7291230b62104b73b04564d6d39ba18d11134a5713ee79242c7ae8885d07c4efb5f5d0ab75b8ff9aba3119ed8163d0c5488ad603a2db21b92dc35715b723ce5e",
+      "id": "pipez",
+      "version": "1.21.1-1.2.31",
+      "for_mod": "pipez"
+    },
+    {
+      "sha512": "2e48b0f803da444f23f6b152637f0c62fd6cd1ce4fbe37d6cace7ae59830119bd8bd8967ee4b4b77bf16af3a63822ad9a46082448f2453ed1e9cb6450559ed10",
+      "id": "potionsmaster",
+      "version": "1.0.1",
+      "for_mod": "potionsmaster"
+    },
+    {
+      "sha512": "5fe344537e3c145dc422ed720027c2f3e70dfcbdf2e692f739a71af712c1339912b18851a291ad0ea81b54d5749138370d855c275027ee8ee31906b1158135f3",
+      "id": "productivebees",
+      "version": "1.21.1-13.14.0",
+      "for_mod": "productivebees"
+    },
+    {
+      "sha512": "4057f946fe943a30c99a660f831ac40a30576b350a54325f7d833780ea23fab3b7e133ea9ab0c6dffd57e3be799127bafa80cd1a0c3dcf210bd03baedb07c888",
+      "id": "productivemetalworks",
+      "version": "1.21.1-1.15.1",
+      "for_mod": "productivemetalworks"
+    },
+    {
+      "sha512": "6cbc5ca7bcc5a98568b0855253fb6d71adeb84622463425267d8bb576694bc62a30de988af54c048ec2d942de0899359b2580db11720f38f006106d9a60393a3",
+      "id": "productivetrees",
+      "version": "1.21.1-1.1.1",
+      "for_mod": "productivetrees"
+    },
+    {
+      "sha512": "d3d2fa3e54cb7272ace62ab4719f86d8338daa2f41e4686cff9892e9abfe43f794bee14153596d8b076bbd7850aee79702f1b7638fe6b2322ec1d0b56d1c9a73",
+      "id": "pylons",
+      "version": "5.4.2",
+      "for_mod": "pylons"
+    },
+    {
+      "sha512": "4ce5f018d81c286e4470dbef57cbf4ec8cbc11fa49fbc424267184edd8700fa80723e738d6a68c8c9cc470cbf77b240310dc7eef585291098578f64b0d475185",
+      "id": "railcraft",
+      "version": "1.2.16",
+      "for_mod": "railcraft"
+    },
+    {
+      "sha512": "fc7556e42439e526edddafdbde108cd1326fd5742d75ae73fe9519f57af18b75cd2861053247b65fa3acd9c58e186bc540496d1e7095a3206b401d9459958e34",
+      "id": "rechiseled",
+      "version": "1.2.6",
+      "for_mod": "rechiseled"
+    },
+    {
+      "sha512": "4cd04802d016f1751e5388f878954ad278a3f453e54b09354efc306ded7bbd99002f3db88fcf470d57c5e918e1486426a9014e7c9ed99ff4187276567615d4d0",
+      "id": "rechiseled_chipped",
+      "version": "1.3",
+      "for_mod": "rechiseled_chipped"
+    },
+    {
+      "sha512": "ca77dea4dd3276105176578855b0ffd9f48256bed58701a86171b05db1116a29592871ca7d6d5acc9a023270a45654feb4ab7153026eb751d567e7bf892ca560",
+      "id": "rechiseledcreate",
+      "version": "1.1.1",
+      "for_mod": "rechiseledcreate"
+    },
+    {
+      "sha512": "fde4f40a3a6439c43df1f522a92a1bd16e4a175966d17efe9dea425d42f7906e7ed7771fd84182b1fd7f3bb86ecd6b969fdca3c4aca4719597e4832e75ae2511",
+      "id": "refurbished_furniture",
+      "version": "1.0.22",
+      "for_mod": "refurbished_furniture"
+    },
+    {
+      "sha512": "79be8b34655ae5590494120641dfcc48ecee886c210214348d0895725d1a634109e2440da72d6e04e478e657d0e6a47a7286856643205c79cc6bf446ca65474f",
+      "id": "relics",
+      "version": "0.12.11",
+      "for_mod": "relics"
+    },
+    {
+      "sha512": "da8683e2ce9fee8f3eef3c057e2125c7b0b53a28547e6b58336b7399e876c8734d5b81e2059b4e50ac1e87ff4ff246b0b69833b41e36eb675a5a3e0f2d6e5e32",
+      "id": "reliquary",
+      "version": "2.0.81",
+      "for_mod": "reliquary"
+    },
+    {
+      "sha512": "8797ce1a64d483f74fccc380fbaa64821d04505e930b199c1300bbb6c1acfaa40ee2268b926802f3592915320ff500dd509a00308bfd7b69dd0f8c9e8f3172fb",
+      "id": "reliquified_artifacts",
+      "version": "1.0.9",
+      "for_mod": "reliquified_artifacts"
+    },
+    {
+      "sha512": "76d293ce751a01cb9c095a3659b0a41e03e005480bc9d76dfdc73ec7c2eabf7923740c7b077921d42616673c496cd5143569f2085ddcebe174fd91d81e2a04b8",
+      "id": "sable",
+      "version": "2.0.6",
+      "for_mod": "sable"
+    },
+    {
+      "sha512": "8531d70d8d79f975ad772d42cf487f5164584c6cb62c106b136b97c42802d9b00c37a6d70e66e3c035d54320aa6e8178b897aea47e038f578734070a514530ab",
+      "id": "sawmill",
+      "version": "1.21-1.8.1",
+      "for_mod": "sawmill"
+    },
+    {
+      "sha512": "1762936cdbcb928bbeb9bc1eb3e83e9b24829cfaa9974cb9d5725f880991dfa602d027d2c41780641ba3988553e934a0537eebf480df6783747683e688a38421",
+      "id": "sgearmetalworks",
+      "version": "1.21.1-1.5.0",
+      "for_mod": "sgearmetalworks"
+    },
+    {
+      "sha512": "d5143ad5b88ce5202fd67e63c00953cbd735ce2aa4f88646cc2cec2f9497abd48e67958e8f31d8ec4ee5dd2711f95b6b26c082bbd893fd4e153604184668e513",
+      "id": "shiny",
+      "version": "1.21.1-1.3.0",
+      "for_mod": "shiny"
+    },
+    {
+      "sha512": "9c7d4480e442398dbf3642b819533491d987f9e1a1baf1427c9b04e224c4cc30eae82632881e5d4b3a56b13f98d2b3b9e5007c88c0c995a11c3f27f38099f5a2",
+      "id": "simple_weather",
+      "version": "1.0.13-hotfix",
+      "for_mod": "simple_weather"
+    },
+    {
+      "sha512": "8bf6f1928aef3ccbd0289f24397655b38c4e07f1d261a4e6d94057ef982705227df947b021981e26249d21d1f734507a792c94270a3ee065530d598a5d261c00",
+      "id": "simplemagnets",
+      "version": "1.1.12+c",
+      "for_mod": "simplemagnets"
+    },
+    {
+      "sha512": "1f743fe07ea72fc655dfdb5cbfdf706cbb49b308adf287c5b0003459a0b98af61104ebec20d2fb9f7692e4ad4b9de3e1a1418b3546ff543f8c08d77b78436288",
+      "id": "sophisticatedbackpacks",
+      "version": "3.26.17",
+      "for_mod": "sophisticatedbackpacks"
+    },
+    {
+      "sha512": "d9b4e07e82b5213c5a9ca65704e43b2b1c9a2aac8daf31cb518cd687adc6ab07a09600adefa773f53f9d2c926b9a59682a0c9b480621828175f63887d312c8b0",
+      "id": "sophisticateditemactions",
+      "version": "0.5.18",
+      "for_mod": "sophisticateditemactions"
+    },
+    {
+      "sha512": "d14fc85b37adcbed18ca6ed0bb15cf6914c40b7b13104864de8e9504c1539fceee7888186c951d78b2245a8c4b1a0ff9329ea7964a96ce51d070e7ffb313b090",
+      "id": "sophisticatedstorage",
+      "version": "1.6.10",
+      "for_mod": "sophisticatedstorage"
+    },
+    {
+      "sha512": "271648189405894a96da2a292b2a5403f96aa293a694ebee513c1b26f5688dcf7e7300ecf0bf650a7ff8750a4322e543093445760e517547dc8655dbc166b4d2",
+      "id": "starbunclemania",
+      "version": "1.5.9",
+      "for_mod": "starbunclemania"
+    },
+    {
+      "sha512": "397503bc8ddac595296852cf3025a57df857ff4515f5795f99539ed2612cd5a837df9413941c935be5289f3d9ec3854ddaee013a2d014baa2968aa6156a18679",
+      "id": "stevescarts",
+      "version": "1.2.18",
+      "for_mod": "stevescarts"
+    },
+    {
+      "sha512": "d8a5602b82f4dcfb3f0ce29d11b658a6d141d67b8363290a68e965c9da016b79e8daa5e20627537833d59f12f4f67732a1d692772382d544b6ec8c013b689da8",
+      "id": "structory_towers",
+      "version": "1.0.16",
+      "for_mod": "structory_towers"
+    },
+    {
+      "sha512": "092034ac007c327c9dd58c68ae585df59fa523a5ca40da88b34ad8f1c6347523d302e490acc1650eae6837f46979442ea8a8c151802074de2da99c396ec28894",
+      "id": "supplementaries",
+      "version": "1.21.1-4.0.2",
+      "for_mod": "supplementaries"
+    },
+    {
+      "sha512": "a57445288a19f5853ae29fd0a7cd2331b3bd84d4b25d960d7f15aab63ee935f2d7209f841e540316804fa7af486f6157cb4ca843e20f6d0e861afbf95368763c",
+      "id": "sussysniffers",
+      "version": "1.21.1-0.1.3",
+      "for_mod": "sussysniffers"
+    },
+    {
+      "sha512": "8f577c902ed0074f7636cda73f61f95a4bab4f4009c6039a3ccfaf5d70fe528ab8b9a88ba1f19548c70caea7f652d8b9fbdfba855b5543c3e660b64bd5b18bef",
+      "id": "tempad",
+      "version": "3.0.4",
+      "for_mod": "tempad"
+    },
+    {
+      "sha512": "77596fa36ed03564bdd290871d4987f8e7b24a626de99b1e23536a00e6400d0c6d4a6c528462338c88554817e7963308b0be97d1a2d55c9c138083a54ca2f36c",
+      "id": "trashcans",
+      "version": "1.1.2",
+      "for_mod": "trashcans"
+    },
+    {
+      "sha512": "8e56e3bd91536a3393500c32badcfb43912bc2a262e2d98348e38fe25604973c23e3923c041903b0f64252e5ff3a6ef43e333f71b4c31b127de8c51014dbf9cc",
+      "id": "trashslot",
+      "version": "21.1.11",
+      "for_mod": "trashslot"
+    },
+    {
+      "sha512": "1cbe5140866c676317c2aa2604878ccbf39b92266a2a0d2fd53579571d49ea4c4e337b42d3d4e424df50e8256ac2c14b3721e91c12d056d1ac2b6b9e4139ea91",
+      "id": "treetap",
+      "version": "1.21.1-0.4.6",
+      "for_mod": "treetap"
+    },
+    {
+      "sha512": "eb1b9b5439fc693dcf9e7f071cc14379e3b1021eaf4265507bc5193698feb8c5e7b876646b1fc91b4580daf11bdc0c0aff2afcf144888bdf5b4deab4c1153b0a",
+      "id": "trophymanager",
+      "version": "1.21.1-3.0.0",
+      "for_mod": "trophymanager"
+    },
+    {
+      "sha512": "e12558d534567c00223dfe1249d1f4b596acd79b73f12762ee981f5316f3a39233446bea16e00e5a9e10189edb2dbe941842622bc0a6d701193bf3e180b4264c",
+      "id": "utilitarian",
+      "version": "1.21.1-0.19.2",
+      "for_mod": "utilitarian"
+    },
+    {
+      "sha512": "ca90b58d884d4bc2b08a870484ae7ede397e71d31eaaf01ff2603ad498d584763e099c2094e57031522385339705d2c011ed4910bf36efae688e64935b49ece9",
+      "id": "waystones",
+      "version": "21.1.46",
+      "for_mod": "waystones"
+    },
+    {
+      "sha512": "00d14ed0e63c18ea5566cc691efe2a49f9eb024701251f212a78541b545926a72d3d6f85ef0c578117150a445f9b95944569094e899110daa8e5aac3d6dddffb",
+      "id": "wirelesschargers",
+      "version": "1.0.9+a",
+      "for_mod": "wirelesschargers"
+    },
+    {
+      "sha512": "745676905fa84c980cf0840e05ea9cfd0d957bd6cb213d6a815a67ace255682d5ef30d73e6e0e50372ff9dad134193d0efc23cc4e285e2ecaffb03e67ccd2cac",
+      "id": "xycraft_core",
+      "version": "0.7.53",
+      "for_mod": "xycraft_core"
+    },
+    {
+      "sha512": "a1c9e73bac33462ac3829041cb5eb8ecd671e7fe1be1d5ac8d62fe079f8e8e4a6a079113949e0507491c758376e767dca5ded86831de596f50c4be9173396eb7",
+      "id": "xycraft_machines",
+      "version": "0.7.53",
+      "for_mod": "xycraft_machines"
+    },
+    {
+      "sha512": "d9c35925cfc6f7f35405512a41d7de8e3f90be55dd8a23d1624015b9790a9c397846ded7d5e9f03a5a14d6c01199bec0d0cb86315008824f9d74b8675b0774c6",
+      "id": "xycraft_override",
+      "version": "0.7.53",
+      "for_mod": "xycraft_override"
+    },
+    {
+      "sha512": "1cc6d20e2e7570d78783ed17cbed1b3168d85a5f52cfa2f348ab2f75956a504c48a1e6a3db7e0c5180d2ac06ed7ec73253163bcb7cb720484a50db85459a0b72",
+      "id": "xycraft_world",
+      "version": "0.7.53",
+      "for_mod": "xycraft_world"
+    }
+  ]
+}

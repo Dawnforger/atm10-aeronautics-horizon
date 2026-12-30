@@ -1,0 +1,22 @@
+{
+  "port_id": "productivetrees",
+  "verdict": "APPROVED",
+  "parity_pct": 64,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom worldgen features (TemplateTreeFeature, 17 trunk placers, 12 foliage placers, 9 decorators) and 14 structures not yet ported",
+    "Custom machine GUI screens (Sawmill, Stripper, Pollen Sifter, Wood Worker) not yet implemented; containers are capability/hopper-accessible",
+    "Custom block entity renderers (Stripper, Pollinated Leaves, Time Traveller Display) and colored petal particles not yet implemented",
+    "Signs, hanging signs, bookshelves, fruit crates, potted saplings, and Productive Bees hives/expansion boxes omitted (compat namespaces excluded)",
+    "maple_sap flowing fluid block not declared (maple_sap_bucket item and smelting recipe to maple_syrup are included)",
+    "Upgrade slots from productivelib (upgrade_time, upgrade_time_2, upgrade_pollen_sieve) are implemented in pure rules.rs but not wired to external productivelib items",
+    "Manual axe stripping in use_item_on_block swaps logs/wood preserving axis and drops bark once without damaging the held axe (BlockClick exposes immutable &ItemStack); Stripper machine does apply durability wear",
+    "PollinatedLeaves state map is in-memory rather than persisted in block entity NBT across server restarts",
+    "3 upstream lang keys absent from jar en_us.json (block.productivetrees.brown_amber_puddle, block.productivetrees.entity_spawner, item.productivetrees.upgrade_pollen_sieve); partial mod en_us.json intentionally omitted to avoid shadowing the 4,149 jar lang entries",
+    "cargo-horizon-mod check <file.hmod> fails its final online Modrinth SHA-512 check because productivetrees-1.21.1-1.1.1.jar is CurseForge-only (no pinned url); local jar is staged by SHA-512 in ~/.local/share/horizon/jars/ and no-arg host cargo check passes with 0 warnings"
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/productivetrees.hmod (2,747,959 B, 8,484 entries, SHA-256 4c6cb6fb8c844bfe1f4673bb4580a62c12863dff736096ac0696e8a86a3d893b, 2,537 declared blocks, 106 standalone items, 2,559 item defs, 2,374 atlas sprites, texture_audit 100% ok=True arr=0, STATIC_OK #272). Live wave_verify.py loaded 113,039 block states / 4,245 items / 3,257 pack files and passed 49/49 steps in 17.31s with 0 log_errors: ptree list/info/pollinate/sawmill/strip, 12 diverse assert_block checks (sawmill, stripper, pollen_sifter, alder_log, alder_planks, cinnamon_stripped_log, beech_leaves, beech_sapling, double alder_slab, allspice_fruit, firecracker_fruit, brown_amber_puddle), and loot give mine (sawmill x1, alder_log x1, double alder_slab x2, allspice_fruit x2, firecracker_fruit x2). Visual check PASS 11/11 (productivetrees_blocks.png): crisp machines, logs, stripped logs, planks, leaves, sapling, slab, amber puddle, and flowering orange fruit, 0 texture warnings."
+}

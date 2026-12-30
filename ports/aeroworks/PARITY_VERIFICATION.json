@@ -1,0 +1,19 @@
+{
+  "port_id": "aeroworks",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "cargo-horizon-mod check fails solely in verify_jars() because aeroworks-1.5.0.jar (CurseForge) is not indexed on Modrinth CDN by SHA-512 (bundle/manifest/data/uses.json/license checks all pass)",
+    "joystick.json (create:mechanical_crafting) skipped because Horizon refuses unregistered foreign recipe serializers",
+    "22 companion-only recipes referencing create:*/simulated:*/#c:ingots/brass/#create:valve_handles (14 crafting_shaped/shapeless + 8 create:andesite_alloy transform_module recipes) are omitted from standalone Horizon data/ so zero broken recipes or unresolved #item-tags load; ItemCatalog omits create:andesite_alloy because Registrar::item_key is non-optional",
+    "Create kinetic network (RPM/SU supply), Sable physics torque integration, and Drive-By-Wire / Drive-By-Sable / Simulated compat mixins require parent mods and Mixin bytecode",
+    "Client-side Flywheel visuals, custom renderers, custom GUIs (ConsoleScreen/ModuleConfigScreen/MechanicalServoScreen), core shaders, 3D raycasting, and Ponder scenes lack Horizon 0342a42 equivalents",
+    "ResetModuleKind clears top-level aeroworks:module_config; recursive clearing inside aeroworks:submodules heads is deferred",
+    "2 upstream unreferenced neoforge:obj models (throttle/quadrant.json, gyroscope/flywheel.json) remain in the [[jar]] layer only; all 18 referenced wheel models and 9 create:-dependent models have clean-room JSON overrides"
+  ],
+  "notes": "Verified live on Horizon 0342a42 after #708 fixes: 62/62 headless steps pass (log_errors=[], 1993 pack files, 44378 block states), covering all 8 blocks placed/asserted, 4 loot give @p mine + assert_inventory + wheel_module, version/modules/status/transform/mount+console_channel+unmount/gyro/inspect/servo/servo_signal/servo_rpm (WARNING: >96 RPM). Split license ARR_USE_JAR enforced (arr=0, MIT NOTICE bundled at root). Eliminated ALL baseline ldr=18 mtex=20 -> ldr=0 mtex=0 (tex=68%->100% ok=True). visual_block_check.py clean (all 8 blocks rendered crisply incl. joystick, gyroscope, control_desk/stand, servos; texture_warnings=[], 0 checkerboards/fallbacks). 14/14 logic + 4/4 FakeHost SDK tests."
+}

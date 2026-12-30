@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mahoutsukai:item/mana_circuit"
+    "model": "minecraft:block/iron_block"
   }
 }

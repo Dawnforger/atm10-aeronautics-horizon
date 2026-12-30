@@ -3,19 +3,20 @@
   "pkg_id": "ftbquests",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 42,
-  "tests_summary": "9/9 logic, 6/6 FakeHost, check passed (56556 B, jar verified)",
+  "status": "approved",
+  "parity_pct": 54,
+  "tests_summary": "11/11 logic + 9/9 FakeHost SDK tests; 59/59 live headless steps passed (log_errors=[]); visual check 9/9 clean (texture_warnings=[]); tex=100% ok=True arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbquests.hmod",
   "gaps": [
     "Full client GUI editor/viewer, themes, toasts, images, and edit history (126+ Java client.gui classes) replaced by chat/command quest book interface.",
-    "Per-player team state only; multi-player shared teams require ftbteams port and custom networking payloads (69 net classes).",
+    "Per-player team state only; multi-player shared teams require ftbteams cross-mod bridge and custom networking payloads (69 net classes).",
     "Per-player barrier/stage_barrier collision, camo rendering, teleport data, Task Screen 3D HUD rendering & aux multiblock placement/break propagation not yet wired.",
-    "LootCrateOpener hopper/container I/O and copy_components loot functions for ftbquests:loot_crate_items / ftbquests:task_screen_saved omitted (self-drop loot tables used).",
+    "LootCrateOpener hopper/container I/O and copy_components loot functions for ftbquests:loot_crate_items / ftbquests:task_screen_saved omitted (MC 26.4.1 self-drop loot tables used).",
     "Task/reward external integrations pending: EnergyTask, FluidTask, CurrencyReward, CustomTask/CustomReward, ObservationTask, BiomeTask, StructureTask, LocationTask live polling.",
-    "Team progress persistence across server restarts (world_save_start disk serialization) and export/import_reward_table_to_chest / generate_chapter commands pending.",
+    "Team progress persistence across server restarts (world_save_start disk serialization) and export/import_reward_table_to_chest / generate_chapter / cleanup_stale_translations commands pending.",
     "Horizon 0342a42 FakeHost leaves BackendMut::player_tell unimplemented (game::tell routes to FakeCommands::feedback under #[cfg(test)]).",
-    "KeyMappingMixin and ServerGamePacketListenerImplMixin skipped (Horizon uses typed hooks, no Mixin bytecode)."
+    "KeyMappingMixin and ServerGamePacketListenerImplMixin skipped (Horizon uses typed hooks, no Mixin bytecode).",
+    "Headless pre-pack load logs benign missing-model lines for clean-room detector/barrier blockstate overrides before [[jar]] mounts; all 9 blocks render cleanly in GUI."
   ]
 }

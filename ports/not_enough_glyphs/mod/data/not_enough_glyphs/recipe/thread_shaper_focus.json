@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:amethyst_shard",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_shaper_focus",
+    "count": 1
+  }
+}

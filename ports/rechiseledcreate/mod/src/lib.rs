@@ -215,10 +215,11 @@ impl BlockPart for MechanicalChiselPart {
         level: &dyn LevelHost,
         event: &mut StateForPlacementEvent<'_>,
     ) -> Option<Option<BlockState>> {
-        let facing_dir = game::from_api_dir(event.context.face);
-        let axis_along_first = rules::placement_axis_along_first(facing_dir);
+        let horizontal = rules::horizontal_direction_from_yaw(event.context.yaw);
+        let axis_along_first = rules::placement_axis_along_first(horizontal);
+        let flipped = rules::placement_flipped(horizontal);
         let mut st = level.state_with_property(event.state, "facing", "up")?;
-        st = level.state_with_property(st, "flipped", "false")?;
+        st = level.state_with_property(st, "flipped", if flipped { "true" } else { "false" })?;
         st = level.state_with_property(
             st,
             "axis_along_first",
@@ -242,6 +243,15 @@ impl BlockPart for MechanicalChiselPart {
             }
         }
         if extracted.is_empty() {
+            let sneaking = game::living(host, click.player)
+                .and_then(|l| l.entity().is_shift_key_down(host))
+                .unwrap_or(false);
+            if sneaking {
+                let dim = click.dimension.key().id().to_string();
+                self.0.push_op(&dim, click.pos, PendingOp::SetFilter(None));
+                game::tell(host, click.player, "Mechanical Chisel filter cleared");
+                return Some(InteractionResult::Success);
+            }
             return Some(InteractionResult::Pass);
         }
         for stack in extracted {
@@ -329,7 +339,11 @@ impl BlockEntityPart for MechanicalChiselPart {
             | ChiselTickEvent::Processing { .. } => {
                 dirty = true;
             }
-            ChiselTickEvent::Applied { wood_sound, .. } => {
+            ChiselTickEvent::Applied {
+                overflow,
+                wood_sound,
+                ..
+            } => {
                 let sound = if wood_sound {
                     "minecraft:block.wood.break"
                 } else {
@@ -337,6 +351,11 @@ impl BlockEntityPart for MechanicalChiselPart {
                 };
                 if let Some(level) = host.level(&dim) {
                     game::play_block_sound(host, level, pos, sound, 0.8);
+                }
+                if let Some(extra) = overflow
+                    && let Some(stack) = game::make_stack(host, &extra.item, extra.count)
+                {
+                    game::drop_item_entity(host, [pos[0], pos[1] + 1, pos[2]], [0.0, 0.125, 0.0], &stack);
                 }
                 dirty = true;
             }
@@ -655,5 +674,149 @@ mod tests {
 
         let ops = state.drain_ops("minecraft:overworld", [1, 100, 0]);
         assert_eq!(ops.len(), 2);
+    }
+
+    #[test]
+    fn clear_filter_clamp_speed_and_edge_commands() {
+        let state = SharedState::default();
+        let x = CommandArgumentValue::Integer(2);
+        let y = CommandArgumentValue::Integer(100);
+        let z = CommandArgumentValue::Integer(-3);
+        let big_rpm = CommandArgumentValue::Integer(999);
+        let neg_rpm = CommandArgumentValue::Integer(-999);
+        let zero = CommandArgumentValue::Integer(0);
+        let unknown = CommandArgumentValue::String("minecraft:bedrock".into());
+
+        let r_clear = run_command_parts(
+            &state,
+            "minecraft:overworld",
+            &["rechiseledcreate", "clear_filter"],
+            |k| match k {
+                "x" => Some(&x),
+                "y" => Some(&y),
+                "z" => Some(&z),
+                _ => None,
+            },
+        )
+        .expect("clear_filter reply");
+        assert!(r_clear.contains("Queued filter clear"));
+
+        let r_hi = run_command_parts(
+            &state,
+            "minecraft:overworld",
+            &["rechiseledcreate", "set_speed"],
+            |k| match k {
+                "x" => Some(&x),
+                "y" => Some(&y),
+                "z" => Some(&z),
+                "rpm" => Some(&big_rpm),
+                _ => None,
+            },
+        )
+        .expect("set_speed hi");
+        assert!(r_hi.contains("256 RPM"));
+
+        let r_lo = run_command_parts(
+            &state,
+            "minecraft:overworld",
+            &["rechiseledcreate", "set_speed"],
+            |k| match k {
+                "x" => Some(&x),
+                "y" => Some(&y),
+                "z" => Some(&z),
+                "rpm" => Some(&neg_rpm),
+                _ => None,
+            },
+        )
+        .expect("set_speed lo");
+        assert!(r_lo.contains("-256 RPM"));
+
+        let ops = state.drain_ops("minecraft:overworld", [2, 100, -3]);
+        assert_eq!(ops.len(), 3);
+        assert!(matches!(ops[0], PendingOp::SetFilter(None)));
+        assert!(matches!(ops[1], PendingOp::SetSpeed(s) if (s - 256.0).abs() < f32::EPSILON));
+        assert!(matches!(ops[2], PendingOp::SetSpeed(s) if (s + 256.0).abs() < f32::EPSILON));
+
+        let r_bad_cnt = run_command_parts(
+            &state,
+            "minecraft:overworld",
+            &["rechiseledcreate", "chisel"],
+            |k| match k {
+                "item" => Some(&unknown),
+                "count" => Some(&zero),
+                _ => None,
+            },
+        )
+        .expect("bad count reply");
+        assert!(r_bad_cnt.contains("positive integer"));
+
+        let r_no_fam = run_command_parts(
+            &state,
+            "minecraft:overworld",
+            &["rechiseledcreate", "variants"],
+            |k| (k == "item").then_some(&unknown),
+        )
+        .expect("unknown variants reply");
+        assert!(r_no_fam.contains("No chiseling family"));
+
+        assert!(
+            run_command_parts(
+                &state,
+                "minecraft:overworld",
+                &["other", "info"],
+                |_| None,
+            )
+            .is_none()
+        );
+    }
+
+    #[test]
+    fn generated_block_models_have_zero_fusion_loaders() {
+        let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let models_dir = manifest.join("assets/rechiseledcreate/models/block");
+        assert!(models_dir.is_dir(), "expected clean-room models/block directory");
+        let mut count = 0usize;
+        for entry in std::fs::read_dir(&models_dir).expect("read models/block") {
+            let path = entry.expect("dir entry").path();
+            if path.extension().and_then(|s| s.to_str()) != Some("json") {
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).expect("read model json");
+            assert!(
+                !text.contains("fusion:model"),
+                "unexpected fusion:model loader in {}",
+                path.display()
+            );
+            assert!(
+                !text.contains("\"create:"),
+                "unexpected create: ref in {}",
+                path.display()
+            );
+            assert!(
+                !text.contains("\"rechiseled:"),
+                "unexpected rechiseled: ref in {}",
+                path.display()
+            );
+            count += 1;
+        }
+        assert!(count >= 500, "expected >= 500 clean-room block models, got {count}");
+
+        let bs_dir = manifest.join("assets/rechiseledcreate/blockstates");
+        let bs_count = std::fs::read_dir(&bs_dir)
+            .expect("read blockstates")
+            .filter_map(Result::ok)
+            .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("json"))
+            .count();
+        assert_eq!(bs_count, 242, "expected all 242 clean-room blockstates");
+
+        let item_chisel = manifest.join("assets/rechiseledcreate/models/item/mechanical_chisel.json");
+        let item_text = std::fs::read_to_string(&item_chisel).expect("read item mechanical_chisel");
+        assert!(item_text.contains("rechiseledcreate:block/mechanical_chisel"));
+        assert!(!item_text.contains("\"create:"));
+
+        let atlas = manifest.join("assets/minecraft/atlases/blocks.json");
+        let atlas_text = std::fs::read_to_string(&atlas).expect("read blocks atlas");
+        assert!(atlas_text.contains("rechiseledcreate:block/calcite_cut_polished"));
+        assert!(atlas_text.contains("rechiseledcreate:block/rose_quartz_tiles"));
     }
 }

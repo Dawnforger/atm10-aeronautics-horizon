@@ -365,6 +365,42 @@ def generate_models_and_blockstates() -> None:
         {"model": {"type": "minecraft:model", "model": f"{NS}:item/tap"}},
     )
 
+    # Clean-room procedural teardrop particle sprite (16x16 white mask for RGB tinting)
+    part_dir = MOD_DIR / "assets" / NS / "textures" / "particle"
+    drop_px: list[tuple[int, int, int, int]] = []
+    for y in range(16):
+        for x in range(16):
+            dx = (x - 7.5) / 4.2
+            if y < 7:
+                # Tapered upper stem/tip
+                half_w = max(0.0, (y - 1.0) / 6.0) * 1.05
+                dist = abs(dx) / max(0.15, half_w) if y >= 2 else 2.0
+            else:
+                # Rounded lower droplet bulb
+                dy = (y - 9.5) / 4.2
+                dist = math.sqrt(dx * dx + dy * dy)
+            if dist <= 1.0:
+                highlight = 1.0 if (x in (6, 7) and y in (8, 9, 10)) else (0.94 - 0.14 * dist)
+                v = max(180, min(255, int(round(255 * highlight))))
+                drop_px.append((v, v, v, 255))
+            else:
+                drop_px.append((0, 0, 0, 0))
+    write_png_rgba(part_dir / "colored_drip.png", 16, 16, drop_px)
+    write_json(
+        MOD_DIR / "assets" / NS / "particles" / "colored_drip_particle.json",
+        {
+            "textures": [f"{NS}:colored_drip"],
+            "horizon:behaviour": {
+                "velocity": [0.0, 0.0, 0.0],
+                "gravity": 0.0,
+                "friction": 1.0,
+                "lifetime": 20,
+                "size": [0.06, 0.06],
+                "alpha": [1.0, 1.0],
+            },
+        },
+    )
+
     # Clean-room lang
     write_json(
         MOD_DIR / "assets" / NS / "lang" / "en_us.json",
@@ -421,7 +457,7 @@ def generate_data() -> None:
     }
     for name, template, hardness, blast, sounds, requires_tool, pick_item in [
         ("sap_collector", "minecraft:iron_block", 2.0, 2.0, "minecraft:iron_block", True, "minecraft:bucket"),
-        ("wooden_sap_collector", "minecraft:oak_planks", 2.0, 3.0, "minecraft:oak_planks", False, None),
+        ("wooden_sap_collector", "minecraft:oak_planks", 2.0, 2.0, "minecraft:oak_planks", False, None),
         ("ceramic_sap_collector", "minecraft:terracotta", 1.25, 4.2, "minecraft:terracotta", True, None),
     ]:
         decl: dict[str, object] = {

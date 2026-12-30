@@ -87,6 +87,22 @@ pub fn stack(host: &dyn Host, item_id: &str, count: u32) -> Option<ItemStack> {
     ItemStack::new(key, count)
 }
 
+/// Build the component patch for a vanilla water bottle.
+pub fn water_bottle_components() -> Compound {
+    let mut contents = Compound::new();
+    contents.insert("potion".into(), Tag::String("minecraft:water".into()));
+    let mut patch = Compound::new();
+    patch.insert("minecraft:potion_contents".into(), Tag::Compound(contents));
+    patch
+}
+
+/// Build a vanilla water bottle (`minecraft:potion` with `potion_contents = minecraft:water`).
+pub fn water_bottle(host: &dyn Host) -> Option<ItemStack> {
+    let mut st = stack(host, "minecraft:potion", 1)?;
+    st.set_components(water_bottle_components()).ok()?;
+    Some(st)
+}
+
 /// Send a plain chat message to a player.
 pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
     if let Some(p) = host.player(player) {

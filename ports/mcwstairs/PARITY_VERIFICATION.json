@@ -1,0 +1,15 @@
+{
+  "port_id": "mcwstairs",
+  "verdict": "APPROVED",
+  "parity_pct": 97,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Upstream onBroken() levelEvent(1029) stub on LoftStairs/StairRailing/StairPlatform is not replicated; standard wood/stone break sounds play.",
+    "Hooks::block_drops receives LevelHost without PlayerRef::is_creative; relies on vanilla skipping block_drops in creative mode when computing 1..=4 balcony side drops.",
+    "[[jar]] entry omits optional CurseForge CDN url (not present in jar metadata); requires exact SHA-512 jar staged in <game home>/jars/."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 224 declared blocks: 80 wood w/ 300t fuel + 144 stone requires_tool; 224 flat MC 26.4.1 recipes, 23 advancements fixing cobbled_deepslate_* typo). Verified dist/mcwstairs.hmod (163,636 B, 479 entries, SHA-256 7aa79615..., texture_audit 100% ok=True, STATIC_OK #498). Live wave_verify.py passed 32/32 steps in 10.59s (0 log_errors), incl. all 8 families + cobbled_deepslate_terrace_stairs, info/block commands, unknown block check, and give/loot assert_inventory. Visual check PASS 12/12 sampled blocks in mcwstairs_blocks.png (oak_terrace_stairs, spruce_skyline_stairs, birch_compact_stairs, crimson_bulk_stairs, dark_oak_loft_stairs, oak_balcony, stone_brick_railing, quartz_platform, cobbled_deepslate_terrace_stairs, cherry_balcony, warped_skyline_stairs, granite_compact_stairs), 0 checkerboards, 0 texture warnings."
+}

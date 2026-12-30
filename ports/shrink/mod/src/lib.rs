@@ -161,15 +161,31 @@ impl ItemPart for DevicePart {
                 Some(InteractionResult::Fail)
             }
             rules::SelfUseAction::ApplyShrink | rules::SelfUseAction::RemoveShrink => {
-                let _ = game::toggle_device_on_living(
+                match game::toggle_device_on_living(
                     host,
                     player,
                     event.hand,
                     event.stack,
                     living,
                     self.0.cfg,
-                );
-                Some(InteractionResult::Success)
+                ) {
+                    game::ToggleOutcome::Applied | game::ToggleOutcome::Removed => {
+                        Some(InteractionResult::Success)
+                    }
+                    game::ToggleOutcome::NoPower => {
+                        game::tell_tr(host, event.player, "shrink.message.power");
+                        Some(InteractionResult::Fail)
+                    }
+                    game::ToggleOutcome::NotOwnedModifier => {
+                        game::tell(
+                            host,
+                            event.player,
+                            "Scale modifier is not owned by Shrink",
+                        );
+                        Some(InteractionResult::Fail)
+                    }
+                    game::ToggleOutcome::Failed => Some(InteractionResult::Fail),
+                }
             }
             rules::SelfUseAction::OpenMenu => {
                 open_device_menu(host, &self.0, player, event.stack);
@@ -202,15 +218,31 @@ impl ItemPart for DevicePart {
         match rules::decide_entity_device(can_shrink, is_shrunk, has_power) {
             rules::EntityDeviceAction::Ignore => None,
             rules::EntityDeviceAction::ApplyShrink | rules::EntityDeviceAction::RemoveShrink => {
-                let _ = game::toggle_device_on_living(
+                match game::toggle_device_on_living(
                     host,
                     player,
                     event.hand,
                     event.stack,
                     target,
                     self.0.cfg,
-                );
-                Some(InteractionResult::Success)
+                ) {
+                    game::ToggleOutcome::Applied | game::ToggleOutcome::Removed => {
+                        Some(InteractionResult::Success)
+                    }
+                    game::ToggleOutcome::NoPower => {
+                        game::tell_tr(host, player.uuid(), "shrink.message.power");
+                        Some(InteractionResult::Fail)
+                    }
+                    game::ToggleOutcome::NotOwnedModifier => {
+                        game::tell(
+                            host,
+                            player.uuid(),
+                            "Scale modifier is not owned by Shrink",
+                        );
+                        Some(InteractionResult::Fail)
+                    }
+                    game::ToggleOutcome::Failed => Some(InteractionResult::Fail),
+                }
             }
         }
     }
@@ -281,7 +313,8 @@ impl ItemPart for BottlePart {
                 let line = match game::bottle_custom_name(event.stack) {
                     Some(custom) => Text::translate(
                         "item.mob_bottle.tooltip_with_name",
-                        vec![entity_name, Text::literal(custom)],
+                        // Matches upstream ItemShrinkBottle.appendHoverText: (customName, entityName)
+                        vec![Text::literal(custom), entity_name],
                     ),
                     None => Text::translate("item.mob_bottle.tooltip", vec![entity_name]),
                 };
@@ -497,14 +530,34 @@ impl Hooks for Shrink {
                 rules::decide_entity_device(can_shrink, is_shrunk, has_power),
                 rules::EntityDeviceAction::ApplyShrink | rules::EntityDeviceAction::RemoveShrink
             ) {
-                let _ = game::toggle_device_on_living(
+                return match game::toggle_device_on_living(
                     server,
                     player,
                     event.hand,
                     stack,
                     living,
                     self.state.cfg,
-                );
+                ) {
+                    game::ToggleOutcome::Applied | game::ToggleOutcome::Removed => {
+                        Some(InteractionResult::Success)
+                    }
+                    game::ToggleOutcome::NoPower => {
+                        game::tell_tr(server, player.uuid(), "shrink.message.power");
+                        Some(InteractionResult::Success)
+                    }
+                    game::ToggleOutcome::NotOwnedModifier => {
+                        game::tell(
+                            server,
+                            player.uuid(),
+                            "Scale modifier is not owned by Shrink",
+                        );
+                        Some(InteractionResult::Success)
+                    }
+                    game::ToggleOutcome::Failed => Some(InteractionResult::Fail),
+                };
+            }
+            if can_shrink && !has_power {
+                game::tell_tr(server, player.uuid(), "shrink.message.power");
                 return Some(InteractionResult::Success);
             }
         }
@@ -517,6 +570,7 @@ impl Hooks for Shrink {
         _host: &mut dyn ServerHost,
         event: &mut RegisterCommandsEvent<'_>,
     ) {
+        event.commands.push(Command::new("shrink help"));
         event.commands.push(Command::new("shrink status"));
         event
             .commands
@@ -533,6 +587,12 @@ impl Hooks for Shrink {
         let literals: Vec<&str> = event.command.literals.iter().map(String::as_str).collect();
         if literals.first() != Some(&"shrink") {
             return Flow::Continue;
+        }
+        if literals.as_slice() == ["shrink", "help"] {
+            let _ = host.commands().feedback(Text::literal(
+                "shrink commands: help | status | device <value> | toggle | charge (OP)",
+            ));
+            return Flow::Cancel;
         }
         let CommandSource::Player { player, .. } = event.source else {
             let _ = host.commands().feedback(Text::literal("shrink command requires a player"));
@@ -609,14 +669,20 @@ impl Hooks for Shrink {
                     living,
                     self.state.cfg,
                 ) {
-                    Some(true) => {
+                    game::ToggleOutcome::Applied => {
                         let scale = game::device_scale(&stack, self.state.cfg);
                         format!("shrink: applied modifier {}", rules::format_scale(scale))
                     }
-                    Some(false) => "shrink: restored normal scale".to_string(),
-                    None => {
+                    game::ToggleOutcome::Removed => "shrink: restored normal scale".to_string(),
+                    game::ToggleOutcome::NotOwnedModifier => {
+                        "shrink: scale modifier is not owned by Shrink".to_string()
+                    }
+                    game::ToggleOutcome::NoPower => {
                         game::tell_tr(host, player_uuid, "shrink.message.power");
                         "shrink: not enough power".to_string()
+                    }
+                    game::ToggleOutcome::Failed => {
+                        "shrink: failed to update scale modifier".to_string()
                     }
                 }
             }
@@ -665,10 +731,12 @@ mod tests {
             let mut event = RegisterCommandsEvent { commands: &mut cmds };
             Shrink::default().register_commands(&mut host, &mut event);
             let usages: Vec<&str> = cmds.iter().map(|c| c.usage.as_str()).collect();
+            assert!(usages.contains(&"shrink help"));
             assert!(usages.contains(&"shrink status"));
             assert!(usages.contains(&"shrink device <value:number>"));
             assert!(usages.contains(&"shrink toggle"));
             assert!(usages.contains(&"shrink charge"));
+            assert_eq!(cmds.len(), 5);
         });
     }
 
@@ -719,6 +787,17 @@ mod tests {
             };
             BottlePart.tooltip(&host, &mut ev_filled);
             assert_eq!(lines_filled.len(), 1);
+            // Upstream ItemShrinkBottle.appendHoverText passes (customName, entityName)
+            assert_eq!(
+                lines_filled[0].0,
+                Text::translate(
+                    "item.mob_bottle.tooltip_with_name",
+                    vec![
+                        Text::literal("Wilbur"),
+                        Text::translate("entity.minecraft.pig", Vec::new()),
+                    ],
+                )
+            );
         });
     }
 
@@ -842,6 +921,94 @@ mod tests {
             };
             shrink.item_model_property(&host, &mut ev_powered);
             assert!(ev_powered.value);
+        });
+    }
+
+    #[test]
+    fn component_scale_matches_upstream_and_help_command_runs() {
+        let entries = vec![ModEntry::new("shrink", Box::new(Shrink::default()))];
+        testing::with_mods(entries.into(), || {
+            assert_eq!(rules::COMPONENT_SCALE, "shrink:scale");
+            assert_eq!(rules::COMPONENT_ENTITY_NAME, "shrink:entity_name");
+            assert_eq!(
+                rules::SCALE_MODIFIER_ID,
+                "shrink:e4388c41-4cf8-4631-98b4-b26eeaedcbdc"
+            );
+
+            let mut host = FakeHost::new();
+            let cmd = CommandInvocation::new(
+                vec!["shrink".into(), "help".into()],
+                Vec::new(),
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Gamemasters,
+            };
+            let mut ev = RunModCommandEvent {
+                command: &cmd,
+                source: &source,
+                cancelled: false,
+            };
+            assert_eq!(Shrink::default().run_mod_command(&mut host, &mut ev), Flow::Cancel);
+        });
+    }
+
+    #[test]
+    fn menu_slot_rules_and_extra_data_sync() {
+        let entries = vec![ModEntry::new("shrink", Box::new(Shrink::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let stack = make_item(&mut host, rules::SHRINKING_DEVICE_ID);
+            let state = Arc::new(State::default());
+            let menu = DeviceMenuPart(state.clone());
+            let ctx = MenuSlotContext::new(None, None, Vec::new());
+
+            let mut ev = MenuSlotRulesEvent {
+                menu: rules::SHRINKING_DEVICE_MENU_ID,
+                slot: 0,
+                container: MenuContainer::Main,
+                stack: &stack,
+                context: &ctx,
+                may_place: true,
+                max_stack: 64,
+            };
+            menu.menu_slot_rules(&host, &mut ev);
+            assert!(!ev.may_place);
+            assert_eq!(ev.max_stack, 0);
+
+            let extra = rules::encode_menu_extra(-0.25, 12_345);
+            state.sync_extra_data(&extra);
+            let view = state.get_menu_view();
+            assert_eq!(view.scale, -0.25);
+            assert_eq!(view.energy, 12_345);
+        });
+    }
+
+    #[test]
+    fn empty_bottle_use_on_passes_through_and_missing_entity_id_ignored() {
+        let entries = vec![ModEntry::new("shrink", Box::new(Shrink::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mut stack = make_item(&mut host, rules::SHRINK_BOTTLE_ID);
+            // Compound without "id" must not count as a captured entity.
+            let mut empty_data = Compound::new();
+            empty_data.insert("Health".into(), Tag::Float(10.0_f32.to_bits()));
+            stack
+                .set(&game::Nbt(rules::COMPONENT_ENTITY_DATA), Tag::Compound(empty_data))
+                .unwrap();
+            assert!(game::bottle_entity(&stack).is_none());
+
+            let mut ev = UseOnEvent {
+                player: 0,
+                player_entity_id: 1,
+                hand: Hand::Main,
+                stack: &stack,
+                pos: [0, 64, 0],
+                face: [0, 1, 0],
+                hit: BlockHit::new([0.5, 65.0, 0.5], [0, 1, 0], false),
+            };
+            assert_eq!(BottlePart.use_on(HostSide::Client(&mut host), &mut ev), None);
         });
     }
 }

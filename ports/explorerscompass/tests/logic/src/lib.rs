@@ -344,4 +344,74 @@ mod tests {
         assert!(origins.contains(&[510, 64, -20]));
         assert!(origins.contains(&[-990, 64, -1020]));
     }
+
+    #[test]
+    fn teleport_free_block_matches_upstream_rules() {
+        for free in [
+            "minecraft:air",
+            "minecraft:cave_air",
+            "minecraft:void_air",
+            "minecraft:water",
+            "minecraft:lava",
+            "minecraft:fire",
+            "minecraft:soul_fire",
+            "minecraft:short_grass",
+            "minecraft:tall_grass",
+            "minecraft:fern",
+            "minecraft:snow",
+            "minecraft:vine",
+            "minecraft:seagrass",
+        ] {
+            assert!(is_teleport_free_block(free), "expected free: {free}");
+        }
+        for solid in [
+            "minecraft:stone",
+            "minecraft:grass_block",
+            "minecraft:cobblestone",
+            "minecraft:oak_planks",
+            "minecraft:obsidian",
+            "minecraft:bedrock",
+            "minecraft:snow_block",
+        ] {
+            assert!(!is_teleport_free_block(solid), "expected solid: {solid}");
+        }
+    }
+
+    #[test]
+    fn hud_and_tooltip_cover_all_states_and_broken() {
+        let mut data = CompassData::default();
+        let inactive_tip = tooltip_lines(&data, 0, true);
+        assert_eq!(inactive_tip.len(), 1);
+        assert!(inactive_tip[0].0.contains("Right-click"));
+
+        data.begin_search("minecraft:monument".into(), false, true);
+        let searching_hud = hud_lines(&data, 0, 0, true, true);
+        assert!(searching_hud.iter().any(|(t, _)| t == "Searching"));
+        assert!(searching_hud.iter().any(|(t, _)| t == "Monument"));
+        let searching_tip = tooltip_lines(&data, 5, true);
+        assert!(searching_tip.iter().any(|(t, _)| t.contains("Searching")));
+        assert!(searching_tip.iter().any(|(t, _)| t.contains("5/5")));
+
+        data.record_not_found("minecraft:monument".into(), 1000, 12, false, true);
+        let nf_hud = hud_lines(&data, 0, 0, true, true);
+        assert!(nf_hud.iter().any(|(t, _)| t == "Not Found"));
+        assert!(nf_hud.iter().any(|(t, _)| t == "1000"));
+        let nf_tip = tooltip_lines(&data, 5, true);
+        assert!(nf_tip.iter().any(|(t, _)| t.contains("Not Found")));
+        assert_eq!(nf_tip[1].1, 0xFFFF5555);
+
+        data.damage = 5;
+        let broken_tip = tooltip_lines(&data, 5, true);
+        assert!(broken_tip.iter().any(|(t, c)| t == "Uses: 0/5" && *c == 0xFFFF5555));
+    }
+
+    #[test]
+    fn compass_frame_covers_all_32_buckets() {
+        let mut seen = [false; 32];
+        for k in 0..32 {
+            let f = compass_frame(k as f64 / 32.0);
+            seen[f] = true;
+        }
+        assert!(seen.iter().all(|&b| b), "expected all 32 compass frames reachable");
+    }
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "mffs:field_shock"
+    {
+      "id": "mffs:field_shock",
+      "required": false
+    }
   ]
 }

@@ -3,7 +3,9 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/yellow_concrete_4x"
+        "recipes": [
+          "allthecompressed:compress/yellow_concrete_4x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     },

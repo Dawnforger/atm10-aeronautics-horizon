@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "UBU",
+    " N "
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "U": "productivebees:upgrade_productivity_3",
+    "B": "productivebees:upgrade_base"
+  },
+  "result": {
+    "id": "productivebees:upgrade_productivity_4"
+  }
+}

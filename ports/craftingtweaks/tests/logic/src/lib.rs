@@ -86,6 +86,11 @@ mod tests {
         assert!(find_grid("inventory", Some("ae2:crafting_term")).is_none());
         assert!(find_grid("inventory", Some("extendedcrafting:ultimate_table")).is_some());
         assert!(find_grid("inventory", Some("toms_storage:crafting_terminal")).is_some());
+
+        let adv_auto = find_grid("inventory", Some("extendedcrafting:advanced_auto_table")).unwrap();
+        assert_eq!(adv_auto.align, ButtonAlignment::Right);
+        assert_eq!(adv_auto.button_offset_x, 0);
+        assert_eq!(adv_auto.button_offset_y, 36);
     }
 
     #[test]
@@ -101,6 +106,17 @@ mod tests {
 
         let right = compute_button_rects(panel, origin, 3, 3, ButtonAlignment::Right, &btns);
         assert!(right[0].1[0] > panel[0] + origin[0] + 54.0);
+
+        let right_off = compute_button_rects_with_offset(
+            panel,
+            origin,
+            5,
+            5,
+            ButtonAlignment::Right,
+            [0.0, 36.0],
+            &btns,
+        );
+        assert!((right_off[0].1[1] - (panel[1] + origin[1] + 36.0)).abs() < 0.001);
 
         let top = compute_button_rects(panel, origin, 3, 3, ButtonAlignment::Top, &btns);
         assert!(top[0].1[1] < panel[1] + origin[1]);
@@ -469,5 +485,195 @@ mod tests {
         assert!(msg.contains("mode=default"));
         assert!(msg.contains("grids=12/14"));
         assert!(msg.contains("last_crafted=minecraft:stick"));
+    }
+
+    #[test]
+    fn balance_handles_overstacked_synthetic_input_without_looping() {
+        let over = vec![
+            Some(SlotItem::new("minecraft:ender_pearl", 20, 16)),
+            Some(SlotItem::new("minecraft:ender_pearl", 20, 16)),
+        ];
+        let out = balance_grid(&over);
+        assert_eq!(out, over);
+    }
+
+    #[test]
+    fn spread_handles_two_pairs_and_full_grid_balances() {
+        let pairs = vec![
+            item("minecraft:iron_ingot", 2),
+            item("minecraft:iron_ingot", 2),
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+        ];
+        let out = spread_grid(&pairs);
+        assert_eq!(out.iter().filter(|s| s.is_some()).count(), 4);
+        assert_eq!(total_counts(&out), total_counts(&pairs));
+
+        let full = vec![
+            item("minecraft:iron_ingot", 10),
+            item("minecraft:iron_ingot", 2),
+            item("minecraft:iron_ingot", 3),
+        ];
+        let full_out = spread_grid(&full);
+        assert_eq!(full_out, balance_grid(&full));
+    }
+
+    #[test]
+    fn click_planner_rotate_full_grid_with_duplicates_conserves_items() {
+        let full_dup = vec![
+            item("minecraft:oak_planks", 2),
+            item("minecraft:oak_planks", 1),
+            item("minecraft:stone", 1),
+            item("minecraft:oak_planks", 1),
+            item("minecraft:stick", 3),
+            item("minecraft:dirt", 1),
+            item("minecraft:sand", 1),
+            item("minecraft:gravel", 1),
+            item("minecraft:clay", 1),
+        ];
+        let mut slots = vec![None];
+        slots.extend(full_dup.clone());
+        let mut cursor = None;
+        let ops = plan_rotate_clicks(1, &full_dup, true, 3, 3, false);
+        assert!(!ops.is_empty());
+        simulate_clicks(&mut slots, &mut cursor, &ops);
+        assert_eq!(cursor, None);
+        assert_eq!(&slots[1..10], rotate_grid(&full_dup, 3, 3, false).as_slice());
+        assert_eq!(total_counts(&slots[1..10]), total_counts(&full_dup));
+    }
+
+    #[test]
+    fn remap_last_crafted_and_infer_matrix_dims() {
+        assert_eq!(infer_matrix_dims(4), (2, 2));
+        assert_eq!(infer_matrix_dims(9), (3, 3));
+        assert_eq!(infer_matrix_dims(25), (5, 5));
+        assert_eq!(infer_matrix_dims(49), (7, 7));
+        assert_eq!(infer_matrix_dims(81), (9, 9));
+
+        // 2x2 stick crafted in inventory -> refilled in 3x3 crafting table uses stride 3.
+        let stick_2x2 = LastCrafted {
+            recipe_id: "minecraft:stick".into(),
+            width: 2,
+            height: 2,
+            cells: vec![
+                item("minecraft:oak_planks", 1),
+                None,
+                item("minecraft:oak_planks", 1),
+                None,
+            ],
+        };
+        let on_3x3 = remap_last_crafted_for_grid(&stick_2x2, 3, 3).unwrap();
+        assert_eq!((on_3x3.width, on_3x3.height), (3, 3));
+        assert_eq!(on_3x3.cells.len(), 9);
+        assert_eq!(on_3x3.cells[0], item("minecraft:oak_planks", 1));
+        assert_eq!(on_3x3.cells[3], item("minecraft:oak_planks", 1));
+        assert_eq!(on_3x3.cells[2], None);
+
+        // 2x2 recipe placed in bottom-right of 3x3 table crops cleanly to 2x2 inventory.
+        let on_3x3_offset = LastCrafted {
+            recipe_id: "minecraft:crafting_table".into(),
+            width: 3,
+            height: 3,
+            cells: vec![
+                None,
+                None,
+                None,
+                None,
+                item("minecraft:oak_planks", 1),
+                item("minecraft:oak_planks", 1),
+                None,
+                item("minecraft:oak_planks", 1),
+                item("minecraft:oak_planks", 1),
+            ],
+        };
+        let on_2x2 = remap_last_crafted_for_grid(&on_3x3_offset, 2, 2).unwrap();
+        assert_eq!(on_2x2.cells.len(), 4);
+        assert!(on_2x2.cells.iter().all(Option::is_some));
+
+        // 3x3 full recipe does not fit in 2x2 inventory.
+        let pickaxe_3x3 = LastCrafted {
+            recipe_id: "minecraft:stone_pickaxe".into(),
+            width: 3,
+            height: 3,
+            cells: vec![
+                item("minecraft:cobblestone", 1),
+                item("minecraft:cobblestone", 1),
+                item("minecraft:cobblestone", 1),
+                None,
+                item("minecraft:stick", 1),
+                None,
+                None,
+                item("minecraft:stick", 1),
+                None,
+            ],
+        };
+        assert!(remap_last_crafted_for_grid(&pickaxe_3x3, 2, 2).is_none());
+    }
+
+    #[test]
+    fn select_compress_rule_prefers_3x3_and_falls_back_to_2x2() {
+        let deny = BTreeSet::new();
+        let r2 = classify_compression_recipe(
+            "test:comp_2x2",
+            &[Some("test:ing"); 4],
+            "test:block_4",
+            1,
+            2,
+            2,
+            &deny,
+        )
+        .unwrap();
+        let r3 = classify_compression_recipe(
+            "test:comp_3x3",
+            &[Some("test:ing"); 9],
+            "test:block_9",
+            1,
+            3,
+            3,
+            &deny,
+        )
+        .unwrap();
+        let list = vec![r2, r3];
+
+        // 3x3 grid with 9 items -> picks 3x3 rule.
+        assert_eq!(
+            select_compress_rule("test:ing", 9, &list, CompressType::CompressOne, 3, 3)
+                .unwrap()
+                .recipe_id,
+            "test:comp_3x3"
+        );
+        // 2x2 grid with 9 items -> falls back to 2x2 rule.
+        assert_eq!(
+            select_compress_rule("test:ing", 9, &list, CompressType::CompressOne, 2, 2)
+                .unwrap()
+                .recipe_id,
+            "test:comp_2x2"
+        );
+        // 3x3 grid with only 4 items -> falls back to 2x2 rule.
+        assert_eq!(
+            select_compress_rule("test:ing", 4, &list, CompressType::CompressOne, 3, 3)
+                .unwrap()
+                .recipe_id,
+            "test:comp_2x2"
+        );
+    }
+
+    #[test]
+    fn clear_phantom_clicks_emit_nothing_and_transfer_respects_fingerprint() {
+        let grid = vec![item("minecraft:stone", 4), None];
+        let inv = vec![None; 4];
+        assert!(plan_clear_clicks_with_phantom(1, &grid, &inv, true, true).is_empty());
+
+        let g_fp = vec![item_fp("minecraft:oak_planks", 10, 123), None];
+        let src = SlotItem::new("minecraft:oak_planks", 5, 64).with_fingerprint(456);
+        assert_eq!(plan_transfer_stack(&g_fp, &src), vec![(1, 5)]);
+
+        let unstack = SlotItem::new("minecraft:diamond_sword", 1, 1);
+        assert_eq!(plan_transfer_stack(&[None, None], &unstack), vec![(0, 1)]);
     }
 }

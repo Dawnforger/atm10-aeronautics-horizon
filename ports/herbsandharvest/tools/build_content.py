@@ -1,36 +1,176 @@
 #!/usr/bin/env python3
-"""Generate 100% clean-room assets & data for Mama's Herbs and Harvest (`herbsandharvest`).
+"""Build clean-room Horizon 26.4.1 shims & data for Mama's Herbs and Harvest (`herbsandharvest`).
 
 Asset policy: ARR_USE_JAR
-- NEVER reads or copies textures, models, sounds, or lang files from the upstream jar.
-- Parses our own clean-room `mod/src/catalog.rs` (143 blocks, 344 standalone items, 45 block items)
-  and generates:
-  - Clean-room procedural 16x16 PNG textures (deterministic palette from category + id hash)
-  - Clean-room blockstates (`multipart` / `variants`) & block/item models
-  - Clean-room Horizon 26.4.1 `assets/herbsandharvest/items/<id>.json` item definitions
-  - Clean-room `assets/herbsandharvest/lang/en_us.json` (title-cased snake_case names)
-  - Clean-room `data/herbsandharvest/` tags, recipes, and loot tables (only `minecraft:` and
-    `herbsandharvest:` IDs; zero foreign namespaces, zero `neoforge:conditions`).
-
-NOTE: `herbsandharvest-1.21.1-24.jar` is CurseForge-only (not indexed on Modrinth by SHA-512),
-so `[[jar]]` without `--url` fails `cargo-horizon-mod check`. Players with the local jar can
-layer original assets above these clean-room placeholders using `cargo-horizon-mod use-jar`.
+- NEVER copies upstream textures, models, sounds, or lang files into `mod/assets/`.
+- Real assets come passively from `[[jar]]` (`herbsandharvest-1.21.1-24.jar`, SHA-512 verified).
+- Writes ONLY minimal clean-room Horizon 26.4.1 compatibility shims in `mod/assets/`:
+  1. `assets/herbsandharvest/items/<id>.json` for all 389 declared items (45 block + 344 standalone).
+  2. `assets/minecraft/atlases/blocks.json` listing vanilla atlas sources, all nested `block/*`
+     texture subdirectories, and the 30 `herbsandharvest:item/*` sprites referenced by block models.
+  3. Clean-room `assets/herbsandharvest/blockstates/<name>.json` overrides ONLY where upstream
+     blockstate properties differ from declared Horizon template/Rust properties (including
+     `salt_basin.json` multipart replacing `neoforge:composite`, `cheese_shelf.json` omitting
+     `output_0`/`output_1`, and `crop_basket.json` omitting `facing`).
+  4. Clean-room title-cased `assets/herbsandharvest/lang/en_us.json` ONLY for keys absent from
+     the upstream jar (75 blocks + 17 items).
+- Writes full MC 26.4.1-compliant `mod/data/`:
+  - ALL 196 recipes (flat string format; every `#c:` tag resolved to vanilla/mod items).
+  - ALL 143 block loot tables (123 converted to MC 26.4.1 schema: singular `condition`,
+    int `rolls`, no `bonus_rolls`, `modifier` instead of `functions`, `match_block`,
+    `minecraft:tool/can_shear` / `minecraft:tool/can_silk_touch`; plus 20 clean-room tables).
+  - Clean-room `data/herbsandharvest/tags/` and `data/minecraft/tags/` (`replace: false`).
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import shutil
-import struct
-import zlib
+import zipfile
 from pathlib import Path
+from typing import Any
 
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 CATALOG_RS = MOD_DIR / "src" / "catalog.rs"
 DATA_DIR = MOD_DIR / "data" / "herbsandharvest"
+MC_DATA_DIR = MOD_DIR / "data" / "minecraft"
 ASSETS_DIR = MOD_DIR / "assets" / "herbsandharvest"
+MC_ASSETS_DIR = MOD_DIR / "assets" / "minecraft"
+
+JAR_SHA512 = "b2e404800392f8ddbffe3ee47053ef5cd8c8feb6e23581317acffdc683122955ee08e3f304587fdb2b3e403ebc7f30a005cab16a03cd72673c9b341e76eb79ef"
+STAGED_JAR = Path.home() / ".local" / "share" / "horizon" / "jars" / f"{JAR_SHA512}.jar"
+FALLBACK_JAR = Path("/home/dawn/Desktop/atm10A server files/mods/herbsandharvest-1.21.1-24.jar")
+VANILLA_ITEMS_DIR = Path("/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1/assets/minecraft/items")
+
+MISSING_C_TAG_FALLBACKS: dict[str, list[str]] = {
+    "c:foods/cooked_pork": ["minecraft:cooked_porkchop"],
+    "c:foods/pork": ["minecraft:porkchop"],
+    "c:foods/raw_beef": ["minecraft:beef"],
+    "c:foods/raw_mutton": ["minecraft:mutton"],
+    "c:foods/raw_pork": ["minecraft:porkchop"],
+}
+
+# Clean-room blockstate overrides for blocks whose declared/template properties differ from upstream.
+DIRECT_MULTIPART_OVERRIDES: dict[str, str] = {
+    # Leaves (minecraft:oak_leaves has distance/persistent/waterlogged, no age)
+    "fruit_leaves": "herbsandharvest:block/fruit_leaves",
+    "avocado_fruit_leaves": "herbsandharvest:block/avocado_fruit_leaves_age_2",
+    "cherry_fruit_leaves": "herbsandharvest:block/cherry_fruit_leaves_age_2",
+    "lemon_fruit_leaves": "herbsandharvest:block/lemon_fruit_leaves_age_2",
+    "lime_fruit_leaves": "herbsandharvest:block/lime_fruit_leaves_age_2",
+    "orange_fruit_leaves": "herbsandharvest:block/orange_fruit_leaves_age_2",
+    "peach_fruit_leaves": "herbsandharvest:block/peach_fruit_leaves_age_2",
+    "pear_fruit_leaves": "herbsandharvest:block/pear_fruit_leaves_age_2",
+    "plum_fruit_leaves": "herbsandharvest:block/plum_fruit_leaves_age_2",
+    # Cinnamon logs (minecraft:oak_log has axis, no age)
+    "cinnamon_tree_bottom": "herbsandharvest:block/tree/cinnamon_bottom_3",
+    "cinnamon_tree_top": "herbsandharvest:block/tree/cinnamon_top_3",
+    # Grape vines (minecraft:vine has cardinal/up booleans, no berries)
+    "grape_vine": "herbsandharvest:block/grape_vine_full",
+    "grape_vine_plant": "herbsandharvest:block/grape_vine_plant_full",
+    # Thistle (minecraft:poppy has no half)
+    "thistle": "herbsandharvest:block/thistle_bottom",
+    # Crop basket (declared fill_level only, no facing)
+    "crop_basket": "herbsandharvest:block/crop_basket_base",
+    # Cookware (minecraft:iron_block has no properties)
+    "pan": "herbsandharvest:block/dinner/pan",
+    "empty_pot": "herbsandharvest:block/pot/pot",
+    "pot": "herbsandharvest:block/pot/pot",
+    "chicken_pan": "herbsandharvest:block/dinner/chicken/chicken_8",
+    "eggplant_pan": "herbsandharvest:block/dinner/eggplant/eggplant_8",
+    "lamb_pan": "herbsandharvest:block/dinner/lamb/lamb_8",
+    "lasagna_pan": "herbsandharvest:block/dinner/lasagna/lasagna_8",
+    "meatloaf_pan": "herbsandharvest:block/dinner/meatloaf/loaf_8",
+    "pears_pan": "herbsandharvest:block/dinner/pears/pears_8",
+    "pork_pan": "herbsandharvest:block/dinner/pork/pork_8",
+    "roast_pan": "herbsandharvest:block/dinner/roast/roast_8",
+    "salmon_pan": "herbsandharvest:block/dinner/salmon/salmon_8",
+    "wellington_pan": "herbsandharvest:block/dinner/beef/beef_8",
+    # Stands (minecraft:oak_planks has no properties)
+    "cake_stand": "herbsandharvest:block/display/cake_stand/cake_stand",
+    "cupcake_stand": "herbsandharvest:block/display/cupcake_stand/cupcake_stand",
+    "charcuterie_board": "herbsandharvest:block/board/charcuterie_board",
+    # Drinkware (minecraft:glass has no properties)
+    "cup": "herbsandharvest:block/cup/cup_empty",
+    "pitcher": "herbsandharvest:block/pitcher/pitcher_empty",
+    # Plates (minecraft:quartz_block has no properties)
+    "dinner_plate": "herbsandharvest:block/plate/plate",
+    "served_plate": "herbsandharvest:block/plate/plate",
+}
+
+# Desserts on minecraft:cake template (bites=0..6) -> clean-room slice mapping.
+DESSERT_BITES_MODELS: dict[str, list[str]] = {
+    "cake_block": [
+        "herbsandharvest:block/dessert/cake/yellow/yellow_cake",
+        "herbsandharvest:block/dessert/cake/yellow/yellow_cake_7",
+        "herbsandharvest:block/dessert/cake/yellow/yellow_cake_6",
+        "herbsandharvest:block/dessert/cake/yellow/yellow_cake_5",
+        "herbsandharvest:block/dessert/cake/yellow/yellow_cake_4",
+        "herbsandharvest:block/dessert/cake/yellow/yellow_cake_3",
+        "herbsandharvest:block/dessert/cake/yellow/yellow_cake_2",
+    ],
+    "cheesecake_block": [
+        "herbsandharvest:block/dessert/cheesecake/plain/cheesecake",
+        "herbsandharvest:block/dessert/cheesecake/plain/cheesecake_7",
+        "herbsandharvest:block/dessert/cheesecake/plain/cheesecake_6",
+        "herbsandharvest:block/dessert/cheesecake/plain/cheesecake_5",
+        "herbsandharvest:block/dessert/cheesecake/plain/cheesecake_4",
+        "herbsandharvest:block/dessert/cheesecake/plain/cheesecake_3",
+        "herbsandharvest:block/dessert/cheesecake/plain/cheesecake_2",
+    ],
+    "pie_block": [
+        "herbsandharvest:block/dessert/pie/apple/apple_pie",
+        "herbsandharvest:block/dessert/pie/apple/apple_pie_1",
+        "herbsandharvest:block/dessert/pie/apple/apple_pie_2",
+        "herbsandharvest:block/dessert/pie/apple/apple_pie_3",
+        "herbsandharvest:block/dessert/pie/apple/apple_pie_4",
+        "herbsandharvest:block/dessert/pie/apple/apple_pie_5",
+        "herbsandharvest:block/dessert/pie/apple/apple_pie_6",
+    ],
+    "pineapple_cake_block": [
+        "herbsandharvest:block/dessert/cake/pineapple/pineapple_8",
+        "herbsandharvest:block/dessert/cake/pineapple/pineapple_7",
+        "herbsandharvest:block/dessert/cake/pineapple/pineapple_6",
+        "herbsandharvest:block/dessert/cake/pineapple/pineapple_5",
+        "herbsandharvest:block/dessert/cake/pineapple/pineapple_4",
+        "herbsandharvest:block/dessert/cake/pineapple/pineapple_3",
+        "herbsandharvest:block/dessert/cake/pineapple/pineapple_2",
+    ],
+    "plum_pudding_block": [
+        "herbsandharvest:block/dessert/pudding/pudding_4",
+        "herbsandharvest:block/dessert/pudding/pudding_4",
+        "herbsandharvest:block/dessert/pudding/pudding_3",
+        "herbsandharvest:block/dessert/pudding/pudding_3",
+        "herbsandharvest:block/dessert/pudding/pudding_2",
+        "herbsandharvest:block/dessert/pudding/pudding_2",
+        "herbsandharvest:block/dessert/pudding/pudding_1",
+    ],
+}
+
+# Clean-room loot drops for the 20 declared blocks that lack an upstream loot table.
+EXTRA_LOOT_DROPS: dict[str, str | None] = {
+    "cheese_wheel": "herbsandharvest:cheddar_wedge",
+    "cinnamon_tree_bottom": "herbsandharvest:cinnamon_tree_bottom",
+    "cinnamon_tree_top": "herbsandharvest:cinnamon_tree_top",
+    "dinner_plate": "herbsandharvest:dinner_plate",
+    "chicken_pan": "herbsandharvest:chicken_pan",
+    "eggplant_pan": "herbsandharvest:eggplant_pan",
+    "lamb_pan": "herbsandharvest:lamb_pan",
+    "lasagna_pan": "herbsandharvest:lasagna_pan",
+    "meatloaf_pan": "herbsandharvest:meatloaf_pan",
+    "pears_pan": "herbsandharvest:pears_pan",
+    "pork_pan": "herbsandharvest:pork_pan",
+    "roast_pan": "herbsandharvest:roast_pan",
+    "salmon_pan": "herbsandharvest:salmon_pan",
+    "wellington_pan": "herbsandharvest:wellington_pan",
+    "cake_block": None,
+    "cheesecake_block": None,
+    "pie_block": None,
+    "pineapple_cake_block": None,
+    "plum_pudding_block": None,
+    "served_plate": "herbsandharvest:dinner_plate",
+}
 
 
 def write_json(path: Path, data: object) -> None:
@@ -38,102 +178,16 @@ def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def write_png_16x16(path: Path, rgb: tuple[int, int, int], accent: tuple[int, int, int], shape: str = "cube") -> None:
-    """Write a minimal valid 16x16 RGBA clean-room procedural PNG."""
-    w = h = 16
-    raw = bytearray()
-    r, g, b = rgb
-    ar, ag, ab = accent
-    for y in range(h):
-        raw.append(0)  # filter type 0
-        for x in range(w):
-            if shape == "item":
-                dx, dy = abs(x - 7.5), abs(y - 7.5)
-                if dx + dy > 8.5 or (dx > 5.5 and dy > 3.5):
-                    raw.extend((0, 0, 0, 0))
-                elif dx + dy > 6.5:
-                    raw.extend((max(0, r - 45), max(0, g - 45), max(0, b - 45), 255))
-                elif (x + y) % 5 == 0:
-                    raw.extend((ar, ag, ab, 255))
-                else:
-                    raw.extend((r, g, b, 255))
-            elif shape == "cross":
-                if abs(x - 7.5) > 5.5 or y < 2:
-                    raw.extend((0, 0, 0, 0))
-                elif (x + y) % 3 == 0:
-                    raw.extend((ar, ag, ab, 255))
-                else:
-                    raw.extend((r, g, b, 255))
-            else:
-                border = x == 0 or y == 0 or x == 15 or y == 15
-                stripe = (x % 4 == 0 and y % 4 == 0)
-                if border:
-                    raw.extend((max(0, r - 40), max(0, g - 40), max(0, b - 40), 255))
-                elif stripe:
-                    raw.extend((ar, ag, ab, 255))
-                else:
-                    raw.extend((r, g, b, 255))
-
-    def chunk(tag: bytes, payload: bytes) -> bytes:
-        crc = zlib.crc32(tag + payload) & 0xFFFFFFFF
-        return struct.pack(">I", len(payload)) + tag + payload + struct.pack(">I", crc)
-
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(png)
-
-
-def palette_for(name: str, role: str) -> tuple[tuple[int, int, int], tuple[int, int, int]]:
-    base_map = {
-        "CheeseCauldron": (90, 95, 110),
-        "SaltBasin": (218, 205, 165),
-        "ButterChurn": (160, 118, 68),
-        "CheeseShelf": (145, 102, 58),
-        "CheeseWheel": (235, 200, 90),
-        "CropBasket": (175, 138, 72),
-        "Jar": (185, 215, 225),
-        "SpiceJar": (190, 165, 115),
-        "DinnerPlate": (232, 232, 236),
-        "ServedPlate": (225, 210, 190),
-        "Crop": (92, 168, 72),
-        "DoubleCropTop": (85, 155, 64),
-        "GrapeVine": (95, 128, 78),
-        "Herb": (76, 158, 86),
-        "PottedPlant": (150, 105, 72),
-        "Sapling": (98, 152, 62),
-        "Leaves": (68, 138, 58),
-        "CinnamonLog": (128, 76, 48),
-        "Dessert": (226, 180, 140),
-        "Cookware": (122, 126, 134),
-        "Drinkware": (196, 220, 232),
-        "Stand": (170, 132, 82),
-        "MilkBucket": (240, 238, 225),
-        "RawCheese": (238, 222, 150),
-        "CheeseWedge": (240, 196, 78),
-        "Seed": (140, 118, 72),
-        "Spice": (184, 112, 64),
-        "Ingredient": (210, 200, 175),
-        "Condiment": (214, 135, 78),
-        "Drink": (220, 150, 95),
-        "BowlFood": (188, 128, 82),
-        "PotFood": (165, 112, 88),
-        "PlatedMeal": (205, 162, 118),
-        "Produce": (118, 182, 86),
-        "Food": (198, 132, 84),
-        "GuideBook": (110, 148, 84),
-        "PantryItem": (192, 196, 204),
-    }
-    br, bg, bb = base_map.get(role, (150, 150, 150))
-    h = hashlib.sha256(name.encode("utf-8")).digest()
-    dr, dg, db = (h[0] % 41) - 20, (h[1] % 41) - 20, (h[2] % 41) - 20
-    rgb = (max(20, min(245, br + dr)), max(20, min(245, bg + dg)), max(20, min(245, bb + db)))
-    accent = (max(20, min(255, rgb[0] + 28)), max(20, min(255, rgb[1] + 22)), max(20, min(255, rgb[2] - 18)))
-    return rgb, accent
-
-
 def title_case(snake: str) -> str:
     return " ".join(w.capitalize() for w in snake.split("_"))
+
+
+def open_jar() -> zipfile.ZipFile:
+    if STAGED_JAR.is_file():
+        return zipfile.ZipFile(STAGED_JAR, "r")
+    if FALLBACK_JAR.is_file():
+        return zipfile.ZipFile(FALLBACK_JAR, "r")
+    raise FileNotFoundError(f"Could not find herbsandharvest jar at {STAGED_JAR} or {FALLBACK_JAR}")
 
 
 def parse_catalog() -> tuple[list[dict], list[dict]]:
@@ -164,66 +218,399 @@ def parse_catalog() -> tuple[list[dict], list[dict]]:
     return blocks, items
 
 
-def generate_assets(blocks: list[dict], items: list[dict]) -> tuple[int, int]:
-    lang: dict[str, str] = {}
-    cross_roles = {"Crop", "DoubleCropTop", "Herb", "Sapling", "GrapeVine", "PottedPlant"}
+def model_exists_in_jar(jar_names: set[str], model_id: str) -> bool:
+    if not model_id.startswith("herbsandharvest:"):
+        return True
+    rel = model_id.split(":", 1)[1]
+    return f"assets/herbsandharvest/models/{rel}.json" in jar_names
 
+
+def generate_asset_shims(zf: zipfile.ZipFile, jar_names: set[str], blocks: list[dict], items: list[dict]) -> dict[str, int]:
+    # 1. Horizon 26.4.1 items/<id>.json for ALL 389 items (45 block items + 344 standalone)
+    item_def_count = 0
     for b in blocks:
-        name = b["name"]
-        role = b["role"]
-        rgb, accent = palette_for(name, role)
-        is_cross = role in cross_roles
-
-        # Texture
-        tex_path = ASSETS_DIR / "textures" / "block" / f"{name}.png"
-        write_png_16x16(tex_path, rgb, accent, shape="cross" if is_cross else "cube")
-
-        # Block model
-        parent = "minecraft:block/cross" if is_cross else "minecraft:block/cube_all"
-        tex_key = "cross" if is_cross else "all"
-        write_json(
-            ASSETS_DIR / "models" / "block" / f"{name}.json",
-            {"parent": parent, "textures": {tex_key: f"herbsandharvest:block/{name}"}},
-        )
-
-        # Blockstate (use empty selector "" which matches all states in Horizon/MC cleanly!)
-        write_json(
-            ASSETS_DIR / "blockstates" / f"{name}.json",
-            {"variants": {"": {"model": f"herbsandharvest:block/{name}"}}},
-        )
-
-        # Block item model + Horizon 26.4.1 item definition
         if b["has_item"]:
-            write_json(
-                ASSETS_DIR / "models" / "item" / f"{name}.json",
-                {"parent": f"herbsandharvest:block/{name}"},
-            )
+            name = b["name"]
             write_json(
                 ASSETS_DIR / "items" / f"{name}.json",
                 {"model": {"type": "minecraft:model", "model": f"herbsandharvest:item/{name}"}},
             )
-        lang[f"block.herbsandharvest.{name}"] = title_case(name)
-
+            item_def_count += 1
     for it in items:
         name = it["name"]
-        role = it["role"]
-        rgb, accent = palette_for(name, role)
-        write_png_16x16(ASSETS_DIR / "textures" / "item" / f"{name}.png", rgb, accent, shape="item")
-        write_json(
-            ASSETS_DIR / "models" / "item" / f"{name}.json",
-            {"parent": "minecraft:item/generated", "textures": {"layer0": f"herbsandharvest:item/{name}"}},
-        )
         write_json(
             ASSETS_DIR / "items" / f"{name}.json",
             {"model": {"type": "minecraft:model", "model": f"herbsandharvest:item/{name}"}},
         )
-        lang[f"item.herbsandharvest.{name}"] = title_case(name)
+        item_def_count += 1
 
-    write_json(ASSETS_DIR / "lang" / "en_us.json", lang)
-    return len(blocks), len(items)
+    # 2. Atlas definition: vanilla 4 + nested block/* subdirs + 30 item/* sprites used in block models
+    nested_block_dirs: set[str] = set()
+    item_sprites_in_blocks: set[str] = set()
+    for n in jar_names:
+        if n.startswith("assets/herbsandharvest/textures/block/") and n.endswith(".png"):
+            rel = n[len("assets/herbsandharvest/textures/block/"):]
+            if "/" in rel:
+                nested_block_dirs.add(rel.rsplit("/", 1)[0])
+        if n.startswith("assets/herbsandharvest/models/block/") and n.endswith(".json"):
+            try:
+                mj = json.loads(zf.read(n).decode("utf-8", errors="replace"))
+            except Exception:
+                continue
+            for tv in (mj.get("textures") or {}).values():
+                if isinstance(tv, str) and tv.startswith("herbsandharvest:item/"):
+                    item_sprites_in_blocks.add(tv)
+
+    atlas_sources: list[dict[str, str]] = [
+        {"type": "minecraft:directory", "source": "block", "prefix": "block/"},
+        {"type": "minecraft:directory", "source": "entity/conduit", "prefix": "entity/conduit/"},
+        {"type": "minecraft:single", "resource": "minecraft:entity/bell/bell_body"},
+        {"type": "minecraft:single", "resource": "minecraft:entity/enchantment/enchanting_table_book"},
+    ]
+    for sub in sorted(nested_block_dirs):
+        atlas_sources.append({"type": "minecraft:directory", "source": f"block/{sub}", "prefix": f"block/{sub}/"})
+    for spr in sorted(item_sprites_in_blocks):
+        atlas_sources.append({"type": "minecraft:single", "resource": spr})
+    write_json(MC_ASSETS_DIR / "atlases" / "blocks.json", {"sources": atlas_sources})
+
+    # 3. Clean-room blockstate overrides (only for property mismatches + neoforge:composite removal)
+    overrides = 0
+    for block_name, model_id in sorted(DIRECT_MULTIPART_OVERRIDES.items()):
+        assert model_exists_in_jar(jar_names, model_id), f"Missing jar model {model_id} for {block_name}"
+        write_json(ASSETS_DIR / "blockstates" / f"{block_name}.json", {"multipart": [{"apply": {"model": model_id}}]})
+        overrides += 1
+
+    # Dessert blocks on minecraft:cake (bites=0..6)
+    for block_name, models in sorted(DESSERT_BITES_MODELS.items()):
+        assert len(models) == 7
+        variants = {}
+        for bites, model_id in enumerate(models):
+            assert model_exists_in_jar(jar_names, model_id), f"Missing jar model {model_id} for {block_name} bites={bites}"
+            variants[f"bites={bites}"] = {"model": model_id}
+        write_json(ASSETS_DIR / "blockstates" / f"{block_name}.json", {"variants": variants})
+        overrides += 1
+
+    # Salt Basin: clean-room multipart eliminating all 3 neoforge:composite models & stage_1 dup key
+    sb_parts: list[dict[str, Any]] = [
+        {"apply": {"model": "herbsandharvest:block/salt_basin/salt_basin_cutout_layer"}},
+        {"when": {"stage": "0"}, "apply": {"model": "herbsandharvest:block/salt_basin/salt_basin_translucent_layer_0"}},
+        {"when": {"stage": "1"}, "apply": {"model": "herbsandharvest:block/salt_basin/salt_basin_translucent_layer_1"}},
+        {"when": {"stage": "2"}, "apply": {"model": "herbsandharvest:block/salt_basin/salt_basin_translucent_layer_2"}},
+    ]
+    for p in sb_parts:
+        assert model_exists_in_jar(jar_names, p["apply"]["model"])
+    write_json(ASSETS_DIR / "blockstates" / "salt_basin.json", {"multipart": sb_parts})
+    overrides += 1
+
+    # Cheese Shelf: clean-room multipart matching declared processing/slot_0/slot_1 (omitting output_0/output_1)
+    shelf_parts: list[dict[str, Any]] = [
+        {"apply": {"model": "herbsandharvest:block/cheese_shelf"}},
+    ]
+    for ch in ("cheddar", "swiss", "parmesan", "gouda"):
+        m0 = f"herbsandharvest:block/cheese/bottom/{ch}_0"
+        m1 = f"herbsandharvest:block/cheese/top/{ch}_1"
+        assert model_exists_in_jar(jar_names, m0)
+        assert model_exists_in_jar(jar_names, m1)
+        shelf_parts.append({"when": {"slot_0": ch}, "apply": {"model": m0}})
+        shelf_parts.append({"when": {"slot_1": ch}, "apply": {"model": m1}})
+    write_json(ASSETS_DIR / "blockstates" / "cheese_shelf.json", {"multipart": shelf_parts})
+    overrides += 1
+
+    # Cheese Wheel: clean-room multipart with STRING wedge values ("1".."4") for Horizon 0342a42
+    wheel_parts: list[dict[str, Any]] = []
+    for ch in ("cheddar", "swiss", "parmesan", "gouda", "chevre", "ricotta", "caravane", "feta"):
+        for wedges in ("4", "3", "2", "1"):
+            wm = f"herbsandharvest:block/cheese/wedges/{ch}_{wedges}"
+            assert model_exists_in_jar(jar_names, wm), f"Missing jar model {wm}"
+            wheel_parts.append({"when": {"cheese": ch, "wedges": wedges}, "apply": {"model": wm}})
+    write_json(ASSETS_DIR / "blockstates" / "cheese_wheel.json", {"multipart": wheel_parts})
+    overrides += 1
+
+    # Cheese Cauldron: clean-room multipart with STRING heated values ("true"/"false") for Horizon 0342a42
+    cauldron_parts: list[dict[str, Any]] = [
+        {"when": {"heated": "true"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cheese_cauldron_hot"}},
+        {"when": {"heated": "false"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cheese_cauldron"}},
+        {"when": {"milk": "cow"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_milk"}},
+        {"when": {"milk": "camel"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_milk"}},
+        {"when": {"milk": "sheep"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_milk"}},
+        {"when": {"milk": "goat"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_milk"}},
+        {"when": {"stage": "milk"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_milk"}},
+        {"when": {"stage": "cream"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_cream"}},
+        {"when": {"stage": "curdling"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_curdling"}},
+        {"when": {"stage": "curds"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cauldron_curds"}},
+        {"when": {"stage": "empty"}, "apply": {"model": "herbsandharvest:block/cheese_cauldron/cheese_cauldron"}},
+    ]
+    for p in cauldron_parts:
+        assert model_exists_in_jar(jar_names, p["apply"]["model"])
+    write_json(ASSETS_DIR / "blockstates" / "cheese_cauldron.json", {"multipart": cauldron_parts})
+    overrides += 1
+
+    # 4. Clean-room lang en_us.json ONLY for keys absent from the jar
+    jar_lang = json.loads(zf.read("assets/herbsandharvest/lang/en_us.json").decode("utf-8"))
+    missing_lang: dict[str, str] = {}
+    for b in blocks:
+        k = f"block.herbsandharvest.{b['name']}"
+        if k not in jar_lang:
+            missing_lang[k] = title_case(b["name"])
+    for it in items:
+        k = f"item.herbsandharvest.{it['name']}"
+        if k not in jar_lang:
+            missing_lang[k] = title_case(it["name"])
+    write_json(ASSETS_DIR / "lang" / "en_us.json", missing_lang)
+
+    return {
+        "item_defs": item_def_count,
+        "atlas_sources": len(atlas_sources),
+        "blockstate_overrides": overrides,
+        "lang_keys_added": len(missing_lang),
+    }
 
 
-def clean_room_tags() -> int:
+def resolve_tag(tag_map: dict[str, list], tag_id: str, seen: set[str] | None = None) -> list[str]:
+    seen = seen or set()
+    if tag_id in seen:
+        return []
+    seen.add(tag_id)
+    if tag_id in MISSING_C_TAG_FALLBACKS:
+        return list(MISSING_C_TAG_FALLBACKS[tag_id])
+    out: list[str] = []
+    for v in tag_map.get(tag_id, []):
+        if isinstance(v, dict):
+            v = v.get("id", "")
+        if not isinstance(v, str) or not v:
+            continue
+        if v.startswith("#"):
+            out.extend(resolve_tag(tag_map, v[1:], seen))
+        else:
+            out.append(v)
+    # Deterministic dedupe preserving order
+    return list(dict.fromkeys(out))
+
+
+def convert_ingredient(ing: Any, tag_map: dict[str, list], valid_items: set[str]) -> str | list[str]:
+    if isinstance(ing, str):
+        if ing.startswith("#minecraft:"):
+            return ing
+        if ing.startswith("#c:"):
+            resolved = [i for i in resolve_tag(tag_map, ing[1:]) if i in valid_items]
+            assert resolved, f"Empty resolved tag {ing}"
+            return resolved[0] if len(resolved) == 1 else resolved
+        assert ing in valid_items, f"Unknown ingredient {ing}"
+        return ing
+    if isinstance(ing, list):
+        flat: list[str] = []
+        for elem in ing:
+            c = convert_ingredient(elem, tag_map, valid_items)
+            if isinstance(c, list):
+                flat.extend(c)
+            else:
+                flat.append(c)
+        flat = list(dict.fromkeys(flat))
+        return flat[0] if len(flat) == 1 else flat
+    if isinstance(ing, dict):
+        if "tag" in ing:
+            t = ing["tag"]
+            if t.startswith("minecraft:"):
+                return f"#{t}"
+            resolved = [i for i in resolve_tag(tag_map, t) if i in valid_items]
+            assert resolved, f"Empty resolved tag {t}"
+            return resolved[0] if len(resolved) == 1 else resolved
+        if "item" in ing:
+            it = ing["item"]
+            assert it in valid_items, f"Unknown ingredient item {it}"
+            return it
+    raise ValueError(f"Unsupported ingredient form: {ing!r}")
+
+
+def generate_recipes(zf: zipfile.ZipFile, jar_names: set[str], valid_items: set[str]) -> int:
+    tag_map: dict[str, list] = {}
+    for n in jar_names:
+        if n.startswith("data/c/tags/item/") and n.endswith(".json"):
+            t = "c:" + n[len("data/c/tags/item/"):-5]
+            tag_map[t] = json.loads(zf.read(n).decode("utf-8")).get("values", [])
+
+    rdir = DATA_DIR / "recipe"
+    count = 0
+    for n in sorted(jar_names):
+        if not (n.startswith("data/herbsandharvest/recipe/") and n.endswith(".json")):
+            continue
+        name = Path(n).stem
+        src = json.loads(zf.read(n).decode("utf-8"))
+        rtype = src.get("type")
+        res_id = src["result"]["id"]
+        assert res_id in valid_items, f"Unknown recipe result {res_id} in {n}"
+        out: dict[str, Any] = {"type": rtype}
+        if "category" in src:
+            out["category"] = src["category"]
+        if "group" in src:
+            out["group"] = src["group"]
+
+        if rtype == "minecraft:crafting_shaped":
+            out["pattern"] = src["pattern"]
+            out["key"] = {k: convert_ingredient(v, tag_map, valid_items) for k, v in src["key"].items()}
+            out["result"] = {"id": res_id, "count": int(src["result"].get("count", 1))}
+        elif rtype == "minecraft:crafting_shapeless":
+            out["ingredients"] = [convert_ingredient(v, tag_map, valid_items) for v in src["ingredients"]]
+            out["result"] = {"id": res_id, "count": int(src["result"].get("count", 1))}
+        elif rtype == "minecraft:smelting":
+            ing = convert_ingredient(src["ingredient"], tag_map, valid_items)
+            out["ingredient"] = ing
+            out["result"] = {"id": res_id}
+            if "experience" in src:
+                out["experience"] = src["experience"]
+            if "cookingtime" in src:
+                out["cookingtime"] = int(src["cookingtime"])
+        else:
+            raise ValueError(f"Unexpected recipe type {rtype} in {n}")
+
+        write_json(rdir / f"{name}.json", out)
+        count += 1
+    return count
+
+
+def num_int_if_whole(v: Any) -> Any:
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    if isinstance(v, dict):
+        return {k: num_int_if_whole(val) for k, val in v.items()}
+    return v
+
+
+def convert_condition(c: dict[str, Any]) -> Any:
+    ctype = c["condition"]
+    if ctype == "minecraft:block_state_property":
+        return {
+            "type": "minecraft:match_block",
+            "blocks": c["block"],
+            "state": c["properties"],
+        }
+    if ctype == "minecraft:survives_explosion":
+        return {"type": "minecraft:survives_explosion"}
+    if ctype == "minecraft:table_bonus":
+        return {
+            "type": "minecraft:table_bonus",
+            "enchantment": c["enchantment"],
+            "chances": c["chances"],
+        }
+    if ctype == "minecraft:match_tool":
+        pred = c.get("predicate", {})
+        if pred.get("items") == "minecraft:shears":
+            return "minecraft:tool/can_shear"
+        if "predicates" in pred and "minecraft:enchantments" in pred["predicates"]:
+            return "minecraft:tool/can_silk_touch"
+        return {"type": "minecraft:survives_explosion"}
+    if ctype == "minecraft:any_of":
+        return {"type": "minecraft:any_of", "terms": [convert_condition(t) for t in c["terms"]]}
+    if ctype == "minecraft:inverted":
+        return {"type": "minecraft:inverted", "term": convert_condition(c["term"])}
+    raise ValueError(f"Unhandled loot condition: {c!r}")
+
+
+def wrap_conditions(conds: list[dict[str, Any]]) -> Any | None:
+    if not conds:
+        return None
+    converted = [convert_condition(c) for c in conds]
+    if len(converted) == 1:
+        return converted[0]
+    return {"type": "minecraft:all_of", "terms": converted}
+
+
+def convert_modifier(fn: dict[str, Any]) -> dict[str, Any]:
+    ftype = fn["function"]
+    out: dict[str, Any] = {"type": ftype}
+    for k, v in fn.items():
+        if k == "function":
+            continue
+        out[k] = num_int_if_whole(v)
+    return out
+
+
+def convert_entry(e: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {"type": e["type"]}
+    if "name" in e:
+        out["name"] = e["name"]
+    if "children" in e:
+        out["children"] = [convert_entry(ch) for ch in e["children"]]
+    if "conditions" in e:
+        cond = wrap_conditions(e["conditions"])
+        if cond is not None:
+            out["condition"] = cond
+    if "functions" in e and e["functions"]:
+        mods = [convert_modifier(f) for f in e["functions"]]
+        out["modifier"] = mods[0] if len(mods) == 1 else mods
+    return out
+
+
+def generate_loot_tables(zf: zipfile.ZipFile, jar_names: set[str], blocks: list[dict]) -> int:
+    ldir = DATA_DIR / "loot_table" / "blocks"
+    count = 0
+    for b in blocks:
+        name = b["name"]
+        jar_path = f"data/herbsandharvest/loot_table/blocks/{name}.json"
+        if name == "thistle":
+            # Template minecraft:poppy has no `half` property -> always drop thistle cleanly.
+            write_json(
+                ldir / f"{name}.json",
+                {
+                    "type": "minecraft:block",
+                    "pools": [
+                        {
+                            "rolls": 1,
+                            "condition": {"type": "minecraft:survives_explosion"},
+                            "entries": [{"type": "minecraft:item", "name": "herbsandharvest:thistle"}],
+                        }
+                    ],
+                    "random_sequence": f"herbsandharvest:blocks/{name}",
+                },
+            )
+            count += 1
+            continue
+
+        if jar_path in jar_names:
+            src = json.loads(zf.read(jar_path).decode("utf-8"))
+            pools = []
+            for p in src.get("pools", []):
+                pool_out: dict[str, Any] = {
+                    "rolls": int(p.get("rolls", 1)),
+                    "entries": [convert_entry(e) for e in p.get("entries", [])],
+                }
+                if "conditions" in p:
+                    cond = wrap_conditions(p["conditions"])
+                    if cond is not None:
+                        pool_out["condition"] = cond
+                pools.append(pool_out)
+            out: dict[str, Any] = {
+                "type": src.get("type", "minecraft:block"),
+                "pools": pools,
+                "random_sequence": f"herbsandharvest:blocks/{name}",
+            }
+            write_json(ldir / f"{name}.json", out)
+            count += 1
+        elif name in EXTRA_LOOT_DROPS:
+            drop = EXTRA_LOOT_DROPS[name]
+            pools = []
+            if drop is not None:
+                pools.append({
+                    "rolls": 1,
+                    "condition": {"type": "minecraft:survives_explosion"},
+                    "entries": [{"type": "minecraft:item", "name": drop}],
+                })
+            write_json(
+                ldir / f"{name}.json",
+                {
+                    "type": "minecraft:block",
+                    "pools": pools,
+                    "random_sequence": f"herbsandharvest:blocks/{name}",
+                },
+            )
+            count += 1
+        else:
+            raise AssertionError(f"Block {name} has no loot table mapping")
+    return count
+
+
+def generate_tags(blocks: list[dict], items: list[dict]) -> int:
+    count = 0
     write_json(
         DATA_DIR / "tags" / "block" / "heat_sources.json",
         {
@@ -231,12 +618,14 @@ def clean_room_tags() -> int:
             "values": [
                 "minecraft:magma_block",
                 "minecraft:fire",
+                "minecraft:soul_fire",
                 "minecraft:lava",
                 "minecraft:campfire",
                 "minecraft:soul_campfire",
             ],
         },
     )
+    count += 1
     write_json(
         DATA_DIR / "tags" / "item" / "milk.json",
         {
@@ -249,241 +638,59 @@ def clean_room_tags() -> int:
             ],
         },
     )
-    herbs = [
-        "basil", "bay_leaf", "chive", "cilantro", "dill", "lemongrass",
-        "mint", "mustard", "oregano", "parsley", "peppercorn", "rosemary",
-        "sage", "thyme",
-    ]
-    write_json(
-        DATA_DIR / "tags" / "item" / "herbs.json",
-        {"replace": False, "values": [f"herbsandharvest:fresh_{h}" for h in herbs]},
-    )
-    spices = [f"herbsandharvest:chopped_{h}" for h in herbs] + [
-        "herbsandharvest:ground_cinnamon",
-        "herbsandharvest:ground_ginger",
-        "herbsandharvest:ground_peppercorn",
-        "herbsandharvest:ground_turmeric",
-        "herbsandharvest:salt",
-        "herbsandharvest:minced_garlic",
-        "herbsandharvest:minced_onion",
-    ]
+    count += 1
+    herbs = [f"herbsandharvest:{i['name']}" for i in items if i["role"] == "Herb"]
+    write_json(DATA_DIR / "tags" / "item" / "herbs.json", {"replace": False, "values": herbs})
+    count += 1
+    spices = [f"herbsandharvest:{i['name']}" for i in items if i["role"] == "Spice"]
     write_json(DATA_DIR / "tags" / "item" / "spices.json", {"replace": False, "values": spices})
+    count += 1
     produce = [
         "minecraft:apple", "minecraft:beetroot", "minecraft:carrot", "minecraft:potato",
         "minecraft:sweet_berries", "minecraft:glow_berries", "minecraft:wheat",
-        "herbsandharvest:asparagus", "herbsandharvest:avocado", "herbsandharvest:barley",
-        "herbsandharvest:blackberry", "herbsandharvest:blueberry", "herbsandharvest:broccoli",
-        "herbsandharvest:cabbage", "herbsandharvest:cauliflower", "herbsandharvest:celery",
-        "herbsandharvest:cherries", "herbsandharvest:corn", "herbsandharvest:cucumber",
-        "herbsandharvest:eggplant", "herbsandharvest:garlic_bulb", "herbsandharvest:ginger_root",
-        "herbsandharvest:grapes", "herbsandharvest:green_bean", "herbsandharvest:green_pepper",
-        "herbsandharvest:lemon", "herbsandharvest:lettuce", "herbsandharvest:lime",
-        "herbsandharvest:oats", "herbsandharvest:onion", "herbsandharvest:orange",
-        "herbsandharvest:peach", "herbsandharvest:peanut", "herbsandharvest:pear",
-        "herbsandharvest:peas", "herbsandharvest:pineapple", "herbsandharvest:pinto_beans",
-        "herbsandharvest:plum", "herbsandharvest:radish", "herbsandharvest:raspberry",
-        "herbsandharvest:rice", "herbsandharvest:rye", "herbsandharvest:squash",
-        "herbsandharvest:strawberry", "herbsandharvest:sweet_potato", "herbsandharvest:tomato",
-        "herbsandharvest:turmeric_root", "herbsandharvest:turnip", "herbsandharvest:zucchini",
-    ]
+    ] + [f"herbsandharvest:{i['name']}" for i in items if i["role"] == "Produce"]
     write_json(DATA_DIR / "tags" / "item" / "produce.json", {"replace": False, "values": produce})
-    return 5
+    count += 1
+
+    # Vanilla minecraft tags (replace: false)
+    leaves = [f"herbsandharvest:{b['name']}" for b in blocks if b["role"] == "Leaves"]
+    write_json(MC_DATA_DIR / "tags" / "block" / "leaves.json", {"replace": False, "values": leaves})
+    write_json(MC_DATA_DIR / "tags" / "block" / "mineable" / "hoe.json", {"replace": False, "values": leaves})
+    write_json(MC_DATA_DIR / "tags" / "item" / "leaves.json", {"replace": False, "values": leaves})
+    count += 3
+    seeds = [f"herbsandharvest:{i['name']}" for i in items if i["role"] == "Seed"]
+    write_json(MC_DATA_DIR / "tags" / "item" / "villager_plantable_seeds.json", {"replace": False, "values": seeds})
+    count += 1
+    vines = [f"herbsandharvest:{b['name']}" for b in blocks if b["role"] == "GrapeVine"]
+    write_json(MC_DATA_DIR / "tags" / "block" / "climbable.json", {"replace": False, "values": vines})
+    write_json(MC_DATA_DIR / "tags" / "block" / "cave_vines.json", {"replace": False, "values": vines})
+    count += 2
+    return count
 
 
-def clean_room_recipes() -> int:
-    rdir = DATA_DIR / "recipe"
-    recipes: dict[str, dict] = {
-        "butter_churn": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": [" S ", " S ", "PPP"],
-            "key": {"P": "minecraft:oak_planks", "S": "minecraft:stick"},
-            "result": {"id": "herbsandharvest:butter_churn", "count": 1},
-        },
-        "cheese_shelf": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["SSS", "PSP", "P P"],
-            "key": {"P": "#minecraft:planks", "S": "#minecraft:wooden_slabs"},
-            "result": {"id": "herbsandharvest:cheese_shelf", "count": 1},
-        },
-        "crop_basket": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["BB", "BB"],
-            "key": {"B": "minecraft:bamboo"},
-            "result": {"id": "herbsandharvest:crop_basket", "count": 1},
-        },
-        "jar": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": [" B ", "GGG", "GGG"],
-            "key": {"B": "minecraft:oak_slab", "G": "minecraft:glass_pane"},
-            "result": {"id": "herbsandharvest:jar", "count": 1},
-        },
-        "spice_jar_item": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": [" B ", "GG ", "GG "],
-            "key": {"B": "minecraft:oak_button", "G": "minecraft:glass_pane"},
-            "result": {"id": "herbsandharvest:spice_jar_item", "count": 1},
-        },
-        "rennet": {
-            "type": "minecraft:crafting_shapeless",
-            "category": "misc",
-            "ingredients": [
-                "minecraft:water_bucket",
-                "minecraft:glass_bottle",
-                "herbsandharvest:thistle",
-            ],
-            "result": {"id": "herbsandharvest:rennet", "count": 1},
-        },
-        "dinner_plate": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["Q Q", " Q ", "Q Q"],
-            "key": {"Q": "minecraft:quartz"},
-            "result": {"id": "herbsandharvest:dinner_plate", "count": 4},
-        },
-        "cake_stand": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["PPP", " S "],
-            "key": {"P": "minecraft:oak_planks", "S": "minecraft:stick"},
-            "result": {"id": "herbsandharvest:cake_stand", "count": 1},
-        },
-        "cupcake_stand": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["BBB", " S ", "BBB"],
-            "key": {"B": "minecraft:oak_slab", "S": "minecraft:stick"},
-            "result": {"id": "herbsandharvest:cupcake_stand", "count": 1},
-        },
-        "cup": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["G G", " G "],
-            "key": {"G": "minecraft:glass_pane"},
-            "result": {"id": "herbsandharvest:cup", "count": 1},
-        },
-        "pitcher": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["GG ", "GGG", "GG "],
-            "key": {"G": "minecraft:glass_pane"},
-            "result": {"id": "herbsandharvest:pitcher", "count": 1},
-        },
-        "pan": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["N N", "III"],
-            "key": {"I": "minecraft:iron_ingot", "N": "minecraft:iron_nugget"},
-            "result": {"id": "herbsandharvest:pan", "count": 1},
-        },
-        "empty_pot": {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": ["N N", "I I", "III"],
-            "key": {"I": "minecraft:iron_ingot", "N": "minecraft:iron_nugget"},
-            "result": {"id": "herbsandharvest:empty_pot", "count": 1},
-        },
-        "cooked_bacon": {
-            "type": "minecraft:smelting",
-            "category": "food",
-            "ingredient": "herbsandharvest:bacon",
-            "result": {"id": "herbsandharvest:cooked_bacon"},
-            "experience": 0.35,
-            "cookingtime": 200,
-        },
-        "cooked_chicken_cutlet": {
-            "type": "minecraft:smelting",
-            "category": "food",
-            "ingredient": "herbsandharvest:chicken_cutlet",
-            "result": {"id": "herbsandharvest:cooked_chicken_cutlet"},
-            "experience": 0.35,
-            "cookingtime": 200,
-        },
-        "cooked_salmon_steak": {
-            "type": "minecraft:smelting",
-            "category": "food",
-            "ingredient": "herbsandharvest:salmon_steak",
-            "result": {"id": "herbsandharvest:cooked_salmon_steak"},
-            "experience": 0.35,
-            "cookingtime": 200,
-        },
-        "cooked_sausage": {
-            "type": "minecraft:smelting",
-            "category": "food",
-            "ingredient": "herbsandharvest:sausage",
-            "result": {"id": "herbsandharvest:cooked_sausage"},
-            "experience": 0.35,
-            "cookingtime": 200,
-        },
-        "grilled_cheese": {
-            "type": "minecraft:smelting",
-            "category": "food",
-            "ingredient": "herbsandharvest:cheddar_wedge",
-            "result": {"id": "herbsandharvest:grilled_cheese"},
-            "experience": 0.35,
-            "cookingtime": 200,
-        },
-    }
-    for wheel, wedge in [
-        ("aged_cheddar", "cheddar_wedge"),
-        ("aged_swiss", "swiss_wedge"),
-        ("aged_parmesan", "parmesan_wedge"),
-        ("aged_gouda", "gouda_wedge"),
-        ("chevre", "chevre_wedge"),
-        ("feta", "feta_wedge"),
-        ("caravane", "caravane_wedge"),
-        ("ricotta", "ricotta_wedge"),
-    ]:
-        recipes[f"cheese_wedge_{wheel}"] = {
-            "type": "minecraft:crafting_shapeless",
-            "category": "food",
-            "ingredients": [f"herbsandharvest:{wheel}"],
-            "result": {"id": f"herbsandharvest:{wedge}", "count": 4},
-        }
-    for name, body in recipes.items():
-        write_json(rdir / f"{name}.json", body)
-    return len(recipes)
+def validate_generated_data() -> None:
+    forbidden = ("#c:", "neoforge:", "farmersdelight:", "botanypots:", "\"bonus_rolls\"", "\"functions\"")
+    for p in sorted((MOD_DIR / "data").rglob("*.json")):
+        txt = p.read_text(encoding="utf-8")
+        json.loads(txt)
+        for bad in forbidden:
+            assert bad not in txt, f"Forbidden token {bad} found in {p}"
 
 
-def clean_room_loot() -> int:
-    ldir = DATA_DIR / "loot_table" / "blocks"
-    drops = {
-        "butter_churn": "herbsandharvest:butter_churn",
-        "cheese_shelf": "herbsandharvest:cheese_shelf",
-        "crop_basket": "herbsandharvest:crop_basket",
-        "jar": "herbsandharvest:jar",
-        "dinner_plate": "herbsandharvest:dinner_plate",
-        "salt_basin": "herbsandharvest:salt_basin",
-        "cake_stand": "herbsandharvest:cake_stand",
-        "cupcake_stand": "herbsandharvest:cupcake_stand",
-        "cup": "herbsandharvest:cup",
-        "pitcher": "herbsandharvest:pitcher",
-        "pan": "herbsandharvest:pan",
-        "empty_pot": "herbsandharvest:empty_pot",
-        "charcuterie_board": "herbsandharvest:charcuterie_board",
-        "thistle": "herbsandharvest:thistle",
-        "cheese_cauldron": "minecraft:cauldron",
-    }
-    for block_id, drop_id in drops.items():
-        write_json(
-            ldir / f"{block_id}.json",
-            {
-                "type": "minecraft:block",
-                "pools": [
-                    {
-                        "rolls": 1,
-                        "bonus_rolls": 0,
-                        "entries": [{"type": "minecraft:item", "name": drop_id}],
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
-                    }
-                ],
-            },
-        )
-    return len(drops)
+def validate_blockstate_when_strings(zf: zipfile.ZipFile, jar_names: set[str], blocks: list[dict]) -> None:
+    for b in blocks:
+        rel = f"assets/herbsandharvest/blockstates/{b['name']}.json"
+        mod_p = MOD_DIR / rel
+        raw = mod_p.read_bytes() if mod_p.is_file() else (zf.read(rel) if rel in jar_names else None)
+        assert raw is not None, f"Missing blockstate {rel}"
+        bs = json.loads(raw.decode("utf-8"))
+        for part in bs.get("multipart", []):
+            w = part.get("when", {})
+            for src in (w.get("OR", []) + w.get("AND", []) + [w]):
+                if isinstance(src, dict):
+                    for k, v in src.items():
+                        if k not in ("OR", "AND"):
+                            assert isinstance(v, str), f"Non-string when value {k}={v!r} in {rel}"
 
 
 def main() -> None:
@@ -493,13 +700,24 @@ def main() -> None:
         root.mkdir(parents=True, exist_ok=True)
 
     blocks, items = parse_catalog()
-    n_blocks, n_items = generate_assets(blocks, items)
-    n_tags = clean_room_tags()
-    n_recipes = clean_room_recipes()
-    n_loot = clean_room_loot()
+    mc_items = {f"minecraft:{p.stem}" for p in VANILLA_ITEMS_DIR.glob("*.json")}
+    valid_items = mc_items | {f"herbsandharvest:{i['name']}" for i in items} | {
+        f"herbsandharvest:{b['name']}" for b in blocks if b["has_item"]
+    }
+
+    with open_jar() as zf:
+        jar_names = set(zf.namelist())
+        shims = generate_asset_shims(zf, jar_names, blocks, items)
+        n_recipes = generate_recipes(zf, jar_names, valid_items)
+        n_loot = generate_loot_tables(zf, jar_names, blocks)
+        n_tags = generate_tags(blocks, items)
+        validate_blockstate_when_strings(zf, jar_names, blocks)
+
+    validate_generated_data()
     print(
-        f"[ARR_USE_JAR clean-room procedural] assets: blocks={n_blocks}, standalone_items={n_items} | "
-        f"data: tags={n_tags}, recipes={n_recipes}, loot_tables={n_loot}"
+        f"[ARR_USE_JAR [[jar]] shims] items={shims['item_defs']} atlas_sources={shims['atlas_sources']} "
+        f"blockstate_overrides={shims['blockstate_overrides']} missing_lang_added={shims['lang_keys_added']} | "
+        f"data: recipes={n_recipes}, loot_tables={n_loot}, tags={n_tags}"
     )
 
 

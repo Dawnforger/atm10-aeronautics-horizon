@@ -196,4 +196,108 @@ mod tests {
         }
         assert!(ww.tick());
     }
+
+    #[test]
+    fn all_163_trees_have_valid_fruit_and_strip_metadata() {
+        let mut fruiting = 0;
+        let mut mutating = 0;
+        let mut strip_drop = 0;
+        for tree in rules::TREES {
+            if let Some(fruit) = tree.fruit {
+                fruiting += 1;
+                assert!(is_valid_id(fruit.item), "invalid fruit id on {}: {}", tree.id, fruit.item);
+                assert_ne!(fruit.item, "minecraft:firework", "firecracker must remap to minecraft:firework_rocket");
+                assert_ne!(fruit.item, "minecraft:air", "air placeholder must not be treated as fruiting item");
+                assert!(fruit.count >= 1, "fruit count must be >= 1 for {}", tree.id);
+                assert!(fruit.growth_speed > 0.0 && fruit.growth_speed.is_finite());
+            }
+            if let Some(target) = tree.mutation_target {
+                mutating += 1;
+                assert!(find_tree(target).is_some(), "unknown mutation target {target} on {}", tree.id);
+                assert!(tree.mutation_chance > 0.0 && tree.mutation_chance <= 1.0);
+            }
+            if let Some(drop_id) = tree.strip_drop {
+                strip_drop += 1;
+                assert!(is_valid_id(drop_id), "invalid strip drop on {}: {drop_id}", tree.id);
+            }
+        }
+        assert_eq!(fruiting, 82);
+        assert_eq!(mutating, 8);
+        assert_eq!(strip_drop, 3);
+        let firecracker = find_tree("firecracker").expect("firecracker exists");
+        assert_eq!(firecracker.fruit.expect("firecracker fruit").item, "minecraft:firework_rocket");
+        let brown_amber = find_tree("brown_amber").expect("brown_amber exists");
+        assert!(brown_amber.fruit.is_none());
+    }
+
+    #[test]
+    fn all_pollination_and_sawmill_recipes_have_valid_ids() {
+        for p in rules::POLLINATION_RECIPES {
+            assert!(!p.leaf_a.is_empty() && !p.leaf_b.is_empty(), "empty leaves in {}", p.id);
+            for l in p.leaf_a.iter().chain(p.leaf_b.iter()) {
+                assert!(is_valid_id(l), "invalid leaf {l} in {}", p.id);
+            }
+            assert!(is_valid_id(p.result), "invalid result {} in {}", p.result, p.id);
+            assert!(p.count >= 1 && p.chance > 0.0 && p.chance.is_finite(), "bad chance/count in {}", p.id);
+        }
+        for s in rules::SAWMILL_RECIPES {
+            assert!(is_valid_id(s.input.trim_start_matches('#')), "invalid input {} in {}", s.input, s.id);
+            assert!(is_valid_id(s.output), "invalid output {} in {}", s.output, s.id);
+            assert!(s.output_count >= 1);
+            if let Some(sec) = s.secondary {
+                assert!(is_valid_id(sec) && s.secondary_count >= 1);
+            }
+            if let Some(tert) = s.tertiary {
+                assert!(is_valid_id(tert) && s.tertiary_count >= 1);
+            }
+        }
+    }
+
+    #[test]
+    fn sawmill_full_output_pauses_without_consuming_input() {
+        let mut sm = SawmillState::default();
+        let mut input = Some(Stack::new("productivetrees:alder_log", 2));
+        let mut out = Some(Stack::new("productivetrees:alder_planks", 60)); // only 4 room, needs 6
+        let mut sec = None;
+        let mut tert = None;
+        for _ in 0..40 {
+            assert!(sm.tick(&mut input, &mut out, &mut sec, &mut tert, 0, 0, 64).is_none());
+        }
+        assert_eq!(input, Some(Stack::new("productivetrees:alder_log", 2)));
+        assert_eq!(out, Some(Stack::new("productivetrees:alder_planks", 60)));
+        assert_eq!(sm.progress, 0);
+        // Make room and run 200 ticks to finish cleanly.
+        out = None;
+        for _ in 0..199 {
+            assert!(sm.tick(&mut input, &mut out, &mut sec, &mut tert, 0, 0, 64).is_none());
+        }
+        assert!(sm.tick(&mut input, &mut out, &mut sec, &mut tert, 0, 0, 64).is_some());
+        assert_eq!(input, Some(Stack::new("productivetrees:alder_log", 1)));
+        assert_eq!(out, Some(Stack::new("productivetrees:alder_planks", 6)));
+    }
+
+    #[test]
+    fn stripper_wood_variants_and_output_cap() {
+        assert_eq!(
+            stripped_block_for("productivetrees:cinnamon_wood").as_deref(),
+            Some("productivetrees:cinnamon_stripped_wood")
+        );
+        assert_eq!(strip_drop_for_log("productivetrees:cinnamon_wood"), Some("productivetrees:cinnamon"));
+        assert!(stripped_block_for("productivetrees:cinnamon_stripped_log").is_none());
+        assert!(strip_drop_for_log("productivetrees:cinnamon_stripped_log").is_none());
+        assert!(stripped_block_for("productivetrees:cinnamon_stripped_wood").is_none());
+
+        let mut st = StripperState::default();
+        let mut input = Some(Stack::new("productivetrees:cinnamon_wood", 10));
+        let mut out = Some(Stack::new("productivetrees:cinnamon_stripped_wood", 62)); // only 2 room
+        let mut bark = None;
+        for _ in 0..9 {
+            assert!(st.tick(&mut input, &mut out, &mut bark, true, 1, 0, 64).is_none());
+        }
+        let outcome = st.tick(&mut input, &mut out, &mut bark, true, 1, 0, 64).expect("capped batch");
+        assert_eq!(outcome.count, 2);
+        assert_eq!(input, Some(Stack::new("productivetrees:cinnamon_wood", 8)));
+        assert_eq!(out, Some(Stack::new("productivetrees:cinnamon_stripped_wood", 64)));
+        assert_eq!(bark, Some(Stack::new("productivetrees:cinnamon", 2)));
+    }
 }

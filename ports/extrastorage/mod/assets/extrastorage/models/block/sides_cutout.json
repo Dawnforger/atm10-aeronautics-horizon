@@ -71,10 +71,6 @@
         "up": {
           "texture": "#cutout_up",
           "cullface": "up"
-        },
-        "down": {
-          "texture": "#cutout_down",
-          "cullface": "down"
         }
       }
     }

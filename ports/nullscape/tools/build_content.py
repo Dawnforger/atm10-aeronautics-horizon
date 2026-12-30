@@ -20,18 +20,31 @@ NAMESPACES = ['nullscape']
 ASSET_POLICY = 'ARR_USE_JAR'
 
 # Prefixes from Nullscape_1.21.x_v1.2.14.jar that Horizon 0342a42 loads cleanly
-# without schema errors or breaking minecraft:the_end.
+# without schema errors, silent vanilla regressions, or breaking minecraft:the_end.
 # Deliberately excluded due to verified Horizon 0342a42 / MC 26.4.1 gaps:
 # - data/minecraft/{dimension,dimension_type,worldgen/biome,worldgen/noise_settings,
-#   worldgen/density_function}: refused by mod_content.rs ("a mod may not change
-#   vanilla's terrain; a world's data pack may").
+#   worldgen/density_function}: refused by mod_content.rs:3079,3091 ("a mod may not
+#   change vanilla's terrain; a world's data pack may").
+# - data/minecraft/loot_table: Nullscape's blocks/amethyst_block.json uses MC 1.21
+#   `conditions` (plural) and `condition` keys; Horizon loot.rs:2815,4036,4126,4206
+#   reads `condition` (singular) and `type`, and mod_content/old_names.rs does not
+#   rewrite those keys — keeping it drops 2 amethyst blocks in Overworld and ignores
+#   survives_explosion, random_chance (0.125), and location_check (the_end).
 # - data/nullscape/worldgen/biome: 1.21.0 schema triggers `invalid world generation
 #   field: type` and prevents opening minecraft:the_end ([[jar]] ignores 1-21-2-overlay).
-# - data/nullscape/worldgen/noise: rejected (`invalid world generation field: base_octave`).
-# - data/nullscape/worldgen/density_function: rejected (`invalid world generation field: left`).
+# - data/nullscape/worldgen/noise: 1.21 `firstOctave`/`amplitudes` rejected (`invalid
+#   world generation field: base_octave`).
+# - data/nullscape/worldgen/density_function: 1.21 `argument1`/`argument2` rejected
+#   (`invalid world generation field: left`).
 # - data/nullscape/worldgen/{configured_feature,configured_carver}: ignored (26.3+
 #   renamed these to `feature` and `carver`).
+# - data/nullscape/worldgen/placed_feature: 0/93 usable (83 reference excluded
+#   nullscape:* configured_feature entries; 10 inline pre-26.3 `config` wrappers).
+# - data/nullscape/worldgen/configured_surface_builder: removed in MC 1.18, ignored.
 # - data/nullscape/advancement: skipped (`No key type in minecraft:loot_condition_type`).
+# - data/c/worldgen: map-mod metadata ignored by Horizon (ignored_worldgen).
+# - data/nullscape/end_island.json & worldgen/dragon_skeleton_boneyard.json: misplaced
+#   legacy files outside dimension/ and structure_set/, ignored.
 TAKE_PREFIXES = [
     "data/nullscape/tags",
     "data/nullscape/structure",
@@ -39,10 +52,8 @@ TAKE_PREFIXES = [
     "data/nullscape/worldgen/structure_set",
     "data/nullscape/worldgen/template_pool",
     "data/nullscape/worldgen/processor_list",
-    "data/nullscape/worldgen/placed_feature",
     "data/nullscape/function",
     "data/minecraft/tags",
-    "data/minecraft/loot_table",
     "data/minecraft/worldgen/structure_set",
     "data/c/tags",
     "data/forge/tags",

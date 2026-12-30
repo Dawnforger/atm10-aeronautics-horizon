@@ -143,6 +143,91 @@ FANCY_TYPES = ["creeper", "full"]
 VANILLA_DOOR_TYPES = ["full", "port_manteau", "vertically_striped", "waffle"]
 POST_TYPES = ["double", "heavy", "pinched", "plain", "quad", "turned"]
 
+# Missing block.<ns>.<id> lang keys (upstream jar relied on dynamic Java name.format strings).
+MISSING_BLOCK_LANG_NAMES: dict[str, str] = {
+    "black_brick_extra": "Black Brick Extra",
+    "blockpaperwall": "Framed Pane",
+    "blockpillar": "Round Pillar",
+    "blocktiledpaperwall": "Tiled Pane",
+    "blockypillar": "Voxel Pillar",
+    "blue_brick_extra": "Blue Brick Extra",
+    "blue_cobblestone_extra": "Blue Cobblestone Extra",
+    "brick_extra": "Brick Extra",
+    "brown_brick_extra": "Brown Brick Extra",
+    "cactus_extra": "Cactus Extra",
+    "center_light": "Center Framed Light",
+    "cobblestone_extra": "Cobblestone Extra",
+    "crossed_light": "Crossed Framed Light",
+    "cyan_brick_extra": "Cyan Brick Extra",
+    "dark_brick": "Dark Brick",
+    "dark_brick_stair": "Dark Brick Stairs",
+    "double_crossed": "Double Crossed Timber Frame",
+    "down_gated": "Down Gated Timber Frame",
+    "dynamic_timberframe": "Dynamic Timber Frame",
+    "fancy_door": "Fancy Door",
+    "fancy_light": "Fancy Framed Light",
+    "fancy_trapdoors": "Fancy Trapdoor",
+    "four_light": "Four Framed Light",
+    "framed": "Framed Timber Frame",
+    "framed_light": "Framed Light",
+    "gray_brick_extra": "Gray Brick Extra",
+    "green_brick_extra": "Green Brick Extra",
+    "green_cactus_extra": "Green Cactus Extra",
+    "green_cobblestone_extra": "Green Cobblestone Extra",
+    "horizontal_light": "Horizontal Framed Light",
+    "horizontal_plain": "Horizontal Plain Timber Frame",
+    "light_blue_brick_extra": "Light Blue Brick Extra",
+    "light_brick": "Light Brick",
+    "light_brick_stair": "Light Brick Stairs",
+    "light_gray_brick_extra": "Light Gray Brick Extra",
+    "lime_brick_extra": "Lime Brick Extra",
+    "magenta_brick_extra": "Magenta Brick Extra",
+    "mossy_cobblestone_extra": "Mossy Cobblestone Extra",
+    "one_crossed_lr": "Left-Right Crossed Timber Frame",
+    "one_crossed_rl": "Right-Left Crossed Timber Frame",
+    "orange_brick_extra": "Orange Brick Extra",
+    "panel": "Panel",
+    "paper_extra": "Paper Extra",
+    "pink_brick_extra": "Pink Brick Extra",
+    "plain": "Plain Timber Frame",
+    "post": "Post",
+    "purple_brick_extra": "Purple Brick Extra",
+    "purple_cobblestone_extra": "Purple Cobblestone Extra",
+    "red_brick_extra": "Red Brick Extra",
+    "shingle": "Shingles",
+    "shingle_flat": "Flat Shingles",
+    "shingle_flat_lower": "Flat Lower Shingles",
+    "shingle_slab": "Shingle Slab",
+    "shingle_steep": "Steep Shingles",
+    "shingle_steep_lower": "Steep Lower Shingles",
+    "side_framed": "Side Framed Timber Frame",
+    "side_framed_horizontal": "Side Horizontal Timber Frame",
+    "squarepillar": "Square Pillar",
+    "up_gated": "Up Gated Timber Frame",
+    "vanilla_doors_compat": "Door",
+    "vanilla_fence_compat": "Fence",
+    "vanilla_fence_gate_compat": "Fence Gate",
+    "vanilla_slab_compat": "Slab",
+    "vanilla_stairs_compat": "Stairs",
+    "vanilla_trapdoors_compat": "Trapdoor",
+    "vanilla_wall_compat": "Wall",
+    "vertical_light": "Vertical Framed Light",
+    "wheat_extra": "Wheat Extra",
+    "white_brick_extra": "White Brick Extra",
+    "white_paper_extra": "White Paper Extra",
+    "yellow_brick_extra": "Yellow Brick Extra",
+}
+
+# Item models whose upstream `*_spec` parents have no elements and rely on legacy 1.21.1 overrides.
+ITEM_OVERRIDE_DEFAULTS: dict[str, str] = {
+    "assets/domum_ornamentum/models/item/fancy_door.json": "domum_ornamentum:item/door/fancy/door_full_spec",
+    "assets/domum_ornamentum/models/item/fancy_trapdoors.json": "domum_ornamentum:block/trapdoor/fancy/trapdoor_full_spec",
+    "assets/domum_ornamentum/models/item/panel.json": "domum_ornamentum:block/panel/panel_full_spec",
+    "assets/domum_ornamentum/models/item/post.json": "domum_ornamentum:block/post/post_plain_spec",
+    "assets/domum_ornamentum/models/item/vanilla_doors_compat.json": "domum_ornamentum:item/door/door_full_spec",
+    "assets/domum_ornamentum/models/item/vanilla_trapdoors_compat.json": "domum_ornamentum:block/trapdoor/trapdoor_full_spec",
+}
+
 # Replace NeoForge/Common `#c:` tags with vanilla equivalents so zero dangling tags remain.
 C_TAG_EXPANSIONS: dict[str, list[str]] = {
     "#c:cobblestones": [
@@ -537,6 +622,8 @@ def loot_26(node):
     """Convert 1.21.1 loot table JSON to Horizon 26.4.1 codec format."""
     if isinstance(node, list):
         return [loot_26(n) for n in node]
+    if isinstance(node, float) and node.is_integer():
+        return int(node)
     if not isinstance(node, dict):
         return node
     out = {}
@@ -567,6 +654,58 @@ def loot_26(node):
         else:
             out[key] = loot_26(value)
     return out
+
+
+def flatten_ingredient(ing):
+    """Convert a 1.21.1 recipe ingredient object to MC 26.4.1 flat string format."""
+    if isinstance(ing, str):
+        return ing
+    if isinstance(ing, list):
+        return [flatten_ingredient(x) for x in ing]
+    if isinstance(ing, dict):
+        if "item" in ing:
+            return ing["item"]
+        if "tag" in ing:
+            t = ing["tag"]
+            return t if t.startswith("#") else f"#{t}"
+    return ing
+
+
+def flatten_recipe(recipe: dict) -> dict:
+    """Flatten recipe `key` and `ingredients` values to MC 26.4.1 flat strings."""
+    out = dict(recipe)
+    if isinstance(out.get("key"), dict):
+        out["key"] = {k: flatten_ingredient(v) for k, v in out["key"].items()}
+    if isinstance(out.get("ingredients"), list):
+        out["ingredients"] = [flatten_ingredient(v) for v in out["ingredients"]]
+    return out
+
+
+def normalize_blockstate_rotations(bs: dict) -> dict:
+    """Normalize blockstate x/y/z rotations into canonical {0, 90, 180, 270} degrees."""
+    def norm_entry(e):
+        if isinstance(e, list):
+            return [norm_entry(x) for x in e]
+        if not isinstance(e, dict):
+            return e
+        out = dict(e)
+        for ax in ("x", "y", "z"):
+            if ax in out and isinstance(out[ax], (int, float)):
+                out[ax] = int(out[ax]) % 360
+        return out
+
+    res = dict(bs)
+    if "variants" in res and isinstance(res["variants"], dict):
+        res["variants"] = {k: norm_entry(v) for k, v in res["variants"].items()}
+    if "multipart" in res and isinstance(res["multipart"], list):
+        parts = []
+        for part in res["multipart"]:
+            p = dict(part)
+            if "apply" in p:
+                p["apply"] = norm_entry(p["apply"])
+            parts.append(p)
+        res["multipart"] = parts
+    return res
 
 
 def rewrite_c_strings(node):
@@ -633,6 +772,29 @@ def expand_composite_model(z: zipfile.ZipFile, model: dict) -> dict:
 
     # Keep base elements plus slightly inflated overlay elements to prevent z-fighting.
     merged_elements = list(base_elements)
+    if not merged_elements and overlay_raw.get("elements"):
+        # When the base model resolves outside the jar (e.g., minecraft:block/stairs), synthesize
+        # a solid backing cube under each overlay element using the base `#side`/`#top`/`#bottom` textures.
+        base_tex = "side" if "side" in merged_textures else ("0" if "0" in merged_textures else None)
+        if base_tex is not None:
+            for elem in overlay_raw.get("elements", []):
+                # Clamp seams shifted by the 0.02 overlay inflation back to clean coordinates.
+                ef = [round(c + 0.02, 4) if abs((c + 0.02) - round(c + 0.02)) < 0.001 else c for c in elem.get("from", [0, 0, 0])]
+                et = [round(c - 0.02, 4) if abs((c - 0.02) - round(c - 0.02)) < 0.001 else c for c in elem.get("to", [16, 16, 16])]
+                faces = {}
+                for fname in ("north", "east", "south", "west", "up", "down"):
+                    if fname in elem.get("faces", {}):
+                        tex_key = (
+                            "top" if fname == "up" and "top" in merged_textures
+                            else "bottom" if fname == "down" and "bottom" in merged_textures
+                            else base_tex
+                        )
+                        face_def = {"texture": f"#{tex_key}"}
+                        cull = elem["faces"][fname].get("cullface")
+                        if cull:
+                            face_def["cullface"] = cull
+                        faces[fname] = face_def
+                merged_elements.append({"from": ef, "to": et, "faces": faces})
     for elem in overlay_raw.get("elements", []):
         e = json.loads(json.dumps(elem))
         e_from = e.get("from", [0, 0, 0])
@@ -693,6 +855,7 @@ def main() -> None:
         )
 
         # 1. Assets: textures, blockstates, models, lang (skip assets/minecraft overrides).
+        non_gui_textures: list[str] = []
         for name in sorted(z.namelist()):
             if name.endswith("/") or not name.startswith(f"assets/{NS}/"):
                 continue
@@ -701,9 +864,12 @@ def main() -> None:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(z.read(name))
                 counts["textures"] += 1
+                rel_tex = name.split(f"assets/{NS}/textures/", 1)[1]
+                if rel_tex.endswith(".png") and not rel_tex.startswith("gui/"):
+                    non_gui_textures.append(f"{NS}:{rel_tex[:-4]}")
             elif "/blockstates/" in name and name.endswith(".json"):
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(z.read(name))
+                bs = json.loads(z.read(name).decode("utf-8"))
+                cc.write_json(dest, normalize_blockstate_rotations(bs))
                 counts["blockstates"] += 1
             elif "/models/" in name and name.endswith(".json"):
                 model = json.loads(z.read(name).decode("utf-8"))
@@ -715,12 +881,29 @@ def main() -> None:
                     model.pop("loader", None)
                 # Remove NeoForge-only render_type strings if any
                 model.pop("render_type", None)
+                # Reparent override-only item models to their default geometry spec model.
+                if name in ITEM_OVERRIDE_DEFAULTS:
+                    model["parent"] = ITEM_OVERRIDE_DEFAULTS[name]
                 cc.write_json(dest, model)
                 counts["models"] += 1
             elif name == f"assets/{NS}/lang/en_us.json":
                 lang = json.loads(z.read(name).decode("utf-8"))
                 lang[f"itemGroup.{NS}.{NS}"] = "Domum Ornamentum"
+                for block_id, label in sorted(MISSING_BLOCK_LANG_NAMES.items()):
+                    lang.setdefault(f"block.{NS}.{block_id}", label)
                 cc.write_json(dest, lang)
+
+        # 1b. Block atlas sources for all non-GUI mod textures.
+        if non_gui_textures:
+            cc.write_json(
+                MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+                {
+                    "sources": [
+                        {"type": "minecraft:single", "resource": tex}
+                        for tex in sorted(set(non_gui_textures))
+                    ]
+                },
+            )
 
         # 2. Item model definitions for all 100 block items (Horizon 26.4.1 requires assets/<ns>/items/<id>.json).
         for block_id in sorted(block_specs.keys()):
@@ -767,6 +950,7 @@ def main() -> None:
                 else:
                     raw = cc.strip_neoforge_conditions(raw)
                     raw = rewrite_c_strings(raw)
+                    raw = flatten_recipe(raw)
                     cc.write_json(MOD_DIR / name, raw)
                     counts["recipes_vanilla"] += 1
 
@@ -809,10 +993,20 @@ def main() -> None:
                 ):
                     continue
                 raw = rewrite_c_strings(raw)
+                # Horizon MC 26.4.1 uses plural `recipes` on minecraft:recipe_unlocked conditions.
+                for crit in raw.get("criteria", {}).values():
+                    if isinstance(crit, dict) and crit.get("trigger") == "minecraft:recipe_unlocked":
+                        cond = crit.get("conditions")
+                        if isinstance(cond, dict) and "recipe" in cond:
+                            cond["recipes"] = cond.pop("recipe")
                 cc.write_json(MOD_DIR / name, raw)
                 counts["advancements"] += 1
 
     copied_lic = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    # Bundle NOTICE inside mod/ so cargo-horizon-mod packs attribution into the .hmod.
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copy2(notice_src, MOD_DIR / "NOTICE")
     print(f"[PERMISSIVE_EXTRACT] {counts} license_files={copied_lic}")
 
 

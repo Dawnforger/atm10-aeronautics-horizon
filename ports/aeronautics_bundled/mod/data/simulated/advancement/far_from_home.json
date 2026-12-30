@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:navigation_table"
+    },
+    "title": {
+      "translate": "advancement.simulated.far_from_home"
+    },
+    "description": {
+      "translate": "advancement.simulated.far_from_home.desc"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:thataway",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

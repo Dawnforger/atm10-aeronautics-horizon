@@ -10,11 +10,12 @@ use crate::rules::{
 };
 
 /// Command usages registered with Horizon's server command dispatcher.
-pub const COMMANDS: [&str; 5] = [
+pub const COMMANDS: [&str; 6] = [
     "fsca status",
     "fsca list",
     "fsca check <block:id>",
     "fsca sim_slot <max_stack:integer> <multiplier:number>",
+    "fsca sim_fluid <capacity:integer> <fill:integer>",
     "fsca hit <x:number> <y:number> <z:number>",
 ];
 
@@ -191,6 +192,32 @@ pub fn run_command(state: &RuntimeState, cmd: &CommandInvocation) -> Option<Stri
                 big.big_slot_limit(max_stack),
                 rules::clamp_f64_to_i32(compact2.compacting_total_capacity()),
                 rules::clamp_f64_to_i32(compact3.compacting_total_capacity()),
+            ))
+        }
+        "sim_fluid" => {
+            let capacity = find_int_arg(cmd, "capacity").unwrap_or(4000).max(0);
+            let fill_amt = find_int_arg(cmd, "fill").unwrap_or(1000).max(0);
+            let mut fluid_storage = rules::MountedFluidDrawerStorage::new(
+                vec![rules::FluidStackData::empty(), rules::FluidStackData::empty()],
+                vec![0, 0],
+                vec![rules::FluidStackData::empty(), rules::FluidStackData::empty()],
+                capacity,
+                false,
+                false,
+                false,
+            );
+            let accepted = fluid_storage.fill(
+                &rules::FluidStackData::new("minecraft:water", fill_amt),
+                false,
+                false,
+            );
+            Some(format!(
+                "[fsca] fluid_sim cap={} req={} accepted={} tank0={} tank1={}",
+                capacity,
+                fill_amt,
+                accepted,
+                fluid_storage.fluid_in_tank(0).amount,
+                fluid_storage.fluid_in_tank(1).amount,
             ))
         }
         "hit" => {

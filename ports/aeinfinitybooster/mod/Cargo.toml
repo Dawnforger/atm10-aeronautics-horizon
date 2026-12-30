@@ -1,7 +1,7 @@
 [package]
 name = "aeinfinitybooster"
 version = "0.1.0-alpha.1"
-license = "MIT"
+license = "LGPL-2.1-or-later"
 edition = "2024"
 publish = false
 

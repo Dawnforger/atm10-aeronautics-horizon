@@ -222,4 +222,34 @@ mod tests {
         assert!(format_command(&["ores"]).contains("Deep Dark"));
         assert!(format_command(&["armor"]).contains("Piglins neutral"));
     }
+
+    #[test]
+    fn tier_aliases_edge_speeds_and_id_lists() {
+        assert_eq!(Tier::parse("atm"), Some(Tier::Allthemodium));
+        assert_eq!(Tier::parse("VIB"), Some(Tier::Vibranium));
+        assert_eq!(Tier::parse(" unob "), Some(Tier::Unobtainium));
+        assert_eq!(Tier::parse("alloy"), Some(Tier::Alloy));
+        assert_eq!(Tier::parse("netherite"), None);
+
+        assert_eq!(ore_destroy_progress(true, 0.0), 0.0);
+        assert_eq!(ore_destroy_progress(true, -5.0), 0.0);
+        assert_eq!(ore_destroy_progress(true, f32::NAN), 0.0);
+        assert_eq!(ore_destroy_progress(true, f32::INFINITY), 0.0);
+        assert!((ore_destroy_progress(true, 20.0) - (10.0 / 250.0)).abs() < 1e-6);
+        assert!((ore_destroy_progress(false, 20.0) - (10.0 / 1500.0)).abs() < 1e-6);
+
+        assert_eq!(TOOL_ITEMS.len(), 30);
+        assert_eq!(STRIPPABLE_LOGS.len(), 8);
+        for id in TOOL_ITEMS
+            .iter()
+            .chain(ARMOR_ITEMS.iter())
+            .chain(ORE_BLOCKS.iter())
+            .chain(STRIPPABLE_LOGS.iter())
+        {
+            assert!(is_valid_id(id), "invalid id {id}");
+        }
+        assert_eq!(Tier::Allthemodium.chestplate_magic_multiplier(), 0.5);
+        assert_eq!(Tier::Vibranium.chestplate_magic_multiplier(), 0.25);
+        assert_eq!(Tier::Unobtainium.chestplate_magic_multiplier(), 0.1);
+    }
 }

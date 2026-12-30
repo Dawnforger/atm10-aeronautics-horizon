@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "#c:nuggets/uru_metal",
-      "required": false
-    }
+    "#c:nuggets/uru_metal"
   ]
 }

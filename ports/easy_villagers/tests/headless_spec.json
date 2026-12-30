@@ -22,7 +22,11 @@
     },
     {
       "action": "command",
-      "cmd": "give @s easy_villagers:villager 1"
+      "cmd": "easyvillagers give_villager librarian"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave"
     },
     {
       "action": "assert_inventory",
@@ -31,17 +35,147 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 90 0 easy_villagers:breeder replace"
+      "cmd": "setblock 0 100 0 easy_villagers:trader replace"
     },
     {
       "action": "assert_block",
-      "pos": [0, 90, 0],
+      "pos": [0, 100, 0],
+      "block": "easy_villagers:trader"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 easy_villagers:auto_trader replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 100, 0],
+      "block": "easy_villagers:auto_trader"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 easy_villagers:farmer replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "easy_villagers:farmer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 easy_villagers:breeder replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 100, 0],
       "block": "easy_villagers:breeder"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 easy_villagers:converter replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "easy_villagers:converter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 easy_villagers:iron_farm replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 100, 0],
+      "block": "easy_villagers:iron_farm"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 easy_villagers:incubator replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "easy_villagers:incubator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 easy_villagers:inventory_viewer replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [7, 100, 0],
+      "block": "easy_villagers:inventory_viewer"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:trader",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:auto_trader",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:farmer",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:breeder",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:converter",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:iron_farm",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:incubator",
+      "min_count": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*easy_villagers",
     "panicked at.*easy_villagers",
-    "Part is attached twice"
+    "Part is attached twice",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for easy_villagers:",
+    "missing block model easy_villagers:"
   ]
 }

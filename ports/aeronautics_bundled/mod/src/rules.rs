@@ -12,6 +12,54 @@ pub const TOTAL_BLOCKS: usize = 141;
 /// Expected total standalone (non-block) items across all three bundled modules.
 pub const TOTAL_STANDALONE_ITEMS: usize = 17;
 
+/// Expected total kept vanilla-clean crafting recipes across all three bundled modules.
+pub const TOTAL_RECIPES: usize = 39;
+
+/// Standard Minecraft dye color prefixes in longest-first order for prefix matching.
+pub const DYE_COLORS: [&str; 16] = [
+    "light_blue",
+    "light_gray",
+    "magenta",
+    "yellow",
+    "orange",
+    "purple",
+    "white",
+    "black",
+    "brown",
+    "green",
+    "lime",
+    "pink",
+    "gray",
+    "cyan",
+    "blue",
+    "red",
+];
+
+/// Compute the recolored block ID when right-clicking a dyeable block with a vanilla dye.
+pub fn dye_variant(block_id: &str, held_item_id: &str) -> Option<String> {
+    let color = held_item_id
+        .strip_prefix("minecraft:")?
+        .strip_suffix("_dye")?;
+    if !DYE_COLORS.contains(&color) {
+        return None;
+    }
+    let (ns, path) = block_id.split_once(':')?;
+    let current = DYE_COLORS
+        .iter()
+        .find(|c| path.starts_with(*c) && path.as_bytes().get(c.len()) == Some(&b'_'))?;
+    let suffix = &path[current.len() + 1..];
+    if !matches!(
+        suffix,
+        "envelope" | "envelope_encased_shaft" | "symmetric_sail" | "nameplate" | "portable_engine"
+    ) {
+        return None;
+    }
+    if *current == color {
+        return None;
+    }
+    Some(format!("{ns}:{color}_{suffix}"))
+}
+
 /// Default Minecraft gravitational acceleration (m/s^2 equivalent in Horizon ticks).
 pub const GRAVITY: f64 = 9.81;
 

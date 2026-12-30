@@ -99,11 +99,11 @@ def loot_silk_touch(block_id: str) -> dict:
         "pools": [
             {
                 "rolls": 1,
+                "condition": "minecraft:tool/can_silk_touch",
                 "entries": [
                     {
                         "type": "minecraft:item",
                         "name": block_id,
-                        "condition": "minecraft:tool/can_silk_touch",
                     }
                 ],
             }
@@ -208,17 +208,17 @@ def loot_banner(block_id: str, drop_id: str) -> dict:
                     {
                         "type": "minecraft:item",
                         "name": drop_id,
-                        "modifier": [
-                            {
-                                "type": "minecraft:copy_components",
-                                "source": "block_entity",
-                                "include": [
-                                    "minecraft:custom_name",
-                                    "minecraft:item_name",
-                                    "minecraft:banner_patterns",
-                                ],
-                            }
-                        ],
+                        "modifier": {
+                            "type": "minecraft:copy_components",
+                            "source": "block_entity",
+                            "include": [
+                                "minecraft:custom_name",
+                                "minecraft:item_name",
+                                "minecraft:tooltip_display",
+                                "minecraft:banner_patterns",
+                                "minecraft:rarity",
+                            ],
+                        },
                     }
                 ],
             }
@@ -237,19 +237,16 @@ def loot_shulker_box(block_id: str) -> dict:
                     {
                         "type": "minecraft:item",
                         "name": block_id,
-                        "modifier": [
-                            {
-                                "type": "minecraft:copy_components",
-                                "source": "block_entity",
-                                "include": [
-                                    "minecraft:custom_name",
-                                    "minecraft:lock",
-                                    "minecraft:loot_table",
-                                    "minecraft:container_loot",
-                                    "minecraft:container",
-                                ],
-                            }
-                        ],
+                        "modifier": {
+                            "type": "minecraft:copy_components",
+                            "source": "block_entity",
+                            "include": [
+                                "minecraft:custom_name",
+                                "minecraft:container",
+                                "minecraft:lock",
+                                "minecraft:container_loot",
+                            ],
+                        },
                     }
                 ],
             }
@@ -314,7 +311,7 @@ def generate_horizon_declarations() -> tuple[int, int]:
     write_json(
         DATA_DIR / "dyenamics" / "horizon" / "creative_tab" / "dyenamics.json",
         {
-            "title": "itemGroup.dyenamics.dyenamics",
+            "title": "Dyenamics",
             "icon": "dyenamics:peach_dye",
             "items": tab_items,
         },
@@ -334,7 +331,6 @@ def generate_recipes() -> int:
                 rdir / f"{color}_dye.json",
                 {
                     "type": "minecraft:crafting_shapeless",
-                    "category": "misc",
                     "group": f"{color}_dye",
                     "ingredients": ings,
                     "result": {"id": dye_id, "count": out_count},
@@ -346,7 +342,6 @@ def generate_recipes() -> int:
                 rdir / f"{color}_dye.json",
                 {
                     "type": "minecraft:smelting",
-                    "category": "misc",
                     "ingredient": ing,
                     "experience": xp,
                     "cookingtime": time,
@@ -371,7 +366,6 @@ def generate_recipes() -> int:
             rdir / f"{color}_carpet.json",
             {
                 "type": "minecraft:crafting_shaped",
-                "category": "misc",
                 "group": "carpet",
                 "pattern": ["##"],
                 "key": {"#": f"dyenamics:{color}_wool"},
@@ -383,7 +377,6 @@ def generate_recipes() -> int:
             rdir / f"dye_{color}_carpet.json",
             {
                 "type": "minecraft:crafting_shapeless",
-                "category": "misc",
                 "group": "carpet",
                 "ingredients": ["#minecraft:wool_carpets", dye_id],
                 "result": {"id": f"dyenamics:{color}_carpet", "count": 1},
@@ -451,7 +444,6 @@ def generate_recipes() -> int:
             rdir / f"{color}_stained_glass_pane.json",
             {
                 "type": "minecraft:crafting_shaped",
-                "category": "misc",
                 "group": "stained_glass",
                 "pattern": ["###", "###"],
                 "key": {"#": f"dyenamics:{color}_stained_glass"},
@@ -463,7 +455,6 @@ def generate_recipes() -> int:
             rdir / f"{color}_stained_glass_pane_from_glass_pane.json",
             {
                 "type": "minecraft:crafting_shaped",
-                "category": "misc",
                 "group": "stained_glass_pane",
                 "pattern": ["###", "#D#", "###"],
                 "key": {"#": "minecraft:glass_pane", "D": dye_id},
@@ -475,7 +466,6 @@ def generate_recipes() -> int:
             rdir / f"{color}_bed.json",
             {
                 "type": "minecraft:crafting_shaped",
-                "category": "misc",
                 "group": "bed",
                 "pattern": ["###", "XXX"],
                 "key": {"#": f"dyenamics:{color}_wool", "X": "#minecraft:planks"},
@@ -487,7 +477,6 @@ def generate_recipes() -> int:
             rdir / f"{color}_bed_from_white_bed.json",
             {
                 "type": "minecraft:crafting_shapeless",
-                "category": "misc",
                 "group": "dyed_bed",
                 "ingredients": ["#minecraft:beds", dye_id],
                 "result": {"id": f"dyenamics:{color}_bed", "count": 1},
@@ -498,7 +487,6 @@ def generate_recipes() -> int:
             rdir / f"{color}_banner.json",
             {
                 "type": "minecraft:crafting_shaped",
-                "category": "misc",
                 "group": "banner",
                 "pattern": ["###", "###", " | "],
                 "key": {"#": f"dyenamics:{color}_wool", "|": "minecraft:stick"},
@@ -510,7 +498,6 @@ def generate_recipes() -> int:
             rdir / f"{color}_candle.json",
             {
                 "type": "minecraft:crafting_shapeless",
-                "category": "misc",
                 "group": "dyed_candle",
                 "ingredients": ["minecraft:candle", dye_id],
                 "result": {"id": f"dyenamics:{color}_candle", "count": 1},
@@ -605,9 +592,20 @@ def generate_tags() -> int:
     write_tag("minecraft", "item", "beds", [f"dyenamics:{c}_bed" for c in color_names])
     write_tag("minecraft", "item", "candles", [f"dyenamics:{c}_candle" for c in color_names])
 
-    # Dyenamics item tags
+    # Dyenamics item tags (shulker_boxes includes all 17 vanilla + 18 dyenamics matching upstream)
+    vanilla_shulker_colors = [
+        "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+        "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black",
+    ]
     write_tag("dyenamics", "item", "dyes", [f"dyenamics:{c}_dye" for c in color_names])
-    write_tag("dyenamics", "item", "shulker_boxes", [f"dyenamics:{c}_shulker_box" for c in color_names])
+    write_tag(
+        "dyenamics",
+        "item",
+        "shulker_boxes",
+        ["minecraft:shulker_box"]
+        + [f"minecraft:{vc}_shulker_box" for vc in vanilla_shulker_colors]
+        + [f"dyenamics:{c}_shulker_box" for c in color_names],
+    )
 
     # Common (`c`) block and item tags for cross-mod compatibility
     # (never claimed in horizon-mod.toml namespaces!)
@@ -663,8 +661,234 @@ def ensure_use_jar() -> None:
     print("[ARR_USE_JAR] Wired [[jar]] take=[assets/dyenamics] in horizon-mod.toml")
 
 
+def generate_clean_room_assets() -> tuple[int, int]:
+    """Generate clean-room MC 26.4.1 client definitions and atlas entries (zero copied PNGs).
+
+    Fixes upstream 1.21.1 -> 26.4.1 incompatibilities:
+    - Generates all 252 `assets/dyenamics/items/*.json` item definitions.
+    - Replaces absent `minecraft:item/template_bed` + `minecraft:block/bed` with MC 26.4.1
+      `minecraft:composite` bed item defs, `template_bed_head`/`template_bed_foot` models,
+      and 8-variant `facing=*,part=*` blockstates using `dyenamics:block/<color>_wool`.
+    - Replaces empty `template_shulker_box` / empty shulker block models with clean-room
+      `cube_all` models using `dyenamics:block/<color>_shulker_box`.
+    - Replaces empty `template_banner` item models with clean-room 3-element banner icons
+      using `minecraft:block/oak_planks` and `dyenamics:block/<color>_wool`.
+    - Writes `assets/minecraft/atlases/blocks.json` preserving vanilla base sources plus
+      explicit `minecraft:single` entries for all Dyenamics block, bed, and shulker textures.
+    """
+    item_defs = 0
+    model_overrides = 0
+    block_tex_suffixes = [
+        "candle",
+        "candle_lit",
+        "concrete",
+        "concrete_powder",
+        "glazed_terracotta",
+        "shulker_box",
+        "stained_glass",
+        "stained_glass_pane_top",
+        "terracotta",
+        "wool",
+    ]
+
+    for color, _, _, _ in COLORS:
+        wool_tex = f"dyenamics:block/{color}_wool"
+
+        # Dye item def
+        write_json(
+            ASSETS_DIR / "dyenamics" / "items" / f"{color}_dye.json",
+            {"model": {"type": "minecraft:model", "model": f"dyenamics:item/{color}_dye"}},
+        )
+        item_defs += 1
+
+        # Clean-room shulker box block model (upstream model has no parent and no elements)
+        write_json(
+            ASSETS_DIR / "dyenamics" / "models" / "block" / f"{color}_shulker_box.json",
+            {
+                "parent": "minecraft:block/cube_all",
+                "textures": {"all": f"dyenamics:block/{color}_shulker_box"},
+            },
+        )
+        model_overrides += 1
+
+        # Clean-room bed head/foot models & 8-variant blockstate (replaces absent minecraft:block/bed)
+        write_json(
+            ASSETS_DIR / "dyenamics" / "models" / "block" / f"{color}_bed_head.json",
+            {
+                "parent": "minecraft:block/template_bed_head",
+                "textures": {
+                    "particle": wool_tex,
+                    "east": wool_tex,
+                    "west": wool_tex,
+                    "up": wool_tex,
+                },
+            },
+        )
+        write_json(
+            ASSETS_DIR / "dyenamics" / "models" / "block" / f"{color}_bed_foot.json",
+            {
+                "parent": "minecraft:block/template_bed_foot",
+                "textures": {
+                    "particle": wool_tex,
+                    "south": wool_tex,
+                    "east": wool_tex,
+                    "west": wool_tex,
+                    "up": wool_tex,
+                },
+            },
+        )
+        model_overrides += 2
+        write_json(
+            ASSETS_DIR / "dyenamics" / "blockstates" / f"{color}_bed.json",
+            {
+                "variants": {
+                    "facing=east,part=foot": {"model": f"dyenamics:block/{color}_bed_foot", "y": 90},
+                    "facing=east,part=head": {"model": f"dyenamics:block/{color}_bed_head", "y": 90},
+                    "facing=north,part=foot": {"model": f"dyenamics:block/{color}_bed_foot"},
+                    "facing=north,part=head": {"model": f"dyenamics:block/{color}_bed_head"},
+                    "facing=south,part=foot": {"model": f"dyenamics:block/{color}_bed_foot", "y": 180},
+                    "facing=south,part=head": {"model": f"dyenamics:block/{color}_bed_head", "y": 180},
+                    "facing=west,part=foot": {"model": f"dyenamics:block/{color}_bed_foot", "y": 270},
+                    "facing=west,part=head": {"model": f"dyenamics:block/{color}_bed_head", "y": 270},
+                }
+            },
+        )
+
+        # Clean-room standing banner icon model (replaces element-less template_banner)
+        write_json(
+            ASSETS_DIR / "dyenamics" / "models" / "block" / f"{color}_banner_icon.json",
+            {
+                "textures": {
+                    "particle": wool_tex,
+                    "wool": wool_tex,
+                    "wood": "minecraft:block/oak_planks",
+                },
+                "gui_light": "front",
+                "display": {
+                    "gui": {"rotation": [20, 150, 0], "translation": [0, -1, 0], "scale": [0.65, 0.65, 0.65]},
+                    "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 2, 0.5], "scale": [0.375, 0.375, 0.375]},
+                    "firstperson_righthand": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+                    "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.35, 0.35, 0.35]},
+                    "fixed": {"rotation": [0, 180, 0], "translation": [0, -1, 0], "scale": [0.55, 0.55, 0.55]},
+                },
+                "elements": [
+                    {
+                        "from": [7.25, 0, 7.25],
+                        "to": [8.75, 20, 8.75],
+                        "faces": {
+                            "north": {"texture": "#wood"},
+                            "south": {"texture": "#wood"},
+                            "east": {"texture": "#wood"},
+                            "west": {"texture": "#wood"},
+                            "up": {"texture": "#wood"},
+                            "down": {"texture": "#wood"},
+                        },
+                    },
+                    {
+                        "from": [2, 18, 7.25],
+                        "to": [14, 19.5, 8.75],
+                        "faces": {
+                            "north": {"texture": "#wood"},
+                            "south": {"texture": "#wood"},
+                            "east": {"texture": "#wood"},
+                            "west": {"texture": "#wood"},
+                            "up": {"texture": "#wood"},
+                            "down": {"texture": "#wood"},
+                        },
+                    },
+                    {
+                        "from": [2, 4, 8.75],
+                        "to": [14, 19.25, 9.5],
+                        "faces": {
+                            "north": {"texture": "#wool"},
+                            "south": {"texture": "#wool"},
+                            "east": {"texture": "#wool"},
+                            "west": {"texture": "#wool"},
+                            "up": {"texture": "#wool"},
+                            "down": {"texture": "#wool"},
+                        },
+                    },
+                ],
+            },
+        )
+        model_overrides += 1
+
+        # Block-item definitions (13 block suffixes per color)
+        for suffix, _, has_item in BLOCK_SPECS:
+            if not has_item:
+                continue
+            out = ASSETS_DIR / "dyenamics" / "items" / f"{color}_{suffix}.json"
+            if suffix == "shulker_box":
+                payload = {
+                    "model": {
+                        "type": "minecraft:model",
+                        "model": f"dyenamics:block/{color}_shulker_box",
+                    }
+                }
+            elif suffix == "banner":
+                payload = {
+                    "model": {
+                        "type": "minecraft:model",
+                        "model": f"dyenamics:block/{color}_banner_icon",
+                    }
+                }
+            elif suffix == "bed":
+                payload = {
+                    "model": {
+                        "type": "minecraft:composite",
+                        "models": [
+                            {
+                                "type": "minecraft:model",
+                                "model": f"dyenamics:block/{color}_bed_head",
+                            },
+                            {
+                                "type": "minecraft:model",
+                                "model": f"dyenamics:block/{color}_bed_foot",
+                                "transformation": {
+                                    "left_rotation": [0.0, 0.0, 0.0, 1.0],
+                                    "right_rotation": [0.0, 0.0, 0.0, 1.0],
+                                    "scale": [1.0, 1.0, 1.0],
+                                    "translation": [0.0, 0.0, 1.0],
+                                },
+                            },
+                        ],
+                    }
+                }
+            else:
+                payload = {
+                    "model": {
+                        "type": "minecraft:model",
+                        "model": f"dyenamics:item/{color}_{suffix}",
+                    }
+                }
+            write_json(out, payload)
+            item_defs += 1
+
+    # Atlas definition preserving vanilla 26.4.1 sources + explicit single entries for all
+    # dyenamics block, bed, and shulker textures referenced by models or entities.
+    atlas_sources: list[dict] = [
+        {"type": "minecraft:directory", "prefix": "block/", "source": "block"},
+        {"type": "minecraft:directory", "prefix": "entity/conduit/", "source": "entity/conduit"},
+        {"type": "minecraft:single", "resource": "minecraft:entity/bell/bell_body"},
+        {"type": "minecraft:single", "resource": "minecraft:entity/enchantment/enchanting_table_book"},
+    ]
+    for color, _, _, _ in COLORS:
+        for tex_suf in block_tex_suffixes:
+            atlas_sources.append(
+                {"type": "minecraft:single", "resource": f"dyenamics:block/{color}_{tex_suf}"}
+            )
+        atlas_sources.append(
+            {"type": "minecraft:single", "resource": f"dyenamics:entity/bed/{color}"}
+        )
+        atlas_sources.append(
+            {"type": "minecraft:single", "resource": f"dyenamics:entity/shulker/{color}"}
+        )
+    write_json(ASSETS_DIR / "minecraft" / "atlases" / "blocks.json", {"sources": atlas_sources})
+    return item_defs, model_overrides
+
+
 def main() -> None:
-    # Ensure ARR rule: never ship upstream assets in mod/assets/.
+    # Ensure ARR rule: never ship copied upstream assets; regenerate only clean-room JSON defs.
     if ASSETS_DIR.exists():
         for child in list(ASSETS_DIR.iterdir()):
             if child.is_dir():
@@ -683,9 +907,11 @@ def main() -> None:
     recipes = generate_recipes()
     loot = generate_loot_tables()
     tags = generate_tags()
+    item_defs, model_overrides = generate_clean_room_assets()
     print(
         f"[dyenamics] generated blocks={blocks} dye_items={items} recipes={recipes} "
-        f"loot_tables={loot} tags={tags} assets=0 (ARR_USE_JAR)"
+        f"loot_tables={loot} tags={tags} item_defs={item_defs} model_overrides={model_overrides} "
+        f"atlas_entries=1 (ARR_USE_JAR clean-room JSON only)"
     )
 
 

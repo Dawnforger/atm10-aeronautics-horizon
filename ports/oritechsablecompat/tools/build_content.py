@@ -49,6 +49,10 @@ def main() -> None:
         counts = cc.extract_filtered_data(JAR_PATH, MOD_DIR, NAMESPACES, convert_loot=True)
         assets = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
         licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+        # Ensure NOTICE is bundled inside mod/ so cargo-horizon-mod packs it into .hmod root.
+        port_notice = PORT_DIR / "NOTICE"
+        if port_notice.exists():
+            shutil.copy2(port_notice, MOD_DIR / "NOTICE")
         cc.write_json(MOD_DIR / "assets" / "oritechsablecompat" / "lang" / "en_us.json", LANG_EN_US)
         print(f"[PERMISSIVE] data={counts} extracted_assets={assets} generated_lang=1 licenses={licenses}")
     else:

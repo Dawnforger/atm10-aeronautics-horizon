@@ -1,6 +1,6 @@
 {
   "mod_id": "relics",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-0ea04a0d5a1d/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -33,12 +33,12 @@
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='Level 0/20' matched=True seen=['Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+      "detail": "needle='Level 0/20' matched=True seen=['Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
     },
     {
       "step": "6:command",
@@ -48,50 +48,170 @@
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='level set to 5/20' matched=True seen=['Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+      "detail": "needle='level set to 5/20' matched=True seen=['Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='gained 1000 XP' matched=True seen=['Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+      "detail": "needle='Upgraded camouflage' matched=True seen=['Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Rerolled Leafy Mantle stats \u2014 new quality 5/10.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='Rerolled Leafy Mantle stats' matched=True seen=['Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+      "detail": "needle='gained 1000 XP' matched=True seen=['Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Reset Leafy Mantle abilities (refunded 0 points; total points: 6).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Rerolled Leafy Mantle stats \u2014 new quality 4/10.\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='Reset Leafy Mantle abilities' matched=True seen=['Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+      "detail": "needle='Rerolled Leafy Mantle stats' matched=True seen=['Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 2 [Cooked Meatball] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Reset Leafy Mantle abilities (refunded 1 points; total points: 6).\"],\"ok\":true}"
     },
     {
-      "step": "15:command",
+      "step": "15:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Relic Experience Bottle] to Player93151\"],\"ok\":true}"
+      "detail": "needle='Reset Leafy Mantle abilities' matched=True seen=['Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Leafy Mantle maximized (Level 20/20, Quality 10/10).\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='maximized' matched=True seen=['Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Leafy Mantle minimized (Level 0/20, all abilities reset).\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='minimized' matched=True seen=['Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [item.relics.cooked_meatball] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_inventory",
+      "ok": true,
+      "detail": "relics:cooked_meatball count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [item.relics.raw_meatball] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_inventory",
+      "ok": true,
+      "detail": "relics:raw_meatball count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.relics.relic_experience_bottle] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_inventory",
+      "ok": true,
+      "detail": "relics:relic_experience_bottle count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 3 [item.relics.golden_tooth] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_inventory",
+      "ok": true,
+      "detail": "relics:golden_tooth count=3 (need>=3) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.relics.pet_bone] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_inventory",
+      "ok": true,
+      "detail": "relics:pet_bone count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.relics.midnight_mantle] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_inventory",
+      "ok": true,
+      "detail": "relics:midnight_mantle count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.relics.shield_of_retaliation] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_inventory",
+      "ok": true,
+      "detail": "relics:shield_of_retaliation count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.relics.sphere_of_self_sacrifice] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_inventory",
+      "ok": true,
+      "detail": "relics:sphere_of_self_sacrifice count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.relics.chef_hat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_inventory",
+      "ok": true,
+      "detail": "relics:chef_hat count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"relics"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave Chef's Hat (relics:chef_hat, quality 6/10).\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle=\"Chef's Hat\" matched=True seen=['Upgraded camouflage on Leafy Mantle to 1/10 (points left: 4).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0 | Abilities: camouflage 0/10, revival 0/10', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.8
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/f899d50518b4a61d\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4723 images in 4532 places (191 repeats share one)\nHorizon: block sprites: 1330 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.28s\nload pack tables: 2.37s\nload items: 2.53s\nHorizon: resources loaded in 2.6s; 39798 block states, 1878 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-relics-205660-39443.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 342.038591ms\nHorizon: network recipes key: mods=fe3c8e features=a6cc49 packs=9f24fe resources=5d4d2e defaults=b85ac8 recipes=18ae49\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 401.193023ms\nHorizon: network recipes key: mods=45c3fb features=1c6490 packs=a3f8b2 resources=433047 defaults=3fc3fc recipes=06caa2\nHorizon: the network recipes are built (632 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 9.42
 }

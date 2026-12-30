@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": "connectedglass:tinted_borderless_glass",
-    "B": "#c:dyes/magenta"
+    "B": "minecraft:magenta_dye"
   },
   "result": {
     "id": "connectedglass:tinted_borderless_glass_magenta",

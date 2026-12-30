@@ -1,0 +1,16 @@
+{
+  "port_id": "shrink",
+  "verdict": "APPROVED",
+  "parity_pct": 94,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "PolyLib shrink.json5 config file not loaded from disk (defaults match upstream: capacity=100000, cost=100, maxSize=10.0, minSize=-1.0)",
+    "PolyEnergyItem FE charging capability not exposed to external chargers yet; energy is stored in shrink:energy component and rechargeable via OP /shrink charge (creative mode ignores cost, matching upstream)",
+    "Horizon 0342a42 requires menu slots in 1..=256, so the blockless shrinking_device menu declares 1 locked placeholder slot (may_place=false, max_stack=0) and renders custom buttons (^, v, +1, -1, 0.0) + energy bar instead of PolyLib's ModularGui",
+    "Legacy 1.20.x NBT-to-component migration (shrink:entity -> minecraft:entity_data in verifyComponentsAfterLoad) omitted for clean 26.4.1 worlds"
+  ],
+  "notes": "PERMISSIVE_EXTRACT (LGPL-3.0; NOTICE bundled inside dist/shrink.hmod; 0 declared blocks, 2 items, 1 recipe, 8 assets, blocks.json atlas). Verified dist/shrink.hmod (40,998 B, 26 entries, SHA-256 49d49de4..., texture_audit 100% ok=True, STATIC_OK #491). Live wave_verify.py passed 26/26 steps in 5.45s (0 log_errors), verifying help, initial scale=1.0000, give shrinking_device + shrink_bottle with assert_inventory, OP charge 100000/100000 RF, clamps (10.00 / -1.00), modifier -0.50 -> scale=0.5000 shrunk=true, and toggle restore -> scale=1.0000 shrunk=false. Visual check n/a (0 declared blocks)."
+}

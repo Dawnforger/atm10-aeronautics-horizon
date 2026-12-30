@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate mod/assets and mod/data for MEGA Cells from its ATM10A jar.
+"""Generate mod/assets, mod/data, mod/LICENSE, mod/NOTICE, and mod/src/optional_data.rs
+for MEGA Cells from its ATM10A jar.
 
 Asset policy: PERMISSIVE_EXTRACT (LGPLv3.0)
 """
@@ -20,7 +21,7 @@ MOD_DIR = PORT_DIR / "mod"
 NS = "megacells"
 
 # Foreign mod namespaces that are NOT present in standalone Horizon 26.4.1.
-# We NEVER emit files under these namespaces or ship recipes referencing them.
+# We NEVER emit unconditional files under these namespaces or ship active recipes referencing them.
 FOREIGN_MOD_PREFIXES = (
     "ae2:",
     "mekanism:",
@@ -41,8 +42,7 @@ FOREIGN_MOD_PREFIXES = (
 )
 
 # Exact block hardness/explosion_resistance extracted from MEGABlocks.class bytecode.
-# Note: Horizon 26.4.1 `sounds` MUST be a real block ID (e.g. "minecraft:iron_block"),
-# NOT a sound-group name like "minecraft:iron_block".
+# Note: Horizon 26.4.1 `sounds` MUST be a real block ID (e.g. "minecraft:iron_block").
 BLOCKS: dict[str, dict] = {
     "sky_steel_block": {"hardness": 5.0, "resistance": 12.0, "requires_tool": True, "sounds": "minecraft:iron_block"},
     "sky_bronze_block": {"hardness": 5.0, "resistance": 12.0, "requires_tool": True, "sounds": "minecraft:iron_block"},
@@ -165,20 +165,140 @@ def normalize_recipe(recipe: dict) -> dict:
     return out
 
 
-def recipe_has_foreign_ref(recipe: dict) -> bool:
+def recipe_required_mods(recipe: dict) -> list[str]:
+    """Return sorted list of foreign mod IDs required by a recipe's conditions or references."""
+    mods: set[str] = set()
     conds = recipe.get("neoforge:conditions", [])
     if isinstance(conds, list):
         for c in conds:
             if isinstance(c, dict) and c.get("type") in ("neoforge:mod_loaded", "forge:mod_loaded"):
-                return True
+                mid = c.get("modid")
+                if isinstance(mid, str) and mid:
+                    mods.add(mid)
     cleaned = cc.strip_neoforge_conditions(recipe)
     blob = json.dumps(cleaned)
-    return any(prefix in blob for prefix in FOREIGN_MOD_PREFIXES)
+    for prefix in FOREIGN_MOD_PREFIXES:
+        if prefix in blob:
+            mods.add(prefix[:-1])
+    return sorted(mods)
+
+
+def convert_block_loot_table_26(table: dict) -> dict:
+    """Convert a simple 1.21.1 block loot table to Horizon 26.4.1 schema:
+    - integer `rolls` (never float `1.0`)
+    - drop float `bonus_rolls: 0.0`
+    - `condition: {"type": "..."}` instead of 1.21.1 `conditions: [{"condition": "..."}]`
+    """
+    out = {
+        "type": table.get("type", "minecraft:block"),
+        "pools": [],
+    }
+    if "random_sequence" in table:
+        out["random_sequence"] = table["random_sequence"]
+
+    for pool in table.get("pools", []):
+        if not isinstance(pool, dict):
+            continue
+        rolls = pool.get("rolls", 1)
+        if isinstance(rolls, float) and rolls.is_integer():
+            rolls = int(rolls)
+        npool: dict = {
+            "entries": pool.get("entries", []),
+            "rolls": rolls,
+        }
+        bonus = pool.get("bonus_rolls")
+        if isinstance(bonus, (int, float)) and bonus != 0:
+            npool["bonus_rolls"] = int(bonus) if isinstance(bonus, float) and bonus.is_integer() else bonus
+        conds = pool.get("conditions")
+        if isinstance(conds, list) and len(conds) == 1 and isinstance(conds[0], dict):
+            c = dict(conds[0])
+            ctype = c.pop("condition", None)
+            if isinstance(ctype, str):
+                ctype = cc.LOOT_CONDITION_RENAMES.get(ctype, ctype)
+                npool["condition"] = {"type": ctype, **c}
+        elif isinstance(conds, list) and len(conds) > 1:
+            converted = []
+            for item in conds:
+                if isinstance(item, dict):
+                    c = dict(item)
+                    ctype = c.pop("condition", None)
+                    if isinstance(ctype, str):
+                        ctype = cc.LOOT_CONDITION_RENAMES.get(ctype, ctype)
+                        converted.append({"type": ctype, **c})
+            if converted:
+                npool["conditions"] = converted
+        out["pools"].append(npool)
+    return out
 
 
 def clean_dir(path: Path) -> None:
     if path.exists():
         shutil.rmtree(path)
+
+
+def collect_referenced_textures(models_dir: Path) -> list[str]:
+    """Collect all unique `megacells:*` texture IDs referenced by any model JSON."""
+    refs: set[str] = set()
+    for p in sorted(models_dir.rglob("*.json")):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        textures = data.get("textures")
+        if not isinstance(textures, dict):
+            continue
+        for val in textures.values():
+            if isinstance(val, str) and val.startswith(f"{NS}:"):
+                refs.add(val)
+    return sorted(refs)
+
+
+def write_optional_data_rs(out_path: Path, gated_recipes: list[tuple[str, list[str], str]]) -> None:
+    """Emit `mod/src/optional_data.rs` containing Horizon-normalized cross-mod recipes
+    injected via `Hooks::data_pack_files` ONLY when all required dependency mods are loaded.
+    """
+    lines = [
+        "// @generated by tools/build_content.py — do not edit by hand.",
+        "//! Cross-mod crafting recipes normalized to Horizon 26.4.1 schema and gated",
+        "//! on `host.mods()` via `Hooks::data_pack_files` so standalone Horizon loads",
+        "//! with zero invalid data file errors.",
+        "",
+        "/// One conditionally injected recipe overlay.",
+        "pub struct OptionalRecipe {",
+        "    /// Horizon data-pack overlay key (`recipe/<ns>:<path>` without `.json`).",
+        "    pub key: &'static str,",
+        "    /// Foreign mod IDs that must ALL be present for this recipe to load.",
+        "    pub required_mods: &'static [&'static str],",
+        "    /// Normalized Horizon 26.4.1 recipe JSON bytes.",
+        "    pub json: &'static str,",
+        "}",
+        "",
+        "pub const OPTIONAL_RECIPES: &[OptionalRecipe] = &[",
+    ]
+    for key, req_mods, json_text in gated_recipes:
+        mods_lit = ", ".join(f'"{m}"' for m in req_mods)
+        # Choose raw string delimiter that cannot appear in json_text
+        raw_delim = "##"
+        while f'"{raw_delim}' in json_text:
+            raw_delim += "#"
+        lines.append("    OptionalRecipe {")
+        lines.append(f'        key: "{key}",')
+        lines.append(f"        required_mods: &[{mods_lit}],")
+        lines.append(f'        json: r{raw_delim}"{json_text}"{raw_delim},')
+        lines.append("    },")
+    lines.extend([
+        "];",
+        "",
+        "/// Collect optional recipe overlays whose required mods are all loaded.",
+        "pub fn collect_optional_recipes(is_loaded: impl Fn(&str) -> bool) -> Vec<(String, Vec<u8>)> {",
+        "    let mut out = Vec::new();",
+        "    for r in OPTIONAL_RECIPES {",
+        "        if r.required_mods.iter().all(|m| is_loaded(m)) {",
+        "            out.push((r.key.to_owned(), r.json.as_bytes().to_vec()));",
+        "        }",
+        "    }",
+        "    out",
+        "}",
+        "",
+    ])
+    out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main() -> None:
@@ -224,7 +344,6 @@ def main() -> None:
                         cleaned_tex = {
                             k: v for k, v in tex.items() if isinstance(v, str) and not v.startswith("ae2:")
                         }
-                        # Re-index layers cleanly if needed (layer0 stays layer0)
                         model["textures"] = cleaned_tex
                     if model.get("parent") == "item/generated":
                         model["parent"] = "minecraft:item/generated"
@@ -252,6 +371,19 @@ def main() -> None:
         cc.write_item_definition(MOD_DIR, NS, bid, BLOCK_MODELS[bid])
     for iid in non_block_items:
         cc.write_item_definition(MOD_DIR, NS, iid, f"{NS}:item/{iid}")
+
+    # 3b. Emit assets/minecraft/atlases/blocks.json registering every referenced megacells texture
+    #     (including `megacells:part/*`, `megacells:block/*`, and `megacells:item/*`).
+    referenced_textures = collect_referenced_textures(assets_out / NS / "models")
+    cc.write_json(
+        assets_out / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:single", "resource": tex}
+                for tex in referenced_textures
+            ]
+        },
+    )
 
     # 4. Write Horizon block declarations (data/megacells/horizon/block/<id>.json).
     for bid, props in BLOCKS.items():
@@ -292,12 +424,14 @@ def main() -> None:
         },
     )
 
-    # 7. Extract Horizon-safe data: loot_table, tags (megacells, c, minecraft), cleaned data_maps,
-    #    and Horizon-safe minecraft:crafting_shaped / crafting_shapeless recipes.
+    # 7. Extract Horizon-safe data: loot_table (26.4.1 schema), tags (megacells, c, minecraft),
+    #    cleaned data_maps, active pure minecraft crafting recipes, and gated optional_data.rs
+    #    recipes for cross-mod crafting recipes.
     loot_count = 0
     tag_count = 0
     recipe_kept = 0
-    recipe_skipped = 0
+    recipe_skipped_serializer = 0
+    gated_recipes: list[tuple[str, list[str], str]] = []
     with zipfile.ZipFile(JAR_PATH) as z:
         for name in sorted(z.namelist()):
             if not name.startswith("data/") or name.endswith("/"):
@@ -311,7 +445,7 @@ def main() -> None:
                 continue
             if ns == NS and folder == "loot_table":
                 obj = json.loads(z.read(name).decode("utf-8"))
-                obj = cc.convert_loot_table(obj)
+                obj = convert_block_loot_table_26(obj)
                 cc.write_json(MOD_DIR / name, obj)
                 loot_count += 1
             elif folder == "tags":
@@ -323,13 +457,19 @@ def main() -> None:
                 obj = json.loads(z.read(name).decode("utf-8"))
                 rtype = obj.get("type", "")
                 if rtype not in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless"):
-                    recipe_skipped += 1
+                    recipe_skipped_serializer += 1
                     continue
-                if recipe_has_foreign_ref(obj):
-                    recipe_skipped += 1
-                    continue
-                cc.write_json(MOD_DIR / name, normalize_recipe(obj))
-                recipe_kept += 1
+                req_mods = recipe_required_mods(obj)
+                norm = normalize_recipe(obj)
+                if not req_mods:
+                    cc.write_json(MOD_DIR / name, norm)
+                    recipe_kept += 1
+                else:
+                    rel_no_ext = name.removeprefix(f"data/{NS}/recipe/").removesuffix(".json")
+                    key = f"recipe/{NS}:{rel_no_ext}"
+                    gated_recipes.append(
+                        (key, req_mods, json.dumps(norm, indent=2, ensure_ascii=False))
+                    )
             elif ns == NS and folder == "data_maps":
                 obj = json.loads(z.read(name).decode("utf-8"))
                 # Strip conditional entries referencing absent mods
@@ -342,10 +482,18 @@ def main() -> None:
                 obj.pop("remove", None)
                 cc.write_json(MOD_DIR / name, obj)
 
-    # 8. Preserve upstream LGPLv3.0 license attribution.
-    licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    write_optional_data_rs(MOD_DIR / "src" / "optional_data.rs", gated_recipes)
 
-    # 9. Add a couple of clean lang entries for Horizon-native commands/messages.
+    # 8. Preserve upstream LGPLv3.0 license attribution in BOTH port dir and mod/ (for .hmod).
+    licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    upstream_lic = PORT_DIR / "UPSTREAM-LICENSE_megacells"
+    if upstream_lic.exists():
+        shutil.copyfile(upstream_lic, MOD_DIR / "LICENSE")
+    notice_src = PORT_DIR / "NOTICE"
+    if notice_src.exists():
+        shutil.copyfile(notice_src, MOD_DIR / "NOTICE")
+
+    # 9. Add clean lang entries for Horizon-native creative tab.
     en_us_path = assets_out / NS / "lang" / "en_us.json"
     en_us = json.loads(en_us_path.read_text(encoding="utf-8"))
     en_us["itemGroup.megacells.megacells"] = "MEGA Cells"
@@ -353,8 +501,10 @@ def main() -> None:
 
     print(
         f"[PERMISSIVE] blocks={len(block_ids)} items={len(non_block_items)} "
-        f"assets={extracted_assets} loot={loot_count} tags={tag_count} "
-        f"recipes_kept={recipe_kept} recipes_skipped={recipe_skipped} licenses={licenses}"
+        f"assets={extracted_assets} atlas_textures={len(referenced_textures)} "
+        f"loot={loot_count} tags={tag_count} "
+        f"recipes_kept={recipe_kept} recipes_gated={len(gated_recipes)} "
+        f"recipes_skipped_serializer={recipe_skipped_serializer} licenses={licenses}"
     )
 
 

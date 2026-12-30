@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:white_envelope"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.root"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.root.desc"
+    },
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

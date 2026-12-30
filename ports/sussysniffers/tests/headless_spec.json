@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "sussysniffers: 9 variants"
+      "contains": "sussysniffers: 9 variants | tame_tag=#sussysniffers:sniffer_tame (minecraft:pitcher_plant, minecraft:torchflower) | diggable_tag=#minecraft:sniffer_diggable_block"
     },
     {
       "action": "command",
@@ -18,15 +18,78 @@
     },
     {
       "action": "assert_message",
-      "contains": "variant=sussysniffers:sculk scale=1.10"
+      "contains": "variant=sussysniffers:sculk scale=1.10 texture=sussysniffers:textures/entity/sniffer/sculk.png"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 minecraft:suspicious_sand"
+      "cmd": "sussysniffers variant nether"
+    },
+    {
+      "action": "assert_message",
+      "contains": "variant=sussysniffers:nether scale=0.60 texture=sussysniffers:textures/entity/sniffer/nether.png"
     },
     {
       "action": "command",
-      "cmd": "summon minecraft:sniffer 0 65 0"
+      "cmd": "sussysniffers variant default"
+    },
+    {
+      "action": "assert_message",
+      "contains": "variant=sussysniffers:default scale=1.00 texture=minecraft:textures/entity/sniffer/sniffer.png"
+    },
+    {
+      "action": "command",
+      "cmd": "sussysniffers variant bogus"
+    },
+    {
+      "action": "assert_message",
+      "contains": "unknown variant 'bogus'"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 0 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:suspicious_sand"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "minecraft:suspicious_sand"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 99 0 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 minecraft:suspicious_gravel"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "minecraft:suspicious_gravel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 minecraft:bedrock"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 2],
+      "block": "minecraft:bedrock"
+    },
+    {
+      "action": "command",
+      "cmd": "summon minecraft:sniffer 0 101 2"
+    },
+    {
+      "action": "command",
+      "cmd": "data get entity @e[type=minecraft:sniffer,x=0,y=101,z=2,distance=..6,limit=1] Tags"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sussysniffers:variant:bedrock"
     },
     {
       "action": "command",
@@ -34,7 +97,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "tracked="
+      "contains": "tracked=1"
     }
   ],
   "forbidden_log_patterns": [

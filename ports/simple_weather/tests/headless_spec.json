@@ -10,23 +10,47 @@
     },
     {
       "action": "assert_message",
-      "contains": "[simple_weather] enabled=true count=4500/7875"
+      "contains": "[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16)"
     },
     {
       "action": "command",
-      "cmd": "simpleweather set rain_range 32"
+      "cmd": "simpleweather list"
     },
     {
       "action": "assert_message",
-      "contains": "[simple_weather] rain_range=32"
+      "contains": "use_cached_aabb=true, full_biome_lookup=true"
     },
     {
       "action": "command",
-      "cmd": "simpleweather get rain_range"
+      "cmd": "simpleweather set rain_range 37"
     },
     {
       "action": "assert_message",
-      "contains": "[simple_weather] rain_range=32"
+      "contains": "[simple_weather] rain_range=37"
+    },
+    {
+      "action": "command",
+      "cmd": "sw get rain_range"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rain_range=37"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather set rain_particle_alpha 0.55"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] rain_particle_alpha=0.55"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather set rain_random false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] rain_random=false"
     },
     {
       "action": "command",
@@ -38,6 +62,30 @@
     },
     {
       "action": "command",
+      "cmd": "simpleweather set rain_range 999"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] error:"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather set bogus_key 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "unknown config key `bogus_key`"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "usage: /simpleweather"
+    },
+    {
+      "action": "command",
       "cmd": "simpleweather reset"
     },
     {
@@ -46,11 +94,27 @@
     },
     {
       "action": "command",
-      "cmd": "sw get rain_range"
+      "cmd": "sw status"
     },
     {
       "action": "assert_message",
-      "contains": "[simple_weather] rain_range=22"
+      "contains": "range=22, rand=true, splash=100%, blend=4"
+    },
+    {
+      "action": "command",
+      "cmd": "weather rain"
+    },
+    {
+      "action": "command",
+      "cmd": "sw get rain_particle_alpha"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] rain_particle_alpha=0.8"
+    },
+    {
+      "action": "command",
+      "cmd": "weather clear"
     }
   ],
   "forbidden_log_patterns": [

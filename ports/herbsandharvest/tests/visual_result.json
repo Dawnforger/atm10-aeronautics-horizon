@@ -1,0 +1,50 @@
+{
+  "port_id": "herbsandharvest",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-77c0f614b766/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "herbsandharvest:cheese_wheel",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "herbsandharvest:cheese_cauldron",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "herbsandharvest:salt_basin",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "herbsandharvest:cup",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/herbsandharvest_cheese.png",
+  "ok": true,
+  "texture_warnings": [],
+  "error": null
+}

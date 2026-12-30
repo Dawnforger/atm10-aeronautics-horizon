@@ -1,0 +1,135 @@
+{
+  "port_id": "xycraft_machines",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6fbe5dbb2d6a/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "xycraft_machines:buffer",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:charger",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:coagulated_lava",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:coagulated_water",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:collector",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:engineering_table",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:extractor",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:fabricator",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:flare",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:fluid_selector",
+      "pos": [
+        6,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:fluid_void",
+      "pos": [
+        8,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "xycraft_machines:hardened_gravel",
+      "pos": [
+        10,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/xycraft_machines_blocks.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: using the missing texture for xycraft_core:block/cloudfx_intense: assets/xycraft_core/textures/block/cloudfx_intense.png",
+    "Horizon: using the missing texture for xycraft_world:block/kivi: assets/xycraft_world/textures/block/kivi.png",
+    "Horizon: using the missing texture for xycraft_core:block/cloudfx: assets/xycraft_core/textures/block/cloudfx.png",
+    "Horizon: using the missing texture for xycraft_world:block/connected/smooth_kivi_single: assets/xycraft_world/textures/block/connected/smooth_kivi_single.png"
+  ],
+  "error": null
+}

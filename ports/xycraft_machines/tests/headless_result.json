@@ -1,6 +1,6 @@
 {
   "mod_id": "xycraft_machines",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6fbe5dbb2d6a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -23,50 +23,150 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [item.xycraft_machines.durable_cell] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[xycraft_machines] light_fields=1 hover_pylons=0 stakes=0 collectors=0 extractors=0 hydro_pumps=0 planters=0 tanks=0 voids=0 collected=0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "4:assert_message",
+      "step": "4:command",
       "ok": true,
-      "detail": "needle='[xycraft_machines] light_fields=' matched=True seen=['[xycraft_machines] light_fields=1 hover_pylons=0 stakes=0 collectors=0 extractors=0 hydro_pumps=0 planters=0 tanks=0 voids=0 collected=0', '[xycraft_machines] light_fields=1 hover_pylons=0 stakes=0 collectors=0 extractors=0 hydro_pumps=0 planters=0 tanks=0 voids=0 collected=0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "5:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[xycraft_machines] 27 extractor recipes: minecraft:amethyst_shard(1200t), minecraft:andesite(30t), minecraft:basalt(30t), minecraft:blackstone(30t), minecraft:calcite(60t), minecraft:chorus_fruit(200t)...\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "6:assert_message",
+      "step": "6:command",
       "ok": true,
-      "detail": "needle='27 extractor recipes' matched=True seen=['[xycraft_machines] 27 extractor recipes: minecraft:amethyst_shard(1200t), minecraft:andesite(30t), minecraft:basalt(30t), minecraft:blackstone(30t), minecraft:calcite(60t), minecraft:chorus_fruit(200t)...', '[xycraft_machines] light_fields=1 hover_pylons=0 stakes=0 collectors=0 extractors=0 hydro_pumps=0 planters=0 tanks=0 voids=0 collected=0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[xycraft_machines] Tank formed (4x4x4), capacity=64000 mB\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "8:assert_message",
+      "step": "8:command",
       "ok": true,
-      "detail": "needle='capacity=64000 mB' matched=True seen=['[xycraft_machines] 27 extractor recipes: minecraft:amethyst_shard(1200t), minecraft:andesite(30t), minecraft:basalt(30t), minecraft:blackstone(30t), minecraft:calcite(60t), minecraft:chorus_fruit(200t)...', '[xycraft_machines] light_fields=1 hover_pylons=0 stakes=0 collectors=0 extractors=0 hydro_pumps=0 planters=0 tanks=0 voids=0 collected=0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
     },
     {
       "step": "9:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 12, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 14, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 16, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 18, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.xycraft_machines.machine_base] from loot table xycraft_machines:blocks/machine_base\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_inventory",
+      "ok": true,
+      "detail": "xycraft_machines:machine_base count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"xycraf"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.xycraft_machines.extractor] from loot table xycraft_machines:blocks/extractor\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_inventory",
+      "ok": true,
+      "detail": "xycraft_machines:extractor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"xycraf"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.xycraft_machines.fabricator] from loot table xycraft_machines:blocks/fabricator\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_inventory",
+      "ok": true,
+      "detail": "xycraft_machines:fabricator count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"xycraf"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_machines] light_fields=1 hover_pylons=1 stakes=1 collectors=1 extractors=1 hydro_pumps=0 planters=1 tanks=0 voids=0 collected=0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='light_fields=1 hover_pylons=1 stakes=1 collectors=1 extractors=1' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.xycraft_machines.durable_cell] to Player93151', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_machines] Extractor progress=0t cycles=0 buffer=0 mB last=none\"],\"ok\":true}"
+    },
+    {
+      "step": "22:assert_message",
+      "ok": true,
+      "detail": "needle='[xycraft_machines] Extractor' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.xycraft_machines.durable_cell] to Player93151', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+    },
+    {
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_machines] 27 extractor recipes: minecraft:amethyst_shard(1200t), minecraft:andesite(30t), minecraft:basalt(30t), minecraft:blackstone(30t), minecraft:calcite(60t), minecraft:chorus_fruit(200t)...\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='27 extractor recipes' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.xycraft_machines.durable_cell] to Player93151', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_machines] Tank formed (4x4x4), capacity=64000 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='capacity=64000 mB' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.xycraft_machines.durable_cell] to Player93151', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
       "detail": "{\"chat\":[\"[xycraft_machines] Cell consume 5: ok=true stored=495/500\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "28:assert_message",
       "ok": true,
-      "detail": "needle='stored=495/500' matched=True seen=['[xycraft_machines] 27 extractor recipes: minecraft:amethyst_shard(1200t), minecraft:andesite(30t), minecraft:basalt(30t), minecraft:blackstone(30t), minecraft:calcite(60t), minecraft:chorus_fruit(200t)...', '[xycraft_machines] light_fields=1 hover_pylons=0 stakes=0 collectors=0 extractors=0 hydro_pumps=0 planters=0 tanks=0 voids=0 collected=0', 'Changed the block at 0, 64, 0', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151', 'Gave 1 [item.xycraft_machines.aluminum_wrench] to Player93151']"
+      "detail": "needle='stored=495/500' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.xycraft_machines.durable_cell] to Player93151', 'Gave 1 [item.xycraft_machines.flare_rod] to Player93151']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_machines] Light Field active at (20, 100, 0) radius=24\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='Light Field active at (20, 100, 0)' matched=True seen=['Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.xycraft_machines.durable_cell] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: network recipes key: mods=ec191e features=c2e5ef packs=54e094 resources=4b32f2 defaults=6adcbb recipes=b557b6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 856.404858ms\nHorizon: live features ready in 1.027588512s\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 6.66
+  "log_tail": "Horizon: using the missing texture for xycraft_machines:block/illumination_field: assets/xycraft_machines/textures/block/illumination_field.png\nHorizon: using the missing texture for xycraft_machines:block/isolator: assets/xycraft_machines/textures/block/isolator.png\nHorizon: using the missing texture for xycraft_machines:block/valve_side: assets/xycraft_machines/textures/block/valve_side.png\nHorizon: using the missing texture for xycraft_machines:block/item_io_port: assets/xycraft_machines/textures/block/item_io_port.png\nHorizon: using the missing texture for xycraft_machines:block/light_field: assets/xycraft_machines/textures/block/light_field.png\nHorizon: using the missing texture for xycraft_machines:block/mekanical_condenser: assets/xycraft_machines/textures/block/mekanical_condenser.png\nHorizon: using the missing texture for xycraft_machines:block/io_port_chemical: assets/xycraft_machines/textures/block/io_port_chemical.png\nHorizon: using the missing texture for xycraft_machines:block/mekanical_evaporator: assets/xycraft_machines/textures/block/mekanical_evaporator.png\nHorizon: using the missing texture for xycraft_machines:block/nitrogen_extractor: assets/xycraft_machines/textures/block/nitrogen_extractor.png\nHorizon: using the missing texture for xycraft_machines:block/energy_pipe: assets/xycraft_machines/textures/block/energy_pipe.png\nHorizon: using the missing texture for xycraft_machines:block/energy_pipe_encased: assets/xycraft_machines/textures/block/energy_pipe_encased.png\nHorizon: using the missing texture for xycraft_machines:block/fluid_pipe_solid: assets/xycraft_machines/textures/block/fluid_pipe_solid.png\nHorizon: using the missing texture for xycraft_machines:block/fluid_pipe: assets/xycraft_machines/textures/block/fluid_pipe.png\nHorizon: using the missing texture for xycraft_machines:block/planter_side: assets/xycraft_machines/textures/block/planter_side.png\nHorizon: using the missing texture for xycraft_machines:block/planter_top: assets/xycraft_machines/textures/block/planter_top.png\nHorizon: using the missing texture for xycraft_machines:block/xynergy_core: assets/xycraft_machines/textures/block/xynergy_core.png\nHorizon: using the missing texture for xycraft_machines:block/simple: assets/xycraft_machines/textures/block/simple.png\nHorizon: using the missing texture for xycraft_machines:block/proto: assets/xycraft_machines/textures/block/proto.png\nHorizon: using the missing texture for xycraft_machines:block/resin_block: assets/xycraft_machines/textures/block/resin_block.png\nHorizon: using the missing texture for xycraft_machines:block/soaryn_box_io: assets/xycraft_machines/textures/block/soaryn_box_io.png\nHorizon: using the missing texture for xycraft_machines:block/stake/stake: assets/xycraft_machines/textures/block/stake/stake.png\nHorizon: using the missing texture for xycraft_machines:block/stake/rope: assets/xycraft_machines/textures/block/stake/rope.png\nHorizon: using the missing texture for xycraft_machines:block/balloon: assets/xycraft_machines/textures/block/balloon.png\nHorizon: using the missing texture for xycraft_machines:block/valve_port: assets/xycraft_machines/textures/block/valve_port.png\nHorizon: using the missing texture for xycraft_machines:block/water_block_side: assets/xycraft_machines/textures/block/water_block_side.png\nHorizon: block sprites: 1394 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.59s\nload items: 0.74s\nHorizon: resources loaded in 0.8s; 38163 block states, 1812 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-xycraft_machines-391097-79207.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 335.567735ms\nHorizon: network recipes key: mods=693a6d features=f18eb3 packs=88a230 resources=55378f defaults=92f8eb recipes=cc1a78\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 396.995012ms\nHorizon: network recipes key: mods=e08e21 features=a45097 packs=503e62 resources=e38850 defaults=93dfbb recipes=31b43e\nHorizon: the network recipes are built (269 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 5.38
 }

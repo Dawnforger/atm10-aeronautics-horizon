@@ -42,6 +42,8 @@ pub const ANIMATION_DECAY_PER_TICK: f32 = 0.8;
 pub const GROUND_CHECK_INTERVAL_TICKS: u64 = 20;
 /// Duration in ticks for a powered `minecraft:target` block beneath a dummy.
 pub const TARGET_BLOCK_RESET_TICKS: u64 = 20;
+/// Vanilla powder-snow freeze damage multiplier for `FREEZE_HURTS_EXTRA_TYPES` (Nether mob dummies).
+pub const FREEZE_EXTRA_MULTIPLIER: f32 = 5.0;
 /// Ticks since last hit after which combat ends automatically (vanilla CombatTracker idle window).
 pub const COMBAT_IDLE_TICKS: u64 = 100;
 
@@ -244,6 +246,67 @@ pub fn is_poison_or_regen_effect(effect_id: &str) -> bool {
 /// Offset a block coordinate by a unit face vector (e.g. `[0, 1, 0]` for top).
 pub fn offset_pos_vec(pos: [i32; 3], face: [i32; 3]) -> [i32; 3] {
     [pos[0] + face[0], pos[1] + face[1], pos[2] + face[2]]
+}
+
+/// Yaw rotation matching vanilla `Direction.toYRot()` for dispenser-spawned dummies.
+/// South (+Z)=0, West (-X)=90, North (-Z)=180, East (+X)=-90, vertical=0.
+pub fn dispense_yaw(dx: i32, dz: i32) -> f32 {
+    match (dx, dz) {
+        (0, 1) => 0.0,
+        (-1, 0) => 90.0,
+        (0, -1) => 180.0,
+        (1, 0) => -90.0,
+        _ => 0.0,
+    }
+}
+
+/// True if the block id is air or replaceable vegetation/fluid for dummy placement.
+pub fn is_replaceable_block_id(id: &str) -> bool {
+    matches!(
+        id,
+        "minecraft:air"
+            | "minecraft:cave_air"
+            | "minecraft:void_air"
+            | "minecraft:short_grass"
+            | "minecraft:tall_grass"
+            | "minecraft:fern"
+            | "minecraft:large_fern"
+            | "minecraft:dead_bush"
+            | "minecraft:seagrass"
+            | "minecraft:tall_seagrass"
+            | "minecraft:vine"
+            | "minecraft:glow_lichen"
+            | "minecraft:snow"
+            | "minecraft:water"
+            | "minecraft:lava"
+    )
+}
+
+/// Compute effective freeze damage on a dummy (`LivingEntityMixin.dummy$hurtDummyFromFreeze` +
+/// vanilla `FREEZE_HURTS_EXTRA_TYPES` 5x damage multiplier for Nether mob dummies).
+pub fn freeze_damage_amount(base_damage: f32, mob_type: DummyMobType, damage_type: &str) -> f32 {
+    if mob_type.freeze_hurts_extra()
+        && strip_minecraft_ns(damage_type) == "freeze"
+        && base_damage.is_finite()
+        && base_damage > 0.0
+    {
+        base_damage * FREEZE_EXTRA_MULTIPLIER
+    } else {
+        base_damage
+    }
+}
+
+/// True if tool/weapon durability loss should be cancelled for hitting a target dummy.
+pub fn should_cancel_durability(
+    cfg: &DummyConfig,
+    last_dummy_attack: Option<(u64, &str)>,
+    current_tick: u64,
+    stack_item_id: &str,
+) -> bool {
+    if !cfg.disable_equipment_damage {
+        return false;
+    }
+    matches!(last_dummy_attack, Some((tick, id)) if tick == current_tick && id == stack_item_id)
 }
 
 /// Exact hit-height band slot selection matching `TargetDummyEntity.getClickedSlot`.
@@ -602,14 +665,53 @@ pub fn apply_config_setting(cfg: &mut DummyConfig, key: &str, value: &str) -> Re
             cfg.xp_per_damage_on_hit = xp;
             Ok(format!("xp_per_damage_on_hit = {xp}"))
         }
+        "mobs_whitelist" => {
+            let list = parse_entity_list(value)?;
+            cfg.mobs_whitelist = list;
+            Ok(format!("mobs_whitelist = {}", format_entity_list(&cfg.mobs_whitelist)))
+        }
+        "mobs_blacklist" => {
+            let list = parse_entity_list(value)?;
+            cfg.mobs_blacklist = list;
+            Ok(format!("mobs_blacklist = {}", format_entity_list(&cfg.mobs_blacklist)))
+        }
         _ => Err(format!("Unknown config key '{key}'")),
+    }
+}
+
+fn parse_entity_list(value: &str) -> Result<Vec<String>, String> {
+    let trimmed = value.trim();
+    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("none") || trimmed.eq_ignore_ascii_case("clear") {
+        return Ok(Vec::new());
+    }
+    let mut out = Vec::new();
+    for part in trimmed.split(',') {
+        let id = part.trim();
+        if id.is_empty() {
+            continue;
+        }
+        if !is_valid_id(id) {
+            return Err(format!("Invalid entity id '{id}'"));
+        }
+        if !out.iter().any(|existing: &String| existing == id) {
+            out.push(id.to_string());
+        }
+    }
+    Ok(out)
+}
+
+fn format_entity_list(list: &[String]) -> String {
+    if list.is_empty() {
+        "none".to_string()
+    } else {
+        list.join(",")
     }
 }
 
 /// Format a human-readable summary of all config fields.
 pub fn format_config_summary(cfg: &DummyConfig) -> String {
     format!(
-        "dps_mode={} damage_mode={} healing_mode={} crit_mode={} crit_bold={} show_hearts={} scarecrow={} scare_radius={} decoy={} boss_health={} boss_color={} disable_equipment_damage={} xp_per_damage={}",
+        "dps_mode={} damage_mode={} healing_mode={} crit_mode={} crit_bold={} show_hearts={} scarecrow={} scare_radius={} whitelist={} blacklist={} decoy={} boss_health={} boss_color={} disable_equipment_damage={} xp_per_damage={}",
         cfg.dps_mode.as_str(),
         cfg.damage_mode.as_str(),
         cfg.healing_mode.as_str(),
@@ -618,6 +720,8 @@ pub fn format_config_summary(cfg: &DummyConfig) -> String {
         cfg.show_hearts,
         cfg.scarecrow,
         cfg.scare_radius,
+        format_entity_list(&cfg.mobs_whitelist),
+        format_entity_list(&cfg.mobs_blacklist),
         cfg.dummy_decoy,
         cfg.boss_health,
         cfg.boss_health_color.as_str(),
@@ -825,6 +929,8 @@ pub struct HitOutcome {
     pub xp_to_drop: u32,
     /// Target block redstone power (1..=15) if standing on one.
     pub target_power: i32,
+    /// True when the target block pulse should be written (false while already scheduled, matching upstream).
+    pub update_target_block: bool,
     /// New entity health to apply (`max_health` in infinite-health mode).
     pub new_health: f32,
     /// True if the hit depleted a boss-mode dummy and started recharging.
@@ -840,6 +946,7 @@ pub struct DummyState {
     pub sheared: bool,
     pub boss: bool,
     pub unbreakable: bool,
+    pub has_shield: bool,
     pub mob_type: DummyMobType,
     pub max_health: f32,
     pub current_health: f32,
@@ -879,6 +986,7 @@ impl DummyState {
             sheared: false,
             boss: false,
             unbreakable: false,
+            has_shield: false,
             mob_type: DummyMobType::Undefined,
             max_health: hp,
             current_health: hp,
@@ -1006,7 +1114,8 @@ impl DummyState {
 
         let health_for_target = self.current_health.max(1.0);
         let target_power = target_block_power(damage, health_for_target);
-        if self.target_block_reset_tick.is_none() {
+        let update_target_block = self.target_block_reset_tick.is_none();
+        if update_target_block {
             self.target_block_reset_tick = Some(current_tick + TARGET_BLOCK_RESET_TICKS);
         }
 
@@ -1039,6 +1148,7 @@ impl DummyState {
             is_crit,
             xp_to_drop,
             target_power,
+            update_target_block,
             new_health,
             started_recharge,
         })

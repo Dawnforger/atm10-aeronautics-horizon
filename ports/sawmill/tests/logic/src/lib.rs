@@ -202,9 +202,29 @@ mod tests {
     fn carpenter_trades_and_village_weights() {
         assert_eq!(CARPENTER_TRADES.len(), 14);
         assert_eq!(base_carpenter_trades().len(), 12);
+        assert_eq!(CARPENTER_TRADE_SETS.len(), 5);
+        for t in base_carpenter_trades() {
+            assert!(
+                !t.price_item.contains("emerald_block") && !t.offer_item.contains("emerald_block"),
+                "trade should use minecraft:emerald, not emerald_block: {:?}",
+                t
+            );
+        }
+        let fine_wood = CARPENTER_TRADES
+            .iter()
+            .find(|t| t.offer_item == "supplementaries:fine_wood")
+            .unwrap();
+        assert_eq!(fine_wood.level, 4);
+
         assert_eq!(biome_woods("minecraft:plains"), &["oak", "birch"]);
+        assert_eq!(biome_woods("minecraft:jungle"), &["jungle", "bamboo"]);
         assert_eq!(biome_woods("minecraft:desert"), &["jungle"]);
+        assert_eq!(biome_woods("minecraft:swamp"), &["mangrove"]);
+        assert_eq!(biome_woods("minecraft:savanna"), &["oak"]);
         assert_eq!(biome_woods("minecraft:taiga"), &["spruce"]);
+        assert_eq!(biome_woods("minecraft:snowy_plains"), &["spruce"]);
+        assert_eq!(biome_woods("minecraft:dark_forest"), &["dark_oak"]);
+        assert_eq!(biome_woods("minecraft:beach"), &["jungle"]);
         assert_eq!(biome_woods("minecraft:unknown_biome"), &["oak"]);
 
         assert_eq!(VILLAGE_HOUSES.len(), 13);
@@ -212,6 +232,36 @@ mod tests {
         assert_eq!(scaled_house_weight(&plains, 0.0), 0);
         assert_eq!(scaled_house_weight(&plains, 1.0), 2);
         assert_eq!(scaled_house_weight(&plains, 2.5), 5);
+    }
+
+    #[test]
+    fn max_stack_and_config_normalization() {
+        let cfg = SawmillConfig::default();
+        let cat = build_catalog(&cfg);
+        let boat = find_recipe(&cat, "minecraft:oak_log", "minecraft:oak_boat").unwrap();
+        assert_eq!(boat.max_stack, 1);
+        let sign = find_recipe(&cat, "minecraft:oak_log", "minecraft:oak_sign").unwrap();
+        assert_eq!(sign.max_stack, 16);
+        let planks = find_recipe(&cat, "minecraft:oak_log", "minecraft:oak_planks").unwrap();
+        assert_eq!(planks.max_stack, 64);
+
+        let mut extreme = SawmillConfig::default();
+        extreme.max_discount = 5.0;
+        extreme.search_bar_threshold = 999;
+        extreme.carpenter_house_spawn_rate = 100.0;
+        let norm = extreme.normalized();
+        assert!((norm.max_discount - 1.0).abs() < 1e-9);
+        assert_eq!(norm.search_bar_threshold, 200);
+        assert!((norm.carpenter_house_spawn_rate - 16.0).abs() < 1e-9);
+
+        assert_eq!(
+            get_input_output_cost(0.0, 64, 0.35),
+            InputOutputCost { input_count: 1, output_count: 1 }
+        );
+        assert_eq!(
+            get_input_output_cost(-1.0, 64, 0.35),
+            InputOutputCost { input_count: 1, output_count: 1 }
+        );
     }
 
     #[test]
@@ -227,14 +277,16 @@ mod tests {
         assert_eq!(menu.page, 1);
 
         menu.recipes_shown
-            .push(("minecraft:oak_planks".to_string(), 1, 4));
+            .push(("minecraft:oak_planks".to_string(), 1, 4, 64));
         assert!(menu.recipe_at_slot(0).is_none());
-        assert_eq!(
-            menu.recipe_at_slot(SawmillMenuState::RESULTS_START)
-                .unwrap()
-                .0,
-            "minecraft:oak_planks"
-        );
+        let entry = menu.recipe_at_slot(SawmillMenuState::RESULTS_START).unwrap();
+        assert_eq!(entry.0, "minecraft:oak_planks");
+        assert_eq!(entry.3, 64);
         assert!(menu.recipe_at_slot(SawmillMenuState::SLOTS).is_none());
+
+        menu.planks_only_one = false;
+        let eff = menu.effective_config(&cfg);
+        assert!(!eff.planks_only_one);
+        assert!(cfg.planks_only_one);
     }
 }

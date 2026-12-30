@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": "connectedglass:borderless_glass_pane",
-    "B": "#c:dyes/cyan"
+    "B": "minecraft:cyan_dye"
   },
   "result": {
     "id": "connectedglass:borderless_glass_cyan_pane",

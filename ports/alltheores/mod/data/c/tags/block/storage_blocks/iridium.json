@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:iridium_block",
-      "required": false
-    }
+    "alltheores:iridium_block"
   ]
 }

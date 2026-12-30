@@ -391,4 +391,206 @@ mod tests {
         assert_eq!(s, "01234567-89ab-cdef-fedc-ba9876543210");
         assert_eq!(rules::parse_uuid(&s), Some(u));
     }
+
+    #[test]
+    fn reserved_rank_fields_rejected_on_set_permission() {
+        let mut store = RankStore::default();
+        let err_cond = store
+            .set_rank_permission("member", "condition", PermValue::Str("op".into()))
+            .unwrap_err();
+        assert!(err_cond.contains("/ftbranks condition"));
+        assert!(
+            store
+                .set_rank_permission("member", "name", PermValue::Str("Bad".into()))
+                .is_err()
+        );
+        assert!(
+            store
+                .set_rank_permission("member", "power", PermValue::Int(999))
+                .is_err()
+        );
+        assert!(
+            store
+                .set_rank_permission("member", ".*", PermValue::Bool(true))
+                .is_err()
+        );
+        assert!(
+            store
+                .set_rank_permission("member", "", PermValue::Bool(true))
+                .is_err()
+        );
+        // Existing rank metadata remains uncorrupted.
+        let m = store.get_rank("member").unwrap();
+        assert_eq!(m.name, "Member");
+        assert_eq!(m.power, 1);
+        assert_eq!(m.condition, Condition::AlwaysActive);
+    }
+
+    #[test]
+    fn wildcard_star_suffix_stripped_on_load_and_marks_dirty() {
+        let ranks_json = r#"{
+            "member": {
+                "name": "Member",
+                "power": 1,
+                "condition": "always_active",
+                "command.help.*": true,
+                "ftb.home.*.*": 5,
+                ".*": true
+            }
+        }"#;
+        let mut store = RankStore::new_empty();
+        assert_eq!(store.load_ranks_json(ranks_json).unwrap(), 1);
+        assert!(store.is_ranks_dirty());
+        let member = store.get_rank("member").unwrap();
+        assert_eq!(member.get_permission("command.help"), &PermValue::Bool(true));
+        assert_eq!(member.get_permission("ftb.home"), &PermValue::Int(5));
+        assert_eq!(member.get_permission("command.help.*"), &PermValue::Missing);
+        assert_eq!(member.get_permission(""), &PermValue::Missing);
+
+        let players_json = r#"{
+            "01234567-89ab-cdef-0123-456789abcdef": {
+                "name": "Alex",
+                "ranks": {"VIP": 42},
+                "permissions": {"command.tp.*": true}
+            }
+        }"#;
+        assert_eq!(store.load_players_json(players_json).unwrap(), 1);
+        assert!(store.is_players_dirty());
+        let uuid = rules::parse_uuid("01234567-89ab-cdef-0123-456789abcdef").unwrap();
+        let pdata = store.get_player(uuid).unwrap();
+        assert_eq!(pdata.added_ranks.get("vip"), Some(&42));
+        assert_eq!(pdata.get_permission("command.tp"), &PermValue::Bool(true));
+        assert_eq!(pdata.get_permission("command.tp.*"), &PermValue::Missing);
+    }
+
+    #[test]
+    fn formatted_name_backslash_escapes_and_hex_preserves_style() {
+        let spans =
+            rules::parse_formatted_name(r"&l&#ff8800VIP \& \{name\} \\ {name}&r", "Alex").unwrap();
+        assert_eq!(rules::spans_plain_text(&spans), "VIP & {name} \\ Alex");
+        assert_eq!(spans[0].style.color.as_deref(), Some("#ff8800"));
+        assert_eq!(spans[0].style.bold, Some(true));
+
+        // Legacy color code resets bold/italic.
+        let legacy = rules::parse_formatted_name("&l&bVIP {name}", "Alex").unwrap();
+        assert_eq!(legacy[0].style.color.as_deref(), Some("aqua"));
+        assert_eq!(legacy[0].style.bold, None);
+    }
+
+    #[test]
+    fn command_star_replaced_with_all_and_is_rank_active_normalizes() {
+        let mut store = RankStore::default();
+        store.create_rank("MVP+", 100).unwrap();
+        store
+            .set_rank_condition("mvp_plus", Condition::AlwaysActive)
+            .unwrap();
+        store
+            .set_rank_permission("MVP+", "command.xp.all", PermValue::Bool(false))
+            .unwrap();
+        let p = snap(99, "Alex");
+        assert!(store.is_rank_active("MVP+", &p));
+        assert_eq!(store.check_command_line(&p, "/xp *"), Some(false));
+        assert!(!store.is_root_command_allowed(&p, "xp.*"));
+
+        let txt = rules::generate_readme(&["xp.*".into(), "xp.all".into()]);
+        assert!(txt.contains("command.xp.all"));
+        assert!(!txt.contains("command.xp.*"));
+    }
+
+    #[test]
+    fn playtime_and_stat_defaults_and_all_operators() {
+        let pt = rules::parse_condition(r#"{"type":"playtime","time":100}"#).unwrap();
+        assert_eq!(
+            pt,
+            Condition::Playtime {
+                time: 100,
+                unit: TimeUnit::Ticks
+            }
+        );
+        assert_eq!(TimeUnit::Seconds.ticks_multiplier(), 20);
+        assert_eq!(TimeUnit::Minutes.ticks_multiplier(), 1_200);
+        assert_eq!(TimeUnit::Hours.ticks_multiplier(), 72_000);
+        assert_eq!(TimeUnit::Days.ticks_multiplier(), 1_728_000);
+        assert_eq!(TimeUnit::Weeks.ticks_multiplier(), 12_096_000);
+
+        let st = rules::parse_condition(r#"{"type":"stat","stat":"minecraft:deaths","value":3}"#)
+            .unwrap();
+        assert_eq!(
+            st,
+            Condition::Stat {
+                stat: "minecraft:deaths".into(),
+                value: 3,
+                check: ValueCheck::Eq
+            }
+        );
+        assert!(ValueCheck::Eq.matches(5, 5));
+        assert!(ValueCheck::Ne.matches(5, 4));
+        assert!(ValueCheck::Gt.matches(6, 5));
+        assert!(ValueCheck::Ge.matches(5, 5));
+        assert!(ValueCheck::Lt.matches(4, 5));
+        assert!(ValueCheck::Le.matches(5, 5));
+        assert_eq!(ValueCheck::parse("greater_or_equal"), Some(ValueCheck::Ge));
+        assert_eq!(ValueCheck::parse("lesser_or_equal"), Some(ValueCheck::Le));
+        assert_eq!(ValueCheck::parse("not_equals"), Some(ValueCheck::Ne));
+    }
+
+    #[test]
+    fn create_duplicate_and_delete_cleans_player_ranks() {
+        let mut store = RankStore::default();
+        assert!(store.create_rank("member", 5).is_err());
+        assert!(store.create_rank("vip", 10).is_err());
+        store.create_rank("Mod", 500).unwrap();
+        let uuid = 0x5555u128;
+        store.add_player_to_rank(uuid, "Sam", "Mod", 100).unwrap();
+        store.clear_players_dirty();
+        assert_eq!(store.list_players_with("mod").unwrap().len(), 1);
+        store.delete_rank("Mod").unwrap();
+        assert!(store.is_players_dirty());
+        assert!(store.list_ranks_of(uuid).is_empty());
+        assert!(store.delete_rank("nonexistent").is_err());
+    }
+
+    #[test]
+    fn load_invalid_json_returns_err_without_clobbering_store() {
+        let mut store = RankStore::default();
+        let before = store.ranks_to_json();
+        assert!(store.load_ranks_json("{not valid json").is_err());
+        assert_eq!(store.ranks_to_json(), before);
+        assert!(store.load_players_json("[]").is_err());
+    }
+
+    #[test]
+    fn chat_style_supports_hex_color_and_all_decorations() {
+        let mut store = RankStore::default();
+        let p = snap(1, "Alex");
+        store
+            .set_rank_permission("member", NODE_CHAT_COLOR, PermValue::Str("#AA55FF".into()))
+            .unwrap();
+        store
+            .set_rank_permission(
+                "member",
+                rules::NODE_CHAT_ITALIC,
+                PermValue::Bool(true),
+            )
+            .unwrap();
+        store
+            .set_rank_permission(
+                "member",
+                rules::NODE_CHAT_UNDERLINED,
+                PermValue::Bool(true),
+            )
+            .unwrap();
+        store
+            .set_rank_permission(
+                "member",
+                rules::NODE_CHAT_STRIKETHROUGH,
+                PermValue::Bool(false),
+            )
+            .unwrap();
+        let style = store.chat_style_for(&p);
+        assert_eq!(style.color.as_deref(), Some("#aa55ff"));
+        assert_eq!(style.italic, Some(true));
+        assert_eq!(style.underlined, Some(true));
+        assert_eq!(style.strikethrough, Some(false));
+    }
 }

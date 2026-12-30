@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GLG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "xycraft_world:glass_viewer_glowing",
+    "count": 8
+  }
+}

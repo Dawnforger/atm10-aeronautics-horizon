@@ -8,7 +8,6 @@
           "name": "eternal_starlight:jinglestem_log",
           "modifier": [
             {
-              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 4,

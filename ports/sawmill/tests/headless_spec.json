@@ -37,6 +37,10 @@
       "contains": "Carpenter trades (12 active"
     },
     {
+      "action": "assert_message",
+      "contains": "1x minecraft:emerald -> 24x minecraft:torch"
+    },
+    {
       "action": "command",
       "cmd": "give @p minecraft:oak_log 4"
     },
@@ -54,6 +58,14 @@
     },
     {
       "action": "command",
+      "cmd": "sawmill cut minecraft:oak_log minecraft:stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No sawmill recipe"
+    },
+    {
+      "action": "command",
       "cmd": "setblock 0 100 0 sawmill:sawmill"
     },
     {
@@ -63,11 +75,45 @@
     {
       "action": "assert_message",
       "contains": "sawmill_block_placed_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.3
+    },
+    {
+      "action": "command",
+      "cmd": "execute if items entity @p container.* sawmill:sawmill run say sawmill_loot_drop_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sawmill_loot_drop_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 sawmill:sawmill[facing=east,bottom=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if block 0 100 0 sawmill:sawmill[facing=east,bottom=false] run say sawmill_state_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sawmill_state_ok"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*sawmill",
     "panicked at.*sawmill",
-    "native blocks and items of sawmill:"
+    "native blocks and items of sawmill:",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for sawmill:",
+    "UnknownTradeSet",
+    "UnknownPoi",
+    "UnknownSound"
   ]
 }

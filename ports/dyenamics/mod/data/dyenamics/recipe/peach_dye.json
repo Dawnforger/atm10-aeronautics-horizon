@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "group": "peach_dye",
   "ingredients": [
     "minecraft:orange_dye",

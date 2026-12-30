@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "exdeorum:block/crushed_end_stone",
+    "all": "allthecompressed:block/compat/crushed_end_stone",
     "overlay": "allthecompressed:block/layer_4",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/crushed_end_stone"
   }
 }

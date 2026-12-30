@@ -740,7 +740,7 @@ pub const GEAR_CASTS: &[CastDef] = &[
         part_type: "silentgear:main",
         consume_cast: false,
         is_mod_cast: true,
-        has_uru_override: false,
+        has_uru_override: true,
     },
     CastDef {
         cast_id: "sgearmetalworks:bracelet_cast",
@@ -751,7 +751,7 @@ pub const GEAR_CASTS: &[CastDef] = &[
         part_type: "silentgear:main",
         consume_cast: false,
         is_mod_cast: true,
-        has_uru_override: false,
+        has_uru_override: true,
     },
     CastDef {
         cast_id: "sgearmetalworks:necklace_cast",
@@ -762,7 +762,7 @@ pub const GEAR_CASTS: &[CastDef] = &[
         part_type: "silentgear:main",
         consume_cast: false,
         is_mod_cast: true,
-        has_uru_override: false,
+        has_uru_override: true,
     },
     CastDef {
         cast_id: "sgearmetalworks:helmet_cast",
@@ -1359,12 +1359,36 @@ pub fn is_fire_damage(damage_type: &str) -> bool {
             | "minecraft:lava"
             | "minecraft:hot_floor"
             | "minecraft:campfire"
+            | "minecraft:fireball"
+            | "minecraft:unattributed_fireball"
             | "in_fire"
             | "on_fire"
             | "lava"
             | "hot_floor"
             | "campfire"
+            | "fireball"
+            | "unattributed_fireball"
     )
+}
+
+/// Match an active fluid alloying recipe against available `(fluid_or_tag, amount_mb)` entries.
+pub fn match_alloy_inputs(
+    available: &[(&str, i32)],
+    allthemodium_loaded: bool,
+) -> Option<&'static AlloyRecipeDef> {
+    active_alloy_recipes(allthemodium_loaded).into_iter().find(|recipe| {
+        recipe.inputs.iter().all(|req| {
+            let short = req.id.split_once(':').map_or(req.id, |(_, p)| p);
+            let total: i32 = available
+                .iter()
+                .filter(|(id, _)| {
+                    *id == req.id || id.split_once(':').map_or(*id, |(_, p)| p) == short
+                })
+                .map(|(_, amt)| *amt)
+                .sum();
+            total >= req.amount_mb
+        })
+    })
 }
 
 /// Compute damage remaining when a piece of fireproof / sting-resist gear is worn.

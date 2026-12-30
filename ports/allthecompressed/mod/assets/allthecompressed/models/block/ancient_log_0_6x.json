@@ -80,9 +80,9 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "end": "allthemodium:block/ancient_log_0_top",
+    "end": "allthecompressed:block/compat/ancient_log_0_top",
     "overlay": "allthecompressed:block/layer_6",
-    "particle": "minecraft:block/netherite_block",
-    "side": "allthemodium:block/ancient_log_0"
+    "particle": "allthecompressed:block/compat/ancient_log_0_top",
+    "side": "allthecompressed:block/compat/ancient_log_0"
   }
 }

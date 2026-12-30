@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:bow",
+    "minecraft:rabbit_foot",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_scritchance",
+    "count": 1
+  }
+}

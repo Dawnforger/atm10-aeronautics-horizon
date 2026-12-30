@@ -330,4 +330,81 @@ mod tests {
         assert!(end_actions.dps_messages[0].1.contains("HPS:"));
         assert_eq!(d.total_damage, 0.0);
     }
+
+    #[test]
+    fn freeze_multiplier_dispense_yaw_and_durability_rules() {
+        assert_eq!(freeze_damage_amount(1.0, DummyMobType::NetherMob, "minecraft:freeze"), 5.0);
+        assert_eq!(freeze_damage_amount(1.0, DummyMobType::Undead, "minecraft:freeze"), 1.0);
+        assert_eq!(freeze_damage_amount(3.0, DummyMobType::NetherMob, "minecraft:on_fire"), 3.0);
+        assert_eq!(freeze_damage_amount(0.0, DummyMobType::NetherMob, "minecraft:freeze"), 0.0);
+
+        assert_eq!(dispense_yaw(0, 1), 0.0);
+        assert_eq!(dispense_yaw(-1, 0), 90.0);
+        assert_eq!(dispense_yaw(0, -1), 180.0);
+        assert_eq!(dispense_yaw(1, 0), -90.0);
+        assert_eq!(dispense_yaw(0, 0), 0.0);
+
+        let mut cfg = DummyConfig::default();
+        assert!(should_cancel_durability(
+            &cfg,
+            Some((10, "minecraft:diamond_sword")),
+            10,
+            "minecraft:diamond_sword"
+        ));
+        assert!(!should_cancel_durability(
+            &cfg,
+            Some((10, "minecraft:diamond_sword")),
+            11,
+            "minecraft:diamond_sword"
+        ));
+        assert!(!should_cancel_durability(
+            &cfg,
+            Some((10, "minecraft:diamond_sword")),
+            10,
+            "minecraft:iron_axe"
+        ));
+        cfg.disable_equipment_damage = false;
+        assert!(!should_cancel_durability(
+            &cfg,
+            Some((10, "minecraft:diamond_sword")),
+            10,
+            "minecraft:diamond_sword"
+        ));
+    }
+
+    #[test]
+    fn target_block_debounce_and_replaceable_blocks() {
+        let cfg = DummyConfig::default();
+        let mut d = DummyState::new(9, "minecraft:overworld", [0.0, 64.0, 0.0], 100.0);
+        let h1 = d.record_hit(10, 20.0, "minecraft:player_attack", None, &cfg).unwrap();
+        assert!(h1.update_target_block);
+        let h2 = d.record_hit(12, 50.0, "minecraft:player_attack", None, &cfg).unwrap();
+        assert!(!h2.update_target_block);
+        let reset = d.tick(10 + TARGET_BLOCK_RESET_TICKS, &cfg);
+        assert!(reset.reset_target_block);
+        let h3 = d.record_hit(10 + TARGET_BLOCK_RESET_TICKS + 1, 10.0, "minecraft:player_attack", None, &cfg).unwrap();
+        assert!(h3.update_target_block);
+
+        assert!(is_replaceable_block_id("minecraft:air"));
+        assert!(is_replaceable_block_id("minecraft:dead_bush"));
+        assert!(is_replaceable_block_id("minecraft:seagrass"));
+        assert!(is_replaceable_block_id("minecraft:vine"));
+        assert!(!is_replaceable_block_id("minecraft:stone"));
+    }
+
+    #[test]
+    fn scarecrow_list_config_updates() {
+        let mut cfg = DummyConfig::default();
+        assert!(apply_config_setting(&mut cfg, "mobs_whitelist", "minecraft:creeper,minecraft:skeleton").is_ok());
+        assert_eq!(cfg.mobs_whitelist, vec!["minecraft:creeper", "minecraft:skeleton"]);
+        assert!(can_be_scared_by_scarecrow("minecraft:creeper", false, &cfg));
+        assert!(apply_config_setting(&mut cfg, "mobs_blacklist", "minecraft:cow").is_ok());
+        assert!(!can_be_scared_by_scarecrow("minecraft:cow", true, &cfg));
+        assert!(apply_config_setting(&mut cfg, "mobs_whitelist", "none").is_ok());
+        assert!(cfg.mobs_whitelist.is_empty());
+        assert!(apply_config_setting(&mut cfg, "mobs_whitelist", "Bad Id").is_err());
+        let summary = format_config_summary(&cfg);
+        assert!(summary.contains("whitelist=none"));
+        assert!(summary.contains("blacklist=minecraft:cow"));
+    }
 }

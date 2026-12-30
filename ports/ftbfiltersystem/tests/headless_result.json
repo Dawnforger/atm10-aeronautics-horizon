@@ -1,6 +1,6 @@
 {
   "mod_id": "ftbfiltersystem",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cae30a40b9ef/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-21a972f86dc7/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":8,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -18,40 +18,65 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='smart_filter' matched=True seen=['Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='smart_filter' matched=True seen=['Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151']"
     },
     {
-      "step": "2:command",
+      "step": "2:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Root\",\"\u2523 Any Of (OR)\",\"\u2503\u2523 Item minecraft:apple\",\"\u2503\u2523 All Of (AND)\",\"\u2503\u2503\u2523 Block \",\"\u2503\u2503\u2523 Stack Size >=4\"],\"ok\":true}"
+      "detail": "ftbfiltersystem:smart_filter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ftbfil"
     },
     {
-      "step": "3:assert_message",
+      "step": "3:command",
       "ok": true,
-      "detail": "needle='Root' matched=True seen=['\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "{\"chat\":[\"Root\",\"\u2523 Any Of (OR)\",\"\u2503\u2523 Item minecraft:apple\",\"\u2503\u2523 All Of (AND)\",\"\u2503\u2503\u2523 Block\",\"\u2503\u2503\u2523 Stack Size >=4\"],\"ok\":true}"
     },
     {
-      "step": "4:command",
+      "step": "4:assert_message",
+      "ok": true,
+      "detail": "needle='Root' matched=True seen=['\u2503\u2523 All Of (AND)', '\u2503\u2523 Item minecraft:apple', '\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151']"
+    },
+    {
+      "step": "5:command",
       "ok": true,
       "detail": "{\"chat\":[\"Root\",\"\u2523 Item minecraft:stone\"],\"ok\":true}"
     },
     {
-      "step": "5:assert_message",
+      "step": "6:assert_message",
       "ok": true,
-      "detail": "needle='Item minecraft:stone' matched=True seen=['\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='Item minecraft:stone' matched=True seen=['\u2503\u2523 All Of (AND)', '\u2503\u2523 Item minecraft:apple', '\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151']"
     },
     {
-      "step": "6:command",
+      "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Filter cache cleared (2 entries removed).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Root\",\"\u2523 Component strict:{\\\"minecraft:damage\\\":5}\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_message",
+      "step": "8:assert_message",
       "ok": true,
-      "detail": "needle='Filter cache cleared' matched=True seen=['\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='minecraft:damage' matched=True seen=['\u2503\u2523 All Of (AND)', '\u2503\u2523 Item minecraft:apple', '\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Root\",\"\u2523 Not\",\"\u2503\u2523 Only One\",\"\u2503\u2503\u2523 Durability >=50%\",\"\u2503\u2503\u2523 Food Value >0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='Durability >=50%' matched=True seen=['\u2503\u2523 All Of (AND)', '\u2503\u2523 Item minecraft:apple', '\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Filter cache cleared (4 entries removed).\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='Filter cache cleared' matched=True seen=['\u2503\u2523 All Of (AND)', '\u2503\u2523 Item minecraft:apple', '\u2523 Any Of (OR)', 'Root', 'Gave 1 [item.ftbfiltersystem.smart_filter] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9ea7920cd586f5ac\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5218 images in 5027 places (191 repeats share one)\nHorizon: block models incomplete (assets/minecraft/models/block/template_farmland.json); using the missing model\nHorizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json\nHorizon: block sprites: 1471 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.51s\nload pack tables: 0.62s\nload items: 0.79s\nHorizon: resources loaded in 0.9s; 40024 block states, 2218 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbfiltersystem-1091656-89378.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 379.259027ms\nHorizon: network recipes key: mods=a410dd features=ebdc84 packs=d1c541 resources=d49dd8 defaults=aa23b7 recipes=a8b9c5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 442.804128ms\nHorizon: network recipes key: mods=5ba875 features=ef4ede packs=7b7cf8 resources=ba8de1 defaults=548915 recipes=c60fd4\nHorizon: the network recipes are built (306 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.87
+  "log_tail": "Horizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_ultramarine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/top_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_ultramarine: assets/dyenamicsandfriends/textures/block/create/seat/side_ultramarine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/sail/canvas_wine: assets/dyenamicsandfriends/textures/block/create/sail/canvas_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/top_wine: assets/dyenamicsandfriends/textures/block/create/seat/top_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/create/seat/side_wine: assets/dyenamicsandfriends/textures/block/create/seat/side_wine.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/amber_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/amber_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/aquamarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/aquamarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/bubblegum_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/bubblegum_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/cherenkov_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/cherenkov_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/conifer_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/conifer_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/fluorescent_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/fluorescent_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/honey_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/honey_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/icy_blue_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/icy_blue_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/lavender_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/lavender_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/maroon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/maroon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/mint_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/mint_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/navy_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/navy_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/peach_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/peach_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/persimmon_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/persimmon_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/rose_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/rose_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/spring_green_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/spring_green_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/ultramarine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/ultramarine_cushion.png\nHorizon: using the missing texture for dyenamicsandfriends:block/handcrafted/cushion/wine_cushion: assets/dyenamicsandfriends/textures/block/handcrafted/cushion/wine_cushion.png\nHorizon: block sprites: 1917 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.06s\nload pack tables: 3.20s\nload items: 3.39s\nHorizon: resources loaded in 3.4s; 57514 block states, 2641 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbfiltersystem-327320-94180.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=41cfa2 features=135262 packs=2a631f resources=a3557c defaults=25f1d5 recipes=9fb617\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 910.101959ms\nHorizon: live features ready in 985.230045ms\nHorizon: network recipes key: mods=992b39 features=aaa166 packs=91ab21 resources=0f83f0 defaults=d5a495 recipes=8745cc\nHorizon: the network recipes are built (1415 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.17
 }

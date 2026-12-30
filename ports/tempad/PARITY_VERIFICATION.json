@@ -1,0 +1,19 @@
+{
+  "port_id": "tempad",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom Timedoor entity (tempad:timedoor), shaders (assets/minecraft/shaders), and block-entity renderers replaced by server-side paired portal zones with minecraft:portal ring particles and sound cues",
+    "Custom GUI screens/menus (Tempad apps, Wallet, Metronome, Marker/Chronomark, Time Twister, Knowledge Projector) replaced by /tempad commands and right-click/sneak-click interactions",
+    "Curios slots (belt, bracelet, charm) not available on Horizon 0342a42; passive generators/chronometers run from standard player inventory",
+    "World-save NBT/attachment persistence not yet wired: locations, history, markers, projectors, metronomes, workstations, and item chronons live in session WorldState",
+    "create:mixing alternate Time Steel recipe (requires Create), neoforge:loot_modifiers global loot modifier, and he_who_remains advancement (absent item in upstream 3.0.4) omitted; 3 tempad:upgrade recipes are implemented in Rust on Workstation",
+    "Custom per-state collision shapes use minecraft:iron_block template collision (with occludes:false for non-full blocks) while matching upstream state_properties for [[jar]] blockstates",
+    "Workstation child terminal auto-links on player entity_place and delegates clicks to parent, but /setblock does not auto-place the adjacent child block"
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 6 declared blocks, 21 items). Rebuilt dist/tempad.hmod (70,595 B, SHA-256 33bf4af5..., texture_audit 100% ok=True) after fixing #495 screening <mode:id> minecraft: prefix bug in ScreeningMode::parse + lib.rs:1464 and tightening step 33 assertion to 'screening mode set to Whitelist'. Live wave_verify.py passed 44/44 steps in 7.23s (0 log_errors), genuinely returning 'Tempad: screening mode set to Whitelist.'. Visual check PASS 6/6 in tempad_blocks.png (chronomark, metronome, timedoor_marker, timedoor_projector, workstation, workstation_child), 0 checkerboards, 0 texture warnings."
+}

@@ -5,9 +5,9 @@
     "tag": "trophymanager:trophy_base"
   },
   "side": {
-    "tag": "c:nuggets/iron"
+    "item": "minecraft:iron_nugget"
   },
   "spin": {
-    "tag": "c:dusts/redstone"
+    "item": "minecraft:redstone"
   }
 }

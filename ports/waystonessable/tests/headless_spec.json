@@ -6,11 +6,19 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "waystonessable snapshot clear"
+    },
+    {
+      "action": "command",
       "cmd": "waystonessable status"
     },
     {
       "action": "assert_message",
       "contains": "waystonessable:sable"
+    },
+    {
+      "action": "assert_message",
+      "contains": "snapshots=0"
     },
     {
       "action": "command",
@@ -22,11 +30,19 @@
     },
     {
       "action": "command",
+      "cmd": "waystonessable snapshot set 550e8400-e29b-41d4-a716-446655440000 -42.25 88.0 19.75"
+    },
+    {
+      "action": "assert_message",
+      "contains": "saved snapshot 550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "action": "command",
       "cmd": "waystonessable snapshot list"
     },
     {
       "action": "assert_message",
-      "contains": "snapshots (1)"
+      "contains": "snapshots (2)"
     },
     {
       "action": "command",
@@ -35,6 +51,30 @@
     {
       "action": "assert_message",
       "contains": "12.500"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable snapshot get 550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "-42.250"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable snapshot remove ship_probe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "removed snapshot"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable snapshot list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "snapshots (1)"
     },
     {
       "action": "command",
@@ -54,15 +94,33 @@
     },
     {
       "action": "command",
+      "cmd": "waystonessable activateall @p"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0 waystones activated for 1 player"
+    },
+    {
+      "action": "command",
       "cmd": "waystonessable snapshot clear"
     },
     {
       "action": "assert_message",
       "contains": "cleared 1 snapshot(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "snapshots=0"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*waystonessable",
-    "panicked at.*waystonessable"
+    "panicked at.*waystonessable",
+    "missing texture.*waystonessable",
+    "Unknown.*waystonessable"
   ]
 }

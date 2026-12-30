@@ -1,0 +1,111 @@
+{
+  "port_id": "xycraft_world",
+  "pkg_id": "xycraft_world",
+  "asset_policy": "ARR_USE_JAR",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "c",
+    "xycraft_world"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 1184,
+  "blocks": {
+    "total": 0,
+    "blockstates_present": 0,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 0,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 0,
+    "item_defs_present": 0,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 41,
+    "samples": [
+      {
+        "path": "assets/xycraft_world/models/block/aluminum_storage.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/aluminum_trim.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/aurey_cloud.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/geyser/model.json",
+        "loader": "neoforge:obj"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer_dark.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer_dire.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer_glowing.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer_glowing_clear.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer_immortal.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer_phantom.json",
+        "loader": "xycraft_core:connected_textures"
+      },
+      {
+        "path": "assets/xycraft_world/models/block/glass_viewer_phantom_dark.json",
+        "loader": "xycraft_core:connected_textures"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "jar:assets/xycraft_world/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

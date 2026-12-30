@@ -260,4 +260,60 @@ mod tests {
             assert_eq!(d.opposite().step(d.step([3, 4, 5])), [3, 4, 5]);
         }
     }
+
+    #[test]
+    fn filter_entry_parses_slash_tags_and_rejects_malformed() {
+        assert_eq!(
+            FilterEntry::parse("#c:ingots/iron"),
+            Some(FilterEntry::Tag("c:ingots/iron".into()))
+        );
+        assert_eq!(
+            FilterEntry::parse("#minecraft:logs_that_burn"),
+            Some(FilterEntry::Tag("minecraft:logs_that_burn".into()))
+        );
+        assert_eq!(
+            FilterEntry::parse("cabletiers:mega_exporter"),
+            Some(FilterEntry::Item("cabletiers:mega_exporter".into()))
+        );
+        assert!(FilterEntry::parse("").is_none());
+        assert!(FilterEntry::parse("#").is_none());
+        assert!(FilterEntry::parse("#c:/bad").is_none());
+        assert!(FilterEntry::parse("#c:bad/").is_none());
+        assert!(FilterEntry::parse("#c:a//b").is_none());
+        assert!(FilterEntry::parse("UPPER:item").is_none());
+        assert!(FilterEntry::parse("a:b:c").is_none());
+    }
+
+    #[test]
+    fn disk_interface_and_interface_state_properties_match_registry() {
+        for ct in CableType::ALL {
+            match ct {
+                CableType::DiskInterface => {
+                    assert!(!ct.has_active_property());
+                    assert!(!ct.has_direction_property());
+                    assert_eq!(ct.default_color(), Some(Color::LightBlue));
+                }
+                CableType::Interface => {
+                    assert!(ct.has_active_property());
+                    assert!(!ct.has_direction_property());
+                    assert_eq!(ct.default_color(), None);
+                }
+                CableType::Autocrafter => {
+                    assert!(ct.has_active_property());
+                    assert!(ct.has_direction_property());
+                    assert_eq!(ct.default_color(), Some(Color::LightBlue));
+                }
+                CableType::Constructor | CableType::Destructor => {
+                    assert!(ct.has_active_property());
+                    assert!(ct.has_direction_property());
+                    assert_eq!(ct.default_color(), Some(Color::Gray));
+                }
+                CableType::Importer | CableType::Exporter => {
+                    assert!(!ct.has_active_property());
+                    assert!(ct.has_direction_property());
+                    assert_eq!(ct.default_color(), Some(Color::Gray));
+                }
+            }
+        }
+    }
 }

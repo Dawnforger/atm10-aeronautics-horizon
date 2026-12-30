@@ -247,4 +247,79 @@ mod tests {
         reg.config.expulsion_pylon_can_explode = true;
         assert!(!reg.protects_from_explosion("minecraft:overworld", [0, 64, 0]));
     }
+
+    #[test]
+    fn harvester_waterlogged_and_power_disables_tool() {
+        let mut cfg = PylonConfig::default();
+        assert!(effective_requires_tool(&cfg));
+        cfg.harvester_requires_power = true;
+        assert!(!effective_requires_tool(&cfg)); // upstream requiresTool() returns false in power mode
+
+        assert_eq!(harvester_scan_y(64, false), 64);
+        assert_eq!(harvester_scan_y(64, true), 65);
+
+        let dry = harvester_scan_positions_for_state([0, 64, 0], 3, false);
+        assert_eq!(dry.len(), 8);
+        assert!(dry.iter().all(|p| p[1] == 64 && !(p[0] == 0 && p[2] == 0)));
+
+        let wet = harvester_scan_positions_for_state([0, 64, 0], 3, true);
+        assert_eq!(wet.len(), 9); // includes block directly above waterlogged pylon
+        assert!(wet.iter().all(|p| p[1] == 65));
+        assert!(wet.contains(&[0, 65, 0]));
+    }
+
+    #[test]
+    fn expulsion_respects_world_spawn_intersection() {
+        let cfg = PylonConfig::default();
+        // Pylon at chunk (0, 0) overlaps spawn at (0, 64, 0) with radius 10.
+        assert!(expulsion_area_intersects_spawn([8, 64, 8], 1, [0, 64, 0], 10, &cfg));
+        // Pylon at (64, 64, 64) with range 1 (chunk 4,4 -> blocks 64..80) does not overlap spawn.
+        assert!(!expulsion_area_intersects_spawn([64, 64, 64], 1, [0, 64, 0], 10, &cfg));
+        // Farther pylon at (32, 64, 0) (chunk 2,0 -> blocks 32..48) misses spawn at range 1, hits at range 5 (chunks 0..4).
+        assert!(!expulsion_area_intersects_spawn([32, 64, 0], 1, [0, 64, 0], 10, &cfg));
+        assert!(expulsion_area_intersects_spawn([32, 64, 0], 5, [0, 64, 0], 10, &cfg));
+
+        let mut reg = PylonRegistry::new(cfg);
+        reg.insert(PylonRecord::new("minecraft:overworld", [8, 64, 8], PylonKind::Expulsion, 1, "Owner"));
+        // Inside spawn protection -> no expulsion.
+        assert!(reg
+            .check_expulsion_with_spawn("minecraft:overworld", 4, "Stranger", 0, [5.0, 64.0, 5.0], Some(([0, 64, 0], 10)))
+            .is_none());
+        // With spawn far away -> expels normally.
+        assert!(reg
+            .check_expulsion_with_spawn("minecraft:overworld", 4, "Stranger", 0, [5.0, 64.0, 5.0], Some(([500, 64, 500], 10)))
+            .is_some());
+    }
+
+    #[test]
+    fn filter_limits_duplicates_and_clear() {
+        let mut prot = PylonRecord::new("minecraft:overworld", [0, 64, 0], PylonKind::Protection, 1, "Alice");
+        assert!(prot.add_player_filter(PlayerFilterData { uuid: "1".into(), name: "Bob".into() }).is_err());
+        assert!(prot.add_lifeless_filter().is_err());
+        for i in 0..9 {
+            assert!(prot.add_block_filter(BlockFilterData { block_id: format!("minecraft:stone_{i}") }).is_ok());
+        }
+        assert!(prot.add_block_filter(BlockFilterData { block_id: "minecraft:chest".into() }).is_err());
+        assert_eq!(prot.filter_count(), 9);
+        prot.clear_filters();
+        assert_eq!(prot.filter_count(), 0);
+        assert!(prot.add_block_filter(BlockFilterData { block_id: "minecraft:chest".into() }).is_ok());
+        assert!(prot.add_block_filter(BlockFilterData { block_id: "minecraft:chest".into() }).is_err());
+    }
+
+    #[test]
+    fn hyphenated_uuid_whitelist_and_invalid_potion_decode() {
+        let uuid: u128 = 0x01234567_89ab_cdef_0123_456789abcdef;
+        let hyph = format_uuid_hyphenated(uuid);
+        assert_eq!(hyph, "01234567-89ab-cdef-0123-456789abcdef");
+        assert!(is_expulsion_whitelisted(99, uuid, "Bob", 0, &[PlayerFilterData { uuid: hyph, name: String::new() }]));
+
+        assert_eq!(decode_potion_filter(""), None);
+        assert_eq!(decode_potion_filter("minecraft:speed|notanumber|60"), None);
+        assert_eq!(decode_potion_filter("minecraft:speed|1"), None);
+        let cfg = PylonConfig::default();
+        let data = PotionFilterData { effect_id: "minecraft:speed".into(), amplifier: 5, duration_secs: 3600 };
+        assert_eq!(data.capped_amplifier(&cfg), 3);
+        assert!(data.progress_text(&cfg).contains("Activated"));
+    }
 }

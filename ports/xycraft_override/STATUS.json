@@ -3,16 +3,17 @@
   "pkg_id": "xycraft_override",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 82,
-  "tests_summary": "9 logic tests passed; 5 FakeHost SDK tests passed; cargo-horizon-mod build + check passed (jar SHA-512 verified)",
+  "status": "approved",
+  "parity_pct": 85,
+  "tests_summary": "13/13 logic, 8/8 FakeHost, 44/44 headless (7.43s, 0 log errors, 3/3 loot give mine + assert_inventory), visual_block_check PASS (12/12 crisp CloudFX + cutout blocks, 0 warnings), texture_audit 100% (132/132 blks, 132/132 itms, 0 ARR leaks), dist/xycraft_override.hmod 238,140 B portable",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_override.hmod",
   "gaps": [
     "Top-level optional resource packs (OverridesStone, OverridesMetal, OverridesGlass, OverridesMekanism, OverridesAE2, OverridesOptionalMC) cannot be mounted via [[jar]] take (Horizon requires assets/ or data/ prefixes) and AddPackFindersEvent has no Horizon equivalent; Observer powered tint handler in XyOverrideClient applies only to OverridesStone.",
-    "NeoForge custom model loader xycraft_core:connected_textures (smooth_smooth_stone, smooth_polished_tuff) and neoforge_data emissive cloud-overlay tinting referencing xycraft_core:block/cloudfx depend on xycraft_core assets/renderer support not in standalone Horizon 0342a42.",
+    "Animated procedural xycraft_core:fxsprite CloudFX atlas sprite (referenced as xycraft_core:block/cloudfx, not a PNG in either jar) and per-face neoforge_data block_light=15 tinting are replaced by clean-room 2-layer MC 26.4.1 block models with 5 static procedural 16x16 cloud_*.png backdrops (shade=false, inset 0.02..15.98 to avoid Z-fighting) layered behind the jar's authentic cutout PNGs.",
+    "Dynamic connected-texture adjacency stitching (xycraft_core:connected_textures) on smooth_smooth_stone and smooth_polished_tuff falls back to clean-room minecraft:block/cube_all models referencing the jar's authentic *_single textures.",
     "Foreign namespace tag data/create/tags/block/passive_boiler_heaters.json (5 colored magma blocks) omitted to avoid declaring shared compat namespace 'create'.",
-    "135 shaped recipes reference xycraft_world:xychorium_gem_{blue,green,red,dark,light} and require xycraft_world at runtime to craft; the 4 stonecutting recipes (smooth_smooth_stone, smooth_polished_tuff) were ported under xycraft_override with vanilla ingredients.",
+    "135 shaped recipes referencing xycraft_world:xychorium_gem_{blue,green,red,dark,light} are staged in optional_data/xycraft_world/recipe/shaped/ (or emitted via build_content.py --with-xycraft-world-recipes) so standalone xycraft_override logs 0 invalid data file errors; the 4 vanilla stonecutting recipes (smooth_smooth_stone, smooth_polished_tuff) remain active under xycraft_override.",
     "ClientHost in block_animate_tick lacks neighbor face-sturdiness/occlusion queries, so crying obsidian tear particles do not cull against adjacent sturdy block faces."
   ]
 }

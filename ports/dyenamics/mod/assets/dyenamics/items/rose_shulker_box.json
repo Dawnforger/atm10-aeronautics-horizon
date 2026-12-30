@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/rose_shulker_box"
+    "model": "dyenamics:block/rose_shulker_box"
   }
 }

@@ -3,6 +3,7 @@
 //! Pure domain rules live in `rules.rs` (zero Horizon types, unit-tested in `tests/logic/`).
 //! Horizon host glue, declarations, Parts, capabilities, fluids, cauldrons, and `/cdp` live here.
 
+pub mod optional_data;
 pub mod rules;
 mod game;
 
@@ -34,6 +35,9 @@ pub struct State {
 struct ResolvedKeys {
     dragon_breath_cauldron: Option<BlockKey>,
     dragon_breath_fluid: Option<FluidKey>,
+    water_fluid: Option<FluidKey>,
+    has_create: bool,
+    has_aeronautics: bool,
     /// Maps still & flowing dye `FluidKey` to matching concrete block id (`minecraft:<color>_concrete`).
     dye_concrete_by_fluid: HashMap<FluidKey, &'static str>,
 }
@@ -63,7 +67,11 @@ impl BlockPart for EmptyCauldronDragonBreathPart {
         let pos = event.click.pos;
         match held_id.as_str() {
             "minecraft:dragon_breath" => {
-                let state_str = format!("{}[level=1]", rules::BLOCK_DRAGON_BREATH_CAULDRON);
+                let Some(rules::CauldronOutcome::SetLevel(lvl)) = rules::cauldron_fill_bottle(0)
+                else {
+                    return None;
+                };
+                let state_str = format!("{}[level={lvl}]", rules::BLOCK_DRAGON_BREATH_CAULDRON);
                 if game::set_block(host, level, pos, &state_str)
                     && let Some(bottle) = game::stack(host, "minecraft:glass_bottle", 1)
                 {
@@ -79,7 +87,11 @@ impl BlockPart for EmptyCauldronDragonBreathPart {
                 None
             }
             rules::ITEM_DRAGON_BREATH_BUCKET => {
-                let state_str = format!("{}[level=4]", rules::BLOCK_DRAGON_BREATH_CAULDRON);
+                let Some(rules::CauldronOutcome::SetLevel(lvl)) = rules::cauldron_fill_bucket(0)
+                else {
+                    return None;
+                };
+                let state_str = format!("{}[level={lvl}]", rules::BLOCK_DRAGON_BREATH_CAULDRON);
                 if game::set_block(host, level, pos, &state_str)
                     && let Some(empty_bucket) = game::stack(host, "minecraft:bucket", 1)
                 {
@@ -184,13 +196,66 @@ impl BlockPart for DragonBreathCauldronPart {
             _ => None,
         }
     }
+
+    fn has_analog_output(&self, _level: &dyn LevelHost, event: &mut HasAnalogOutputEvent) {
+        event.output = true;
+    }
+
+    fn analog_output(&self, level: &dyn LevelHost, event: &mut AnalogOutputEvent) {
+        let lvl = level
+            .state_property(event.state, "level")
+            .and_then(|v| v.parse::<i32>().ok())
+            .unwrap_or(i32::from(rules::CAULDRON_MIN_LEVEL));
+        event.output = lvl.clamp(
+            i32::from(rules::CAULDRON_MIN_LEVEL),
+            i32::from(rules::CAULDRON_MAX_LEVEL),
+        );
+    }
 }
 
-/// Sneak-aware fluid container interaction on `create_dragons_plus:fluid_hatch`.
-struct FluidHatchPart;
+/// Sneak-aware fluid container interaction and placement orientation on `create_dragons_plus:fluid_hatch`.
+struct FluidHatchPart(Arc<State>);
 
 #[mod_api::horizon_part]
 impl BlockPart for FluidHatchPart {
+    fn state_for_placement(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut StateForPlacementEvent<'_>,
+    ) -> Option<Option<BlockState>> {
+        let face_name = match event.context.face {
+            Direction::North => "north",
+            Direction::South => "south",
+            Direction::West => "west",
+            Direction::East => "east",
+            Direction::Up => "up",
+            Direction::Down => "down",
+        };
+        let Some(facing) = rules::hatch_placement_facing(face_name) else {
+            return Some(None);
+        };
+        let facing_val = match facing {
+            rules::HorizontalFacing::North => "north",
+            rules::HorizontalFacing::South => "south",
+            rules::HorizontalFacing::West => "west",
+            rules::HorizontalFacing::East => "east",
+        };
+        let mut next = level.state_with_property(event.state, "facing", facing_val)?;
+        let waterlogged = self
+            .0
+            .keys
+            .lock()
+            .ok()
+            .and_then(|k| k.water_fluid)
+            .is_some_and(|wk| wk == event.fluid.fluid && event.fluid.source);
+        if let Some(updated) =
+            level.state_with_property(next, "waterlogged", if waterlogged { "true" } else { "false" })
+        {
+            next = updated;
+        }
+        Some(Some(next))
+    }
+
     fn use_item_on(
         &self,
         host: &mut dyn ServerHost,
@@ -222,7 +287,7 @@ impl BlockPart for FluidHatchPart {
     }
 }
 
-/// Direct fluid handler interaction on Fragile Fluid Tanks (`1000 mB` single tank).
+/// Direct fluid handler interaction, comparator output, and live break effects on Fragile Fluid Tanks (`1000 mB` single tank).
 struct FragileFluidTankPart;
 
 #[mod_api::horizon_part]
@@ -247,6 +312,91 @@ impl BlockPart for FragileFluidTankPart {
         } else {
             None
         }
+    }
+
+    fn has_analog_output(&self, _level: &dyn LevelHost, event: &mut HasAnalogOutputEvent) {
+        event.output = true;
+    }
+
+    fn analog_output(&self, level: &dyn LevelHost, event: &mut AnalogOutputEvent) {
+        let amount_mb = level
+            .block_entity_data_at([event.pos.x, event.pos.y, event.pos.z])
+            .and_then(|nbt| {
+                let tag = nbt
+                    .iter()
+                    .find(|(k, _)| {
+                        matches!(k.to_string().ok().as_deref(), Some("FluidAmount" | "Amount"))
+                    })
+                    .map(|(_, v)| v)?;
+                match tag {
+                    Tag::Int(n) => Some((*n).max(0) as u32),
+                    _ => None,
+                }
+            })
+            .unwrap_or(0);
+        event.output = rules::comparator_signal_for_tank(amount_mb, rules::FRAGILE_TANK_CAPACITY_MB);
+    }
+
+    fn on_destroyed_by_player(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut OnDestroyedByPlayerEvent<'_>,
+    ) -> Option<bool> {
+        let level = host.level("minecraft:overworld")?;
+        let held = level
+            .capability(host, &FLUIDS, event.pos, None)
+            .and_then(|tank| {
+                let amount = tank.amount(host, 0);
+                if amount == 0 {
+                    return None;
+                }
+                let res = tank.resource(host, 0)?;
+                let fluid_id = match *res.fluid() {
+                    FluidIdentity::Resolved(k) => k.id(host),
+                    FluidIdentity::Unresolved(u) => u.id(host),
+                    _ => return None,
+                };
+                Some((fluid_id, amount))
+            });
+        let Some((fluid_id, amount_mb)) = held else {
+            return None;
+        };
+        let effect = rules::classify_fragile_break_effect(&fluid_id, amount_mb);
+        if matches!(effect, rules::FragileBreakEffect::None) {
+            return None;
+        }
+        if !level.remove_block(host, event.pos, false) {
+            return Some(false);
+        }
+        match effect {
+            rules::FragileBreakEffect::PlaceWater => {
+                let _ = game::set_block(host, level, event.pos, "minecraft:water");
+            }
+            rules::FragileBreakEffect::PlaceLava => {
+                let _ = game::set_block(host, level, event.pos, "minecraft:lava");
+            }
+            rules::FragileBreakEffect::DragonBreathBurst { .. } => {
+                let _ = game::set_block(host, level, event.pos, rules::FLUID_DRAGON_BREATH);
+            }
+            rules::FragileBreakEffect::Explosion { power } => {
+                let center = [
+                    f64::from(event.pos[0]) + 0.5,
+                    f64::from(event.pos[1]) + 0.5,
+                    f64::from(event.pos[2]) + 0.5,
+                ];
+                let _ = level.explode(
+                    host,
+                    None,
+                    center,
+                    power,
+                    rules::FRAGILE_TANK_EXPLOSION_CAUSES_FIRE,
+                    ExplosionInteraction::Tnt,
+                    ExplosionSettings::default(),
+                );
+            }
+            rules::FragileBreakEffect::None => {}
+        }
+        Some(true)
     }
 }
 
@@ -372,6 +522,33 @@ fn build_fluid_models() -> Vec<FluidModel> {
     models
 }
 
+/// Extract a string from either `CommandArgumentValue::String` or `CommandArgumentValue::Id`.
+fn arg_as_string(val: Option<&CommandArgumentValue>) -> Option<String> {
+    match val {
+        Some(CommandArgumentValue::String(s)) => Some(s.clone()),
+        Some(CommandArgumentValue::Id(id)) => Some(id.to_string()),
+        _ => None,
+    }
+}
+
+/// Append inline gated cross-mod recipes & advancements according to loaded companion mods.
+fn push_optional_data_files(
+    files: &mut Vec<(String, Vec<u8>)>,
+    has_create: bool,
+    has_aeronautics: bool,
+) {
+    if has_create {
+        for (path, json) in optional_data::CREATE_DATA_FILES {
+            files.push(((*path).to_owned(), (*json).as_bytes().to_vec()));
+        }
+    }
+    if has_aeronautics {
+        for (path, json) in optional_data::AERONAUTICS_DATA_FILES {
+            files.push(((*path).to_owned(), (*json).as_bytes().to_vec()));
+        }
+    }
+}
+
 /// Convert a Horizon-parsed `CommandInvocation` back into a pure `rules::CdpCommand`.
 fn invocation_to_cdp_command(inv: &CommandInvocation) -> Option<rules::CdpCommand> {
     let lits: Vec<&str> = inv.literals.iter().map(String::as_str).collect();
@@ -384,36 +561,31 @@ fn invocation_to_cdp_command(inv: &CommandInvocation) -> Option<rules::CdpComman
         Some("config") => rules::CdpCommand::Config,
         Some("dyes") => rules::CdpCommand::Dyes,
         Some("recipes") => {
-            let filter = match inv.argument("filter") {
-                Some(CommandArgumentValue::String(s)) => Some(s.clone()),
-                _ => None,
-            };
+            let filter = arg_as_string(inv.argument("filter"));
             rules::CdpCommand::Recipes { filter }
         }
         Some("process") => {
-            let (
-                Some(CommandArgumentValue::String(kind)),
-                Some(CommandArgumentValue::String(item)),
-            ) = (inv.argument("kind"), inv.argument("item"))
-            else {
+            let (Some(kind), Some(item)) = (
+                arg_as_string(inv.argument("kind")),
+                arg_as_string(inv.argument("item")),
+            ) else {
                 return Some(rules::CdpCommand::Help);
             };
             rules::CdpCommand::Process {
                 kind: kind.to_ascii_lowercase(),
-                item: rules::normalize_item_id(item),
+                item: rules::normalize_item_id(&item),
             }
         }
         Some("color") => {
-            let (
-                Some(CommandArgumentValue::String(dye)),
-                Some(CommandArgumentValue::String(item)),
-            ) = (inv.argument("dye"), inv.argument("item"))
-            else {
+            let (Some(dye), Some(item)) = (
+                arg_as_string(inv.argument("dye")),
+                arg_as_string(inv.argument("item")),
+            ) else {
                 return Some(rules::CdpCommand::Help);
             };
             rules::CdpCommand::Color {
                 dye: dye.to_ascii_lowercase(),
-                item: rules::normalize_item_id(item),
+                item: rules::normalize_item_id(&item),
             }
         }
         Some(_) => rules::CdpCommand::Help,
@@ -431,7 +603,7 @@ impl Hooks for CreateDragonsPlus {
         event.items.extend(declare_items());
     }
 
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
         // Custom fan processing recipe types & raw serializers (zero warnings on load).
         for kind in [rules::RECIPE_TYPE_FREEZING, rules::RECIPE_TYPE_ENDING] {
             r.register_recipe_type(kind);
@@ -444,13 +616,22 @@ impl Hooks for CreateDragonsPlus {
         for dye in rules::VANILLA_DYES {
             let still_key = r.declare_world_fluid(dye.fluid_path, make_world_fluid_settings());
             dye_map.insert(still_key, dye.concrete_block_id);
+            let flowing_key = r.fluid_key(dye.flowing_fluid_id);
+            dye_map.insert(flowing_key, dye.concrete_block_id);
         }
 
-        // Cauldron & dye keys cached for register_cauldron_fluid_content and fluid_place_block.
+        // Cauldron & dye keys cached for register_cauldron_fluid_content, placement, and fluid_place_block.
         let db_cauldron = r.block_key(rules::BLOCK_DRAGON_BREATH_CAULDRON);
+        let water_fluid = r.fluid_key("minecraft:water");
+        let mods = ctx.mods();
+        let has_create = mods.get("create").is_some();
+        let has_aeronautics = mods.get("aeronautics").is_some();
         if let Ok(mut keys) = self.s.keys.lock() {
             keys.dragon_breath_cauldron = Some(db_cauldron);
             keys.dragon_breath_fluid = Some(db_fluid);
+            keys.water_fluid = Some(water_fluid);
+            keys.has_create = has_create;
+            keys.has_aeronautics = has_aeronautics;
             keys.dye_concrete_by_fluid = dye_map;
         }
 
@@ -473,7 +654,7 @@ impl Hooks for CreateDragonsPlus {
         r.block_part(db_cauldron, DragonBreathCauldronPart);
 
         let fluid_hatch = r.block_key(rules::BLOCK_FLUID_HATCH);
-        r.block_part(fluid_hatch, FluidHatchPart);
+        r.block_part(fluid_hatch, FluidHatchPart(Arc::clone(&self.s)));
 
         r.block_part(tank_key, FragileFluidTankPart);
         r.block_part(levitite_key, FragileFluidTankPart);
@@ -556,6 +737,16 @@ impl Hooks for CreateDragonsPlus {
         for usage in COMMANDS {
             event.commands.push(Command::new(usage));
         }
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let (has_create, has_aeronautics) = self
+            .s
+            .keys
+            .lock()
+            .map(|k| (k.has_create, k.has_aeronautics))
+            .unwrap_or((false, false));
+        push_optional_data_files(event.files, has_create, has_aeronautics);
     }
 
     fn run_mod_command(
@@ -652,5 +843,88 @@ mod tests {
             assert_eq!(reply, "freezing: minecraft:blaze_rod -> minecraft:breeze_rod");
             assert!(rules::is_valid_id(rules::MOD_ID));
         });
+    }
+
+    #[test]
+    fn command_arg_accepts_both_id_and_string() {
+        let ident = Identifier::parse_namespaced("minecraft:blaze_rod").unwrap();
+        assert_eq!(
+            arg_as_string(Some(&CommandArgumentValue::Id(ident))),
+            Some("minecraft:blaze_rod".to_owned())
+        );
+        assert_eq!(
+            arg_as_string(Some(&CommandArgumentValue::String(
+                "minecraft:apple".to_owned()
+            ))),
+            Some("minecraft:apple".to_owned())
+        );
+        assert_eq!(arg_as_string(Some(&CommandArgumentValue::Integer(7))), None);
+    }
+
+    #[test]
+    fn data_pack_files_gates_create_and_aeronautics() {
+        let mut files = Vec::new();
+        push_optional_data_files(&mut files, false, false);
+        assert!(files.is_empty(), "standalone should emit 0 gated files");
+
+        files.clear();
+        push_optional_data_files(&mut files, true, false);
+        assert_eq!(files.len(), optional_data::CREATE_DATA_FILES.len());
+        assert!(files
+            .iter()
+            .any(|(k, _)| k == "recipe/create_dragons_plus:crafting/fluid_hatch"));
+        assert!(files
+            .iter()
+            .any(|(k, _)| k == "recipe/create_dragons_plus:mixing/red_dye_from_item"));
+
+        files.clear();
+        push_optional_data_files(&mut files, false, true);
+        assert_eq!(files.len(), optional_data::AERONAUTICS_DATA_FILES.len());
+        assert!(files.iter().any(|(k, _)| {
+            k == "recipe/create_dragons_plus:crafting/levitite_fragile_fluid_tank"
+        }));
+
+        // Also exercise Hooks::data_pack_files directly on FakeHost (phase-safe).
+        let mut host = FakeHost::new();
+        let m = CreateDragonsPlus::default();
+        files.clear();
+        m.data_pack_files(&mut host, &mut DataPackFilesEvent { files: &mut files });
+        assert!(files.is_empty());
+    }
+
+    #[test]
+    fn optional_data_entries_are_valid_json_keys() {
+        assert_eq!(optional_data::CREATE_DATA_FILES.len(), 38);
+        assert_eq!(optional_data::AERONAUTICS_DATA_FILES.len(), 2);
+        for (key, body) in optional_data::CREATE_DATA_FILES
+            .iter()
+            .chain(optional_data::AERONAUTICS_DATA_FILES.iter())
+        {
+            assert!(
+                key.starts_with("recipe/create_dragons_plus:")
+                    || key.starts_with("advancement/create_dragons_plus:"),
+                "unexpected key: {key}"
+            );
+            assert!(body.starts_with('{') && body.ends_with('}'), "bad json for {key}");
+        }
+    }
+
+    #[test]
+    fn hatch_and_tank_rules_wire_cleanly() {
+        assert_eq!(rules::comparator_signal_for_tank(0, 1000), 0);
+        assert_eq!(rules::comparator_signal_for_tank(500, 1000), 8);
+        assert_eq!(rules::comparator_signal_for_tank(1000, 1000), 15);
+        assert_eq!(rules::hatch_placement_facing("up"), None);
+        assert_eq!(rules::hatch_placement_facing("down"), None);
+        assert_eq!(
+            rules::hatch_placement_facing("north"),
+            Some(rules::HorizontalFacing::South)
+        );
+        let m = CreateDragonsPlus::default();
+        assert_eq!(
+            rules::classify_fragile_break_effect("c:crude_oil", 1000),
+            rules::FragileBreakEffect::Explosion { power: 4.0 }
+        );
+        assert!(m.s.config.dye_fluids_lava_concrete);
     }
 }

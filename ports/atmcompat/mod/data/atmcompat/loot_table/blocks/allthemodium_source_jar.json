@@ -2,25 +2,19 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "rolls": 1.0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:copy_name",
-              "source": "block_entity"
-            },
-            {
-              "function": "minecraft:copy_components",
-              "include": [
-                "atmcompat:source_contents"
-              ],
-              "source": "block_entity"
-            }
-          ],
-          "name": "atmcompat:allthemodium_source_jar"
+          "name": "atmcompat:allthemodium_source_jar",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "minecraft:custom_name",
+              "atmcompat:source_contents"
+            ]
+          }
         }
       ]
     }

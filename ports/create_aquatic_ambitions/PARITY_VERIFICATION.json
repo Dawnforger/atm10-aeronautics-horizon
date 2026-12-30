@@ -1,0 +1,18 @@
+{
+  "port_id": "create_aquatic_ambitions",
+  "verdict": "APPROVED",
+  "parity_pct": 74,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Create Encased Fan channeling automation (ChannelingFanProcessingType) requires the Create mod, not yet ported to Horizon; all 47 vanilla/CAA channeling recipes are registered via raw serializer and queryable via /caa channel.",
+    "Create Fluid Pipe / SmartFluidTankBehaviour & ScrollOptionBehaviour UI slot require Create APIs; replaced with direct water/lava/milk bucket right-click feeding, direct vanilla minecraft:potion bottle feeding (250mB = 75s with full named + custom_effects parsing), sneak-right-click target mode cycling, standing-right-click Goggle-style status readout, and /caa feed + /caa mode commands.",
+    "Create Flywheel / Ponder scenes (MechanicalConduitVisual, MechanicalConduitRenderer, CAAPonderPlugin, 4 ponder .nbt scenes) have no Horizon equivalent; replaced in-world with static multipart idle/awakened conduit cores using vanilla minecraft:entity/conduit/{base,cage,open_eye}, and fake_active_conduit is declared with item: false for world/save parity.",
+    "Create-dependent recipes (compacting/calcite, 3 crushing, milling/limestone, mixing/prismarine_alloy, splashing/suspicious_rock, smelting/veridium, crafting/mechanical_conduit, crafting/prismarine_alloy) and 12 recipe advancements are omitted until Create is available.",
+    "Optional compat skipped: 30 upgrade_aquatic channeling recipes, 40 upgrade_aquatic air loot modifiers, JEI plugin, and KubeJS plugin.",
+    "Tag data/create_aquatic_ambitions/tags/fluid/conduit_effects/clears_effects.json references minecraft:milk without required:false, emitting benign 'Couldn't load tag ... missing following references: minecraft:milk' lines during load."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (MIT, NOTICE bundled). Verified dist/create_aquatic_ambitions.hmod (103,174 B, 180 entries, SHA-256 84bf805f94daf2b1c9e03d4302037968ca633bdf3e5c27298784d0bf0871ab1e, 3 declared blocks, 5 standalone items / 7 item forms, texture_audit 100% ok=True arr=0, STATIC_OK #200). Live wave_verify.py passed 31/31 steps in 6.64s with 0 log_errors: /caa status (24 effects, 47 channeling recipes), /caa effects, /caa recipes, /caa channel heart_of_the_sea & suspicious_rock, give all 5 items, setblock + loot give mine on mechanical_conduit (Dropped 1 [Conduit Cage]), prismarine_alloy_block (Dropped 1 [Prismarine Alloy Block]), fake_active_conduit (Dropped 0 items, intentional pools:[]), /caa feed minecraft:water, /caa mode Monsters, and /caa status 0 100 0 (awakened, conduit_power 00:19). Visual check PASS (create_aquatic_ambitions_blocks.png): crisp conduit cage core & prismarine_alloy_block, 0 texture warnings. Parity set honestly to 74% (adjusted from 76% for minecraft:milk tag warning and missing Create/Flywheel/Ponder integrations)."
+}

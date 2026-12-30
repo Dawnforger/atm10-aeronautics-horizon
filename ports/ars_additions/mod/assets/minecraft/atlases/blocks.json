@@ -1,0 +1,472 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "ars_additions:block/archwood_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/archwood_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/archwood_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/cracked_polished_sourcestone"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/cracked_polished_sourcestone_large_bricks"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/cracked_polished_sourcestone_small_bricks"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/cracked_sourcestone"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/cracked_sourcestone_large_bricks"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/cracked_sourcestone_small_bricks"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/enchanting_wixie_cauldron"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/golden_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/golden_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/golden_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/magebloom_carpet"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/mana_still"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/polished_sourcestone_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/polished_sourcestone_door_bottom"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/polished_sourcestone_door_top"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/polished_sourcestone_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/polished_sourcestone_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/polished_sourcestone_trapdoor"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/smooth_sourcestone"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/smooth_sourcestone_large_bricks"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/soul_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/source_jar"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/source_spawner"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone_door_bottom"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone_door_top"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone_large_bricks"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/sourcestone_trapdoor"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:block/warp_nexus"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/advanced_dominion_wand"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/ancient_codex_entry"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/archwood_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/archwood_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/archwood_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/codex_entry"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/dispel_protection_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/ender_mask_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/exploration_warp_scroll"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/fall_prevention_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/fire_resistance_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/glyph_mark"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/glyph_recall"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/glyph_retaliate"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/golden_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/golden_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/golden_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/golden_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/handy_haversack"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/handy_haversack_filled"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/imbued_spell_parchment"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/lost_codex_entry"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/memory_crystal"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/nexus_warp_scroll"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/night_vision_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/polished_sourcestone_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/polished_sourcestone_door"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/polished_sourcestone_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/polished_sourcestone_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/powdered_snow_walk_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/ritual_chunk_loading"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/ritual_locate_structure"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/sonic_boom_protection_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/soul_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/sourcestone_chain"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/sourcestone_door"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/sourcestone_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/sourcestone_magelight_lantern"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/stabilized_warp_index"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/thread_reach"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/undying_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/unstable_reliquary"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/void_protection_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/warp_index"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/water_breathing_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_00"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_01"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_02"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_03"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_04"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_05"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_06"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_07"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_08"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_09"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_10"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_11"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_12"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_13"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_14"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_15"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_16"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_17"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_18"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_19"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_20"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_21"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_22"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_23"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_24"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_25"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_26"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_27"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_28"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_29"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_30"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_31"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wayfinder/wayfinder_blank"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/wither_protection_charm"
+    },
+    {
+      "type": "single",
+      "resource": "ars_additions:item/xp_jar"
+    }
+  ]
+}

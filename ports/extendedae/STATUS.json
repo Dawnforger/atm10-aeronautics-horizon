@@ -3,18 +3,17 @@
   "pkg_id": "extendedae",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 52,
-  "tests_summary": "9/9 logic unit tests passed; 4/4 FakeHost SDK tests passed; build_content.py clean (430 assets, 80 item_defs, 35 blocks, 45 items, 64 recipes, 35 26.4.1 loot tables, 25 tags); cargo-horizon-mod build + check passed (libextendedae.so + extendedae.hmod 370098B SHA-256 f07860721485a87500f20b719310c8bed6772e9e0559f1a7166b65176578fa85)",
+  "status": "approved",
+  "parity_pct": 58,
+  "tests_summary": "12/12 logic unit tests passed; 6/6 FakeHost SDK tests passed; build_content.py clean (401 assets incl. assets/minecraft/atlases/blocks.json, 80 item_defs, 35 blocks, 45 items, 26 active recipes, 19 active advancements [all 26.4.1 conditions.recipes], 35 26.4.1 loot tables, 24 active tags, 114 inline gated optional_data.rs entries [80 recipes incl. assembler_matrix_wall/quartz_blend_alt/tape, 33 advancements with conditions.recipes, 1 tag], 0 foreign leaks, 0 unresolved ae2 #c: tags, 0 adv schema bugs); texture_audit.py tex=100% ok=True; cargo-horizon-mod build + check passed (extendedae.hmod 343474B, 676 entries, SHA-256 3e09fe2a6568f861ff8033247b5e5e526c5d8b934ec069d71ba4fce4b1e0d147, NOTICE bundled)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/extendedae.hmod",
   "gaps": [
     "No AE2 ME grid/channel/autocrafting API in Horizon 0342a42 yet; ME cable parts, live AE/t network draw, and wireless pattern terminal require a Horizon AE2 port",
     "43 custom client GUI screens, 34 container menus, and 9 TESRs are not ported; machines expose ModContainer slots and right-click status feedback",
-    "53 cross-mod recipes referencing uninstalled ae2/mekanism/megacells/appflux/appliede/ae2wtlib namespaces are skipped in tools/build_content.py",
+    "80 cross-mod recipes (incl. 3 using AE2-only #c:gems/fluix, #c:dusts/fluix, #c:dusts/quartz tags), 33 dependent advancements, and 1 ae2 tag are gated in mod/src/optional_data.rs (active only when ae2/ae2wtlib/appliede/appflux/megacells/mekanism are loaded); 11 foreign-serializer recipes (ae2:inscriber, ae2:transform, ae2wtlib:combine/upgrade, mekanism:crushing/enriching) are dropped",
     "11 upstream Java Mixin patches and Curios integration cannot be ported 1:1 on Horizon 0342a42",
     "assets/extendedae/ae2guide/ (498 GuideME files) omitted from .hmod",
-    "6 custom NeoForge model loaders (assembler_matrix_glass, ex_drive, active_formation_plane*, smart_annihilation_plane*) and 4 appliede:* parents normalized to standard vanilla models",
-    "Live headless test deferred to orchestrator wave-level horizon-launcher native-build"
+    "6 custom NeoForge model loaders (assembler_matrix_glass, ex_drive, active_formation_plane*, smart_annihilation_plane*) and 4 appliede:* parents normalized to standard vanilla models"
   ]
 }

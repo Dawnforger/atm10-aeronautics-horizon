@@ -3,17 +3,19 @@
   "pkg_id": "railcraft",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 30,
-  "tests_summary": "13/13 logic tests + 5/5 FakeHost SDK tests + build_content.py (97 blocks, 71 items, 1 tab, JAR ID check) + cargo-horizon-mod build & check passed (0 warnings)",
+  "status": "approved",
+  "parity_pct": 36,
+  "tests_summary": "13/13 logic tests + 5/5 FakeHost SDK tests + build_content.py (97 blocks, 71 items, 1 tab, 97 loot tables, 26 recipes, 168 item defs, 7 crusher model overrides, 47 blockstate overrides; arr=0, 97/97 props verified) + texture_audit 100% ok=True + cargo-horizon-mod build & check passed (0 warnings)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/railcraft.hmod",
+  "hmod_size_bytes": 181191,
+  "hmod_sha256": "2f6afd24a9a164ef421c31f4d8e6a62cb9d39619aacac3807ffb2669e956ac10",
   "gaps": [
-    "Subset of upstream catalog declared (97/374 blocks, 71/538 items); omits remaining color/variant tracks, stairs/slabs/walls/posts, colored tank walls, and extra signal boxes/detectors",
+    "Subset of upstream catalog declared (97/374 blocks, 71/538 items); omits remaining color/variant tracks, stairs/slabs/walls/posts, colored tank walls, extra signal boxes/detectors, and steel_shears (25/26 blast furnace recipes)",
     "Custom entities (Steam/Electric/Creative Locomotives, Tunnel Bore, WorldSpike/Tank/Cargo/VoidChest minecarts) and vanilla minecart Mixins (coupling/train physics) not yet ported",
     "Multiblock pattern validation, creosote/steam fluid transfer/pipes, and machine GUI screens/containers (CokeOven, BlastFurnace, Crusher, SteamBoiler, SteamOven, SteamTurbine) not yet wired to Horizon MenuPart",
     "Machine and signal runtime state is held in memory keyed by (dimension, pos) and not yet persisted into BlockEntity NBT compounds across world reloads",
-    "Upstream recipes (672), loot tables (375), worldgen ores/structures (30), tags, Patchouli book, custom particles, and JEI compat not yet emitted (clean-room horizon registries + cooking_fuel components only)",
-    "Live headless test spec updated in tests/headless_spec.json; awaiting orchestrator wave-level native-build"
+    "Remaining upstream recipes (646/672 incl. rolling/crusher/blast data files), loot tables for undeclared blocks (278/375), worldgen ores/structures (30), tags, Patchouli book, custom particles, and JEI compat not yet emitted",
+    "Blockstate overrides map property-less/rail Horizon templates to default visual variants (e.g. signal_*_box, detectors, boiler tanks, crusher); per-state dynamic blockstate properties (lit/facing/connection_type/mode) not yet declared on the 47 overridden blocks"
   ]
 }

@@ -6,9 +6,9 @@
     "ABA"
   ],
   "key": {
-    "A": "#c:ender_pearls",
-    "B": "#c:obsidians",
-    "C": "#c:chests/wooden"
+    "A": "minecraft:ender_pearl",
+    "B": "minecraft:obsidian",
+    "C": "minecraft:chest"
   },
   "result": {
     "id": "entangled:block"

@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "allthetweaks:block/atm_star_block"
+    },
+    {
+      "type": "single",
+      "resource": "allthetweaks:block/ender_pearl_block"
+    },
+    {
+      "type": "single",
+      "resource": "allthetweaks:block/greg_star_block"
+    },
+    {
+      "type": "single",
+      "resource": "allthetweaks:block/nether_star_block"
+    },
+    {
+      "type": "single",
+      "resource": "allthetweaks:block/trophy_atm"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "mod_id": "pylons",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-26d18dd36978/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,40 +23,295 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [block.pylons.expulsion_pylon] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [block.pylons.protection_pylon] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "3:assert_inventory",
       "ok": true,
-      "detail": "pylons:expulsion_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+      "detail": "pylons:protection_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.pylons.potion_filter] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [block.pylons.expulsion_pylon] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "5:assert_inventory",
       "ok": true,
-      "detail": "pylons:potion_filter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+      "detail": "pylons:expulsion_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [block.pylons.infusion_pylon] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_block",
+      "step": "7:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"pylons:protection_pylon\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"pylons:protection_pylon\"}"
+      "detail": "pylons:infusion_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"No pylons registered.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [block.pylons.interdiction_pylon] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_inventory",
+      "ok": true,
+      "detail": "pylons:interdiction_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.pylons.harvester_pylon] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_inventory",
+      "ok": true,
+      "detail": "pylons:harvester_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.pylons.block_filter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_inventory",
+      "ok": true,
+      "detail": "pylons:block_filter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.pylons.lifeless_filter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "pylons:lifeless_filter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.pylons.mob_filter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "pylons:mob_filter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.pylons.player_filter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_inventory",
+      "ok": true,
+      "detail": "pylons:player_filter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.pylons.potion_filter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_inventory",
+      "ok": true,
+      "detail": "pylons:potion_filter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"pylons:protection_pylon\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"pylons:protection_pylon\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"pylons:expulsion_pylon\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"pylons:expulsion_pylon\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"pylons:infusion_pylon\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"pylons:infusion_pylon\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"pylons:interdiction_pylon\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"pylons:interdiction_pylon\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"pylons:harvester_pylon\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"pylons:harvester_pylon\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.pylons.protection_pylon] from loot table pylons:blocks/protection_pylon\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_inventory",
+      "ok": true,
+      "detail": "pylons:protection_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.pylons.expulsion_pylon] from loot table pylons:blocks/expulsion_pylon\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_inventory",
+      "ok": true,
+      "detail": "pylons:expulsion_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.pylons.infusion_pylon] from loot table pylons:blocks/infusion_pylon\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_inventory",
+      "ok": true,
+      "detail": "pylons:infusion_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.pylons.interdiction_pylon] from loot table pylons:blocks/interdiction_pylon\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_inventory",
+      "ok": true,
+      "detail": "pylons:interdiction_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.pylons.harvester_pylon] from loot table pylons:blocks/harvester_pylon\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_inventory",
+      "ok": true,
+      "detail": "pylons:harvester_pylon count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"pylons"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Protection Pylon @ (0,100,0) [active] owner=unknown range=1x1 chunks filters=0/9 color=#E6A23C\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Protection Pylon' matched=True seen=['Gave 1 [item.pylons.block_filter] to Player93151', 'Gave 1 [block.pylons.harvester_pylon] to Player93151', 'Gave 1 [block.pylons.interdiction_pylon] to Player93151', 'Gave 1 [block.pylons.infusion_pylon] to Player93151', 'Gave 1 [block.pylons.expulsion_pylon] to Player93151']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added block filter: Protection Pylon @ (0,100,0) [active] owner=unknown range=1x1 chunks filters=1/9 color=#E6A23C\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='Added block filter' matched=True seen=['Gave 1 [item.pylons.lifeless_filter] to Player93151', 'Gave 1 [item.pylons.block_filter] to Player93151', 'Gave 1 [block.pylons.harvester_pylon] to Player93151', 'Gave 1 [block.pylons.interdiction_pylon] to Player93151', 'Gave 1 [block.pylons.infusion_pylon] to Player93151']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added mob filter: Interdiction Pylon @ (6,100,0) [active] owner=unknown range=1x1 chunks filters=1/9 color=#4B4453\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_message",
+      "ok": true,
+      "detail": "needle='Added mob filter' matched=True seen=['Gave 1 [item.pylons.mob_filter] to Player93151', 'Gave 1 [item.pylons.lifeless_filter] to Player93151', 'Gave 1 [item.pylons.block_filter] to Player93151', 'Gave 1 [block.pylons.harvester_pylon] to Player93151', 'Gave 1 [block.pylons.interdiction_pylon] to Player93151']"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added potion filter: Infusion Pylon @ (4,100,0) [active] owner=unknown range=global filters=1/9 color=#3CD46D\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_message",
+      "ok": true,
+      "detail": "needle='Added potion filter' matched=True seen=['Gave 1 [item.pylons.player_filter] to Player93151', 'Gave 1 [item.pylons.mob_filter] to Player93151', 'Gave 1 [item.pylons.lifeless_filter] to Player93151', 'Gave 1 [item.pylons.block_filter] to Player93151', 'Gave 1 [block.pylons.harvester_pylon] to Player93151']"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Installed Lifeless Filter: Interdiction Pylon @ (6,100,0) [active] owner=unknown range=25x25 chunks (lifeless) filters=2/9 color=#4B4453\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_message",
+      "ok": true,
+      "detail": "needle='Installed Lifeless Filter' matched=True seen=['Gave 1 [item.pylons.potion_filter] to Player93151', 'Gave 1 [item.pylons.player_filter] to Player93151', 'Gave 1 [item.pylons.mob_filter] to Player93151', 'Gave 1 [item.pylons.lifeless_filter] to Player93151', 'Gave 1 [item.pylons.block_filter] to Player93151']"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Updated: Protection Pylon @ (0,100,0) [paused] owner=unknown range=1x1 chunks filters=1/9 color=#E6A23C\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_message",
+      "ok": true,
+      "detail": "needle='paused' matched=True seen=['Changed the block at 0, 100, 0', 'Gave 1 [item.pylons.potion_filter] to Player93151', 'Gave 1 [item.pylons.player_filter] to Player93151', 'Gave 1 [item.pylons.mob_filter] to Player93151', 'Gave 1 [item.pylons.lifeless_filter] to Player93151']"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Updated: Protection Pylon @ (0,100,0) [paused] owner=unknown range=3x3 chunks filters=1/9 color=#E6A23C\"],\"ok\":true}"
+    },
+    {
+      "step": "55:assert_message",
+      "ok": true,
+      "detail": "needle='3x3 chunks' matched=True seen=['Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.pylons.potion_filter] to Player93151', 'Gave 1 [item.pylons.player_filter] to Player93151', 'Gave 1 [item.pylons.mob_filter] to Player93151']"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared filters: Protection Pylon @ (0,100,0) [paused] owner=unknown range=3x3 chunks filters=0/9 color=#E6A23C\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared filters' matched=True seen=['Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.pylons.potion_filter] to Player93151', 'Gave 1 [item.pylons.player_filter] to Player93151']"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Protection Pylon @ (0,100,0) [paused] owner=unknown range=3x3 chunks filters=0/9 color=#E6A23C | Infusion Pylon @ (4,100,0) [active] owner=unknown range=global filters=1/9 color=#3CD46D | Interdiction Pylon @ (6,100,0) [active] owner=unknown range=25x25 chunks (lifeless) filters=2/9 color="
+    },
+    {
+      "step": "59:assert_message",
+      "ok": true,
+      "detail": "needle='Protection Pylon' matched=True seen=['Changed the block at 6, 100, 0', 'Changed the block at 4, 100, 0', 'Changed the block at 2, 100, 0', 'Changed the block at 0, 100, 0', 'Gave 1 [item.pylons.potion_filter] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null",
-  "elapsed_s": 4.15
+  "log_tail": "Horizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/tin_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/uranium_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/zinc_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/iridium_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/ruby_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/peridot_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sapphire_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/cinnabar_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/fluorite_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_nether.json: unknown biome tag #c:is_nether: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/salt_end.json: unknown biome tag #c:is_end: skipped\nHorizon: biome modifiers over data packs: mod alltheores: data/alltheores/neoforge/biome_modifier/sulfur_overworld.json: unknown biome tag #c:is_overworld: skipped\nHorizon: worldgen data loaded in 346.188143ms\nHorizon: network recipes key: mods=301ef1 features=59a887 packs=364457 resources=09b3d1 defaults=2216b9 recipes=693ed1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 410.531388ms\nHorizon: network recipes key: mods=f283d0 features=2f61e3 packs=6645be resources=693f9f defaults=02d0d0 recipes=2df610\nHorizon: the network recipes are built (1455 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 10.88
 }

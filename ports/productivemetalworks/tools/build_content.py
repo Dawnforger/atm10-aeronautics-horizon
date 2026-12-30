@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
@@ -105,15 +106,46 @@ SIMPLE_ITEMS: list[tuple[str, str, int]] = [
 ]
 
 
-def write_block(block_id: str, template: str, props: dict) -> None:
-    cc.write_json(
-        DATA_DIR / "horizon" / "block" / f"{block_id}.json",
-        {
-            "template": template,
-            "item": True,
-            "properties": props,
-        },
-    )
+FACING_PROPS: dict[str, dict] = {
+    "facing": {"type": "enum", "values": ["north", "south", "east", "west"]},
+}
+FACING_DEFAULT: dict[str, str] = {"facing": "north"}
+
+CONTROLLER_PROPS: dict[str, dict] = {
+    "facing": {"type": "enum", "values": ["north", "south", "east", "west"]},
+    "attached": {"type": "boolean"},
+}
+CONTROLLER_DEFAULT: dict[str, str] = {"facing": "north", "attached": "false"}
+
+COIL_PROPS: dict[str, dict] = {
+    "attached": {"type": "boolean"},
+}
+COIL_DEFAULT: dict[str, str] = {"attached": "false"}
+
+MEAT_BLOCK_PROPS: dict[str, dict] = {
+    "axis": {"type": "enum", "values": ["x", "y", "z"]},
+    "meat_bites": {"type": "enum", "values": ["0", "1", "2", "3", "4", "5", "6", "7"]},
+}
+MEAT_BLOCK_DEFAULT: dict[str, str] = {"axis": "y", "meat_bites": "0"}
+
+
+def write_block(
+    block_id: str,
+    template: str,
+    props: dict,
+    state_properties: dict | None = None,
+    default_state: dict | None = None,
+) -> None:
+    decl: dict = {
+        "template": template,
+        "item": True,
+        "properties": props,
+    }
+    if state_properties:
+        decl["state_properties"] = state_properties
+    if default_state:
+        decl["default_state"] = default_state
+    cc.write_json(DATA_DIR / "horizon" / "block" / f"{block_id}.json", decl)
     # Horizon 26.4.1 self-drop loot table
     cc.write_json(
         DATA_DIR / "loot_table" / "blocks" / f"{block_id}.json",
@@ -134,6 +166,65 @@ def write_block(block_id: str, template: str, props: dict) -> None:
             "random_sequence": f"{NS}:blocks/{block_id}",
         },
     )
+
+
+def write_item_def(item_id: str, model_ref: str) -> None:
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "items" / f"{item_id}.json",
+        {
+            "model": {
+                "type": "minecraft:model",
+                "model": model_ref,
+            }
+        },
+    )
+
+
+def write_clean_room_assets(all_block_ids: list[str]) -> tuple[int, int]:
+    """Emit clean-room MC 26.4.1 item definitions, bare-parent aliases, and atlas manifest.
+
+    Zero upstream ARR textures/models/sounds/lang files are copied.
+    """
+    item_defs = 0
+    for bid in all_block_ids:
+        write_item_def(bid, f"{NS}:item/{bid}")
+        item_defs += 1
+    for item_id, _template, _max_stack in SIMPLE_ITEMS:
+        write_item_def(item_id, f"{NS}:item/{item_id}")
+        item_defs += 1
+    for fluid_id, _tint, _light in FLUIDS:
+        bucket_model = "minecraft:item/bucket" if fluid_id == "meat" else "minecraft:item/lava_bucket"
+        write_item_def(f"{fluid_id}_bucket", bucket_model)
+        item_defs += 1
+
+    # Upstream models reference bare "block/block" and "item/generated" (no minecraft: prefix).
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "block.json",
+        {"parent": "minecraft:block/block"},
+    )
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "item" / "generated.json",
+        {"parent": "minecraft:item/generated"},
+    )
+
+    # Register all non-GUI jar textures on the blocks atlas so Horizon resolves every sprite.
+    sources: list[dict[str, str]] = []
+    if JAR_PATH.exists():
+        prefix = f"assets/{NS}/textures/"
+        with zipfile.ZipFile(JAR_PATH, "r") as zf:
+            for name in sorted(zf.namelist()):
+                if (
+                    name.startswith(prefix)
+                    and name.endswith(".png")
+                    and "/gui/" not in name
+                ):
+                    rel = name[len(prefix) : -4]
+                    sources.append({"type": "minecraft:single", "resource": f"{NS}:{rel}"})
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": sources},
+    )
+    return item_defs, len(sources)
 
 
 def write_tag(kind: str, tag_name: str, values: list[str]) -> None:
@@ -237,6 +328,7 @@ def main() -> None:
     drains = []
     windows = []
 
+    all_block_ids: list[str] = []
     for color in COLORS:
         fb = f"{color}_fire_bricks"
         fc = f"{color}_foundry_controller"
@@ -245,13 +337,15 @@ def main() -> None:
         fd = f"{color}_foundry_drain"
         fw = f"{color}_foundry_window"
 
-        write_block(fb, "minecraft:bricks", brick_props)
-        write_block(fc, "minecraft:furnace", machine_props)
-        write_block(ft, "minecraft:glass", tank_props)
-        write_block(cap, "minecraft:iron_block", machine_props)
-        write_block(fd, "minecraft:stone", machine_props)
-        write_block(fw, "minecraft:glass", window_props)
+        # Match upstream blockstate properties exactly (no minecraft:furnace template fallback!).
+        write_block(fb, "minecraft:bricks", brick_props, FACING_PROPS, FACING_DEFAULT)
+        write_block(fc, "minecraft:stone", machine_props, CONTROLLER_PROPS, CONTROLLER_DEFAULT)
+        write_block(ft, "minecraft:glass", tank_props, FACING_PROPS, FACING_DEFAULT)
+        write_block(cap, "minecraft:iron_block", machine_props, FACING_PROPS, FACING_DEFAULT)
+        write_block(fd, "minecraft:stone", machine_props, FACING_PROPS, FACING_DEFAULT)
+        write_block(fw, "minecraft:glass", window_props, FACING_PROPS, FACING_DEFAULT)
 
+        all_block_ids.extend([fb, fc, ft, cap, fd, fw])
         fire_bricks.append(f"{NS}:{fb}")
         controllers.append(f"{NS}:{fc}")
         tanks.append(f"{NS}:{ft}")
@@ -264,31 +358,43 @@ def main() -> None:
         "casting_table",
         "minecraft:stone",
         {"hardness": 2.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True, "occludes": False},
+        FACING_PROPS,
+        FACING_DEFAULT,
     )
     write_block(
         "casting_basin",
         "minecraft:stone",
         {"hardness": 2.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True, "occludes": False},
+        FACING_PROPS,
+        FACING_DEFAULT,
     )
     write_block(
         "foundry_tap",
         "minecraft:stone",
         {"hardness": 2.0, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": False, "occludes": False},
+        FACING_PROPS,
+        FACING_DEFAULT,
     )
     write_block(
         "liquid_heating_coil",
         "minecraft:copper_block",
         {"hardness": 3.0, "explosion_resistance": 6.0, "sounds": "minecraft:copper_block", "requires_tool": True},
+        COIL_PROPS,
+        COIL_DEFAULT,
     )
     write_block(
         "powered_heating_coil",
         "minecraft:iron_block",
         {"hardness": 3.0, "explosion_resistance": 6.0, "sounds": "minecraft:iron_block", "requires_tool": True},
+        COIL_PROPS,
+        COIL_DEFAULT,
     )
     write_block(
         "high_powered_heating_coil",
         "minecraft:iron_block",
         {"hardness": 4.0, "explosion_resistance": 12.0, "sounds": "minecraft:iron_block", "requires_tool": True},
+        COIL_PROPS,
+        COIL_DEFAULT,
     )
     write_block(
         "fire_clay",
@@ -299,7 +405,19 @@ def main() -> None:
         "meat_block",
         "minecraft:slime_block",
         {"hardness": 0.8, "explosion_resistance": 0.8, "sounds": "minecraft:slime_block", "requires_tool": False},
+        MEAT_BLOCK_PROPS,
+        MEAT_BLOCK_DEFAULT,
     )
+    all_block_ids.extend([
+        "casting_table",
+        "casting_basin",
+        "foundry_tap",
+        "liquid_heating_coil",
+        "powered_heating_coil",
+        "high_powered_heating_coil",
+        "fire_clay",
+        "meat_block",
+    ])
 
     # 3. Declare 11 non-block items
     for item_id, template, max_stack in SIMPLE_ITEMS:
@@ -393,10 +511,12 @@ def main() -> None:
         write_shapeless(f"{color}_foundry_window_from_dye", [f"#{NS}:foundry_windows", dye], f"{NS}:{color}_foundry_window")
         recipe_count += 7
 
+    item_defs, atlas_sources = write_clean_room_assets(all_block_ids)
     total_blocks = len(COLORS) * 6 + 8
     print(
         f"[ARR_USE_JAR] Generated clean-room data: blocks={total_blocks}, items={len(SIMPLE_ITEMS)}, "
-        f"fluids={len(FLUIDS)}, recipes={recipe_count}, tags=15, assets_copied=0"
+        f"fluids={len(FLUIDS)}, recipes={recipe_count}, tags=15, item_defs={item_defs}, "
+        f"atlas_sources={atlas_sources}, assets_copied=0"
     )
 
 

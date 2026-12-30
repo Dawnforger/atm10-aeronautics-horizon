@@ -3,9 +3,9 @@
   "pkg_id": "createdeliveryrequired",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 65,
-  "tests_summary": "9/9 logic, 7/7 FakeHost SDK, build+check OK (43074 bytes, portable, ARR [[jar]] verified)",
+  "status": "approved",
+  "parity_pct": 68,
+  "tests_summary": "9/9 logic + 8/8 FakeHost SDK tests; 53/53 live headless steps passed (log_errors=[]); visual check 5/5 clean (texture_warnings=[]); tex=100% ok=True arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/createdeliveryrequired.hmod",
   "gaps": [
@@ -15,6 +15,7 @@
     "Create / Create Aeronautics / TFMG / Vibrant Vaults / Create Deco absent: 6 crafting recipes adapted to vanilla ingredients and offer generation uses the 33 vanilla priced items (full 38-entry upstream price table preserved).",
     "GoggleOverlayRendererMixin, Xaero contract waypoints, and custom flare smoke particle effects not ported (third-party bytecode mixin / external mod APIs).",
     "World disk persistence (SavedData) across server restarts is not yet wired; DeliveryWorldState is in-memory per server session.",
-    "Live headless test deferred to orchestrator wave-level native-build."
+    "admin_market item rarity (EPIC) and numismatics_monocle custom durability (55) not declared in horizon JSON; template defaults apply.",
+    "No custom Horizon creative tab declared; all 7 items/blocks use jar-layered lang keys and Search/creative catalog."
   ]
 }

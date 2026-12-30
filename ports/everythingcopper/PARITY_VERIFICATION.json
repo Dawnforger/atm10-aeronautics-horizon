@@ -1,0 +1,19 @@
+{
+  "port_id": "everythingcopper",
+  "verdict": "APPROVED",
+  "parity_pct": 88,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "everythingcopper-1.21.1-2.4.5.jar is CurseForge-only (not on Modrinth), so `cargo-horizon-mod check <file.hmod>` returns `not found by SHA-512` for its `[[jar]]` entry; check.sh verifies the locally staged jar at ~/.local/share/horizon/jars/1ee693866bfd...jar matches SHA-512.",
+    "Copper Golem uses a `minecraft:iron_golem` entity proxy with custom name and in-memory weathering/wax state (`GolemRecord`); custom entity model/renderer, NBT persistence across restarts, and per-state speed modifier (1.1/1.0/0.9/0.8) are not yet wired.",
+    "Weathering Station uses direct right-click hand interactions (water bucket / copper item / empty hand) with NBT persistence instead of a custom client GUI screen/BER, and its clean-room `minecraft:cauldron` blockstate override shows the dry model (`wet` property absent on template).",
+    "Copper Hopper registers its own `everythingcopper:copper_hopper` block entity type with waxing/scraping/random-tick weathering, but does not reimplement full custom hopper item transfer logic inside `block_entity_tick`.",
+    "Custom `everythingcopper:scrape` and `everythingcopper:wax_on` crafting recipe serializers, NeoForge Global Loot Modifiers (village/dungeon/mineshaft chest injections), advancements, JEI integration, and ProductiveBees compat recipes are omitted.",
+    "Dynamic item name/model switching based on `oxidation_state`/`waxed` components (1.21 `overrides` predicates -> 26.4.1 `select`/`range_dispatch`) and custom copper armor layer textures rely on client asset overrides; jar `en_us.json` omits base `item.everythingcopper.<tool/armor>` (11 keys, using `<state>_*` dynamically) and `effect.everythingcopper.copper_poisoning`.",
+    "cargo-horizon-mod check notes that unit test code constructs `RegisterCommandsEvent` field by field (`src/lib.rs`, test-only); runtime code uses the event lent by Horizon."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 97 Rust-declared blocks, 12 standalone items, 97 loot tables, 73 recipes, 1 mob_effect color=12741452, 117-sprite blocks.json atlas). Verified dist/everythingcopper.hmod (140,877 B, 317 entries, SHA-256 0f4101a3..., texture_audit 100% ok=True, STATIC_OK #593). After #587 fixes (stone floor under copper_anvil + weathering_station_dry override), live wave_verify.py passed 53/53 steps in 20.83s (0 log_errors, 0 weathering_station_dry warnings). Visual check PASS 11/11 placed in everythingcopper_blocks.png, 0 checkerboards, 0 texture warnings (11th ID copper_nugget_block was verifier guess)."
+}

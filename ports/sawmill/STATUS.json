@@ -3,17 +3,19 @@
   "pkg_id": "sawmill",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "10/10 logic tests, 5/5 FakeHost SDK tests, content build + use-jar verified, .hmod built & checked (33228 B, nightly-portable)",
+  "status": "approved",
+  "parity_pct": 82,
+  "declared_blocks": 1,
+  "declared_items": 0,
+  "tests_summary": "11/11 logic tests, 6/6 FakeHost SDK tests, MC 26.4.1 loot/advancement/recipe/53 villager_trade/5 trade_set JSONs, atomic craft transaction, .hmod built & checked (57716 B, nightly-portable, 75 entries, 0 ARR leaks), headless 25/25 passed, visual check PASS 1/1",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sawmill.hmod",
+  "hmod_sha256": "9fad43fe0ebfe6a3ffd995d0e7e53c7ea6d87ca4ef564f5581aec9c1838fdbe4",
   "gaps": [
     "ARR_USE_JAR: client-only [[jar]] layer (--take assets/sawmill) supplies original textures/models/sounds/lang on clients; dedicated servers and headless runs omit the jar, so Carpenter work_sound is omitted from ProfessionDefinition to prevent UnknownSound refusal.",
     "Custom WoodcuttingScreen GUI (sawmill_search.png / wide layout / live text search box) replaced by a server-authoritative 54-slot chest menu (open_menu + menu_clicked) with paging, 1x/MAX mode, and live filter toggles (planks_only_one, allow_non_blocks, allow_non_variants).",
-    "Dynamic recipe scanning across arbitrary modded WoodTypeRegistry / RecipeManager entries (upstream Moonlight + RecipeManagerMixin) is replaced by a deterministic pure-Rust catalog covering all 12 vanilla wood families (oak, spruce, birch, jungle, acacia, dark_oak, mangrove, cherry, pale_oak, bamboo, crimson, warped), pairwise log conversions, bamboo mosaic, and non-variant wood recipes.",
-    "Carpenter villager profession & POI (sawmill:carpenter -> sawmill:sawmill) are registered natively via register_villager_professions, and all 14 trades (12 vanilla + 2 optional Supplementaries compat) are modeled in rules.rs and shown via /sawmill trades, but biome-aware dynamic Moonlight trade listings are not yet bound as Horizon trade-set JSON.",
+    "Dynamic recipe scanning across arbitrary modded WoodTypeRegistry / RecipeManager entries (upstream Moonlight + RecipeManagerMixin) is replaced by a deterministic pure-Rust catalog covering all 12 vanilla wood families (1105 recipes), pairwise log conversions, bamboo mosaic, and non-variant wood recipes.",
     "Village carpenter house structures (13 upstream .nbt files, 3 chest loot tables, Repurposed Structures compat) are not copied under ARR_USE_JAR and are not injected into village jigsaw pools (spawn weights are modeled in rules.rs).",
-    "Third-party integrations (JEI, EMI, REI, KubeJS recipe schema, Create Mechanical Saw compat) are out of scope."
+    "Waterlogged state property from upstream WaterBlock is not added to the minecraft:stonecutter template; optional Supplementaries compat trades (fine_wood, hat_stand \u2014 both L4) and third-party integrations (JEI, EMI, REI, KubeJS recipe schema, Create Mechanical Saw compat) are out of scope."
   ]
 }

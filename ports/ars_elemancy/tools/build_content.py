@@ -21,19 +21,21 @@ MOD_DIR = PORT_DIR / "mod"
 DATA_DIR = MOD_DIR / "data"
 ASSETS_DIR = MOD_DIR / "assets"
 
-# Exact 7 elemental schools from Ars Elemancy (ModItems / ArsNouveauRegistry)
+# Exact 7 elemental schools from Ars Elemancy (ModItems / ArsNouveauRegistry / AAMaterials)
+# (school_id, sub_schools, has_earth, equip_sound)
 SCHOOLS = [
-    ("tempest", ("water", "air"), False),
-    ("mire", ("water", "earth"), True),
-    ("silt", ("earth", "air"), True),
-    ("lava", ("fire", "earth"), True),
-    ("vapor", ("fire", "water"), False),
-    ("cinder", ("fire", "air"), False),
-    ("elemancer", ("fire", "water", "earth", "air"), True),
+    ("tempest", ("water", "air"), False, "minecraft:entity.lightning_bolt.thunder"),
+    ("mire", ("water", "earth"), True, "minecraft:entity.slime.jump"),
+    ("silt", ("earth", "air"), True, "minecraft:entity.breeze.shoot"),
+    ("lava", ("fire", "earth"), True, "minecraft:block.lava.ambient"),
+    ("vapor", ("fire", "water"), False, "minecraft:block.brewing_stand.brew"),
+    ("cinder", ("fire", "air"), False, "minecraft:entity.generic.burn"),
+    ("elemancer", ("fire", "water", "earth", "air"), True, "minecraft:block.amethyst_block.resonate"),
 ]
 
 # Armor tiers from AAMaterials + LightArmorE / MediumArmorE / HeavyArmorE
 # (tier_id, dur_mult, ench, toughness, kb_earth, kb_other, protection[H,C,L,B], suffixes[H,C,L,B])
+# Note: in upstream AAMaterials.java, heavy_elemancer specifically has kb=0.05 (not 0.10).
 ARMOR_TIERS = [
     (
         "light",
@@ -69,11 +71,12 @@ ARMOR_TIERS = [
 
 # Vanilla armor base durability per slot (ArmorItem.Type.getDurability)
 SLOT_BASE_DUR = {"head": 11, "chest": 16, "legs": 15, "feet": 13}
+# Use diamond templates so armor matches upstream ModItems.ArmorProp() (not fireResistant).
 SLOT_TEMPLATE = {
-    "head": "minecraft:netherite_helmet",
-    "chest": "minecraft:netherite_chestplate",
-    "legs": "minecraft:netherite_leggings",
-    "feet": "minecraft:netherite_boots",
+    "head": "minecraft:diamond_helmet",
+    "chest": "minecraft:diamond_chestplate",
+    "legs": "minecraft:diamond_leggings",
+    "feet": "minecraft:diamond_boots",
 }
 SLOT_TAG_NAME = {
     "head": "head_armor",
@@ -99,63 +102,72 @@ def build_items() -> dict[str, list[str]]:
     all_ids: list[str] = []
     by_slot: dict[str, list[str]] = {"head": [], "chest": [], "legs": [], "feet": []}
 
-    # 1. 7 Fused Essences
-    for school, _subs, _has_earth in SCHOOLS:
+    # 1. 7 Fused Essences (ModItems.itemProps: stacksTo(64), default common rarity)
+    for school, _subs, _has_earth, _equip_sound in SCHOOLS:
         item_id = f"{school}_essence"
-        rarity = "rare" if school == "elemancer" else "uncommon"
         write_json(
             item_root / f"{item_id}.json",
             {
                 "template": "minecraft:amethyst_shard",
                 "max_stack_size": 64,
-                "rarity": rarity,
+                "rarity": "common",
             },
         )
         all_ids.append(f"ars_elemancy:{item_id}")
 
-    # 2. 7 Elemental Foci
-    for school, _subs, has_earth in SCHOOLS:
+    # 2. 7 Elemental Foci (ModItems.focusProps: stacksTo(1), fireResistant, EPIC)
+    for school, _subs, has_earth, _equip_sound in SCHOOLS:
         item_id = f"{school}_focus"
-        rarity = "epic" if school == "elemancer" else "rare"
-        decl: dict[str, object] = {
-            "template": "minecraft:amethyst_shard",
-            "max_stack_size": 1,
-            "rarity": rarity,
+        components: dict[str, object] = {
+            "minecraft:damage_resistant": {"types": "#minecraft:is_fire"},
         }
         if has_earth:
-            decl["components"] = {
-                "minecraft:attribute_modifiers": [
-                    {
-                        "type": "minecraft:knockback_resistance",
-                        "id": f"ars_elemancy:{item_id}_knockback_resistance",
-                        "amount": 0.2,
-                        "operation": "add_value",
-                        "slot": "offhand",
-                    }
-                ]
-            }
-        write_json(item_root / f"{item_id}.json", decl)
-        all_ids.append(f"ars_elemancy:{item_id}")
-
-    # 3. 7 Elemental Bangles
-    for school, _subs, _has_earth in SCHOOLS:
-        item_id = f"{school}_bangle"
-        rarity = "epic" if school == "elemancer" else "rare"
+            # Modifier ID matches mod/src/lib.rs (`{path}_focus_kb`) so ItemAttributeModifiers::add
+            # deduplicates cleanly without doubling knockback resistance.
+            components["minecraft:attribute_modifiers"] = [
+                {
+                    "type": "minecraft:knockback_resistance",
+                    "id": f"ars_elemancy:{item_id}_focus_kb",
+                    "amount": 0.2,
+                    "operation": "add_value",
+                    "slot": "offhand",
+                }
+            ]
         write_json(
             item_root / f"{item_id}.json",
             {
                 "template": "minecraft:amethyst_shard",
                 "max_stack_size": 1,
-                "rarity": rarity,
+                "rarity": "epic",
+                "components": components,
             },
         )
         all_ids.append(f"ars_elemancy:{item_id}")
 
-    # 4. 84 Armor pieces (7 schools x 3 tiers x 4 slots)
-    for school, _subs, has_earth in SCHOOLS:
-        rarity = "epic" if school == "elemancer" else "rare"
+    # 3. 7 Elemental Bangles (ModItems.bangleProps: stacksTo(1), fireResistant, EPIC)
+    for school, _subs, _has_earth, _equip_sound in SCHOOLS:
+        item_id = f"{school}_bangle"
+        write_json(
+            item_root / f"{item_id}.json",
+            {
+                "template": "minecraft:amethyst_shard",
+                "max_stack_size": 1,
+                "rarity": "epic",
+                "components": {
+                    "minecraft:damage_resistant": {"types": "#minecraft:is_fire"},
+                },
+            },
+        )
+        all_ids.append(f"ars_elemancy:{item_id}")
+
+    # 4. 84 Armor pieces (7 schools x 3 tiers x 4 slots; ModItems.ArmorProp: stacksTo(1), EPIC)
+    for school, _subs, has_earth, equip_sound in SCHOOLS:
         for tier_id, dur_mult, ench, toughness, kb_earth, kb_other, prot_map, suffix_map in ARMOR_TIERS:
-            kb_res = kb_earth if has_earth else kb_other
+            if tier_id == "heavy" and school == "elemancer":
+                # Upstream AAMaterials.java explicitly sets heavy_elemancer KB res to 0.05f.
+                kb_res = 0.05
+            else:
+                kb_res = kb_earth if has_earth else kb_other
             for slot in ("head", "chest", "legs", "feet"):
                 item_id = f"{school}_{suffix_map[slot]}"
                 max_damage = SLOT_BASE_DUR[slot] * dur_mult
@@ -191,11 +203,15 @@ def build_items() -> dict[str, list[str]]:
                     {
                         "template": SLOT_TEMPLATE[slot],
                         "max_stack_size": 1,
-                        "rarity": rarity,
+                        "rarity": "epic",
                         "components": {
                             "minecraft:max_damage": max_damage,
                             "minecraft:enchantable": {"value": ench},
-                            "minecraft:equippable": {"slot": SLOT_EQUIP_GROUP[slot]},
+                            "minecraft:equippable": {
+                                "slot": SLOT_EQUIP_GROUP[slot],
+                                "equip_sound": equip_sound,
+                                "asset_id": "minecraft:diamond",
+                            },
                             "minecraft:attribute_modifiers": modifiers,
                         },
                     },
@@ -233,8 +249,26 @@ def build_creative_tab(all_ids: list[str]) -> None:
     )
 
 
+def build_item_defs(all_ids: list[str]) -> int:
+    """Emit clean-room MC 26.4.1 items/*.json model dispatch pointers (ARR-safe)."""
+    defs_root = ASSETS_DIR / "ars_elemancy" / "items"
+    for fq in all_ids:
+        _ns, path = fq.split(":", 1)
+        write_json(
+            defs_root / f"{path}.json",
+            {
+                "model": {
+                    "type": "minecraft:model",
+                    "model": f"ars_elemancy:item/{path}",
+                }
+            },
+        )
+    return len(all_ids)
+
+
 def main() -> None:
-    # Ensure ARR compliance: never retain upstream assets in mod/assets/
+    # Ensure ARR compliance: clear mod/assets/ so zero upstream files ever remain,
+    # then regenerate ONLY clean-room 26.4.1 items/*.json dispatch pointers.
     if ASSETS_DIR.exists():
         for child in ASSETS_DIR.iterdir():
             if child.is_dir():
@@ -255,11 +289,12 @@ def main() -> None:
     groups = build_items()
     tag_count = build_tags(groups)
     build_creative_tab(groups["all"])
+    def_count = build_item_defs(groups["all"])
 
     print(
         f"[ARR_USE_JAR] Generated {len(groups['all'])} clean-room item defs, "
-        f"{tag_count} minecraft item tags, 1 creative tab. "
-        f"mod/assets/ kept empty (assets layered via [[jar]])."
+        f"{tag_count} minecraft item tags, 1 creative tab, and {def_count} clean-room "
+        f"assets/ars_elemancy/items/*.json pointers (textures/models layered via [[jar]])."
     )
 
 

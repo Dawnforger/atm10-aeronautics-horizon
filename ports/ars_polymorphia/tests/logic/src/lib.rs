@@ -144,6 +144,7 @@ mod tests {
     #[test]
     fn constants_match_upstream_sprites_and_protocol() {
         assert_eq!(PAYLOAD_VERSION, "1");
+        assert!(MAX_CLIENT_RESULT_CACHE >= MAX_SYNC_RECIPES);
         for sprite in [
             SPRITE_SELECTOR,
             SPRITE_SELECTOR_HOVER,
@@ -308,5 +309,115 @@ mod tests {
             select_tab_completions("ars_polymorphia status", &recipes),
             Vec::<String>::new()
         );
+        assert_eq!(
+            select_tab_completions("  /ars_polymorphia select ars_", &recipes),
+            vec!["ars_nouveau:archwood_planks".to_owned()]
+        );
+    }
+
+    #[test]
+    fn multi_row_popup_centering_and_icon_rect() {
+        let panel = [100.0, 80.0, 176.0, 166.0];
+        let layout = WidgetLayout::compute(panel, 5, Some([480.0, 270.0]));
+        assert_eq!(layout.outputs.len(), 5);
+        // Row 0 has 4 items, row 1 has 1 item centered over the selector button.
+        let sel_center_x = layout.selector[0] + SELECTOR_SIZE[0] * 0.5;
+        let row1_center_x = layout.outputs[4][0] + OUTPUT_SIZE[0] * 0.5;
+        assert!((row1_center_x - sel_center_x).abs() < 0.01);
+        assert!(layout.outputs[4][1] < layout.outputs[0][1]);
+
+        let icon = item_icon_rect(layout.outputs[0]);
+        assert_eq!(icon[2], 16.0);
+        assert_eq!(icon[3], 16.0);
+        assert!((icon[0] - (layout.outputs[0][0] + 4.5)).abs() < 0.01);
+        assert!((icon[1] - (layout.outputs[0][1] + 4.5)).abs() < 0.01);
+    }
+
+    #[test]
+    fn has_open_target_menu_and_ui_helpers() {
+        let mut reg = PolymorphRegistry::new();
+        let p = 99u128;
+        assert!(!reg.has_open_target_menu(p));
+        assert!(!reg.on_menu_open(p, "minecraft:chest", Some([0, 64, 0])));
+        assert!(!reg.has_open_target_menu(p));
+        assert!(reg.on_menu_open(p, "ars_nouveau:crafting_terminal", Some([1, 64, 1])));
+        assert!(reg.has_open_target_menu(p));
+        reg.on_menu_close(p);
+        assert!(!reg.has_open_target_menu(p));
+        assert!(reg.on_menu_open(p, "ars_nouveau:storage_lectern", Some([1, 64, 1])));
+        reg.on_player_logout(p);
+        assert!(!reg.has_open_target_menu(p));
+
+        assert_eq!(format_selector_tooltip(1), "1 matching recipe");
+        assert_eq!(format_selector_tooltip(3), "3 matching recipes");
+        let mut ui = ClientUiState::default();
+        ui.apply_sync(SyncPayload {
+            selected: None,
+            recipes: pair(),
+        });
+        assert_eq!(ui.recipe_at(0), Some("minecraft:oak_planks"));
+        assert_eq!(ui.recipe_at(1), Some("ars_nouveau:archwood_planks"));
+        assert_eq!(ui.recipe_at(2), None);
+    }
+
+    #[test]
+    fn wire_codec_edge_case_rejections() {
+        // SelectPayload truncation, trailing bytes, invalid UTF-8, oversized length.
+        assert_eq!(SelectPayload::decode(&[]), Err(WireError::Truncated));
+        assert_eq!(SelectPayload::decode(&[3, 0, b'a', b':']), Err(WireError::Truncated));
+        assert_eq!(
+            SelectPayload::decode(&[4, 0, 0xFF, 0xFE, b'a', b'b']),
+            Err(WireError::InvalidUtf8)
+        );
+        let mut sel_trail = (SelectPayload {
+            recipe_id: "minecraft:stick".to_owned(),
+        })
+        .encode()
+        .unwrap();
+        sel_trail.push(0);
+        assert_eq!(SelectPayload::decode(&sel_trail), Err(WireError::TrailingBytes));
+        let too_long_len = ((MAX_RECIPE_ID_BYTES + 1) as u16).to_le_bytes();
+        assert_eq!(SelectPayload::decode(&too_long_len), Err(WireError::StringTooLong));
+
+        // SyncPayload invalid recipe id inside selected and recipes list.
+        let mut bad_sel = vec![1u8];
+        bad_sel.extend_from_slice(&3u16.to_le_bytes());
+        bad_sel.extend_from_slice(b"bad");
+        bad_sel.extend_from_slice(&0u16.to_le_bytes());
+        assert_eq!(SyncPayload::decode(&bad_sel), Err(WireError::InvalidRecipeId));
+
+        let mut bad_entry = vec![0u8];
+        bad_entry.extend_from_slice(&1u16.to_le_bytes());
+        bad_entry.extend_from_slice(&3u16.to_le_bytes());
+        bad_entry.extend_from_slice(b"bad");
+        assert_eq!(SyncPayload::decode(&bad_entry), Err(WireError::InvalidRecipeId));
+
+        // SyncPayload count exceeding MAX_SYNC_RECIPES.
+        let mut bad_count = vec![0u8];
+        bad_count.extend_from_slice(&((MAX_SYNC_RECIPES + 1) as u16).to_le_bytes());
+        assert_eq!(SyncPayload::decode(&bad_count), Err(WireError::TooManyRecipes));
+    }
+
+    #[test]
+    fn select_recipe_trimming_and_allow_global_and_reapply_fallback() {
+        let mut data = PlayerRecipeData::default();
+        let p = pair();
+        assert_eq!(data.observe_and_choose(&p), 0);
+        // Trimming whitespace works.
+        assert_eq!(
+            data.select_recipe("  ars_nouveau:archwood_planks  ", false),
+            Ok(Some(1))
+        );
+        // allow_global = true accepts valid non-matching id and stores as global preference.
+        assert_eq!(data.select_recipe("minecraft:stick", true), Ok(None));
+        assert_eq!(data.selected_recipe.as_deref(), Some("minecraft:stick"));
+        // Per-conflict choice for `p` still wins over global `minecraft:stick`.
+        assert_eq!(data.reapply_for_sync().selected.as_deref(), Some("ars_nouveau:archwood_planks"));
+
+        // Fresh conflict with unmatched global selection resolves to index 0.
+        let mut data2 = PlayerRecipeData::default();
+        data2.selected_recipe = Some("minecraft:stick".to_owned());
+        data2.observe_and_choose(&p);
+        assert_eq!(data2.reapply_for_sync().selected.as_deref(), Some("minecraft:oak_planks"));
     }
 }

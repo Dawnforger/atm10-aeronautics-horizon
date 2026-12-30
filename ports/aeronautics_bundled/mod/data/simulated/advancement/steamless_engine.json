@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "simulated:red_portable_engine"
+    },
+    "title": {
+      "translate": "advancement.simulated.steamless_engine"
+    },
+    "description": {
+      "translate": "advancement.simulated.steamless_engine.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "simulated:unpowered_steering",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

@@ -15,13 +15,34 @@ use rules::{
     Config, CHANNEL_MORPH, CHANNEL_UNMORPH, COMP_CUSTOM_TOME_NAME, COMP_DEFINED_MOD,
     COMP_IS_MORPHED, COMP_OG_DISPLAY_NAME, COMP_TOOL_CONTENT, MOD_ID, RECIPE_ATTACHMENT, TOME_ID,
 };
-use std::sync::Arc;
+use std::collections::BTreeMap;
+use std::sync::{Arc, RwLock};
 
 /// Shared runtime state across hooks and payload handlers.
 #[derive(Default)]
 pub struct State {
     pub config: Config,
     picker: picker::Picker,
+    /// Authoritative `ItemKey` slot -> namespaced id cache for `CraftingRecipeKindV2`.
+    item_ids: Arc<RwLock<BTreeMap<u32, String>>>,
+}
+
+fn cache_item_ids(map: &RwLock<BTreeMap<u32, String>>, host: &dyn Host) {
+    let mut next = BTreeMap::new();
+    for key in host.item_keys() {
+        let id = key.id(host);
+        if !id.is_empty() {
+            next.insert(mod_api::__private::parts_installation::item_key_slot(key), id);
+        }
+    }
+    if !next.is_empty() {
+        let mut guard = map.write().unwrap_or_else(|e| e.into_inner());
+        *guard = next;
+    }
+}
+
+fn item_ids_empty(map: &RwLock<BTreeMap<u32, String>>) -> bool {
+    map.read().unwrap_or_else(|e| e.into_inner()).is_empty()
 }
 
 #[derive(Default)]
@@ -47,20 +68,37 @@ pub struct AttachmentRecipeData;
 pub struct AttachmentKind {
     tome_key: ItemKey,
     config: Config,
+    item_ids: Arc<RwLock<BTreeMap<u32, String>>>,
 }
 
 impl AttachmentKind {
-    pub fn new(r: &mut dyn Registrar, config: Config) -> Self {
+    pub fn new(
+        r: &mut dyn Registrar,
+        config: Config,
+        item_ids: Arc<RwLock<BTreeMap<u32, String>>>,
+    ) -> Self {
         Self {
             tome_key: r.item_key(TOME_ID),
             config,
+            item_ids,
         }
     }
 
-    fn resolve_item_id(context: &dyn LoopContext, item: ItemKey) -> Option<String> {
+    fn resolve_item_id(&self, context: &dyn LoopContext, item: ItemKey) -> Option<String> {
+        // Resolve via the cached Host `item_keys()` -> `id()` map first; `item_key_slot` preserves
+        // mod-requested order and does NOT match `context.registry("minecraft:item")` indices.
+        let slot = mod_api::__private::parts_installation::item_key_slot(item);
+        if let Some(id) = self
+            .item_ids
+            .read()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&slot)
+            .cloned()
+        {
+            return Some(id);
+        }
         let names = context.registry("minecraft:item")?;
-        let slot = mod_api::__private::parts_installation::item_key_slot(item) as usize;
-        names.get(slot).cloned()
+        names.get(slot as usize).cloned()
     }
 
     fn find_pair(
@@ -75,13 +113,16 @@ impl AttachmentKind {
         let mut target: Option<(ItemStack, String)> = None;
 
         for stack in grid.cells.iter().flatten() {
+            if stack.count() == 0 {
+                continue;
+            }
             if stack.item() == self.tome_key && !game::is_morphed_flag(stack) {
                 if tome.is_some() {
                     return None;
                 }
                 tome = Some(stack.clone());
             } else {
-                let id = Self::resolve_item_id(context, stack.item())?;
+                let id = self.resolve_item_id(context, stack.item())?;
                 if !rules::is_target(
                     &self.config,
                     &id,
@@ -144,19 +185,24 @@ impl CraftingRecipeKindV2 for AttachmentKind {
                         Tag::Compound(cc) => Some(cc),
                         _ => None,
                     });
-                    if let Some(dm) = comps
+                    let defined = comps
                         .and_then(|cc| cc.get(&COMP_DEFINED_MOD.into()))
                         .and_then(|t| match t {
                             Tag::String(s) => Some(s.to_string_lossy()),
                             _ => None,
-                        })
-                    {
-                        return Some(dm);
-                    }
-                    c.get(&"id".into()).and_then(|t| match t {
-                        Tag::String(s) => Some(rules::mod_from_item_id(&self.config, &s.to_string_lossy())),
+                        });
+                    let id = c.get(&"id".into()).and_then(|t| match t {
+                        Tag::String(s) => Some(s.to_string_lossy()),
                         _ => None,
-                    })
+                    });
+                    if defined.is_none() && id.is_none() {
+                        return None;
+                    }
+                    Some(rules::resolve_defined_mod_key(
+                        &self.config,
+                        defined.as_deref(),
+                        id.as_deref().unwrap_or(""),
+                    ))
                 }
                 _ => None,
             })
@@ -169,12 +215,19 @@ impl CraftingRecipeKindV2 for AttachmentKind {
         let _ = attached.set_count(1);
         game::write_string(&mut attached, COMP_DEFINED_MOD, defined_mod);
 
-        // Encode the attached book into NBT using its known id and component patch.
+        // Encode the attached book into NBT using its known id, component patch, and scalar damage.
         let mut entry = Compound::new();
         entry.insert("id".into(), Tag::String(book_id.as_str().into()));
         entry.insert("count".into(), Tag::Int(1));
-        if let Some(comps) = attached.components() {
-            entry.insert("components".into(), Tag::Compound(comps.as_nbt().clone()));
+        let mut comp_nbt = attached
+            .components()
+            .map(|c| c.as_nbt().clone())
+            .unwrap_or_default();
+        if attached.damage() > 0 {
+            comp_nbt.insert("minecraft:damage".into(), Tag::Int(attached.damage() as i32));
+        }
+        if !comp_nbt.is_empty() {
+            entry.insert("components".into(), Tag::Compound(comp_nbt));
         }
         stored.push(Tag::Compound(entry));
 
@@ -242,7 +295,7 @@ const COMMANDS: [&str; 6] = [
     "akashictome morph <mod_id:word>",
     "akashictome unmorph",
     "akashictome extract",
-    "akashictome attach <item:word>",
+    "akashictome attach <item:id>",
 ];
 
 fn run_command(
@@ -324,26 +377,35 @@ fn run_command(
         }
         ["akashictome", "extract"] => {
             let living = host.living(entity)?;
-            let Some(held) = living.hand_item(&*host, Hand::Main) else {
-                return Some(Some("Hold a morphed Akashic Tome to extract.".to_string()));
-            };
-            let Some((clean_book, remaining_tome)) = game::extract_morphed(&*host, &s.config, &held)
-            else {
+            let mut extracted = None;
+            for hand in [Hand::Main, Hand::Off] {
+                if let Some(held) = living.hand_item(&*host, hand) {
+                    if let Some((clean_book, remaining_tome)) =
+                        game::extract_morphed(&*host, &s.config, &held)
+                    {
+                        extracted = Some((hand, clean_book, remaining_tome));
+                        break;
+                    }
+                }
+            }
+            let Some((hand, clean_book, remaining_tome)) = extracted else {
                 return Some(Some("Hold a morphed Akashic Tome to extract.".to_string()));
             };
             let extracted_id = game::item_id(&*host, &clean_book);
-            let _ = living.set_hand_item(host, Hand::Main, Some(remaining_tome));
+            let _ = living.set_hand_item(host, hand, Some(remaining_tome));
             let _ = game::give(host, uuid, clean_book);
             format!("Extracted {extracted_id} from Akashic Tome.")
         }
         ["akashictome", "attach"] => {
-            let Some(CommandArgumentValue::String(target_id)) = command.argument("item") else {
-                return Some(Some("Usage: /akashictome attach <item_id>".to_string()));
+            let target_id = match command.argument("item") {
+                Some(CommandArgumentValue::String(id)) => id.clone(),
+                Some(CommandArgumentValue::Id(id)) => id.to_string(),
+                _ => return Some(Some("Usage: /akashictome attach <item_id>".to_string())),
             };
-            if !rules::is_target(&s.config, target_id, 0, false, false) {
+            if !rules::is_target(&s.config, &target_id, 0, false, false) {
                 return Some(Some(format!("'{target_id}' is not a valid Akashic Tome target.")));
             }
-            let Some(book_key) = game::item_key(&*host, target_id) else {
+            let Some(book_key) = game::item_key(&*host, &target_id) else {
                 return Some(Some(format!("Unknown item '{target_id}'.")));
             };
             let Some(book_stack) = ItemStack::new(book_key, 1) else {
@@ -367,7 +429,8 @@ fn run_command(
 #[mod_api::horizon_mod]
 impl Hooks for Akashictome {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
-        let attachment = AttachmentKind::new(r, self.s.config.clone());
+        let attachment =
+            AttachmentKind::new(r, self.s.config.clone(), self.s.item_ids.clone());
         r.register_crafting_recipe_serializer_v2(RECIPE_ATTACHMENT, attachment);
 
         r.payload_handlers().registrar("1").play_to_server(
@@ -378,6 +441,12 @@ impl Hooks for Akashictome {
             unmorph_channel(),
             Arc::new(UnmorphRequest(self.s.clone())),
         );
+
+        let _ = r.register_setting(SettingSpec::toggle(
+            "hide_book_render",
+            "akashictome.configuration.Hide Book Render",
+            false,
+        ));
     }
 
     fn component_types(&self, _ctx: &RegistrationContext, event: &mut ComponentTypesEvent<'_>) {
@@ -496,7 +565,18 @@ impl Hooks for Akashictome {
         }
     }
 
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
+        cache_item_ids(&self.s.item_ids, host);
+    }
+
+    fn recipes_received(&self, host: &mut dyn ClientHost, _event: &mut RecipesReceivedEvent<'_>) {
+        cache_item_ids(&self.s.item_ids, host);
+    }
+
     fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
+        if item_ids_empty(&self.s.item_ids) {
+            cache_item_ids(&self.s.item_ids, host);
+        }
         if let Some(target_mod) = self.s.picker.take_pending_morph() {
             let bytes = rules::encode_morph_payload(&target_mod);
             let _ = host.send_payload_to_server(&morph_channel(), PayloadBytes(bytes));
@@ -553,7 +633,8 @@ impl Hooks for Akashictome {
             return;
         }
         let shift = host.modifiers().shift();
-        for (text, argb) in rules::build_tooltip_lines(&entries, shift) {
+        let shift_hint = host.translate("akashictome.misc.shift_for_info");
+        for (text, argb) in rules::build_tooltip_lines_localized(&entries, shift, shift_hint.as_deref()) {
             event.lines.push((Text::literal(text), argb));
         }
     }
@@ -601,6 +682,7 @@ impl Hooks for Akashictome {
 mod tests {
     use super::*;
     use crate::rules::MINECRAFT;
+    use mod_api::prelude::{ConfigHost, PlayersHost};
     use mod_api::testing::{self, FakeHost};
 
     fn setup_host() -> FakeHost {
@@ -611,11 +693,37 @@ mod tests {
                 Identifier::parse("occultism:dictionary_of_spirits").unwrap(),
                 Identifier::parse("botania:lexicon").unwrap(),
                 Identifier::parse("botania:petal_book").unwrap(),
+                Identifier::parse("immersiveengineering:tool").unwrap(),
+                Identifier::parse("primalmagick:lore_tablet_dirty").unwrap(),
+                Identifier::parse("thermalexpansion:guide_book").unwrap(),
                 Identifier::parse("minecraft:book").unwrap(),
                 Identifier::parse("minecraft:diamond_sword").unwrap(),
             ])
             .expect("resolve test items");
         host
+    }
+
+    struct MockLoopContext {
+        items: Arc<[String]>,
+        mods: LoadedMods,
+    }
+
+    impl LoopContext for MockLoopContext {
+        fn mod_recipe_property_contains(&self, _set: &str, _item: ItemKey) -> bool {
+            false
+        }
+        fn side(&self) -> LoopSide {
+            LoopSide::Server
+        }
+        fn registry(&self, name: &str) -> Option<Arc<[String]>> {
+            (name == "minecraft:item").then(|| self.items.clone())
+        }
+        fn setting(&self, _mod_id: &str, _key: &str) -> Option<String> {
+            None
+        }
+        fn mods(&self) -> LoadedMods {
+            self.mods.clone()
+        }
     }
 
     #[test]
@@ -756,6 +864,214 @@ mod tests {
             let nbt = tome.to_nbt(&host).expect("tome serializes to NBT");
             let roundtripped = ItemStack::from_nbt(&host, &nbt).expect("tome restores from NBT");
             assert_eq!(game::read_tool_content(&host, &roundtripped).len(), 1);
+        });
+    }
+
+    #[test]
+    fn attach_command_uses_id_kind_and_handles_both_variants() {
+        assert!(COMMANDS.contains(&"akashictome attach <item:id>"));
+        assert!(!COMMANDS.iter().any(|c| c.contains("<item:word>")));
+
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Akashictome::default()))];
+        testing::with_mods(entries.into(), || {
+            let _world = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let mut host = setup_host();
+            let _ = host.join(1, 1);
+            let s = State::default();
+            let dim = DimensionKey::OVERWORLD;
+            let player = host.player(1).expect("joined fake player");
+            let source = CommandSource::Player {
+                player,
+                permission: PermissionLevel::All,
+            };
+
+            let attach_sword = CommandInvocation::new(
+                vec!["akashictome".into(), "attach".into()],
+                vec![CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::String("minecraft:diamond_sword".into()),
+                )],
+                dim,
+                [0.0, 0.0, 0.0],
+            );
+            assert_eq!(
+                run_command(&s, &mut host, &source, &attach_sword).flatten().as_deref(),
+                Some("'minecraft:diamond_sword' is not a valid Akashic Tome target.")
+            );
+
+            let attach_unknown = CommandInvocation::new(
+                vec!["akashictome".into(), "attach".into()],
+                vec![CommandArgument::new(
+                    "item".into(),
+                    CommandArgumentValue::Id(Identifier::parse("nonexistent:codex").unwrap()),
+                )],
+                dim,
+                [0.0, 0.0, 0.0],
+            );
+            assert_eq!(
+                run_command(&s, &mut host, &source, &attach_unknown).flatten().as_deref(),
+                Some("Unknown item 'nonexistent:codex'.")
+            );
+        });
+    }
+
+    #[test]
+    fn attachment_recipe_resolves_keys_and_preserves_damage_and_suffixes() {
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Akashictome::default()))];
+        testing::with_mods(entries.into(), || {
+            let _world = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+            let host = setup_host();
+            let tome_key = game::item_key(&host, TOME_ID).unwrap();
+            let bot1_key = game::item_key(&host, "botania:lexicon").unwrap();
+            let bot2_key = game::item_key(&host, "botania:petal_book").unwrap();
+            let ie_key = game::item_key(&host, "immersiveengineering:tool").unwrap();
+            let book_key = game::item_key(&host, "minecraft:book").unwrap();
+            let dirty_key = game::item_key(&host, "primalmagick:lore_tablet_dirty").unwrap();
+
+            // Deliberately scrambled registry order: item_key_slot does NOT match these indices.
+            let ctx = MockLoopContext {
+                items: Arc::from([
+                    "minecraft:air".to_string(),
+                    "minecraft:stone".to_string(),
+                    "minecraft:dirt".to_string(),
+                ]),
+                mods: host.mods(),
+            };
+            let item_ids = Arc::new(RwLock::new(BTreeMap::new()));
+            {
+                let mut guard = item_ids.write().unwrap();
+                for key in [tome_key, bot1_key, bot2_key, ie_key, book_key, dirty_key] {
+                    guard.insert(
+                        mod_api::__private::parts_installation::item_key_slot(key),
+                        key.id(&host),
+                    );
+                }
+            }
+            let kind = AttachmentKind {
+                tome_key,
+                config: Config::default(),
+                item_ids,
+            };
+            assert_eq!(kind.decode("{}").unwrap(), AttachmentRecipeData);
+            assert_eq!(kind.write(&AttachmentRecipeData).unwrap(), "{}");
+
+            let tome = ItemStack::new(tome_key, 1).unwrap();
+            let mut ie_dmg0 = ItemStack::new(ie_key, 1).unwrap();
+            let _ = ie_dmg0.set_damage(0);
+            let mut ie_dmg3 = ItemStack::new(ie_key, 1).unwrap();
+            let _ = ie_dmg3.set_damage(3);
+            let bot1 = ItemStack::new(bot1_key, 1).unwrap();
+            let bot2 = ItemStack::new(bot2_key, 1).unwrap();
+            let vanilla = ItemStack::new(book_key, 1).unwrap();
+            let dirty = ItemStack::new(dirty_key, 1).unwrap();
+
+            // 1x1 rejected.
+            let g1 = CraftingGrid::new(1, 1, vec![Some(tome.clone())]).unwrap();
+            assert!(!kind.matches(&ctx, &AttachmentRecipeData, g1));
+
+            // Vanilla book, dirty tablet, and ie tool with damage=0 rejected.
+            for bad in [vanilla, dirty, ie_dmg0] {
+                let g = CraftingGrid::new(2, 1, vec![Some(tome.clone()), Some(bad)]).unwrap();
+                assert!(!kind.matches(&ctx, &AttachmentRecipeData, g));
+            }
+
+            // Two tomes rejected; two books rejected.
+            let g_two_tomes = CraftingGrid::new(2, 1, vec![Some(tome.clone()), Some(tome.clone())]).unwrap();
+            assert!(!kind.matches(&ctx, &AttachmentRecipeData, g_two_tomes));
+            let g_two_books = CraftingGrid::new(
+                2,
+                2,
+                vec![Some(tome.clone()), Some(bot1.clone()), Some(bot2.clone()), None],
+            )
+            .unwrap();
+            assert!(!kind.matches(&ctx, &AttachmentRecipeData, g_two_books));
+
+            // Damaged IE tool (damage=3) matches and preserves damage in tool_content NBT.
+            let g_ie = CraftingGrid::new(2, 1, vec![Some(tome.clone()), Some(ie_dmg3)]).unwrap();
+            assert!(kind.matches(&ctx, &AttachmentRecipeData, g_ie.clone()));
+            let out_ie = kind.assemble(&ctx, &AttachmentRecipeData, g_ie).unwrap();
+            let stored_ie = game::read_tool_content(&host, &out_ie);
+            assert_eq!(stored_ie.len(), 1);
+            assert_eq!(game::item_id(&host, &stored_ie[0]), "immersiveengineering:tool");
+            assert_eq!(stored_ie[0].damage(), 3);
+
+            // Morphed tome cannot accept attachments.
+            let morphed_ie =
+                game::get_shift_stack_for_mod(&host, &Config::default(), &out_ie, "immersiveengineering")
+                    .unwrap();
+            let g_morphed =
+                CraftingGrid::new(2, 1, vec![Some(morphed_ie.clone()), Some(bot1.clone())]).unwrap();
+            assert!(!kind.matches(&ctx, &AttachmentRecipeData, g_morphed));
+
+            // Extracting preserves non-tome scalar damage while stripping tome components.
+            let (clean_ie, _rem) =
+                game::extract_morphed(&host, &Config::default(), &morphed_ie).unwrap();
+            assert_eq!(clean_ie.damage(), 3);
+            assert!(!game::is_morphed_flag(&clean_ie));
+            assert!(clean_ie.get(&game::Nbt(COMP_DEFINED_MOD)).is_none());
+
+            // Duplicate mod suffixing works via AttachmentKind::assemble (botania -> botania0).
+            let g_b1 = CraftingGrid::new(2, 1, vec![Some(tome), Some(bot1)]).unwrap();
+            let out_b1 = kind.assemble(&ctx, &AttachmentRecipeData, g_b1).unwrap();
+            let g_b2 = CraftingGrid::new(2, 2, vec![Some(out_b1), None, Some(bot2), None]).unwrap();
+            let out_b2 = kind.assemble(&ctx, &AttachmentRecipeData, g_b2).unwrap();
+            let stored_b = game::read_tool_content(&host, &out_b2);
+            assert_eq!(stored_b.len(), 2);
+            assert_eq!(game::effective_mod(&host, &Config::default(), &stored_b[0]), "botania");
+            assert_eq!(game::effective_mod(&host, &Config::default(), &stored_b[1]), "botania0");
+        });
+    }
+
+    #[test]
+    fn custom_name_rename_exact_mod_priority_and_alias_morph() {
+        let entries = vec![ModEntry::new(MOD_ID, Box::new(Akashictome::default()))];
+        testing::with_mods(entries.into(), || {
+            let host = setup_host();
+            let cfg = Config::default();
+            let mut tome = ItemStack::new(game::item_key(&host, TOME_ID).unwrap(), 1).unwrap();
+            let occ = ItemStack::new(
+                game::item_key(&host, "occultism:dictionary_of_spirits").unwrap(),
+                1,
+            )
+            .unwrap();
+            let bot1 = ItemStack::new(game::item_key(&host, "botania:lexicon").unwrap(), 1).unwrap();
+            let bot2 =
+                ItemStack::new(game::item_key(&host, "botania:petal_book").unwrap(), 1).unwrap();
+            let thermal = ItemStack::new(
+                game::item_key(&host, "thermalexpansion:guide_book").unwrap(),
+                1,
+            )
+            .unwrap();
+
+            // Anvil rename -> morph -> unmorph -> re-rename -> morph picks up new name.
+            game::write_custom_name(&mut tome, "First Name");
+            let tome = game::attach_book(&host, &cfg, &tome, &occ).unwrap();
+            let morphed = game::get_shift_stack_for_mod(&host, &cfg, &tome, "occultism").unwrap();
+            assert!(game::read_custom_name(&morphed).unwrap().starts_with("First Name ("));
+
+            let mut unmorphed = game::get_shift_stack_for_mod(&host, &cfg, &morphed, MINECRAFT).unwrap();
+            assert_eq!(game::read_custom_name(&unmorphed).as_deref(), Some("First Name"));
+            assert!(unmorphed.get(&game::Nbt(COMP_CUSTOM_TOME_NAME)).is_none());
+
+            game::write_custom_name(&mut unmorphed, "Second Name");
+            let remorphed = game::get_shift_stack_for_mod(&host, &cfg, &unmorphed, "occultism").unwrap();
+            assert!(game::read_custom_name(&remorphed).unwrap().starts_with("Second Name ("));
+
+            // Exact defined_mod priority even when botania0 appears before botania.
+            let mut rev_tome = ItemStack::new(game::item_key(&host, TOME_ID).unwrap(), 1).unwrap();
+            let mut b0 = bot2;
+            game::write_string(&mut b0, COMP_DEFINED_MOD, "botania0");
+            let mut b = bot1;
+            game::write_string(&mut b, COMP_DEFINED_MOD, "botania");
+            game::write_tool_content(&host, &mut rev_tome, &[b0, b]);
+            let picked = game::get_shift_stack_for_mod(&host, &cfg, &rev_tome, "botania").unwrap();
+            assert_eq!(game::item_id(&host, &picked), "botania:lexicon");
+
+            // Mod alias resolution attaches thermalexpansion under thermalfoundation.
+            let alias_tome = game::attach_book(&host, &cfg, &unmorphed, &thermal).unwrap();
+            let morphed_tf =
+                game::get_shift_stack_for_mod(&host, &cfg, &alias_tome, "thermalfoundation").unwrap();
+            assert_eq!(game::item_id(&host, &morphed_tf), "thermalexpansion:guide_book");
         });
     }
 }

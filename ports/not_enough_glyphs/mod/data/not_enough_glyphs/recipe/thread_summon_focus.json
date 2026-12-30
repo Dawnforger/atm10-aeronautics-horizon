@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:bone",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_summon_focus",
+    "count": 1
+  }
+}

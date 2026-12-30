@@ -1,0 +1,22 @@
+{
+  "values": [
+    "productivebees:upgrade_base",
+    "productivebees:upgrade_productivity",
+    "productivebees:upgrade_productivity_2",
+    "productivebees:upgrade_productivity_3",
+    "productivebees:upgrade_productivity_4",
+    "productivebees:upgrade_time",
+    "productivebees:upgrade_time_2",
+    "productivebees:upgrade_simulator",
+    "productivebees:upgrade_block",
+    "productivebees:upgrade_range",
+    "productivebees:upgrade_child",
+    "productivebees:upgrade_adult",
+    "productivebees:upgrade_stability",
+    "productivebees:upgrade_gene_sampler",
+    "productivebees:upgrade_anti_teleport",
+    "productivebees:upgrade_entity_filter",
+    "productivebees:upgrade_pollen_sieve",
+    "productivebees:upgrade_biome"
+  ]
+}

@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/emerald_block_4x"
+        "recipes": [
+          "allthecompressed:compress/emerald_block_4x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

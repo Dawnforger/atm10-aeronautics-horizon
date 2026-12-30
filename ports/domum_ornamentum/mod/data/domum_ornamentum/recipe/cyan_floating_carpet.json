@@ -3,15 +3,9 @@
   "category": "misc",
   "group": "floating_carpets",
   "ingredients": [
-    {
-      "item": "minecraft:cyan_wool"
-    },
-    {
-      "item": "minecraft:cyan_wool"
-    },
-    {
-      "item": "minecraft:string"
-    }
+    "minecraft:cyan_wool",
+    "minecraft:cyan_wool",
+    "minecraft:string"
   ],
   "result": {
     "count": 3,

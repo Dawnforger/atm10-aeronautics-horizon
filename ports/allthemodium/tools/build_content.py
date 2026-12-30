@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
 import content_converter as cc
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/allthemodium-3.2.1_mc_1.21.1.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
@@ -127,15 +128,40 @@ def drop_self_loot(block_id: str) -> dict:
     }
 
 
-def drop_item_loot(item_id: str) -> dict:
+def drop_ore_loot(block_id: str, raw_item: str) -> dict:
+    """MC 26.4.1 ore loot table matching upstream Silk Touch + Fortune + explosion_decay."""
     return {
         "type": "minecraft:block",
         "pools": [
             {
                 "rolls": 1,
-                "entries": [{"type": "minecraft:item", "name": item_id}],
+                "entries": [
+                    {
+                        "type": "minecraft:alternatives",
+                        "children": [
+                            {
+                                "type": "minecraft:item",
+                                "condition": "minecraft:tool/can_silk_touch",
+                                "name": f"{NS}:{block_id}",
+                            },
+                            {
+                                "type": "minecraft:item",
+                                "modifier": [
+                                    {
+                                        "type": "minecraft:apply_bonus",
+                                        "enchantment": "minecraft:fortune",
+                                        "formula": "minecraft:ore_drops",
+                                    },
+                                    {"type": "minecraft:explosion_decay"},
+                                ],
+                                "name": raw_item,
+                            },
+                        ],
+                    }
+                ],
             }
         ],
+        "random_sequence": f"{NS}:blocks/{block_id}",
     }
 
 
@@ -187,7 +213,7 @@ def build_blocks() -> tuple[list[str], list[str], list[str]]:
                 "item": True,
             },
             mine="pickaxe",
-            loot=drop_item_loot(raw_drop),
+            loot=drop_ore_loot(bid, raw_drop),
         )
 
     # Storage / raw / alloy / heart blocks
@@ -414,7 +440,13 @@ def build_blocks() -> tuple[list[str], list[str], list[str]]:
         )
         add_block(
             f"{wood}_bookshelf",
-            {"template": "minecraft:bookshelf", "properties": {"hardness": 1.5, "sounds": "minecraft:oak_planks"}, "item": True},
+            {
+                "template": "minecraft:bookshelf",
+                "properties": {"hardness": 1.5, "sounds": "minecraft:oak_planks"},
+                "state_properties": {"axis": {"type": "enum", "values": ["x", "y", "z"]}},
+                "default_state": {"axis": "y"},
+                "item": True,
+            },
             mine="axe",
         )
         add_block(
@@ -450,6 +482,16 @@ def build_blocks() -> tuple[list[str], list[str], list[str]]:
             "properties": {"hardness": 0.0, "sounds": "minecraft:grass_block", "light": 10},
             "item": False,
         },
+        loot={
+            "type": "minecraft:block",
+            "pools": [
+                {
+                    "rolls": 1,
+                    "entries": [{"type": "minecraft:item", "name": f"{NS}:ancient_soulberries"}],
+                }
+            ],
+            "random_sequence": f"{NS}:blocks/ancient_cavevines",
+        },
     )
     add_block(
         "ancient_cavevines_plant",
@@ -457,6 +499,11 @@ def build_blocks() -> tuple[list[str], list[str], list[str]]:
             "template": "minecraft:cave_vines_plant",
             "properties": {"hardness": 0.0, "sounds": "minecraft:grass_block", "light": 10},
             "item": False,
+        },
+        loot={
+            "type": "minecraft:block",
+            "pools": [],
+            "random_sequence": f"{NS}:blocks/ancient_cavevines_plant",
         },
     )
 
@@ -478,6 +525,7 @@ def build_fluids() -> list[str]:
             {
                 "sprite": sprite,
                 "tint": tint,
+                "light_level": 15,
                 "world": {
                     "tick_delay": tick_delay,
                     "drop_off": drop_off,
@@ -723,131 +771,197 @@ def build_entity_and_loot() -> None:
     )
 
 
-def build_recipes() -> None:
-    """Emit clean-room Horizon 26.4.1 recipes for core Allthemodium progression."""
-    # Storage blocks <-> ingots <-> nuggets
-    for tier in ("allthemodium", "vibranium", "unobtainium"):
-        ingot = f"{NS}:{tier}_ingot"
-        nugget = f"{NS}:{tier}_nugget"
-        block = f"{NS}:{tier}_block"
-        raw = f"{NS}:raw_{tier}"
-        raw_block = f"{NS}:raw_{tier}_block"
-        dust = f"{NS}:{tier}_dust"
+# Single-item / concrete tag expansion for standalone MC 26.4.1 recipes (avoids unresolved #c: tags).
+TAG_TO_ITEMS: dict[str, str | list[str]] = {
+    "allthemodium:ancient_chiseled_stone_bricks": f"{NS}:ancient_chiseled_stone_bricks",
+    "allthemodium:ancient_cracked_stone_bricks": f"{NS}:ancient_cracked_stone_bricks",
+    "allthemodium:ancient_mossy_stone": f"{NS}:ancient_mossy_stone",
+    "allthemodium:ancient_planks": f"{NS}:ancient_planks",
+    "allthemodium:ancient_polished_stone": f"{NS}:ancient_polished_stone",
+    "allthemodium:ancient_smooth_stone": f"{NS}:ancient_smooth_stone",
+    "allthemodium:ancient_stone": f"{NS}:ancient_stone",
+    "allthemodium:ancient_stone_bricks": f"{NS}:ancient_stone_bricks",
+    "allthemodium:demonic_planks": f"{NS}:demonic_planks",
+    "allthemodium:soul_planks": f"{NS}:soul_planks",
+    "c:dusts/allthemodium": f"{NS}:allthemodium_dust",
+    "c:dusts/vibranium": f"{NS}:vibranium_dust",
+    "c:dusts/unobtainium": f"{NS}:unobtainium_dust",
+    "c:ingots/allthemodium": f"{NS}:allthemodium_ingot",
+    "c:ingots/vibranium": f"{NS}:vibranium_ingot",
+    "c:ingots/unobtainium": f"{NS}:unobtainium_ingot",
+    "c:ingots/vibranium_allthemodium_alloy": f"{NS}:vibranium_allthemodium_alloy_ingot",
+    "c:ingots/unobtainium_allthemodium_alloy": f"{NS}:unobtainium_allthemodium_alloy_ingot",
+    "c:ingots/unobtainium_vibranium_alloy": f"{NS}:unobtainium_vibranium_alloy_ingot",
+    "c:nuggets/allthemodium": f"{NS}:allthemodium_nugget",
+    "c:nuggets/vibranium": f"{NS}:vibranium_nugget",
+    "c:nuggets/unobtainium": f"{NS}:unobtainium_nugget",
+    "c:ores/allthemodium": [f"{NS}:allthemodium_ore", f"{NS}:allthemodium_slate_ore"],
+    "c:ores/vibranium": [f"{NS}:vibranium_ore", f"{NS}:other_vibranium_ore"],
+    "c:ores/unobtainium": f"{NS}:unobtainium_ore",
+    "c:raw_materials/allthemodium": f"{NS}:raw_allthemodium",
+    "c:raw_materials/vibranium": f"{NS}:raw_vibranium",
+    "c:raw_materials/unobtainium": f"{NS}:raw_unobtainium",
+    "c:storage_blocks/allthemodium": f"{NS}:allthemodium_block",
+    "c:storage_blocks/vibranium": f"{NS}:vibranium_block",
+    "c:storage_blocks/unobtainium": f"{NS}:unobtainium_block",
+    "c:storage_blocks/raw_allthemodium": f"{NS}:raw_allthemodium_block",
+    "c:storage_blocks/raw_vibranium": f"{NS}:raw_vibranium_block",
+    "c:storage_blocks/raw_unobtainium": f"{NS}:raw_unobtainium_block",
+    "c:storage_blocks/vibranium_allthemodium_alloy": f"{NS}:vibranium_allthemodium_alloy_block",
+    "c:storage_blocks/unobtainium_allthemodium_alloy": f"{NS}:unobtainium_allthemodium_alloy_block",
+    "c:storage_blocks/unobtainium_vibranium_alloy": f"{NS}:unobtainium_vibranium_alloy_block",
+}
 
-        write_recipe(
-            f"{tier}_block_from_ingots",
-            {
-                "type": "minecraft:crafting_shaped",
-                "pattern": ["###", "###", "###"],
-                "key": {"#": ingot},
-                "result": {"id": block, "count": 1},
-            },
-        )
-        write_recipe(
-            f"{tier}_ingots_from_block",
-            {
-                "type": "minecraft:crafting_shapeless",
-                "ingredients": [block],
-                "result": {"id": ingot, "count": 9},
-            },
-        )
-        write_recipe(
-            f"{tier}_ingot_from_nuggets",
-            {
-                "type": "minecraft:crafting_shaped",
-                "pattern": ["###", "###", "###"],
-                "key": {"#": nugget},
-                "result": {"id": ingot, "count": 1},
-            },
-        )
-        write_recipe(
-            f"{tier}_nuggets_from_ingot",
-            {
-                "type": "minecraft:crafting_shapeless",
-                "ingredients": [ingot],
-                "result": {"id": nugget, "count": 9},
-            },
-        )
-        write_recipe(
-            f"raw_{tier}_block",
-            {
-                "type": "minecraft:crafting_shaped",
-                "pattern": ["###", "###", "###"],
-                "key": {"#": raw},
-                "result": {"id": raw_block, "count": 1},
-            },
-        )
-        write_recipe(
-            f"raw_{tier}_from_block",
-            {
-                "type": "minecraft:crafting_shapeless",
-                "ingredients": [raw_block],
-                "result": {"id": raw, "count": 9},
-            },
-        )
-        for src_name, src_item, xp in ((f"raw_{tier}", raw, 2.0), (f"{tier}_dust", dust, 1.0)):
-            write_recipe(
-                f"smelting/{tier}_ingot_from_{src_name}",
-                {
-                    "type": "minecraft:smelting",
-                    "ingredient": src_item,
-                    "result": {"id": ingot},
-                    "experience": xp,
-                    "cookingtime": 200,
-                },
-            )
-            write_recipe(
-                f"blasting/{tier}_ingot_from_{src_name}",
-                {
-                    "type": "minecraft:blasting",
-                    "ingredient": src_item,
-                    "result": {"id": ingot},
-                    "experience": xp,
-                    "cookingtime": 100,
-                },
-            )
 
-    # Alloy blocks <-> ingots
+def _flatten_ing(ing: object) -> str | list[str] | None:
+    """Convert a 1.21.1 ingredient object into MC 26.4.1 flat string (or list of strings).
+
+    Returns None if the ingredient references an unported foreign mod item or tag.
+    """
+    if isinstance(ing, str):
+        return ing
+    if isinstance(ing, dict):
+        if "item" in ing:
+            iid = ing["item"]
+            if iid.startswith(f"{NS}:") or iid.startswith("minecraft:"):
+                return iid
+            return None
+        if "tag" in ing:
+            return TAG_TO_ITEMS.get(ing["tag"])
+    if isinstance(ing, list):
+        out: list[str] = []
+        for elem in ing:
+            f = _flatten_ing(elem)
+            if f is None:
+                return None
+            if isinstance(f, list):
+                out.extend(f)
+            else:
+                out.append(f)
+        return out[0] if len(out) == 1 else out
+    return None
+
+
+def _convert_vanilla_recipe(d: dict, declared_ids: set[str]) -> dict | None:
+    """Convert a 1.21.1 `minecraft:*` recipe to Horizon 26.4.1 flat schema."""
+    rtype = d.get("type", "")
+    if not rtype.startswith("minecraft:"):
+        return None
+    result = d.get("result")
+    if not isinstance(result, dict):
+        return None
+    rid = result.get("id", "")
+    if not (rid.startswith("minecraft:") or rid in declared_ids):
+        return None
+
+    out: dict = {"type": rtype}
+    if "category" in d:
+        out["category"] = d["category"]
+    if "group" in d:
+        out["group"] = d["group"]
+
+    if rtype == "minecraft:crafting_shaped":
+        key = {}
+        for k, v in d.get("key", {}).items():
+            fv = _flatten_ing(v)
+            if fv is None:
+                return None
+            key[k] = fv
+        out["pattern"] = d["pattern"]
+        out["key"] = key
+    elif rtype == "minecraft:crafting_shapeless":
+        ings = []
+        for v in d.get("ingredients", []):
+            fv = _flatten_ing(v)
+            if fv is None:
+                return None
+            ings.append(fv)
+        out["ingredients"] = ings
+    elif rtype in ("minecraft:smelting", "minecraft:blasting", "minecraft:smoking", "minecraft:campfire_cooking"):
+        fi = _flatten_ing(d.get("ingredient"))
+        if fi is None:
+            return None
+        out["ingredient"] = fi
+        if "experience" in d:
+            out["experience"] = d["experience"]
+        if "cookingtime" in d:
+            out["cookingtime"] = d["cookingtime"]
+    elif rtype == "minecraft:stonecutting":
+        fi = _flatten_ing(d.get("ingredient"))
+        if fi is None:
+            return None
+        out["ingredient"] = fi
+    elif rtype == "minecraft:smithing_transform":
+        for field in ("template", "base", "addition"):
+            fv = _flatten_ing(d.get(field))
+            if fv is None:
+                return None
+            out[field] = fv
+    else:
+        return None
+
+    # Normalize result
+    res_out = {"id": rid}
+    if result.get("count", 1) != 1:
+        res_out["count"] = result["count"]
+    elif rtype in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "minecraft:stonecutting"):
+        res_out["count"] = result.get("count", 1)
+    out["result"] = res_out
+    return out
+
+
+def build_recipes(declared_ids: set[str]) -> tuple[int, int]:
+    """Import all valid standalone upstream `minecraft:*` recipes + missing alloy/stripped recipes."""
+    import zipfile
+
+    written: dict[str, dict] = {}
+    skipped = 0
+    with zipfile.ZipFile(JAR_PATH) as z:
+        for name in sorted(z.namelist()):
+            if not (name.startswith(f"data/{NS}/recipe/") and name.endswith(".json")):
+                continue
+            rel = name[len(f"data/{NS}/recipe/") : -5]
+            raw = json.loads(z.read(name))
+            conv = _convert_vanilla_recipe(raw, declared_ids)
+            if conv is None:
+                skipped += 1
+                continue
+            write_recipe(rel, conv)
+            written[rel] = conv
+
+    # Ensure alloy dust smelting recipes exist (not present as minecraft:smelting in upstream).
     for alloy in (
         "vibranium_allthemodium_alloy",
         "unobtainium_allthemodium_alloy",
         "unobtainium_vibranium_alloy",
     ):
-        ingot = f"{NS}:{alloy}_ingot"
-        block = f"{NS}:{alloy}_block"
-        dust = f"{NS}:{alloy}_dust"
-        write_recipe(
-            f"{alloy}_block",
-            {
-                "type": "minecraft:crafting_shaped",
-                "pattern": ["###", "###", "###"],
-                "key": {"#": ingot},
-                "result": {"id": block, "count": 1},
-            },
-        )
-        write_recipe(
-            f"{alloy}_ingots_from_block",
-            {
-                "type": "minecraft:crafting_shapeless",
-                "ingredients": [block],
-                "result": {"id": ingot, "count": 9},
-            },
-        )
-        write_recipe(
-            f"smelting/{alloy}_ingot_from_dust",
-            {
+        rel = f"smelting/{alloy}_ingot_from_dust"
+        if rel not in written:
+            r = {
                 "type": "minecraft:smelting",
-                "ingredient": dust,
-                "result": {"id": ingot},
+                "ingredient": f"{NS}:{alloy}_dust",
+                "result": {"id": f"{NS}:{alloy}_ingot"},
                 "experience": 4.0,
                 "cookingtime": 200,
-            },
-        )
+            }
+            write_recipe(rel, r)
+            written[rel] = r
 
-    # Teleport pad
-    write_recipe(
-        "teleport_pad",
-        {
+    # Ensure stripped logs also craft into 4 planks.
+    for wood in ("ancient", "demonic", "soul"):
+        rel = f"{wood}_planks_from_stripped_{wood}_log"
+        if rel not in written:
+            r = {
+                "type": "minecraft:crafting_shapeless",
+                "ingredients": [f"{NS}:stripped_{wood}_log"],
+                "result": {"id": f"{NS}:{wood}_planks", "count": 4},
+            }
+            write_recipe(rel, r)
+            written[rel] = r
+
+    # Ensure teleport pad recipe exists if not already imported.
+    if "teleport_pad" not in written:
+        r = {
             "type": "minecraft:crafting_shaped",
             "pattern": ["NNN", "EPE", "NNN"],
             "key": {
@@ -856,75 +970,45 @@ def build_recipes() -> None:
                 "P": "minecraft:obsidian",
             },
             "result": {"id": f"{NS}:teleport_pad", "count": 1},
-        },
-    )
+        }
+        write_recipe("teleport_pad", r)
+        written["teleport_pad"] = r
 
-    # Piglich heart block
-    write_recipe(
-        "piglich_heart_block",
-        {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["###", "###", "###"],
-            "key": {"#": f"{NS}:piglich_heart"},
-            "result": {"id": f"{NS}:piglich_heart_block", "count": 1},
-        },
-    )
-
-    # Foods
-    write_recipe(
-        "allthemodium_apple",
-        {
-            "type": "minecraft:crafting_shaped",
-            "pattern": [" N ", "NAN", " N "],
-            "key": {"N": f"{NS}:allthemodium_nugget", "A": "minecraft:apple"},
-            "result": {"id": f"{NS}:allthemodium_apple", "count": 1},
-        },
-    )
-    write_recipe(
-        "allthemodium_carrot",
-        {
-            "type": "minecraft:crafting_shaped",
-            "pattern": [" N ", "NCN", " N "],
-            "key": {"N": f"{NS}:allthemodium_nugget", "C": "minecraft:carrot"},
-            "result": {"id": f"{NS}:allthemodium_carrot", "count": 1},
-        },
-    )
-
-    # Smithing upgrades: Netherite -> Allthemodium -> Vibranium -> Unobtainium
-    upgrades = [
-        ("netherite", "allthemodium", "minecraft"),
-        ("allthemodium", "vibranium", NS),
-        ("vibranium", "unobtainium", NS),
-    ]
-    pieces = ["helmet", "chestplate", "leggings", "boots", "sword", "pickaxe", "axe", "shovel", "hoe"]
-    for src_tier, dst_tier, src_ns in upgrades:
-        for piece in pieces:
-            write_recipe(
-                f"smithing/{dst_tier}_{piece}",
-                {
-                    "type": "minecraft:smithing_transform",
-                    "template": f"{NS}:{dst_tier}_upgrade_smithing_template",
-                    "base": f"{src_ns}:{src_tier}_{piece}",
-                    "addition": f"{NS}:{dst_tier}_ingot",
-                    "result": {"id": f"{NS}:{dst_tier}_{piece}"},
+    # Generate MC 26.4.1 recipe-unlock advancements (plural `recipes`, flat `items`).
+    adv_count = 0
+    for rel, r in sorted(written.items()):
+        if "ingredients" in r:
+            cands = r["ingredients"]
+        elif "key" in r:
+            cands = list(r["key"].values())
+        elif "addition" in r:
+            cands = [r["addition"], r["template"]]
+        else:
+            cands = [r["ingredient"]]
+        trig = cands[0]
+        if isinstance(trig, list):
+            trig = trig[0]
+        crit = "has_" + trig.split(":")[-1].replace("/", "_")
+        cc.write_json(
+            DATA_DIR / "advancement" / "recipes" / "misc" / f"{rel}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": {
+                    crit: {
+                        "trigger": "minecraft:inventory_changed",
+                        "conditions": {"items": [{"items": trig}]},
+                    },
+                    "has_the_recipe": {
+                        "trigger": "minecraft:recipe_unlocked",
+                        "conditions": {"recipes": [f"{NS}:{rel}"]},
+                    },
                 },
-            )
-
-    # Planks from logs
-    for wood, log_ids in (
-        ("ancient", ["ancient_log_0", "ancient_log_1", "ancient_log_2", "stripped_ancient_log"]),
-        ("demonic", ["demonic_log", "stripped_demonic_log"]),
-        ("soul", ["soul_log", "soul_log_0", "soul_log_1", "soul_log_2", "stripped_soul_log"]),
-    ):
-        for log_id in log_ids:
-            write_recipe(
-                f"{wood}_planks_from_{log_id}",
-                {
-                    "type": "minecraft:crafting_shapeless",
-                    "ingredients": [f"{NS}:{log_id}"],
-                    "result": {"id": f"{NS}:{wood}_planks", "count": 4},
-                },
-            )
+                "requirements": [["has_the_recipe", crit]],
+                "rewards": {"recipes": [f"{NS}:{rel}"]},
+            },
+        )
+        adv_count += 1
+    return len(written), adv_count
 
 
 def build_tags(pickaxe: list[str], axe: list[str]) -> None:
@@ -942,28 +1026,63 @@ def build_tags(pickaxe: list[str], axe: list[str]) -> None:
             [f"{NS}:allthemodium_{piece}", f"{NS}:vibranium_{piece}", f"{NS}:unobtainium_{piece}"],
         )
 
+    # Vanilla block tags (concrete allthemodium IDs only, replace: false).
+    woods = ("ancient", "demonic", "soul")
+    all_logs = [
+        f"{NS}:ancient_log_0", f"{NS}:ancient_log_1", f"{NS}:ancient_log_2", f"{NS}:stripped_ancient_log",
+        f"{NS}:demonic_log", f"{NS}:stripped_demonic_log",
+        f"{NS}:soul_log", f"{NS}:soul_log_0", f"{NS}:soul_log_1", f"{NS}:soul_log_2", f"{NS}:stripped_soul_log",
+    ]
+    stone_bases = [
+        "ancient_stone", "ancient_smooth_stone", "ancient_polished_stone", "ancient_mossy_stone",
+        "ancient_stone_brick", "ancient_chiseled_stone_brick", "ancient_cracked_stone_brick",
+    ]
     write_tag(MC_TAGS_DIR / "block", "mineable/pickaxe", sorted(set(pickaxe)))
     write_tag(MC_TAGS_DIR / "block", "mineable/axe", sorted(set(axe)))
-    write_tag(
-        MC_TAGS_DIR / "block",
-        "needs_diamond_tool",
-        [f"{NS}:allthemodium_ore", f"{NS}:allthemodium_slate_ore"],
-    )
+    write_tag(MC_TAGS_DIR / "block", "needs_diamond_tool", [f"{NS}:allthemodium_ore", f"{NS}:allthemodium_slate_ore"])
+    write_tag(MC_TAGS_DIR / "block", "climbable", [f"{NS}:ancient_cavevines", f"{NS}:ancient_cavevines_plant"])
+    write_tag(MC_TAGS_DIR / "block", "dirt", [f"{NS}:ancient_dirt", f"{NS}:ancient_grass", f"{NS}:ancient_podzol"])
+    write_tag(MC_TAGS_DIR / "block", "leaves", [f"{NS}:{w}_leaves" for w in woods] + [f"{NS}:{w}_leaves_bottom" for w in woods])
+    write_tag(MC_TAGS_DIR / "block", "logs", all_logs)
+    write_tag(MC_TAGS_DIR / "block", "planks", [f"{NS}:{w}_planks" for w in woods])
+    write_tag(MC_TAGS_DIR / "block", "fences", [f"{NS}:{w}_wooden_fence" for w in woods])
+    write_tag(MC_TAGS_DIR / "block", "fence_gates", [f"{NS}:{w}_wooden_fence_gate" for w in woods])
+    write_tag(MC_TAGS_DIR / "block", "doors", [f"{NS}:{w}_door" for w in woods])
+    write_tag(MC_TAGS_DIR / "block", "trapdoors", [f"{NS}:{w}_trap_door" for w in woods])
+    write_tag(MC_TAGS_DIR / "block", "slabs", [f"{NS}:{w}_wooden_slabs" for w in woods] + [f"{NS}:{b}_slabs" for b in stone_bases])
+    write_tag(MC_TAGS_DIR / "block", "stairs", [f"{NS}:{w}_wooden_stairs" for w in woods] + [f"{NS}:{b}_stairs" for b in stone_bases])
+    write_tag(MC_TAGS_DIR / "block", "walls", [f"{NS}:{b}_wall" for b in stone_bases])
+    write_tag(MC_TAGS_DIR / "block", "saplings", [f"{NS}:{w}_sapling" for w in woods])
+
+    # Vanilla item tags (armor, tools, piglin safety, trimmable).
+    all_armor = [f"{NS}:{t}_{p}" for t in ("allthemodium", "vibranium", "unobtainium") for p in ("helmet", "chestplate", "leggings", "boots")]
+    write_tag(MC_TAGS_DIR / "item", "head_armor", [f"{NS}:{t}_helmet" for t in ("allthemodium", "vibranium", "unobtainium")])
+    write_tag(MC_TAGS_DIR / "item", "chest_armor", [f"{NS}:{t}_chestplate" for t in ("allthemodium", "vibranium", "unobtainium")])
+    write_tag(MC_TAGS_DIR / "item", "leg_armor", [f"{NS}:{t}_leggings" for t in ("allthemodium", "vibranium", "unobtainium")])
+    write_tag(MC_TAGS_DIR / "item", "foot_armor", [f"{NS}:{t}_boots" for t in ("allthemodium", "vibranium", "unobtainium")])
+    write_tag(MC_TAGS_DIR / "item", "trimmable_armor", all_armor)
+    write_tag(MC_TAGS_DIR / "item", "piglin_safe_armor", all_armor)
+    write_tag(MC_TAGS_DIR / "item", "swords", [f"{NS}:{t}_sword" for t in ("allthemodium", "vibranium", "unobtainium", "alloy")])
+    write_tag(MC_TAGS_DIR / "item", "pickaxes", [f"{NS}:{t}_pickaxe" for t in ("allthemodium", "vibranium", "unobtainium")] + [f"{NS}:alloy_pick", f"{NS}:alloy_paxel"])
+    write_tag(MC_TAGS_DIR / "item", "axes", [f"{NS}:{t}_axe" for t in ("allthemodium", "vibranium", "unobtainium", "alloy")])
+    write_tag(MC_TAGS_DIR / "item", "shovels", [f"{NS}:{t}_shovel" for t in ("allthemodium", "vibranium", "unobtainium", "alloy")])
+    write_tag(MC_TAGS_DIR / "item", "hoes", [f"{NS}:{t}_hoe" for t in ("allthemodium", "vibranium", "unobtainium")])
 
 
 def main() -> None:
     # 1. Wire player's local jar as client-only external layer (ARR compliance).
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/allthemodium"])
+    import re
 
-    # 2. Ensure mod/assets stays completely empty (zero upstream assets bundled).
-    assets_dir = MOD_DIR / "assets"
-    if assets_dir.exists():
-        for child in assets_dir.iterdir():
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
-    assets_dir.mkdir(parents=True, exist_ok=True)
+    toml_path = MOD_DIR / "horizon-mod.toml"
+    toml = toml_path.read_text()
+    if "[[jar]]" in toml:
+        # use-jar refuses to re-add a listed jar: just pin `take` to the client namespace.
+        toml = re.sub(r'(?m)^take = \[.*\]$', 'take = ["assets/allthemodium"]', toml)
+        toml_path.write_text(toml)
+    else:
+        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/allthemodium"])
+    # NOTE: `assets/minecraft/atlases/armor_trims.json` from the 1.21.1 jar is deliberately NOT taken:
+    # it targets the pre-26.x `trims/models/armor/*` layout and only produces atlas errors.
 
     # 3. Clean & regenerate clean-room data/.
     clean_dir(DATA_DIR)
@@ -973,7 +1092,8 @@ def main() -> None:
     buckets = build_fluids()
     items = build_items()
     build_entity_and_loot()
-    build_recipes()
+    declared_ids = set(items) | set(buckets) | set(block_items)
+    n_recipes, n_adv = build_recipes(declared_ids)
     build_tags(pickaxe, axe)
 
     # 4. Creative tab listing all registered items & block items.
@@ -992,10 +1112,14 @@ def main() -> None:
         },
     )
 
+    import build_assets  # sibling module (tools/)
+
+    n_items, n_tex = build_assets.write_assets(all_tab_items)
+    print(f"[ARR_USE_JAR] assets: item_defs={n_items} atlas_textures={n_tex} (0 upstream bytes bundled)")
     print(
         f"[ARR_USE_JAR] Generated clean-room data: "
         f"blocks={len(block_items) + 2} fluids={len(buckets)} items={len(items)} "
-        f"tab_items={len(all_tab_items)}"
+        f"recipes={n_recipes} adv={n_adv} tab_items={len(all_tab_items)}"
     )
 
 

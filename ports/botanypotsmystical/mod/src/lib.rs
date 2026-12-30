@@ -139,8 +139,13 @@ impl Hooks for Botanypotsmystical {
     fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
         // Horizon registry botanypots 0.2.43 does not yet register `botanypots:block_derived_soil`;
         // emitting those recipe JSONs causes the datapack loader to reject the entire pack.
+        // Mark farmland tag references optional when `mysticalagriculture` is absent so the
+        // `botanypots:soil/dirt` tag loads cleanly without missing-reference errors.
         let _ = self.state.has_botanypots.load(Ordering::Relaxed);
-        event.files.extend(game::build_data_pack_overlays(false));
+        let has_ma = self.state.has_mysticalagriculture.load(Ordering::Relaxed);
+        event
+            .files
+            .extend(game::build_data_pack_overlays_for(false, has_ma));
     }
 
     fn server_about_to_start(
@@ -285,8 +290,10 @@ impl Hooks for Botanypotsmystical {
                     game::failure(host, "missing argument: crop_id");
                     return Flow::Cancel;
                 };
+                let known_crux = rules::crux_block_for_crop(crop_id);
                 let tier_val = match event.command.argument("tier") {
                     Some(CommandArgumentValue::Integer(v)) => *v,
+                    _ if known_crux.is_some() => 6,
                     _ => 1,
                 };
                 let tier = rules::CropTier::by_value(tier_val);
@@ -295,6 +302,7 @@ impl Hooks for Botanypotsmystical {
                     desc.crop_block_id = entry.block_id.to_owned();
                     desc.seeds_item_id = entry.seed_id.to_owned();
                 }
+                desc.crux_block_id = known_crux.map(str::to_owned);
                 let cfg = self.state.snapshot_config();
                 let tiers = self.state.snapshot_tiers();
                 let has_madd = self.state.has_mysticalagradditions.load(Ordering::Relaxed);
@@ -373,15 +381,30 @@ mod tests {
             let mut files = Vec::new();
             let mut event = DataPackFilesEvent { files: &mut files };
             Botanypotsmystical::default().data_pack_files(&mut host, &mut event);
-            // Without `botanypots` installed, only the dirt tag overlay is contributed.
+            // Without `mysticalagriculture` loaded, every dirt tag entry is marked optional
+            // so Horizon's tag loader does not emit missing-reference errors.
             assert!(files.iter().any(|(k, _)| k == "tags/botanypots:item/soil/dirt"));
+            assert!(!files.iter().any(|(k, _)| k.starts_with("recipe/botanypots:")));
             let dirt = files
                 .iter()
                 .find(|(k, _)| k == "tags/botanypots:item/soil/dirt")
                 .unwrap();
             let text = std::str::from_utf8(&dirt.1).unwrap();
-            assert!(text.contains("mysticalagriculture:inferium_farmland"));
-            assert!(text.contains("mysticalagradditions:insanium_farmland"));
+            assert!(text.contains("{\"id\":\"mysticalagriculture:inferium_farmland\",\"required\":false}"));
+            assert!(text.contains("{\"id\":\"mysticalagradditions:insanium_farmland\",\"required\":false}"));
+
+            // With `mysticalagriculture` loaded, exact upstream required flags are preserved.
+            let upstream = game::build_data_pack_overlays_for(false, true);
+            let upstream_text = std::str::from_utf8(
+                &upstream
+                    .iter()
+                    .find(|(k, _)| k == "tags/botanypots:item/soil/dirt")
+                    .unwrap()
+                    .1,
+            )
+            .unwrap();
+            assert!(upstream_text.contains("\"mysticalagriculture:inferium_farmland\""));
+            assert!(upstream_text.contains("{\"id\":\"mysticalagradditions:insanium_farmland\",\"required\":false}"));
         });
     }
 
@@ -529,6 +552,158 @@ mod tests {
             assert!(joined.iter().any(|s| s.contains("mysticalagriculture:5 (val=5): 2400t")));
             assert!(joined.iter().any(|s| s.contains("\"type\":\"botanypotsmystical:mystical_crop\"")));
             assert!(joined.iter().any(|s| s.contains("growth_ticks: 2400")));
+        });
+    }
+
+    #[test]
+    fn resolve_auto_attaches_crux_and_defaults_to_tier_six() {
+        let m = Botanypotsmystical::default();
+        let entries = make_entries(Botanypotsmystical::default());
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let source = CommandSource::Console {
+                permission: PermissionLevel::from_level(4),
+            };
+            let cmd = CommandInvocation::new(
+                vec!["botanypotsmystical".into(), "resolve".into()],
+                vec![CommandArgument::new(
+                    "crop_id".into(),
+                    CommandArgumentValue::String("mysticalagradditions:nether_star".into()),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let mut event = RunModCommandEvent {
+                source: &source,
+                command: &cmd,
+                cancelled: false,
+            };
+            assert_eq!(m.run_mod_command(&mut host, &mut event), Flow::Cancel);
+            let lines: Vec<String> = host.commands.feedback.iter().map(|t| t.plain()).collect();
+            assert!(lines.iter().any(|s| s.contains("mysticalagradditions:nether_star_crux")));
+            assert!(lines.iter().any(|s| s.contains("growth_ticks: 2700")));
+            assert!(lines.iter().any(|s| s.contains("mysticalagriculture:nether_star_seeds")));
+        });
+    }
+
+    #[test]
+    fn bpm_alias_generate_variants_and_invalid_set_preserve_state() {
+        let m = Botanypotsmystical::default();
+        let entries = make_entries(Botanypotsmystical::default());
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let source = CommandSource::Console {
+                permission: PermissionLevel::from_level(4),
+            };
+            let run = |host: &mut FakeHost, literals: &[&str], args: Vec<(&str, CommandArgumentValue)>| {
+                let cmd = CommandInvocation::new(
+                    literals.iter().map(|s| (*s).to_owned()).collect(),
+                    args.into_iter()
+                        .map(|(k, v)| CommandArgument::new(k.to_owned(), v))
+                        .collect(),
+                    DimensionKey::OVERWORLD,
+                    [0.0, 64.0, 0.0],
+                );
+                let mut event = RunModCommandEvent {
+                    source: &source,
+                    command: &cmd,
+                    cancelled: false,
+                };
+                m.run_mod_command(host, &mut event)
+            };
+
+            assert_eq!(run(&mut host, &["bpm", "status"], vec![]), Flow::Cancel);
+            assert_eq!(
+                run(
+                    &mut host,
+                    &["botanypotsmystical", "generate"],
+                    vec![("crop_id", CommandArgumentValue::String("mysticalcustomization:allthemodium".into()))],
+                ),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run(
+                    &mut host,
+                    &["botanypotsmystical", "generate"],
+                    vec![("crop_id", CommandArgumentValue::String("custommod:example".into()))],
+                ),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run(
+                    &mut host,
+                    &["botanypotsmystical", "set"],
+                    vec![
+                        ("key", CommandArgumentValue::String("fertilized_essence_drop_chance".into())),
+                        ("value", CommandArgumentValue::String("0.5".into())),
+                    ],
+                ),
+                Flow::Cancel
+            );
+            assert_eq!(
+                run(
+                    &mut host,
+                    &["botanypotsmystical", "set"],
+                    vec![
+                        ("key", CommandArgumentValue::String("fertilized_essence_drop_chance".into())),
+                        ("value", CommandArgumentValue::String("not_a_number".into())),
+                    ],
+                ),
+                Flow::Cancel
+            );
+            assert!((m.state.snapshot_config().fertilized_essence_drop_chance - 0.5).abs() < 1e-9);
+            let lines: Vec<String> = host.commands.feedback.iter().map(|t| t.plain()).collect();
+            assert!(lines.iter().any(|s| s.contains("catalog_crops=154")));
+            assert!(lines.iter().any(|s| s.contains("\"mysticalagriculture:allthemodium_crop\"")));
+            assert!(lines.iter().any(|s| s.contains("\"mysticalagriculture:example_seeds\"")));
+            assert!(lines.iter().any(|s| s.contains("fertilized_essence_drop_chance = 0.5")));
+            assert!(!host.commands.failure.is_empty());
+        });
+    }
+
+    #[test]
+    fn all_packaged_crop_recipes_and_lifecycle_clear_work() {
+        let recipe_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("data/botanypotsmystical/recipe");
+        let mut stack = vec![recipe_root];
+        let mut parsed_ids = Vec::new();
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(&dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    stack.push(path);
+                } else if path.extension().and_then(|s| s.to_str()) == Some("json") {
+                    let raw = std::fs::read_to_string(&path).unwrap();
+                    let crop_id = rules::parse_mystical_crop_recipe(&raw).unwrap();
+                    assert!(!raw.contains("bookshelf:load_conditions"), "unstripped load condition in {path:?}");
+                    assert!(game::find_jar_crop(&crop_id).is_some(), "missing catalog entry for {crop_id}");
+                    parsed_ids.push(crop_id);
+                }
+            }
+        }
+        assert_eq!(parsed_ids.len(), data_catalog::JAR_CROPS.len());
+
+        let m = Botanypotsmystical::default();
+        let entries = make_entries(Botanypotsmystical::default());
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            m.state
+                .loaded_crops
+                .write()
+                .unwrap()
+                .push("mysticalagriculture:inferium".into());
+            assert_eq!(m.state.loaded_crop_count(), 1);
+            let mut start = ServerAboutToStartEvent { dedicated: false };
+            m.server_about_to_start(&mut host, &mut start);
+            assert_eq!(m.state.loaded_crop_count(), 0);
+            m.state
+                .loaded_crops
+                .write()
+                .unwrap()
+                .push("mysticalagriculture:diamond".into());
+            let mut stop = ServerStoppingEvent { dedicated: false };
+            m.server_stopping(&mut host, &mut stop);
+            assert_eq!(m.state.loaded_crop_count(), 0);
         });
     }
 }

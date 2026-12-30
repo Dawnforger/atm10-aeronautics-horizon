@@ -17,20 +17,32 @@
       "cmd": "give @p entangled:block 1"
     },
     {
+      "action": "assert_message",
+      "contains": "Entangled Block"
+    },
+    {
       "action": "command",
       "cmd": "give @p entangled:item 1"
     },
     {
-      "action": "command",
-      "cmd": "setblock 0 64 0 minecraft:chest"
+      "action": "assert_message",
+      "contains": "Entangled Binder"
     },
     {
       "action": "command",
-      "cmd": "setblock 4 64 0 entangled:block"
+      "cmd": "fill -1 99 -1 5 102 1 minecraft:air"
     },
     {
       "action": "command",
-      "cmd": "entangled inspect 4 64 0"
+      "cmd": "setblock 0 100 0 minecraft:chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 entangled:block"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled inspect 4 100 0"
     },
     {
       "action": "assert_message",
@@ -38,7 +50,31 @@
     },
     {
       "action": "command",
-      "cmd": "entangled bind 4 64 0 0 64 0"
+      "cmd": "entangled inspect 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No Entangled Block entity"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled bind 0 100 0 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "No Entangled Block entity"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled bind 4 100 0 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Can't bind a block to itself!"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled bind 4 100 0 0 100 0"
     },
     {
       "action": "assert_message",
@@ -46,11 +82,27 @@
     },
     {
       "action": "command",
-      "cmd": "entangled inspect 4 64 0"
+      "cmd": "entangled inspect 4 100 0"
     },
     {
       "action": "assert_message",
       "contains": "bound (valid)"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled config max_distance 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "maxDistance set to 3"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled bind 4 100 0 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "too far away"
     },
     {
       "action": "command",
@@ -62,17 +114,34 @@
     },
     {
       "action": "command",
-      "cmd": "entangled unbind 4 64 0"
+      "cmd": "entangled config allow_dimensional false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allowDimensional set to false"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled unbind 4 100 0"
     },
     {
       "action": "assert_message",
       "contains": "Block unbound!"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Entangled Block"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*entangled",
     "panicked at.*entangled",
     "unknown block.*entangled:block",
-    "unknown item.*entangled:item"
+    "unknown item.*entangled:item",
+    "invalid data file.*entangled"
   ]
 }

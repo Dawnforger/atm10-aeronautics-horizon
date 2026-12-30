@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:tint_pink_luminax_block"
+        "recipes": "luminax:tint_pink_luminax_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

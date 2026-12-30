@@ -1,6 +1,6 @@
 {
   "mod_id": "draconicevolution",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-ecdad7cccd0b/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -43,65 +43,635 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Reactor entering warming_up state.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='warming_up' matched=True seen=['Reactor entering warming_up state.', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+      "detail": "needle='1.00M OP' matched=True seen=['Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='2000.0C' matched=True seen=['Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+      "detail": "needle='Reactor:' matched=True seen=['Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Reactor activated (running).\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Reactor entering warming_up state.\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",
       "ok": true,
-      "detail": "needle='running' matched=True seen=['Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+      "detail": "needle='warming_up' matched=True seen=['Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"DE Kaboom estimate: radius=10 approx_blocks=4189 equiv_energy=4189000 OP (simulation only; terrain unchanged)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP\"],\"ok\":true}"
     },
     {
       "step": "13:assert_message",
       "ok": true,
-      "detail": "needle='radius=10' matched=True seen=['Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+      "detail": "needle='2000.0C' matched=True seen=['Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [item.draconicevolution.draconic_chestpiece] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Reactor activated (running).\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_inventory",
+      "step": "15:assert_message",
       "ok": true,
-      "detail": "draconicevolution:draconic_chestpiece count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dracon"
+      "detail": "needle='running' matched=True seen=['Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
     },
     {
       "step": "16:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 90, 2\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Dislocator blink requested=50 clamped=32m (max=32m, cooldown=5t, 4 blinks/pearl)\"],\"ok\":true}"
     },
     {
-      "step": "17:assert_block",
+      "step": "17:assert_message",
       "ok": true,
-      "detail": "{\"block\":\"draconicevolution:energy_core\",\"loaded\":true,\"pos\":[0,90,2],\"state\":\"draconicevolution:energy_core\"}"
+      "detail": "needle='clamped=32m' matched=True seen=['Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"DE Kaboom estimate: radius=10 approx_blocks=4189 equiv_energy=4189000 OP (simulation only; terrain unchanged)\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='radius=10' matched=True seen=['Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Chaos Guardian arena reset at [10000, 80, 10000] (crystals=14, shield=16000, health=1000).\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='crystals=14' matched=True seen=['Reactor: state=cold temp=20.0C shield=0/100000000 sat=0 OP fuel=10368.0/0.0 gen=0 OP/t', 'Fusion awakened_core: tier=wyvern energy=1.00M OP catalyst=1x #c:nether_stars -> 1x draconicevolution:awakened_core (8 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.draconicevolution.draconic_chestpiece] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_inventory",
+      "ok": true,
+      "detail": "draconicevolution:draconic_chestpiece count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dracon"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 54 block(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "25:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:awakened_crafting_injector\",\"loaded\":true,\"pos\":[0,100,2],\"state\":\"draconicevolution:awakened_crafting_injector\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:awakened_draconium_block\",\"loaded\":true,\"pos\":[1,100,2],\"state\":\"draconicevolution:awakened_draconium_block\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:basic_crafting_injector\",\"loaded\":true,\"pos\":[2,100,2],\"state\":\"draconicevolution:basic_crafting_injector\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:basic_io_crystal\",\"loaded\":true,\"pos\":[3,100,2],\"state\":\"draconicevolution:basic_io_crystal\"}"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "35:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:basic_relay_crystal\",\"loaded\":true,\"pos\":[4,100,2],\"state\":\"draconicevolution:basic_relay_crystal\"}"
+    },
+    {
+      "step": "36:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "37:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:basic_wireless_crystal\",\"loaded\":true,\"pos\":[5,100,2],\"state\":\"draconicevolution:basic_wireless_crystal\"}"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:celestial_manipulator\",\"loaded\":true,\"pos\":[6,100,2],\"state\":\"draconicevolution:celestial_manipulator\"}"
+    },
+    {
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:chaos_crystal\",\"loaded\":true,\"pos\":[7,100,2],\"state\":\"draconicevolution:chaos_crystal\"}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:chaos_crystal_part\",\"loaded\":true,\"pos\":[8,100,2],\"state\":\"draconicevolution:chaos_crystal_part\"}"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:chaotic_crafting_injector\",\"loaded\":true,\"pos\":[0,100,3],\"state\":\"draconicevolution:chaotic_crafting_injector\"}"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:comet_spawner\",\"loaded\":true,\"pos\":[1,100,3],\"state\":\"draconicevolution:comet_spawner\"}"
+    },
+    {
+      "step": "48:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "49:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:crafting_core\",\"loaded\":true,\"pos\":[2,100,3],\"state\":\"draconicevolution:crafting_core\"}"
+    },
+    {
+      "step": "50:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "51:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:creative_op_capacitor\",\"loaded\":true,\"pos\":[3,100,3],\"state\":\"draconicevolution:creative_op_capacitor\"}"
+    },
+    {
+      "step": "52:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "53:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:deepslate_draconium_ore\",\"loaded\":true,\"pos\":[4,100,3],\"state\":\"draconicevolution:deepslate_draconium_ore\"}"
+    },
+    {
+      "step": "54:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "55:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:disenchanter\",\"loaded\":true,\"pos\":[5,100,3],\"state\":\"draconicevolution:disenchanter\"}"
+    },
+    {
+      "step": "56:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "57:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:dislocation_inhibitor\",\"loaded\":true,\"pos\":[6,100,3],\"state\":\"draconicevolution:dislocation_inhibitor\"}"
+    },
+    {
+      "step": "58:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "59:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:dislocator_pedestal\",\"loaded\":true,\"pos\":[7,100,3],\"state\":\"draconicevolution:dislocator_pedestal\"}"
+    },
+    {
+      "step": "60:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 3\"],\"ok\":true}"
+    },
+    {
+      "step": "61:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:dislocator_receptacle\",\"loaded\":true,\"pos\":[8,100,3],\"state\":\"draconicevolution:dislocator_receptacle\"}"
+    },
+    {
+      "step": "62:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "63:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:draconic_io_crystal\",\"loaded\":true,\"pos\":[0,100,4],\"state\":\"draconicevolution:draconic_io_crystal\"}"
+    },
+    {
+      "step": "64:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "65:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:draconic_relay_crystal\",\"loaded\":true,\"pos\":[1,100,4],\"state\":\"draconicevolution:draconic_relay_crystal\"}"
+    },
+    {
+      "step": "66:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "67:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:draconic_wireless_crystal\",\"loaded\":true,\"pos\":[2,100,4],\"state\":\"draconicevolution:draconic_wireless_crystal\"}"
+    },
+    {
+      "step": "68:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "69:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:draconium_block\",\"loaded\":true,\"pos\":[3,100,4],\"state\":\"draconicevolution:draconium_block\"}"
+    },
+    {
+      "step": "70:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "71:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:draconium_chest\",\"loaded\":true,\"pos\":[4,100,4],\"state\":\"draconicevolution:draconium_chest\"}"
+    },
+    {
+      "step": "72:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "73:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:end_draconium_ore\",\"loaded\":true,\"pos\":[5,100,4],\"state\":\"draconicevolution:end_draconium_ore\"}"
+    },
+    {
+      "step": "74:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "75:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:energy_core\",\"loaded\":true,\"pos\":[6,100,4],\"state\":\"draconicevolution:energy_core\"}"
+    },
+    {
+      "step": "76:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "77:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:energy_core_stabilizer\",\"loaded\":true,\"pos\":[7,100,4],\"state\":\"draconicevolution:energy_core_stabilizer\"}"
+    },
+    {
+      "step": "78:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 4\"],\"ok\":true}"
+    },
+    {
+      "step": "79:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:energy_pylon\",\"loaded\":true,\"pos\":[8,100,4],\"state\":\"draconicevolution:energy_pylon\"}"
+    },
+    {
+      "step": "80:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "81:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:energy_transfuser\",\"loaded\":true,\"pos\":[0,100,5],\"state\":\"draconicevolution:energy_transfuser\"}"
+    },
+    {
+      "step": "82:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "83:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:entity_detector\",\"loaded\":true,\"pos\":[1,100,5],\"state\":\"draconicevolution:entity_detector\"}"
+    },
+    {
+      "step": "84:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "85:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:entity_detector_advanced\",\"loaded\":true,\"pos\":[2,100,5],\"state\":\"draconicevolution:entity_detector_advanced\"}"
+    },
+    {
+      "step": "86:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "87:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:fluid_gate\",\"loaded\":true,\"pos\":[3,100,5],\"state\":\"draconicevolution:fluid_gate\"}"
+    },
+    {
+      "step": "88:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "89:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:flux_gate\",\"loaded\":true,\"pos\":[4,100,5],\"state\":\"draconicevolution:flux_gate\"}"
+    },
+    {
+      "step": "90:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "91:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:generator\",\"loaded\":true,\"pos\":[5,100,5],\"state\":\"draconicevolution:generator\"}"
+    },
+    {
+      "step": "92:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "93:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:grinder\",\"loaded\":true,\"pos\":[6,100,5],\"state\":\"draconicevolution:grinder\"}"
+    },
+    {
+      "step": "94:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "95:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:infused_obsidian\",\"loaded\":true,\"pos\":[7,100,5],\"state\":\"draconicevolution:infused_obsidian\"}"
+    },
+    {
+      "step": "96:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 5\"],\"ok\":true}"
+    },
+    {
+      "step": "97:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:nether_draconium_ore\",\"loaded\":true,\"pos\":[8,100,5],\"state\":\"draconicevolution:nether_draconium_ore\"}"
+    },
+    {
+      "step": "98:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "99:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:overworld_draconium_ore\",\"loaded\":true,\"pos\":[0,100,6],\"state\":\"draconicevolution:overworld_draconium_ore\"}"
+    },
+    {
+      "step": "100:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "101:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:particle_generator\",\"loaded\":true,\"pos\":[1,100,6],\"state\":\"draconicevolution:particle_generator\"}"
+    },
+    {
+      "step": "102:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "103:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:placed_item\",\"loaded\":true,\"pos\":[2,100,6],\"state\":\"draconicevolution:placed_item\"}"
+    },
+    {
+      "step": "104:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "105:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:portal\",\"loaded\":true,\"pos\":[3,100,6],\"state\":\"draconicevolution:portal\"}"
+    },
+    {
+      "step": "106:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "107:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:potentiometer\",\"loaded\":true,\"pos\":[4,100,6],\"state\":\"draconicevolution:potentiometer\"}"
+    },
+    {
+      "step": "108:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "109:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:rain_sensor\",\"loaded\":true,\"pos\":[5,100,6],\"state\":\"draconicevolution:rain_sensor\"}"
+    },
+    {
+      "step": "110:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "111:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:reactor_core\",\"loaded\":true,\"pos\":[6,100,6],\"state\":\"draconicevolution:reactor_core\"}"
+    },
+    {
+      "step": "112:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "113:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:reactor_injector\",\"loaded\":true,\"pos\":[7,100,6],\"state\":\"draconicevolution:reactor_injector\"}"
+    },
+    {
+      "step": "114:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 6\"],\"ok\":true}"
+    },
+    {
+      "step": "115:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:reactor_stabilizer\",\"loaded\":true,\"pos\":[8,100,6],\"state\":\"draconicevolution:reactor_stabilizer\"}"
+    },
+    {
+      "step": "116:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 7\"],\"ok\":true}"
+    },
+    {
+      "step": "117:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:stabilized_spawner\",\"loaded\":true,\"pos\":[0,100,7],\"state\":\"draconicevolution:stabilized_spawner\"}"
+    },
+    {
+      "step": "118:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 7\"],\"ok\":true}"
+    },
+    {
+      "step": "119:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:structure_block\",\"loaded\":true,\"pos\":[1,100,7],\"state\":\"draconicevolution:structure_block\"}"
+    },
+    {
+      "step": "120:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 7\"],\"ok\":true}"
+    },
+    {
+      "step": "121:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:wyvern_crafting_injector\",\"loaded\":true,\"pos\":[2,100,7],\"state\":\"draconicevolution:wyvern_crafting_injector\"}"
+    },
+    {
+      "step": "122:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 7\"],\"ok\":true}"
+    },
+    {
+      "step": "123:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:wyvern_io_crystal\",\"loaded\":true,\"pos\":[3,100,7],\"state\":\"draconicevolution:wyvern_io_crystal\"}"
+    },
+    {
+      "step": "124:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 7\"],\"ok\":true}"
+    },
+    {
+      "step": "125:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:wyvern_relay_crystal\",\"loaded\":true,\"pos\":[4,100,7],\"state\":\"draconicevolution:wyvern_relay_crystal\"}"
+    },
+    {
+      "step": "126:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 7\"],\"ok\":true}"
+    },
+    {
+      "step": "127:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:wyvern_wireless_crystal\",\"loaded\":true,\"pos\":[5,100,7],\"state\":\"draconicevolution:wyvern_wireless_crystal\"}"
+    },
+    {
+      "step": "128:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [block.draconicevolution.draconium_block] from loot table draconicevolution:blocks/draconium_block\"],\"ok\":true}"
+    },
+    {
+      "step": "129:assert_inventory",
+      "ok": true,
+      "detail": "draconicevolution:draconium_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dracon"
+    },
+    {
+      "step": "130:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 4 items from loot table draconicevolution:blocks/overworld_draconium_ore\"],\"ok\":true}"
+    },
+    {
+      "step": "131:assert_inventory",
+      "ok": true,
+      "detail": "draconicevolution:draconium_dust count=4 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dracon"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.58s\nload pack tables: 0.69s\nload items: 0.88s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.9s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-draconicevolution-1052808-58200.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 322.511104ms\nHorizon: live features ready in 389.428083ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 4.66
+  "log_tail": "Horizon: missing block model draconicevolution:block/energy_pylon_input: assets/draconicevolution/models/block/energy_pylon_input.json\nHorizon: missing block model draconicevolution:block/dislocator_receptacle_inactive: assets/draconicevolution/models/block/dislocator_receptacle_inactive.json\nHorizon: missing block model draconicevolution:block/crafting/crafting_injector_wyvern: assets/draconicevolution/models/block/crafting/crafting_injector_wyvern.json\nHorizon: missing block model draconicevolution:block/crafting/crafting_injector_draconium: assets/draconicevolution/models/block/crafting/crafting_injector_draconium.json\nHorizon: missing block model draconicevolution:block/crafting/crafting_injector_draconic: assets/draconicevolution/models/block/crafting/crafting_injector_draconic.json\nHorizon: missing block model draconicevolution:block/crafting/crafting_injector_chaotic: assets/draconicevolution/models/block/crafting/crafting_injector_chaotic.json\nHorizon: using the missing texture for draconicevolution:block/crafting/injector_core_draconium: assets/draconicevolution/textures/block/crafting/injector_core_draconium.png\nHorizon: using the missing texture for draconicevolution:block/energy_core/energy_core_base: assets/draconicevolution/textures/block/energy_core/energy_core_base.png\nHorizon: using the missing texture for draconicevolution:block/crafting/injector_ring: assets/draconicevolution/textures/block/crafting/injector_ring.png\nHorizon: using the missing texture for draconicevolution:block/energy_core/stabilizer_sphere: assets/draconicevolution/textures/block/energy_core/stabilizer_sphere.png\nHorizon: using the missing texture for draconicevolution:block/crafting/injector_core_chaotic: assets/draconicevolution/textures/block/crafting/injector_core_chaotic.png\nHorizon: using the missing texture for draconicevolution:block/infused_obsidian: assets/draconicevolution/textures/block/infused_obsidian.png\nHorizon: using the missing texture for draconicevolution:block/stabilized_spawner: assets/draconicevolution/textures/block/stabilized_spawner.png\nHorizon: using the missing texture for draconicevolution:block/crafting/injector_core_draconic: assets/draconicevolution/textures/block/crafting/injector_core_draconic.png\nHorizon: using the missing texture for draconicevolution:block/parts/machine_frame: assets/draconicevolution/textures/block/parts/machine_frame.png\nHorizon: using the missing texture for draconicevolution:block/draconium_block: assets/draconicevolution/textures/block/draconium_block.png\nHorizon: using the missing texture for draconicevolution:block/parts/machine_side: assets/draconicevolution/textures/block/parts/machine_side.png\nHorizon: using the missing texture for draconicevolution:block/parts/machine_fan: assets/draconicevolution/textures/block/parts/machine_fan.png\nHorizon: using the missing texture for draconicevolution:block/parts/black: assets/draconicevolution/textures/block/parts/black.png\nHorizon: using the missing texture for draconicevolution:block/parts/machine_top: assets/draconicevolution/textures/block/parts/machine_top.png\nHorizon: using the missing texture for draconicevolution:block/portal: assets/draconicevolution/textures/block/portal.png\nHorizon: using the missing texture for draconicevolution:block/reactor/reactor_core_texture: assets/draconicevolution/textures/block/reactor/reactor_core_texture.png\nHorizon: using the missing texture for draconicevolution:block/energy_core_stabilizer: assets/draconicevolution/textures/block/energy_core_stabilizer.png\nHorizon: using the missing texture for draconicevolution:block/crafting/injector_core_wyvern: assets/draconicevolution/textures/block/crafting/injector_core_wyvern.png\nHorizon: block sprites: 1341 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.30s\nload pack tables: 2.39s\nload items: 2.54s\nHorizon: resources loaded in 2.6s; 37891 block states, 1868 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-draconicevolution-491207-64443.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=d19a37 features=337cf9 packs=00c0a3 resources=d104e7 defaults=e942c1 recipes=374d6c\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 677.940757ms\nHorizon: live features ready in 736.09093ms\nHorizon: network recipes key: mods=bbda9f features=8b1557 packs=595d76 resources=55e7f3 defaults=e7ac49 recipes=e5b689\nHorizon: the network recipes are built (53 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 27.88
 }

@@ -78,6 +78,22 @@ pub fn notify_team(host: &mut dyn ServerHost, mgr: &TeamManager, team_id: u128, 
     }
 }
 
+/// Look up a connected player by username (case-insensitive) via `Players::player_by_name`.
+///
+/// `FakeHost` in Horizon 0342a42 does not override `player_by_name` (it falls through to
+/// `phase::unprovided`), so unit tests rely on `TeamManager::resolve_player` instead.
+pub fn find_online_player_by_name(host: &dyn ServerHost, name: &str) -> Option<u128> {
+    #[cfg(not(test))]
+    {
+        return host.players().player_by_name(name).map(|p| p.uuid());
+    }
+    #[cfg(test)]
+    {
+        let _ = (host, name);
+        None
+    }
+}
+
 /// Look up a player's username via `PlayerRef::name` (works on both real servers and `FakeHost`),
 /// falling back to `host.profile_by_uuid` for offline/cached users on real servers.
 pub fn resolve_online_name(host: &dyn ServerHost, uuid: u128) -> String {

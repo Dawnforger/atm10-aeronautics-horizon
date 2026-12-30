@@ -147,7 +147,7 @@ pub const ORES: &[OreSpec] = &[
         ore_tag: "c:ores/emerald",
         color_rgb: 0x00FF00,
         java_color: -16711936,
-        recipe_item: "minecraft:emerald_block",
+        recipe_item: "minecraft:emerald",
         vanilla_blocks: &["minecraft:emerald_ore", "minecraft:deepslate_emerald_ore"],
     },
     OreSpec {
@@ -156,7 +156,7 @@ pub const ORES: &[OreSpec] = &[
         ore_tag: "c:ores/diamond",
         color_rgb: 0x3DDBE3,
         java_color: -12723229,
-        recipe_item: "minecraft:diamond_block",
+        recipe_item: "minecraft:diamond",
         vanilla_blocks: &["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"],
     },
     OreSpec {
@@ -361,13 +361,119 @@ pub fn is_crafting_tool(item_id: &str) -> bool {
     CRAFTING_REMAINDER_TOOLS.contains(&item_id)
 }
 
+/// Brewing conversion tier for an OreSight potion.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BrewTier {
+    /// `minecraft:potion` (`minecraft:mundane`) + calcinated powder -> OreSight potion.
+    Base,
+    /// `minecraft:potion` (OreSight) + `minecraft:gunpowder` -> Splash OreSight potion.
+    Splash,
+    /// `minecraft:splash_potion` (OreSight) + `minecraft:dragon_breath` -> Lingering OreSight potion.
+    Lingering,
+}
+
+/// All three brewing tiers emitted for every OreSight potion.
+pub const BREW_TIERS: &[BrewTier] = &[BrewTier::Base, BrewTier::Splash, BrewTier::Lingering];
+
+/// Returns the owning namespace (mod id) of a namespaced item ID.
+pub fn item_namespace(item_id: &str) -> Option<&str> {
+    item_id.split_once(':').map(|(ns, _)| ns)
+}
+
+/// Returns true when the ore's crafting reagent is a vanilla `minecraft:*` item.
+pub fn is_vanilla_ore_recipe(spec: &OreSpec) -> bool {
+    item_namespace(spec.recipe_item) == Some("minecraft")
+}
+
+/// Returns all 22 calcinated OreSight powder reagent item IDs.
+pub fn all_calcinated_powder_ids() -> Vec<String> {
+    ORES.iter().map(|spec| spec.calcinated_powder_id()).collect()
+}
+
+/// Builds the Horizon `data_pack_files` key (`recipe/minecraft:brewing/...`) for a brewing recipe.
+/// Horizon's `Brewing::load` reads brewing recipes from `minecraft:brewing/*` overlay entries.
+pub fn brewing_recipe_key(spec: &OreSpec, tier: BrewTier) -> String {
+    let suffix = match tier {
+        BrewTier::Base => "base",
+        BrewTier::Splash => "splash",
+        BrewTier::Lingering => "lingering",
+    };
+    format!("recipe/minecraft:brewing/{MOD_ID}_{}_sight_{suffix}", spec.entry_name)
+}
+
+/// Formats a MC 26.4.1 `minecraft:brewing` JSON document matching Horizon's `Brewing::load` schema.
+pub fn brewing_recipe_json(spec: &OreSpec, tier: BrewTier) -> String {
+    let potion_id = spec.potion_id();
+    let (input_item, input_potion, reagent_item, output_item) = match tier {
+        BrewTier::Base => (
+            "minecraft:potion".to_string(),
+            "minecraft:mundane".to_string(),
+            spec.calcinated_powder_id(),
+            "minecraft:potion",
+        ),
+        BrewTier::Splash => (
+            "minecraft:potion".to_string(),
+            potion_id.clone(),
+            "minecraft:gunpowder".to_string(),
+            "minecraft:splash_potion",
+        ),
+        BrewTier::Lingering => (
+            "minecraft:splash_potion".to_string(),
+            potion_id.clone(),
+            "minecraft:dragon_breath".to_string(),
+            "minecraft:lingering_potion",
+        ),
+    };
+    format!(
+        "{{\"type\":\"minecraft:brewing\",\"input\":{{\"item\":\"{input_item}\",\"potion_contents\":{{\"potions\":\"{input_potion}\"}}}},\"reagent\":{{\"item\":\"{reagent_item}\"}},\"output\":{{\"id\":\"{output_item}\",\"components\":{{\"minecraft:potion_contents\":{{\"potion\":\"{potion_id}\"}}}}}}}}"
+    )
+}
+
+/// Builds the `data_pack_files` key for a cross-mod ore powder crafting recipe.
+pub fn optional_powder_recipe_key(spec: &OreSpec) -> String {
+    format!("recipe/{MOD_ID}:{}_oresight_powder", spec.entry_name)
+}
+
+/// Formats a MC 26.4.1 flat-ingredient shapeless recipe JSON for a cross-mod ore powder.
+pub fn optional_powder_recipe_json(spec: &OreSpec) -> String {
+    let base_id = spec.base_powder_id();
+    let reagent = spec.recipe_item;
+    format!(
+        "{{\"type\":\"minecraft:crafting_shapeless\",\"category\":\"misc\",\"group\":\"{MOD_ID}:ore_powder\",\"ingredients\":[\"{MOD_ID}:pestle\",\"{MOD_ID}:tile_mortar\",\"minecraft:glowstone\",\"{MOD_ID}:ender_powder\",\"{reagent}\"],\"result\":{{\"id\":\"{base_id}\",\"count\":1}}}}"
+    )
+}
+
+/// Resolves a PotionsMaster brewing output `(output_item, output_potion)` for a bottle + reagent.
+pub fn resolve_brewing_step(
+    input_item: &str,
+    input_potion: &str,
+    reagent_item: &str,
+) -> Option<(&'static str, String)> {
+    if input_item == "minecraft:potion" && input_potion == "minecraft:mundane" {
+        let spec = find_ore_by_calcinated_powder(reagent_item)?;
+        return Some(("minecraft:potion", spec.potion_id()));
+    }
+    if input_item == "minecraft:potion" && reagent_item == "minecraft:gunpowder" {
+        let spec = find_ore_by_potion_id(input_potion)?;
+        return Some(("minecraft:splash_potion", spec.potion_id()));
+    }
+    if input_item == "minecraft:splash_potion" && reagent_item == "minecraft:dragon_breath" {
+        let spec = find_ore_by_potion_id(input_potion)?;
+        return Some(("minecraft:lingering_potion", spec.potion_id()));
+    }
+    None
+}
+
+/// Looks up an ore entry from a full potion ID (`"potionsmaster:diamond_sight_potion"`).
+pub fn find_ore_by_potion_id(potion_id: &str) -> Option<&'static OreSpec> {
+    let path = potion_id.strip_prefix("potionsmaster:")?;
+    let ore_name = path.strip_suffix("_sight_potion")?;
+    ORES.iter().find(|spec| spec.entry_name == ore_name)
+}
+
 /// Resolves a PotionsMaster brewing output for `(input_potion_id, reagent_item_id)`.
 pub fn resolve_brewing_output(input_potion: &str, reagent_item: &str) -> Option<String> {
-    if input_potion != "minecraft:mundane" {
-        return None;
-    }
-    let spec = find_ore_by_calcinated_powder(reagent_item)?;
-    Some(spec.potion_id())
+    resolve_brewing_step("minecraft:potion", input_potion, reagent_item).map(|(_, p)| p)
 }
 
 /// Returns true if `block_id` matches one of the fallback vanilla ore block IDs for `spec`.

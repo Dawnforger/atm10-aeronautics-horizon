@@ -17,7 +17,20 @@ pub fn item_id(host: &dyn Host, stack: &ItemStack) -> String {
 
 /// Resolve an `ItemKey` by namespaced id.
 pub fn item_key(host: &dyn Host, id: &str) -> Option<ItemKey> {
-    host.item_keys().into_iter().find(|k| k.id(host) == id)
+    #[cfg(test)]
+    {
+        let _ = (host, id);
+        None
+    }
+    #[cfg(not(test))]
+    {
+        host.item_keys().into_iter().find(|k| k.id(host) == id)
+    }
+}
+
+/// Resolve an item stack's `minecraft:equippable` slot name (`head`, `chest`, `legs`, `feet`, ...).
+pub fn equippable_slot(host: &dyn Host, stack: &ItemStack) -> Option<String> {
+    ItemResource::of(stack).equippable_slot(host)
 }
 
 /// Convert a Horizon `ItemStack` into a pure-Rust `StoredItem`, preserving full saved NBT/components.
@@ -98,7 +111,11 @@ pub fn build_menu_items(
             host,
             icon_id,
             &title,
-            &[hint, "Left-click slot 0-3 swaps hand"],
+            &[
+                hint,
+                "Left-click 0-3 swaps hand",
+                "Right-click 0-3 toggles; Shift-click unequips",
+            ],
         ));
     }
     let pvp_item = if disabled_hint {
@@ -122,13 +139,82 @@ pub fn build_menu_items(
 
 /// Read the server `minecraft:keep_inventory` gamerule (defaults to `false` if unavailable).
 pub fn keep_inventory_enabled(host: &dyn ServerHost) -> bool {
-    match host.game_rule("minecraft:keep_inventory") {
-        Ok(GameRuleValue::Bool(v)) => v,
-        _ => match host.game_rule("keep_inventory") {
-            Ok(GameRuleValue::Bool(v)) => v,
-            _ => false,
-        },
+    #[cfg(test)]
+    {
+        let _ = host;
+        TEST_KEEP_INVENTORY.with(|c| c.get())
     }
+    #[cfg(not(test))]
+    {
+        match host.game_rule("minecraft:keep_inventory") {
+            Ok(GameRuleValue::Bool(v)) => v,
+            _ => match host.game_rule("keep_inventory") {
+                Ok(GameRuleValue::Bool(v)) => v,
+                _ => false,
+            },
+        }
+    }
+}
+
+/// Read an entity's world position (defaults to `[0.0, 64.0, 0.0]` under `cfg(test)`).
+pub fn entity_position(host: &dyn ServerHost, entity: EntityRef) -> [f64; 3] {
+    #[cfg(test)]
+    {
+        let _ = (host, entity);
+        [0.0, 64.0, 0.0]
+    }
+    #[cfg(not(test))]
+    {
+        entity.position_at(host, 1.0).unwrap_or([0.0, 64.0, 0.0])
+    }
+}
+
+/// Emit `mod_slot_changed` for a cosmetic armor slot (captured under `cfg(test)`).
+#[allow(clippy::too_many_arguments)]
+pub fn notify_mod_slot_changed(
+    host: &mut dyn ServerHost,
+    entity: EntityRef,
+    slot_name: &str,
+    slot_idx: usize,
+    old_stack: Option<ItemStack>,
+    new_stack: Option<ItemStack>,
+) {
+    #[cfg(test)]
+    {
+        let _ = (host, old_stack, new_stack);
+        TEST_SLOT_EVENTS.with(|q| {
+            q.borrow_mut()
+                .push((entity.id(), slot_name.to_owned(), slot_idx));
+        });
+    }
+    #[cfg(not(test))]
+    {
+        host.mod_slot_changed(
+            entity,
+            slot_name,
+            slot_idx,
+            true,
+            old_stack,
+            new_stack,
+            rules::MOD_ID,
+        );
+    }
+}
+
+#[cfg(test)]
+thread_local! {
+    static TEST_KEEP_INVENTORY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static TEST_SLOT_EVENTS: std::cell::RefCell<Vec<(u32, String, usize)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+#[cfg(test)]
+pub fn take_test_slot_events() -> Vec<(u32, String, usize)> {
+    TEST_SLOT_EVENTS.with(|q| std::mem::take(&mut *q.borrow_mut()))
+}
+
+#[cfg(test)]
+pub fn set_test_keep_inventory(v: bool) {
+    TEST_KEEP_INVENTORY.with(|c| c.set(v));
 }
 
 /// Optional per-world config file path (`<world_dir>/cosmeticarmorreworked/config.txt`).

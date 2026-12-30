@@ -1,6 +1,6 @@
 {
   "mod_id": "craftingtweaks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5c39c4770f38/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -99,9 +99,59 @@
       "step": "17:assert_message",
       "ok": true,
       "detail": "needle='minecraft:crafting (3x3, on)' matched=True seen=['Crafting Tweaks mode set to: default', 'Crafting Tweaks mode set to: hotkeys', 'Crafting Tweaks debug mode: false', 'Crafting Tweaks debug mode: true', 'Crafting Tweaks: mode=default, debug=false, grids=12/14, denylist=2, right_click_stack=true, last_crafted=none']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No last crafted recipe recorded yet.\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='No last crafted recipe recorded yet.' matched=True seen=['Crafting Tweaks mode set to: default', 'Crafting Tweaks mode set to: hotkeys', 'Crafting Tweaks debug mode: false', 'Crafting Tweaks debug mode: true', 'Crafting Tweaks: mode=default, debug=false, grids=12/14, denylist=2, right_click_stack=true, last_crafted=none']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crafting Tweaks mode set to: buttons\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Crafting Tweaks mode set to: buttons' matched=True seen=['Crafting Tweaks mode set to: default', 'Crafting Tweaks mode set to: hotkeys', 'Crafting Tweaks debug mode: false', 'Crafting Tweaks debug mode: true', 'Crafting Tweaks: mode=default, debug=false, grids=12/14, denylist=2, right_click_stack=true, last_crafted=none']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crafting Tweaks mode set to: disabled\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Crafting Tweaks mode set to: disabled' matched=True seen=['Crafting Tweaks mode set to: default', 'Crafting Tweaks mode set to: hotkeys', 'Crafting Tweaks debug mode: false', 'Crafting Tweaks debug mode: true', 'Crafting Tweaks: mode=default, debug=false, grids=12/14, denylist=2, right_click_stack=true, last_crafted=none']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Unknown mode 'bogus'. Valid modes: default, buttons, hotkeys, disabled.\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle=\"Unknown mode 'bogus'\" matched=True seen=['Crafting Tweaks mode set to: default', 'Crafting Tweaks mode set to: hotkeys', 'Crafting Tweaks debug mode: false', 'Crafting Tweaks debug mode: true', 'Crafting Tweaks: mode=default, debug=false, grids=12/14, denylist=2, right_click_stack=true, last_crafted=none']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crafting Tweaks mode set to: default\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='Crafting Tweaks mode set to: default' matched=True seen=['Crafting Tweaks mode set to: default', 'Crafting Tweaks mode set to: hotkeys', 'Crafting Tweaks debug mode: false', 'Crafting Tweaks debug mode: true', 'Crafting Tweaks: mode=default, debug=false, grids=12/14, denylist=2, right_click_stack=true, last_crafted=none']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/8fa8eb7bef7e4fdf\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 7.60s\nload pack tables: 7.87s\nload items: 8.32s\nHorizon: resources loaded in 8.4s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-craftingtweaks-935597-97861.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=7d50ab defaults=d12323 recipes=3d15b5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 799.029811ms\nHorizon: live features ready in 975.245599ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=b4bf37 defaults=f1c519 recipes=92cfa1\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 13.63
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/f6f96784fdb1a861\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.13s\nload pack tables: 2.30s\nload items: 2.44s\nHorizon: resources loaded in 2.5s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-craftingtweaks-330914-59279.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=e44616 features=aa236e packs=85da76 resources=fe96c2 defaults=1b3dfe recipes=9b3e33\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 296.580662ms\nHorizon: live features ready in 333.770227ms\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.99
 }

@@ -36,6 +36,7 @@ BLOCKS = [
             "sounds": "minecraft:glass",
             "requires_tool": False,
             "occludes": False,
+            "push_reaction": "IMMOVEABLE",
         },
     ),
     (
@@ -48,6 +49,7 @@ BLOCKS = [
             "sounds": "minecraft:glass",
             "requires_tool": False,
             "occludes": False,
+            "push_reaction": "IMMOVEABLE",
         },
     ),
     (
@@ -74,57 +76,62 @@ BLOCKS = [
     ),
     (
         "screen_1",
-        "minecraft:iron_block",
+        "minecraft:white_glazed_terracotta",
         True,
         {
             "hardness": 0.3,
             "explosion_resistance": 0.3,
             "sounds": "minecraft:iron_block",
             "requires_tool": True,
+            "push_reaction": "IMMOVEABLE",
         },
     ),
     (
         "screen_3",
-        "minecraft:iron_block",
+        "minecraft:white_glazed_terracotta",
         True,
         {
             "hardness": 0.3,
             "explosion_resistance": 0.3,
             "sounds": "minecraft:iron_block",
             "requires_tool": True,
+            "push_reaction": "IMMOVEABLE",
         },
     ),
     (
         "screen_5",
-        "minecraft:iron_block",
+        "minecraft:white_glazed_terracotta",
         True,
         {
             "hardness": 0.3,
             "explosion_resistance": 0.3,
             "sounds": "minecraft:iron_block",
             "requires_tool": True,
+            "push_reaction": "IMMOVEABLE",
         },
     ),
     (
         "screen_7",
-        "minecraft:iron_block",
+        "minecraft:white_glazed_terracotta",
         True,
         {
             "hardness": 0.3,
             "explosion_resistance": 0.3,
             "sounds": "minecraft:iron_block",
             "requires_tool": True,
+            "push_reaction": "IMMOVEABLE",
         },
     ),
     (
         "aux_task_screen",
-        "minecraft:iron_block",
+        "minecraft:white_glazed_terracotta",
         False,
         {
             "hardness": 0.3,
             "explosion_resistance": 0.3,
             "sounds": "minecraft:iron_block",
             "requires_tool": True,
+            "push_reaction": "IMMOVEABLE",
         },
     ),
 ]
@@ -161,7 +168,7 @@ RECIPES = {
         "type": "minecraft:crafting_shapeless",
         "group": "ftbquests:book",
         "category": "misc",
-        "ingredients": ["minecraft:book", "#c:stones"],
+        "ingredients": ["minecraft:book", "#minecraft:stone_crafting_materials"],
         "result": {"id": "ftbquests:book", "count": 1},
     },
     "loot_crate_opener": {
@@ -241,19 +248,47 @@ def block_self_drop_loot(block_id: str) -> dict:
         "type": "minecraft:block",
         "pools": [
             {
-                "name": block_id,
-                "rolls": 1.0,
-                "bonus_rolls": 0.0,
+                "condition": {"type": "minecraft:survives_explosion"},
                 "entries": [
                     {
                         "type": "minecraft:item",
                         "name": f"{NS}:{block_id}",
                     }
                 ],
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
+                "rolls": 1,
             }
         ],
+        "random_sequence": f"{NS}:blocks/{block_id}",
     }
+
+
+# Clean-room blockstate overrides for blocks whose vanilla template has no state properties
+# (prevents silent fallback cubes caused by upstream open=false/true & powered=false/true).
+BLOCKSTATE_OVERRIDES = {
+    "barrier": {"variants": {"": {"model": f"{NS}:block/barrier"}}},
+    "stage_barrier": {"variants": {"": {"model": f"{NS}:block/barrier"}}},
+    "detector": {"variants": {"": {"model": f"{NS}:block/detector"}}},
+}
+
+# Non-GUI block/item textures referenced by ftbquests models + upstream tasks/ directory.
+ATLAS_TEXTURES = [
+    f"{NS}:block/barrier",
+    f"{NS}:block/barrier_open",
+    f"{NS}:block/detector",
+    f"{NS}:block/detector_on",
+    f"{NS}:block/loot_crate_opener",
+    f"{NS}:block/screen_front",
+    f"{NS}:block/screen_side",
+    f"{NS}:item/book",
+    f"{NS}:item/missing_item",
+    f"{NS}:item/task_screen_configurator",
+    f"{NS}:item/lootcrate/front",
+    f"{NS}:item/lootcrate/front_outline",
+    f"{NS}:item/lootcrate/side",
+    f"{NS}:item/lootcrate/side_outline",
+    f"{NS}:item/lootcrate/top",
+    f"{NS}:item/lootcrate/top_outline",
+]
 
 
 def main() -> None:
@@ -331,10 +366,26 @@ def main() -> None:
             {"model": {"type": "minecraft:model", "model": f"{NS}:item/{item_id}"}},
         )
 
+    # 8. Clean-room blockstate overrides matching empty-schema vanilla templates.
+    for block_id, bs_json in BLOCKSTATE_OVERRIDES.items():
+        write_json(assets_dir / NS / "blockstates" / f"{block_id}.json", bs_json)
+
+    # 9. Clean-room blocks atlas listing all referenced non-GUI textures + upstream tasks/.
+    write_json(
+        assets_dir / "minecraft" / "atlases" / "blocks.json",
+        {
+            "sources": [
+                {"type": "minecraft:directory", "source": "tasks", "prefix": "tasks/"},
+                *[{"type": "minecraft:single", "resource": tex} for tex in ATLAS_TEXTURES],
+            ]
+        },
+    )
+
     print(
         f"[ARR_USE_JAR] Generated clean-room declarations: "
         f"{len(BLOCKS)} blocks, {len(ITEMS)} standalone items, {len(RECIPES)} recipes, "
-        f"{len(LOOT_BLOCKS)} loot tables, 5 tags, {len(ALL_ITEMS)} 26.4.1 item-model pointers. "
+        f"{len(LOOT_BLOCKS)} loot tables, 5 tags, {len(ALL_ITEMS)} 26.4.1 item-model pointers, "
+        f"{len(BLOCKSTATE_OVERRIDES)} blockstate overrides, 1 blocks atlas ({len(ATLAS_TEXTURES)} sprites). "
         f"Zero upstream assets copied."
     )
 

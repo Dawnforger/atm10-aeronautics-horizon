@@ -3,15 +3,14 @@
   "category": "misc",
   "pattern": [
     " E ",
-    "GBG",
-    "RIR"
+    "IBI",
+    "L L"
   ],
   "key": {
-    "E": "minecraft:ender_eye",
-    "G": "minecraft:gold_ingot",
+    "E": "minecraft:ender_pearl",
+    "I": "minecraft:iron_ingot",
     "B": "sophisticatedbackpacks:upgrade_base",
-    "R": "minecraft:redstone",
-    "I": "minecraft:iron_bars"
+    "L": "minecraft:lead"
   },
   "result": {
     "id": "sophisticatedbackpacks:mob_catcher_upgrade",

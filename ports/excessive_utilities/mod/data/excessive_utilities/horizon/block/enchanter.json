@@ -6,5 +6,23 @@
     "sounds": "minecraft:iron_block",
     "light": 4
   },
-  "item": true
+  "item": true,
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "enabled": "false"
+  }
 }

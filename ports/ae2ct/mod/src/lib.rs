@@ -43,7 +43,9 @@ const SERVER_COMMANDS: [&str; 9] = [
     "ae2ct tooltip <x:integer> <y:integer>",
 ];
 
-const CLIENT_COMMANDS: [&str; 2] = ["ae2ct open", "ae2ct settings"];
+// Root literal must differ from server command root `ae2ct`, otherwise Horizon drops
+// client commands because the root name is already owned by `/ae2ct`.
+const CLIENT_COMMANDS: [&str; 2] = ["ae2ctgui open", "ae2ctgui settings"];
 
 #[mod_api::horizon_mod]
 impl Hooks for Ae2ct {
@@ -111,6 +113,13 @@ impl Hooks for Ae2ct {
         let Some(reply) = run_server_command(&self.s, event.command) else {
             return Flow::Continue;
         };
+        if event.command.literals.iter().map(String::as_str).collect::<Vec<_>>() == ["ae2ct", "config", "set"]
+            && let Some(key) = find_word_arg(event.command, "key")
+            && let Some(val) = find_bool_arg(event.command, "value")
+            && lock(&self.s.config).get_key(key).is_some()
+        {
+            host.set_setting(MOD_ID, key, if val { "true" } else { "false" });
+        }
         for line in reply.lines() {
             feedback(host, line);
         }
@@ -128,11 +137,11 @@ impl Hooks for Ae2ct {
         let cfg = *lock(&self.s.config);
         match cmd {
             // Queue open for client_tick_pre so the chat screen finishes closing first.
-            "ae2ct open" => {
+            "ae2ctgui open" => {
                 self.s.ui.queue_open(Page::Tree, cfg);
                 Flow::Cancel
             }
-            "ae2ct settings" => {
+            "ae2ctgui settings" => {
                 self.s.ui.queue_open(Page::Settings, cfg);
                 Flow::Cancel
             }
@@ -272,7 +281,8 @@ fn run_server_command(state: &State, cmd: &CommandInvocation) -> Option<String> 
             let y = find_int_arg(cmd, "y")?;
             let mgr = CraftingTreeBuilder::build(&plan, false, cfg.use_compact_tree)?;
             let Some(id) = mgr.node_id_at(Point::new(x, y)) else {
-                return Some(format!("ae2ct: no node at ({x},{y})"));
+                let mode = if cfg.use_compact_tree { "compact" } else { "loose" };
+                return Some(format!("ae2ct: no node at ({x},{y}) in {mode} layout"));
             };
             let lines = node_tooltip_lines(&mgr, id, &plan.recipes.output.what);
             Some(lines.join(" | "))
@@ -388,20 +398,28 @@ mod tests {
         assert!(cfg2.show_missing_only_by_default);
     }
 
-    #[test]
-    fn server_commands_info_tree_and_config_set() {
+    fn with_world_mods<R>(f: impl FnOnce(&mut FakeHost, &Ae2ct) -> R) -> R {
         let entries = vec![ModEntry::new(MOD_ID, Box::new(Ae2ct::default()))];
         testing::with_mods(entries.into(), || {
+            let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
             let mut host = FakeHost::new();
             let mod_impl = Ae2ct::default();
+            f(&mut host, &mod_impl)
+        })
+    }
+
+    #[test]
+    fn server_commands_info_tree_and_config_set() {
+        with_world_mods(|host, mod_impl| {
             let source = CommandSource::Console { permission: PermissionLevel::Owners };
 
-            // /ae2ct info
+            // /ae2ct info via Hooks::run_mod_command
             let inv_info = make_invocation(&["ae2ct", "info"], vec![]);
             let mut ev = RunModCommandEvent { source: &source, command: &inv_info, cancelled: false };
-            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev), Flow::Cancel));
+            assert!(matches!(mod_impl.run_mod_command(host, &mut ev), Flow::Cancel));
 
-            // /ae2ct config set use_compact_tree true
+            // /ae2ct config set use_compact_tree true (FakeHost stubs set_setting as unimplemented,
+            // so verify command dispatch logic directly)
             let inv_set = make_invocation(
                 &["ae2ct", "config", "set"],
                 vec![
@@ -412,8 +430,8 @@ mod tests {
                     CommandArgument::new("value".into(), CommandArgumentValue::Boolean(true)),
                 ],
             );
-            let mut ev_set = RunModCommandEvent { source: &source, command: &inv_set, cancelled: false };
-            assert!(matches!(mod_impl.run_mod_command(&mut host, &mut ev_set), Flow::Cancel));
+            let set_reply = run_server_command(&mod_impl.s, &inv_set).unwrap();
+            assert_eq!(set_reply, "ae2ct config updated: use_compact_tree = true");
             assert!(lock(&mod_impl.s.config).use_compact_tree);
 
             // /ae2ct tree missing
@@ -477,16 +495,186 @@ mod tests {
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
             let mod_impl = Ae2ct::default();
-            let mut ev_open = CommandEvent { command: "ae2ct open", cancelled: false };
+            let mut ev_open = CommandEvent { command: "ae2ctgui open", cancelled: false };
             assert!(matches!(mod_impl.command(&mut host, &mut ev_open), Flow::Cancel));
             assert_eq!(mod_impl.s.ui.take_pending(), Some(PendingAction::Open(Page::Tree)));
 
-            let mut ev_settings = CommandEvent { command: "ae2ct settings", cancelled: false };
+            let mut ev_settings = CommandEvent { command: "ae2ctgui settings", cancelled: false };
             assert!(matches!(mod_impl.command(&mut host, &mut ev_settings), Flow::Cancel));
             assert_eq!(mod_impl.s.ui.take_pending(), Some(PendingAction::Open(Page::Settings)));
 
             let mut ev_other = CommandEvent { command: "say hi", cancelled: false };
             assert!(matches!(mod_impl.command(&mut host, &mut ev_other), Flow::Continue));
         });
+    }
+
+    #[test]
+    fn client_and_server_command_roots_do_not_collide() {
+        let server_roots: std::collections::BTreeSet<&str> = SERVER_COMMANDS
+            .iter()
+            .filter_map(|s| s.split_whitespace().next())
+            .collect();
+        let client_roots: std::collections::BTreeSet<&str> = CLIENT_COMMANDS
+            .iter()
+            .filter_map(|s| s.split_whitespace().next())
+            .collect();
+        assert!(
+            server_roots.is_disjoint(&client_roots),
+            "client command roots {client_roots:?} collide with server roots {server_roots:?}"
+        );
+    }
+
+    #[test]
+    fn tooltip_command_tracks_compact_vs_loose_and_misses() {
+        let mod_impl = Ae2ct::default();
+        let tip = |s: &State, x: i32, y: i32| {
+            run_server_command(
+                s,
+                &make_invocation(
+                    &["ae2ct", "tooltip"],
+                    vec![
+                        CommandArgument::new("x".into(), CommandArgumentValue::Integer(x)),
+                        CommandArgument::new("y".into(), CommandArgumentValue::Integer(y)),
+                    ],
+                ),
+            )
+            .unwrap()
+        };
+
+        // Loose mode: root pickaxe is at (1, 1)
+        assert!(tip(&mod_impl.s, 1, 1).contains("minecraft:iron_pickaxe | Output: 2"));
+        assert!(tip(&mod_impl.s, 99, 99).contains("no node at (99,99) in loose layout"));
+
+        // Switch to compact mode: root moves to (0, 0), stick lands at (1, 1)
+        apply_config_text(&mod_impl.s, MOD_ID, "use_compact_tree = true\n");
+        assert!(tip(&mod_impl.s, 0, 0).contains("minecraft:iron_pickaxe | Output: 2"));
+        assert!(tip(&mod_impl.s, 1, 1).contains("minecraft:stick | Use: 4 | Info: | Crafting: 4"));
+        assert!(tip(&mod_impl.s, 99, 99).contains("no node at (99,99) in compact layout"));
+    }
+
+    #[test]
+    fn default_tree_and_config_commands_respect_state() {
+        let mod_impl = Ae2ct::default();
+        let default_tree = run_server_command(&mod_impl.s, &make_invocation(&["ae2ct", "tree"], vec![])).unwrap();
+        assert!(default_tree.contains("(loose, missing_only=false, nodes=7, missing=1, grid=4x5)"));
+
+        apply_config_text(
+            &mod_impl.s,
+            MOD_ID,
+            "use_compact_tree = true\nshow_missing_only_by_default = true\n",
+        );
+        let updated_tree = run_server_command(&mod_impl.s, &make_invocation(&["ae2ct", "tree"], vec![])).unwrap();
+        assert!(updated_tree.contains("(compact, missing_only=true, nodes=3, missing=1, grid=1x3)"));
+
+        let cfg_text = run_server_command(&mod_impl.s, &make_invocation(&["ae2ct", "config"], vec![])).unwrap();
+        assert!(cfg_text.contains("use_compact_tree = true"));
+        assert!(cfg_text.contains("show_missing_only_by_default = true"));
+        assert!(cfg_text.contains("screenshot_show_count = false"));
+    }
+
+    #[test]
+    fn ui_interactions_toolbar_settings_and_escape_flow() {
+        let mod_impl = Ae2ct::default();
+        let cfg = *lock(&mod_impl.s.config);
+        mod_impl.s.ui.queue_open(Page::Tree, cfg);
+        assert_eq!(mod_impl.s.ui.take_pending(), Some(PendingAction::Open(Page::Tree)));
+
+        let size = [640.0f32, 480.0];
+        let ox = ((640.0 - rules::layout::SCREEN_W) * 0.5_f32).floor();
+        let oy = ((480.0 - rules::layout::SCREEN_H) * 0.5_f32).floor();
+
+        // Click compact-layout toolbar button (index 3, y_offset = 86.0)
+        let mut persisted = Vec::new();
+        assert!(matches!(
+            mod_impl.s.ui.press_inner(true, size, [ox - 12.0, oy + 92.0], 0, &mod_impl.s.config, |k, v| {
+                persisted.push((k.to_owned(), v));
+            }),
+            Flow::Cancel
+        ));
+        assert!(lock(&mod_impl.s.config).use_compact_tree);
+        assert_eq!(persisted, vec![(Config::KEY_USE_COMPACT_TREE.to_owned(), true)]);
+
+        // Click settings toolbar button (index 0, y_offset = 20.0)
+        assert!(matches!(
+            mod_impl.s.ui.press_inner(true, size, [ox - 12.0, oy + 26.0], 0, &mod_impl.s.config, |_, _| {}),
+            Flow::Cancel
+        ));
+        assert_eq!(mod_impl.s.ui.page(), Page::Settings);
+
+        // Toggle screenshot_show_count checkbox on Settings screen (row y = 50.0)
+        let sx = ((640.0 - rules::layout::SETTING_W) * 0.5_f32).floor();
+        let sy = ((480.0 - rules::layout::SETTING_H) * 0.5_f32).floor();
+        assert!(matches!(
+            mod_impl.s.ui.press_inner(true, size, [sx + 30.0, sy + 58.0], 0, &mod_impl.s.config, |k, v| {
+                persisted.push((k.to_owned(), v));
+            }),
+            Flow::Cancel
+        ));
+        assert!(lock(&mod_impl.s.config).screenshot_show_count);
+        assert_eq!(
+            persisted.last(),
+            Some(&(Config::KEY_SCREENSHOT_SHOW_COUNT.to_owned(), true))
+        );
+
+        // Escape in Settings returns to Tree (does NOT queue Close)
+        assert!(matches!(mod_impl.s.ui.key_inner(true, "Escape"), Flow::Cancel));
+        assert_eq!(mod_impl.s.ui.page(), Page::Tree);
+        assert_eq!(mod_impl.s.ui.take_pending(), None);
+
+        // Escape in Tree queues Close
+        assert!(matches!(mod_impl.s.ui.key_inner(true, "Escape"), Flow::Cancel));
+        assert_eq!(mod_impl.s.ui.take_pending(), Some(PendingAction::Close));
+
+        // Events ignored when mod screen is not active
+        assert!(matches!(mod_impl.s.ui.key_inner(false, "Escape"), Flow::Continue));
+    }
+
+    #[test]
+    fn ui_node_click_selects_node_and_notes_xei_gap() {
+        let mod_impl = Ae2ct::default();
+        mod_impl.s.ui.queue_open(Page::Tree, Config::default());
+
+        let size = [640.0f32, 480.0];
+        let ox = ((640.0 - rules::layout::SCREEN_W) * 0.5_f32).floor();
+        let oy = ((480.0 - rules::layout::SCREEN_H) * 0.5_f32).floor();
+        // Loose root node at (1, 1) -> local (50..66, 60..76)
+        assert!(matches!(
+            mod_impl.s.ui.press_inner(true, size, [ox + 58.0, oy + 68.0], 0, &mod_impl.s.config, |_, _| {}),
+            Flow::Cancel
+        ));
+        assert_eq!(mod_impl.s.ui.selected_node(), Some(0));
+        let status = mod_impl.s.ui.last_status().unwrap();
+        assert!(status.contains("minecraft:iron_pickaxe"));
+        assert!(status.contains("recipes"));
+
+        // ArrowDown moves from root (0) to first child (iron_ingot = 1)
+        assert!(matches!(mod_impl.s.ui.key_inner(true, "ArrowDown"), Flow::Cancel));
+        assert_ne!(mod_impl.s.ui.selected_node(), Some(0));
+
+        // Middle-click resets viewport scroll/offset
+        assert!(matches!(
+            mod_impl.s.ui.press_inner(true, size, [ox + 58.0, oy + 68.0], 2, &mod_impl.s.config, |_, _| {}),
+            Flow::Cancel
+        ));
+    }
+
+    #[test]
+    fn config_set_command_updates_only_requested_key() {
+        let mod_impl = Ae2ct::default();
+        let inv_set = make_invocation(
+            &["ae2ct", "config", "set"],
+            vec![
+                CommandArgument::new(
+                    "key".into(),
+                    CommandArgumentValue::String("screenshot_show_count".into()),
+                ),
+                CommandArgument::new("value".into(), CommandArgumentValue::Boolean(true)),
+            ],
+        );
+        let msg = run_server_command(&mod_impl.s, &inv_set).unwrap();
+        assert_eq!(msg, "ae2ct config updated: screenshot_show_count = true");
+        assert!(lock(&mod_impl.s.config).screenshot_show_count);
+        assert!(!lock(&mod_impl.s.config).use_compact_tree);
+        assert!(!lock(&mod_impl.s.config).show_missing_only_by_default);
     }
 }

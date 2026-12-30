@@ -646,14 +646,14 @@ pub fn trades_for(profession: &str, seed: u64) -> Vec<TradeOffer> {
             ];
             let (crop, count) = crops[rng.next_range(crops.len() as u64) as usize];
             vec![
-                TradeOffer::new(crop, count, "minecraft:emerald_block", 1, 16, 2),
-                TradeOffer::new("minecraft:emerald_block", 1, "minecraft:bread", 6, 16, 1),
+                TradeOffer::new(crop, count, "minecraft:emerald", 1, 16, 2),
+                TradeOffer::new("minecraft:emerald", 1, "minecraft:bread", 6, 16, 1),
             ]
         }
         "minecraft:librarian" => vec![
-            TradeOffer::new("minecraft:paper", 24, "minecraft:emerald_block", 1, 16, 2),
+            TradeOffer::new("minecraft:paper", 24, "minecraft:emerald", 1, 16, 2),
             TradeOffer::new(
-                "minecraft:emerald_block",
+                "minecraft:emerald",
                 rng.next_inclusive(8, 24) as u32,
                 "minecraft:book",
                 1,
@@ -662,40 +662,40 @@ pub fn trades_for(profession: &str, seed: u64) -> Vec<TradeOffer> {
             ),
         ],
         "minecraft:fletcher" => vec![
-            TradeOffer::new("minecraft:stick", 32, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 1, "minecraft:arrow", 16, 12, 1),
+            TradeOffer::new("minecraft:stick", 32, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 1, "minecraft:arrow", 16, 12, 1),
         ],
         "minecraft:armorer" | "minecraft:toolsmith" | "minecraft:weaponsmith" => vec![
-            TradeOffer::new("minecraft:coal", 15, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:iron_ingot", 4, "minecraft:emerald_block", 1, 12, 10),
+            TradeOffer::new("minecraft:coal", 15, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:iron_ingot", 4, "minecraft:emerald", 1, 12, 10),
         ],
         "minecraft:cleric" => vec![
-            TradeOffer::new("minecraft:rotten_flesh", 32, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 1, "minecraft:redstone", 2, 12, 1),
+            TradeOffer::new("minecraft:rotten_flesh", 32, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 1, "minecraft:redstone", 2, 12, 1),
         ],
         "minecraft:butcher" => vec![
-            TradeOffer::new("minecraft:chicken", 14, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 1, "minecraft:cooked_porkchop", 5, 16, 1),
+            TradeOffer::new("minecraft:chicken", 14, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 1, "minecraft:cooked_porkchop", 5, 16, 1),
         ],
         "minecraft:fisherman" => vec![
-            TradeOffer::new("minecraft:string", 20, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 3, "minecraft:cod_bucket", 1, 16, 1),
+            TradeOffer::new("minecraft:string", 20, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 3, "minecraft:cod_bucket", 1, 16, 1),
         ],
         "minecraft:cartographer" => vec![
-            TradeOffer::new("minecraft:paper", 24, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 7, "minecraft:map", 1, 12, 1),
+            TradeOffer::new("minecraft:paper", 24, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 7, "minecraft:map", 1, 12, 1),
         ],
         "minecraft:leatherworker" => vec![
-            TradeOffer::new("minecraft:leather", 6, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 3, "minecraft:leather_chestplate", 1, 12, 1),
+            TradeOffer::new("minecraft:leather", 6, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 3, "minecraft:leather_chestplate", 1, 12, 1),
         ],
         "minecraft:mason" => vec![
-            TradeOffer::new("minecraft:clay_ball", 10, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 1, "minecraft:brick", 10, 16, 1),
+            TradeOffer::new("minecraft:clay_ball", 10, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 1, "minecraft:brick", 10, 16, 1),
         ],
         "minecraft:shepherd" => vec![
-            TradeOffer::new("minecraft:white_wool", 18, "minecraft:emerald_block", 1, 16, 2),
-            TradeOffer::new("minecraft:emerald_block", 2, "minecraft:shears", 1, 12, 1),
+            TradeOffer::new("minecraft:white_wool", 18, "minecraft:emerald", 1, 16, 2),
+            TradeOffer::new("minecraft:emerald", 2, "minecraft:shears", 1, 12, 1),
         ],
         _ => Vec::new(),
     }

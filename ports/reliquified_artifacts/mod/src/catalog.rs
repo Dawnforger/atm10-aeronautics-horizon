@@ -120,11 +120,11 @@ const EVERLASTING_BEEF_ABILITIES: &[AbilityDef] = &[ability(
     "meal",
     10,
     &[
-        stat("regeneration", 30.0, 25.0, 4.9975),
-        stat("healing", 0.5, 2.5, 9.99875),
+        stat("regeneration", 30.0, 25.0, 10.0025),
+        stat("healing", 0.5, 2.5, 5.0025),
         stat("preservation_chance", 0.01, 0.05, 0.14993),
         stat("consume_speed", 0.1, 0.25, 0.50025),
-        stat("durability", 3.0, 3.0, 4.995),
+        stat("durability", 1.0, 3.0, 4.995),
     ],
     &[rank(1, "restoration"), rank(3, "preservation"), rank(5, "quick_meal")],
 )];
@@ -136,8 +136,8 @@ const ETERNAL_STEAK_ABILITIES: &[AbilityDef] = &[ability(
         stat("regeneration", 30.0, 25.0, 4.9975),
         stat("healing", 0.5, 2.5, 9.99875),
         stat("preservation_chance", 0.01, 0.05, 0.24985),
-        stat("consume_speed", 0.1, 0.25, 0.50025),
-        stat("durability", 3.0, 3.0, 4.995),
+        stat("consume_speed", 0.1, 0.25, 0.7505),
+        stat("durability", 1.0, 3.0, 10.00035),
     ],
     &[rank(1, "restoration"), rank(3, "preservation"), rank(5, "quick_meal")],
 )];
@@ -786,9 +786,14 @@ pub const RELICS: &[RelicDef] = &[
     RelicDef { id: "thorn_pendant", item_id: "artifacts:thorn_pendant", category: RelicCategory::Necklace, abilities: THORN_PENDANT_ABILITIES },
 ];
 
-/// Look up a relic by bare id (`"crystal_heart"`) or full item id (`"artifacts:crystal_heart"`).
+/// Look up a relic by bare id (`"crystal_heart"`), normalized `"minecraft:crystal_heart"`,
+/// or full item id (`"artifacts:crystal_heart"`).
 pub fn find_relic(id: &str) -> Option<&'static RelicDef> {
-    let bare = id.strip_prefix("artifacts:").or_else(|| id.strip_prefix("reliquified_artifacts:")).unwrap_or(id);
+    let bare = id
+        .strip_prefix("artifacts:")
+        .or_else(|| id.strip_prefix("reliquified_artifacts:"))
+        .or_else(|| id.strip_prefix("minecraft:"))
+        .unwrap_or(id);
     RELICS.iter().find(|r| r.id == bare || r.item_id == id)
 }
 

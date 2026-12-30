@@ -5,17 +5,20 @@
   "asset_policy": "ARR_USE_JAR",
   "status": "verified",
   "parity_pct": 15,
-  "tests_summary": "4/4 logic tests, cargo-horizon-mod check ok (659 B .hmod, jar SHA-512 verified), 12/12 headless steps ok (0 log errors)",
+  "tests_summary": "10/10 logic tests, cargo-horizon-mod check ok, texture_audit ok (0 ARR leaks, 0 mod assets), wave_verify.py 39/39 passed (6.58s, 0 log errors)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/nullscape.hmod",
   "gaps": [
-    "Horizon mod_content.rs explicitly refuses vanilla dimension/terrain overrides from mods (data/minecraft/{dimension,dimension_type,worldgen/biome,worldgen/noise_settings,worldgen/density_function}): 'a mod may not change vanilla's terrain; a world's data pack may'.",
+    "Horizon mod_content.rs:3079,3091 explicitly refuses vanilla dimension/terrain overrides from mods (data/minecraft/{dimension,dimension_type,worldgen/biome,worldgen/noise_settings,worldgen/density_function}): 'a mod may not change vanilla's terrain; a world's data pack may'.",
     "Horizon [[jar]] layers ignore pack.mcmeta version overlays (1-21-2-overlay, 1-21-4-overlay, 1-21-9-overlay) and do not run horizon-port-pack::upgrade at load time.",
+    "data/minecraft/loot_table/blocks/amethyst_block.json excluded: uses MC 1.21 `conditions` (plural) and `condition` keys which Horizon loot.rs:2815,4036,4126,4206 ignores (and mod_content/old_names.rs does not rewrite), causing Overworld amethyst blocks to drop 2 instead of 1 and ignoring survives_explosion/random_chance/location_check.",
     "data/nullscape/worldgen/biome/*.json (3 biomes: crystal_peaks, shadowlands, void_barrens) use 1.21.0 biome schema (carvers dict vs 26.4.1 list/attributes), causing `invalid world generation field: type` and blocking `minecraft:the_end` from opening \u2014 excluded from take prefixes.",
-    "data/nullscape/worldgen/noise/*.json (61 files) fail Horizon 26.4.1 validation (`invalid world generation field: base_octave`) \u2014 excluded from take prefixes.",
-    "data/nullscape/worldgen/density_function/*.json (91 files) fail Horizon 26.4.1 validation (`invalid world generation field: left`) \u2014 excluded from take prefixes.",
+    "data/nullscape/worldgen/noise/*.json (60 JSON + 1 .txt) use 1.21 `firstOctave`/`amplitudes` vs 26.4.1 `base_octave`/`base_amplitude` (`invalid world generation field: base_octave`) \u2014 excluded from take prefixes.",
+    "data/nullscape/worldgen/density_function/*.json (91 files) use 1.21 `argument1`/`argument2` vs 26.4.1 `left`/`right` (`invalid world generation field: left`) \u2014 excluded from take prefixes.",
     "data/nullscape/worldgen/configured_feature (98 files) and configured_carver (9 files) use pre-26.3 folder names and are ignored by Horizon 0342a42 (expects feature/ and carver/).",
-    "data/nullscape/advancement/root.json is skipped by Horizon 0342a42 (`No key type in minecraft:loot_condition_type`) \u2014 excluded from take prefixes.",
-    "Natural generation of nullscape:dragon_skeleton and nullscape:rift depends on nullscape:shadowlands biome (currently excluded), and `/place structure nullscape:rift` / `dragon_skeleton` return an unexpected error due to 1.21 processor_list block-state schema (`Name` vs 26.4.1). All 21 `.nbt` templates load and place cleanly via `/place template`."
+    "data/nullscape/worldgen/placed_feature (93 files) excluded: 0/93 usable (83 reference excluded nullscape:* configured_feature entries; 10 inline pre-26.3 `config` wrappers).",
+    "data/nullscape/worldgen/configured_surface_builder (2 files), data/nullscape/end_island.json, data/nullscape/worldgen/dragon_skeleton_boneyard.json, and data/c/worldgen/{biome_colors,structure_icons}.json are legacy/map-mod files ignored by Horizon.",
+    "data/nullscape/advancement/root.json is skipped by Horizon 0342a42 (`No key type in minecraft:loot_condition_type`) and references excluded nullscape:* biomes \u2014 excluded from take prefixes.",
+    "All 5 data/nullscape/worldgen/processor_list/*.json files use 1.21 `output_state: {\"Name\": ...}` which fails BlockStateJsonCodec::decode (crates/horizon-world/src/registry/json.rs:46 requires `id` or string), blocking `/place structure nullscape:rift` and `dragon_skeleton`; natural generation also depends on excluded `nullscape:shadowlands` biome. All 21 .nbt templates contain only vanilla blocks and place cleanly via `/place template`."
   ]
 }

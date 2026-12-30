@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xycraft_machines:item/fluid_selector"
+    "model": "xycraft_machines:block/fluid_selector"
   }
 }

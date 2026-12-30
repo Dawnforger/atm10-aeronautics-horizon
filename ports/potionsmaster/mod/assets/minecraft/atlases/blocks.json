@@ -1,0 +1,212 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:block/mortar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:block/mortar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:block/mortar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/pestle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/ender_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/bezoar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/gallbladder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/activated_charcoal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/coal_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_coal_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/copper_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_copper_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/iron_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_iron_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/gold_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_gold_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/redstone_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_redstone_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/lapis_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_lapis_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/emerald_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_emerald_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/diamond_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_diamond_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/quartz_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_quartz_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/netherite_scrap_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_netherite_scrap_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/allthemodium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_allthemodium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/aluminum_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_aluminum_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/lead_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_lead_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/nickel_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_nickel_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/osmium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_osmium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/platinum_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_platinum_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/silver_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_silver_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/tin_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_tin_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/unobtainium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_unobtainium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/uranium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_uranium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/vibranium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_vibranium_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/zinc_oresight_powder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "potionsmaster:item/calcinated_zinc_oresight_powder"
+    }
+  ]
+}

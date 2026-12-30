@@ -1,9 +1,6 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "simulated:spring",
-      "required": false
-    }
+    "simulated:spring"
   ]
 }

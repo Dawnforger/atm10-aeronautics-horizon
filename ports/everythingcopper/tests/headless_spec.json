@@ -22,6 +22,14 @@
     },
     {
       "action": "command",
+      "cmd": "everythingcopper inspect everythingcopper:copper_pickaxe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "durability=Some(180)"
+    },
+    {
+      "action": "command",
       "cmd": "give @p everythingcopper:copper_pickaxe 1"
     },
     {
@@ -31,12 +39,66 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 100 0 everythingcopper:copper_lantern"
+      "cmd": "give @p everythingcopper:copper_sword 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "everythingcopper:copper_sword",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p everythingcopper:copper_helmet 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "everythingcopper:copper_helmet",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p everythingcopper:copper_chestplate 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "everythingcopper:copper_chestplate",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p everythingcopper:copper_shears 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "everythingcopper:copper_shears",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p everythingcopper:copper_nugget 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "everythingcopper:copper_nugget",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 everythingcopper:copper_lantern[hanging=true]"
     },
     {
       "action": "assert_block",
       "pos": [0, 100, 0],
       "block": "everythingcopper:copper_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "everythingcopper:copper_lantern",
+      "min_count": 1
     },
     {
       "action": "command",
@@ -58,11 +120,123 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 101 0 everythingcopper:weathering_station"
+      "cmd": "everythingcopper scrape 0 100 0"
     },
     {
       "action": "assert_block",
-      "pos": [0, 101, 0],
+      "pos": [0, 100, 0],
+      "block": "everythingcopper:exposed_copper_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "everythingcopper scrape 0 100 0"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "everythingcopper:copper_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 everythingcopper:copper_chain[axis=x]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "everythingcopper:copper_chain"
+    },
+    {
+      "action": "command",
+      "cmd": "everythingcopper weather 2 100 0"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "everythingcopper:exposed_copper_chain"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 everythingcopper:copper_bars"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "everythingcopper:copper_bars"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 everythingcopper:copper_soul_lantern"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "everythingcopper:copper_soul_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 99 0 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 everythingcopper:copper_anvil[facing=east]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "block": "everythingcopper:copper_anvil"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 everythingcopper:copper_hopper"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "block": "everythingcopper:copper_hopper"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 everythingcopper:copper_ladder"
+    },
+    {
+      "action": "assert_block",
+      "pos": [12, 100, 0],
+      "block": "everythingcopper:copper_ladder"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 14 100 0 everythingcopper:copper_rail"
+    },
+    {
+      "action": "assert_block",
+      "pos": [14, 100, 0],
+      "block": "everythingcopper:copper_rail"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 16 100 0 everythingcopper:copper_button"
+    },
+    {
+      "action": "assert_block",
+      "pos": [16, 100, 0],
+      "block": "everythingcopper:copper_button"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 18 100 0 everythingcopper:copper_pressure_plate"
+    },
+    {
+      "action": "assert_block",
+      "pos": [18, 100, 0],
+      "block": "everythingcopper:copper_pressure_plate"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 102 0 everythingcopper:weathering_station"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 102, 0],
       "block": "everythingcopper:weathering_station"
     }
   ],
@@ -70,6 +244,10 @@
     "failed to load mod.*everythingcopper",
     "panicked at.*everythingcopper",
     "Part is attached twice",
-    "native blocks and items of everythingcopper"
+    "native blocks and items of everythingcopper",
+    "recipes: invalid ingredient",
+    "invalid data file",
+    "using the missing texture for everythingcopper:",
+    "missing block model everythingcopper:"
   ]
 }

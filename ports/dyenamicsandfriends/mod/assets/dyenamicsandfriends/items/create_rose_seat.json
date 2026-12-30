@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamicsandfriends:item/create_rose_seat"
+    "model": "dyenamicsandfriends:block/cr/create_rose_seat"
   }
 }

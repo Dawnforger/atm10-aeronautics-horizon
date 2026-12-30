@@ -6,6 +6,10 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill -2 99 -2 14 103 2 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "give @s cabletiers:mega_exporter 1"
     },
     {
@@ -24,25 +28,98 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 cabletiers:mega_exporter[direction=east]"
+      "cmd": "setblock 0 100 0 cabletiers:mega_exporter[direction=east]"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 70,
+      "y": 100,
       "z": 0,
       "contains": "cabletiers:mega_exporter"
     },
     {
       "action": "command",
-      "cmd": "setblock 2 70 0 cabletiers:creative_autocrafter[active=true,direction=up]"
+      "cmd": "setblock 2 100 0 cabletiers:creative_autocrafter[active=true,direction=up]"
     },
     {
       "action": "assert_block",
       "x": 2,
-      "y": 70,
+      "y": 100,
       "z": 0,
       "contains": "cabletiers:creative_autocrafter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 cabletiers:elite_importer[direction=west]"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "cabletiers:elite_importer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 cabletiers:ultra_constructor[active=true,direction=north]"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "cabletiers:ultra_constructor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 cabletiers:mega_destructor[active=false,direction=south]"
+    },
+    {
+      "action": "assert_block",
+      "x": 8,
+      "y": 100,
+      "z": 0,
+      "contains": "cabletiers:mega_destructor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 cabletiers:ultra_disk_interface"
+    },
+    {
+      "action": "assert_block",
+      "x": 10,
+      "y": 100,
+      "z": 0,
+      "contains": "cabletiers:ultra_disk_interface"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 cabletiers:elite_interface[active=true]"
+    },
+    {
+      "action": "assert_block",
+      "x": 12,
+      "y": 100,
+      "z": 0,
+      "contains": "cabletiers:elite_interface"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cabletiers:mega_exporter",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cabletiers:ultra_disk_interface",
+      "min": 1
     },
     {
       "action": "command",
@@ -62,18 +139,61 @@
     },
     {
       "action": "command",
-      "cmd": "cabletiers recolor 0 70 0 red"
+      "cmd": "cabletiers filter 0 100 0 add #c:ingots/iron"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added filter entry #c:ingots/iron"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers filter 0 100 0 list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#c:ingots/iron"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers filter 0 100 0 mode blocklist"
+    },
+    {
+      "action": "assert_message",
+      "contains": "filter_mode=blocklist"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers filter 0 100 0 remove #c:ingots/iron"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed filter entry #c:ingots/iron"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers mode 0 100 0 round_robin"
+    },
+    {
+      "action": "assert_message",
+      "contains": "scheduling_mode=round_robin"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers recolor 0 100 0 red"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 70,
+      "y": 100,
       "z": 0,
       "contains": "cabletiers:red_mega_exporter"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*cabletiers",
-    "panicked at.*cabletiers"
+    "panicked at.*cabletiers",
+    "command was left out: `cabletiers",
+    "invalid data file.*cabletiers",
+    "recipes: cabletiers:.*skipped:"
   ]
 }

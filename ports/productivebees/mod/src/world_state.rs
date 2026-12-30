@@ -8,7 +8,7 @@ use crate::rules::machines::{
     HoneyGeneratorState, IncubatorState, UpgradeKind,
 };
 use crate::rules::{is_advanced_hive, is_expansion_box, is_solitary_nest};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Mutex;
 
 /// Canonical world coordinate key `(dimension_id, [x, y, z])`.
@@ -23,6 +23,7 @@ pub struct WorldState {
 #[derive(Default)]
 struct WorldStateInner {
     hives: BTreeMap<WorldPos, HiveState>,
+    expansion_boxes: BTreeSet<WorldPos>,
     centrifuges: BTreeMap<WorldPos, CentrifugeState>,
     breeding_chambers: BTreeMap<WorldPos, BreedingChamberState>,
     incubators: BTreeMap<WorldPos, IncubatorState>,
@@ -44,11 +45,14 @@ impl WorldState {
         let key = (dim.to_string(), pos);
         let short = block_id.strip_prefix("productivebees:").unwrap_or(block_id);
         if is_advanced_hive(short) {
-            let expanded = s.hives.contains_key(&(dim.to_string(), [pos[0], pos[1] + 1, pos[2]]));
+            let expanded = s
+                .expansion_boxes
+                .contains(&(dim.to_string(), [pos[0], pos[1] + 1, pos[2]]));
             s.hives
                 .entry(key)
                 .or_insert_with(|| HiveState::new(expanded, short == "dragon_egg_hive"));
         } else if is_expansion_box(short) {
+            s.expansion_boxes.insert(key);
             let below = (dim.to_string(), [pos[0], pos[1] - 1, pos[2]]);
             if let Some(hive) = s.hives.get_mut(&below) {
                 hive.expanded = true;
@@ -81,6 +85,7 @@ impl WorldState {
         let mut s = self.lock();
         let key = (dim.to_string(), pos);
         s.hives.remove(&key);
+        s.expansion_boxes.remove(&key);
         s.centrifuges.remove(&key);
         s.breeding_chambers.remove(&key);
         s.incubators.remove(&key);
@@ -199,16 +204,48 @@ impl WorldState {
         )
     }
 
-    /// Inspect a breeding chamber, incubator, honey generator, or solitary nest.
-    pub fn inspect_block(&self, dim: &str, pos: [i32; 3], block_id: &str) -> Option<String> {
+    /// Inspect or interact with a breeding chamber, incubator, honey generator, utility machine, or solitary nest.
+    pub fn interact_block(
+        &self,
+        dim: &str,
+        pos: [i32; 3],
+        block_id: &str,
+        held_item: Option<&str>,
+    ) -> Option<String> {
         let mut s = self.lock();
         let short = block_id.strip_prefix("productivebees:").unwrap_or(block_id);
         let key = (dim.to_string(), pos);
         match short {
             "breeding_chamber" => {
                 let b = s.breeding_chambers.entry(key).or_default();
+                if let Some(item) = held_item {
+                    if let Some(upg) = UpgradeKind::from_id(item) {
+                        return if b.upgrades.len() < crate::rules::machines::MAX_UPGRADE_SLOTS {
+                            b.upgrades.push(upg);
+                            Some(format!("Installed {item} in breeding chamber ({}/4).", b.upgrades.len()))
+                        } else {
+                            Some("Breeding chamber upgrade slots full (4/4).".to_string())
+                        };
+                    }
+                    if item == "productivebees:honey_treat" {
+                        b.treats = b.treats.saturating_add(1);
+                        return Some(format!("Loaded honey treat into breeding chamber (treats={}).", b.treats));
+                    }
+                    if matches!(item, "productivebees:bee_cage" | "productivebees:sturdy_bee_cage") {
+                        if b.parent1.is_none() {
+                            b.parent1 = Some("ender".to_string());
+                            return Some("Loaded parent 1 into breeding chamber.".to_string());
+                        }
+                        if b.parent2.is_none() {
+                            b.parent2 = Some("lapis".to_string());
+                            return Some("Loaded parent 2 into breeding chamber.".to_string());
+                        }
+                        b.empty_cages = b.empty_cages.saturating_add(1);
+                        return Some(format!("Loaded empty cage into breeding chamber (cages={}).", b.empty_cages));
+                    }
+                }
                 Some(format!(
-                    "Breeding Chamber: p1={:?} p2={:?} treats={} cages={} progress={}/{}t energy={}FE/{}FE",
+                    "Breeding Chamber: p1={:?} p2={:?} treats={} cages={} progress={}/{}t energy={}FE/{}FE upgrades={}/4",
                     b.parent1,
                     b.parent2,
                     b.treats,
@@ -216,34 +253,85 @@ impl WorldState {
                     b.progress,
                     b.processing_time(),
                     b.energy_fe,
-                    b.energy_capacity
+                    b.energy_capacity,
+                    b.upgrades.len()
                 ))
             }
             "incubator" => {
                 let i = s.incubators.entry(key).or_default();
+                if let Some(item) = held_item {
+                    if let Some(upg) = UpgradeKind::from_id(item) {
+                        return if i.upgrades.len() < crate::rules::machines::MAX_UPGRADE_SLOTS {
+                            i.upgrades.push(upg);
+                            Some(format!("Installed {item} in incubator ({}/4).", i.upgrades.len()))
+                        } else {
+                            Some("Incubator upgrade slots full (4/4).".to_string())
+                        };
+                    }
+                    if item == "productivebees:honey_treat" {
+                        i.treats = i.treats.saturating_add(1);
+                        return Some(format!(
+                            "Loaded honey treat into incubator ({}/{}).",
+                            i.treats,
+                            crate::rules::genetics::config::INCUBATOR_TREAT_USE
+                        ));
+                    }
+                    if matches!(item, "productivebees:bee_cage" | "productivebees:sturdy_bee_cage") {
+                        i.has_baby_bee = true;
+                        return Some("Placed baby bee into BaBee Incubator.".to_string());
+                    }
+                }
                 Some(format!(
-                    "BaBee Incubator: has_baby={} treats={}/{} progress={}/{}t energy={}FE/{}FE",
+                    "BaBee Incubator: has_baby={} treats={}/{} progress={}/{}t energy={}FE/{}FE upgrades={}/4",
                     i.has_baby_bee,
                     i.treats,
                     crate::rules::genetics::config::INCUBATOR_TREAT_USE,
                     i.progress,
                     i.processing_time(),
                     i.energy_fe,
-                    i.energy_capacity
+                    i.energy_capacity,
+                    i.upgrades.len()
                 ))
             }
             "honey_generator" => {
                 let g = s.generators.entry(key).or_default();
+                if let Some(item) = held_item {
+                    if let Some(upg) = UpgradeKind::from_id(item) {
+                        return if g.upgrades.len() < crate::rules::machines::MAX_UPGRADE_SLOTS {
+                            g.upgrades.push(upg);
+                            Some(format!("Installed {item} in honey generator ({}/4).", g.upgrades.len()))
+                        } else {
+                            Some("Honey generator upgrade slots full (4/4).".to_string())
+                        };
+                    }
+                    if item == "productivebees:honey_bucket" {
+                        g.honey_mb = (g.honey_mb + 1000).min(g.honey_capacity);
+                        return Some(format!("Added 1000mB honey ({}mB/{}mB).", g.honey_mb, g.honey_capacity));
+                    }
+                    if item == "minecraft:honey_bottle" {
+                        g.honey_mb = (g.honey_mb + 250).min(g.honey_capacity);
+                        return Some(format!("Added 250mB honey ({}mB/{}mB).", g.honey_mb, g.honey_capacity));
+                    }
+                }
                 Some(format!(
-                    "Honey Generator: honey={}mB/{}mB energy={}FE/{}FE rate={}FE/t ({}mB/t)",
+                    "Honey Generator: honey={}mB/{}mB energy={}FE/{}FE rate={}FE/t ({}mB/t) upgrades={}/4",
                     g.honey_mb,
                     g.honey_capacity,
                     g.energy_fe,
                     g.energy_capacity,
                     g.fe_per_tick(),
-                    g.honey_per_tick()
+                    g.honey_per_tick(),
+                    g.upgrades.len()
                 ))
             }
+            "bottler" => Some("Bottler: inserts honey fluid into bottles/treats and crushes bees into gene bottles.".to_string()),
+            "feeder" => Some("Feeding Slab: holds flower blocks/items for nearby Advanced Beehives.".to_string()),
+            "catcher" => Some(format!(
+                "Bee Catcher: captures nearby bees inside {}m radius (expandable with Range Upgrades).",
+                crate::rules::machines::catcher_radius(&[])
+            )),
+            "gene_indexer" => Some("Gene Indexer: stores and automatically combines matching gene samples up to 100% purity.".to_string()),
+            "cryo_stasis" => Some("Cryo Stasis: preserves caged bees safely without ticking.".to_string()),
             _ if is_solitary_nest(short) => {
                 let cd = s.nests.entry(key).or_insert(0);
                 Some(format!("Solitary Nest [{}]: repopulate cooldown={}t", short, *cd))

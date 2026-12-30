@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:ingots/lead"
-    }
+    "a": "#c:ingots/lead"
   },
   "result": {
     "id": "alltheores:lead_block",

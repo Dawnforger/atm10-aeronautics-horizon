@@ -4,35 +4,31 @@
 |---|---|---|---|
 | 1 | Pure-Rust rules tests (`tests/logic`) | Unit | PASS (9/9 passed, 0 failed) |
 | 2 | Horizon SDK `FakeHost` tests (`mod/`) | Integration | PASS (4/4 passed, 0 failed) |
-| 3 | Content generator (`tools/build_content.py`) | Content | PASS (`blocks=141 items=17 textures=158 loot_tables=137 recipes_kept=37 recipes_skipped=87 tags=25`) |
-| 4 | `cargo-horizon-mod build` + `check` | Package | PASS (`aeronautics_bundled.hmod`, 363,129 bytes, SHA-256 `60aa9edf7053b45efb99d9460cb216a986e377740930a70ea9226db0614f12c3`) |
-| 5 | ARR / data hygiene audit on `.hmod` | Audit | PASS (0 upstream asset byte collisions, 0 invalid block sounds, 0 `neoforge:conditions`/`create:`/`sable:` recipe leaks, 0 unconverted `block_state_property` loot tables, namespaces `aeronautics`, `offroad`, `simulated`) |
-| 6 | Headless `horizon-client --headless --control` smoke | Live | pending wave-level `horizon-launcher native-build` (spec ready in `tests/headless_spec.json`) |
+| 3 | Content generator (`tools/build_content.py`) | Content | PASS (`blocks=141 items=17 textures=158 loot_tables=137 advancements=40 recipes_kept=39 recipes_skipped=85 tags=33`) |
+| 4 | `cargo-horizon-mod build` + `check` | Package | PASS (`aeronautics_bundled.hmod`, 386,492 bytes, SHA-256 `b9752c15a1daf6cb7710ab240468f4f4fabca2c887499777ead114c8662acbca`) |
+| 5 | `scaffold/texture_audit.py aeronautics_bundled` | Texture/ARR | PASS (`tex=100% ok=True blk=141/141 itm=156/156 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0`) |
+| 6 | Deep `.hmod` schema & nested-jar ARR audit | Audit | PASS (`has_NOTICE=True`, 0 ARR byte collisions across outer+nested jars, 0 bad blocks/loot/recipes/advancements/tags, 0 missing advancement lang keys, `occludes=false` on 75/141 blocks) |
+| 7 | Headless `horizon-client --headless --control` smoke | Live | `pending_verification` (idempotent open-air `y=100` over `y=99` stone floor spec updated in `tests/headless_spec.json` with `loot give @p mine` + `assert_inventory` + bare `/aero tire monstrous_tire` check) |
 
-## Key Fixes Applied
-- `mod/src/game.rs`: replaced nonexistent `host.block_id`/`host.item_id` with cached `OnceLock<Names>` table populated from `host.block_keys()`/`block.id(host)` and `host.item_keys()`/`item.id(host)`.
-- `mod/src/lib.rs`:
-  - `SignalPart::block_signal` uses `event.dimension.key().id()` (instead of nonexistent `level.dimension_id()`).
-  - `right_click_block` uses `p.entity().is_shift_key_down(&*host)`.
-  - `right_click_item` (`PHYSICS_STAFF`) uses `game::block_name`.
-  - Added interactive right-click telemetry/tuning for remaining 6 signal blocks (`velocity_sensor`, `gimbal_sensor`, `optical_sensor`, `laser_sensor`, `redstone_accumulator`, `redstone_inductor`).
-  - Updated `aero catalog` count to match actual upstream `SimItems` (17 standalone items: removed sub-model entries `plunger_tether` and `tether_spool`).
-  - Fixed unit tests for Horizon 0342a42 `CommandSource::Console { permission }`, `CommandInvocation::new`, `CommandArgument::new`, and `Identifier::parse`; added `sensor_blocks_and_virtual_contraption_tick_cleanly`.
-- `tools/build_content.py`:
-  - Fixed Horizon 26.4.1 block property key `"light_level"` → `"light"`.
-  - Removed non-item OBJ sub-model entries `plunger_tether` and `tether_spool` from `EXTRA_ITEMS["simulated"]` (verified via `javap` on `SimItems.class`).
-- `mod/src/rules.rs`: updated `TOTAL_STANDALONE_ITEMS` from `19` to `17`.
-- `tests/logic/src/lib.rs`: added `#![allow(dead_code)]` with comment explaining direct module sharing with `mod/src/`.
-
-## Verified Upstream Audit
-- `UPSTREAM-LICENSE.md`: `assets/` is All Rights Reserved (zero bytes copied); code and `data/` are MIT.
-- Exact bundled block counts verified against nested jar `blockstates/`: `aeronautics` (43), `offroad` (3), `simulated` (95) = 141 blocks.
-- Exact standalone items verified via `javap` on `AeroItems`, `OffroadItems`, `SimItems` (plus `levitite_blend_bucket`; `simulated:spring` is block-backed): `aeronautics` (4), `offroad` (4), `simulated` (9) = 17 standalone items.
-- Every `"sounds"` field in `data/*/horizon/block/*.json` is a valid vanilla block ID (`iron_block`, `white_wool`, `amethyst_block`, `oak_planks`, `honey_block`, `copper_block`).
-- `features = ["testing"]` is present ONLY in `[dev-dependencies]` of `mod/Cargo.toml`.
-- All 9 `/aero` commands use `<name:integer>` / `<name:id>` typed parameter syntax.
+## Key Fixes Applied (Wave 6 Parity & Texture Audit)
+- **Split-license compliance**: added `mod/NOTICE` (packaged inside `.hmod` as `NOTICE`) and updated root `NOTICE` with full MIT license text for upstream code & `data/` (Copyright The Simulated Team / The Creators of Aeronautics) while preserving `ARR_USE_JAR` zero-asset-copy policy (`assets/` is All Rights Reserved; outer jar wraps nested `META-INF/jarjar/*.jar`).
+- **Command bug fix (`mod/src/offroad.rs`)**: `tire_spec` now strips optional `minecraft:` prefix so bare `/aero tire monstrous_tire` resolves cleanly after Horizon's `<tire:id>` parser prepends `minecraft:`.
+- **In-world dyeing & newly wired gameplay (`mod/src/rules.rs`, `mod/src/lib.rs`)**:
+  - Added `rules::dye_variant` + `game::set_block` in-world dye swapping for colored envelopes, encased shafts, symmetric sails, nameplates, and portable engines.
+  - Wired existing pure-Rust math to live right-click handlers for `simulated:directional_gearshift`, `simulated:analog_transmission`, `simulated:torsion_spring`, `simulated:rope_connector`, `offroad:rockcutting_wheel`, `aeronautics:levitite` / `pearlescent_levitite`, `simulated:*_portable_engine`, and `aeronautics:*_envelope` (live 3D `balloons::flood_fill_cavity` check below clicked block).
+  - Removed unused `INTERACTIVE_BLOCKS` / `EXTRA_INTERACTIVE_BLOCKS` constants; updated `/aero catalog` to use `rules::TOTAL_RECIPES` (`39`).
+- **MC 26.4.1 data & schema fixes (`tools/build_content.py`)**:
+  - Set `occludes: false` on all non-full-cube/transparent blocks (75/141 total: sails, handles, nameplates, propellers, wheel mount, borehead/rockcutting wheel, swivel bearings, spring, auger parts, steering wheel, throttle lever, docking connectors, rope connector, laser pointer/sensor, linked receivers, levitite blend, merging glue).
+  - Fixed 33 block loot tables to match exact upstream primary drops (`*_envelope_encased_shaft` → `aeronautics:<color>_envelope`, colored `*_symmetric_sail` → `simulated:white_symmetric_sail`, `simulated:swivel_bearing_link_block` → `simulated:swivel_bearing`, `simulated:merging_glue` → `minecraft:air`), keeping strict MC 26.4.1 schema (singular `"condition"`, integer `"rolls"`, no `"bonus_rolls"`, no entry `"functions"`).
+  - Inlined verified 26.4.1 common tags (`c:nuggets/copper`, `c:nuggets/iron`, `c:strings`, `c:dusts/redstone`, `c:gems/amethyst`, `c:leathers`, `c:slime_balls`, `c:stones`, `c:storage_blocks/coal`), recovering 2 vanilla-clean recipes (`simulated:copper_handle`, `simulated:rope_coupling`; 37 → 39 kept).
+  - Merged and emitted all 6 `data/minecraft/tags/` files across the 3 nested jars (`mineable/axe`: 88, `mineable/pickaxe`: 56, `dampens_vibrations`: 1, `freeze_immune_wearables`: 1, `head_armor`: 1, `enchantable/durability`: 2; skipped unported `worldgen/world_preset`).
+  - Converted all 40 non-recipe advancements (10 `aeronautics`, 30 `simulated`) to MC 26.4.1 schema (`placed_block` → `minecraft:match_block`, 27 custom triggers → `minecraft:impossible`, root background → `minecraft:gui/advancements/backgrounds/stone`, clean-room `en_us` titles/descriptions).
+- **Tests (`tests/logic/src/lib.rs`, `mod/src/lib.rs`, `tests/headless_spec.json`)**:
+  - Added assertions for `minecraft:monstrous_tire`, `offroad:rockcutting_wheel`, `rules::dye_variant`, and all 8 newly wired block interactions.
+  - Rebuilt `tests/headless_spec.json` to be idempotent on a persistent world (open-air `y=100` over `fill ... y=99 minecraft:stone`), testing all 9 `/aero` commands (including bare `aero tire monstrous_tire`), 18 representative placed blocks across all 3 namespaces, 4 `loot give @p mine` + `assert_inventory` checks (including special drops), and strict forbidden schema/missing-texture log patterns.
 
 ## Commands
 ```bash
 bash /home/dawn/Documents/Claude/atm10a-horizon-ports/ports/aeronautics_bundled/check.sh
+python3 /home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold/texture_audit.py aeronautics_bundled
 ```

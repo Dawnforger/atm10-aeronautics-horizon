@@ -26,17 +26,18 @@ const SERVER_COMMANDS: &[&str] = &[
     "colorfulhearts toggle",
     "colorfulhearts reset",
     "colorfulhearts vanilla <section:word> <enabled:boolean>",
+    "colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>",
     "colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>",
 ];
 
 const CLIENT_COMMANDS: &[&str] = &[
-    "colorfulhearts",
-    "colorfulhearts status",
-    "colorfulhearts toggle",
-    "colorfulhearts reset",
-    "colorfulhearts vanilla <section:word> <enabled:boolean>",
-    "colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>",
-    "colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>",
+    "ch",
+    "ch status",
+    "ch toggle",
+    "ch reset",
+    "ch vanilla <section:word> <enabled:boolean>",
+    "ch color <section:word> <effect:word> <slot:integer> <hex:text>",
+    "ch preview <hp:integer> <max_hp:integer> <absorption:integer>",
 ];
 
 /// Stateful native Horizon mod instance for Colorful Hearts.
@@ -345,6 +346,46 @@ impl Hooks for Colorfulhearts {
                     enabled,
                 }
             }
+            ["colorfulhearts", "color"] => {
+                let section = game::arg_str(event.command, "section").unwrap_or("");
+                let absorption = match section.to_ascii_lowercase().as_str() {
+                    "health" => false,
+                    "absorption" | "absorb" => true,
+                    _ => {
+                        let _ = host.commands().feedback(Text::literal(
+                            "Section must be 'health' or 'absorption'.",
+                        ));
+                        return Flow::Cancel;
+                    }
+                };
+                let effect_s = game::arg_str(event.command, "effect").unwrap_or("");
+                let Some(effect) = HeartEffect::parse(effect_s) else {
+                    let _ = host.commands().feedback(Text::literal(
+                        "Invalid effect (normal|poisoned|withered|frozen).",
+                    ));
+                    return Flow::Cancel;
+                };
+                let slot_1 = game::arg_int(event.command, "slot").unwrap_or(0);
+                if slot_1 <= 0 {
+                    let _ = host
+                        .commands()
+                        .feedback(Text::literal("Slot index is 1-based (minimum 1)."));
+                    return Flow::Cancel;
+                }
+                let hex = game::arg_str(event.command, "hex").unwrap_or("");
+                let Some(rgb) = rules::parse_hex_color(hex) else {
+                    let _ = host
+                        .commands()
+                        .feedback(Text::literal("Invalid hex color (expected #RRGGBB)."));
+                    return Flow::Cancel;
+                };
+                CommandAction::SetColor {
+                    absorption,
+                    effect,
+                    index: (slot_1 - 1) as usize,
+                    rgb,
+                }
+            }
             ["colorfulhearts", "preview"] => CommandAction::Preview {
                 health: game::arg_int(event.command, "hp").unwrap_or(45),
                 max_health: game::arg_int(event.command, "max_hp").unwrap_or(60),
@@ -392,8 +433,18 @@ mod tests {
         testing::with_mods(entries.into(), || {
             let _host = FakeHost::new();
             assert!(rules::is_valid_id(MOD_ID));
-            assert_eq!(SERVER_COMMANDS.len(), 6);
+            assert_eq!(SERVER_COMMANDS.len(), 7);
             assert_eq!(CLIENT_COMMANDS.len(), 7);
+            assert!(
+                SERVER_COMMANDS.iter().all(|c| c.starts_with("colorfulhearts")),
+                "server commands must use colorfulhearts prefix"
+            );
+            assert!(
+                CLIENT_COMMANDS
+                    .iter()
+                    .all(|c| *c == "ch" || c.starts_with("ch ")),
+                "client commands must use ch alias to avoid server root collision"
+            );
         });
     }
 
@@ -527,6 +578,167 @@ mod tests {
         };
         assert_eq!(m.command(&mut host, &mut ours), Flow::Cancel);
         assert!(!m.lock_config().health_vanilla_hearts);
+
+        let mut alias = CommandEvent {
+            command: "ch color health normal 1 #123456",
+            cancelled: false,
+        };
+        assert_eq!(m.command(&mut host, &mut alias), Flow::Cancel);
+        assert_eq!(m.lock_config().health_colors[0], 0x12_3456);
+    }
+
+    #[test]
+    fn run_mod_command_dispatches_all_server_subcommands() {
+        let m = Colorfulhearts::default();
+        let mut host = FakeHost::new();
+        let src = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+
+        let run = |host: &mut FakeHost, lits: &[&str], args: Vec<(&str, CommandArgumentValue)>| {
+            let cmd = CommandInvocation::new(
+                lits.iter().map(|s| (*s).to_owned()).collect(),
+                args.into_iter()
+                    .map(|(k, v)| CommandArgument::new(k.to_owned(), v))
+                    .collect(),
+                DimensionKey::OVERWORLD,
+                [0.0, 100.0, 0.0],
+            );
+            let mut ev = RunModCommandEvent {
+                source: &src,
+                command: &cmd,
+                cancelled: false,
+            };
+            m.run_mod_command(host, &mut ev)
+        };
+
+        assert_eq!(run(&mut host, &["colorfulhearts", "status"], vec![]), Flow::Cancel);
+
+        assert_eq!(
+            run(
+                &mut host,
+                &["colorfulhearts", "vanilla"],
+                vec![
+                    ("section", CommandArgumentValue::String("health".into())),
+                    ("enabled", CommandArgumentValue::Boolean(false)),
+                ],
+            ),
+            Flow::Cancel
+        );
+        assert!(!m.lock_config().health_vanilla_hearts);
+
+        assert_eq!(
+            run(
+                &mut host,
+                &["colorfulhearts", "color"],
+                vec![
+                    ("section", CommandArgumentValue::String("health".into())),
+                    ("effect", CommandArgumentValue::String("normal".into())),
+                    ("slot", CommandArgumentValue::Integer(1)),
+                    ("hex", CommandArgumentValue::String("#ABCDEF".into())),
+                ],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(m.lock_config().health_colors[0], 0xAB_CDEF);
+
+        // Invalid slot / effect leave config untouched.
+        assert_eq!(
+            run(
+                &mut host,
+                &["colorfulhearts", "color"],
+                vec![
+                    ("section", CommandArgumentValue::String("health".into())),
+                    ("effect", CommandArgumentValue::String("normal".into())),
+                    ("slot", CommandArgumentValue::Integer(0)),
+                    ("hex", CommandArgumentValue::String("#111111".into())),
+                ],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(m.lock_config().health_colors[0], 0xAB_CDEF);
+
+        assert_eq!(
+            run(
+                &mut host,
+                &["colorfulhearts", "color"],
+                vec![
+                    ("section", CommandArgumentValue::String("health".into())),
+                    ("effect", CommandArgumentValue::String("bogus".into())),
+                    ("slot", CommandArgumentValue::Integer(1)),
+                    ("hex", CommandArgumentValue::String("#111111".into())),
+                ],
+            ),
+            Flow::Cancel
+        );
+        assert_eq!(m.lock_config().health_colors[0], 0xAB_CDEF);
+
+        assert_eq!(
+            run(
+                &mut host,
+                &["colorfulhearts", "preview"],
+                vec![
+                    ("hp", CommandArgumentValue::Integer(85)),
+                    ("max_hp", CommandArgumentValue::Integer(100)),
+                    ("absorption", CommandArgumentValue::Integer(16)),
+                ],
+            ),
+            Flow::Cancel
+        );
+
+        assert_eq!(run(&mut host, &["colorfulhearts", "toggle"], vec![]), Flow::Cancel);
+        assert!(!m.lock_config().enabled);
+
+        assert_eq!(run(&mut host, &["colorfulhearts", "reset"], vec![]), Flow::Cancel);
+        assert!(m.lock_config().enabled);
+        assert_eq!(m.lock_config().health_colors[0], DEFAULT_HEALTH_COLORS[0]);
+    }
+
+    #[test]
+    fn health_hud_emits_half_containers_and_blinking_containers() {
+        let m = Colorfulhearts::default();
+        let mut host = FakeHost::new();
+        // Odd max_health (19) and odd absorption (5) -> both emit container_half sprites.
+        let inputs = sample_inputs(19.0, 19.0, 5.0);
+        let mut ev = HealthHudEvent {
+            inputs: &inputs,
+            wi: 427,
+            hi: 240,
+        };
+        let draws = m.health_hud(&mut host, &mut ev).expect("draws");
+        let half_containers = draws
+            .iter()
+            .filter(|d| matches!(d, GuiDraw::Sprite { sprite, .. } if sprite == "colorfulhearts:heart/container_half"))
+            .count();
+        assert_eq!(half_containers, 2, "expected container_half under both odd health and odd absorption");
+
+        // Trigger damage blink -> all containers (including container_half) blink.
+        let mut dmg = sample_inputs(15.0, 19.0, 5.0);
+        dmg.tick = 101;
+        dmg.damage_cooldown = true;
+        let mut ev2 = HealthHudEvent {
+            inputs: &dmg,
+            wi: 427,
+            hi: 240,
+        };
+        let _ = m.health_hud(&mut host, &mut ev2);
+
+        let mut blink_frame = sample_inputs(15.0, 19.0, 5.0);
+        blink_frame.tick = 104; // (121 - 104) / 3 % 2 == 1
+        let mut ev3 = HealthHudEvent {
+            inputs: &blink_frame,
+            wi: 427,
+            hi: 240,
+        };
+        let draws3 = m.health_hud(&mut host, &mut ev3).expect("draws");
+        let blinking_half = draws3
+            .iter()
+            .filter(|d| matches!(
+                d,
+                GuiDraw::Sprite { sprite, .. } if sprite == "colorfulhearts:heart/container_half_blinking"
+            ))
+            .count();
+        assert_eq!(blinking_half, 2, "expected blinking container_half under both odd health and odd absorption");
     }
 
     #[test]

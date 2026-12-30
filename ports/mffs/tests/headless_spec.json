@@ -22,6 +22,38 @@
     },
     {
       "action": "command",
+      "cmd": "mffs calc sphere 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mode=sphere"
+    },
+    {
+      "action": "command",
+      "cmd": "mffs calc tube 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mode=tube"
+    },
+    {
+      "action": "command",
+      "cmd": "mffs calc pyramid 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mode=pyramid"
+    },
+    {
+      "action": "command",
+      "cmd": "mffs calc cylinder 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mode=cylinder"
+    },
+    {
+      "action": "command",
       "cmd": "mffs config"
     },
     {
@@ -38,15 +70,69 @@
     },
     {
       "action": "command",
-      "cmd": "give @p mffs:projector 1"
+      "cmd": "fill 0 99 0 10 99 2 minecraft:stone"
     },
     {
       "action": "command",
-      "cmd": "give @p mffs:frequency_card 1"
+      "cmd": "fill 0 100 0 10 102 2 minecraft:air"
     },
     {
       "action": "command",
-      "cmd": "give @p mffs:cube_mode 1"
+      "cmd": "setblock 0 100 0 mffs:projector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "mffs:projector"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 mffs:coercion_deriver"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 100, 0],
+      "block": "mffs:coercion_deriver"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 mffs:fortron_capacitor"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 100, 0],
+      "block": "mffs:fortron_capacitor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 mffs:biometric_identifier"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 100, 0],
+      "block": "mffs:biometric_identifier"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 mffs:interdiction_matrix"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 100, 0],
+      "block": "mffs:interdiction_matrix"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 mffs:force_field"
+    },
+    {
+      "action": "assert_block",
+      "pos": [10, 100, 0],
+      "block": "mffs:force_field"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
     },
     {
       "action": "assert_inventory",
@@ -55,17 +141,68 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 mffs:projector"
+      "cmd": "loot give @p mine 2 100 0"
     },
     {
-      "action": "assert_block",
-      "pos": [0, 64, 0],
-      "block": "mffs:projector"
+      "action": "assert_inventory",
+      "item": "mffs:coercion_deriver",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mffs:fortron_capacitor",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mffs:biometric_identifier",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 8 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mffs:interdiction_matrix",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mffs:frequency_card 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mffs:frequency_card",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mffs:cube_mode 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mffs:cube_mode",
+      "min_count": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*mffs",
     "panicked at.*mffs",
-    "Part is attached twice"
+    "Part is attached twice",
+    "using the missing texture for mffs:",
+    "Couldn't load tag minecraft:bypasses_armor",
+    "Couldn't load tag minecraft:bypasses_shield",
+    "invalid data file.*mffs",
+    "recipes: invalid ingredient",
+    "unregistered serializer"
   ]
 }

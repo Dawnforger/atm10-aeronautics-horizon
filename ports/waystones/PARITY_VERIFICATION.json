@@ -1,0 +1,18 @@
+{
+  "port_id": "waystones",
+  "verdict": "APPROVED",
+  "parity_pct": 70,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom Waystones client GUI screens/widgets (selection, edit, groups, modifiers, personal settings, inventory button) are replaced by chat destination listing + /waystones commands",
+    "Attuned target state for bound_scroll, attuned_shard, and crumbling_attuned_shard is stored per-player in PlayerWaystoneData (now persisted across restarts) rather than inside individual ItemStack custom data components",
+    "Worldgen village/wild waystone structures (worldgen/, structure/, rs_pool_additions/, lithostitched/) and biome has_structure tags are not yet ported ([[jar]] takes only client assets/waystones)",
+    "Cross-teleport transport of pets/leashed entities is not yet implemented",
+    "Warp stone / scroll 32-tick charge-up, reset-on-damage, FOV zoom, and warp portal/stone swirl particles are not yet implemented",
+    "Curios/trinkets slot integration and BlueMap compat are not yet implemented"
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, NOTICE bundled, 44 declared blocks, 55 items / 13 standalone). Verified dist/waystones.hmod (138,781 B, 290 entries, SHA-256 0016518b..., texture_audit 100% ok=True, STATIC_OK #455). Live wave_verify.py passed 41/41 steps in 7.66s with 0 log_errors. Visual check PASS 11/11 sampled blocks in waystones_blocks.png (6 waystones, 2 sharestones, 2 portstones, warp_plate), 0 checkerboards (the 3 foreign model/texture warnings in shared batch belonged to ars_technica)."
+}

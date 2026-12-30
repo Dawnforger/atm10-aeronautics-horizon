@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": {
-      "item": "advanced_ae:quantum_alloy_plate"
-    },
-    "Q": {
-      "item": "advanced_ae:quantum_processor"
-    }
+    "P": "advanced_ae:quantum_alloy_plate",
+    "Q": "advanced_ae:quantum_processor"
   },
   "pattern": [
     " Q ",

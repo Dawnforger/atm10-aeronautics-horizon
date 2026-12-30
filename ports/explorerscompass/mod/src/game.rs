@@ -248,21 +248,14 @@ pub fn build_catalog(host: &dyn Host, level: LevelRef, cfg: &crate::rules::Confi
         .collect()
 }
 
-/// Check if a block id at `pos` is a safe spot to stand (non-air solid ground below, passable feet & head).
+/// Check if a block column at `(x, y, z)` is a safe spot to stand, matching `TeleportPacket.isValidTeleportPosition`:
+/// non-free floor below, free/passable feet and head.
 pub fn is_safe_teleport_y(host: &dyn Host, level: LevelRef, x: i32, y: i32, z: i32) -> bool {
-    let passable = |pos: [i32; 3]| -> bool {
-        let Some(blk) = level.block(host, pos) else { return false };
-        let id = blk.id(host);
-        id == "minecraft:air" || id == "minecraft:cave_air" || id == "minecraft:void_air"
+    let is_free = |pos: [i32; 3]| -> Option<bool> {
+        let blk = level.block(host, pos)?;
+        Some(crate::rules::is_teleport_free_block(&blk.id(host)))
     };
-    let solid_floor = |pos: [i32; 3]| -> bool {
-        let Some(blk) = level.block(host, pos) else { return false };
-        let id = blk.id(host);
-        id != "minecraft:air"
-            && id != "minecraft:cave_air"
-            && id != "minecraft:void_air"
-            && id != "minecraft:water"
-            && id != "minecraft:lava"
-    };
-    solid_floor([x, y - 1, z]) && passable([x, y, z]) && passable([x, y + 1, z])
+    is_free([x, y - 1, z]) == Some(false)
+        && is_free([x, y, z]) == Some(true)
+        && is_free([x, y + 1, z]) == Some(true)
 }

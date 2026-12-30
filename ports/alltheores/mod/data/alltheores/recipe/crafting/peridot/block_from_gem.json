@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:gems/peridot"
-    }
+    "a": "#c:gems/peridot"
   },
   "result": {
     "id": "alltheores:peridot_block",

@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:dusts/iridium"
-  },
+  "ingredient": "#c:dusts/iridium",
   "result": {
     "id": "alltheores:iridium_ingot",
     "count": 1

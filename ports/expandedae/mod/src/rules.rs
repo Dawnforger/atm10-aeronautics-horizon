@@ -71,7 +71,7 @@ pub fn format_compact_number(value: u128) -> String {
         scaled /= 1_000.0;
         unit_idx += 1;
     }
-    if scaled >= 1_000.0 {
+    if value >= 1_000_000_000_000_000_000_000_000_000_000_000u128 || scaled >= 1_000.0 {
         // Beyond Q (10^30), emit scientific notation like NumberUtil fallback.
         return format!("{:.2e}", value as f64);
     }
@@ -371,7 +371,7 @@ impl BlockingMode {
 
     pub const fn description(self) -> &'static str {
         match self {
-            Self::Default => "Default blocking mode",
+            Self::Default => "Blocks if target contains any pattern input",
             Self::All => "Blocks if target contains anything",
             Self::Smart => "Allows same pattern to be pushed",
         }
@@ -397,24 +397,20 @@ impl BlockingMode {
 
 /// Evaluate whether pushing a pattern to a target inventory should be blocked.
 ///
-/// - `Default`: blocks when the target contains any stack not in `pattern_inputs`? (In AE2,
-///   default blocks when any non-empty slot contains a stack that is not a target pattern input
-///   — i.e., refuses to mix unrelated items.)
+/// Exact parity with `MixinPatternProviderLogic.pushPattern` + `PatternProviderTarget`:
 /// - `All`: blocks whenever the target contains *any* stack at all.
-/// - `Smart`: allows pushing the *same* pattern even if its inputs are still in the target
-///   (blocks only if the target contains an item outside `pattern_inputs`).
+/// - `Default`: blocks when the target contains *any* stack that is in `pattern_inputs`
+///   (`target.containsPatternInput(patternInputs)`).
+/// - `Smart`: allows pushing the *same* pattern even if its inputs are still in the target,
+///   blocking only if the target contains an item outside `pattern_inputs`
+///   (`!target.onlyHasPatternInput(patternInputs)`).
 pub fn should_block_push(mode: BlockingMode, target_items: &[&str], pattern_inputs: &[&str]) -> bool {
     if target_items.is_empty() {
         return false;
     }
     match mode {
         BlockingMode::All => true,
-        BlockingMode::Default => {
-            // Vanilla AE2 default blocking refuses when the target has any non-matching item.
-            // Specifically for Expanded AE contrast: Default blocks whenever target has items
-            // matching a *different* recipe or unconsumed inputs if not smart-merged.
-            !target_items.is_empty()
-        }
+        BlockingMode::Default => target_items.iter().any(|item| pattern_inputs.contains(item)),
         BlockingMode::Smart => target_items.iter().any(|item| !pattern_inputs.contains(item)),
     }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GMG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "M": "minecraft:phantom_membrane"
+  },
+  "result": {
+    "id": "xycraft_world:glass_viewer_phantom",
+    "count": 16
+  }
+}

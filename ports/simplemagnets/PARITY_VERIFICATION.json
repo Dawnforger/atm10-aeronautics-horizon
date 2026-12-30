@@ -1,0 +1,17 @@
+{
+  "port_id": "simplemagnets",
+  "verdict": "APPROVED",
+  "parity_pct": 86,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "No Curios charm slot API in Horizon 0342a42 (magnets operate from main hand, offhand, or inventory slots 0..35).",
+    "Custom GUI screens replaced by /simplemagnets command suite.",
+    "Demagnetization Coil client range wireframe renderer and 12-box VoxelShape not yet drawn.",
+    "TOML config file reload (SMConfig) not wired (exact upstream defaults enforced).",
+    "ItemPhysic soft-dep compat omitted."
+  ],
+  "notes": "Verified SHA-512 of simplemagnets-1.1.12c-neoforge-mc1.21.jar, dist/simplemagnets.hmod (45,459 B, 23 entries, 0 ARR leaks, 0 curios tag, 0 1.21.1 advancements, 2/2 clean MC 26.4.1 loot tables, 4/4 clean recipes), texture_audit 100% ok=True blk=2/2 itm=4/4 arr=0, wave_verify.py 46/46 (8.17s, 0 log errors; live magnet + coil info/range/show_range/filter set/list with distinct minecraft:emerald + 2/2 loot give mine passed), and visual_block_check.py PASS (both coils crisp, 0 missing/fallback textures)."
+}

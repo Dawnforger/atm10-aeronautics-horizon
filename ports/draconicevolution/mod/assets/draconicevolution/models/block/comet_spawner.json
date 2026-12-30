@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "draconicevolution:block/stabilized_spawner",
+    "bottom": "draconicevolution:block/infused_obsidian",
+    "side": "draconicevolution:block/infused_obsidian"
+  }
+}

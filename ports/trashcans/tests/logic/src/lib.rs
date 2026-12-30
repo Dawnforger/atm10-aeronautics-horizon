@@ -243,4 +243,97 @@ mod tests {
         f.clear_all();
         assert_eq!(f.get_slot(2), None);
     }
+
+    #[test]
+    fn energy_step_at_exact_boundaries() {
+        let mut e = EnergyLimitState::default();
+        assert_eq!(e.adjust_limit(1).unwrap(), 10_001);
+        assert_eq!(e.adjust_limit(-1).unwrap(), 10_000);
+        assert_eq!(e.adjust_limit(MAX_ENERGY_STEP_DELTA as i32).unwrap(), 110_000);
+        assert_eq!(e.adjust_limit(-(MAX_ENERGY_STEP_DELTA as i32)).unwrap(), 10_000);
+        assert!(e.adjust_limit(0).is_err());
+        assert!(e.adjust_limit(MAX_ENERGY_STEP_DELTA as i32 + 1).is_err());
+        assert!(e.adjust_limit(-(MAX_ENERGY_STEP_DELTA as i32) - 1).is_err());
+
+        // Adjusting near MAX_ENERGY_LIMIT clamps without overflowing.
+        e.set_limit(i64::from(MAX_ENERGY_LIMIT) - 10);
+        assert_eq!(e.adjust_limit(100).unwrap(), MAX_ENERGY_LIMIT);
+    }
+
+    #[test]
+    fn filter_decode_handles_empty_partial_and_invalid_lines() {
+        assert_eq!(FilterList::decode("", false), FilterList::new());
+
+        let decoded = FilterList::decode("minecraft:stone\nBAD:ID\n  minecraft:dirt  \n\n", true);
+        assert!(decoded.whitelist);
+        assert_eq!(decoded.get_slot(0), Some("minecraft:stone"));
+        assert_eq!(decoded.get_slot(1), None);
+        assert_eq!(decoded.get_slot(2), Some("minecraft:dirt"));
+        assert_eq!(decoded.filled_entries().len(), 2);
+
+        // Extra lines beyond FILTER_SLOTS are ignored.
+        let many = (0..12)
+            .map(|i| format!("minecraft:item_{i}"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let capped = FilterList::decode(&many, false);
+        assert_eq!(capped.filled_entries().len(), FILTER_SLOTS);
+        assert_eq!(capped.get_slot(8), Some("minecraft:item_8"));
+    }
+
+    #[test]
+    fn deleted_items_decode_skips_malformed_and_caps_at_six() {
+        let raw = [
+            "badline",
+            "BAD:ID\t1\t64\t",
+            "minecraft:stone\t0\t64\t",
+            "minecraft:dirt\tnotanum\t64\t",
+            "minecraft:cobblestone\t16\t64\t",
+            "minecraft:oak_log\t4\t64\t",
+            "minecraft:sand\t8\t64\t",
+            "minecraft:gravel\t12\t64\t",
+            "minecraft:glass\t6\t64\t",
+            "minecraft:clay\t3\t64\t",
+            "minecraft:flint\t1\t64\t",
+        ]
+        .join("\n");
+        let decoded = decode_deleted_items(&raw);
+        assert_eq!(decoded.len(), MAX_DELETED_ITEMS);
+        assert_eq!(decoded[0].item_id, "minecraft:cobblestone");
+        assert_eq!(decoded[5].item_id, "minecraft:clay");
+    }
+
+    #[test]
+    fn void_zero_and_rejected_do_not_increment_counters() {
+        let mut s = TrashCanState::new(TrashCanKind::Ultimate);
+        s.item_filter.set_slot(0, Some("minecraft:diamond".into())).unwrap();
+        s.fluid_filter.set_slot(0, Some("minecraft:lava".into())).unwrap();
+
+        assert_eq!(s.void_item("minecraft:diamond", 5, 64, ""), 0);
+        assert_eq!(s.void_item("minecraft:dirt", 0, 64, ""), 0);
+        assert_eq!(s.items_voided, 0);
+        assert!(s.deleted_items.is_empty());
+
+        assert_eq!(s.void_fluid("minecraft:lava", 1000), 0);
+        assert_eq!(s.void_fluid("minecraft:water", 0), 0);
+        assert_eq!(s.fluids_voided_mb, 0);
+
+        assert_eq!(s.void_energy(0), 0);
+        assert_eq!(s.energy_voided_fe, 0);
+    }
+
+    #[test]
+    fn all_four_radioactive_fluids_blocked_by_default() {
+        let mut s = TrashCanState::new(TrashCanKind::Ultimate);
+        for id in RADIOACTIVE_FLUID_IDS {
+            assert!(is_radioactive_fluid(id), "{id} should be radioactive");
+            assert!(!s.can_accept_fluid(id), "{id} should be blocked by default");
+            assert_eq!(s.void_fluid(id, 1000), 0);
+        }
+        assert_eq!(s.fluids_voided_mb, 0);
+        s.config.allow_voiding_nuclear_waste = true;
+        for id in RADIOACTIVE_FLUID_IDS {
+            assert!(s.can_accept_fluid(id));
+        }
+    }
 }

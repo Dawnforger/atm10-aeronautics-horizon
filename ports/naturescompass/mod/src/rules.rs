@@ -310,7 +310,7 @@ overlaySide = \"LEFT\"\n"
                 }
                 "compassDurability" => {
                     if let Ok(n) = val.parse::<i32>() {
-                        self.compass_durability = n.max(0);
+                        self.compass_durability = n.clamp(0, 10_000);
                     }
                 }
                 "displayWithChatOpen" => {
@@ -1248,6 +1248,29 @@ pub struct OverlayEntry {
     pub line_offset: i32,
 }
 
+/// Decide whether the HUD overlay should draw given config and client UI state.
+///
+/// Mirrors `NaturesCompassOverlay.render()`: hides when HUD is hidden, hides on F3
+/// unless `display_with_f3` is enabled, hides on non-chat screens, and hides on the
+/// chat screen unless `display_with_chat_open` is enabled.
+pub fn should_draw_overlay(
+    config: &CompassConfig,
+    hud_visible: bool,
+    debug_visible: bool,
+    current_screen_id: Option<&str>,
+) -> bool {
+    if !hud_visible {
+        return false;
+    }
+    if !config.display_with_f3 && debug_visible {
+        return false;
+    }
+    if let Some(screen_id) = current_screen_id {
+        return config.display_with_chat_open && screen_id == "chat";
+    }
+    true
+}
+
 /// Build colored HUD overlay entries matching `NaturesCompassOverlay`'s exact layout & colors.
 pub fn overlay_entries(
     data: &CompassData,
@@ -1380,7 +1403,7 @@ pub fn tooltip_lines(data: &CompassData, config: &CompassConfig) -> Vec<String> 
     match data.state {
         CompassState::Inactive => {
             lines.push("Status: Inactive".to_string());
-            lines.push("Use or /nc search <biome>".to_string());
+            lines.push("Use or /naturescompass search <biome>".to_string());
         }
         CompassState::Searching => {
             if let Some(ref b) = data.biome_id {

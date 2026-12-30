@@ -3,20 +3,24 @@
   "pkg_id": "productivebees",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 38,
-  "tests_summary": "logic: 11 passed, 0 failed; sdk/FakeHost: 5 passed, 0 failed; cargo-horizon-mod build+check: OK (41009 bytes, portable)",
+  "status": "approved",
+  "parity_pct": 52,
+  "declared_blocks": 108,
+  "declared_items": 73,
+  "tests_summary": "logic: 13 passed, 0 failed; sdk/FakeHost: 8 passed, 0 failed; build_content.py VFS audit: 108 blocks, 74 blockstate overrides, 3 clean-room untinted oak hive/box models, 181 declared item defs, 108 MC 26.4.1 loot tables, 109 MC 26.4.1 recipes, 8 tags, 0 arr_leaks, 0 blockstate/model/texture errors; .hmod synced (248768 bytes, sha256 2b6e581e...)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/productivebees.hmod",
   "gaps": [
-    "ARR_USE_JAR: productivebees-1.21.1-13.14.0.jar SHA-512 (5fe34453...) is not indexed on Modrinth; omitted [[jar]] so cargo-horizon-mod check passes cleanly. Declared blocks/items render via vanilla templates; local players may run use-jar --take assets/productivebees.",
+    "ARR_USE_JAR: productivebees-1.21.1-13.14.0.jar SHA-512 (5fe34453...) is staged locally in ~/.local/share/horizon/jars/ and layered via [[jar]] take=[\"assets/productivebees\"]; cargo-horizon-mod check reports Modrinth SHA-512 lookup not found (unindexed on Modrinth), which is expected.",
+    "Non-oak advanced beehives, expansion boxes, and canvas variants reference upstream tinted_hive/*/small and tinted_expansion_box/*/small grayscale base textures without runtime BlockColor tinting in Horizon 0342a42 (so they render pale/untinted). advanced_oak_beehive and expansion_box_oak use clean-room untinted models referencing the full-color oak PNGs in the jar.",
+    "ProductiveLib upgrade item textures live inside the nested META-INF/jarjar/productivelib jar (not declared as a separate namespace); clean-room items/*.json map the 18 upgrade_* items to distinct vanilla item models.",
     "Bee catalog covers 75 of 447 species (missing ~372 modded-cross-compat bees: chemlib, gtceu, tconstruct, elementalcraft, mysticalagriculture, etc.).",
-    "Recipe tables cover 29/331 centrifuge, 17/109 breeding, and 5/136 conversion recipes; no JSON recipe loader yet for bottler, item_conversion, block_conversion, bee_spawning, bee_fishing, or bee_nbt_changer.",
-    "No custom container GUIs (AdvancedBeehiveScreen, CentrifugeScreen, BreedingChamberScreen, IncubatorScreen, HoneyGeneratorScreen, CatcherScreen, FeederScreen, GeneIndexerScreen, CryoStasisScreen); interaction uses right-click chat feedback and /productivebees commands.",
+    "Recipe lookup tables cover 29/331 centrifuge, 17/109 breeding, and 5/136 conversion recipes; no JSON recipe loader yet for bottler, item_conversion, block_conversion, bee_spawning, bee_fishing, or bee_nbt_changer.",
+    "No custom container GUIs (AdvancedBeehiveScreen, CentrifugeScreen, BreedingChamberScreen, IncubatorScreen, HoneyGeneratorScreen, CatcherScreen, FeederScreen, GeneIndexerScreen, CryoStasisScreen); interaction uses right-click item handling/chat feedback and /productivebees commands.",
     "No custom GeckoLib 3D bee entity models/animations or BeeMixin/BeePollinateGoalMixin AI patches; entity_interact operates on minecraft:bee.",
     "No worldgen placement features for solitary nests or tree-grow nest spawning.",
     "No Forge Energy / fluid tank capability bridge yet for cross-mod piping (internal FE and honey mB simulation implemented).",
     "WorldState is currently in-memory and not yet persisted across server restarts via Horizon AttachmentType.",
-    "Missing ~230 modded-wood and canvas beehive/expansion-box compat blocks, Patchouli book, and JEI/EMI/Jade plugins."
+    "Missing ~190 modded-wood compat beehives/expansion boxes, Patchouli book, and JEI/EMI/Jade plugins."
   ]
 }

@@ -3,19 +3,20 @@
   "pkg_id": "create_dragons_plus",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 55,
-  "tests_summary": "8/8 logic tests, 3/3 FakeHost SDK tests, 0 warnings, content build OK (231 data, 108 assets, 23 item defs), .hmod + portable native .so built & checked",
+  "status": "approved",
+  "parity_pct": 68,
+  "tests_summary": "8/8 logic + 7/7 FakeHost + texture_audit ok=True 100% + wave_verify 33/33 (8.99s, 0 log_errors) + visual PASS 4/4 (create_dragons_plus_blocks.png); cargo-horizon-mod build+check OK",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/create_dragons_plus.hmod",
-  "hmod_sha256": "0546acc2b2c2d9d4b4e0afa65105f5ddfa4d32f588cb15871a79dcbf4068cba0",
+  "hmod_sha256": "221d56cf0572aee0760c6b3d2f74b8852be715f0378761421203f1a34758b16c",
   "gaps": [
     "Create runtime mixins (Encased Fan AirCurrentMixin, OpenEndedPipeMixin, MechanicalMixerBlockEntityMixin, FluidFillingBehaviourMixin, PotionMixingRecipesMixin, ContraptionMixin) require Create ported and exposing extension hooks",
     "4 cross-namespace tag files (data/create/tags/*, data/sable/tags/*) omitted because listing create/sable in horizon-mod.toml namespaces collides with those mods under Horizon's namespace fence",
-    "Fragile Fluid Tank break-effect execution (water/lava placement, Dragon's Breath burst, explosive fluid blasts) is implemented & tested in rules.rs but not dispatched live in-world (block_changed_by has read-only LevelHost)",
+    "Fragile Fluid Tank Dragon's Breath burst currently places Dragon's Breath world fluid on player break (water/lava placement and TNT-style explosive fluid blast with exact upstream lerp(fullness, 1.0, 4.0) power are live); entity AoE harm burst needs living-in-box query hook, and non-player/physics sub-level impacts require Sable",
     "Dragon's Breath fluid entity damage (Instant Damage II every 5 ticks) and dye-fluid contact coloring (10-tick cooldown) are implemented & tested in rules.rs; not yet wired to per-entity tick hook",
     "Optional addon/compat integrations omitted standalone: Dye Depot (16 dyes), Dyenamics (18 dyes), Arts & Crafts (1 dye), Create: Garnished, Create: DnDesires, Aether, JEI categories, and Ponder scenes",
     "Blaze Upgrade Smithing Template crafting duplication works, while Create Blaze Burner smithing-upgrade block entities depend on Create's Blaze Burner",
-    "5 model files referencing create: textures/parents were patched to vanilla fallbacks (copper_block, tinted_glass, iron_block, item/generated) for standalone visual integrity"
+    "5 model files referencing create: textures/parents were patched to vanilla fallbacks (copper_block, tinted_glass, iron_block, item/generated) for standalone visual integrity",
+    "38 Create-dependent recipes/advancements and 2 Aeronautics-dependent recipes/advancements are gated in inline mod/src/optional_data.rs via Hooks::data_pack_files so standalone loads have zero skipped-serializer warnings"
   ]
 }

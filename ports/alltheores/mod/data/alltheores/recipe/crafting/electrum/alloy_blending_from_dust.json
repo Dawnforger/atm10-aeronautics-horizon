@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "alltheores:gold_dust"
-    },
-    {
-      "tag": "c:dusts/silver"
-    }
+    "alltheores:gold_dust",
+    "#c:dusts/silver"
   ],
   "result": {
     "id": "alltheores:electrum_dust",

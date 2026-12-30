@@ -71,6 +71,9 @@ pub const MSG_INVALID_COORDS: &str = "Invalid location coordinates.";
 /// Error message when the target dimension level is not loaded.
 pub const MSG_LEVEL_UNAVAILABLE: &str = "The target dimension is not loaded.";
 
+/// Error message when `/witsop` is invoked without operator permission level 2+.
+pub const MSG_NO_PERMISSION: &str = "You do not have permission to use this command.";
+
 /// Which Wits command a literal path invokes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CommandKind {
@@ -224,4 +227,24 @@ pub fn build_report(entries: &[StructureEntry], pos: [i32; 3], caller_position: 
 /// Whether command success feedback should broadcast to ops/console (`!source.isPlayer()`).
 pub fn should_broadcast(caller_is_player: bool) -> bool {
     !caller_is_player
+}
+
+/// Whether a permission level satisfies `/witsop`'s `hasPermission(2)` requirement.
+pub fn has_witsop_permission(level: u8) -> bool {
+    level >= WITSOP_PERMISSION_LEVEL
+}
+
+/// Resolve the block position queried by `/wits` matching vanilla `WITSCommand`:
+/// - Player executor (`source.isPlayer()`): uses player's `blockPosition()`, falling back to floored `command.position`.
+/// - Non-player executor (console, command block, function, or `execute as <non-player>`): always `[0, 0, 0]`.
+pub fn resolve_wits_pos(
+    player_block_pos: Option<[i32; 3]>,
+    fallback_pos: [f64; 3],
+    executor_is_player: bool,
+) -> Option<[i32; 3]> {
+    if executor_is_player {
+        player_block_pos.or_else(|| block_pos_from_vec3(fallback_pos))
+    } else {
+        Some([0, 0, 0])
+    }
 }

@@ -282,6 +282,107 @@ pub const ATTRIBUTES: &[AttributeDef] = &[
     },
 ];
 
+/// Entity types with an attribute row in Horizon `0342a42` / MC 26.4.1 (`attributes.json` `entities`).
+/// Upstream's `EntityAttributeModificationEvent` handler (`ApothicAttributes.applyAttribs`) gives every
+/// living entity type all of this mod's attributes; players and mobs lack them otherwise, so
+/// `add_attribute_modifier` is refused. Other mods' own entity types are not enumerable at load.
+pub const ATTRIBUTE_ENTITY_TYPES: &[&str] = &[
+    "minecraft:allay",
+    "minecraft:armadillo",
+    "minecraft:armor_stand",
+    "minecraft:axolotl",
+    "minecraft:bat",
+    "minecraft:bee",
+    "minecraft:blaze",
+    "minecraft:bogged",
+    "minecraft:breeze",
+    "minecraft:camel",
+    "minecraft:camel_husk",
+    "minecraft:cat",
+    "minecraft:cave_spider",
+    "minecraft:chicken",
+    "minecraft:cod",
+    "minecraft:copper_golem",
+    "minecraft:cow",
+    "minecraft:creaking",
+    "minecraft:creeper",
+    "minecraft:dolphin",
+    "minecraft:donkey",
+    "minecraft:drowned",
+    "minecraft:elder_guardian",
+    "minecraft:ender_dragon",
+    "minecraft:enderman",
+    "minecraft:endermite",
+    "minecraft:evoker",
+    "minecraft:fox",
+    "minecraft:frog",
+    "minecraft:frostbite",
+    "minecraft:ghast",
+    "minecraft:giant",
+    "minecraft:glow_squid",
+    "minecraft:goat",
+    "minecraft:guardian",
+    "minecraft:happy_ghast",
+    "minecraft:hoglin",
+    "minecraft:horse",
+    "minecraft:husk",
+    "minecraft:illusioner",
+    "minecraft:iron_golem",
+    "minecraft:llama",
+    "minecraft:magma_cube",
+    "minecraft:mannequin",
+    "minecraft:mooshroom",
+    "minecraft:mule",
+    "minecraft:nautilus",
+    "minecraft:ocelot",
+    "minecraft:panda",
+    "minecraft:parched",
+    "minecraft:parrot",
+    "minecraft:phantom",
+    "minecraft:pig",
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    "minecraft:pillager",
+    "minecraft:player",
+    "minecraft:polar_bear",
+    "minecraft:pufferfish",
+    "minecraft:rabbit",
+    "minecraft:ravager",
+    "minecraft:salmon",
+    "minecraft:sheep",
+    "minecraft:shulker",
+    "minecraft:silverfish",
+    "minecraft:skeleton",
+    "minecraft:skeleton_horse",
+    "minecraft:slime",
+    "minecraft:sniffer",
+    "minecraft:snow_golem",
+    "minecraft:spider",
+    "minecraft:squid",
+    "minecraft:stray",
+    "minecraft:strider",
+    "minecraft:sulfur_cube",
+    "minecraft:tadpole",
+    "minecraft:trader_llama",
+    "minecraft:tropical_fish",
+    "minecraft:turtle",
+    "minecraft:vex",
+    "minecraft:villager",
+    "minecraft:vindicator",
+    "minecraft:wandering_trader",
+    "minecraft:warden",
+    "minecraft:witch",
+    "minecraft:wither",
+    "minecraft:wither_skeleton",
+    "minecraft:wolf",
+    "minecraft:zoglin",
+    "minecraft:zombie",
+    "minecraft:zombie_horse",
+    "minecraft:zombie_nautilus",
+    "minecraft:zombie_villager",
+    "minecraft:zombified_piglin",
+];
+
 /// Validate a resource-location-like identifier string.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -290,10 +391,28 @@ pub fn is_valid_id(id: &str) -> bool {
         })
 }
 
+/// Normalize a command attribute argument: a bare path or a defaulted `minecraft:` namespace
+/// (what an `id` argument delivers for `crit_chance`) resolves to the `apothic_attributes:` id.
+pub fn normalize_attribute_id(raw: &str) -> String {
+    let raw = raw.trim();
+    match raw.split_once(':') {
+        None => format!("apothic_attributes:{raw}"),
+        Some(("minecraft", path)) if ATTRIBUTES.iter().any(|a| a.path == path) => {
+            format!("apothic_attributes:{path}")
+        }
+        Some(_) => raw.to_string(),
+    }
+}
+
+/// Entity kinds `AttributeEvents.arrow` treats as `AbstractArrow`.
+pub fn is_arrow_entity_kind(kind: &str) -> bool {
+    matches!(kind, "minecraft:arrow" | "minecraft:spectral_arrow" | "minecraft:trident")
+}
+
 /// Find an attribute definition by full id or bare path.
 pub fn find_attribute(id: &str) -> Option<&'static AttributeDef> {
-    let bare = id.strip_prefix("apothic_attributes:").unwrap_or(id);
-    ATTRIBUTES.iter().find(|a| a.id == id || a.path == bare)
+    let norm = normalize_attribute_id(id);
+    ATTRIBUTES.iter().find(|a| a.id == norm)
 }
 
 /// Clamp a value into `[def.min, def.max]`, sending NaN to `def.min` (vanilla `RangedAttribute.sanitizeValue`).
@@ -713,11 +832,7 @@ pub fn parse_bonus_modifier_args(args: &[&str]) -> Result<BonusModifierArgs, &'s
     if args.len() < 3 || args.len() > 4 {
         return Err("Usage: /add_bonus_modifier <attribute> <op> <value> [slot]");
     }
-    let attribute = if args[0].contains(':') {
-        args[0].to_string()
-    } else {
-        format!("apothic_attributes:{}", args[0])
-    };
+    let attribute = normalize_attribute_id(args[0]);
     if !is_valid_id(&attribute) {
         return Err("Invalid attribute id");
     }

@@ -4,6 +4,7 @@
   "properties": {
     "hardness": 1.5,
     "explosion_resistance": 3.0,
-    "sounds": "minecraft:glass"
+    "sounds": "minecraft:glass",
+    "occludes": false
   }
 }

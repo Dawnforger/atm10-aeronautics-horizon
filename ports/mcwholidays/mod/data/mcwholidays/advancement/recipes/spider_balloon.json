@@ -11,9 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:black_wool"
-            ]
+            "items": "minecraft:black_wool"
           }
         ]
       }
@@ -21,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "mcwholidays:spider_balloon"
+        "recipes": "mcwholidays:spider_balloon"
       }
     }
   },

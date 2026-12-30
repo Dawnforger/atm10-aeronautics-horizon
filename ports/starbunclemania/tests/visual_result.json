@@ -1,0 +1,105 @@
+{
+  "port_id": "starbunclemania",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-1468d592cb07/horizon-client",
+  "blocks_placed": [
+    {
+      "block": "starbunclemania:cooking_pot_wixie_cauldron",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:crucible_wixie_cauldron",
+      "pos": [
+        2,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:cutting_wixie_cauldron",
+      "pos": [
+        4,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:fluid_jar",
+      "pos": [
+        6,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 6, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:fluid_sourcelink",
+      "pos": [
+        8,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 8, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:mixer_wixie_cauldron",
+      "pos": [
+        10,
+        80,
+        0
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 10, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:smelting_wixie_cauldron",
+      "pos": [
+        0,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 0, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:source_condenser",
+      "pos": [
+        2,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 2, 80, 2\"],\"ok\":true}"
+    },
+    {
+      "block": "starbunclemania:stonecutting_wixie_cauldron",
+      "pos": [
+        4,
+        80,
+        2
+      ],
+      "ok": true,
+      "reply": "{\"chat\":[\"Changed the block at 4, 80, 2\"],\"ok\":true}"
+    }
+  ],
+  "screenshot": "/home/dawn/.gemini/antigravity/brain/03f5c383-38d3-4a7d-9826-21b37e64515f/starbunclemania_blocks.png",
+  "ok": true,
+  "texture_warnings": [
+    "Horizon: block models incomplete (assets/eidolon_repraised/models/item/crucible.json); using the missing model",
+    "Horizon: missing block model eidolon_repraised:item/crucible: assets/eidolon_repraised/models/item/crucible.json",
+    "Horizon: missing block model ars_nouveau:block/empty: assets/ars_nouveau/models/block/empty.json",
+    "Horizon: missing block model minecraft:block/chain: assets/minecraft/models/block/chain.json"
+  ],
+  "error": null
+}

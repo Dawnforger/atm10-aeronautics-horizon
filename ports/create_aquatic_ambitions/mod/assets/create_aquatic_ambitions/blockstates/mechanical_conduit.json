@@ -1,7 +1,25 @@
 {
-  "variants": {
-    "": {
-      "model": "create_aquatic_ambitions:block/mechanical_conduit/block"
+  "multipart": [
+    {
+      "apply": {
+        "model": "create_aquatic_ambitions:block/mechanical_conduit/block"
+      }
+    },
+    {
+      "when": {
+        "conduit": "idle"
+      },
+      "apply": {
+        "model": "create_aquatic_ambitions:block/conduit_core_idle"
+      }
+    },
+    {
+      "when": {
+        "conduit": "awakened"
+      },
+      "apply": {
+        "model": "create_aquatic_ambitions:block/conduit_core_awakened"
+      }
     }
-  }
+  ]
 }

@@ -1,0 +1,118 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "tex": "xycraft_machines:block/coagulated_lava",
+    "inner": "minecraft:block/lava_still",
+    "particle": "xycraft_machines:block/coagulated_lava"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ],
+      "shade": false,
+      "faces": {
+        "down": {
+          "texture": "#inner",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#inner",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "north": {
+          "texture": "#inner",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#inner",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#inner",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#inner",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tex",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#tex",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#tex",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#tex",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#tex",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#tex",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

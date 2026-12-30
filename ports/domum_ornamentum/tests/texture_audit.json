@@ -1,0 +1,110 @@
+{
+  "port_id": "domum_ornamentum",
+  "pkg_id": "domum_ornamentum",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "applicable": true,
+  "texture_score_pct": 100,
+  "ok": true,
+  "namespaces": [
+    "domum_ornamentum"
+  ],
+  "jar_errors": [],
+  "mod_asset_file_count": 807,
+  "blocks": {
+    "total": 100,
+    "blockstates_present": 100,
+    "missing_blockstates": [],
+    "missing_blockstates_count": 0,
+    "furnace_templates": [],
+    "furnace_templates_count": 0,
+    "machine_templates_count": 1,
+    "template_fallback_risk": [],
+    "template_fallback_risk_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "items": {
+    "total": 100,
+    "item_defs_present": 100,
+    "missing_item_defs": [],
+    "missing_item_defs_count": 0,
+    "missing_models": [],
+    "missing_models_count": 0,
+    "custom_loaders": [],
+    "custom_loaders_count": 0,
+    "missing_textures": [],
+    "missing_textures_count": 0,
+    "invalid_json": []
+  },
+  "upstream_custom_loaders": {
+    "count": 209,
+    "samples": [
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/dark_brick.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/dark_brick_stair.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/dark_brick_stair_inner.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/dark_brick_stair_outer.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/light_brick.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/light_brick_stair.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/light_brick_stair_inner.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/allbrick/light_brick_stair_outer.json",
+        "loader": "neoforge:composite"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/door/door_full_bottom_left.json",
+        "loader": "domum_ornamentum:materially_textured"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/door/door_full_bottom_left_open.json",
+        "loader": "domum_ornamentum:materially_textured"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/door/door_full_bottom_right.json",
+        "loader": "domum_ornamentum:materially_textured"
+      },
+      {
+        "path": "assets/domum_ornamentum/models/block/door/door_full_bottom_right_open.json",
+        "loader": "domum_ornamentum:materially_textured"
+      }
+    ]
+  },
+  "lang": {
+    "sources": [
+      "mod:assets/domum_ornamentum/lang/en_us.json"
+    ],
+    "creative_tabs_total": 1,
+    "raw_creative_tab_titles": [],
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
+  },
+  "arr_leaks": {
+    "count": 0,
+    "files": []
+  }
+}

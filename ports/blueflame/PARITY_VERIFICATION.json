@@ -1,0 +1,14 @@
+{
+  "port_id": "blueflame",
+  "verdict": "APPROVED",
+  "parity_pct": 90,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "MixinEntityRenderDispatcher: Horizon 0342a42 has no hook to suppress or swap EntityRenderDispatcher's burning-entity orange fire billboard sprites (block/fire_0, block/fire_1 -> block/soul_fire_0, block/soul_fire_1); client emits rate-limited minecraft:soul_fire_flame cue particles around blue-burning entities.",
+    "Non-player attachment fallback falls back to in-memory tracking only if Horizon returns UnsupportedHolder/HolderBusy/MissingHolder."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (3e0aa7dec4fd...d9e7) and dist/blueflame.hmod (32,719 B, 7 entries, 0 assets, 0 data; strict ARR_USE_JAR, portable native library). texture_audit.py passed (100%, 0 ARR leaks, 0 declared blocks). 11/11 logic + 16/16 FakeHost tests (real AttachmentType<bool> persistence, trident, cancelled guard, mob_attack vs thorns). wave_verify.py passed 22/22 strict raw steps (8.67s, 0 log errors): set on/true/blue + wait 1.0 + check stays on (pinned), idempotent changed=false, set off/false/normal clears, and live husk summoned in soul_fire at y=100 reports active=1 entities=[2]. Honest parity graded 90%. visual: n/a (0 declared blocks)."
+}

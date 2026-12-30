@@ -14,11 +14,27 @@
     },
     {
       "action": "command",
+      "cmd": "reliquary status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Tome: 0/1000"
+    },
+    {
+      "action": "command",
       "cmd": "reliquary tome charge 100"
     },
     {
       "action": "assert_message",
       "contains": "100/1000"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary tome craft minecraft:diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:diamond x2"
     },
     {
       "action": "command",
@@ -30,11 +46,51 @@
     },
     {
       "action": "command",
+      "cmd": "reliquary tear value minecraft:diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "32 XP"
+    },
+    {
+      "action": "command",
       "cmd": "reliquary handgun load reliquary:exorcism_magazine"
     },
     {
       "action": "assert_message",
       "contains": "exorcism magazine"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary charm list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mob Charms (14)"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary coin toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fortune Coin magnet: ON"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary medallion add 50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "total: 50"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary altar status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Alkahestry Altars"
     },
     {
       "action": "command",
@@ -47,18 +103,96 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 70 0 reliquary:alkahestry_altar"
+      "cmd": "setblock 0 100 0 reliquary:alkahestry_altar"
     },
     {
       "action": "assert_block",
       "x": 0,
-      "y": 70,
+      "y": 100,
       "z": 0,
       "contains": "reliquary:alkahestry_altar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 reliquary:white_pedestal"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "reliquary:white_pedestal"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "reliquary:white_pedestal",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 reliquary:red_passive_pedestal"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 100,
+      "z": 0,
+      "contains": "reliquary:red_passive_pedestal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 reliquary:apothecary_mortar"
+    },
+    {
+      "action": "assert_block",
+      "x": 6,
+      "y": 100,
+      "z": 0,
+      "contains": "reliquary:apothecary_mortar"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 reliquary:apothecary_cauldron"
+    },
+    {
+      "action": "assert_block",
+      "x": 8,
+      "y": 100,
+      "z": 0,
+      "contains": "reliquary:apothecary_cauldron"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 reliquary:wraith_node"
+    },
+    {
+      "action": "assert_block",
+      "x": 10,
+      "y": 100,
+      "z": 0,
+      "contains": "reliquary:wraith_node"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 reliquary:interdiction_torch"
+    },
+    {
+      "action": "assert_block",
+      "x": 12,
+      "y": 100,
+      "z": 0,
+      "contains": "reliquary:interdiction_torch"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*reliquary",
-    "panicked at.*reliquary"
+    "panicked at.*reliquary",
+    "mod reliquary: invalid data file",
+    "recipes: invalid ingredient.*reliquary",
+    "using the missing texture for reliquary:"
   ]
 }

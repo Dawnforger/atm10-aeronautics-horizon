@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:yellow_luminax_button"
+        "recipes": "luminax:yellow_luminax_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

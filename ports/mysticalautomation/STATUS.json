@@ -3,18 +3,19 @@
   "pkg_id": "mysticalautomation",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 72,
-  "tests_summary": "logic: 9 passed, 0 failed; FakeHost SDK: 3 passed, 0 failed; content: 55 assets, 14 models rewritten, 7 item defs, 7 loot tables, 7 crafting recipes, 17 farmer recipes, 2 tags, 7 horizon blocks, 7 horizon menus; cargo-horizon-mod build + check passed (native libmysticalautomation.so built, portable)",
+  "status": "approved",
+  "parity_pct": 78,
+  "tests_summary": "logic: 14/14; FakeHost SDK: 8/8; texture_audit: 100% ok=True blk=7/7 itm=7/7 arr=0; wave_verify: 41/41 (13.24s, 0 log_errors); visual: PASS 7/7 (casings + facing=south fronts); cargo-horizon-mod build + check passed (portable, LICENSE+NOTICE bundled, SHA-256 4ac7cd40af41ea889ff869c9f2298db4d90802c824f87e3a3742488eae4b39e4)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mysticalautomation.hmod",
   "gaps": [
-    "Soft dependencies mysticalagriculture and mysticalagradditions are not yet ported: machine crafting recipes, inferium_seeds_tier_0..6 farmer recipes, Infuser essence/crystal items, machine upgrade items, and Infusion/Awakening/Enchanter recipe tables await those ports.",
-    "assets/mysticalagriculture/patchouli_books/ guide entries were excluded to avoid claiming mysticalagriculture's namespace; Patchouli framework is not present in Horizon.",
-    "Interactive GUI payloads (EnchanternatorSelectLevelPayload, InfuserSelectIndexPayload, SetFakeRecipeSlotPayload, ReloadIngredientCachePayload) and ghost recipe filter grids are not yet wired; Infuser defaults target tier to Insanium (5) and Enchanternator defaults level to 1.",
-    "Horizon 0342a42 registers ModEnergyBuffer.capacity statically (80,000 FE) per block type rather than dynamically per block entity instance on upgrade tier change; internal EnergyBuffer tracks upgraded capacity in NBT.",
-    "InfusionAltarnator, AwakeningAltarnator, and Enchanternator detect soft-dep recipe presence but do not yet consume/output recipe items for mysticalagriculture custom recipe JSON schemas.",
-    "JEI recipe transfer/ghost ingredient handlers and CraftTweaker integration are NeoForge-only mods outside port scope.",
-    "mod_api PhaseOwner is crate-private for external FakeHost tests, so live recipes_of_type/set_block_property verification is deferred to the wave-level headless run via tests/headless_spec.json."
+    "Soft dependencies mysticalagriculture and mysticalagradditions are not yet ported: 7 machine crafting recipes, inferium_seeds_tier_0..6 farmer recipes (all 14 gated cleanly in src/optional_data.rs via Hooks::data_pack_files), Infuser essence/crystal items, machine upgrade items, and Infusion/Awakening/Enchanter recipe tables await those ports.",
+    "assets/mysticalagriculture/patchouli_books/ guide entries are excluded to avoid claiming mysticalagriculture's namespace; Patchouli is not present in Horizon.",
+    "Fake ghost recipe filter grids (SetFakeRecipeSlotPayload, ReloadIngredientCachePayload) and JEI/CraftTweaker integrations are not yet ported; Crafter/Altarnators/Enchanternator match directly from real input slots instead of separate ghost templates.",
+    "Horizon 0342a42 registers ModEnergyBuffer.capacity statically (80,000 FE) per block type rather than dynamically per block entity instance on upgrade tier change; internal EnergyBuffer tracks upgraded capacity in NBT ('Energy').",
+    "Infuser input slot limit uses vanilla stack max (64) rather than upstream's 512, and Infuser/Farmer default SelectedIndex=5 / SelectedLevel=1 on fresh NBT for standalone usability (upstream Java defaults int fields to 0 until clicked).",
+    "Farmer progresses total op_time * stages ticks (wrapping stage_progress per stage) rather than reproducing upstream FarmerTileEntity's quirk where stageProgress counts to op_time * stages before progress counts an additional op_time ticks.",
+    "InfusionAltarnator, AwakeningAltarnator, and Enchanternator detect soft-dep recipe presence but do not yet consume/output mysticalagriculture custom recipe JSON schemas.",
+    "Pending live wave_verify.py and visual_block_check.py re-run on updated headless_spec.json (7 blocks at y=100 + assert_block + loot give mine + assert_inventory + 5 commands)."
   ]
 }

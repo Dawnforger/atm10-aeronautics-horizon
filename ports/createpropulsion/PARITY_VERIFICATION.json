@@ -1,0 +1,21 @@
+{
+  "port_id": "createpropulsion",
+  "verdict": "APPROVED",
+  "parity_pct": 66,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Sable rigid-body physics force application and moving contraption assembly (Sable absent on Horizon 0342a42); assembler/contraption tools perform bounded 6-connected BFS scan",
+    "29 of 47 mod recipes skipped (create:crushing/mixing/splashing/cutting/deploying/item_application/pressing or external create:/simulated: ingredients) plus 1 conditional create_connected compat recipe",
+    "Platinum ore worldgen features converted to 26.4.1 worldgen/feature/ (0 check warnings), but NeoForge biome_modifier files are unsupported so ores do not auto-generate in vanilla biomes",
+    "Custom flowing fluid blocks (turpentine, coral, oxidizer) not registered; buckets fill machines directly on right-click",
+    "In-memory machine state keyed by (dim, pos) is not yet persisted to block entity NBT across restarts",
+    "Client-side custom plume shaders/Pinwheel rendering, Ponder scenes, ComputerCraft peripherals, and NeoForge Mixins not ported",
+    "Upstream jar omits LICENSE file (MIT License declared in META-INF/neoforge.mods.toml; full attribution bundled in NOTICE at .hmod root) and omits cable_spool.png (clean-room 16x16 texture generated)",
+    "Unused upstream leftover blockstates (reaction_wheel, tilt_adapter_gantry, turpentine) remain in assets/createpropulsion/blockstates/ without declared blocks",
+    "SDK FakeHost leaves Backend::level_best_neighbor_signal unimplemented; live redstone updates use BlockPart::neighbor_changed on server"
+  ],
+  "notes": "Verified live on Horizon 0342a42: 91/91 headless steps pass (log_errors=[], 1993 pack files, 44378 block states, unlocked [Fuel Propulsion] advancement live!), covering all 8 /propulsion commands, all 30 declared blocks placed/asserted in open air, scan (60 blocks), and 4 loot give @p mine + assert_inventory (thruster, platinum_ore->raw_platinum, platinum_casing, cable). PERMISSIVE_EXTRACT with MIT NOTICE bundled at root. texture_audit ok=True (blk=30/30 itm=44/44 mtex=0 arr=0). visual_block_check.py clean (12/12 diverse industrial blocks incl. thruster, ion_thruster, liquid/solid burners, stirling_engine, coral_generator, platinum_ore, platinum_fluid_tank, redstone_transmission, tilt_adapter, cable, cable_hub; texture_warnings=[], 0 checkerboards/fallbacks). 15/15 logic + 4/4 FakeHost SDK tests."
+}

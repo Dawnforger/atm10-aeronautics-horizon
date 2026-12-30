@@ -14,7 +14,7 @@ pub const COMMAND_USAGES: &[&str] = &[
     "ars_additions source take <amount:integer>",
     "ars_additions charms",
     "ars_additions warp list",
-    "set_loot_tables <from:block_pos> <to:block_pos> <loot:word>",
+    "set_loot_tables <from:block_pos> <to:block_pos> <loot:id>",
 ];
 
 /// Format a chunk-loading entry in upstream `ars-chunks` pipe-separated style.

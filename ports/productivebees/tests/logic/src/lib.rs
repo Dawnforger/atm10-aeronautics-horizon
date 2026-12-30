@@ -13,7 +13,8 @@ mod tests {
         assert!(rules::is_valid_id(rules::MOD_ID));
         assert!(!rules::is_valid_id(""));
         assert!(!rules::is_valid_id("BAD_ID"));
-        assert_eq!(rules::total_declared_blocks(), 11 * 2 + rules::CORE_BLOCKS.len());
+        assert_eq!(rules::total_declared_blocks(), 11 * 4 + 16 + rules::CORE_BLOCKS.len());
+        assert_eq!(rules::total_declared_blocks(), 108);
         assert_eq!(rules::total_declared_items(), rules::CORE_ITEMS.len());
         // Every block sound must be a real block id, never a sound-group name.
         for b in rules::CORE_BLOCKS {
@@ -105,6 +106,10 @@ mod tests {
         assert!(genome.apply_gene(genetics::GeneAttribute::Productivity, "productivity.very_high"));
         assert_eq!(genome.productivity, genetics::Productivity::VeryHigh);
         assert!(genetics::describe_gene("behavior", "metaturnal").unwrap().contains("night=true"));
+        assert!(genetics::describe_gene("minecraft:productivity", "very_high").unwrap().contains("+3 comb bonus"));
+        assert_eq!(bees::bee_by_id("minecraft:diamond").unwrap().id, "diamond");
+        assert_eq!(recipes::lookup_centrifuge("minecraft:honeycomb_iron").unwrap().comb, "iron");
+        assert_eq!(recipes::lookup_breeding("minecraft:ender", "minecraft:lapis")[0].offspring, "diamond");
     }
 
     #[test]
@@ -212,6 +217,15 @@ mod tests {
         assert_eq!(dia.outputs[0].item, "minecraft:diamond");
         assert!((dia.outputs[0].chance - 0.20).abs() < 1e-9);
 
+        let em = recipes::lookup_centrifuge("productivebees:honeycomb_emerald").unwrap();
+        assert_eq!(em.outputs[0].item, "minecraft:emerald");
+        assert!((em.outputs[0].chance - 0.20).abs() < 1e-9);
+
+        let gl = recipes::lookup_centrifuge("glowing").unwrap();
+        assert_eq!(gl.outputs[0].item, "minecraft:glowstone_dust");
+        assert!((gl.outputs[0].chance - 1.0).abs() < 1e-9);
+        assert_eq!((gl.outputs[0].min, gl.outputs[0].max), (1, 1));
+
         let netherite = recipes::lookup_centrifuge("netherite").unwrap();
         assert_eq!(netherite.outputs[0].item, "minecraft:netherite_scrap");
         assert!((netherite.outputs[0].chance - 0.10).abs() < 1e-9);
@@ -227,12 +241,58 @@ mod tests {
     #[test]
     fn command_formatters_and_classifiers() {
         assert!(rules::is_advanced_hive("productivebees:advanced_oak_beehive"));
+        assert!(rules::is_advanced_hive("productivebees:advanced_oak_canvas_beehive"));
         assert!(rules::is_advanced_hive("dragon_egg_hive"));
         assert!(rules::is_expansion_box("expansion_box_cherry"));
+        assert!(rules::is_expansion_box("expansion_box_cherry_canvas"));
         assert!(rules::is_solitary_nest("obsidian_nest"));
         assert!(rules::format_info().contains("Productive Bees"));
         assert!(rules::format_centrifuge_recipe("iron").contains("minecraft:raw_iron"));
         assert!(rules::format_breeding_recipe("diamond", "slimy").contains("emerald"));
         assert!(rules::format_hive_calc(2, 4).contains("3360t"));
+    }
+
+    #[test]
+    fn all_species_unique_and_verified_upstream_colors() {
+        use std::collections::HashSet;
+        let mut seen = HashSet::new();
+        for b in bees::BEE_SPECIES {
+            assert!(seen.insert(b.id), "duplicate bee {}", b.id);
+            assert!(rules::is_valid_id(b.id));
+            assert!(b.primary_color <= 0xFFFFFF);
+            assert!(b.secondary_color <= 0xFFFFFF);
+        }
+        assert_eq!(bees::bee_by_id("redstone").unwrap().primary_color, 0xd03621);
+        assert_eq!(bees::bee_by_id("lapis").unwrap().primary_color, 0x2659ab);
+        assert_eq!(bees::bee_by_id("water").unwrap().primary_color, 0x4977f5);
+        assert_eq!(bees::comb_id_for_bee("water"), None);
+    }
+
+    #[test]
+    fn machines_respect_power_and_weather_gating() {
+        let mut hive = machines::HiveState::new(false, false);
+        hive.add_bee(machines::BeeOccupant::new("diamond", genetics::BeeGenome::default()));
+        // Diurnal bee with no weather tolerance stops at night or in rain
+        assert!(hive.tick(4800, true, false, false, 1).is_empty());
+        assert!(hive.tick(4800, false, true, false, 1).is_empty());
+        // Works during clear day
+        assert_eq!(hive.tick(4800, false, false, false, 1).len(), 1);
+
+        let mut pc = machines::CentrifugeState::new(machines::CentrifugeTier::Powered);
+        pc.input_count = 1;
+        pc.energy_fe = 0;
+        assert_eq!(pc.tick(100), 0); // no power -> stalled
+        assert_eq!(pc.progress, 0);
+        pc.energy_fe = 1000;
+        assert_eq!(pc.tick(100), 1);
+
+        let mut hg = machines::HoneyGeneratorState {
+            honey_mb: 100,
+            energy_fe: 99_900,
+            energy_capacity: 100_000,
+            ..Default::default()
+        };
+        assert_eq!(hg.tick(10), 100); // capped at energy_capacity
+        assert_eq!(hg.energy_fe, 100_000);
     }
 }

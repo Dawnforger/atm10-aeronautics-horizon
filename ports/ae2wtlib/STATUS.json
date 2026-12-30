@@ -3,15 +3,16 @@
   "pkg_id": "ae2wtlib",
   "mode": "native",
   "asset_policy": "PERMISSIVE_EXTRACT",
-  "status": "verified",
-  "parity_pct": 62,
-  "tests_summary": "12/12 logic + 6/6 FakeHost SDK (0 warnings)",
+  "status": "approved",
+  "parity_pct": 66,
+  "tests_summary": "14/14 logic + 10/10 FakeHost SDK + texture_audit 100% + wave_verify 24/24 (6.20s, 0 log_errors); portable .hmod 62,087 B, NOTICE + atlas bundled, all 10 advancements MC 26.4.1 recipes key fixed",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ae2wtlib.hmod",
   "gaps": [
-    "Requires upstream ae2 mod port for live MEStorage/IGrid insertion (PICKUP_ME), quantum network bridge lookup (Locatables.quantumNetworkBridges), ae2:wireless_crafting_terminal, and crafting/pattern recipes referencing ae2:* items.",
+    "Requires upstream ae2 mod port for live MEStorage/IGrid insertion (PICKUP_ME), quantum network bridge lookup (Locatables.quantumNetworkBridges), ae2:wireless_crafting_terminal, and the 8 AE2-dependent recipes/7 advancements (now cleanly gated in optional_data.rs via Hooks::data_pack_files).",
     "Curios optional slot API is not present in Horizon 0342a42; terminals operate from player hotbar, offhand, and main inventory.",
     "Mixin bytecode hooks (AEItemsMixin, ServerPlayerGameModeMixin, ServerPlayerMixin, GuiMixin, MinecraftMixin) are not available; pick-block-from-ME, restock packet sync, and radial WUT selector HUD are replaced by /ae2wtlib commands and sneak+right-click interactions (AngleHelper math is ported in rules.rs).",
-    "AE2-backed menu screens (WCTScreen, WETScreen, WATScreen, MagnetScreen, TrashScreen, WirelessTerminalSettingsScreen) depend on AE2 menus/storage services and are not yet rendered."
+    "AE2-backed menu screens (WCTScreen, WETScreen, WATScreen, MagnetScreen, TrashScreen, WirelessTerminalSettingsScreen) depend on AE2 menus/storage services and are not yet rendered.",
+    "Creative tab items are added to minecraft:tools_and_utilities via build_creative_mode_tab_contents rather than a custom tab."
   ]
 }

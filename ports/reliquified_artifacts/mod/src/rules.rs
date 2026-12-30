@@ -20,6 +20,31 @@ pub const FALLBACK_MIMIC_ENTITY: &str = "minecraft:evoker";
 /// Exact chest-transform sound from `MimiDustItem.useOn`.
 pub const MIMI_DUST_SOUND: &str = "minecraft:entity.allay.ambient_without_item";
 
+/// Permanent attribute modifier IDs applied when `MimiDustItem.useOn` awakens a mimic.
+pub const MIMIC_BONUS_HEALTH_MODIFIER: &str = "reliquified_artifacts:mimic_bonus_health";
+pub const MIMIC_BONUS_ATTACK_MODIFIER: &str = "reliquified_artifacts:mimic_bonus_attack";
+
+/// Return true if `block_id` matches the chest block `MimiDustItem.useOn` transforms.
+/// Upstream checks `state.getBlock() == Blocks.CHEST`.
+pub fn is_chest_block(block_id: &str) -> bool {
+    block_id == "minecraft:chest"
+}
+
+/// Number of relic drops rolled by `MimicHandler.onLivingDrops` for a mimic with `relic_count`.
+/// Upstream drops `relicCount == 0 ? 1 : relicCount`.
+pub const fn mimic_drop_count(relic_count: u32) -> u32 {
+    if relic_count == 0 { 1 } else { relic_count }
+}
+
+/// Clean-room tooltip key shown on `reliquified_artifacts:mimi_dust`.
+pub const MIMI_DUST_TOOLTIP_KEY: &str = "tooltip.reliquified_artifacts.mimi_dust";
+pub const MIMI_DUST_TOOLTIP_FALLBACK: &str =
+    "Use on a chest containing relics to awaken a mimic scaled by relic count.";
+
+/// Clean-room tooltip suffix matching `TooltipHandler.onTooltip` for wearable reliquified artifacts.
+pub const MODIFIED_TOOLTIP_KEY: &str = "tooltip.reliquified_artifacts.modified";
+pub const MODIFIED_TOOLTIP_FALLBACK: &str = "Modified by [Reliquified Artifacts]";
+
 /// Validate a Horizon identifier string.
 pub fn is_valid_id(id: &str) -> bool {
     !id.is_empty() && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-' | b'.' | b':'))

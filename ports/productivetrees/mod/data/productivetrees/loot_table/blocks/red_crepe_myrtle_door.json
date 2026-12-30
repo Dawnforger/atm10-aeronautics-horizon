@@ -3,18 +3,23 @@
   "pools": [
     {
       "rolls": 1,
-      "bonus_rolls": 0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:red_crepe_myrtle_door"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
+          "name": "productivetrees:red_crepe_myrtle_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "productivetrees:red_crepe_myrtle_door",
+            "state": {
+              "half": "lower"
+            }
+          }
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/red_crepe_myrtle_door"
 }

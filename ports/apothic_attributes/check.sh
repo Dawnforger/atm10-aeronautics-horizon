@@ -20,9 +20,14 @@ echo "== 2/4 FakeHost SDK tests =="
 echo "== 3/4 content build =="
 python3 "$HERE/tools/build_content.py"
 
+echo "== 3b/4 static content audit =="
+python3 "$HERE/tools/validate_content.py"
+python3 "$HERE/tools/gen_headless_spec.py"
+
 echo "== 4/4 pack & check .hmod =="
 (cd "$HERE/mod" && "$CHM" horizon-mod build)
 HMOD="$(ls "$HERE/mod/target/horizon-mod/"*.hmod | head -n 1)"
 "$CHM" horizon-mod check "$HMOD"
+python3 "$HERE/tools/validate_content.py" "$HMOD"
 cp "$HMOD" "$DIST/apothic_attributes.hmod"
 echo "OK: $DIST/apothic_attributes.hmod"

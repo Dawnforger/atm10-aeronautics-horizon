@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamicsandfriends:item/productivemetalworks_mint_fire_bricks"
+    "model": "dyenamicsandfriends:block/cr/productivemetalworks_mint_fire_bricks"
   }
 }

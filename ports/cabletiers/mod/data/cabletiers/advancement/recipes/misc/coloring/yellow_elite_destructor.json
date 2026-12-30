@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/yellow_elite_destructor"
+        "recipes": "cabletiers:coloring/yellow_elite_destructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

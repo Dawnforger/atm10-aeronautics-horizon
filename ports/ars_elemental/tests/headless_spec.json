@@ -4,53 +4,71 @@
     "ars_elemental"
   ],
   "steps": [
-    {
-      "action": "command",
-      "cmd": "ars_elemental status"
-    },
-    {
-      "action": "assert_message",
-      "contains": "effects=15"
-    },
-    {
-      "action": "command",
-      "cmd": "ars_elemental focus fire greater"
-    },
-    {
-      "action": "assert_message",
-      "contains": "discount=25%"
-    },
-    {
-      "action": "command",
-      "cmd": "ars_elemental shield 3 120"
-    },
-    {
-      "action": "assert_message",
-      "contains": "chance=75%"
-    },
-    {
-      "action": "command",
-      "cmd": "give @p ars_elemental:fire_focus 1"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 64 0 ars_elemental:everfull_urn"
-    },
-    {
-      "action": "command",
-      "cmd": "effect give @p ars_elemental:hellfire 5 0"
-    },
-    {
-      "action": "command",
-      "cmd": "say headless_probe_ars_elemental_ok"
-    },
-    {
-      "action": "assert_message",
-      "contains": "headless_probe_ars_elemental_ok"
-    }
+    { "action": "command", "cmd": "ars_elemental status" },
+    { "action": "assert_message", "contains": "effects=15" },
+    { "action": "command", "cmd": "ars_elemental effects" },
+    { "action": "assert_message", "contains": "hellfire" },
+    { "action": "command", "cmd": "ars_elemental mana" },
+    { "action": "assert_message", "contains": "mana:" },
+    { "action": "command", "cmd": "ars_elemental mana add 25" },
+    { "action": "assert_message", "contains": "mana updated:" },
+    { "action": "command", "cmd": "ars_elemental focus fire" },
+    { "action": "assert_message", "contains": "greater fire focus" },
+    { "action": "command", "cmd": "ars_elemental focus fire greater" },
+    { "action": "assert_message", "contains": "discount=25%" },
+    { "action": "command", "cmd": "ars_elemental shield 3 120" },
+    { "action": "assert_message", "contains": "chance=75%" },
+    { "action": "command", "cmd": "ars_elemental siren 50" },
+    { "action": "assert_message", "contains": "treasure=10.00%" },
+    { "action": "command", "cmd": "ars_elemental lens piercing" },
+    { "action": "assert_message", "contains": "limit=10" },
+    { "action": "command", "cmd": "give @p ars_elemental:fire_focus 1" },
+    { "action": "command", "cmd": "give @p ars_elemental:anima_essence 1" },
+    { "action": "command", "cmd": "give @p ars_elemental:ritual_attraction 1" },
+    { "action": "command", "cmd": "give @p ars_elemental:spell_horn 1" },
+    { "action": "command", "cmd": "give @p ars_elemental:air_turret 1" },
+    { "action": "command", "cmd": "give @p ars_elemental:air_relay 1" },
+    { "action": "command", "cmd": "give @p ars_elemental:advanced_prism 1" },
+    { "action": "command", "cmd": "give @p ars_elemental:fire_hat 1" },
+    { "action": "command", "cmd": "setblock 0 100 0 ars_elemental:everfull_urn" },
+    { "action": "command", "cmd": "setblock 1 100 0 ars_elemental:mermaid_rock" },
+    { "action": "command", "cmd": "setblock 2 100 0 ars_elemental:yellow_archwood_log" },
+    { "action": "command", "cmd": "setblock 3 100 0 ars_elemental:arc_prism" },
+    { "action": "command", "cmd": "setblock 4 100 0 ars_elemental:advanced_prism" },
+    { "action": "command", "cmd": "setblock 5 100 0 ars_elemental:homing_prism" },
+    { "action": "command", "cmd": "setblock 6 100 0 ars_elemental:spell_mirror" },
+    { "action": "command", "cmd": "setblock 7 100 0 ars_elemental:air_relay" },
+    { "action": "command", "cmd": "setblock 8 100 0 ars_elemental:fire_relay" },
+    { "action": "command", "cmd": "setblock 9 100 0 ars_elemental:air_turret" },
+    { "action": "command", "cmd": "setblock 10 100 0 ars_elemental:earth_turret" },
+    { "action": "command", "cmd": "setblock 11 100 0 ars_elemental:fire_turret" },
+    { "action": "command", "cmd": "setblock 12 100 0 ars_elemental:manipulation_turret" },
+    { "action": "command", "cmd": "setblock 13 100 0 ars_elemental:water_turret" },
+    { "action": "command", "cmd": "setblock 14 100 0 ars_elemental:stripped_yellow_archwood_log" },
+    { "action": "command", "cmd": "setblock 15 100 0 ars_elemental:yellow_archwood_leaves" },
+    { "action": "command", "cmd": "setblock 16 99 0 minecraft:grass_block" },
+    { "action": "command", "cmd": "setblock 16 100 0 ars_elemental:sparkflower" },
+    { "action": "command", "cmd": "setblock 17 100 0 ars_elemental:air_upstream" },
+    { "action": "command", "cmd": "setblock 18 100 0 ars_elemental:magma_upstream" },
+    { "action": "command", "cmd": "setblock 19 100 0 ars_elemental:water_upstream" },
+    { "action": "command", "cmd": "loot give @p mine 0 100 0" },
+    { "action": "assert_message", "contains": "ars_elemental:blocks/everfull_urn" },
+    { "action": "command", "cmd": "loot give @p mine 1 100 0" },
+    { "action": "assert_message", "contains": "ars_elemental:blocks/mermaid_rock" },
+    { "action": "command", "cmd": "loot give @p mine 2 100 0" },
+    { "action": "assert_message", "contains": "ars_elemental:blocks/yellow_archwood_log" },
+    { "action": "command", "cmd": "loot give @p mine 3 100 0" },
+    { "action": "assert_message", "contains": "ars_elemental:blocks/arc_prism" },
+    { "action": "command", "cmd": "effect give @p ars_elemental:hellfire 5 0" },
+    { "action": "command", "cmd": "say headless_probe_ars_elemental_ok" },
+    { "action": "assert_message", "contains": "headless_probe_ars_elemental_ok" }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*ars_elemental",
-    "panicked at.*ars_elemental"
+    "panicked at.*ars_elemental",
+    "command was left out.*ars_elemental",
+    "using the missing texture for ars_elemental:",
+    "recipes: invalid ingredient.*ars_elemental",
+    "invalid data file.*ars_elemental"
   ]
 }

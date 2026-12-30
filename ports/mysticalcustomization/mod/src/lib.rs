@@ -255,6 +255,34 @@ mod tests {
                 &mut ran,
             );
             assert!(!ran);
+
+            // Unknown subcommand continues.
+            ran = false;
+            mod_api::dispatch_run_mod_command(
+                &mut host,
+                &src,
+                &make_invocation(&["mysticalcustomization", "nonexistent"]),
+                &mut ran,
+            );
+            assert!(!ran);
+
+            // mobsoultypes, errors, status all dispatch and report deterministically.
+            for (sub, needle) in [
+                ("mobsoultypes", "(none)"),
+                ("errors", "Mystical Customization: 0 errors"),
+                ("status", "Mystical Customization: 7 tiers, 2 types, 1 crops, 0 mob soul types, 0 errors"),
+            ] {
+                ran = false;
+                mod_api::dispatch_run_mod_command(
+                    &mut host,
+                    &src,
+                    &make_invocation(&["mysticalcustomization", sub]),
+                    &mut ran,
+                );
+                assert!(ran, "sub={sub}");
+                let feedback = host.commands.feedback.last().expect("feedback").plain();
+                assert_eq!(feedback, needle, "sub={sub}");
+            }
         });
     }
 
@@ -275,6 +303,20 @@ mod tests {
         assert_eq!(lines[1], " Crops:");
         assert!(lines[2].contains("Unknown crop id: mysticalagriculture:missing"));
 
+        // Verify dispatch_player_logged_in runs cleanly with errors active on FakeHost.
+        // (`FakeHost` does not record `Player::tell` chat lines, so exact text is asserted above.)
+        let err_mod = Mysticalcustomization {
+            state: Arc::clone(&state),
+        };
+        let err_entries = vec![ModEntry::new("mysticalcustomization", Box::new(err_mod))];
+        testing::with_mods(err_entries.into(), || {
+            let mut host = FakeHost::new();
+            let level = host.level.level();
+            let uuid = 0x1234_5678_9abc_def1_u128;
+            host.players.join(uuid, 1, level);
+            mod_api::dispatch_player_logged_in(&mut host, uuid, "Tester");
+        });
+
         // Verify dispatch_player_logged_in runs cleanly with zero errors on FakeHost.
         let clean_state = Arc::new(State::default());
         let mod_impl = Mysticalcustomization {
@@ -289,5 +331,94 @@ mod tests {
             mod_api::dispatch_player_logged_in(&mut host, uuid, "Tester");
             assert!(clean_state.login_error_lines().is_empty());
         });
+    }
+
+    #[test]
+    fn recursive_json_walker_reads_nested_dirs_and_paginates() {
+        use std::collections::BTreeMap;
+
+        let mut files: BTreeMap<String, String> = BTreeMap::new();
+        files.insert(
+            "mysticalcustomization/crops/pack/nested_crop.json".into(),
+            r#"{"tier":"mysticalagriculture:1","type":"mysticalagriculture:resource","color":"00ff00"}"#.into(),
+        );
+        files.insert(
+            "mysticalcustomization/crops/pack/sub/deep_crop.json".into(),
+            r#"{"tier":"mysticalagriculture:3","type":"mysticalagriculture:resource","color":"0000ff"}"#.into(),
+        );
+        files.insert(
+            "mysticalcustomization/crops/top_crop.json".into(),
+            r#"{"tier":"mysticalagriculture:2","type":"mysticalagriculture:resource","color":"ff0000"}"#.into(),
+        );
+        files.insert(
+            "mysticalcustomization/crops/notes.txt".into(),
+            "ignored".into(),
+        );
+
+        let crop_files = game::read_json_dir_with(
+            "mysticalcustomization/crops",
+            |dir, after, _limit| {
+                let prefix = format!("{dir}/");
+                let mut seen: BTreeMap<String, bool> = BTreeMap::new();
+                for path in files.keys() {
+                    if let Some(rest) = path.strip_prefix(&prefix) {
+                        let (name, is_dir) = match rest.split_once('/') {
+                            Some((sub, _)) => (sub.to_owned(), true),
+                            None => (rest.to_owned(), false),
+                        };
+                        if after.is_none_or(|a| name.as_str() > a) {
+                            seen.entry(name).or_insert(is_dir);
+                        }
+                    }
+                }
+                // Return at most 1 entry per call to exercise multi-page cursor walking.
+                Some(seen.into_iter().take(1).collect())
+            },
+            |rel| files.get(rel).cloned(),
+        );
+
+        let names: Vec<&str> = crop_files.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, vec!["nested_crop.json", "deep_crop.json", "top_crop.json"]);
+
+        let bundle = ConfigBundle {
+            crop_files,
+            ..Default::default()
+        };
+        let state = State::default();
+        let probe = TestProbe {
+            mods: BTreeSet::new(),
+            blocks: BTreeSet::new(),
+            items: BTreeSet::new(),
+        };
+        let summary = state.apply_bundle(&bundle, &probe);
+        assert!(summary.contains("3 crops"), "summary={summary}");
+        assert!(summary.contains("0 errors"), "summary={summary}");
+    }
+
+    #[test]
+    fn reload_clears_previous_errors_after_fix() {
+        let state = State::default();
+        let probe = TestProbe {
+            mods: BTreeSet::new(),
+            blocks: BTreeSet::new(),
+            items: BTreeSet::new(),
+        };
+        let bad = ConfigBundle {
+            configure_crops: Some("{bad".into()),
+            ..Default::default()
+        };
+        let s1 = state.apply_bundle(&bad, &probe);
+        assert!(s1.contains("1 errors"), "s1={s1}");
+
+        let clean = ConfigBundle::default();
+        let s2 = state.handle_command(
+            &["mysticalcustomization".into(), "reload".into()],
+            || state.apply_bundle(&clean, &probe),
+        );
+        assert_eq!(
+            s2.as_deref(),
+            Some("Mystical Customization: 6 tiers, 2 types, 0 crops, 0 mob soul types, 0 errors")
+        );
+        assert!(state.login_error_lines().is_empty());
     }
 }

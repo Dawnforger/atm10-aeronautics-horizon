@@ -34,8 +34,23 @@ pub const RAY_BONUS_RANGE_PER_AUGMENT: f64 = 16.0;
 pub const FEED_FOODXPLOSION_CHANCE: f64 = 0.1;
 pub const FEED_STUFFED_CRUSH_MULTIPLIER: f64 = 0.25;
 
-/// Exact upstream `EffectFlatten` defaults.
-pub const FLATTEN_AMP_DAMAGE: f64 = 3.0;
+/// Exact upstream `EffectFlatten` constants (`onResolveEntity`).
+pub const FLATTEN_UNBREAKABLE_HARDNESS: f32 = 50.0;
+pub const FLATTEN_HARDNESS_SCALE: f32 = 4.0;
+pub const FLATTEN_SOFTCAP: f32 = 10.0;
+pub const FLATTEN_SOFTCAP_DIVISOR: f32 = 4.0;
+pub const FLATTEN_DAMAGE_FACTOR: f32 = 0.165;
+pub const FLATTEN_BASE_MULTIPLIER: f64 = 3.5;
+pub const FLATTEN_MIN_DAMAGE: f32 = 0.5;
+pub const FLATTEN_MAX_DAMAGE: f32 = 500.0;
+
+/// Exact upstream `FilterLight` / `FilterDark` base light threshold.
+pub const LIGHT_FILTER_BASE_THRESHOLD: f64 = 8.0;
+
+/// Exact upstream `FallContingency` / `HeroicsContingency` thresholds.
+pub const CONTINGENCY_FALL_BASE_BLOCKS: f32 = 5.0;
+pub const CONTINGENCY_HEALTH_BASE_FRACTION: f32 = 0.2;
+pub const CONTINGENCY_HEALTH_AMP_STEP: f32 = 0.1;
 
 /// Exact upstream `EffectMomentum` defaults (disabled by default in upstream).
 pub const MOMENTUM_AMP: f64 = 1.5;
@@ -899,11 +914,20 @@ impl Default for TargetSnapshot {
     }
 }
 
+/// Exact `FilterLight` / `FilterDark` threshold: `8.0 + amp`.
+pub fn light_filter_threshold(amp: i32) -> f64 {
+    LIGHT_FILTER_BASE_THRESHOLD + f64::from(amp)
+}
+
 /// Evaluate any of the 16 filter glyphs against a target snapshot.
 pub fn evaluate_filter(filter_id: &str, target: TargetSnapshot, amp: i32, rng: &mut Rng) -> Option<bool> {
     match bare_id(filter_id) {
-        "glyph_filter_light" | "filter_light" => Some(target.light_level >= 8),
-        "glyph_filter_dark" | "filter_dark" => Some(target.light_level < 8),
+        "glyph_filter_light" | "filter_light" => {
+            Some(f64::from(target.light_level) >= light_filter_threshold(amp))
+        }
+        "glyph_filter_dark" | "filter_dark" => {
+            Some(f64::from(target.light_level) < light_filter_threshold(amp))
+        }
         "glyph_filter_block" | "filter_block" => Some(target.is_block),
         "glyph_filter_entity" | "filter_entity" => Some(target.is_entity),
         "glyph_filter_living" | "filter_living" => Some(target.is_living),
@@ -1033,10 +1057,36 @@ pub fn stuffed_explosion_chance(stuffed_amplifier: u8) -> f64 {
     (FEED_FOODXPLOSION_CHANCE * f64::from(stuffed_amplifier + 1)).min(1.0)
 }
 
-/// Exact `EffectFlatten` damage calculation from block hardness and amp multiplier.
+/// Exact upstream `EffectFlatten.onResolveEntity` damage calculation from block hardness
+/// and `amp_multiplier`:
+/// - negative (unbreakable) hardness maps to `50.0`
+/// - `h = sqrt(h) * 4.0`, soft-capped above `10.0` as `10.0 + (h - 10.0) / 4.0`
+/// - `damage = clamp(0.165 * h * (amp_multiplier + 1.0) * 3.5, 0.5, 500.0)`
 pub fn flatten_damage(block_hardness: f32, amp_multiplier: f64) -> f32 {
-    let base = block_hardness.max(0.5);
-    (f64::from(base) + FLATTEN_AMP_DAMAGE * amp_multiplier.max(0.0)).max(0.0) as f32
+    let mut h = if block_hardness < 0.0 {
+        FLATTEN_UNBREAKABLE_HARDNESS
+    } else {
+        block_hardness
+    };
+    h = h.sqrt() * FLATTEN_HARDNESS_SCALE;
+    if h > FLATTEN_SOFTCAP {
+        h = FLATTEN_SOFTCAP + (h - FLATTEN_SOFTCAP) / FLATTEN_SOFTCAP_DIVISOR;
+    }
+    let raw = f64::from(FLATTEN_DAMAGE_FACTOR * h)
+        * (amp_multiplier.max(0.0) + 1.0)
+        * FLATTEN_BASE_MULTIPLIER;
+    (raw as f32).clamp(FLATTEN_MIN_DAMAGE, FLATTEN_MAX_DAMAGE)
+}
+
+/// Exact upstream `FallContingency` fall distance threshold: base 5 blocks, ±1 per Amplify/Dampen.
+pub fn fall_contingency_threshold(amp: i32) -> f32 {
+    (CONTINGENCY_FALL_BASE_BLOCKS + amp as f32).max(0.0)
+}
+
+/// Exact upstream `HeroicsContingency` health fraction threshold: base 20%, +10% per Amplify.
+pub fn heroics_health_threshold(amp: i32) -> f32 {
+    (CONTINGENCY_HEALTH_BASE_FRACTION + CONTINGENCY_HEALTH_AMP_STEP * amp.max(0) as f32)
+        .clamp(0.0, 1.0)
 }
 
 /// Contingency triggers matching `not_enough_glyphs`'s 7 contingency glyphs.
@@ -1081,11 +1131,13 @@ impl ContingencyTrigger {
 }
 
 /// An armed contingency effect on a player/entity.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ActiveContingency {
     pub trigger: ContingencyTrigger,
     pub remaining_ticks: u32,
     pub label: String,
+    /// Optional trigger threshold (blocks for `Fall`, health fraction for `Health`).
+    pub threshold: f32,
 }
 
 impl ActiveContingency {
@@ -1095,11 +1147,23 @@ impl ActiveContingency {
         } else {
             duration_seconds.clamp(1, 3600)
         };
+        let threshold = match trigger {
+            ContingencyTrigger::Fall => CONTINGENCY_FALL_BASE_BLOCKS,
+            ContingencyTrigger::Health => CONTINGENCY_HEALTH_BASE_FRACTION,
+            _ => 0.0,
+        };
         Self {
             trigger,
             remaining_ticks: clamped_s * 20,
             label: label.into(),
+            threshold,
         }
+    }
+
+    /// Override the trigger threshold (e.g., Amplify/Dampen on `Fall` or `Health`).
+    pub fn with_threshold(mut self, threshold: f32) -> Self {
+        self.threshold = threshold.max(0.0);
+        self
     }
 
     /// Tick down by 1 server tick. Returns `true` if the contingency expired on this tick.
@@ -1152,6 +1216,15 @@ impl ContingencyTracker {
     /// Consume and return the armed contingency matching `trigger`, if any.
     pub fn trigger(&mut self, trigger: ContingencyTrigger) -> Option<ActiveContingency> {
         let idx = self.armed.iter().position(|c| c.trigger == trigger)?;
+        Some(self.armed.remove(idx))
+    }
+
+    /// Consume and return the armed `Fall` contingency only when `distance >= threshold`.
+    pub fn trigger_fall(&mut self, distance: f32) -> Option<ActiveContingency> {
+        let idx = self
+            .armed
+            .iter()
+            .position(|c| c.trigger == ContingencyTrigger::Fall && distance >= c.threshold)?;
         Some(self.armed.remove(idx))
     }
 }

@@ -125,7 +125,10 @@ impl PlaceProvider for RsCuriosPlaceProvider {
         let next = if remaining == 0 {
             None
         } else {
-            resource.to_stack(remaining)
+            let Some(stack) = resource.to_stack(remaining) else {
+                return 0;
+            };
+            Some(stack)
         };
         match game::replace_slot(host, player_uuid, slot_index, next, "unequip") {
             Ok(_) => take,
@@ -164,6 +167,13 @@ impl Hooks for RefinedstorageCuriosIntegration {
                 state: self.state.clone(),
             }),
         );
+    }
+
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        event.files.push((
+            rules::ITEM_TAG_PACK_KEY.to_owned(),
+            rules::item_tag_json().into_bytes(),
+        ));
     }
 
     fn player_logged_in(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
@@ -253,9 +263,13 @@ fn run_command(
                 return Some(vec!["hold an eligible Refined Storage grid item in your main hand".to_owned()]);
             };
             let held_id = game::item_id(host, held.item());
-            match game::equip_slot(host, uuid, slot_idx, held, "equip") {
+            let split = held.split(1);
+            let Some(single) = split.taken else {
+                return Some(vec!["hold an eligible Refined Storage grid item in your main hand".to_owned()]);
+            };
+            match game::equip_slot(host, uuid, slot_idx, single, "equip") {
                 Ok(()) => {
-                    let _ = living.set_hand_item(host, Hand::Main, None);
+                    let _ = living.set_hand_item(host, Hand::Main, split.remainder);
                     Some(vec![format!("equipped {held_id} in slot[{slot_idx}]")])
                 }
                 Err(rules::SlotMutationError::ItemNotEligible(id)) => Some(vec![format!(
@@ -266,8 +280,14 @@ fn run_command(
                 Err(rules::SlotMutationError::SlotOccupied(i)) => {
                     Some(vec![format!("slot[{i}] is already occupied")])
                 }
+                Err(rules::SlotMutationError::InvalidStackCount(c)) => {
+                    Some(vec![format!("expected single item to equip, got count {c}")])
+                }
                 Err(rules::SlotMutationError::Cancelled) => {
                     Some(vec![format!("equip into slot[{slot_idx}] was cancelled")])
+                }
+                Err(rules::SlotMutationError::PersistenceFailed(msg)) => {
+                    Some(vec![format!("equip failed to persist: {msg}")])
                 }
                 Err(err) => Some(vec![format!("equip failed: {err:?}")]),
             }
@@ -301,6 +321,9 @@ fn run_command(
                 Err(rules::SlotMutationError::Cancelled) => {
                     Some(vec![format!("unequip from slot[{slot_idx}] was cancelled")])
                 }
+                Err(rules::SlotMutationError::PersistenceFailed(msg)) => {
+                    Some(vec![format!("unequip failed to persist: {msg}")])
+                }
                 Err(err) => Some(vec![format!("unequip failed: {err:?}")]),
             }
         }
@@ -308,7 +331,7 @@ fn run_command(
             let CommandSource::Player { player, .. } = source else {
                 return Some(vec!["rscurios find requires a player".to_owned()]);
             };
-            let refs = game::find_player_references(host, player.uuid(), rules::ELIGIBLE_ITEMS);
+            let refs = game::find_eligible_player_references(host, player.uuid());
             Some(vec![rules::format_reference_list(&refs)])
         }
         ["rscurios", "clear"] => {
@@ -568,5 +591,277 @@ mod tests {
             assert_eq!(read_back.get(0), None);
             assert_eq!(read_back.get(1), Some(&grid));
         });
+    }
+
+    fn setup_items_fixture(host: &mut FakeHost) {
+        let ids = [
+            "minecraft:dirt",
+            "refinedstorage:wireless_grid",
+            "refinedstorage:portable_grid",
+            "refinedstorage:creative_wireless_grid",
+            "refinedstorage_quartz_arsenal:wireless_crafting_grid",
+        ]
+        .into_iter()
+        .map(|s| Identifier::parse(s).unwrap());
+        let _ = host.registries.resolve_items(ids);
+    }
+
+    fn stack_of(host: &FakeHost, id: &str, count: u32) -> ItemStack {
+        use mod_api::prelude::ItemsHost;
+        let key = host
+            .item_key(&Identifier::parse(id).unwrap())
+            .unwrap_or_else(|| panic!("missing resolved item {id}"));
+        ItemStack::new(key, count).unwrap()
+    }
+
+    #[test]
+    fn eligibility_checks_canonical_items_and_rejects_foreign() {
+        let entries = vec![ModEntry::new(
+            rules::MOD_ID,
+            Box::new(RefinedstorageCuriosIntegration::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            setup_items_fixture(&mut host);
+
+            let grid = stack_of(&host, "refinedstorage:wireless_grid", 1);
+            let craft_grid = stack_of(
+                &host,
+                "refinedstorage_quartz_arsenal:wireless_crafting_grid",
+                1,
+            );
+            let dirt = stack_of(&host, "minecraft:dirt", 1);
+
+            assert!(game::is_item_eligible(&host, &grid));
+            assert!(game::is_item_eligible(&host, &craft_grid));
+            assert!(!game::is_item_eligible(&host, &dirt));
+
+            assert!(game::is_resource_eligible(&host, &ItemResource::of(&grid)));
+            assert!(!game::is_resource_eligible(&host, &ItemResource::of(&dirt)));
+        });
+    }
+
+    #[test]
+    fn place_provider_insert_extract_enforces_single_grid_and_eligibility() {
+        let entries = vec![ModEntry::new(
+            rules::MOD_ID,
+            Box::new(RefinedstorageCuriosIntegration::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            setup_items_fixture(&mut host);
+            let state = Arc::new(State::default());
+            let provider = RsCuriosPlaceProvider {
+                state: state.clone(),
+            };
+            // Offline UUID avoids FakeHost's unimplemented mod_slot_* listener hooks while still
+            // exercising the full attachment persistence, eligibility, NBT, and transaction path.
+            let uuid = 0x55AA_1122_3344_5566u128;
+            let k0 = state.place_key_for(uuid, 0).unwrap();
+            let k1 = state.place_key_for(uuid, 1).unwrap();
+
+            let grid = stack_of(&host, "refinedstorage:wireless_grid", 1);
+            let portable = stack_of(&host, "refinedstorage:portable_grid", 1);
+            let dirt = stack_of(&host, "minecraft:dirt", 1);
+            let grid_res = ItemResource::of(&grid);
+            let portable_res = ItemResource::of(&portable);
+            let dirt_res = ItemResource::of(&dirt);
+
+            // Ineligible items, zero amounts, and unknown keys are rejected.
+            let inserted_bad = host
+                .transaction(|host, tx| {
+                    let a = provider.insert(host, tx, k0, &dirt_res, 1);
+                    let b = provider.insert(host, tx, k0, &grid_res, 0);
+                    let c = provider.insert(host, tx, 99999, &grid_res, 1);
+                    Ok::<_, ()>((a, b, c))
+                })
+                .unwrap();
+            assert_eq!(inserted_bad, (0, 0, 0));
+            assert!(provider.stack(&mut host, k0).is_none());
+
+            // Requesting amount=5 inserts at most 1 (single grid per Curios slot).
+            let inserted = host
+                .transaction(|host, tx| Ok::<_, ()>(provider.insert(host, tx, k0, &grid_res, 5)))
+                .unwrap();
+            assert_eq!(inserted, 1);
+            assert_eq!(
+                provider
+                    .stack(&mut host, k0)
+                    .map(|s| (game::item_id(&host, s.item()), s.count())),
+                Some(("refinedstorage:wireless_grid".to_owned(), 1))
+            );
+
+            // Inserting into an already occupied slot returns 0 (both same and different item).
+            let blocked = host
+                .transaction(|host, tx| {
+                    let same = provider.insert(host, tx, k0, &grid_res, 1);
+                    let other = provider.insert(host, tx, k0, &portable_res, 1);
+                    Ok::<_, ()>((same, other))
+                })
+                .unwrap();
+            assert_eq!(blocked, (0, 0));
+
+            // Slot 1 is independent and accepts a second grid.
+            let inserted_k1 = host
+                .transaction(|host, tx| {
+                    Ok::<_, ()>(provider.insert(host, tx, k1, &portable_res, 1))
+                })
+                .unwrap();
+            assert_eq!(inserted_k1, 1);
+
+            // Extracting wrong item or amount=0 or unknown key returns 0.
+            let bad_extract = host
+                .transaction(|host, tx| {
+                    let a = provider.extract(host, tx, k0, &portable_res, 1);
+                    let b = provider.extract(host, tx, k0, &grid_res, 0);
+                    let c = provider.extract(host, tx, 99999, &grid_res, 1);
+                    Ok::<_, ()>((a, b, c))
+                })
+                .unwrap();
+            assert_eq!(bad_extract, (0, 0, 0));
+
+            // Valid extract removes the item and leaves slot 1 intact.
+            let extracted = host
+                .transaction(|host, tx| Ok::<_, ()>(provider.extract(host, tx, k0, &grid_res, 4)))
+                .unwrap();
+            assert_eq!(extracted, 1);
+            assert!(provider.stack(&mut host, k0).is_none());
+            assert!(provider.stack(&mut host, k1).is_some());
+        });
+    }
+
+    #[test]
+    fn equip_unequip_and_find_lifecycle_on_fake_host() {
+        let entries = vec![ModEntry::new(
+            rules::MOD_ID,
+            Box::new(RefinedstorageCuriosIntegration::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            setup_items_fixture(&mut host);
+            let uuid = 0xAABB_CCDD_EEFF_0011u128;
+
+            let dirt = stack_of(&host, "minecraft:dirt", 1);
+            let grid = stack_of(&host, "refinedstorage:wireless_grid", 1);
+            let grid_pair = stack_of(&host, "refinedstorage:wireless_grid", 2);
+            let craft = stack_of(
+                &host,
+                "refinedstorage_quartz_arsenal:wireless_crafting_grid",
+                1,
+            );
+
+            assert_eq!(
+                game::equip_slot(&mut host, uuid, 2, grid.clone(), "test"),
+                Err(rules::SlotMutationError::InvalidSlotIndex(2))
+            );
+            assert_eq!(
+                game::equip_slot(&mut host, uuid, 0, grid_pair, "test"),
+                Err(rules::SlotMutationError::InvalidStackCount(2))
+            );
+            assert_eq!(
+                game::equip_slot(&mut host, uuid, 0, dirt, "test"),
+                Err(rules::SlotMutationError::ItemNotEligible(
+                    "minecraft:dirt".to_owned()
+                ))
+            );
+
+            game::equip_slot(&mut host, uuid, 0, grid.clone(), "test").unwrap();
+            assert_eq!(
+                game::equip_slot(&mut host, uuid, 0, craft.clone(), "test"),
+                Err(rules::SlotMutationError::SlotOccupied(0))
+            );
+            game::equip_slot(&mut host, uuid, 1, craft, "test").unwrap();
+
+            let all = game::find_eligible_player_references(&mut host, uuid);
+            assert_eq!(
+                all,
+                vec![
+                    rules::CuriosSlotReference::for_rs(0),
+                    rules::CuriosSlotReference::for_rs(1),
+                ]
+            );
+            let filtered = game::find_player_references(
+                &mut host,
+                uuid,
+                &["refinedstorage_quartz_arsenal:wireless_crafting_grid"],
+            );
+            assert_eq!(filtered, vec![rules::CuriosSlotReference::for_rs(1)]);
+
+            let removed = game::unequip_slot(&mut host, uuid, 0, "test").unwrap();
+            assert_eq!(game::item_id(&host, removed.item()), "refinedstorage:wireless_grid");
+            assert_eq!(
+                game::unequip_slot(&mut host, uuid, 0, "test"),
+                Err(rules::SlotMutationError::SlotEmpty(0))
+            );
+            assert_eq!(
+                game::unequip_slot(&mut host, uuid, 5, "test"),
+                Err(rules::SlotMutationError::InvalidSlotIndex(5))
+            );
+        });
+    }
+
+    #[test]
+    fn stack_split_preserves_remainder_for_equip_command() {
+        let entries = vec![ModEntry::new(
+            rules::MOD_ID,
+            Box::new(RefinedstorageCuriosIntegration::default()),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            setup_items_fixture(&mut host);
+            let stack = stack_of(&host, "refinedstorage:wireless_grid", 3);
+            let split = stack.split(1);
+            assert_eq!(split.taken.as_ref().map(ItemStack::count), Some(1));
+            assert_eq!(split.remainder.as_ref().map(ItemStack::count), Some(2));
+        });
+    }
+
+    #[test]
+    fn invalid_slot_argument_in_equip_and_unequip_reports_error() {
+        use mod_api::prelude::PlayersHost;
+
+        let state = State::default();
+        let mut host = FakeHost::new();
+        host.join(0x7777u128, 9);
+        let player = host.player(0x7777u128).unwrap();
+        let source = CommandSource::Player {
+            player,
+            permission: PermissionLevel::All,
+        };
+
+        for sub in ["equip", "unequip"] {
+            let inv = CommandInvocation::new(
+                vec!["rscurios".into(), sub.into()],
+                vec![CommandArgument::new(
+                    "slot".to_owned(),
+                    CommandArgumentValue::Integer(5),
+                )],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let out = run_command(&state, &mut host, &source, &inv).expect("handled");
+            assert!(
+                out[0].contains("invalid slot index 5"),
+                "unexpected output for {sub}: {out:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn data_pack_files_contributes_curios_item_tag_without_claiming_namespace() {
+        let mod_inst = RefinedstorageCuriosIntegration::default();
+        let mut host = FakeHost::new();
+        let mut files = Vec::new();
+        let mut event = DataPackFilesEvent { files: &mut files };
+        mod_inst.data_pack_files(&mut host, &mut event);
+
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].0, rules::ITEM_TAG_PACK_KEY);
+        let body = std::str::from_utf8(&files[0].1).unwrap();
+        assert!(body.contains("\"replace\": false"));
+        for item in rules::ELIGIBLE_ITEMS {
+            assert!(body.contains(item), "missing item {item}");
+        }
+        assert_eq!(body.matches("\"required\": false").count(), 6);
     }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sophisticatedstorage:item/bamboo_storage_connector"
+    "model": "sophisticatedstorage:block/bamboo_storage_connector"
   }
 }

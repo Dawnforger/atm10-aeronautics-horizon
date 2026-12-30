@@ -161,7 +161,8 @@ impl BlockEntityPart for SawmillPart {
         let mut slot_tert = game::to_rule_stack(&*host, &entity.items[3]);
         let max_stack = slot_in
             .as_ref()
-            .and_then(|s| game::item_key(&*host, &s.item))
+            .and_then(|s| rules::find_sawmill_for_item(&s.item))
+            .and_then(|rec| game::item_key(&*host, rec.output))
             .and_then(|k| host.max_stack_size(k))
             .unwrap_or(64);
         let outcome = machine.tick(&mut slot_in, &mut slot_out, &mut slot_sec, &mut slot_tert, 0, 0, max_stack);
@@ -231,6 +232,19 @@ impl BlockEntityPart for StripperPart {
     }
 }
 
+/// Whether `out_stack` can accept pollen produced from `leaf_id`.
+/// Prevents consuming leaves and silently dropping pollen when output already holds a different leaf tag.
+fn pollen_sifter_output_compatible(host: &dyn Host, in_stack: Option<&ItemStack>, out_stack: Option<&ItemStack>) -> bool {
+    let (Some(in_s), Some(out_s)) = (in_stack, out_stack) else {
+        return true;
+    };
+    if game::id(host, out_s) != POLLEN {
+        return false;
+    }
+    let in_id = game::id(host, in_s);
+    pollen_leaf_id(out_s).as_deref() == Some(in_id.as_str())
+}
+
 struct PollenSifterPart(Arc<State>);
 
 #[mod_api::horizon_part]
@@ -246,6 +260,9 @@ impl BlockEntityPart for PollenSifterPart {
         let entity = &mut event.entity;
         if entity.items.len() < 2 {
             entity.items.resize(2, None);
+        }
+        if !pollen_sifter_output_compatible(&*host, entity.items[0].as_ref(), entity.items[1].as_ref()) {
+            return;
         }
         let mut machine = rules::PollenSifterState {
             tick_counter: game::int(&entity.nbt, "tick_counter").max(0) as u32,
@@ -334,7 +351,9 @@ impl BlockPart for FruitBlockPart {
             .state_property(event.state, "age")
             .and_then(|v| v.parse::<u8>().ok())
             .unwrap_or(0);
-        if age >= rules::FRUIT_MAX_AGE {
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        let light = level.raw_brightness(pos, 0);
+        if !rules::can_fruit_grow(age, light) {
             return Flow::Continue;
         }
         let divisor = rules::fruit_growth_divisor(fruit.growth_speed) as u32;
@@ -342,7 +361,7 @@ impl BlockPart for FruitBlockPart {
             return Flow::Continue;
         }
         let next_age = (age + 1).to_string();
-        let _ = level.set_block_property([event.pos.x, event.pos.y, event.pos.z], "age", &next_age, 2);
+        let _ = level.set_block_property(pos, "age", &next_age, 2);
         Flow::Continue
     }
 
@@ -559,13 +578,22 @@ impl Hooks for Productivetrees {
             return Flow::Continue;
         };
         let bname = game::state_block_name(&*host, state);
-        let Some(bark_id) = rules::strip_drop_for_log(&bname) else {
+        if !bname.starts_with("productivetrees:") {
+            return Flow::Continue;
+        }
+        let Some(stripped_id) = rules::stripped_block_for(&bname) else {
             return Flow::Continue;
         };
-        if let Some(bark) = game::stack(&*host, bark_id, 1) {
+        let axis = game::state_property(&*host, state, "axis").unwrap_or_else(|| "y".into());
+        if !game::set_block_with_axis(host, event.click.pos, &stripped_id, &axis) {
+            return Flow::Continue;
+        }
+        if let Some(bark_id) = rules::strip_drop_for_log(&bname)
+            && let Some(bark) = game::stack(&*host, bark_id, 1)
+        {
             let _ = game::give(host, event.click.player, bark);
         }
-        Flow::Continue
+        Flow::Cancel
     }
 
     fn loot_drops(&self, host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_>) {
@@ -688,5 +716,102 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn firecracker_fruit_uses_valid_firework_rocket_item() {
+        let mut host = FakeHost::new();
+        let state = State::default();
+        let src = CommandSource::Console { permission: PermissionLevel::Owners };
+
+        let info = run_command(&state, &mut host, src.clone(), "ptree info productivetrees:firecracker")
+            .expect("firecracker info");
+        assert!(info.contains("minecraft:firework_rocket"), "unexpected firecracker info: {info}");
+        assert!(!info.contains("minecraft:firework "), "must not expose invalid minecraft:firework id");
+
+        let amber = run_command(&state, &mut host, src, "ptree info brown_amber").expect("brown_amber info");
+        assert!(amber.contains("fruit=[none]"), "unexpected brown_amber info: {amber}");
+    }
+
+    #[test]
+    fn commands_handle_unknown_and_console_pollen_cases() {
+        let mut host = FakeHost::new();
+        let state = State::default();
+        let src = CommandSource::Console { permission: PermissionLevel::Owners };
+
+        let unknown = run_command(&state, &mut host, src.clone(), "ptree info nonexistent").expect("handled");
+        assert!(unknown.contains("Unknown"));
+
+        let bad_poll = run_command(&state, &mut host, src.clone(), "ptree pollinate BAD! id").expect("handled");
+        assert!(bad_poll.contains("Invalid"));
+
+        let fallback = run_command(
+            &state,
+            &mut host,
+            src.clone(),
+            "ptree pollinate minecraft:oak_leaves minecraft:oak_leaves",
+        )
+        .expect("handled");
+        assert!(fallback.contains("fallback -> minecraft:oak_leaves"));
+
+        let no_saw = run_command(&state, &mut host, src.clone(), "ptree sawmill minecraft:stone").expect("handled");
+        assert!(no_saw.contains("No sawmill recipe"));
+
+        let not_leaf = run_command(&state, &mut host, src.clone(), "ptree pollen minecraft:oak_log").expect("handled");
+        assert!(not_leaf.contains("Not a leaf"));
+
+        let console_pollen =
+            run_command(&state, &mut host, src, "ptree pollen productivetrees:beech_leaves").expect("handled");
+        assert!(console_pollen.contains("Would grant pollen"));
+    }
+
+    #[test]
+    fn pollen_sifter_output_compatibility_guard() {
+        use mod_api::prelude::ItemsHost;
+        testing::with_parts_scope(|| {
+            let mut host = FakeHost::new();
+            host.registries
+                .resolve_items([
+                    Identifier::parse("minecraft:oak_leaves").expect("oak id"),
+                    Identifier::parse("minecraft:birch_leaves").expect("birch id"),
+                    Identifier::parse(POLLEN).expect("pollen id"),
+                ])
+                .expect("resolve items");
+            let k_oak = host.item_key(&Identifier::parse("minecraft:oak_leaves").expect("oak id")).expect("oak key");
+            let k_birch = host.item_key(&Identifier::parse("minecraft:birch_leaves").expect("birch id")).expect("birch key");
+            let k_pollen = host.item_key(&Identifier::parse(POLLEN).expect("pollen id")).expect("pollen key");
+            let oak = ItemStack::new(k_oak, 1).expect("oak");
+            let birch = ItemStack::new(k_birch, 1).expect("birch");
+
+            let mut oak_pollen = ItemStack::new(k_pollen, 1).expect("pollen");
+            let mut data = Compound::new();
+            game::set_text(&mut data, "leaf", "minecraft:oak_leaves");
+            game::set_component(&mut oak_pollen, rules::POLLEN_BLOCK_COMPONENT, data);
+
+            // Empty output or matching pollen leaf is compatible
+            assert!(pollen_sifter_output_compatible(&host, Some(&oak), None));
+            assert!(pollen_sifter_output_compatible(&host, Some(&oak), Some(&oak_pollen)));
+            // Mismatched leaf tag in output blocks sifting so pollen is not silently discarded
+            assert!(!pollen_sifter_output_compatible(&host, Some(&birch), Some(&oak_pollen)));
+            // Non-pollen item in output blocks sifting
+            assert!(!pollen_sifter_output_compatible(&host, Some(&oak), Some(&birch)));
+        });
+    }
+
+    #[test]
+    fn strip_command_covers_wood_and_already_stripped() {
+        let mut host = FakeHost::new();
+        let state = State::default();
+        let src = CommandSource::Console { permission: PermissionLevel::Owners };
+
+        let wood = run_command(&state, &mut host, src.clone(), "ptree strip productivetrees:cinnamon_wood")
+            .expect("strip wood");
+        assert!(wood.contains("productivetrees:cinnamon_stripped_wood"));
+        assert!(wood.contains("productivetrees:cinnamon"));
+
+        let already = run_command(&state, &mut host, src, "ptree strip productivetrees:cinnamon_stripped_log")
+            .expect("strip stripped");
+        assert!(already.contains("-> none"));
+        assert!(already.contains("bark: none"));
     }
 }

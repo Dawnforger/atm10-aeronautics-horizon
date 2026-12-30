@@ -154,10 +154,10 @@ mod tests {
 
     #[test]
     fn dye_interactions_cover_create_sails_seats_and_cfb_appliances() {
-        // Create sails (do NOT consume dye)
+        // Parent Create sails DO consume dye (CreateCompat.playerRightClick)
         assert_eq!(
             dye_interaction("create:white_sail", "dyenamics:cherenkov_dye"),
-            Some(("dyenamicsandfriends:create_cherenkov_sail".to_string(), false))
+            Some(("dyenamicsandfriends:create_cherenkov_sail".to_string(), true))
         );
         assert_eq!(
             dye_interaction("create:sail_frame", "dyenamics:cherenkov_dye"),
@@ -170,6 +170,7 @@ mod tests {
             ),
             None
         );
+        // Dyenamics sails do NOT consume dye (DyenamicsSailBlock.useItemOn)
         assert_eq!(
             dye_interaction(
                 "dyenamicsandfriends:create_amber_sail",
@@ -184,7 +185,7 @@ mod tests {
             Some(("dyenamicsandfriends:create_lavender_seat".to_string(), false))
         );
 
-        // Cooking for Blockheads (DOES consume dye)
+        // Cooking for Blockheads (DOES consume dye; kitchen_floor is crafting-only)
         assert_eq!(
             dye_interaction("cookingforblockheads:oven", "dyenamics:navy_dye"),
             Some((
@@ -198,6 +199,20 @@ mod tests {
                 "dyenamicsandfriends:cookingforblockheads_honey_fridge".to_string(),
                 true
             ))
+        );
+        assert_eq!(
+            dye_interaction(
+                "cookingforblockheads:white_kitchen_floor",
+                "dyenamics:honey_dye"
+            ),
+            None
+        );
+        assert_eq!(
+            dye_interaction(
+                "dyenamicsandfriends:cookingforblockheads_honey_kitchen_floor",
+                "dyenamics:wine_dye"
+            ),
+            None
         );
         assert_eq!(
             dye_interaction(
@@ -220,6 +235,36 @@ mod tests {
             dye_interaction("minecraft:stone", "dyenamics:amber_dye"),
             None
         );
+    }
+
+    #[test]
+    fn connected_glass_ids_match_upstream_registry_order() {
+        let blocks = all_blocks();
+        let cg: Vec<_> = blocks
+            .iter()
+            .filter(|b| b.module == CompatModule::ConnectedGlass)
+            .collect();
+        assert_eq!(cg.len(), 126);
+        for color in DyenamicColor::ALL {
+            let c = color.as_str();
+            for gtype in ["borderless_glass", "clear_glass", "scratched_glass"] {
+                assert!(
+                    cg.iter()
+                        .any(|b| b.path == format!("connectedglass_{gtype}_{c}")),
+                    "missing {gtype} for {c}"
+                );
+                assert!(
+                    cg.iter()
+                        .any(|b| b.path == format!("connectedglass_{gtype}_{c}_pane")),
+                    "missing {gtype} pane for {c}"
+                );
+            }
+            assert!(
+                cg.iter()
+                    .any(|b| b.path == format!("connectedglass_tinted_borderless_glass_{c}")),
+                "missing tinted_borderless_glass for {c}"
+            );
+        }
     }
 
     #[test]

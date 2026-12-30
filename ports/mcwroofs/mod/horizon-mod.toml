@@ -16,4 +16,4 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 id = "mcwroofs"
 version = "2.3.2"
 sha512 = "c0e82a3d0a3ab2f2fac5fb0bdd7c7c228f084feaa816540d3d9524f341c8b108c3bb1afecadae2e8118e6c93f0e73280c62da1af4349aca87b6aa337e5e22ae4"
-take = ["assets/mcwroofs", "data/mcwroofs/recipe", "data/mcwroofs/loot_table", "data/mcwroofs/advancement", "data/minecraft/tags/block/mineable"]
+take = ["assets/mcwroofs", "data/mcwroofs/loot_table", "data/minecraft/tags/block/mineable"]

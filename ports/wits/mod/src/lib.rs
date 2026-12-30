@@ -285,18 +285,43 @@ mod tests {
                 text.plain(),
                 "Structure(s) at your location:\n - minecraft:village_plains\n - minecraft:ruined_portal"
             );
-            // Verify gold color, copy-to-clipboard click event, hover tooltip, and insertion.
-            let first_entry = &text.children[2];
-            assert_eq!(first_entry.style.color.as_deref(), Some("gold"));
-            assert_eq!(
-                first_entry.style.click,
-                Some(text::TextClick::CopyToClipboard("minecraft:village_plains".into()))
-            );
-            assert_eq!(
-                first_entry.style.insertion.as_deref(),
-                Some("minecraft:village_plains")
-            );
-            assert!(matches!(first_entry.style.hover, Some(TextHover::Text(_))));
+            // Verify full rich Text tree: unstyled header & separators, gold copyable entries.
+            assert_eq!(text.children.len(), 5);
+            assert_eq!(text.children[0].plain(), "Structure(s) at your location:");
+            assert_eq!(text.children[0].style.color, None);
+            for (sep_idx, entry_idx, expected_id) in [
+                (1usize, 2usize, "minecraft:village_plains"),
+                (3usize, 4usize, "minecraft:ruined_portal"),
+            ] {
+                let sep = &text.children[sep_idx];
+                assert_eq!(sep.plain(), "\n - ");
+                assert_eq!(sep.style.color, None);
+                assert_eq!(sep.style.click, None);
+                assert_eq!(sep.style.hover, None);
+                assert_eq!(sep.style.insertion, None);
+
+                let entry = &text.children[entry_idx];
+                assert_eq!(entry.plain(), expected_id);
+                assert_eq!(entry.style.color.as_deref(), Some("gold"));
+                assert_eq!(
+                    entry.style.click,
+                    Some(text::TextClick::CopyToClipboard(expected_id.into()))
+                );
+                assert_eq!(entry.style.insertion.as_deref(), Some(expected_id));
+                match entry.style.hover.as_ref() {
+                    Some(TextHover::Text(hover)) => {
+                        assert_eq!(
+                            hover.content,
+                            text::TextContent::Translatable {
+                                key: "chat.copy.click".into(),
+                                fallback: Some("Click to Copy to Clipboard".into()),
+                                arguments: Vec::new(),
+                            }
+                        );
+                    }
+                    other => panic!("expected chat.copy.click hover tooltip, got {other:?}"),
+                }
+            }
         });
     }
 
@@ -397,9 +422,28 @@ mod tests {
 
             assert_eq!(flow, Flow::Cancel);
             assert_eq!(host.inner.commands.feedback_broadcast, vec![false]);
+            let text = &host.inner.commands.feedback[0];
             assert_eq!(
-                host.inner.commands.feedback[0].plain(),
+                text.plain(),
                 "Structure(s) at 12, 64, -1:\n - minecraft:fortress"
+            );
+            // Verify translatable chat.coordinates header with vanilla fallback.
+            assert_eq!(
+                text.children[1].content,
+                text::TextContent::Translatable {
+                    key: "chat.coordinates".into(),
+                    fallback: Some("%s, %s, %s".into()),
+                    arguments: vec![
+                        Text::literal("12"),
+                        Text::literal("64"),
+                        Text::literal("-1"),
+                    ],
+                }
+            );
+            assert_eq!(text.children[4].style.color.as_deref(), Some("gold"));
+            assert_eq!(
+                text.children[4].style.click,
+                Some(text::TextClick::CopyToClipboard("minecraft:fortress".into()))
             );
         });
     }
@@ -437,6 +481,317 @@ mod tests {
                 host.inner.commands.feedback[0].plain(),
                 "There's no structures at the location."
             );
+        });
+    }
+
+    #[test]
+    fn wits_execute_as_non_player_queries_origin_and_broadcasts() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let overworld = host.levels.levels[0].dimension();
+            let player = host.join_player_at(5, 50, [200, 70, 200]);
+            host.set_structures(
+                overworld,
+                [0, 0, 0],
+                Some(vec![StructureAt::new("minecraft:end_city".into(), true, true)]),
+            );
+            host.set_structures(
+                overworld,
+                [200, 70, 200],
+                Some(vec![StructureAt::new("minecraft:village_desert".into(), true, true)]),
+            );
+
+            // Player origin, but `execute as @e[type=pig,limit=1]` sets non-player entity executor.
+            let source = CommandSource::Player {
+                player,
+                permission: PermissionLevel::Gamemasters,
+            };
+            let pig = EntityRef::new(player.entity().epoch(), 999);
+            let inv = CommandInvocation::new(
+                vec!["wits".into()],
+                vec![],
+                overworld,
+                [200.0, 70.0, 200.0],
+            )
+            .with_entity(pig);
+            let flow = run_cmd(wits, &mut host, &source, &inv);
+
+            assert_eq!(flow, Flow::Cancel);
+            assert_eq!(host.inner.commands.feedback_broadcast, vec![true]);
+            assert_eq!(
+                host.inner.commands.feedback[0].plain(),
+                "Structure(s) at your location:\n - minecraft:end_city"
+            );
+        });
+    }
+
+    #[test]
+    fn wits_console_execute_as_player_uses_player_pos_without_broadcast() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let overworld = host.levels.levels[0].dimension();
+            let player = host.join_player_at(6, 60, [-40, 62, 80]);
+            host.set_structures(overworld, [0, 0, 0], Some(vec![]));
+            host.set_structures(
+                overworld,
+                [-40, 62, 80],
+                Some(vec![StructureAt::new("minecraft:pillager_outpost".into(), true, false)]),
+            );
+
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+            let inv = CommandInvocation::new(
+                vec!["wits".into()],
+                vec![],
+                overworld,
+                [0.0, 0.0, 0.0],
+            )
+            .with_player(player);
+            let flow = run_cmd(wits, &mut host, &source, &inv);
+
+            assert_eq!(flow, Flow::Cancel);
+            assert_eq!(host.inner.commands.feedback_broadcast, vec![false]);
+            assert_eq!(
+                host.inner.commands.feedback[0].plain(),
+                "Structure(s) at your location:\n - minecraft:pillager_outpost"
+            );
+        });
+    }
+
+    #[test]
+    fn wits_execute_in_other_dimension_queries_execution_dimension() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let nether_level = testing::FakeLevel::new("minecraft:the_nether").level();
+            host.add_level(nether_level);
+            let player = host.join_player_at(7, 70, [16, 48, -32]);
+            host.set_structures(
+                nether_level.dimension(),
+                [16, 48, -32],
+                Some(vec![StructureAt::new("minecraft:bastion_remnant".into(), true, true)]),
+            );
+
+            let source = CommandSource::Player {
+                player,
+                permission: PermissionLevel::Gamemasters,
+            };
+            let inv = CommandInvocation::new(
+                vec!["wits".into()],
+                vec![],
+                nether_level.dimension(),
+                [16.0, 48.0, -32.0],
+            )
+            .with_player(player);
+            let flow = run_cmd(wits, &mut host, &source, &inv);
+
+            assert_eq!(flow, Flow::Cancel);
+            assert_eq!(host.inner.commands.feedback_broadcast, vec![false]);
+            assert_eq!(
+                host.inner.commands.feedback[0].plain(),
+                "Structure(s) at your location:\n - minecraft:bastion_remnant"
+            );
+        });
+    }
+
+    #[test]
+    fn wits_command_block_queries_origin_and_broadcasts() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let overworld = host.levels.levels[0].dimension();
+            host.set_structures(
+                overworld,
+                [0, 0, 0],
+                Some(vec![StructureAt::new("minecraft:trial_chambers".into(), true, true)]),
+            );
+
+            let source = CommandSource::CommandBlock {
+                position: [100, 64, 100],
+                level: overworld,
+                permission: PermissionLevel::Gamemasters,
+            };
+            let inv = CommandInvocation::new(
+                vec!["wits".into()],
+                vec![],
+                overworld,
+                [100.0, 64.0, 100.0],
+            );
+            let flow = run_cmd(wits, &mut host, &source, &inv);
+
+            assert_eq!(flow, Flow::Cancel);
+            assert_eq!(host.inner.commands.feedback_broadcast, vec![true]);
+            assert_eq!(
+                host.inner.commands.feedback[0].plain(),
+                "Structure(s) at your location:\n - minecraft:trial_chambers"
+            );
+        });
+    }
+
+    #[test]
+    fn wits_only_in_piece_reports_no_structures() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let overworld = host.levels.levels[0].dimension();
+            let player = host.join_player_at(8, 80, [5, 50, 5]);
+            host.set_structures(
+                overworld,
+                [5, 50, 5],
+                Some(vec![StructureAt::new("minecraft:shipwreck".into(), false, true)]),
+            );
+
+            let source = CommandSource::Player {
+                player,
+                permission: PermissionLevel::All,
+            };
+            let inv = CommandInvocation::new(vec!["wits".into()], vec![], overworld, [5.0, 50.0, 5.0])
+                .with_player(player);
+            let flow = run_cmd(wits, &mut host, &source, &inv);
+
+            assert_eq!(flow, Flow::Cancel);
+            assert_eq!(
+                host.inner.commands.feedback[0].plain(),
+                "There's no structures at your location."
+            );
+        });
+    }
+
+    #[test]
+    fn wits_unloaded_dimension_fails_honestly() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let end_dim = testing::FakeLevel::new("minecraft:the_end").level().dimension();
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+            let inv = CommandInvocation::new(vec!["wits".into()], vec![], end_dim, [0.0; 3]);
+            let flow = run_cmd(wits, &mut host, &source, &inv);
+
+            assert_eq!(flow, Flow::Cancel);
+            assert!(host.inner.commands.feedback.is_empty());
+            assert_eq!(host.failures.len(), 1);
+            assert_eq!(host.failures[0].plain(), rules::MSG_LEVEL_UNAVAILABLE);
+        });
+    }
+
+    #[test]
+    fn witsop_denies_insufficient_permission_level() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let overworld_level = host.levels.levels[0];
+            host.set_structures(
+                overworld_level.dimension(),
+                [0, 64, 0],
+                Some(vec![StructureAt::new("minecraft:stronghold".into(), true, true)]),
+            );
+
+            for denied in [PermissionLevel::All, PermissionLevel::Moderators] {
+                let player = host.join_player_at(9, 90, [0, 64, 0]);
+                let source = CommandSource::Player {
+                    player,
+                    permission: denied,
+                };
+                let inv = CommandInvocation::new(
+                    vec!["witsop".into()],
+                    vec![
+                        CommandArgument::new(
+                            "dimension".into(),
+                            CommandArgumentValue::Dimension(overworld_level),
+                        ),
+                        CommandArgument::new(
+                            "location".into(),
+                            CommandArgumentValue::Vec3([0.0, 64.0, 0.0]),
+                        ),
+                    ],
+                    overworld_level.dimension(),
+                    [0.0; 3],
+                )
+                .with_player(player);
+                let flow = run_cmd(wits, &mut host, &source, &inv);
+                assert_eq!(flow, Flow::Cancel);
+            }
+            assert!(host.inner.commands.feedback.is_empty());
+            assert_eq!(host.failures.len(), 2);
+            assert_eq!(host.failures[0].plain(), rules::MSG_NO_PERMISSION);
+            assert_eq!(host.failures[1].plain(), rules::MSG_NO_PERMISSION);
+        });
+    }
+
+    #[test]
+    fn witsop_rejects_bad_args_and_reports_unloaded_chunk() {
+        with_wits(|wits| {
+            let mut host = TestHost::new();
+            let overworld_level = host.levels.levels[0];
+            host.set_structures(overworld_level.dimension(), [9000, 64, 9000], None);
+            let source = CommandSource::Console {
+                permission: PermissionLevel::Owners,
+            };
+
+            // Missing dimension argument.
+            let missing_dim = CommandInvocation::new(
+                vec!["witsop".into()],
+                vec![CommandArgument::new(
+                    "location".into(),
+                    CommandArgumentValue::Vec3([0.0, 64.0, 0.0]),
+                )],
+                overworld_level.dimension(),
+                [0.0; 3],
+            );
+            assert_eq!(run_cmd(wits, &mut host, &source, &missing_dim), Flow::Cancel);
+
+            // Missing location argument.
+            let missing_loc = CommandInvocation::new(
+                vec!["witsop".into()],
+                vec![CommandArgument::new(
+                    "dimension".into(),
+                    CommandArgumentValue::Dimension(overworld_level),
+                )],
+                overworld_level.dimension(),
+                [0.0; 3],
+            );
+            assert_eq!(run_cmd(wits, &mut host, &source, &missing_loc), Flow::Cancel);
+
+            // Non-finite coordinates.
+            let nan_loc = CommandInvocation::new(
+                vec!["witsop".into()],
+                vec![
+                    CommandArgument::new(
+                        "dimension".into(),
+                        CommandArgumentValue::Dimension(overworld_level),
+                    ),
+                    CommandArgument::new(
+                        "location".into(),
+                        CommandArgumentValue::Vec3([f64::NAN, 64.0, 0.0]),
+                    ),
+                ],
+                overworld_level.dimension(),
+                [0.0; 3],
+            );
+            assert_eq!(run_cmd(wits, &mut host, &source, &nan_loc), Flow::Cancel);
+
+            // Unloaded chunk.
+            let unloaded = CommandInvocation::new(
+                vec!["witsop".into()],
+                vec![
+                    CommandArgument::new(
+                        "dimension".into(),
+                        CommandArgumentValue::Dimension(overworld_level),
+                    ),
+                    CommandArgument::new(
+                        "location".into(),
+                        CommandArgumentValue::Vec3([9000.0, 64.0, 9000.0]),
+                    ),
+                ],
+                overworld_level.dimension(),
+                [0.0; 3],
+            );
+            assert_eq!(run_cmd(wits, &mut host, &source, &unloaded), Flow::Cancel);
+
+            assert!(host.inner.commands.feedback.is_empty());
+            assert_eq!(host.failures.len(), 4);
+            assert_eq!(host.failures[0].plain(), rules::MSG_LEVEL_UNAVAILABLE);
+            assert_eq!(host.failures[1].plain(), rules::MSG_INVALID_COORDS);
+            assert_eq!(host.failures[2].plain(), rules::MSG_INVALID_COORDS);
+            assert_eq!(host.failures[3].plain(), rules::MSG_UNAVAILABLE_AT);
         });
     }
 }

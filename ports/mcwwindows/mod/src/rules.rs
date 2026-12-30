@@ -161,6 +161,56 @@ impl Facing {
     }
 }
 
+/// Exact placement facing rules extracted from each block class's `getStateForPlacement`.
+pub const fn window_placement_facing(player_look: Facing) -> Facing {
+    player_look
+}
+
+/// Placement facing for `Blinds` (`getHorizontalDirection().getOpposite()`).
+pub const fn blinds_placement_facing(player_look: Facing) -> Facing {
+    player_look.opposite()
+}
+
+/// Placement facing for `Shutter` (`getHorizontalDirection().getClockWise()`).
+pub const fn shutter_placement_facing(player_look: Facing) -> Facing {
+    player_look.clockwise()
+}
+
+/// Placement facing for `Curtain` (`getHorizontalDirection().getClockWise()`).
+pub const fn curtain_placement_facing(player_look: Facing) -> Facing {
+    player_look.clockwise()
+}
+
+/// Placement facing for `CurtainRod` (`getHorizontalDirection().getOpposite()`).
+pub const fn curtain_rod_placement_facing(player_look: Facing) -> Facing {
+    player_look.opposite()
+}
+
+/// Placement facing for `ArrowSill` (inherits `WindowBase`: `getCounterClockWise()`).
+pub const fn arrow_slit_placement_facing(player_look: Facing) -> Facing {
+    player_look.counter_clockwise()
+}
+
+/// Placement facing for `GothicWindow` (`getHorizontalDirection().getOpposite()`).
+pub const fn gothic_placement_facing(player_look: Facing) -> Facing {
+    player_look.opposite()
+}
+
+/// Placement facing for `OneWayGlass` (`getHorizontalDirection().getCounterClockWise()`).
+pub const fn one_way_glass_placement_facing(player_look: Facing) -> Facing {
+    player_look.counter_clockwise()
+}
+
+/// Placement facing for `OneWayPane` (`getHorizontalDirection()`).
+pub const fn one_way_pane_placement_facing(player_look: Facing) -> Facing {
+    player_look
+}
+
+/// Placement facing for `Parapet` (`getHorizontalDirection().getClockWise()`).
+pub const fn parapet_placement_facing(player_look: Facing) -> Facing {
+    player_look.clockwise()
+}
+
 /// 4-state vertical part (`WindowPart`: `ArrowSill`, `GothicWindow`, `MosaicBlock`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum WindowPart {
@@ -503,15 +553,11 @@ impl ShutterHinge {
         }
     }
 
-    /// Compute shutter hinge side matching `Shutter.getHinge()`.
-    pub fn compute(facing: Facing, dx: f64, dz: f64, solid_ccw: bool, solid_cw: bool) -> Self {
-        if solid_ccw && !solid_cw {
-            return Self::Left;
-        }
-        if solid_cw && !solid_ccw {
-            return Self::Right;
-        }
-        let (sx, sz) = facing.step_xz();
+    /// Compute shutter hinge side matching `Shutter.getHinge()` bytecode.
+    ///
+    /// Note: upstream checks player look direction `step_xz` and sub-block hit `(dx, dz)` only.
+    pub fn compute(player_look: Facing, dx: f64, dz: f64) -> Self {
+        let (sx, sz) = player_look.step_xz();
         let right = (sx < 0 && dz < 0.5)
             || (sx > 0 && dz > 0.5)
             || (sz < 0 && dx > 0.5)

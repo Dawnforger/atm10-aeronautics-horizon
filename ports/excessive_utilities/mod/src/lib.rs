@@ -927,10 +927,15 @@ impl Hooks for ExcessiveUtilities {
             }
         }
 
-        // Apply queued step-on effects (Spikes and Conveyor Belts).
+        // Apply queued step-on effects (Spikes and Conveyor Belts), deduplicated per (dim, pos)
+        // so events accumulated over the 10-tick window never double-hit or double-push.
         let steps: Vec<_> = lock(&self.state.pending_steps).drain(..).collect();
         if !steps.is_empty() && tick % 10 == 0 {
+            let mut seen_pos = HashSet::new();
             for (dim, _entity_id, state, pos) in steps {
+                if !seen_pos.insert((dim.clone(), pos)) {
+                    continue;
+                }
                 let block_id = game::state_block_name(&*host, state);
                 let Some(level) = host.level(&dim) else { continue };
                 let min = [f64::from(pos[0]), f64::from(pos[1]), f64::from(pos[2])];

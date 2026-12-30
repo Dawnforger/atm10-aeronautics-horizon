@@ -82,7 +82,7 @@ def write_clean_room_data() -> int:
     )
     written += 1
 
-    # Block loot table: drops itself preserving custom_name and custom_data components.
+    # Block loot table: drops itself preserving custom_name and custom_data components (MC 26.4.1 schema).
     cc.write_json(
         DATA_DIR / "trophymanager" / "loot_table" / "blocks" / "trophy.json",
         {
@@ -94,16 +94,14 @@ def write_clean_room_data() -> int:
                         {
                             "type": "minecraft:item",
                             "name": "trophymanager:trophy",
-                            "functions": [
-                                {
-                                    "function": "minecraft:copy_components",
-                                    "source": "block_entity",
-                                    "include": [
-                                        "minecraft:custom_name",
-                                        "minecraft:custom_data",
-                                    ],
-                                }
-                            ],
+                            "modifier": {
+                                "type": "minecraft:copy_components",
+                                "source": "block_entity",
+                                "include": [
+                                    "minecraft:custom_name",
+                                    "minecraft:custom_data",
+                                ],
+                            },
                         }
                     ],
                 }
@@ -113,14 +111,15 @@ def write_clean_room_data() -> int:
     written += 1
 
     # Custom crafting recipe matching trophymanager:item_trophy serializer.
+    # Uses direct vanilla items for side/spin to avoid unresolved #c: tags in standalone Horizon.
     cc.write_json(
         DATA_DIR / "trophymanager" / "recipe" / "item_trophy.json",
         {
             "type": "trophymanager:item_trophy",
             "category": "misc",
             "base": {"tag": "trophymanager:trophy_base"},
-            "side": {"tag": "c:nuggets/iron"},
-            "spin": {"tag": "c:dusts/redstone"},
+            "side": {"item": "minecraft:iron_nugget"},
+            "spin": {"item": "minecraft:redstone"},
         },
     )
     written += 1
@@ -156,9 +155,9 @@ def wire_arr_jar() -> None:
         },
     )
 
-    # Optional: pass `--use-jar` to append a client-only [[jar]] entry for local player assets.
-    # Not enabled by default because CurseForge-only JAR SHA-512 is absent from Modrinth, which
-    # causes `cargo-horizon-mod horizon-mod check` to reject an un-URL'd [[jar]] entry.
+    # Optional: pass `--use-jar` to invoke `cargo-horizon-mod use-jar` against a local HORIZON_HOME.
+    # The default horizon-mod.toml already declares the passive client-only [[jar]] entry
+    # with exact SHA-512 and `take = ["assets/trophymanager"]`.
     if "--use-jar" in sys.argv:
         HORIZON_HOME.mkdir(parents=True, exist_ok=True)
         env = os.environ.copy()

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wall_lamp",
+  "pattern": [
+    "WWW",
+    "WLW",
+    "  F"
+  ],
+  "key": {
+    "F": "#minecraft:wooden_fences",
+    "L": "minecraft:redstone_lamp",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "mcwlights:square_wall_lamp",
+    "count": 6
+  }
+}

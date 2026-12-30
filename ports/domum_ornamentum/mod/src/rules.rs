@@ -103,7 +103,7 @@ pub fn group_recipe_count(group: CutterGroup) -> usize {
 
 /// Return all available variant `type` names for a block id (empty for non-variant blocks).
 pub fn variants_for_block(block_id: &str) -> Vec<&'static str> {
-    let Some(norm) = normalize_id(block_id, MOD_ID) else {
+    let Some(norm) = normalize_do_id(block_id) else {
         return Vec::new();
     };
     let mut out = Vec::new();

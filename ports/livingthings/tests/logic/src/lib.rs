@@ -235,4 +235,111 @@ mod tests {
             assert!(ma < 175);
         }
     }
+
+    #[test]
+    fn biome_spawn_rules_match_upstream_configs() {
+        assert_eq!(rules::BIOME_SPAWN_RULES.len(), 24);
+        for rule in rules::BIOME_SPAWN_RULES {
+            assert!(rules::find_entity(rule.entity_id).is_some(), "unknown {}", rule.entity_id);
+            assert!(rule.weight > 0);
+            assert!(rule.min_count > 0 && rule.max_count >= rule.min_count);
+            assert!(!rule.biomes.is_empty());
+        }
+        let savanna = rules::potential_spawns_for("creature", "minecraft:savanna");
+        let savanna_ids: Vec<&str> = savanna.iter().map(|r| r.entity_id).collect();
+        for expected in [
+            "livingthings:elephant",
+            "livingthings:giraffe",
+            "livingthings:lion",
+            "livingthings:ostrich",
+            "livingthings:peacock",
+        ] {
+            assert!(savanna_ids.contains(&expected), "missing {expected} in savanna");
+        }
+        let ocean_ambient = rules::potential_spawns_for("water_ambient", "minecraft:ocean");
+        let ocean_ids: Vec<&str> = ocean_ambient.iter().map(|r| r.entity_id).collect();
+        assert!(ocean_ids.contains(&"livingthings:mantaray"));
+        assert!(ocean_ids.contains(&"livingthings:seahorse"));
+        let ocean_water = rules::potential_spawns_for("water_creature", "minecraft:ocean");
+        assert_eq!(ocean_water.len(), 1);
+        assert_eq!(ocean_water[0].entity_id, "livingthings:shark");
+        assert!(rules::potential_spawns_for("monster", "minecraft:savanna").is_empty());
+    }
+
+    #[test]
+    fn ancient_blaze_charging_fireball_shield_and_ranged_deflect() {
+        let mut st = rules::AncientBlazeState::newly_summoned();
+        assert_eq!(st.charging_ticks, 200);
+        assert_eq!(
+            rules::evaluate_ancient_blaze_hit(&mut st, "minecraft:player_attack", true, false, 1),
+            rules::AncientBlazeHit::CancelCharging
+        );
+        // Bypass damage still lands while charging.
+        assert_eq!(
+            rules::evaluate_ancient_blaze_hit(&mut st, "minecraft:out_of_world", false, false, 0),
+            rules::AncientBlazeHit::Allow
+        );
+        for _ in 0..200 {
+            st.tick();
+        }
+        assert_eq!(st.charging_ticks, 0);
+        // First 6 player-reflected large fireballs are absorbed.
+        for hit in 1..=6 {
+            assert_eq!(
+                rules::evaluate_ancient_blaze_hit(&mut st, "minecraft:fireball", false, true, 1),
+                rules::AncientBlazeHit::CancelFireballShield,
+                "fireball hit {hit} should be absorbed"
+            );
+        }
+        assert_eq!(st.fireball_hits, 6);
+        assert_eq!(
+            rules::evaluate_ancient_blaze_hit(&mut st, "minecraft:fireball", false, true, 1),
+            rules::AncientBlazeHit::Allow
+        );
+        // Non-direct damage deflects 1/4 of the time.
+        assert_eq!(
+            rules::evaluate_ancient_blaze_hit(&mut st, "minecraft:arrow", false, false, 0),
+            rules::AncientBlazeHit::CancelRangedDeflect
+        );
+        assert_eq!(
+            rules::evaluate_ancient_blaze_hit(&mut st, "minecraft:arrow", false, false, 1),
+            rules::AncientBlazeHit::Allow
+        );
+        // Direct melee always lands once charged.
+        assert_eq!(
+            rules::evaluate_ancient_blaze_hit(&mut st, "minecraft:player_attack", true, false, 0),
+            rules::AncientBlazeHit::Allow
+        );
+    }
+
+    #[test]
+    fn nether_knight_loadout_drops_and_shroomie_variants() {
+        let mut rng = rules::DeterministicRng::new(77);
+        let mut saw_sword_main = false;
+        let mut saw_axe_main = false;
+        for _ in 0..32 {
+            let (main, off) = rules::roll_nether_knight_loadout(&mut rng);
+            assert_ne!(main.item_id, off.item_id);
+            if main.item_id == "minecraft:netherite_sword" {
+                saw_sword_main = true;
+            } else {
+                saw_axe_main = true;
+            }
+            assert!(!main.custom_name.is_empty());
+            assert!(!off.custom_name.is_empty());
+            assert!(!main.enchantments.is_empty());
+            assert!(!off.enchantments.is_empty());
+        }
+        assert!(saw_sword_main && saw_axe_main);
+        assert!(rules::should_drop_knight_weapon(0.0));
+        assert!(rules::should_drop_knight_weapon(0.149));
+        assert!(!rules::should_drop_knight_weapon(0.15));
+        assert_eq!(rules::knight_weapon_drop_damage(0), 500);
+        assert_eq!(rules::knight_weapon_drop_damage(499), 999);
+        assert_eq!(rules::knight_weapon_drop_damage(500), 500);
+        assert_eq!(rules::shroomie_mushroom_for_roll(0), "minecraft:brown_mushroom");
+        assert_eq!(rules::shroomie_mushroom_for_roll(49), "minecraft:brown_mushroom");
+        assert_eq!(rules::shroomie_mushroom_for_roll(50), "minecraft:red_mushroom");
+        assert_eq!(rules::shroomie_mushroom_for_roll(99), "minecraft:red_mushroom");
+    }
 }

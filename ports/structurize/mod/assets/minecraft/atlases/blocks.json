@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:block/blocksubstitution"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:block/blocksolidsubstitution"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:block/blockfluidsubstitution"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:block/blocktagsubstitution"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:item/caliper"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:item/sceptergold"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:item/sceptersteel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:item/sceptertag"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "structurize:item/shapetool"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:stonecutter",
+  "template": "minecraft:oak_planks",
   "item": true,
   "properties": {
     "hardness": 1.5,
@@ -8,5 +8,38 @@
     "requires_tool": false,
     "occludes": false,
     "light": 0
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "down",
+        "east",
+        "north",
+        "south",
+        "up",
+        "west"
+      ]
+    },
+    "lit": {
+      "type": "boolean"
+    },
+    "powered": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "down",
+    "lit": "false",
+    "powered": "false"
+  },
+  "state_light": {
+    "properties": [
+      "lit"
+    ],
+    "values": {
+      "false": 0,
+      "true": 15
+    }
   }
 }

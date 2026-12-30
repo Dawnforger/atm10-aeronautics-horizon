@@ -1,0 +1,360 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/augmenting/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/augmenting/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/augmenting/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/augmenting/top_lit"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/basic_gem_case"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/boss_spawner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/boss_spawner_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/ender_gem_case"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/gem_cutting_table"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/reforging/simple_table_lit"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/reforging/simple_table_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/reforging/simple_table_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/reforging/table_lit"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/reforging/table_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/reforging/table_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/salvaging_table_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/salvaging_table_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/salvaging_table_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:blocks/salvaging_table_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/arcane_sands"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/book"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/boss_summoner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/diamond_upgrade_smithing_template"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/disks/flash"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/disks/glimmer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/disks/shimmer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gem_dust"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gem_fused_slate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/ballast"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/blood_lord"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/brawlers"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/breach"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/combatant"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/default"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/earth"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/endersurge"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/forest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/guardian"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/inferno"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/lightning"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/lunar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/mageslayer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/molten_breach"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/queen"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/royalty"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/samurai"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/slipstream"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/solar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/splendor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/tyrannical"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/verdant_ruin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gems/warlord"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/godforged_pearl"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/gold_upgrade_smithing_template"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/hammer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/iron_upgrade_smithing_template"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/luminous_crystal_shard"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/mysterious_scrap_metal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/potion_charm"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/potion_charm_glow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/potion_charm_static"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/sigils/enhancement"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/sigils/malice"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/sigils/rebirth"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/sigils/socketing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/sigils/supremacy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/sigils/unnaming"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/sigils/withdrawal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/ascent_spawner_upgrade_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/burning_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/echoing_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/frontier_spawner_upgrade_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/ignore_conditions_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/ignore_light_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/ignore_players_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/infused_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/initial_health_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/no_ai_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/pinnacle_spawner_upgrade_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/redstone_control_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/silent_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/spawn_range_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/spawner_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/summit_spawner_upgrade_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/spawner_runes/youthful_spawner_rune"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/star_cube"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/star_cube_lit"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "apotheosis:items/timeworn_fabric"
+    }
+  ]
+}

@@ -3,7 +3,9 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/white_concrete_9x"
+        "recipes": [
+          "allthecompressed:compress/white_concrete_9x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     },

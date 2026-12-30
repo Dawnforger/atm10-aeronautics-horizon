@@ -22,11 +22,43 @@
     },
     {
       "action": "command",
+      "cmd": "reliquified_artifacts category hands"
+    },
+    {
+      "action": "assert_message",
+      "contains": "vampiric_glove"
+    },
+    {
+      "action": "command",
       "cmd": "reliquified_artifacts relic artifacts:crystal_heart 5"
     },
     {
       "action": "assert_message",
       "contains": "bastion,recuperation,survival"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquified_artifacts relic crystal_heart 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "bonus_health=12.00"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquified_artifacts relic artifacts:everlasting_beef 10"
+    },
+    {
+      "action": "assert_message",
+      "contains": "regeneration=10.00"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquified_artifacts relic artifacts:eternal_steak 10"
+    },
+    {
+      "action": "assert_message",
+      "contains": "consume_speed=0.75"
     },
     {
       "action": "command",
@@ -38,15 +70,41 @@
     },
     {
       "action": "command",
+      "cmd": "reliquified_artifacts mimic 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": ">= 1"
+    },
+    {
+      "action": "command",
       "cmd": "give @s reliquified_artifacts:mimi_dust 1"
     },
     {
       "action": "assert_message",
       "contains": "Mimi-Dust"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquified_artifacts dust"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mimi_dust"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:air"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*reliquified_artifacts",
-    "panicked at.*reliquified_artifacts"
+    "panicked at.*reliquified_artifacts",
+    "recipes: invalid ingredient.*reliquified_artifacts",
+    "mod reliquified_artifacts: invalid data file"
   ]
 }

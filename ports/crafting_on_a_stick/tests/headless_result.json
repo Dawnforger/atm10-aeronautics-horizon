@@ -1,6 +1,6 @@
 {
   "mod_id": "crafting_on_a_stick",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-54e8f6ed80eb/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -18,65 +18,250 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='Crafting On A Stick (crafting_on_a_stick): 9 items registered' matched=True seen=['Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+      "detail": "needle='Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round' matched=True seen=['Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Crafting Table on a Stick] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"You do not have Loom on a Stick in your inventory.\"],\"ok\":true}"
     },
     {
-      "step": "3:command",
+      "step": "3:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Anvil on a Stick] to Player93151\"],\"ok\":true}"
+      "detail": "needle='You do not have Loom on a Stick in your inventory.' matched=True seen=['Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round', 'You do not have Loom on a Stick in your inventory.', 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [ - ] crafting_on_a_stick:loom (minecraft:loom)\\n  [ - ] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [ - ] crafting_on_a_stick:cartography_table (minecraft:cartography_table)\\n "
+      "detail": "{\"chat\":[\"Unknown station 'minecraft:furnace'.\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='[owned] crafting_on_a_stick:crafting_table (minecraft:crafting)' matched=True seen=['Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [ - ] crafting_on_a_stick:loom (minecraft:loom)\\n  [ - ] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [ - ] crafting_on_a_stick:cartography_table (minecraft:cartography_table)\\n  [ - ] crafting_on_a_stick:stonecutter (minecraft:stonecutter)\\n  [ - ] crafting_on_a_stick:smithing_table (minecraft:smithing)\\n  [owned] crafting_on_a_stick:anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:chipped_anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:damaged_anvil (minecraft:anvil)', 'Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [ - ] crafting_on_a_stick:loom (minecraft:loom)\\n  [ - ] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [ - ] crafting_on_a_stick:cartography_table (minecraft:cartography_table)\\n  [ - ] crafting_on_a_stick:stonecutter (minecraft:stonecutter)\\n  [ - ] crafting_on_a_stick:smithing_table (minecraft:smithing)\\n  [owned] crafting_on_a_stick:anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:chipped_anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:damaged_anvil (minecraft:anvil)', 'Gave 1 [Anvil on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+      "detail": "needle=\"Unknown station 'minecraft:furnace'.\" matched=True seen=['Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round', \"Unknown station 'minecraft:furnace'.\", \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
     },
     {
-      "step": "6:assert_message",
+      "step": "6:command",
       "ok": true,
-      "detail": "needle='[owned] crafting_on_a_stick:anvil (minecraft:anvil)' matched=True seen=['Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round', 'Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [ - ] crafting_on_a_stick:loom (minecraft:loom)\\n  [ - ] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [ - ] crafting_on_a_stick:cartography_table (minecraft:cartography_table)\\n  [ - ] crafting_on_a_stick:stonecutter (minecraft:stonecutter)\\n  [ - ] crafting_on_a_stick:smithing_table (minecraft:smithing)\\n  [owned] crafting_on_a_stick:anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:chipped_anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:damaged_anvil (minecraft:anvil)', 'Gave 1 [Anvil on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+      "detail": "{\"chat\":[\"Gave 1 [Crafting Table on a Stick] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:command",
+      "step": "7:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:crafting_table count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Loom on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:loom count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Grindstone on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:grindstone count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Cartography Table on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:cartography_table count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Stonecutter on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:stonecutter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Smithing Table on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:smithing_table count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Anvil on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:anvil count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Chipped Anvil on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:chipped_anvil count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Damaged Anvil on a Stick] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_inventory",
+      "ok": true,
+      "detail": "crafting_on_a_stick:damaged_anvil count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"crafti"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crafting On A Stick (crafting_on_a_stick): 9 items registered, 7 unique station(s) carried, store_items=true, wheel_type=round\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='7 unique station(s) carried' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [owned] crafting_on_a_stick:loom (minecraft:loom)\\n  [owned] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [owned] crafting_on_a_stick:cartography_table (minecraft:cartography_tab"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:crafting_table (minecraft:crafting)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:loom (minecraft:loom)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:grindstone (minecraft:grindstone)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:cartography_table (minecraft:cartography_table)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:stonecutter (minecraft:stonecutter)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:smithing_table (minecraft:smithing)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:anvil (minecraft:anvil)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:chipped_anvil (minecraft:anvil)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "35:assert_message",
+      "ok": true,
+      "detail": "needle='[owned] crafting_on_a_stick:damaged_anvil (minecraft:anvil)' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "36:command",
       "ok": true,
       "detail": "{\"chat\":[\"Opened Crafting Table on a Stick.\"],\"ok\":true}"
     },
     {
-      "step": "8:assert_message",
+      "step": "37:assert_message",
       "ok": true,
-      "detail": "needle='Opened Crafting Table on a Stick.' matched=True seen=['Opened Crafting Table on a Stick.', 'Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [ - ] crafting_on_a_stick:loom (minecraft:loom)\\n  [ - ] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [ - ] crafting_on_a_stick:cartography_table (minecraft:cartography_table)\\n  [ - ] crafting_on_a_stick:stonecutter (minecraft:stonecutter)\\n  [ - ] crafting_on_a_stick:smithing_table (minecraft:smithing)\\n  [owned] crafting_on_a_stick:anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:chipped_anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:damaged_anvil (minecraft:anvil)', 'Gave 1 [Anvil on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+      "detail": "needle='Opened Crafting Table on a Stick.' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
     },
     {
-      "step": "9:command",
+      "step": "38:command",
       "ok": true,
-      "detail": "{\"chat\":[\"You do not have Loom on a Stick in your inventory.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Opened Loom on a Stick.\"],\"ok\":true}"
     },
     {
-      "step": "10:assert_message",
+      "step": "39:assert_message",
       "ok": true,
-      "detail": "needle='You do not have Loom on a Stick in your inventory.' matched=True seen=['Opened Crafting Table on a Stick.', 'Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [ - ] crafting_on_a_stick:loom (minecraft:loom)\\n  [ - ] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [ - ] crafting_on_a_stick:cartography_table (minecraft:cartography_table)\\n  [ - ] crafting_on_a_stick:stonecutter (minecraft:stonecutter)\\n  [ - ] crafting_on_a_stick:smithing_table (minecraft:smithing)\\n  [owned] crafting_on_a_stick:anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:chipped_anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:damaged_anvil (minecraft:anvil)', 'Gave 1 [Anvil on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+      "detail": "needle='Opened Loom on a Stick.' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
     },
     {
-      "step": "11:command",
+      "step": "40:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Opened Grindstone on a Stick.\"],\"ok\":true}"
+    },
+    {
+      "step": "41:assert_message",
+      "ok": true,
+      "detail": "needle='Opened Grindstone on a Stick.' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Opened Cartography Table on a Stick.\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_message",
+      "ok": true,
+      "detail": "needle='Opened Cartography Table on a Stick.' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "44:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Opened Stonecutter on a Stick.\"],\"ok\":true}"
+    },
+    {
+      "step": "45:assert_message",
+      "ok": true,
+      "detail": "needle='Opened Stonecutter on a Stick.' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "46:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Opened Smithing Table on a Stick.\"],\"ok\":true}"
+    },
+    {
+      "step": "47:assert_message",
+      "ok": true,
+      "detail": "needle='Opened Smithing Table on a Stick.' matched=True seen=['Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+    },
+    {
+      "step": "48:command",
       "ok": true,
       "detail": "{\"chat\":[\"Opened Anvil on a Stick.\"],\"ok\":true}"
     },
     {
-      "step": "12:assert_message",
+      "step": "49:assert_message",
       "ok": true,
-      "detail": "needle='Opened Anvil on a Stick.' matched=True seen=['Opened Crafting Table on a Stick.', 'Crafting On A Stick stations:\\n  [owned] crafting_on_a_stick:crafting_table (minecraft:crafting)\\n  [ - ] crafting_on_a_stick:loom (minecraft:loom)\\n  [ - ] crafting_on_a_stick:grindstone (minecraft:grindstone)\\n  [ - ] crafting_on_a_stick:cartography_table (minecraft:cartography_table)\\n  [ - ] crafting_on_a_stick:stonecutter (minecraft:stonecutter)\\n  [ - ] crafting_on_a_stick:smithing_table (minecraft:smithing)\\n  [owned] crafting_on_a_stick:anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:chipped_anvil (minecraft:anvil)\\n  [ - ] crafting_on_a_stick:damaged_anvil (minecraft:anvil)', 'Gave 1 [Anvil on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', 'Crafting On A Stick (crafting_on_a_stick): 9 items registered, 0 unique station(s) carried, store_items=true, wheel_type=round']"
+      "detail": "needle='Opened Anvil on a Stick.' matched=True seen=['Gave 1 [Grindstone on a Stick] to Player93151', 'Gave 1 [Loom on a Stick] to Player93151', 'Gave 1 [Crafting Table on a Stick] to Player93151', \"Unknown station 'minecraft:furnace'.\", 'You do not have Loom on a Stick in your inventory.']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c984f1d6cf2f6643\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.25s\nload pack tables: 5.55s\nload items: 6.01s\nHorizon: resources loaded in 6.1s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-crafting_on_a_stick-935597-86774.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 316.783476ms\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=b1ae13 defaults=43da4a recipes=0ac2ae\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 435.925246ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=3ba875 defaults=df5038 recipes=7558bd\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
-  "elapsed_s": 11.09
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/4af6b9c3a637724b\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4722 images in 4531 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.53s\nload pack tables: 3.64s\nload items: 3.83s\nHorizon: resources loaded in 3.9s; 37840 block states, 1695 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-crafting_on_a_stick-242127-26427.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=a75c79 features=ad1734 packs=4185d2 resources=45bf35 defaults=7250ca recipes=83b34a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 685.243807ms\nHorizon: live features ready in 745.414579ms\nHorizon: network recipes key: mods=4f7fe1 features=1d5da3 packs=055b86 resources=254685 defaults=d4c564 recipes=3fb2c1\nHorizon: the network recipes are built (18 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 12.16
 }

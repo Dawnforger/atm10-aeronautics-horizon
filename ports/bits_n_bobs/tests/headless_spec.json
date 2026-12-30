@@ -1,12 +1,7 @@
 {
   "mod_id": "bits_n_bobs",
   "namespaces": [
-    "bits_n_bobs",
-    "create",
-    "create_connected",
-    "create_hypertube",
-    "railways",
-    "sable"
+    "bits_n_bobs"
   ],
   "steps": [
     {
@@ -16,6 +11,14 @@
     {
       "action": "assert_message",
       "contains": "148 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "bitsnbobs config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headlamp_cc_range=32"
     },
     {
       "action": "command",
@@ -35,6 +38,14 @@
     },
     {
       "action": "command",
+      "cmd": "bitsnbobs peek"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Create's kinetic network"
+    },
+    {
+      "action": "command",
       "cmd": "give @s bits_n_bobs:brass_lamp 1"
     },
     {
@@ -43,15 +54,101 @@
     },
     {
       "action": "command",
+      "cmd": "give @s bits_n_bobs:test_rope 1"
+    },
+    {
+      "action": "command",
       "cmd": "setblock 0 100 0 bits_n_bobs:brass_lamp[forced_on=true]"
     },
     {
       "action": "command",
       "cmd": "setblock 1 100 0 bits_n_bobs:andesite_tiles"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 bits_n_bobs:andesite_tile_slab[type=bottom]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 0 bits_n_bobs:andesite_tile_stairs[facing=north,half=bottom]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 bits_n_bobs:andesite_tile_wall"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 bits_n_bobs:lightbulb[cage=true,forced_on=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 bits_n_bobs:headlamp"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 bits_n_bobs:throttle_lever[face=wall,facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 bits_n_bobs:flywheel_bearing[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 bits_n_bobs:white_chair[facing=north,left_arm=true,right_arm=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 bits_n_bobs:industrial_iron_encased_cogwheel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 bits_n_bobs:weathered_metal_girder_encased_shaft"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 0 bits_n_bobs:chain_pulley_magnet"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 13 100 0 bits_n_bobs:chain_rope"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 1 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Andesite Tiles"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 9 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "White Chair"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 10 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Industrial Iron Encased Cogwheel"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s mine 11 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Weathered Metal Girder"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*bits_n_bobs",
-    "panicked at.*bits_n_bobs"
+    "panicked at.*bits_n_bobs",
+    "invalid data file data/bits_n_bobs/",
+    "Couldn't load tag c:teleporting_not_supported"
   ]
 }

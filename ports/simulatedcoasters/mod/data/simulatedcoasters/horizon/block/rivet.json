@@ -20,5 +20,8 @@
         "east"
       ]
     }
+  },
+  "default_state": {
+    "facing": "up"
   }
 }

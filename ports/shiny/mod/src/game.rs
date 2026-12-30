@@ -70,9 +70,8 @@ pub fn reply(host: &mut dyn ServerHost, source: &CommandSource, text: impl Into<
 
 /// Look up an item key by full resource id (e.g. `"shiny:shiny_axolotl_bucket"`).
 pub fn item_key(host: &dyn Host, id: &str) -> Option<ItemKey> {
-    host.item_keys()
-        .into_iter()
-        .find(|k| k.id(host) == id)
+    let ident = Identifier::parse(id).ok()?;
+    host.item_key(&ident)
 }
 
 /// Return `true` if `entity` already carries the `shiny:shiny` tag.
@@ -87,8 +86,18 @@ pub fn entity_kind_id(host: &dyn Host, entity: EntityRef) -> Option<String> {
     entity.kind(host).map(|k| k.id(host))
 }
 
-/// Mark an existing entity as shiny: adds `shiny:shiny` tag, sets display name if unnamed,
-/// enables the glowing outline, and optionally plays an amethyst chime cue.
+/// Extracts a resource identifier string from a `<kind:id>` command argument,
+/// accepting both `CommandArgumentValue::Id` and `CommandArgumentValue::String`.
+pub fn command_id_arg(value: &CommandArgumentValue) -> Option<String> {
+    match value {
+        CommandArgumentValue::Id(id) => Some(id.to_string()),
+        CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    }
+}
+
+/// Mark an existing entity as shiny: adds `shiny:shiny` tag, sets/updates display name
+/// unless a player-given custom name is present, enables glowing, and optionally chimes.
 pub fn mark_shiny(
     host: &mut dyn ServerHost,
     entity: EntityRef,
@@ -96,12 +105,12 @@ pub fn mark_shiny(
     play_chime: bool,
 ) -> bool {
     let added = entity.add_tag(host, rules::SHINY_TAG);
-    let has_custom = entity
+    let existing_name = entity
         .custom_name(host)
         .ok()
         .flatten()
-        .is_some();
-    if !has_custom {
+        .map(|t| t.plain());
+    if rules::should_update_shiny_name(existing_name.as_deref()) {
         let name = rules::display_name_for_kind(kind);
         let _ = entity.set_custom_name(host, Some(Text::literal(name)));
     }

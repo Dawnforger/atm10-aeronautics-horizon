@@ -140,6 +140,65 @@ mod tests {
     }
 
     #[test]
+    fn property_less_variants_use_property_less_templates() {
+        let forbidden = [
+            "minecraft:basalt",
+            "minecraft:deepslate",
+            "minecraft:ochre_froglight",
+            "minecraft:pearlescent_froglight",
+            "minecraft:verdant_froglight",
+            "minecraft:brown_mushroom_block",
+            "minecraft:red_mushroom_block",
+            "minecraft:mushroom_stem",
+        ];
+        for b in catalog::BLOCKS {
+            assert!(
+                !forbidden.contains(&b.template),
+                "block {} still uses property-mismatched template {}",
+                b.id,
+                b.template
+            );
+        }
+        let basalt = catalog::BLOCKS.iter().find(|b| b.id == "angry_basalt").unwrap();
+        assert_eq!(basalt.template, "minecraft:blackstone");
+        assert_eq!(basalt.sounds, "minecraft:basalt");
+        assert_eq!((basalt.hardness, basalt.resistance), (1.25, 4.2));
+
+        let deepslate = catalog::BLOCKS.iter().find(|b| b.id == "angry_deepslate").unwrap();
+        assert_eq!(deepslate.template, "minecraft:cobbled_deepslate");
+        assert_eq!(deepslate.sounds, "minecraft:deepslate");
+        assert_eq!((deepslate.hardness, deepslate.resistance), (3.0, 6.0));
+
+        let froglight = catalog::BLOCKS.iter().find(|b| b.id == "ad_astra_ochre_froglight").unwrap();
+        assert_eq!(froglight.template, "minecraft:glowstone");
+        assert_eq!(froglight.sounds, "minecraft:ochre_froglight");
+        assert_eq!(froglight.light, 15);
+        assert_eq!((froglight.hardness, froglight.resistance), (0.3, 0.3));
+
+        let mushroom = catalog::BLOCKS
+            .iter()
+            .find(|b| b.id == "dark_dusted_brown_mushroom_block")
+            .unwrap();
+        assert_eq!(mushroom.template, "minecraft:melon");
+        assert_eq!(mushroom.sounds, "minecraft:brown_mushroom_block");
+        assert_eq!((mushroom.hardness, mushroom.resistance), (0.2, 0.2));
+    }
+
+    #[test]
+    fn facing_and_workbench_counts_match_chipped_4_0_2() {
+        let workbenches = catalog::BLOCKS
+            .iter()
+            .filter(|b| b.props == catalog::PropsKind::Workbench)
+            .count();
+        let facing = catalog::BLOCKS
+            .iter()
+            .filter(|b| b.props == catalog::PropsKind::Facing)
+            .count();
+        assert_eq!(workbenches, 7);
+        assert_eq!(facing, 104);
+    }
+
+    #[test]
     fn special_lanterns_belong_to_tinkering_table() {
         let index = PaletteIndex::new();
         let tinker = rules::workbench_index("tinkering_table").unwrap();
@@ -151,6 +210,12 @@ mod tests {
         assert_eq!(block.light, 15);
         assert_eq!(block.occludes, 0);
         assert_eq!(block.sounds, "minecraft:lantern");
+        assert_eq!((block.hardness, block.resistance), (3.5, 3.5));
+        let soul = catalog::BLOCKS.iter().find(|b| b.id == "big_soul_lantern").unwrap();
+        assert_eq!(soul.light, 10);
+        assert_eq!(soul.occludes, 0);
+        assert_eq!(soul.sounds, "minecraft:soul_lantern");
+        assert_eq!((soul.hardness, soul.resistance), (3.5, 3.5));
     }
 
     #[test]

@@ -3,10 +3,9 @@
 
 Asset policy: ARR_USE_JAR
 - NEVER reads or copies upstream textures, models, sounds, or lang files into mod/assets/ or .hmod.
-- Upstream jar (`ars_technica-1.21.1-2.7.6.jar`, SHA-512 `5b2e8f46...`) is CurseForge-only and not
-  indexed on Modrinth, so an unpinned `[[jar]]` entry causes `cargo-horizon-mod check` to fail with
-  `not found by SHA-512`. Users who own the jar may optionally layer upstream assets locally via
-  `cargo-horizon-mod horizon-mod use-jar <path> --take assets/ars_technica`.
+- Upstream jar (`ars_technica-1.21.1-2.7.6.jar`, SHA-512 `5b2e8f46...`) is CurseForge-only (not on
+  Modrinth), so `[[jar]]` in `horizon-mod.toml` pins the exact CurseForge CDN URL (`files/7642/730`)
+  and SHA-512 for `ARR_USE_JAR` layering via `cargo-horizon-mod`.
 - Generates 100% clean-room procedural 16x16 PNG textures, blockstates, models, 26.4.1 item
   definitions, and clean-room en_us.json alongside verified Horizon 26.4.1 data definitions
   matching bytecode from `ars_technica-1.21.1-2.7.6.jar` (`BlockRegistry`, `ATMaterials`,
@@ -216,9 +215,11 @@ GLYPHS: list[tuple[str, str, str]] = [
 
 # Clean-room English display names (authored independently; NOT read from upstream lang).
 CLEAN_ROOM_LANG: dict[str, str] = {
+    f"itemGroup.{NS}": "Ars Technica",
     f"block.{NS}.source_motor": "Source Motor",
     f"block.{NS}.precise_relay": "Precise Relay",
     f"block.{NS}.transmutation_turret": "Transmutation Turret",
+    f"item.{NS}.transmutation_turret": "Transmutation Turret",
     f"item.{NS}.technomancer_helmet": "Technomancer Helmet",
     f"item.{NS}.technomancer_chestplate": "Technomancer Chestplate",
     f"item.{NS}.technomancer_leggings": "Technomancer Leggings",
@@ -233,6 +234,7 @@ CLEAN_ROOM_LANG: dict[str, str] = {
     f"item.{NS}.machinaguard_boots": "Machinaguard Boots",
     f"item.{NS}.runic_spanner": "Arcane Wrench",
     f"item.{NS}.spy_monocle": "Spy Monocle",
+    f"item.{NS}.spy_monocle.tooltip": "Use %s to magnify view",
     f"item.{NS}.transmutation_focus": "Focus of Transmutation",
     f"item.{NS}.thread_pressure": "Thread of Pressure",
     f"item.{NS}.mark_of_technomancy": "Mark of Technomancy",
@@ -470,6 +472,7 @@ def clean_generated() -> None:
         MOD_DIR / "data" / "minecraft",
         MOD_DIR / "data" / "c",
         MOD_DIR / "assets" / NS,
+        MOD_DIR / "assets" / "minecraft",
     ]:
         if rel.exists():
             shutil.rmtree(rel)
@@ -478,16 +481,16 @@ def clean_generated() -> None:
 def write_blocks() -> None:
     for block_id, spec in BLOCKS.items():
         cc.write_json(MOD_DIR / "data" / NS / "horizon" / "block" / f"{block_id}.json", spec)
+        # Horizon / MC 26.4.1 loot_table schema: int rolls, no bonus_rolls, singular condition:{type}.
         cc.write_json(
             MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{block_id}.json",
             {
                 "type": "minecraft:block",
                 "pools": [
                     {
-                        "rolls": 1.0,
-                        "bonus_rolls": 0.0,
+                        "rolls": 1,
+                        "condition": {"type": "minecraft:survives_explosion"},
                         "entries": [{"type": "minecraft:item", "name": f"{NS}:{block_id}"}],
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
                     }
                 ],
                 "random_sequence": f"{NS}:blocks/{block_id}",
@@ -580,6 +583,44 @@ def write_recipes() -> None:
     )
 
 
+def write_advancements() -> int:
+    """Emit MC 26.4.1 recipe-unlock advancements for active vanilla-craftable recipes."""
+    advs = [
+        (
+            "gargantuan_experience_gem",
+            "has_giant_experience_gem",
+            f"{NS}:giant_experience_gem",
+            f"{NS}:gargantuan_experience_gem",
+        ),
+        (
+            "giant_from_gargantuan_experience_gem",
+            "has_gargantuan_experience_gem",
+            f"{NS}:gargantuan_experience_gem",
+            f"{NS}:giant_from_gargantuan_experience_gem",
+        ),
+    ]
+    for name, criterion, item_id, recipe_id in advs:
+        cc.write_json(
+            MOD_DIR / "data" / NS / "advancement" / "recipes" / "misc" / f"{name}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": {
+                    criterion: {
+                        "conditions": {"items": [{"items": item_id}]},
+                        "trigger": "minecraft:inventory_changed",
+                    },
+                    "has_the_recipe": {
+                        "conditions": {"recipes": [recipe_id]},
+                        "trigger": "minecraft:recipe_unlocked",
+                    },
+                },
+                "requirements": [["has_the_recipe", criterion]],
+                "rewards": {"recipes": [recipe_id]},
+            },
+        )
+    return len(advs)
+
+
 def write_tags() -> int:
     head = [f"{NS}:technomancer_helmet", f"{NS}:artificer_cap", f"{NS}:machinaguard_helmet"]
     chest = [f"{NS}:technomancer_chestplate", f"{NS}:artificer_tunic", f"{NS}:machinaguard_chestplate"]
@@ -631,7 +672,10 @@ def write_tags() -> int:
         count += 1
 
     for name, values in {
-        "blank_music_disc": [f"{NS}:blank_disc"],
+        "blank_music_disc": [
+            f"{NS}:blank_disc",
+            {"id": "etched:blank_music_disc", "required": False},
+        ],
         "music_discs": [f"{NS}:pocket_factory"],
         "consumables/experience_48": [f"{NS}:giant_experience_gem"],
         "consumables/experience_192": [f"{NS}:gargantuan_experience_gem"],
@@ -724,6 +768,22 @@ def write_clean_room_assets() -> tuple[int, int]:
         model_count += 1
 
     cc.write_json(assets / "lang" / "en_us.json", CLEAN_ROOM_LANG)
+
+    # Horizon 0342a42 requires assets/minecraft/atlases/blocks.json to list referenced textures.
+    atlas_sources = [
+        {"type": "minecraft:single", "resource": f"{NS}:block/{block_id}"}
+        for block_id in BLOCKS
+    ] + [
+        {"type": "minecraft:single", "resource": f"{NS}:item/{item_id}"}
+        for item_id in ITEMS
+    ] + [
+        {"type": "minecraft:single", "resource": f"{NS}:item/{glyph_id}"}
+        for glyph_id, _, _ in GLYPHS
+    ]
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": atlas_sources},
+    )
     return tex_count, model_count
 
 
@@ -734,13 +794,15 @@ def main() -> None:
     write_jukebox_song()
     write_creative_tab()
     write_recipes()
+    adv_count = write_advancements()
     tag_count = write_tags()
     tex_count, model_count = write_clean_room_assets()
     print(
         f"[ARR_USE_JAR clean-room] Generated {NS}: "
         f"blocks={len(BLOCKS)}, items={len(ITEMS)}, glyphs={len(GLYPHS)}, "
-        f"jukebox_songs=1, recipes=3, tags={tag_count}, "
+        f"jukebox_songs=1, recipes=3, advancements={adv_count}, tags={tag_count}, "
         f"procedural_textures={tex_count}, models_and_defs={model_count}, "
+        f"atlas_sources={len(BLOCKS) + len(ITEMS) + len(GLYPHS)}, "
         f"lang_keys={len(CLEAN_ROOM_LANG)} (zero upstream assets copied)"
     )
 

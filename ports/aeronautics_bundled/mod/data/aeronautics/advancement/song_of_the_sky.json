@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:music_disc_cloud_skipper"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.song_of_the_sky"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.song_of_the_sky.desc"
+    }
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "aeronautics:music_disc_cloud_skipper"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "aeronautics:head_in_the_clouds",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

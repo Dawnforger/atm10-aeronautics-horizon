@@ -10,7 +10,58 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 64 0 oritechthings:accelerator_magnetic_field"
+      "cmd": "give @p oritechthings:advanced_target_designator"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p oritechthings:frame_placer"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p oritechthings:amethyst_fish_spawn_egg"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -1 99 -1 6 104 2 minecraft:air"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 oritechthings:accelerator_magnetic_field"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "oritechthings:accelerator_magnetic_field",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 oritechthings:infested_amethyst_block"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "minecraft:amethyst_block",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 oritechthings:particle_accelerator_speed_sensor"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "oritechthings:particle_accelerator_speed_sensor",
+      "min": 1
     },
     {
       "action": "command",
@@ -38,17 +89,59 @@
     },
     {
       "action": "command",
+      "cmd": "oritechthings magcharge 0 100 0 20000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "comparator=1"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings sensor 4 100 0 1500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "limit set to 1500"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings sensor_mode 4 100 0 less"
+    },
+    {
+      "action": "assert_message",
+      "contains": "less"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings sensor_speed 4 100 0 1200"
+    },
+    {
+      "action": "assert_message",
+      "contains": "speed=1200"
+    },
+    {
+      "action": "command",
       "cmd": "oritechthings frame 5 4"
     },
     {
       "action": "assert_message",
       "contains": "14 frame blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings designator_clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*oritechthings",
     "panicked at.*oritechthings",
     "unknown block.*oritechthings",
-    "unknown item.*oritechthings"
+    "unknown item.*oritechthings",
+    "invalid data file.*oritechthings",
+    "oritechthings:.*invalid data file"
   ]
 }

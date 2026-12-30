@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "alltheores:ore_hammers"
-    },
-    {
-      "tag": "c:ingots/bronze"
-    }
+    "#alltheores:ore_hammers",
+    "#c:ingots/bronze"
   ],
   "result": {
     "id": "alltheores:bronze_dust",

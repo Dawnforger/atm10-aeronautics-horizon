@@ -1,0 +1,17 @@
+{
+  "port_id": "ae2netanalyser",
+  "verdict": "APPROVED",
+  "parity_pct": 78,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "AE2 runtime grid API (IGrid, IGridNode, IGridConnection, TickManagerService) is not yet ported in Horizon 0342a42; network scanning uses a deterministic adjacent ae2:* block BFS fallback and MixinTickManagerService bytecode injection is unavailable (RequestBox::accept_tick is ready for AE2 integration).",
+    "AE2 MenuOpener/JSON screen framework (ContainerAnalyser, ContainerProfiler, assets/ae2/screens/*.json) is unavailable in Horizon 0342a42; config uses right-click mode cycling and /ae2net commands (mode, size, channel, color [rrggbb|aarrggbb], reset, profile start/cancel/filter, scan, clear, status).",
+    "Crafting recipe data/ae2netanalyser/recipe/analyser.json (and advancement recipes/misc/analyser.json) references ae2:logic_processor and ae2:sky_dust; both are gated via Hooks::data_pack_files (src/optional_data.rs) on ctx.mods().get(\"ae2\").is_some() so standalone Horizon loads 0 invalid data errors while AE2-loaded worlds get authentic crafting.",
+    "Multiplayer custom-payload sync packets (SNetworkDataUpdate, SProfileDataUpdate, CAnalyserConfigSave, CTickConfigSave, etc.) are deferred; overlays render locally via render_level_stage(AfterLevel) + WorldDrawContext when holding the corresponding analyser item in main hand.",
+    "ae2guide documentation pages and PNGs are extracted verbatim under assets/ae2netanalyser/ae2guide/ awaiting GuideME support."
+  ],
+  "notes": "PERMISSIVE_EXTRACT (LGPL-3.0, NOTICE bundled). Verified dist/ae2netanalyser.hmod (1,608,763 B, 0 declared blocks, 2 items, texture_audit 100% ok=True arr=0, STATIC_OK #187). Live wave_verify.py passed 25/25 steps in 5.69s with 0 log errors: status, mode p2p, size 0.90, channel x2, color node normal 8000ff88 (#00ff88 alpha=0.50), reset, profile filter 1 false, profile start 10, profile cancel, scan, clear, and give of both analyser/profiler items. Visual check n/a (0 declared blocks)."
+}

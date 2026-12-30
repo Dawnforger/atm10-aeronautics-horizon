@@ -1,0 +1,19 @@
+{
+  "port_id": "starbunclemania",
+  "verdict": "APPROVED",
+  "parity_pct": 58,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "check.sh step 4b horizon-mod check <hmod> returns not found by SHA-512 because the unpinned [[jar]] entry is CurseForge-only and not indexed on Modrinth (jar is staged locally in ~/.local/share/horizon/jars/)",
+    "Parent mod ars_nouveau (and sauce) not ported to Horizon 0342a42: Dominion Wand linking, live Starbuncle/Wixie/Drygmy/Bookwyrm entity AI goals, spellbook glyph execution (glyph_pickup_fluid/glyph_place_fluid), enchanting apparatus & dye recipes require parent-mod runtime",
+    "Curios head slot API absent in Horizon 0342a42 for cosmetic accessories (sea_bunny, starby_ears, alak_hat, chef_hat, drygmy_horns, whirli_prop)",
+    "Optional compat mods absent in standalone Horizon: mekanism (source_gas/rotary), farmersdelight (cooking pot/cutting board recipes), eidolon_repraised (crucible recipes), create/pneumaticcraft fluids (default ratios kept in pure Rust rules)",
+    "Custom GeckoLib animated renderers and NeoForge Mixin bytecode (MobJarCapability, StarbyBrainFix, WixieCharmMixin) have no direct Horizon 0342a42 equivalent",
+    "Clean-room replacement models are used for fluid_jar, fluid_sourcelink, source_condenser, crucible_wixie_cauldron, wixie_cutting_board, wyrm_degree, alak_hat, glyph_pickup_fluid, glyph_place_fluid, star_wand, star_sword, and star_balloon to avoid foreign refs, neoforge:separate_transforms, and builtin/entity",
+    "Un-overridden jar fallback refs to eidolon_repraised:item/crucible and ars_nouveau:block/empty emit non-blocking warnings during model scan (all 9 placed blocks render cleanly with zero checkerboards)."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, NOTICE bundled, 9 declared blocks, 23 standalone items / 32 item defs). Verified dist/starbunclemania.hmod (64,514 B, 133 entries, SHA-256 9fb42af4..., texture_audit 100% ok=True, STATIC_OK #466). Live wave_verify.py passed 45/45 steps in 6.92s with 0 log_errors. Visual check PASS 9/9 (every declared block) in starbunclemania_v2.png, 0 checkerboards."
+}

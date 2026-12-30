@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:diamond",
+    "minecraft:diamond_block",
     "mahoutsukai:hammer"
   ],
   "result": {

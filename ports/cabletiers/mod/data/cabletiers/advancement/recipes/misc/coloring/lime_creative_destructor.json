@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cabletiers:coloring/lime_creative_destructor"
+        "recipes": "cabletiers:coloring/lime_creative_destructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

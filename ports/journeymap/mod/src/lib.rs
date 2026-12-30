@@ -12,7 +12,8 @@ use std::sync::{Mutex, MutexGuard};
 use mod_api::*;
 
 use crate::rules::{
-    GLOBAL_OWNER, MinimapConfig, TeleportDecision, WaypointConfig, WaypointGroup, WaypointStore,
+    GLOBAL_OWNER, MinimapConfig, ServerPermissions, TeleportDecision, WaypointConfig,
+    WaypointGroup, WaypointStore,
 };
 
 /// Shared runtime state across server and client hooks.
@@ -20,6 +21,8 @@ use crate::rules::{
 struct RuntimeState {
     store: WaypointStore,
     store_loaded: bool,
+    perms: ServerPermissions,
+    perms_loaded: bool,
     persist_enabled: bool,
     tick_counter: u64,
     active_player_uuid: Option<u128>,
@@ -32,6 +35,8 @@ impl Default for RuntimeState {
         Self {
             store: WaypointStore::new(),
             store_loaded: false,
+            perms: ServerPermissions::default(),
+            perms_loaded: false,
             persist_enabled: true,
             tick_counter: 0,
             active_player_uuid: None,
@@ -53,22 +58,33 @@ impl Journeymap {
     }
 
     fn ensure_loaded(&self, host: &dyn ServerHost) {
-        let already = self.lock_state().store_loaded;
-        if already {
-            return;
+        let (store_ready, perms_ready) = {
+            let st = self.lock_state();
+            (st.store_loaded, st.perms_loaded)
+        };
+        if !store_ready {
+            match game::load_store(host) {
+                Ok(Some(loaded)) => {
+                    let mut st = self.lock_state();
+                    st.store = loaded;
+                    st.store_loaded = true;
+                }
+                Ok(None) | Err(_) => {
+                    // Keep in-memory store active (e.g. FakeHost without writable fs or fresh world)
+                    self.lock_state().store_loaded = true;
+                }
+            }
         }
-        match game::load_store(host) {
-            Ok(Some(loaded)) => {
-                let mut st = self.lock_state();
-                st.store = loaded;
-                st.store_loaded = true;
-            }
-            Ok(None) => {
-                self.lock_state().store_loaded = true;
-            }
-            Err(_) => {
-                // Keep in-memory store active (e.g. FakeHost without writable fs or fresh world)
-                self.lock_state().store_loaded = true;
+        if !perms_ready {
+            match game::load_permissions(host) {
+                Ok(Some(loaded)) => {
+                    let mut st = self.lock_state();
+                    st.perms = loaded;
+                    st.perms_loaded = true;
+                }
+                Ok(None) | Err(_) => {
+                    self.lock_state().perms_loaded = true;
+                }
             }
         }
     }
@@ -79,6 +95,107 @@ impl Journeymap {
             return Ok(());
         }
         game::save_store(host, &mut st.store)
+    }
+
+    fn persist_permissions(&self, host: &dyn ServerHost) -> Result<(), ConfigFileError> {
+        let st = self.lock_state();
+        if !st.persist_enabled {
+            return Ok(());
+        }
+        game::save_permissions(host, &st.perms)
+    }
+
+    fn can_create_personal_wp(&self, host: &mut dyn ServerHost, op_level: u8) -> bool {
+        let perms = self.lock_state().perms.clone();
+        if !perms.allow_waypoints.allows(op_level) {
+            game::fail(host, "Waypoints are disabled by server admin settings.");
+            return false;
+        }
+        if perms.global_waypoints_only && op_level < 2 {
+            game::fail(
+                host,
+                "Only global waypoints are allowed by server admin settings.",
+            );
+            return false;
+        }
+        true
+    }
+
+    fn handle_jm_command_with_op(
+        &self,
+        host: &mut dyn ServerHost,
+        cmd: &CommandInvocation,
+        op_level: u8,
+    ) -> bool {
+        let lits: Vec<&str> = cmd.literals.iter().map(String::as_str).collect();
+        if !matches!(lits.first().copied(), Some("jm" | "journeymap")) {
+            return false;
+        }
+
+        self.ensure_loaded(host);
+
+        let sub = lits.get(1).copied().unwrap_or("help");
+        match sub {
+            "help" => {
+                let owner = cmd.player().map(|p| p.uuid()).unwrap_or(GLOBAL_OWNER);
+                let count = self.lock_state().store.list_visible(owner, None).len();
+                game::reply(
+                    host,
+                    format!(
+                        "JourneyMap (Horizon clean-room port) — {count} visible waypoint(s).\n\
+                         /jm pos [share] | /jm wp here <name> [color] | /jm wp add <name> <x> <y> <z> [color]\n\
+                         /jm wp create <name> <dim> <x y z> <color> | /jm wp temp here|add ... | /jm wp list [dim]\n\
+                         /jm wp group <group> [dim] | /jm wp edit rename|color|move|group ... | /jm wp info <name>\n\
+                         /jm wp delete <name> | /jm wp toggle <name> | /jm wp tp <name> | /jm wp share <name>\n\
+                         /jm wp export [dim] | /jm wp clear deaths|temp | /jm wp convert <x> <z> <dim>\n\
+                         /jm wp save | /jm wp reload | /jm wp global list|add|delete | /jm admin show|set|reset (op 2)"
+                    ),
+                );
+                true
+            }
+            "pos" => {
+                let hide_coords = self.lock_state().perms.hide_coordinates;
+                if hide_coords && op_level < 2 {
+                    game::fail(host, "Coordinate display is hidden by server admin settings.");
+                    return true;
+                }
+                let dim = game::dimension_string(host, cmd.dimension);
+                let x = cmd.position[0].floor() as i32;
+                let y = cmd.position[1].floor() as i32;
+                let z = cmd.position[2].floor() as i32;
+                if lits.get(2).copied() == Some("share") {
+                    let sender = cmd
+                        .player()
+                        .and_then(|p| p.name(host))
+                        .unwrap_or_else(|| "Server".to_owned());
+                    let line = format!(
+                        "[JourneyMap] {sender} is at [name:\"{sender}\", x:{x}, y:{y}, z:{z}, dim:{dim}]"
+                    );
+                    let _ = host.messages().broadcast(Text::literal(line.clone()));
+                    game::reply(host, line);
+                    return true;
+                }
+                let extra = rules::convert_nether_overworld(x, z, &dim)
+                    .map(|(other, ox, oz)| {
+                        format!(
+                            " ({}: {ox}, {oz})",
+                            rules::short_dimension_name(&other)
+                        )
+                    })
+                    .unwrap_or_default();
+                game::reply(host, format!("Position: {x}, {y}, {z} in {dim}{extra}"));
+                true
+            }
+            "admin" => self.handle_admin_subcommand(host, cmd, &lits, op_level),
+            "waypoint" | "wp" => {
+                let action = lits.get(2).copied().unwrap_or("list");
+                self.handle_waypoint_subcommand(host, cmd, action, &lits, op_level)
+            }
+            _ => {
+                game::fail(host, format!("Unknown JourneyMap subcommand: {sub}. Try /jm help."));
+                true
+            }
+        }
     }
 
     fn get_client_minimap(&self, host: &dyn ClientHost) -> MinimapConfig {
@@ -103,22 +220,10 @@ impl Journeymap {
 
     fn handle_chat_waypoint(&self, raw_text: &str) -> Option<Text> {
         let parsed = rules::parse_waypoint_string(raw_text)?;
+        let cmd = rules::suggest_create_command(&parsed);
         let msg = format!(
-            "[JourneyMap] Detected shared waypoint '{}' at {}, {}, {} in {} — save with: /jm wp create {} {} {} {} {} {}",
-            parsed.name,
-            parsed.x,
-            parsed.y,
-            parsed.z,
-            parsed.dimension,
-            parsed.name.replace(' ', "_"),
-            parsed.dimension,
-            parsed.x,
-            parsed.y,
-            parsed.z,
-            parsed
-                .color
-                .map(rules::format_hex_color)
-                .unwrap_or_else(|| "aqua".to_owned())
+            "[JourneyMap] Detected shared waypoint '{}' at {}, {}, {} in {} — save with: {cmd}",
+            parsed.name, parsed.x, parsed.y, parsed.z, parsed.dimension
         );
         Some(Text::literal(msg))
     }
@@ -172,53 +277,71 @@ impl Journeymap {
         host: &mut dyn ServerHost,
         cmd: &CommandInvocation,
     ) -> bool {
-        let lits: Vec<&str> = cmd.literals.iter().map(String::as_str).collect();
-        if !matches!(lits.first().copied(), Some("jm" | "journeymap")) {
-            return false;
+        let op_level = game::command_op_level(host, cmd);
+        self.handle_jm_command_with_op(host, cmd, op_level)
+    }
+
+    fn handle_admin_subcommand(
+        &self,
+        host: &mut dyn ServerHost,
+        cmd: &CommandInvocation,
+        lits: &[&str],
+        op_level: u8,
+    ) -> bool {
+        if op_level < 2 {
+            game::fail(host, "JourneyMap admin commands require operator level 2.");
+            return true;
         }
-
-        self.ensure_loaded(host);
-
-        let sub = lits.get(1).copied().unwrap_or("help");
-        match sub {
-            "help" => {
-                let owner = cmd.player().map(|p| p.uuid()).unwrap_or(GLOBAL_OWNER);
-                let count = self.lock_state().store.list_visible(owner, None).len();
+        let action = lits.get(2).copied().unwrap_or("show");
+        match action {
+            "show" => {
+                let lines = self.lock_state().perms.summary_lines();
                 game::reply(
                     host,
-                    format!(
-                        "JourneyMap (Horizon clean-room port) — {count} visible waypoint(s).\n\
-                         /jm pos | /jm wp here <name> [color] | /jm wp add <name> <x> <y> <z> [color]\n\
-                         /jm wp create <name> <dim> <x y z> <color> | /jm wp list [dim] | /jm wp info <name>\n\
-                         /jm wp delete <name> | /jm wp toggle <name> | /jm wp tp <name> | /jm wp share <name>\n\
-                         /jm wp clear deaths|temp | /jm wp convert <x> <z> <dim> | /jm wp save | /jm wp reload\n\
-                         /jm wp global list|add|delete (op 2)"
-                    ),
+                    format!("JourneyMap server permissions:\n{}", lines.join("\n")),
                 );
                 true
             }
-            "pos" => {
-                let dim = game::dimension_string(host, cmd.dimension);
-                let x = cmd.position[0].floor() as i32;
-                let y = cmd.position[1].floor() as i32;
-                let z = cmd.position[2].floor() as i32;
-                let extra = rules::convert_nether_overworld(x, z, &dim)
-                    .map(|(other, ox, oz)| {
+            "set" => {
+                let (Some(option), Some(value)) = (
+                    game::arg_string(cmd, "option"),
+                    game::arg_string(cmd, "value"),
+                ) else {
+                    game::fail(
+                        host,
                         format!(
-                            " ({}: {ox}, {oz})",
-                            rules::short_dimension_name(&other)
-                        )
-                    })
-                    .unwrap_or_default();
-                game::reply(host, format!("Position: {x}, {y}, {z} in {dim}{extra}"));
+                            "Usage: /jm admin set <option> <value>. Options: {}",
+                            rules::ServerPermissions::OPTION_KEYS.join(", ")
+                        ),
+                    );
+                    return true;
+                };
+                let result = self.lock_state().perms.set_field(&option, &value);
+                match result {
+                    Ok(norm_val) => {
+                        let _ = self.persist_permissions(host);
+                        game::reply(host, format!("Set {option} = {norm_val}."));
+                    }
+                    Err(msg) => {
+                        game::fail(
+                            host,
+                            format!(
+                                "{msg} Valid options: {}",
+                                rules::ServerPermissions::OPTION_KEYS.join(", ")
+                            ),
+                        );
+                    }
+                }
                 true
             }
-            "waypoint" | "wp" => {
-                let action = lits.get(2).copied().unwrap_or("list");
-                self.handle_waypoint_subcommand(host, cmd, action, &lits)
+            "reset" => {
+                self.lock_state().perms = ServerPermissions::default();
+                let _ = self.persist_permissions(host);
+                game::reply(host, "JourneyMap server permissions reset to defaults.");
+                true
             }
             _ => {
-                game::fail(host, format!("Unknown JourneyMap subcommand: {sub}. Try /jm help."));
+                game::fail(host, "Usage: /jm admin show|set|reset");
                 true
             }
         }
@@ -230,6 +353,7 @@ impl Journeymap {
         cmd: &CommandInvocation,
         action: &str,
         lits: &[&str],
+        op_level: u8,
     ) -> bool {
         let player_ref = cmd.player();
         let owner = player_ref.map(|p| p.uuid()).unwrap_or(GLOBAL_OWNER);
@@ -278,7 +402,71 @@ impl Journeymap {
                 }
                 true
             }
+            "group" => {
+                let Some(group_raw) = game::arg_string(cmd, "group") else {
+                    game::fail(host, "Usage: /jm wp group <group> [dimension]");
+                    return true;
+                };
+                let group = WaypointGroup::parse(&group_raw);
+                let dim_filter = game::arg_string(cmd, "dimension");
+                let lines: Vec<String> = {
+                    let st = self.lock_state();
+                    st.store
+                        .list_by_group(owner, &group, dim_filter.as_deref())
+                        .into_iter()
+                        .map(|wp| {
+                            let flag = if wp.enabled { "" } else { " [off]" };
+                            format!(
+                                "- {} [{}, {}, {}] {} {}{}",
+                                wp.name,
+                                wp.x,
+                                wp.y,
+                                wp.z,
+                                rules::short_dimension_name(&wp.dimension),
+                                rules::format_hex_color(wp.color),
+                                flag
+                            )
+                        })
+                        .collect()
+                };
+                if lines.is_empty() {
+                    game::reply(
+                        host,
+                        format!("No waypoints in group '{}'.", group.display_name()),
+                    );
+                } else {
+                    game::reply(
+                        host,
+                        format!(
+                            "Group '{}' ({}):\n{}",
+                            group.display_name(),
+                            lines.len(),
+                            lines.join("\n")
+                        ),
+                    );
+                }
+                true
+            }
+            "export" => {
+                let dim_filter = game::arg_string(cmd, "dimension");
+                let lines = self
+                    .lock_state()
+                    .store
+                    .export_share_lines(owner, dim_filter.as_deref());
+                if lines.is_empty() {
+                    game::reply(host, "No waypoints to export.");
+                } else {
+                    game::reply(
+                        host,
+                        format!("Exported {} waypoint(s):\n{}", lines.len(), lines.join("\n")),
+                    );
+                }
+                true
+            }
             "here" => {
+                if !self.can_create_personal_wp(host, op_level) {
+                    return true;
+                }
                 let Some(name) = game::arg_string(cmd, "name") else {
                     game::fail(host, "Missing waypoint name.");
                     return true;
@@ -324,6 +512,9 @@ impl Journeymap {
                 true
             }
             "add" => {
+                if !self.can_create_personal_wp(host, op_level) {
+                    return true;
+                }
                 let Some(name) = game::arg_string(cmd, "name") else {
                     game::fail(host, "Missing waypoint name.");
                     return true;
@@ -341,7 +532,7 @@ impl Journeymap {
                     Some(raw) => match rules::parse_color(raw) {
                         Some(c) => Some(c),
                         None => {
-                            game::fail(host, format!("Invalid color: {raw}."));
+                            game::fail(host, format!("Invalid color: {raw}. Use a color name or RRGGBB hex."));
                             return true;
                         }
                     },
@@ -376,7 +567,76 @@ impl Journeymap {
                 );
                 true
             }
+            "temp" => {
+                if !self.can_create_personal_wp(host, op_level) {
+                    return true;
+                }
+                let taction = lits.get(3).copied().unwrap_or("here");
+                let pos = match taction {
+                    "here" => block_pos,
+                    "add" => {
+                        let (Some(x), Some(y), Some(z)) = (
+                            game::arg_int(cmd, "x"),
+                            game::arg_int(cmd, "y"),
+                            game::arg_int(cmd, "z"),
+                        ) else {
+                            game::fail(host, "Usage: /jm wp temp add <name> <x> <y> <z> [color]");
+                            return true;
+                        };
+                        [x, y, z]
+                    }
+                    _ => {
+                        game::fail(host, "Usage: /jm wp temp here|add ...");
+                        return true;
+                    }
+                };
+                let Some(name) = game::arg_string(cmd, "name") else {
+                    game::fail(host, "Missing waypoint name.");
+                    return true;
+                };
+                let color_arg = game::arg_string(cmd, "color");
+                let color = match color_arg.as_deref() {
+                    Some(raw) => match rules::parse_color(raw) {
+                        Some(c) => Some(c),
+                        None => {
+                            game::fail(host, format!("Invalid color: {raw}. Use a color name or RRGGBB hex."));
+                            return true;
+                        }
+                    },
+                    None => None,
+                };
+                let wp = {
+                    let mut st = self.lock_state();
+                    let tick = st.tick_counter;
+                    st.store.add(
+                        owner,
+                        name,
+                        pos,
+                        &current_dim,
+                        color,
+                        WaypointGroup::Temp,
+                        "temp",
+                        tick,
+                    )
+                };
+                game::reply(
+                    host,
+                    format!(
+                        "Created temp waypoint '{}' at {}, {}, {} in {} ({})",
+                        wp.name,
+                        wp.x,
+                        wp.y,
+                        wp.z,
+                        wp.dimension,
+                        rules::format_hex_color(wp.color)
+                    ),
+                );
+                true
+            }
             "create" => {
+                if !self.can_create_personal_wp(host, op_level) {
+                    return true;
+                }
                 let Some(name) = game::arg_string(cmd, "name") else {
                     game::fail(host, "Missing waypoint name.");
                     return true;
@@ -386,8 +646,17 @@ impl Journeymap {
                     game::fail(host, "Missing block position.");
                     return true;
                 };
-                let color = game::arg_string(cmd, "color")
-                    .and_then(|c| rules::parse_color(&c));
+                let color_arg = game::arg_string(cmd, "color");
+                let color = match color_arg.as_deref() {
+                    Some(raw) => match rules::parse_color(raw) {
+                        Some(c) => Some(c),
+                        None => {
+                            game::fail(host, format!("Invalid color: {raw}. Use a color name or RRGGBB hex."));
+                            return true;
+                        }
+                    },
+                    None => None,
+                };
                 let wp = {
                     let mut st = self.lock_state();
                     let tick = st.tick_counter;
@@ -417,6 +686,130 @@ impl Journeymap {
                 );
                 true
             }
+            "edit" => {
+                let eaction = lits.get(3).copied().unwrap_or("");
+                let Some(name) = game::arg_string(cmd, "name") else {
+                    game::fail(host, "Usage: /jm wp edit rename|color|move|group <name> ...");
+                    return true;
+                };
+                match eaction {
+                    "rename" => {
+                        let Some(new_name) = game::arg_string(cmd, "new_name") else {
+                            game::fail(host, "Missing new waypoint name.");
+                            return true;
+                        };
+                        let res = self
+                            .lock_state()
+                            .store
+                            .rename(owner, &name, &new_name, Some(&current_dim));
+                        match res {
+                            Some(wp) => {
+                                let _ = self.persist_if_dirty(host, false);
+                                game::reply(
+                                    host,
+                                    format!("Renamed waypoint '{name}' to '{}'.", wp.name),
+                                );
+                            }
+                            None => game::fail(host, format!("Waypoint '{name}' not found.")),
+                        }
+                        true
+                    }
+                    "color" => {
+                        let Some(raw_color) = game::arg_string(cmd, "color") else {
+                            game::fail(host, "Missing color.");
+                            return true;
+                        };
+                        let Some(rgb) = rules::parse_color(&raw_color) else {
+                            game::fail(
+                                host,
+                                format!("Invalid color: {raw_color}. Use a color name or RRGGBB hex."),
+                            );
+                            return true;
+                        };
+                        let res = self
+                            .lock_state()
+                            .store
+                            .set_color(owner, &name, rgb, Some(&current_dim));
+                        match res {
+                            Some(wp) => {
+                                let _ = self.persist_if_dirty(host, false);
+                                game::reply(
+                                    host,
+                                    format!(
+                                        "Updated color of '{}' to {}.",
+                                        wp.name,
+                                        rules::format_hex_color(wp.color)
+                                    ),
+                                );
+                            }
+                            None => game::fail(host, format!("Waypoint '{name}' not found.")),
+                        }
+                        true
+                    }
+                    "move" => {
+                        let (Some(x), Some(y), Some(z)) = (
+                            game::arg_int(cmd, "x"),
+                            game::arg_int(cmd, "y"),
+                            game::arg_int(cmd, "z"),
+                        ) else {
+                            game::fail(host, "Missing x y z coordinates.");
+                            return true;
+                        };
+                        let res = self
+                            .lock_state()
+                            .store
+                            .set_pos(owner, &name, [x, y, z], Some(&current_dim));
+                        match res {
+                            Some(wp) => {
+                                let _ = self.persist_if_dirty(host, false);
+                                game::reply(
+                                    host,
+                                    format!("Moved '{}' to {}, {}, {}.", wp.name, wp.x, wp.y, wp.z),
+                                );
+                            }
+                            None => game::fail(host, format!("Waypoint '{name}' not found.")),
+                        }
+                        true
+                    }
+                    "group" => {
+                        let Some(raw_group) = game::arg_string(cmd, "group") else {
+                            game::fail(host, "Missing group name.");
+                            return true;
+                        };
+                        let group = WaypointGroup::parse(&raw_group);
+                        if matches!(group, WaypointGroup::Global) && op_level < 2 {
+                            game::fail(
+                                host,
+                                "Assigning waypoints to the Global group requires operator level 2.",
+                            );
+                            return true;
+                        }
+                        let res = self
+                            .lock_state()
+                            .store
+                            .set_group(owner, &name, group, Some(&current_dim));
+                        match res {
+                            Some(wp) => {
+                                let _ = self.persist_if_dirty(host, false);
+                                game::reply(
+                                    host,
+                                    format!(
+                                        "Moved '{}' to group '{}'.",
+                                        wp.name,
+                                        wp.group.display_name()
+                                    ),
+                                );
+                            }
+                            None => game::fail(host, format!("Waypoint '{name}' not found.")),
+                        }
+                        true
+                    }
+                    _ => {
+                        game::fail(host, "Usage: /jm wp edit rename|color|move|group <name> ...");
+                        true
+                    }
+                }
+            }
             "delete" | "remove" => {
                 let Some(name) = game::arg_string(cmd, "name") else {
                     game::fail(host, "Missing waypoint name.");
@@ -442,7 +835,10 @@ impl Journeymap {
                     game::fail(host, "Missing waypoint name.");
                     return true;
                 };
-                let res = self.lock_state().store.toggle_enabled(owner, &name);
+                let res = self
+                    .lock_state()
+                    .store
+                    .toggle_enabled(owner, &name, Some(&current_dim));
                 match res {
                     Some((wp, enabled)) => {
                         let _ = self.persist_if_dirty(host, false);
@@ -467,7 +863,19 @@ impl Journeymap {
                     .cloned();
                 match wp {
                     Some(wp) => {
-                        let dist = rules::distance_3d(cmd.position, wp.center_pos(false));
+                        let dist_label = if wp.dimension == current_dim {
+                            format!(
+                                "{:.1}m",
+                                rules::distance_3d(cmd.position, wp.center_pos(false))
+                            )
+                        } else {
+                            "other dimension".to_owned()
+                        };
+                        let origin_note = if wp.origin.is_empty() || wp.origin == "command" {
+                            String::new()
+                        } else {
+                            format!(" | origin {}", wp.origin)
+                        };
                         let conv = wp
                             .converted_coords()
                             .map(|(other, ox, oz)| {
@@ -480,7 +888,7 @@ impl Journeymap {
                         game::reply(
                             host,
                             format!(
-                                "{} ({}): {}, {}, {} in {} | color {} | dist {:.1}m | {}{}",
+                                "{} ({}): {}, {}, {} in {} | color {} | dist {dist_label} | {}{origin_note}{conv}",
                                 wp.name,
                                 wp.group.display_name(),
                                 wp.x,
@@ -488,9 +896,7 @@ impl Journeymap {
                                 wp.z,
                                 wp.dimension,
                                 rules::format_hex_color(wp.color),
-                                dist,
                                 if wp.enabled { "enabled" } else { "disabled" },
-                                conv
                             ),
                         );
                     }
@@ -518,10 +924,17 @@ impl Journeymap {
                     game::fail(host, format!("Waypoint '{name}' not found."));
                     return true;
                 };
-                let op_level = player.permission_level(host).unwrap_or(0);
                 let is_creative = player.game_mode(host) == Some(GameMode::Creative);
                 let wp_cfg = game::load_waypoint_config(host);
-                match rules::validate_teleport(&wp, op_level, is_creative, &wp_cfg) {
+                let perms = self.lock_state().perms.clone();
+                match rules::validate_teleport_with_perms(
+                    &wp,
+                    &current_dim,
+                    op_level,
+                    is_creative,
+                    &wp_cfg,
+                    &perms,
+                ) {
                     TeleportDecision::Deny(reason) => {
                         game::fail(host, reason);
                     }
@@ -547,6 +960,10 @@ impl Journeymap {
                 true
             }
             "share" => {
+                if !self.lock_state().perms.allow_share && op_level < 2 {
+                    game::fail(host, "Sharing waypoints is disabled by server admin settings.");
+                    return true;
+                }
                 let Some(name) = game::arg_string(cmd, "name") else {
                     game::fail(host, "Missing waypoint name.");
                     return true;
@@ -635,6 +1052,10 @@ impl Journeymap {
                     let mut st = self.lock_state();
                     st.store = loaded;
                     st.store_loaded = true;
+                    if let Ok(Some(perms)) = game::load_permissions(host) {
+                        st.perms = perms;
+                        st.perms_loaded = true;
+                    }
                     game::reply(host, format!("Waypoints reloaded ({count})."));
                     true
                 }
@@ -682,6 +1103,10 @@ impl Journeymap {
                         true
                     }
                     "add" => {
+                        if op_level < 2 {
+                            game::fail(host, "Managing global waypoints requires operator level 2.");
+                            return true;
+                        }
                         let Some(name) = game::arg_string(cmd, "name") else {
                             game::fail(host, "Missing waypoint name.");
                             return true;
@@ -695,7 +1120,20 @@ impl Journeymap {
                             return true;
                         };
                         let dim = game::arg_string(cmd, "dimension").unwrap_or(current_dim);
-                        let color = game::arg_string(cmd, "color").and_then(|c| rules::parse_color(&c));
+                        let color_arg = game::arg_string(cmd, "color");
+                        let color = match color_arg.as_deref() {
+                            Some(raw) => match rules::parse_color(raw) {
+                                Some(c) => Some(c),
+                                None => {
+                                    game::fail(
+                                        host,
+                                        format!("Invalid color: {raw}. Use a color name or RRGGBB hex."),
+                                    );
+                                    return true;
+                                }
+                            },
+                            None => None,
+                        };
                         let wp = {
                             let mut st = self.lock_state();
                             let tick = st.tick_counter;
@@ -721,11 +1159,19 @@ impl Journeymap {
                         true
                     }
                     "delete" => {
+                        if op_level < 2 {
+                            game::fail(host, "Managing global waypoints requires operator level 2.");
+                            return true;
+                        }
                         let Some(name) = game::arg_string(cmd, "name") else {
                             game::fail(host, "Missing waypoint name.");
                             return true;
                         };
-                        match self.lock_state().store.remove_by_name(GLOBAL_OWNER, &name, None) {
+                        let removed = self
+                            .lock_state()
+                            .store
+                            .remove_by_name(GLOBAL_OWNER, &name, None);
+                        match removed {
                             Some(wp) => {
                                 let _ = self.persist_if_dirty(host, false);
                                 game::reply(host, format!("Deleted global waypoint '{}'.", wp.name));
@@ -825,6 +1271,22 @@ impl Hooks for Journeymap {
             "Whole-Number Teleport Coords",
             false,
         ));
+        let _ = r.register_setting(SettingSpec::range(
+            game::SET_WP_MIN_DISTANCE,
+            "Minimap Min Waypoint Distance",
+            0.0,
+            rules::MAX_WAYPOINT_DISTANCE as f64,
+            8.0,
+            0.0,
+        ));
+        let _ = r.register_setting(SettingSpec::range(
+            game::SET_WP_MAX_DISTANCE,
+            "Minimap Max Waypoint Distance (0=All)",
+            0.0,
+            rules::MAX_WAYPOINT_DISTANCE as f64,
+            16.0,
+            0.0,
+        ));
 
         // Key mappings exposed in Options > Controls > Journeymap
         r.register_key_mapping(
@@ -848,6 +1310,24 @@ impl Hooks for Journeymap {
         r.register_key_mapping(
             KeyRegistration::new(game::KEY_TOGGLE_SHAPE, "key.keyboard.backslash")
                 .label("Toggle Minimap Shape")
+                .category("Journeymap")
+                .context(KeyConflictContext::InGame),
+        );
+        r.register_key_mapping(
+            KeyRegistration::new(game::KEY_TOGGLE_WAYPOINTS, "key.keyboard.unknown")
+                .label("Toggle Minimap Waypoints")
+                .category("Journeymap")
+                .context(KeyConflictContext::InGame),
+        );
+        r.register_key_mapping(
+            KeyRegistration::new(game::KEY_TOGGLE_ROTATE, "key.keyboard.unknown")
+                .label("Toggle Minimap Rotation")
+                .category("Journeymap")
+                .context(KeyConflictContext::InGame),
+        );
+        r.register_key_mapping(
+            KeyRegistration::new(game::KEY_CYCLE_CORNER, "key.keyboard.unknown")
+                .label("Cycle Minimap Corner")
                 .category("Journeymap")
                 .context(KeyConflictContext::InGame),
         );
@@ -890,6 +1370,21 @@ impl Hooks for Journeymap {
         }
     }
 
+    fn player_logged_out(&self, host: &mut dyn ServerHost, _event: &mut PlayerLoggedOutEvent<'_>) {
+        if !host.on(rules::MOD_ID) {
+            return;
+        }
+        let _ = self.persist_if_dirty(host, false);
+    }
+
+    fn client_player_logging_in(
+        &self,
+        _host: &mut dyn ClientHost,
+        event: &mut ClientPlayerLoggingInEvent,
+    ) {
+        self.lock_state().active_player_uuid = Some(event.uuid);
+    }
+
     fn player_died(&self, host: &mut dyn ServerHost, event: &mut PlayerDiedEvent<'_>) {
         if !host.on(rules::MOD_ID) {
             return;
@@ -902,6 +1397,13 @@ impl Hooks for Journeymap {
         let Some(player) = host.player(event.player) else {
             return;
         };
+        let op_level = player.permission_level(host).unwrap_or(0);
+        {
+            let perms = &self.lock_state().perms;
+            if !perms.allow_waypoints.allows(op_level) || !perms.allow_death_points.allows(op_level) {
+                return;
+            }
+        }
         let Some(pos) = player.entity().position(host) else {
             return;
         };
@@ -983,11 +1485,25 @@ impl Hooks for Journeymap {
         event.commands.push(Command::new("jm").alias("journeymap"));
         event.commands.push(Command::new("jm help"));
         event.commands.push(Command::new("jm pos"));
+        event.commands.push(Command::new("jm pos share"));
+
+        event.commands.push(Command::op("jm admin show", 2));
+        event.commands.push(Command::op(
+            "jm admin set <option:word> <value:word>",
+            2,
+        ));
+        event.commands.push(Command::op("jm admin reset", 2));
 
         for root in ["waypoint", "wp"] {
             event
                 .commands
                 .push(Command::new(&format!("jm {root} list [dimension:id]")));
+            event.commands.push(Command::new(&format!(
+                "jm {root} group <group:word> [dimension:id]"
+            )));
+            event
+                .commands
+                .push(Command::new(&format!("jm {root} export [dimension:id]")));
             event
                 .commands
                 .push(Command::new(&format!("jm {root} here <name:word> [color:word]")));
@@ -995,7 +1511,25 @@ impl Hooks for Journeymap {
                 "jm {root} add <name:word> <x:integer> <y:integer> <z:integer> [color:word]"
             )));
             event.commands.push(Command::new(&format!(
+                "jm {root} temp here <name:word> [color:word]"
+            )));
+            event.commands.push(Command::new(&format!(
+                "jm {root} temp add <name:word> <x:integer> <y:integer> <z:integer> [color:word]"
+            )));
+            event.commands.push(Command::new(&format!(
                 "jm {root} create <name:word> <dimension:id> <pos:block_pos> <color:word>"
+            )));
+            event.commands.push(Command::new(&format!(
+                "jm {root} edit rename <name:word> <new_name:word>"
+            )));
+            event.commands.push(Command::new(&format!(
+                "jm {root} edit color <name:word> <color:word>"
+            )));
+            event.commands.push(Command::new(&format!(
+                "jm {root} edit move <name:word> <x:integer> <y:integer> <z:integer>"
+            )));
+            event.commands.push(Command::new(&format!(
+                "jm {root} edit group <name:word> <group:word>"
             )));
             event
                 .commands
@@ -1116,6 +1650,52 @@ impl Hooks for Journeymap {
             self.lock_state().client_minimap = Some(cfg);
             let _ = host.show_action_bar(Text::literal(format!("Minimap shape: {shape}")));
         }
+        if host.consume_click(rules::MOD_ID, game::KEY_TOGGLE_WAYPOINTS) {
+            let mut cfg = self.get_client_minimap(host);
+            cfg.show_waypoints = !cfg.show_waypoints;
+            let state = if cfg.show_waypoints { "shown" } else { "hidden" };
+            host.set_setting(
+                rules::MOD_ID,
+                game::SET_WP_SHOW_MINIMAP,
+                if cfg.show_waypoints { "true" } else { "false" },
+            );
+            self.lock_state().client_minimap = Some(cfg);
+            let _ = host.show_action_bar(Text::literal(format!("Minimap waypoints: {state}")));
+        }
+        if host.consume_click(rules::MOD_ID, game::KEY_TOGGLE_ROTATE) {
+            let mut cfg = self.get_client_minimap(host);
+            cfg.rotate_with_player = !cfg.rotate_with_player;
+            let mode = if cfg.rotate_with_player {
+                "player"
+            } else {
+                "north"
+            };
+            host.set_setting(
+                rules::MOD_ID,
+                game::SET_MINIMAP_ROTATE,
+                if cfg.rotate_with_player {
+                    "true"
+                } else {
+                    "false"
+                },
+            );
+            self.lock_state().client_minimap = Some(cfg);
+            let _ = host.show_action_bar(Text::literal(format!("Minimap orientation: {mode}")));
+        }
+        if host.consume_click(rules::MOD_ID, game::KEY_CYCLE_CORNER) {
+            let mut cfg = self.get_client_minimap(host);
+            cfg.corner = cfg.corner.next();
+            let corner_idx = match cfg.corner {
+                rules::MinimapCorner::TopLeft => "0",
+                rules::MinimapCorner::TopRight => "1",
+                rules::MinimapCorner::BottomLeft => "2",
+                rules::MinimapCorner::BottomRight => "3",
+            };
+            let corner_label = cfg.corner.as_str();
+            host.set_setting(rules::MOD_ID, game::SET_MINIMAP_CORNER, corner_idx);
+            self.lock_state().client_minimap = Some(cfg);
+            let _ = host.show_action_bar(Text::literal(format!("Minimap corner: {corner_label}")));
+        }
         if host.consume_click(rules::MOD_ID, game::KEY_CREATE_WP) {
             let _ = host.show_action_bar(Text::literal(
                 "Use /jm wp here <name> [color] to save a waypoint",
@@ -1141,7 +1721,11 @@ impl Hooks for Journeymap {
         }
         let wp_cfg = self.get_client_wp_cfg(host);
         let dim = host.dimension();
-        self.collect_minimap_markers(&mm_cfg, &wp_cfg, dim, [0.0, 64.0, 0.0], event.markers);
+        let origin = host
+            .camera()
+            .map(|c| c.position)
+            .unwrap_or([0.0, 64.0, 0.0]);
+        self.collect_minimap_markers(&mm_cfg, &wp_cfg, dim, origin, event.markers);
         game::push_vanilla_locator_markers(host, event.markers);
     }
 }
@@ -1150,6 +1734,14 @@ impl Hooks for Journeymap {
 mod tests {
     use super::*;
     use mod_api::testing::{self, FakeHost};
+
+    static PHASE_GUARD: Mutex<()> = Mutex::new(());
+
+    fn with_world_phase<F: FnOnce()>(f: F) {
+        let _g = PHASE_GUARD.lock().unwrap_or_else(|e| e.into_inner());
+        let _world = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+        f();
+    }
 
     fn make_cmd(literals: &[&str], args: Vec<CommandArgument>, dim: DimensionKey, pos: [f64; 3]) -> CommandInvocation {
         CommandInvocation::new(
@@ -1162,11 +1754,12 @@ mod tests {
 
     #[test]
     fn registers_commands_and_handles_full_waypoint_lifecycle() {
-        let _world = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+        with_world_phase(|| {
         let jm = Journeymap::default();
         {
             let mut st = jm.lock_state();
             st.store_loaded = true;
+            st.perms_loaded = true;
             st.persist_enabled = false;
         }
         let mut host = FakeHost::new();
@@ -1238,10 +1831,12 @@ mod tests {
         );
         assert!(jm.handle_jm_command(&mut host, &del));
         assert!(jm.lock_state().store.is_empty());
+        });
     }
 
     #[test]
     fn registers_cleanly_with_mods_wrapper() {
+        let _g = PHASE_GUARD.lock().unwrap_or_else(|e| e.into_inner());
         let entries = vec![ModEntry::new("journeymap", Box::new(Journeymap::default()))];
         testing::with_mods(entries.into(), || {
             let _host = FakeHost::new();
@@ -1311,19 +1906,289 @@ mod tests {
     }
 
     #[test]
-    fn all_registered_command_usages_avoid_bare_args() {
+    fn all_registered_command_usages_avoid_bare_args_and_shadowing() {
         let jm = Journeymap::default();
         let mut host = FakeHost::new();
         let mut cmds = Vec::new();
         let mut ev = RegisterCommandsEvent { commands: &mut cmds };
         jm.register_commands(&mut host, &mut ev);
+        let mut seen_usages = std::collections::BTreeSet::new();
         for c in &cmds {
+            assert!(seen_usages.insert(c.usage.clone()), "duplicate usage: {}", c.usage);
             for tok in c.usage.split_whitespace() {
                 if tok.starts_with('<') && tok.ends_with('>') {
                     assert!(tok.contains(':'), "bare arg in usage: {}", c.usage);
                     assert!(!tok.ends_with(":int>"), "use :integer, not :int: {}", c.usage);
+                    assert!(!tok.ends_with(":greedy>"), "use :text, not :greedy: {}", c.usage);
                 }
             }
         }
+    }
+
+    #[test]
+    fn chat_waypoint_suggestion_strips_hash_and_sanitizes_name() {
+        let jm = Journeymap::default();
+        let reply = jm
+            .handle_chat_waypoint("[name:\"My Base!\", x:12, y:64, z:-34, dim:minecraft:the_nether, color:#55ff55]")
+            .expect("should detect waypoint string");
+        let text = format!("{reply:?}");
+        assert!(text.contains("/jm wp create My_Base minecraft:the_nether 12 64 -34 55ff55"));
+        assert!(!text.contains("#55ff55"));
+    }
+
+    #[test]
+    fn temp_edit_group_export_and_pos_share_commands() {
+        with_world_phase(|| {
+        let jm = Journeymap::default();
+        {
+            let mut st = jm.lock_state();
+            st.store_loaded = true;
+            st.perms_loaded = true;
+            st.persist_enabled = false;
+        }
+        let mut host = FakeHost::new();
+
+        // temp here
+        let temp_here = make_cmd(
+            &["jm", "wp", "temp", "here"],
+            vec![CommandArgument::new("name".into(), CommandArgumentValue::String("marker".into()))],
+            DimensionKey::OVERWORLD,
+            [10.0, 70.0, -5.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &temp_here));
+        assert_eq!(jm.lock_state().store.len(), 1);
+        assert_eq!(
+            jm.lock_state().store.find_by_name(GLOBAL_OWNER, "marker", None).unwrap().group,
+            WaypointGroup::Temp
+        );
+
+        // edit rename, color, move, group
+        let rename = make_cmd(
+            &["jm", "wp", "edit", "rename"],
+            vec![
+                CommandArgument::new("name".into(), CommandArgumentValue::String("marker".into())),
+                CommandArgument::new("new_name".into(), CommandArgumentValue::String("tower".into())),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &rename));
+        let recolor = make_cmd(
+            &["jm", "wp", "edit", "color"],
+            vec![
+                CommandArgument::new("name".into(), CommandArgumentValue::String("tower".into())),
+                CommandArgument::new("color".into(), CommandArgumentValue::String("ff8800".into())),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &recolor));
+        let mv = make_cmd(
+            &["jm", "wp", "edit", "move"],
+            vec![
+                CommandArgument::new("name".into(), CommandArgumentValue::String("tower".into())),
+                CommandArgument::new("x".into(), CommandArgumentValue::Integer(50)),
+                CommandArgument::new("y".into(), CommandArgumentValue::Integer(90)),
+                CommandArgument::new("z".into(), CommandArgumentValue::Integer(-50)),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &mv));
+        let set_grp = make_cmd(
+            &["jm", "wp", "edit", "group"],
+            vec![
+                CommandArgument::new("name".into(), CommandArgumentValue::String("tower".into())),
+                CommandArgument::new("group".into(), CommandArgumentValue::String("bases".into())),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &set_grp));
+        let wp = jm.lock_state().store.find_by_name(GLOBAL_OWNER, "tower", None).unwrap().clone();
+        assert_eq!((wp.x, wp.y, wp.z), (50, 90, -50));
+        assert_eq!(wp.color, 0xFF_8800);
+        assert_eq!(wp.group, WaypointGroup::Custom("bases".into()));
+        assert!(wp.persistent);
+
+        // group list & export
+        let grp_list = make_cmd(
+            &["jm", "wp", "group"],
+            vec![CommandArgument::new("group".into(), CommandArgumentValue::String("bases".into()))],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &grp_list));
+        let export = make_cmd(&["jm", "wp", "export"], vec![], DimensionKey::OVERWORLD, [0.0, 64.0, 0.0]);
+        assert!(jm.handle_jm_command(&mut host, &export));
+        assert!(format!("{:?}", host.commands.feedback).contains("tower"));
+
+        // pos share broadcasts coordinates
+        let pos_share = make_cmd(&["jm", "pos", "share"], vec![], DimensionKey::OVERWORLD, [12.0, 65.0, -34.0]);
+        assert!(jm.handle_jm_command(&mut host, &pos_share));
+        assert!(format!("{:?}", host.messages.broadcast_lines()).contains("x:12, y:65, z:-34"));
+        });
+    }
+
+    #[test]
+    fn admin_permissions_and_invalid_color_rejection() {
+        with_world_phase(|| {
+        let jm = Journeymap::default();
+        {
+            let mut st = jm.lock_state();
+            st.store_loaded = true;
+            st.perms_loaded = true;
+            st.persist_enabled = false;
+        }
+        let mut host = FakeHost::new();
+
+        // invalid color on create is rejected (not silently ignored)
+        let bad_create = make_cmd(
+            &["jm", "wp", "create"],
+            vec![
+                CommandArgument::new("name".into(), CommandArgumentValue::String("bad".into())),
+                CommandArgument::new("dimension".into(), CommandArgumentValue::String("minecraft:overworld".into())),
+                CommandArgument::new("pos".into(), CommandArgumentValue::BlockPos([1, 64, 1])),
+                CommandArgument::new("color".into(), CommandArgumentValue::String("notacolor".into())),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &bad_create));
+        assert!(jm.lock_state().store.is_empty());
+        assert!(format!("{:?}", host.commands.feedback).contains("Invalid color"));
+
+        // admin show / set / reset
+        let show = make_cmd(&["jm", "admin", "show"], vec![], DimensionKey::OVERWORLD, [0.0, 64.0, 0.0]);
+        assert!(jm.handle_jm_command(&mut host, &show));
+        let set_tp = make_cmd(
+            &["jm", "admin", "set"],
+            vec![
+                CommandArgument::new("option".into(), CommandArgumentValue::String("teleport".into())),
+                CommandArgument::new("value".into(), CommandArgumentValue::String("global_only".into())),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &set_tp));
+        assert_eq!(jm.lock_state().perms.teleport, rules::TeleportOption::GlobalOnly);
+
+        let reset = make_cmd(&["jm", "admin", "reset"], vec![], DimensionKey::OVERWORLD, [0.0, 64.0, 0.0]);
+        assert!(jm.handle_jm_command(&mut host, &reset));
+        assert_eq!(jm.lock_state().perms.teleport, rules::TeleportOption::Ops);
+
+        // cross-dimension info reports "other dimension" instead of bogus Euclidean meters
+        jm.lock_state().store.add(
+            GLOBAL_OWNER,
+            "Portal",
+            [10, 80, -10],
+            rules::DIM_NETHER,
+            Some(0xFF_5555),
+            WaypointGroup::Global,
+            "global",
+            0,
+        );
+        let info = make_cmd(
+            &["jm", "wp", "info"],
+            vec![CommandArgument::new("name".into(), CommandArgumentValue::String("Portal".into()))],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        assert!(jm.handle_jm_command(&mut host, &info));
+        assert!(format!("{:?}", host.commands.feedback).contains("other dimension"));
+        });
+    }
+
+    #[test]
+    fn non_op_player_denied_global_admin_and_hidden_coords() {
+        with_world_phase(|| {
+        let jm = Journeymap::default();
+        {
+            let mut st = jm.lock_state();
+            st.store_loaded = true;
+            st.perms_loaded = true;
+            st.persist_enabled = false;
+            st.perms.hide_coordinates = true;
+            st.perms.allow_share = false;
+            st.perms.global_waypoints_only = true;
+        }
+        let mut host = FakeHost::new();
+
+        // Simulate op_level = 0 directly (FakeHost does not stub Backend::player_permission_level)
+        assert!(jm.handle_jm_command_with_op(
+            &mut host,
+            &make_cmd(&["jm", "pos"], vec![], DimensionKey::OVERWORLD, [0.0, 64.0, 0.0]),
+            0,
+        ));
+        assert!(jm.handle_jm_command_with_op(
+            &mut host,
+            &make_cmd(
+                &["jm", "wp", "here"],
+                vec![CommandArgument::new("name".into(), CommandArgumentValue::String("blocked".into()))],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+            0,
+        ));
+        assert!(jm.handle_jm_command_with_op(
+            &mut host,
+            &make_cmd(&["jm", "admin", "show"], vec![], DimensionKey::OVERWORLD, [0.0, 64.0, 0.0]),
+            0,
+        ));
+        assert!(jm.handle_jm_command_with_op(
+            &mut host,
+            &make_cmd(
+                &["jm", "wp", "global", "add"],
+                vec![
+                    CommandArgument::new("name".into(), CommandArgumentValue::String("g1".into())),
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(64)),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("dimension".into(), CommandArgumentValue::String("minecraft:overworld".into())),
+                    CommandArgument::new("color".into(), CommandArgumentValue::String("gold".into())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+            0,
+        ));
+        assert!(jm.lock_state().store.is_empty());
+        let fb = format!("{:?}", host.commands.feedback);
+        assert!(fb.contains("Coordinate display is hidden"));
+        assert!(fb.contains("Only global waypoints are allowed"));
+        assert!(fb.contains("admin commands require operator level 2"));
+        assert!(fb.contains("Managing global waypoints requires operator level 2"));
+
+        // Op level 2 succeeds on global add & delete (also verifies no self-deadlock on global delete!)
+        assert!(jm.handle_jm_command_with_op(
+            &mut host,
+            &make_cmd(
+                &["jm", "wp", "global", "add"],
+                vec![
+                    CommandArgument::new("name".into(), CommandArgumentValue::String("g1".into())),
+                    CommandArgument::new("x".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("y".into(), CommandArgumentValue::Integer(64)),
+                    CommandArgument::new("z".into(), CommandArgumentValue::Integer(0)),
+                    CommandArgument::new("dimension".into(), CommandArgumentValue::String("minecraft:overworld".into())),
+                    CommandArgument::new("color".into(), CommandArgumentValue::String("gold".into())),
+                ],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+            2,
+        ));
+        assert_eq!(jm.lock_state().store.list_global().len(), 1);
+        assert!(jm.handle_jm_command_with_op(
+            &mut host,
+            &make_cmd(
+                &["jm", "wp", "global", "delete"],
+                vec![CommandArgument::new("name".into(), CommandArgumentValue::String("g1".into()))],
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            ),
+            2,
+        ));
+        assert!(jm.lock_state().store.is_empty());
+        });
     }
 }

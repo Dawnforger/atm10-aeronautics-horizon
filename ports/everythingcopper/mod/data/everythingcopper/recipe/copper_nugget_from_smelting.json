@@ -1,5 +1,6 @@
 {
   "type": "minecraft:smelting",
+  "category": "misc",
   "ingredient": [
     "everythingcopper:copper_pickaxe",
     "everythingcopper:copper_shovel",
@@ -14,7 +15,8 @@
     "everythingcopper:copper_horse_armor"
   ],
   "result": {
-    "id": "everythingcopper:copper_nugget"
+    "id": "everythingcopper:copper_nugget",
+    "count": 1
   },
   "experience": 0.1,
   "cookingtime": 200

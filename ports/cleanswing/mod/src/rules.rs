@@ -20,7 +20,8 @@ pub const DEFAULT_IGNORED_BLOCKS: &[&str] = &["minecraft:torch"];
 /// Entity type excluded from Clean Swing redirection (upstream `instanceof Villager`).
 pub const VILLAGER_ENTITY_ID: &str = "minecraft:villager";
 
-/// Non-living/marker entity type excluded defensively even if wrapped by a host.
+/// Armor stand entity ID (non-marker armor stands are attackable living entities in vanilla;
+/// marker stands are skipped because they are invisible non-pickable holograms).
 pub const ARMOR_STAND_ENTITY_ID: &str = "minecraft:armor_stand";
 
 /// Upper bound on queued server-tick attack batches to prevent unbounded growth.
@@ -28,6 +29,11 @@ pub const MAX_PENDING_SWINGS: usize = 64;
 
 /// Maximum number of entity targets per queued swing batch.
 pub const MAX_TARGETS_PER_SWING: usize = 64;
+
+/// Maximum squared distance (in blocks^2) between player position and clicked block center
+/// allowed when flushing deferred attacks on `level_tick_post`. Prevents attacking across the
+/// world if a player teleported in the same tick (`player.attack` omits packet reach checks).
+pub const MAX_FLUSH_DISTANCE_SQ: f64 = 16.0 * 16.0;
 
 /// Vanilla swords recognised as a clean-room fallback when item tag metadata
 /// is unavailable (mirrors `#minecraft:swords` / `ItemAbilities.SWORD_SWEEP`).
@@ -168,6 +174,9 @@ pub struct CandidateTarget<'a> {
     pub is_alive: bool,
     pub is_spectator: bool,
     pub is_permanently_invulnerable: bool,
+    /// True when the entity is an armor stand with the `Marker` flag set (`ArmorStand.isMarker`).
+    /// Normal (non-marker) armor stands remain attackable living entities, matching upstream.
+    pub is_marker_armor_stand: bool,
     pub kind: &'a str,
     pub uuid: Option<u128>,
     pub owner_uuid: Option<u128>,
@@ -176,21 +185,42 @@ pub struct CandidateTarget<'a> {
     pub is_tamed_client_unknown_owner: bool,
 }
 
+/// Whether `kind` names `minecraft:armor_stand` (with or without namespace).
+pub fn is_armor_stand_id(kind: &str) -> bool {
+    normalize_minecraft_id(kind) == ARMOR_STAND_ENTITY_ID
+}
+
+/// Whether `player_pos` is still within [`MAX_FLUSH_DISTANCE_SQ`] of `block_pos`'s center.
+pub fn is_within_flush_range(player_pos: [f64; 3], block_pos: [i32; 3]) -> bool {
+    if !player_pos.iter().all(|v| v.is_finite()) {
+        return false;
+    }
+    let dx = player_pos[0] - (block_pos[0] as f64 + 0.5);
+    let dy = player_pos[1] - (block_pos[1] as f64 + 0.5);
+    let dz = player_pos[2] - (block_pos[2] as f64 + 0.5);
+    dx * dx + dy * dy + dz * dz <= MAX_FLUSH_DISTANCE_SQ
+}
+
 /// Exact entity eligibility check matching `CleanSwing.onBlock`:
 /// - `LivingEntity` and alive
-/// - attackable (not spectator, not permanently invulnerable, not an armor stand)
+/// - attackable (not spectator, not a marker armor stand, and not permanently invulnerable
+///   unless the attacker is in creative mode)
 /// - not the attacking player
 /// - not an `OwnableEntity` owned by the attacking player
-/// - not a `Villager`
+/// - not a `Villager` (wandering traders remain eligible, matching `instanceof Villager`)
 pub fn is_eligible_target(
     player_entity_id: u32,
     player_uuid: Option<u128>,
+    attacker_is_creative: bool,
     candidate: &CandidateTarget<'_>,
 ) -> bool {
     if !candidate.is_living || !candidate.is_alive {
         return false;
     }
-    if candidate.is_spectator || candidate.is_permanently_invulnerable {
+    if candidate.is_spectator || candidate.is_marker_armor_stand {
+        return false;
+    }
+    if candidate.is_permanently_invulnerable && !attacker_is_creative {
         return false;
     }
     if candidate.is_tamed_client_unknown_owner {
@@ -209,8 +239,7 @@ pub fn is_eligible_target(
     {
         return false;
     }
-    let kind = normalize_minecraft_id(candidate.kind);
-    if kind == VILLAGER_ENTITY_ID || kind == ARMOR_STAND_ENTITY_ID {
+    if normalize_minecraft_id(candidate.kind) == VILLAGER_ENTITY_ID {
         return false;
     }
     true
@@ -223,12 +252,18 @@ pub fn is_eligible_target(
 pub fn select_targets(
     player_entity_id: u32,
     player_uuid: Option<u128>,
+    attacker_is_creative: bool,
     candidates: &[CandidateTarget<'_>],
     can_sweep: bool,
 ) -> Vec<u32> {
     let mut selected = Vec::new();
     for candidate in candidates {
-        if !is_eligible_target(player_entity_id, player_uuid, candidate) {
+        if !is_eligible_target(
+            player_entity_id,
+            player_uuid,
+            attacker_is_creative,
+            candidate,
+        ) {
             continue;
         }
         if !selected.contains(&candidate.entity_id) {
@@ -256,6 +291,8 @@ fn normalize_minecraft_id(id: &str) -> std::borrow::Cow<'_, str> {
 pub struct PendingSwing {
     pub player_uuid: u128,
     pub dimension: String,
+    /// Clicked block coordinates used as a same-tick teleport guard before flushing attacks.
+    pub block_pos: [i32; 3],
     pub target_ids: Vec<u32>,
     /// Remaining ticks before a stuck entry (e.g. player disconnected/teleported) is dropped.
     pub ttl_ticks: u8,
@@ -287,8 +324,15 @@ impl PendingQueue {
 
     /// Queue targets for `(player_uuid, dimension)`.
     ///
-    /// Repeated clicks in the same tick merge into the existing batch with deduplicated target IDs.
-    pub fn enqueue(&mut self, player_uuid: u128, dimension: String, target_ids: Vec<u32>) {
+    /// Repeated clicks in the same tick merge into the existing batch with deduplicated target IDs
+    /// and refresh `block_pos` to the most recent click.
+    pub fn enqueue(
+        &mut self,
+        player_uuid: u128,
+        dimension: String,
+        block_pos: [i32; 3],
+        target_ids: Vec<u32>,
+    ) {
         if target_ids.is_empty() {
             return;
         }
@@ -304,6 +348,7 @@ impl PendingQueue {
                     existing.target_ids.push(id);
                 }
             }
+            existing.block_pos = block_pos;
             existing.ttl_ticks = DEFAULT_SWING_TTL_TICKS;
             return;
         }
@@ -319,6 +364,7 @@ impl PendingQueue {
         self.entries.push(PendingSwing {
             player_uuid,
             dimension,
+            block_pos,
             target_ids: deduped,
             ttl_ticks: DEFAULT_SWING_TTL_TICKS,
         });

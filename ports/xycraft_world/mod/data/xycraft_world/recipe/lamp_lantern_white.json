@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "GDG",
+    "KXK"
+  ],
+  "key": {
+    "A": "#c:nuggets/aluminum",
+    "D": "minecraft:white_dye",
+    "G": "minecraft:glass",
+    "K": "xycraft_world:kivi",
+    "X": "#c:gems/xychorium"
+  },
+  "result": {
+    "id": "xycraft_world:lamp_lantern_white",
+    "count": 2
+  }
+}

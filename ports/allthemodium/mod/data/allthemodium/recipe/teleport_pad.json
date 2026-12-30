@@ -1,14 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "allthemodium",
   "pattern": [
-    "NNN",
-    "EPE",
-    "NNN"
+    " n ",
+    "nan",
+    " n "
   ],
   "key": {
-    "N": "allthemodium:allthemodium_nugget",
-    "E": "minecraft:ender_pearl",
-    "P": "minecraft:obsidian"
+    "a": "minecraft:ender_pearl",
+    "n": "allthemodium:allthemodium_nugget"
   },
   "result": {
     "id": "allthemodium:teleport_pad",

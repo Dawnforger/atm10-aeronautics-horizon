@@ -518,6 +518,31 @@ pub fn is_too_close_to_world_spawn(
     (pylon_pos[0] - spawn_pos[0]).abs() <= r && (pylon_pos[2] - spawn_pos[2]).abs() <= r
 }
 
+/// True if an Expulsion Pylon's effective chunk area intersects the protected world spawn box
+/// (matches upstream `ExpulsionPylonTile.isAllowedLocation()`).
+pub fn expulsion_area_intersects_spawn(
+    pylon_pos: [i32; 3],
+    range_chunks: u8,
+    spawn_pos: [i32; 3],
+    game_rule_spawn_radius: u32,
+    config: &PylonConfig,
+) -> bool {
+    let radius = effective_expulsion_radius(range_chunks, config);
+    let pc = chunk_coords(pylon_pos);
+    let p_min_x = (pc[0] - radius) * 16;
+    let p_max_x = (pc[0] + radius + 1) * 16;
+    let p_min_z = (pc[1] - radius) * 16;
+    let p_max_z = (pc[1] + radius + 1) * 16;
+
+    let inflate = game_rule_spawn_radius.max(config.expulsion_world_spawn_radius) as i32;
+    let s_min_x = spawn_pos[0] - inflate;
+    let s_max_x = spawn_pos[0] + 1 + inflate;
+    let s_min_z = spawn_pos[2] - inflate;
+    let s_max_z = spawn_pos[2] + 1 + inflate;
+
+    p_min_x < s_max_x && p_max_x > s_min_x && p_min_z < s_max_z && p_max_z > s_min_z
+}
+
 /// Compute a safe destination just outside the Expulsion Pylon's active chunk boundary.
 pub fn expulsion_destination(
     pylon_pos: [i32; 3],
@@ -582,17 +607,37 @@ pub fn format_uuid_hyphenated(uuid: u128) -> String {
     format!("{}-{}-{}-{}-{}", &h[0..8], &h[8..12], &h[12..16], &h[16..20], &h[20..32])
 }
 
+/// True if the Harvester Pylon requires a hoe tool (matches upstream: power mode disables tool req).
+pub const fn effective_requires_tool(config: &PylonConfig) -> bool {
+    !config.harvester_requires_power && config.harvester_requires_tool
+}
+
+/// Vertical plane scanned by a Harvester Pylon: `y + 1` when waterlogged, `y` otherwise.
+pub const fn harvester_scan_y(pylon_y: i32, waterlogged: bool) -> i32 {
+    if waterlogged { pylon_y + 1 } else { pylon_y }
+}
+
 /// Harvester work area block positions on the crop plane (`y = pylon_pos[1]`),
 /// matching a square of width `range_blocks` (3, 5, 7, or 9).
 pub fn harvester_scan_positions(pylon_pos: [i32; 3], range_blocks: u8) -> Vec<[i32; 3]> {
+    harvester_scan_positions_for_state(pylon_pos, range_blocks, false)
+}
+
+/// Harvester work area block positions accounting for waterlogging (`y + 1` when waterlogged).
+pub fn harvester_scan_positions_for_state(
+    pylon_pos: [i32; 3],
+    range_blocks: u8,
+    waterlogged: bool,
+) -> Vec<[i32; 3]> {
     let radius = (i32::from(range_blocks) - 1) / 2;
+    let scan_y = harvester_scan_y(pylon_pos[1], waterlogged);
     let mut out = Vec::with_capacity((range_blocks as usize) * (range_blocks as usize));
     for dx in -radius..=radius {
         for dz in -radius..=radius {
-            if dx == 0 && dz == 0 {
+            if !waterlogged && dx == 0 && dz == 0 {
                 continue;
             }
-            out.push([pylon_pos[0] + dx, pylon_pos[1], pylon_pos[2] + dz]);
+            out.push([pylon_pos[0] + dx, scan_y, pylon_pos[2] + dz]);
         }
     }
     out
@@ -1041,12 +1086,31 @@ impl PylonRegistry {
         actor_perm_level: u8,
         player_pos: [f64; 3],
     ) -> Option<(String, [f64; 3])> {
+        self.check_expulsion_with_spawn(dimension, actor, actor_name, actor_perm_level, player_pos, None)
+    }
+
+    /// Check expulsion while enforcing world spawn protection when `world_spawn` is provided
+    /// as `(spawn_pos, game_rule_spawn_radius)`.
+    pub fn check_expulsion_with_spawn(
+        &self,
+        dimension: &str,
+        actor: u128,
+        actor_name: &str,
+        actor_perm_level: u8,
+        player_pos: [f64; 3],
+        world_spawn: Option<([i32; 3], u32)>,
+    ) -> Option<(String, [f64; 3])> {
         if !self.config.expulsion_allowed_dimensions.iter().any(|d| d == dimension) {
             return None;
         }
         for p in self.pylons.values() {
             if p.kind != PylonKind::Expulsion || !p.is_active() || p.dimension != dimension {
                 continue;
+            }
+            if let Some((spawn_pos, spawn_radius)) = world_spawn {
+                if expulsion_area_intersects_spawn(p.pos, p.range.get(), spawn_pos, spawn_radius, &self.config) {
+                    continue;
+                }
             }
             let radius_chunks = (effective_expulsion_radius(p.range.get(), &self.config) * 2 + 1) as u8;
             if !in_chunk_range(p.pos, player_pos, radius_chunks) {

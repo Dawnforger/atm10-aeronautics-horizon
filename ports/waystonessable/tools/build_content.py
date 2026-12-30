@@ -49,14 +49,25 @@ def clean_foreign_dirs(mod_dir: Path) -> None:
         shutil.rmtree(gametest_structures)
 
 
+def sync_notice(port_dir: Path, mod_dir: Path) -> bool:
+    src = port_dir / "NOTICE"
+    dst = mod_dir / "NOTICE"
+    if not src.exists():
+        return False
+    shutil.copy2(src, dst)
+    return True
+
+
 def main():
     if ASSET_POLICY == "PERMISSIVE_EXTRACT":
         clean_foreign_dirs(MOD_DIR)
         assets = cc.extract_assets(JAR_PATH, MOD_DIR, [OWN_NAMESPACE])
         sprite_count = relocate_group_sprite(JAR_PATH, MOD_DIR)
         cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+        notice_ok = sync_notice(PORT_DIR, MOD_DIR)
         print(
             f"[PERMISSIVE] own_assets={assets} relocated_group_sprite={sprite_count} "
+            f"notice_bundled={notice_ok} "
             f"(omitted 5 NeoForge GameTest template structures and foreign `waystones` namespace)"
         )
     else:

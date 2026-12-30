@@ -117,6 +117,43 @@ mod tests {
             assert_eq!(DyeColor::from_name(c.name()), Some(c));
             assert!(rgbs.insert(c.beacon_rgb()));
             assert!(c.dye_tag().starts_with("#c:dyes/"));
+            assert_eq!(c.dye_item(), format!("minecraft:{}_dye", c.name()));
+        }
+    }
+
+    #[test]
+    fn every_variant_invariants_and_full_cycle_returns_to_vanilla() {
+        for v in all_variants() {
+            if v.is_tinted() {
+                assert!(!v.is_pane, "tinted glass must not have panes: {:?}", v);
+                assert!(!v.requires_silk_touch());
+                assert!(!v.propagates_skylight_down());
+                assert_eq!(v.light_block(), 15);
+                assert_eq!(v.template(), "minecraft:tinted_glass");
+                assert_eq!(v.cycle_next_id(), "minecraft:tinted_glass");
+            } else {
+                assert!(v.requires_silk_touch());
+                assert!(v.propagates_skylight_down());
+                assert_eq!(v.light_block(), 0);
+            }
+            assert_eq!(v.is_beacon_beam(), v.color.is_some());
+            assert_eq!(v.beacon_color_rgb(), v.color.map(DyeColor::beacon_rgb));
+
+            // Walk 2x2 cycle up to 4 steps and assert it reaches a vanilla minecraft: block.
+            let mut cur = v;
+            let mut reached_vanilla = false;
+            for _ in 0..3 {
+                let next = cur.cycle_next_id();
+                if next.starts_with("minecraft:") {
+                    assert_eq!(next, v.template());
+                    reached_vanilla = true;
+                    break;
+                }
+                cur = lookup_variant(&next).expect("cycle step must exist");
+                assert_eq!(cur.color, v.color);
+                assert_eq!(cur.is_pane, v.is_pane);
+            }
+            assert!(reached_vanilla, "cycle did not return to vanilla for {:?}", v);
         }
     }
 
@@ -180,5 +217,9 @@ mod tests {
 
         let missing = format_inspect_line("connectedglass:nope");
         assert!(missing.contains("unknown block"));
+
+        let colorless = format_inspect_line("connectedglass:borderless_glass");
+        assert!(colorless.contains("beacon=none"));
+        assert!(colorless.contains("silk_touch=true"));
     }
 }

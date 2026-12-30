@@ -14,6 +14,30 @@
     },
     {
       "action": "command",
+      "cmd": "fa aureal set 42"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set Aureal to 42/100"
+    },
+    {
+      "action": "command",
+      "cmd": "fa aureal add 8"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added 8 Aureal (50/100)"
+    },
+    {
+      "action": "command",
+      "cmd": "fa aureal corrupt 30"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Corruption: 30/100 (stage 1)"
+    },
+    {
+      "action": "command",
       "cmd": "fa forge tiers"
     },
     {
@@ -54,6 +78,90 @@
     },
     {
       "action": "command",
+      "cmd": "setblock 2 100 2 forbidden_arcanus:darkstone"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 2 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "darkstone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 forbidden_arcanus:arcane_crystal_block"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 3 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "arcane_crystal_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 forbidden_arcanus:hephaestus_forge_tier_1"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 4 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "hephaestus_forge_tier_1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 forbidden_arcanus:clibano_core"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 5 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "clibano_core"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 2 forbidden_arcanus:arcane_crystal_obelisk"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 6 100 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "arcane_crystal_obelisk"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 2 forbidden_arcanus:polished_darkstone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 2 forbidden_arcanus:deorum_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 2 forbidden_arcanus:magical_farmland"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 2 forbidden_arcanus:edelwood_log"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 2 forbidden_arcanus:desk"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 12 100 2 forbidden_arcanus:obsidian_skull"
+    },
+    {
+      "action": "command",
       "cmd": "give @s forbidden_arcanus:eternal_stella 1"
     },
     {
@@ -62,15 +170,26 @@
     },
     {
       "action": "command",
-      "cmd": "give @s forbidden_arcanus:arcane_crystal 4"
+      "cmd": "give @s forbidden_arcanus:aureal_tank_max 1"
     },
     {
       "action": "assert_message",
-      "contains": "arcane_crystal"
+      "contains": "aureal_tank_max"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s forbidden_arcanus:essence_utrem_jar 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "essence_utrem_jar"
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*forbidden_arcanus",
-    "panicked at.*forbidden_arcanus"
+    "panicked at.*forbidden_arcanus",
+    "recipes: invalid ingredient",
+    "invalid data file.*forbidden_arcanus",
+    "using the missing texture for forbidden_arcanus:"
   ]
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "luminax:dim_green_luminax_slab"
+        "recipes": "luminax:dim_green_luminax_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

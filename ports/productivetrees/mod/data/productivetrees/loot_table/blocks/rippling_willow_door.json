@@ -3,18 +3,23 @@
   "pools": [
     {
       "rolls": 1,
-      "bonus_rolls": 0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "productivetrees:rippling_willow_door"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
+          "name": "productivetrees:rippling_willow_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "productivetrees:rippling_willow_door",
+            "state": {
+              "half": "lower"
+            }
+          }
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "productivetrees:blocks/rippling_willow_door"
 }

@@ -153,8 +153,9 @@ pub fn is_garbage_seed(name: &str) -> bool {
 }
 
 /// Strip trailing `.json` from a file name (matching Java `replace(".json", "")`, case-insensitive check).
+/// Returns `None` for non-`.json` names or bare `.json` with an empty stem.
 pub fn crop_id_from_filename(filename: &str) -> Option<String> {
-    if filename.len() < 5 || !filename.to_ascii_lowercase().ends_with(".json") {
+    if filename.len() <= 5 || !filename.to_ascii_lowercase().ends_with(".json") {
         return None;
     }
     Some(filename[..filename.len() - 5].to_owned())
@@ -701,7 +702,7 @@ pub struct Crop {
     pub enabled: bool,
     pub crux: Option<ResourceId>,
     pub has_effect: bool,
-    pub required_biomes: Vec<ResourceId>,
+    pub required_biomes: BTreeSet<ResourceId>,
     pub essence_item: Option<ResourceId>,
     pub recipes: CropRecipes,
 }
@@ -724,7 +725,7 @@ impl Crop {
             enabled: true,
             crux: None,
             has_effect: false,
-            required_biomes: Vec::new(),
+            required_biomes: BTreeSet::new(),
             essence_item: None,
             recipes: CropRecipes::default(),
         }
@@ -1141,12 +1142,20 @@ impl CustomizationEngine {
         if obj.contains_key("baseSecondaryChance") {
             tier.base_secondary_chance = req_double(obj, "baseSecondaryChance")?;
         }
-        if obj.contains_key("farmland") {
-            let farmland = ResourceId::parse(&req_string(obj, "farmland")?)?;
+        let pending_farmland = if obj.contains_key("farmland") {
+            Some(ResourceId::parse(&req_string(obj, "farmland")?)?)
+        } else {
+            None
+        };
+        let pending_essence = if obj.contains_key("essence") {
+            Some(ResourceId::parse(&req_string(obj, "essence")?)?)
+        } else {
+            None
+        };
+        if let Some(farmland) = pending_farmland {
             self.farmland_map.insert(id.clone(), farmland);
         }
-        if obj.contains_key("essence") {
-            let essence = ResourceId::parse(&req_string(obj, "essence")?)?;
+        if let Some(essence) = pending_essence {
             self.essence_map.insert(id, essence);
         }
         Ok(tier)
@@ -1186,8 +1195,6 @@ impl CustomizationEngine {
 
         let tier_id = ResourceId::parse(&req_string(obj, "tier")?)?;
         let type_id = ResourceId::parse(&req_string(obj, "type")?)?;
-        self.crop_tier_map.insert(id.clone(), tier_id);
-        self.crop_type_map.insert(id.clone(), type_id);
 
         if obj.contains_key("color") {
             let c = parse_hex(&req_string(obj, "color")?, "color")?;
@@ -1230,17 +1237,18 @@ impl CustomizationEngine {
         if obj.contains_key("enabled") {
             crop.enabled = req_bool(obj, "enabled")?;
         }
-        if obj.contains_key("crux") {
-            let crux = ResourceId::parse(&req_string(obj, "crux")?)?;
-            self.crux_map.insert(id.clone(), Some(crux));
-        }
+        let pending_crux = if obj.contains_key("crux") {
+            Some(ResourceId::parse(&req_string(obj, "crux")?)?)
+        } else {
+            None
+        };
         if obj.contains_key("glint") {
             crop.has_effect = req_bool(obj, "glint")?;
         }
         if obj.contains_key("biomes") {
             for elem in req_array(obj, "biomes")? {
                 let s = elem.gson_as_string("biomes")?;
-                crop.required_biomes.push(ResourceId::parse(&s)?);
+                crop.required_biomes.insert(ResourceId::parse(&s)?);
             }
         }
 
@@ -1269,6 +1277,13 @@ impl CustomizationEngine {
             apply_recipe_config(&mut crop.recipes, req_object(obj, "recipes")?)?;
         }
 
+        // Commit deferred references only after the entire crop definition validates.
+        self.crop_tier_map.insert(id.clone(), tier_id);
+        self.crop_type_map.insert(id.clone(), type_id);
+        if let Some(crux) = pending_crux {
+            self.crux_map.insert(id, Some(crux));
+        }
+
         Ok(crop)
     }
 
@@ -1281,18 +1296,17 @@ impl CustomizationEngine {
         let souls = req_float(obj, "souls")?;
         let mut mst = MobSoulType::new(id.clone(), souls as f64, -1);
 
-        if obj.contains_key("entity") {
-            let entity = ResourceId::parse(&req_string(obj, "entity")?)?;
-            self.entity_additions_map.insert(id, vec![entity]);
+        let pending_entities = if obj.contains_key("entity") {
+            vec![ResourceId::parse(&req_string(obj, "entity")?)?]
         } else if obj.contains_key("entities") {
             let mut list = Vec::new();
             for elem in req_array(obj, "entities")? {
                 list.push(ResourceId::parse(&elem.gson_as_string("entities")?)?);
             }
-            self.entity_additions_map.insert(id, list);
+            list
         } else {
             return Err("Missing 'entity' or 'entities' property".to_owned());
-        }
+        };
 
         if obj.contains_key("color") {
             mst.set_color(parse_hex(&req_string(obj, "color")?, "color")?);
@@ -1303,6 +1317,8 @@ impl CustomizationEngine {
         if obj.contains_key("enabled") {
             mst.enabled = req_bool(obj, "enabled")?;
         }
+        // Commit deferred entity additions only after all fields validate.
+        self.entity_additions_map.insert(id, pending_entities);
         Ok(mst)
     }
 
@@ -1521,7 +1537,15 @@ impl CustomizationEngine {
         id: &ResourceId,
         obj: &BTreeMap<String, JsonValue>,
     ) -> Result<(), String> {
-        // Validate tier/type references before borrowing `crops` mutably.
+        if !self.crops.contains_key(id) {
+            return Err(format!("Unknown crop id: {id}"));
+        }
+        // Validate all fields before mutating `crop` or `crux_map`.
+        let new_name = if obj.contains_key("name") {
+            Some(req_string(obj, "name")?)
+        } else {
+            None
+        };
         let new_tier = if obj.contains_key("tier") {
             let raw = req_string(obj, "tier")?;
             let tier_id = ResourceId::parse(&raw)?;
@@ -1542,15 +1566,55 @@ impl CustomizationEngine {
         } else {
             None
         };
+        let new_ingredient = if obj.contains_key("ingredient") {
+            Some(parse_ingredient(req_object(obj, "ingredient")?)?)
+        } else {
+            None
+        };
+        let new_chance = if obj.contains_key("baseSecondaryChance") {
+            Some(req_double(obj, "baseSecondaryChance")?)
+        } else {
+            None
+        };
+        let new_respects = if obj.contains_key("respectsEffectiveFarmland") {
+            Some(req_bool(obj, "respectsEffectiveFarmland")?)
+        } else {
+            None
+        };
+        let new_enabled = if obj.contains_key("enabled") {
+            Some(req_bool(obj, "enabled")?)
+        } else {
+            None
+        };
+        let pending_crux: Option<Option<ResourceId>> = match obj.get("crux") {
+            Some(JsonValue::Null) => Some(None),
+            Some(val) => Some(Some(ResourceId::parse(&val.gson_as_string("crux")?)?)),
+            None => None,
+        };
+        let new_glint = if obj.contains_key("glint") {
+            Some(req_bool(obj, "glint")?)
+        } else {
+            None
+        };
+        let mut new_biomes = Vec::new();
+        if obj.contains_key("biomes") {
+            for elem in req_array(obj, "biomes")? {
+                new_biomes.push(ResourceId::parse(&elem.gson_as_string("biomes")?)?);
+            }
+        }
+        let new_essence = if obj.contains_key("essence") {
+            Some(ResourceId::parse(&req_string(obj, "essence")?)?)
+        } else {
+            None
+        };
+        let mut pending_recipes = self.crops.get(id).unwrap().recipes;
+        if obj.contains_key("recipes") {
+            apply_recipe_config(&mut pending_recipes, req_object(obj, "recipes")?)?;
+        }
 
-        let mut pending_crux: Option<Option<ResourceId>> = None;
-        let crop = self
-            .crops
-            .get_mut(id)
-            .ok_or_else(|| format!("Unknown crop id: {id}"))?;
-
-        if obj.contains_key("name") {
-            crop.display_name = Some(req_string(obj, "name")?);
+        let crop = self.crops.get_mut(id).unwrap();
+        if let Some(name) = new_name {
+            crop.display_name = Some(name);
         }
         if let Some(t) = new_tier {
             crop.tier = t;
@@ -1558,40 +1622,28 @@ impl CustomizationEngine {
         if let Some(t) = new_type {
             crop.crop_type = t;
         }
-        if obj.contains_key("ingredient") {
-            crop.crafting_material = parse_ingredient(req_object(obj, "ingredient")?)?;
+        if let Some(ing) = new_ingredient {
+            crop.crafting_material = ing;
         }
-        if obj.contains_key("baseSecondaryChance") {
-            crop.base_secondary_chance = req_double(obj, "baseSecondaryChance")?;
+        if let Some(chance) = new_chance {
+            crop.base_secondary_chance = chance;
         }
-        if obj.contains_key("respectsEffectiveFarmland") {
-            crop.respects_effective_farmland = req_bool(obj, "respectsEffectiveFarmland")?;
+        if let Some(respects) = new_respects {
+            crop.respects_effective_farmland = respects;
         }
-        if obj.contains_key("enabled") {
-            crop.enabled = req_bool(obj, "enabled")?;
+        if let Some(enabled) = new_enabled {
+            crop.enabled = enabled;
         }
-        if let Some(crux_val) = obj.get("crux") {
-            if matches!(crux_val, JsonValue::Null) {
-                pending_crux = Some(None);
-            } else {
-                pending_crux = Some(Some(ResourceId::parse(&crux_val.gson_as_string("crux")?)?));
-            }
+        if let Some(glint) = new_glint {
+            crop.has_effect = glint;
         }
-        if obj.contains_key("glint") {
-            crop.has_effect = req_bool(obj, "glint")?;
+        for biome in new_biomes {
+            crop.required_biomes.insert(biome);
         }
-        if obj.contains_key("biomes") {
-            for elem in req_array(obj, "biomes")? {
-                crop.required_biomes
-                    .push(ResourceId::parse(&elem.gson_as_string("biomes")?)?);
-            }
+        if let Some(essence) = new_essence {
+            crop.essence_item = Some(essence);
         }
-        if obj.contains_key("essence") {
-            crop.essence_item = Some(ResourceId::parse(&req_string(obj, "essence")?)?);
-        }
-        if obj.contains_key("recipes") {
-            apply_recipe_config(&mut crop.recipes, req_object(obj, "recipes")?)?;
-        }
+        crop.recipes = pending_recipes;
         if let Some(c) = pending_crux {
             self.crux_map.insert(id.clone(), c);
         }
@@ -1966,7 +2018,21 @@ fn parse_ingredient(obj: &BTreeMap<String, JsonValue>) -> Result<LazyIngredient,
         Ok(LazyIngredient::Tag(req_string(obj, "tag")?))
     } else if obj.contains_key("item") {
         let id = ResourceId::parse(&req_string(obj, "item")?)?;
-        let components = obj.get("components").cloned();
+        let components = match obj.get("components") {
+            Some(JsonValue::Object(map)) => {
+                for key in map.keys() {
+                    let clean = key.strip_prefix('!').unwrap_or(key);
+                    ResourceId::parse(clean).map_err(|_| {
+                        format!("Invalid component id '{key}' in ingredient components")
+                    })?;
+                }
+                Some(JsonValue::Object(map.clone()))
+            }
+            Some(_) => {
+                return Err("Expected ingredient 'components' to be a JsonObject".to_owned());
+            }
+            None => None,
+        };
         Ok(LazyIngredient::Item { id, components })
     } else {
         Err("Ingredient must have either 'item' or 'tag' property".to_owned())

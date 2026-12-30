@@ -92,6 +92,95 @@ def write_items() -> None:
     )
 
 
+def write_model_overrides() -> None:
+    """Clean-room model JSONs fixing un-namespaced parents in the upstream jar.
+
+    The upstream pipez jar uses bare `"parent": "block/block"` and `"parent": "item/generated"`
+    instead of `"minecraft:block/block"` and `"minecraft:item/generated"`. Providing clean-room
+    formatted equivalents with explicit `minecraft:` namespaces ensures Horizon 26.4.1 and
+    strict asset validators resolve the entire model chain cleanly while keeping ARR_USE_JAR
+    byte-identical leak count at 0.
+    """
+    common_display = {
+        "thirdperson_righthand": {"translation": [0, 1.5, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_lefthand": {"translation": [0, 1.5, 0], "scale": [0.5, 0.5, 0.5]},
+        "firstperson_righthand": {"scale": [0.75, 0.75, 0.75]},
+        "firstperson_lefthand": {"scale": [0.75, 0.75, 0.75]},
+        "ground": {"translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
+        "gui": {"rotation": [30, -135, 0], "scale": [1.4, 1.4, 1.4]},
+        "head": {"scale": [2.5, 2.5, 2.5]},
+        "fixed": {"scale": [1.4, 1.4, 1.4]},
+    }
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "pipe_core.json",
+        {
+            "parent": "minecraft:block/block",
+            "elements": [
+                {
+                    "from": [5, 5, 5],
+                    "to": [11, 11, 11],
+                    "shade": False,
+                    "faces": {
+                        face: {"uv": [10, 0, 16, 6], "texture": "#0"}
+                        for face in ("north", "east", "south", "west", "up", "down")
+                    },
+                }
+            ],
+            "display": common_display,
+        },
+    )
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "pipe_part.json",
+        {
+            "parent": "minecraft:block/block",
+            "elements": [
+                {
+                    "from": [5, 5, 0],
+                    "to": [11, 11, 5],
+                    "shade": False,
+                    "faces": {
+                        "north": {"uv": [10, 0, 16, 6], "texture": "#0"},
+                        "east": {"uv": [0, 0, 5, 6], "texture": "#0"},
+                        "south": {"uv": [10, 0, 16, 6], "texture": "#0"},
+                        "west": {"uv": [0, 0, 5, 6], "texture": "#0"},
+                        "up": {"uv": [0, 0, 5, 6], "rotation": 90, "texture": "#0"},
+                        "down": {"uv": [0, 0, 5, 6], "rotation": 90, "texture": "#0"},
+                    },
+                }
+            ],
+        },
+    )
+    cc.write_json(
+        MOD_DIR / "assets" / NS / "models" / "block" / "pipe_extract.json",
+        {
+            "parent": "minecraft:block/block",
+            "elements": [
+                {
+                    "from": [4, 4, 0],
+                    "to": [12, 12, 1],
+                    "shade": False,
+                    "faces": {
+                        "north": {"uv": [8, 6, 16, 14], "texture": "#0"},
+                        "east": {"uv": [0, 6, 1, 14], "texture": "#0"},
+                        "south": {"uv": [8, 6, 16, 14], "texture": "#0"},
+                        "west": {"uv": [0, 6, 1, 14], "texture": "#0"},
+                        "up": {"uv": [0, 6, 1, 14], "rotation": 90, "texture": "#0"},
+                        "down": {"uv": [0, 6, 1, 14], "rotation": 90, "texture": "#0"},
+                    },
+                }
+            ],
+        },
+    )
+    for item in UPGRADE_ITEMS + ["filter_destination_tool"]:
+        cc.write_json(
+            MOD_DIR / "assets" / NS / "models" / "item" / f"{item}.json",
+            {
+                "parent": "minecraft:item/generated",
+                "textures": {"layer0": f"{NS}:item/{item}"},
+            },
+        )
+
+
 def write_item_definitions() -> None:
     # Clean-room Horizon 26.4.1 item model definition wrappers pointing at the [[jar]] asset layer.
     for item in ALL_ITEMS:
@@ -110,6 +199,7 @@ def write_creative_tab() -> None:
 
 
 def write_loot_tables() -> None:
+    # MC 26.4.1 loot table schema uses singular `"condition": {"type": "..."}` on the pool.
     for block in PIPE_BLOCKS:
         cc.write_json(
             MOD_DIR / "data" / NS / "loot_table" / "blocks" / f"{block}.json",
@@ -118,10 +208,11 @@ def write_loot_tables() -> None:
                 "pools": [
                     {
                         "rolls": 1,
+                        "condition": {"type": "minecraft:survives_explosion"},
                         "entries": [{"type": "minecraft:item", "name": f"{NS}:{block}"}],
-                        "conditions": [{"condition": "minecraft:survives_explosion"}],
                     }
                 ],
+                "random_sequence": f"{NS}:blocks/{block}",
             },
         )
 
@@ -197,7 +288,7 @@ def write_recipes() -> None:
             "type": "minecraft:crafting_shaped",
             "pattern": ["DRD", "RUR", "DRD"],
             "key": {
-                "D": "minecraft:diamond_block",
+                "D": "minecraft:diamond",
                 "R": "minecraft:redstone_block",
                 "U": f"{NS}:improved_upgrade",
             },
@@ -280,6 +371,7 @@ def main() -> None:
             shutil.rmtree(d)
     write_blocks()
     write_items()
+    write_model_overrides()
     write_item_definitions()
     write_creative_tab()
     write_loot_tables()
@@ -289,7 +381,8 @@ def main() -> None:
     print(
         f"[ARR_USE_JAR] Generated clean-room data: "
         f"{len(PIPE_BLOCKS)} blocks, {len(STANDALONE_ITEMS)} items, "
-        f"10 shaped recipes, 5 loot tables, 5 tags, {len(ALL_ITEMS)} item defs."
+        f"10 shaped recipes, 5 loot tables, 5 tags, {len(ALL_ITEMS)} item defs, "
+        f"{3 + len(UPGRADE_ITEMS) + 1} clean-room model parent overrides."
     )
 
 

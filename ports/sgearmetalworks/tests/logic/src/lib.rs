@@ -29,7 +29,7 @@ mod tests {
         assert_eq!(MOLTEN_FLUIDS.iter().filter(|f| f.from_silent_gems).count(), 21);
         assert_eq!(GEAR_CASTS.len(), 35);
         assert_eq!(GEAR_CASTS.iter().filter(|c| c.is_mod_cast).count(), 34);
-        assert_eq!(GEAR_CASTS.iter().filter(|c| c.has_uru_override).count(), 30);
+        assert_eq!(GEAR_CASTS.iter().filter(|c| c.has_uru_override).count(), 33);
         assert_eq!(ALLOY_RECIPES.len(), 6);
         assert_eq!(BLUEPRINT_OVERRIDES.len(), 35);
         assert_eq!(MATERIAL_CATEGORIES.len(), 62);
@@ -144,8 +144,19 @@ mod tests {
             match_uru_casting("silentgear:sword_blade", "silentgear:iron", 180).unwrap_err(),
             CastingError::RequiresInfusingCast
         );
+        let uru_ring = match_uru_casting("silentgear:ring_shank", "silentgear:tyrian_steel", 180).unwrap();
+        assert_eq!(uru_ring.fluid_consumed_mb, 180);
+        assert!(uru_ring.consume_cast);
+        let uru_bracelet = match_uru_casting("silentgear:bracelet_band", "silentgear:tyrian_steel", 270).unwrap();
+        assert_eq!(uru_bracelet.fluid_consumed_mb, 270);
+        let uru_necklace = match_uru_casting("silentgear:necklace_chain", "silentgear:tyrian_steel", 270).unwrap();
+        assert_eq!(uru_necklace.fluid_consumed_mb, 270);
         assert_eq!(
-            match_uru_casting("silentgear:ring_shank", "silentgear:tyrian_steel", 180).unwrap_err(),
+            match_uru_casting("silentgear:rod", "silentgear:tyrian_steel", 180).unwrap_err(),
+            CastingError::RequiresInfusingCast
+        );
+        assert_eq!(
+            match_uru_casting("silentgear:tip", "silentgear:tyrian_steel", 180).unwrap_err(),
             CastingError::RequiresInfusingCast
         );
 
@@ -173,6 +184,28 @@ mod tests {
         let tyrian = find_alloy("molten_tyrian_steel").unwrap();
         assert_eq!(tyrian.result_mb, 360);
         assert_eq!(tyrian.inputs.len(), 4);
+
+        let matched = match_alloy_inputs(
+            &[("c:molten_gold", 90), ("c:molten_blaze", 200)],
+            false,
+        )
+        .unwrap();
+        assert_eq!(matched.id, "molten_blaze_gold");
+
+        let uru_atm = match_alloy_inputs(
+            &[
+                ("c:molten_heavy_core", 180),
+                ("c:meat", 180),
+                ("c:molten_tyrian_steel", 90),
+                ("allthemodium:molten_allthemodium", 90),
+                ("allthemodium:molten_vibranium", 90),
+                ("allthemodium:molten_unobtainium", 90),
+            ],
+            true,
+        )
+        .unwrap();
+        assert_eq!(uru_atm.id, "molten_uru_metal_atm");
+        assert!(match_alloy_inputs(&[("c:molten_gold", 90)], false).is_none());
     }
 
     #[test]
@@ -204,6 +237,8 @@ mod tests {
         assert_eq!(evaluate_uru_defense("minecraft:lava", 4.0, 0, true), 0.0);
         assert_eq!(evaluate_uru_defense("minecraft:on_fire", 1.0, 0, true), 0.0);
         assert_eq!(evaluate_uru_defense("minecraft:hot_floor", 1.0, 0, true), 0.0);
+        assert_eq!(evaluate_uru_defense("minecraft:fireball", 6.0, 0, true), 0.0);
+        assert_eq!(evaluate_uru_defense("minecraft:unattributed_fireball", 6.0, 0, true), 0.0);
         assert_eq!(evaluate_uru_defense("minecraft:lava", 4.0, 4, false), 4.0);
     }
 

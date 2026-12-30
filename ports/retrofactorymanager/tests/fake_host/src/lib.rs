@@ -134,8 +134,12 @@ mod tests {
             .unwrap();
         assert!(generated.contains("NAME \"sorter\""));
         assert!(generated.contains("EVERY 20 TICKS DO"));
-        assert!(generated.contains("INPUT FROM chests"));
-        assert!(generated.contains("OUTPUT TO furnace"));
+        let in_idx = generated.find("INPUT FROM chests").unwrap();
+        let out_idx = generated.find("OUTPUT TO furnace").unwrap();
+        assert!(
+            in_idx < out_idx,
+            "INPUT must appear before OUTPUT when wired 1->2->3:\n{generated}"
+        );
 
         let embed = rfm
             .state
@@ -252,5 +256,210 @@ mod tests {
             };
             assert_eq!(rfm.run_mod_command(&mut host, &mut ev2), Flow::Continue);
         });
+    }
+
+    #[test]
+    fn command_placeholders_all_use_name_colon_kind() {
+        for usage in COMMANDS {
+            let mut rest = usage;
+            while let Some(open) = rest.find('<') {
+                let after = &rest[open + 1..];
+                let close = after.find('>').expect("unclosed placeholder");
+                let inner = &after[..close];
+                let (name, kind) = inner.split_once(':').expect("placeholder must use <name:kind>");
+                assert!(!name.is_empty() && !kind.is_empty(), "bad placeholder in {usage}");
+                rest = &after[close + 1..];
+            }
+        }
+    }
+
+    #[test]
+    fn rename_disconnect_remove_and_plain_import_commands_work() {
+        let rfm = Retrofactorymanager::default();
+        let src = console_source();
+
+        let ren = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "rename"],
+                    vec![("name", CommandArgumentValue::String("renamed_prog".into()))],
+                ),
+            )
+            .unwrap();
+        assert!(ren.contains("renamed_prog"));
+
+        rfm.state.execute_command(
+            &src,
+            &make_inv(
+                &["rfm", "add", "timer"],
+                vec![("ticks", CommandArgumentValue::Integer(20))],
+            ),
+        );
+        rfm.state.execute_command(
+            &src,
+            &make_inv(
+                &["rfm", "add", "input"],
+                vec![("label", CommandArgumentValue::String("in_box".into()))],
+            ),
+        );
+        rfm.state.execute_command(
+            &src,
+            &make_inv(
+                &["rfm", "add", "output"],
+                vec![("label", CommandArgumentValue::String("out_box".into()))],
+            ),
+        );
+        rfm.state.execute_command(
+            &src,
+            &make_inv(
+                &["rfm", "connect"],
+                vec![
+                    ("from_index", CommandArgumentValue::Integer(1)),
+                    ("pin", CommandArgumentValue::String("exec".into())),
+                    ("to_index", CommandArgumentValue::Integer(2)),
+                ],
+            ),
+        );
+        rfm.state.execute_command(
+            &src,
+            &make_inv(
+                &["rfm", "connect"],
+                vec![
+                    ("from_index", CommandArgumentValue::Integer(2)),
+                    ("pin", CommandArgumentValue::String("exec".into())),
+                    ("to_index", CommandArgumentValue::Integer(3)),
+                ],
+            ),
+        );
+
+        let nodes = rfm
+            .state
+            .execute_command(&src, &make_inv(&["rfm", "nodes"], vec![]))
+            .unwrap();
+        assert!(nodes.contains("#1 Timer"));
+        assert!(nodes.contains("#2 Input"));
+        assert!(nodes.contains("#3 Output"));
+
+        let edges = rfm
+            .state
+            .execute_command(&src, &make_inv(&["rfm", "edges"], vec![]))
+            .unwrap();
+        assert!(edges.contains("#1 (ExecOut) -> #2"));
+        assert!(edges.contains("#2 (ExecOut) -> #3"));
+
+        let disc = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "disconnect"],
+                    vec![
+                        ("from_index", CommandArgumentValue::Integer(2)),
+                        ("pin", CommandArgumentValue::String("exec".into())),
+                    ],
+                ),
+            )
+            .unwrap();
+        assert!(disc.contains("Disconnected #2"));
+
+        let disc_again = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "disconnect"],
+                    vec![
+                        ("from_index", CommandArgumentValue::Integer(2)),
+                        ("pin", CommandArgumentValue::String("exec".into())),
+                    ],
+                ),
+            )
+            .unwrap();
+        assert!(disc_again.contains("No wire"));
+
+        let rem = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "remove"],
+                    vec![("index", CommandArgumentValue::Integer(3))],
+                ),
+            )
+            .unwrap();
+        assert!(rem.contains("Removed node #3"));
+
+        let imp = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "import"],
+                    vec![(
+                        "sfml",
+                        CommandArgumentValue::String(
+                            "NAME \"plain\"\nEVERY 20 TICKS DO\n    INPUT FROM a\n    OUTPUT TO b\nEND".into(),
+                        ),
+                    )],
+                ),
+            )
+            .unwrap();
+        assert!(imp.contains("Imported 3 nodes (lossless)"));
+        let status = rfm
+            .state
+            .execute_command(&src, &make_inv(&["rfm", "status"], vec![]))
+            .unwrap();
+        assert!(status.contains("'plain'"));
+    }
+
+    #[test]
+    fn negative_indices_and_unknown_editor_fail_cleanly() {
+        let rfm = Retrofactorymanager::default();
+        let src = console_source();
+
+        let bad_conn = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "connect"],
+                    vec![
+                        ("from_index", CommandArgumentValue::Integer(-1)),
+                        ("pin", CommandArgumentValue::String("exec".into())),
+                        ("to_index", CommandArgumentValue::Integer(1)),
+                    ],
+                ),
+            )
+            .unwrap();
+        assert!(bad_conn.contains("not found"));
+
+        let bad_ed = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "editor"],
+                    vec![("editor", CommandArgumentValue::String("bogus:editor".into()))],
+                ),
+            )
+            .unwrap();
+        assert!(bad_ed.contains("Unknown editor"));
+
+        let bad_pin = rfm
+            .state
+            .execute_command(
+                &src,
+                &make_inv(
+                    &["rfm", "disconnect"],
+                    vec![
+                        ("from_index", CommandArgumentValue::Integer(1)),
+                        ("pin", CommandArgumentValue::String("nope".into())),
+                    ],
+                ),
+            )
+            .unwrap();
+        assert!(bad_pin.contains("Unknown pin"));
     }
 }

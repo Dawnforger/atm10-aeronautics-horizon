@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "GGG"
+  ],
+  "key": {
+    "G": "xycraft_world:glass_viewer_glowing",
+    "C": "minecraft:chorus_fruit"
+  },
+  "result": {
+    "id": "xycraft_world:glass_viewer_phantom_glowing",
+    "count": 8
+  }
+}

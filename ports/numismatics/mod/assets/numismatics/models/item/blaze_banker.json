@@ -1,1 +1,3 @@
-{"parent":"create:block/blaze_burner/block"}
+{
+  "parent": "numismatics:block/blaze_banker"
+}

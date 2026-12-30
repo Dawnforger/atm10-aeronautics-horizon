@@ -34,9 +34,25 @@ def main():
         data["values"] = new_values
         cc.write_json(wrenches_tag, data)
 
+    # Preserve upstream attribution inside the mod dir (and check .hmod packing).
+    notice_src = PORT_DIR / "NOTICE"
+    stale_asset_notice = MOD_DIR / "assets" / "struts" / "NOTICE"
+    if stale_asset_notice.exists():
+        stale_asset_notice.unlink()
+    if notice_src.exists():
+        (MOD_DIR / "NOTICE").write_text(notice_src.read_text(encoding="utf-8"), encoding="utf-8")
+
+    # Add display name for struts:girder_strut_structure while preserving extracted upstream lang keys.
+    lang_path = MOD_DIR / "assets" / "struts" / "lang" / "en_us.json"
+    if lang_path.exists():
+        lang_data = json.loads(lang_path.read_text(encoding="utf-8"))
+        lang_data.setdefault("block.struts.girder_strut_structure", "Girder Strut Structure")
+        cc.write_json(lang_path, lang_data)
+
     # Declare struts:girder_strut_structure matching StrutBlocks.java:
     # strength(3.0, 6.0), SoundType.NETHERITE_BLOCK, noOcclusion, noCollission, noLootTable,
-    # WATERLOGGED property, no BlockItem, invisible render shape.
+    # replaceable(), mapColor(MapColor.METAL = 6), pushReaction(PushReaction.DESTROY via BlockPart),
+    # WATERLOGGED property, no BlockItem, invisible render shape (empty block model).
     cc.write_json(
         MOD_DIR / "data" / "struts" / "horizon" / "block" / "girder_strut_structure.json",
         {
@@ -48,6 +64,8 @@ def main():
                 "sounds": "minecraft:netherite_block",
                 "requires_tool": False,
                 "occludes": False,
+                "replaceable": True,
+                "map_color": 6,
             },
             "shapes": {"default": []},
             "collision_shapes": {"default": []},

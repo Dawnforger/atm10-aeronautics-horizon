@@ -1,5 +1,5 @@
 {
-  "parent": "domum_ornamentum:item/fancy_door_spec",
+  "parent": "domum_ornamentum:item/door/fancy/door_full_spec",
   "display": {
     "firstperson_lefthand": {
       "rotation": [

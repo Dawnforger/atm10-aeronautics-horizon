@@ -1,0 +1,17 @@
+{
+  "port_id": "expandedae",
+  "verdict": "APPROVED",
+  "parity_pct": 64,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "External dependencies not yet ported to Horizon 0342a42: ae2, extendedae, megacells, ae2wtlib_api/ae2wtlib, curios, appflux, advancedae, jei, emi. 21/41 upstream self-contained crafting recipes (+21 clean-room recipe advancements) are active; 14/41 standard cross-mod crafting recipes are inlined in src/optional_data.rs and gated via Hooks::data_pack_files on cached ctx.mods(); the remaining 6 use ae2wtlib:combine/ae2wtlib:upgrade custom recipe serializers.",
+    "25 Java Mixin injections (mixins.expandedae.json) targeting AE2 PatternProviderLogic, CraftingCPUCluster, ControllerValidator, ProcessingEncodingPanel, CPUSelectionList, CraftConfirmScreen, and ModelBakery cannot inject into Java classes on Horizon; equivalent pure-Rust rules are exposed via rules.rs, block/item interactions, and /expandedae commands.",
+    "No live AE2 grid/ME network, storage cell I/O, or cable-bus part attachment API on Horizon 0342a42 yet; exp_pattern_provider, exp_io_port, and colorable_drive persist standalone block-entity state in NBT (eae_state) and expose interactive cycling/upgrades.",
+    "No Curios accessory slot API on Horizon 0342a42 for wireless_exp_encoding_terminal.",
+    "AE2 custom screen JSON layouts (assets/ae2/screens/*), ExpCraftingUnitModelProvider formed connected-texture models, and ExpHighlightHandler world overlay are deferred without AE2's client UI framework. Upstream expandedae-2.1.1.jar omits block.expandedae.colorable_drive from en_us.json (left un-overridden in mod/assets/ so jar lang keeps all 69 upstream translations intact)."
+  ],
+  "notes": "ARR_USE_JAR. Verified dist/expandedae.hmod (84,549 B, 168 entries, SHA-256 7e9f85992e75dab34fa1c0ad3dc67af952a4c4a1c2091f2650a5e44c7358c515, 24 declared blocks, 7 standalone items, texture_audit 100% ok=True arr=0, STATIC_OK #248). Live wave_verify.py passed 52/52 steps in 8.61s with 0 log_errors: ping/status/tiers (1m=1048576)/ioport (2103 AE/t)/scaled(8,-2)/format(4.19M)/all 4 blockmode checks (default allows gold_ingot vs iron_ingot, blocks iron_ingot vs iron_ingot; smart allows; all blocks)/upgrades/controller config/gives/5 assert_block/4 loot give mine + assert_inventory min=1. Visual check PASS 18/18 across expandedae_blocks.png (12/12) and expandedae_extra_blocks.png (6/6), 0 texture warnings (pre-pack 'missing block model' lines are benign early-pass warnings)."
+}

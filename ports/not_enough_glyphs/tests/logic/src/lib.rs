@@ -104,9 +104,18 @@ mod tests {
         assert_eq!(evaluate_filter("glyph_filter_item", item, 0, &mut rng), Some(true));
         assert_eq!(evaluate_filter("glyph_filter_living", item, 0, &mut rng), Some(false));
 
-        let block = TargetSnapshot { is_block: true, ..Default::default() };
+        let block = TargetSnapshot { is_block: true, light_level: 9, ..Default::default() };
         assert_eq!(evaluate_filter("glyph_filter_block", block, 0, &mut rng), Some(true));
         assert_eq!(evaluate_filter("glyph_filter_unknown", block, 0, &mut rng), None);
+
+        // Upstream FilterLight/FilterDark adjust the threshold by amp (8.0 + amp).
+        assert_eq!(evaluate_filter("glyph_filter_light", block, 0, &mut rng), Some(true));
+        assert_eq!(evaluate_filter("glyph_filter_dark", block, 0, &mut rng), Some(false));
+        assert_eq!(evaluate_filter("glyph_filter_light", block, 2, &mut rng), Some(false)); // 9 < 10
+        assert_eq!(evaluate_filter("glyph_filter_dark", block, 2, &mut rng), Some(true));   // 9 < 10
+        let dim = TargetSnapshot { is_block: true, light_level: 6, ..Default::default() };
+        assert_eq!(evaluate_filter("glyph_filter_light", dim, -2, &mut rng), Some(true));   // 6 >= 6
+        assert_eq!(evaluate_filter("glyph_filter_dark", dim, -2, &mut rng), Some(false));   // 6 < 6
 
         // Statistical sanity on FilterRandom over 1000 draws.
         let mut hits = 0;
@@ -160,8 +169,76 @@ mod tests {
         assert!((stuffed_explosion_chance(0) - 0.1).abs() < 1e-9);
         assert!((stuffed_explosion_chance(15) - 1.0).abs() < 1e-9);
 
-        assert!((flatten_damage(2.0, 1.0) - 5.0).abs() < 1e-5);
+        // Exact upstream EffectFlatten formula:
+        // hardness=0 -> h=0 -> raw=0 -> clamped to 0.5
         assert!((flatten_damage(0.0, 0.0) - 0.5).abs() < 1e-5);
+        // hardness=1.5 (stone) -> h=sqrt(1.5)*4=4.899 -> 0.165*4.899*1*3.5=2.829
+        let stone = flatten_damage(1.5, 0.0);
+        assert!((stone - (0.165 * (1.5_f32.sqrt() * 4.0) * 3.5)).abs() < 1e-4, "stone={stone}");
+        // hardness=50 (obsidian) and -1 (unbreakable) map identically:
+        // h=sqrt(50)*4=28.284 -> softcap: 10+(18.284/4)=14.571 -> 0.165*14.571*3.5=8.4148
+        let obsidian = flatten_damage(50.0, 0.0);
+        let unbreakable = flatten_damage(-1.0, 0.0);
+        assert!((obsidian - unbreakable).abs() < 1e-5);
+        assert!((obsidian - 8.4148).abs() < 1e-3, "obsidian={obsidian}");
+        // Amplified obsidian scales by (amp + 1) and clamps at 500.0
+        assert!((flatten_damage(50.0, 1.0) - obsidian * 2.0).abs() < 1e-3);
+        assert_eq!(flatten_damage(50.0, 100.0), 500.0);
+    }
+
+    #[test]
+    fn contingency_thresholds_and_spell_binder_combat_rolls() {
+        assert_eq!(fall_contingency_threshold(0), 5.0);
+        assert_eq!(fall_contingency_threshold(2), 7.0);
+        assert_eq!(fall_contingency_threshold(-3), 2.0);
+        assert_eq!(fall_contingency_threshold(-10), 0.0);
+
+        assert!((heroics_health_threshold(0) - 0.2).abs() < 1e-6);
+        assert!((heroics_health_threshold(3) - 0.5).abs() < 1e-6);
+        assert!((heroics_health_threshold(10) - 1.0).abs() < 1e-6);
+
+        let mut tracker = ContingencyTracker::default();
+        tracker.arm(
+            ActiveContingency::new(ContingencyTrigger::Fall, 10, "fall_7")
+                .with_threshold(fall_contingency_threshold(2)),
+        );
+        assert!(tracker.trigger_fall(5.0).is_none());
+        assert_eq!(tracker.trigger_fall(7.0).unwrap().label, "fall_7");
+
+        // All 45 glyph IDs and 13 thread IDs are unique and valid Horizon identifiers.
+        let mut seen = std::collections::BTreeSet::new();
+        for g in GLYPHS {
+            assert!(is_valid_id(g.id), "invalid glyph id {}", g.id);
+            assert!(seen.insert(g.id), "duplicate glyph id {}", g.id);
+        }
+        for t in THREADS {
+            assert!(is_valid_id(t.id), "invalid thread id {}", t.id);
+            assert!(seen.insert(t.id), "duplicate thread id {}", t.id);
+        }
+
+        // Spell damage bonus + crit/wild-magic rolls work deterministically.
+        let mut binder = SpellBinderState::default();
+        assert_eq!(binder.toggle_thread("thread_slow_power"), Some(true));
+        assert_eq!(binder.toggle_thread("thread_scritchance"), Some(true));
+        assert_eq!(binder.toggle_thread("thread_scritdamage"), Some(true));
+        assert_eq!(binder.toggle_thread("thread_wild_magic"), Some(true));
+        let mut rng = Rng::new(77);
+        let mut crits = 0;
+        let mut wilds = 0;
+        for _ in 0..1000 {
+            let (dmg, crit) = binder.apply_spell_damage(10.0, &mut rng);
+            if crit {
+                crits += 1;
+                assert!((dmg - 11.0 * 1.75).abs() < 1e-6);
+            } else {
+                assert!((dmg - 11.0).abs() < 1e-6);
+            }
+            if binder.roll_wild_magic(&mut rng) {
+                wilds += 1;
+            }
+        }
+        assert!((60..=145).contains(&crits), "expected ~100 crits, got {crits}");
+        assert!((290..=410).contains(&wilds), "expected ~350 wild procs, got {wilds}");
     }
 
     #[test]

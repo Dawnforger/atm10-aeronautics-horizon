@@ -3,18 +3,18 @@
   "pkg_id": "supplementaries",
   "mode": "native",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 28,
-  "tests_summary": "12 logic tests passed; 6 FakeHost SDK tests passed; build_content (60 blocks, 18 items, 66 recipes, 59 loot tables, 78 item stubs); cargo-horizon-mod build + check passed (ARR_USE_JAR verified, portable native .hmod, libsupplementaries.so built)",
+  "status": "approved",
+  "parity_pct": 31,
+  "tests_summary": "13 logic tests passed; 6 FakeHost SDK tests passed; build_content (60 blocks, 18 items, 74 recipes, 59 loot tables, 78 item stubs, 17 clean-room model overrides, 3 blockstate overrides); texture_audit 100% ok=True (blk=60/60 itm=78/78 furn=0 fb=0 ldr=0(up:32) mtex=0 arr=0); cargo-horizon-mod build + check passed (ARR_USE_JAR verified, 0 media/ARR leaks, portable native .hmod, libsupplementaries.so built)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/supplementaries.hmod",
   "gaps": [
     "211 of 271 upstream blockstates (mostly 16-color awning/bunting/flag/present/trapped_present/candle_holder variants, slab/stair/wall variants, lumisene fluid, cannon/faucet/crystal_display/statue/goblet/fire_pit/way_sign/timber braces) not yet declared",
     "Custom entities & projectiles (cannon boats, dispenser minecarts, red merchant, plunderer, hat stand, falling ash/urn/sack, thrown bomb/brick/slingshot/rope_arrow entities) not yet implemented \u2014 items currently apply server-side rules directly",
-    "Custom block entity renderers & GUIs (blackboard pixel editor, notice board, safe/sack/present inventories, animated globe/hourglass/clock hands/bellows, crystal display, shaders) not ported",
+    "Custom block entity renderers & GUIs (blackboard pixel editor, notice board, safe/sack/present inventories, animated globe/hourglass/clock hands/bellows, crystal display, shaders) not ported; bubble_block/jar/cage/blackboard/altimeter use static clean-room model overrides instead of builtin/entity renderers",
     "95 upstream bytecode mixins (vanilla block/item interaction overrides, piston moving block cooperation, shulker/falling block hooks) have no 1:1 Horizon hook equivalent",
-    "RedstoneIlluminatorBlock dynamic dimming requires reading neighbor signal inside light_emission (LevelHost is not passed to light_emission in Horizon 0342a42)",
+    "speedometer and flint_shard have no PNG textures in supplementaries-1.21.1-4.0.2-neoforge.jar (and flint_shard has no upstream class/lang key), so clean-room vanilla clock_00 / flint item icons are used as overrides",
     "Worldgen structures/features (way signs, wild flax, urns, mineshaft elevators), soft fluid system (lumisene), Curios/Trinkets quiver & lunch basket slots, flute note-block audio playback, and 60 optional mod integrations (Create, Farmer's Delight, Sable, Amendments, etc.) not ported",
-    "Live headless test deferred to orchestrator wave-level native-build (do not run horizon-launcher native-build per worker instructions)"
+    "Live headless test deferred to verifier (`tests/headless_spec.json` updated to idempotent y=100 platform with 18 placed blocks, 7 commands, loot give + assert_inventory, and strict forbidden log patterns)"
   ]
 }

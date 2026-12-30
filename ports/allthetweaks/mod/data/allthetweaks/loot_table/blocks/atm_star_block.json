@@ -2,19 +2,16 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "allthetweaks:atm_star_block"
         }
-      ],
-      "rolls": 1.0
+      ]
     }
   ],
   "random_sequence": "allthetweaks:blocks/atm_star_block"

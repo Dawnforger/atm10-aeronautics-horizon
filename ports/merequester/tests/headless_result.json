@@ -1,6 +1,6 @@
 {
   "mod_id": "merequester",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-67d86fb6a09a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -23,50 +23,115 @@
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Wireless ME Requester Terminal] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "3:command",
       "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
       "detail": "{\"chat\":[\"Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).\"],\"ok\":true}"
     },
     {
-      "step": "4:assert_message",
+      "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='minecraft:glass' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
-    },
-    {
-      "step": "5:command",
-      "ok": true,
-      "detail": "{\"chat\":[\"Standalone pattern for minecraft:glass: enabled.\"],\"ok\":true}"
+      "detail": "needle='minecraft:glass' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [Wireless ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"ME Requester tick complete: 1 requester(s), 1 transitioned.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Standalone pattern for minecraft:glass: enabled.\"],\"ok\":true}"
     },
     {
       "step": "7:command",
       "ok": true,
-      "detail": "{\"chat\":[\"ME Requester @ (0, 100, 0) [north | idle]: 1/5 configured, 0 active, tick=urgent\\n  [0] ON minecraft:glass (stock=0, target=32, batch=16, status=idle)\\n  [1] empty (status=idle)\\n  [2] empty (status=idle)\\n  [3] empty (status=idle)\\n  [4] empty (status=idle)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"ME Requester tick complete: 1 requester(s), 1 transitioned.\"],\"ok\":true}"
     },
     {
-      "step": "8:assert_message",
+      "step": "8:command",
       "ok": true,
-      "detail": "needle='1/5 configured' matched=True seen=['Standalone pattern for minecraft:glass: enabled.', 'Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
+      "detail": "{\"chat\":[\"ME Requester @ (0, 100, 0) [north | active]: 1/5 configured, 1 active, tick=same\\n  [0] ON minecraft:glass (stock=0, target=32, batch=16, status=link)\\n  [1] empty (status=idle)\\n  [2] empty (status=idle)\\n  [3] empty (status=idle)\\n  [4] empty (status=idle)\"],\"ok\":true}"
     },
     {
-      "step": "9:command",
+      "step": "9:assert_message",
       "ok": true,
-      "detail": "{\"chat\":[\"ME Requester Terminal (1 group(s)):\\n== ME Requester (1) ==\\n  ME Requester @ (0, 100, 0) [north | idle]: 1/5 configured, 0 active, tick=urgent\"],\"ok\":true}"
+      "detail": "needle='status=link' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [Wireless ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
     },
     {
-      "step": "10:assert_message",
+      "step": "10:command",
       "ok": true,
-      "detail": "needle='ME Requester Terminal' matched=True seen=['Standalone pattern for minecraft:glass: enabled.', 'Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
+      "detail": "{\"chat\":[\"ME Requester tick complete: 1 requester(s), 1 transitioned.\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ME Requester @ (0, 100, 0) [north | active]: 1/5 configured, 1 active, tick=same\\n  [0] ON minecraft:glass (stock=16, target=32, batch=16, status=link)\\n  [1] empty (status=idle)\\n  [2] empty (status=idle)\\n  [3] empty (status=idle)\\n  [4] empty (status=idle)\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='stock=16' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [Wireless ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ME Requester tick complete: 1 requester(s), 1 transitioned.\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ME Requester @ (0, 100, 0) [north | idle]: 1/5 configured, 0 active, tick=idle\\n  [0] ON minecraft:glass (stock=32, target=32, batch=16, status=idle)\\n  [1] empty (status=idle)\\n  [2] empty (status=idle)\\n  [3] empty (status=idle)\\n  [4] empty (status=idle)\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='stock=32' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [Wireless ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Renamed ME Requester @ (0, 100, 0) to 'Lab'.\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ME Requester Terminal (1 group(s)):\\n== Lab (1) ==\\n  Lab @ (0, 100, 0) [north | idle]: 1/5 configured, 0 active, tick=idle\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='Lab' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [Wireless ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared slot 0 @ (0, 100, 0).\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Lab @ (0, 100, 0) [north | idle]: 0/5 configured, 0 active, tick=idle\\n  [0] empty (status=idle)\\n  [1] empty (status=idle)\\n  [2] empty (status=idle)\\n  [3] empty (status=idle)\\n  [4] empty (status=idle)\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='0/5 configured' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [Wireless ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [ME Requester] from loot table merequester:blocks/requester\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped 1 [ME Requester]' matched=True seen=['Configured slot 0 @ (0, 100, 0) -> minecraft:glass (target=32, batch=16).', 'Changed the block at 0, 100, 0', 'Gave 1 [Wireless ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester Terminal] to Player93151', 'Gave 1 [ME Requester] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.55s\nload pack tables: 0.66s\nload items: 0.84s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 0.9s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-merequester-796622-22499.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 367.455604ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 428.205816ms\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.94
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/4f692ed23bf66b12\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4716 images in 4525 places (191 repeats share one)\nHorizon: using the missing texture for merequester:block/requester: assets/merequester/textures/block/requester.png\nHorizon: using the missing texture for merequester:block/requester_active: assets/merequester/textures/block/requester_active.png\nHorizon: block sprites: 1325 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.60s\nload items: 0.77s\nHorizon: resources loaded in 0.8s; 37940 block states, 1744 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-merequester-299948-72551.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 134.901676ms\nHorizon: live features ready in 176.586359ms\nHorizon: network recipes key: mods=2559ba features=3b0ec4 packs=40edc0 resources=cab3c7 defaults=ff897d recipes=04f957\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=805640 features=bdd5e6 packs=53dcd1 resources=1a44cc defaults=963a8d recipes=90e224\nHorizon: the network recipes are built (72 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.17
 }

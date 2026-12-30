@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "aeronautics:levitite"
+    },
+    "title": {
+      "translate": "advancement.aeronautics.unidentified_floating_object"
+    },
+    "description": {
+      "translate": "advancement.aeronautics.unidentified_floating_object.desc"
+    }
+  },
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "aeronautics:head_in_the_clouds",
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

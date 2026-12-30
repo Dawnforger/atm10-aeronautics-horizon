@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "tag": "c:ores/cinnabar"
-  },
+  "ingredient": "#c:ores/cinnabar",
   "result": {
     "id": "alltheores:cinnabar",
     "count": 1

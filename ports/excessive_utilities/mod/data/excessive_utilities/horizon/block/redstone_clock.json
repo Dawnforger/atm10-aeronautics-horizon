@@ -6,5 +6,17 @@
     "sounds": "minecraft:stone",
     "light": 2
   },
-  "item": true
+  "item": true,
+  "state_properties": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "powered": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "enabled": "true",
+    "powered": "false"
+  }
 }

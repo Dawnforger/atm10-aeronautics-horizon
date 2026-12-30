@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ars_elemental:item/fire_turret"
+    "model": "ars_elemental:block/fire_turret"
   }
 }

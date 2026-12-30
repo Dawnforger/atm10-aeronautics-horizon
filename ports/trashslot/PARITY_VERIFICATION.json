@@ -1,0 +1,18 @@
+{
+  "port_id": "trashslot",
+  "verdict": "APPROVED",
+  "parity_pct": 93,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Horizon 0342a42 ClientHost::screen_menu() returns None on the creative screen, so Delete/Shift+Delete keybinds do not delete individual creative inventory slots (clicking the trash slot itself falls back to server cursor clear).",
+    "Horizon 0342a42 PlayerRef::player_container_menu() excludes crafting tables, merchants, workstations, lecterns, and mounts, so server-side click/delete payload handling covers the player inventory and standard container menus.",
+    "Per-container layout positions/visibility/lock state are stored in memory for the client session (no filesystem capability declared); boolean settings persist via register_setting in horizon-mods.txt and the server trash slot stack persists with full NBT+provenance in player_persistent_data.",
+    "Dynamic server deletion_deny_list is enforced authoritatively on the server (with action-bar feedback and re-sync); client hover preview checks the #trashslot:cannot_delete tag only.",
+    "cargo-horizon-mod horizon-mod check fails Modrinth lookup on the CurseForge-distributed ATM10A jar SHA-512 (8e56e3bd9153...); Modrinth hosts a separately built 21.1.11+neoforge-1.21.1 (4d3b7e5a1038...). The ATM10A jar is staged locally in ~/.local/share/horizon/jars/ and matches [[jar]] exactly.",
+    "Upstream Java API events (ItemTrashedEvent, ItemUntrashedEvent, TrashSlotEmptiedEvent), TrashSlotSaveState.default.json presets, and ARR textures/lang are intentionally excluded."
+  ],
+  "notes": "ARR_USE_JAR (0 ARR leaks, 0 declared blocks, 0 items, 0 data, 0 bundled assets). Verified dist/trashslot.hmod (38,717 B, 7 entries, SHA-256 23f91dd3..., texture_audit 100% ok=True, STATIC_OK #556). Live wave_verify.py passed 29/29 steps in 6.50s (0 log_errors), verifying status, empty deny list, slot bounds refusal, destroy 16x cobblestone from slot 0, clear/restore guards, deny add/dup/list/refuse/remove, and instant mode toggles. Visual check n/a (0 declared blocks)."
+}

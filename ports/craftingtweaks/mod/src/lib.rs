@@ -41,6 +41,7 @@ struct ClientState {
     hovered_slot: Option<usize>,
     last_crafted: Option<LastCrafted>,
     cached_rules: Vec<CompressionRule>,
+    cached_rules_initialized: bool,
     cached_recipe_count: usize,
     cached_denylist: BTreeSet<String>,
 }
@@ -64,9 +65,9 @@ const COMMAND_USAGES: &[&str] = &[
     "craftingtweaks grids",
     "craftingtweaks refill",
     "craftingtweaks mode <mode:word>",
-    "craftingtweaks denylist",
     "craftingtweaks denylist add <item:id>",
     "craftingtweaks denylist remove <item:id>",
+    "craftingtweaks denylist",
 ];
 
 impl Craftingtweaks {
@@ -85,6 +86,15 @@ impl Craftingtweaks {
     fn queue_action(&self, action: PendingAction) {
         if let Ok(mut st) = self.client.lock() {
             st.pending.push(action);
+        }
+    }
+
+    fn clear_stale_screen_state(&self) {
+        if let Ok(mut st) = self.client.lock() {
+            st.pending.clear();
+            st.shift_held = false;
+            st.ctrl_held = false;
+            st.hovered_slot = None;
         }
     }
 
@@ -226,12 +236,13 @@ impl Craftingtweaks {
             return Vec::new();
         }
         // Vanilla crafting table places slot 1 at (30, 17) inside the 176x166 panel.
-        let rects = rules::compute_button_rects(
+        let rects = rules::compute_button_rects_with_offset(
             screen.rect,
             [30.0, 17.0],
             grid.width,
             grid.height,
             grid.align,
+            [grid.button_offset_x as f32, grid.button_offset_y as f32],
             &buttons,
         );
         let _ = BUTTON_SIZE;
@@ -306,10 +317,15 @@ impl Craftingtweaks {
             return Flow::Continue;
         }
         if let Some(action) = Self::match_hotkey_list(keybinds, key, modifiers) {
-            if matches!(action, PendingAction::Compress(_))
-                && cfg.compress_requires_crafting_grid
-                && rules::find_grid(screen.id, screen.menu).is_none()
-            {
+            let allowed = match action {
+                PendingAction::Rotate { .. } => grid.rotate_enabled,
+                PendingAction::Balance | PendingAction::Spread => grid.balance_enabled,
+                PendingAction::Clear { .. } => grid.clear_enabled,
+                PendingAction::Compress(_)
+                | PendingAction::RefillLast { .. }
+                | PendingAction::TransferStack => true,
+            };
+            if !allowed {
                 return Flow::Continue;
             }
             self.queue_action(action);
@@ -412,7 +428,13 @@ impl Craftingtweaks {
                 if !grid_spec.clear_enabled {
                     return;
                 }
-                rules::plan_clear_clicks(grid_start, &grid_slots, &inv_slots, force)
+                rules::plan_clear_clicks_with_phantom(
+                    grid_start,
+                    &grid_slots,
+                    &inv_slots,
+                    force,
+                    grid_spec.phantom_items,
+                )
             }
             PendingAction::RefillLast { full_stack } => {
                 let last = self
@@ -423,10 +445,12 @@ impl Craftingtweaks {
                 let Some(last) = last else {
                     return;
                 };
-                if last.width > grid_spec.width || last.height > grid_spec.height {
+                let Some(remapped) =
+                    rules::remap_last_crafted_for_grid(&last, grid_spec.width, grid_spec.height)
+                else {
                     return;
-                }
-                let plan = rules::plan_refill(&grid_slots, &inv_slots, &last, full_stack);
+                };
+                let plan = rules::plan_refill(&grid_slots, &inv_slots, &remapped, full_stack);
                 if plan.moves.is_empty() || !cursor_empty {
                     return;
                 }
@@ -528,24 +552,31 @@ impl Craftingtweaks {
             };
             if st.cached_recipe_count != recipe_count
                 || st.cached_denylist != denylist
-                || st.cached_rules.is_empty()
+                || !st.cached_rules_initialized
             {
                 st.cached_rules = game::build_compression_rules(host, &denylist);
+                st.cached_rules_initialized = true;
                 st.cached_recipe_count = recipe_count;
                 st.cached_denylist = denylist.clone();
             }
             st.cached_rules.clone()
         };
 
-        let out_max = rules_list
-            .iter()
-            .find(|r| r.is_decompress == ctype.is_decompress() && r.input_item == src_item.item_id)
-            .and_then(|r| {
-                Identifier::parse(&r.output_item)
-                    .ok()
-                    .and_then(|id| host.item_key(&id))
-                    .and_then(|item| host.max_stack_size(item))
-            })
+        let selected = rules::select_compress_rule(
+            &src_item.item_id,
+            src_item.count,
+            &rules_list,
+            ctype,
+            grid_spec.width,
+            grid_spec.height,
+        );
+        let Some(selected_rule) = selected else {
+            return;
+        };
+        let out_max = Identifier::parse(&selected_rule.output_item)
+            .ok()
+            .and_then(|id| host.item_key(&id))
+            .and_then(|item| host.max_stack_size(item))
             .unwrap_or(64);
         let Some(plan) = rules::plan_compress(
             &src_item.item_id,
@@ -587,11 +618,28 @@ impl Craftingtweaks {
     }
 
     fn handle_command(&self, _host: &mut dyn ServerHost, inv: &CommandInvocation) -> Option<String> {
-        let arg = inv.arguments.first().and_then(|a| match &a.value {
-            CommandArgumentValue::String(s) => Some(s.as_str()),
+        let owned_arg = inv.arguments.first().and_then(|a| match &a.value {
+            CommandArgumentValue::String(s) => Some(s.clone()),
+            CommandArgumentValue::Id(id) => Some(id.to_string()),
             _ => None,
         });
-        let parsed = rules::parse_command(&inv.literals, arg)?;
+        let arg = owned_arg.as_deref();
+        let Some(parsed) = rules::parse_command(&inv.literals, arg) else {
+            if inv.literals.first().map(String::as_str) == Some(rules::MOD_ID) {
+                return match inv.literals.get(1).map(String::as_str) {
+                    Some("mode") => Some(format!(
+                        "Unknown mode '{}'. Valid modes: default, buttons, hotkeys, disabled.",
+                        arg.unwrap_or("")
+                    )),
+                    Some("denylist") => Some(format!(
+                        "Invalid item id '{}'. Expected a lowercase namespaced id.",
+                        arg.unwrap_or("")
+                    )),
+                    _ => None,
+                };
+            }
+            return None;
+        };
         let mut st = self.server.lock().ok()?;
 
         match parsed {
@@ -798,11 +846,20 @@ impl Hooks for Craftingtweaks {
             Ok(st) => (st.active_screen_id.clone(), st.active_menu_kind.clone()),
             Err(_) => return Flow::Continue,
         };
-        if rules::find_grid(&screen_id, menu_kind.as_deref()).is_none() {
+        let live_kind = event.menu.kind(host).flatten().or(menu_kind);
+        if rules::find_grid(&screen_id, live_kind.as_deref()).is_none() {
             return Flow::Continue;
         }
-        let is_result_slot = hovered == Some(0);
-        let has_result = is_result_slot && event.menu.slot(host, 0).flatten().is_some();
+        let is_result_slot = match event.menu.slot_kinds(host) {
+            Some(kinds) => hovered
+                .and_then(|i| kinds.get(i))
+                .is_some_and(|k| matches!(k, MenuSlotKind::Result)),
+            None => hovered == Some(0),
+        };
+        let has_result = is_result_slot
+            && hovered
+                .and_then(|i| event.menu.slot(host, i).flatten())
+                .is_some();
         let ops = rules::plan_right_click_craft_stack(has_result, is_result_slot);
         if ops.is_empty() {
             return Flow::Continue;
@@ -812,6 +869,10 @@ impl Hooks for Craftingtweaks {
     }
 
     fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
+        let Some(menu) = host.screen_menu() else {
+            self.clear_stale_screen_state();
+            return;
+        };
         let (actions, screen_id, menu_kind) = {
             let mut st = match self.client.lock() {
                 Ok(g) => g,
@@ -823,9 +884,6 @@ impl Hooks for Craftingtweaks {
             let actions = std::mem::take(&mut st.pending);
             (actions, st.active_screen_id.clone(), st.active_menu_kind.clone())
         };
-        let Some(menu) = host.screen_menu() else {
-            return;
-        };
         let live_kind = menu.kind(host).flatten().or(menu_kind);
         let Some(grid) = rules::find_grid(&screen_id, live_kind.as_deref()) else {
             return;
@@ -836,11 +894,7 @@ impl Hooks for Craftingtweaks {
     }
 
     fn item_crafted(&self, host: &mut dyn ServerHost, event: &mut ItemCraftedEvent<'_>) {
-        let (width, height) = match event.inputs.len() {
-            4 => (2, 2),
-            9 => (3, 3),
-            n => (n, 1),
-        };
+        let (width, height) = rules::infer_matrix_dims(event.inputs.len());
         let cells: Vec<Option<SlotItem>> = event
             .inputs
             .iter()
@@ -1353,5 +1407,147 @@ mod tests {
         assert_eq!(deny_a.len(), deny_b.len());
         mod_inst.client.lock().unwrap().cached_denylist = deny_a;
         assert_ne!(mod_inst.client.lock().unwrap().cached_denylist, deny_b);
+    }
+
+    #[test]
+    fn commands_accept_id_argument_and_report_invalid_inputs() {
+        // Ensure specific denylist subcommands precede bare `denylist`.
+        let add_pos = COMMAND_USAGES
+            .iter()
+            .position(|&u| u == "craftingtweaks denylist add <item:id>")
+            .unwrap();
+        let bare_pos = COMMAND_USAGES
+            .iter()
+            .position(|&u| u == "craftingtweaks denylist")
+            .unwrap();
+        assert!(add_pos < bare_pos);
+
+        let mod_inst = Craftingtweaks::default();
+        let mut host = FakeHost::new();
+        let source = CommandSource::Console {
+            permission: PermissionLevel::All,
+        };
+        let dim = DimensionKey::OVERWORLD;
+
+        // `<item:id>` passed as CommandArgumentValue::Id must work!
+        let inv_id_add = CommandInvocation::new(
+            vec!["craftingtweaks".into(), "denylist".into(), "add".into()],
+            vec![CommandArgument::new(
+                "item".into(),
+                CommandArgumentValue::Id(Identifier::parse("minecraft:hay_block").unwrap()),
+            )],
+            dim,
+            [0.0; 3],
+        );
+        let mut ev = RunModCommandEvent {
+            source: &source,
+            command: &inv_id_add,
+            cancelled: false,
+        };
+        assert_eq!(mod_inst.run_mod_command(&mut host, &mut ev), Flow::Cancel);
+        assert!(mod_inst
+            .server
+            .lock()
+            .unwrap()
+            .config
+            .is_compress_denied("minecraft:hay_block"));
+
+        let inv_id_rm = CommandInvocation::new(
+            vec!["craftingtweaks".into(), "denylist".into(), "remove".into()],
+            vec![CommandArgument::new(
+                "item".into(),
+                CommandArgumentValue::Id(Identifier::parse("minecraft:hay_block").unwrap()),
+            )],
+            dim,
+            [0.0; 3],
+        );
+        let mut ev_rm = RunModCommandEvent {
+            source: &source,
+            command: &inv_id_rm,
+            cancelled: false,
+        };
+        assert_eq!(mod_inst.run_mod_command(&mut host, &mut ev_rm), Flow::Cancel);
+        assert!(!mod_inst
+            .server
+            .lock()
+            .unwrap()
+            .config
+            .is_compress_denied("minecraft:hay_block"));
+
+        // Invalid mode returns friendly error and cancels instead of silent fallthrough.
+        let inv_bad_mode = CommandInvocation::new(
+            vec!["craftingtweaks".into(), "mode".into()],
+            vec![CommandArgument::new(
+                "mode".into(),
+                CommandArgumentValue::String("bogus".into()),
+            )],
+            dim,
+            [0.0; 3],
+        );
+        let msg = mod_inst.handle_command(&mut host, &inv_bad_mode).unwrap();
+        assert!(msg.contains("Unknown mode 'bogus'"));
+    }
+
+    #[test]
+    fn translations_cover_all_keybinds_settings_and_tooltips() {
+        let map: BTreeMap<String, String> = game::clean_room_en_us_translations()
+            .into_iter()
+            .collect();
+        assert_eq!(map.len(), game::clean_room_en_us_translations().len());
+        assert!(map.len() >= 37);
+        for key in game::key_registrations() {
+            assert!(
+                map.contains_key(&format!("key.craftingtweaks.{}", key.id)),
+                "missing translation for {}",
+                key.id
+            );
+        }
+        for tt in [
+            "tooltip.craftingtweaks.rotate",
+            "tooltip.craftingtweaks.balance",
+            "tooltip.craftingtweaks.spread",
+            "tooltip.craftingtweaks.clear",
+            "tooltip.craftingtweaks.forceClear",
+            "tooltip.craftingtweaks.forceClearInfo",
+        ] {
+            assert!(map.contains_key(tt), "missing tooltip {tt}");
+        }
+    }
+
+    #[test]
+    fn extendedcrafting_advanced_auto_table_applies_button_offset_y() {
+        let cfg = CraftingTweaksConfig::default();
+        let screen: ScreenView<'_> = mod_api::__private::built::ScreenView {
+            id: "inventory",
+            menu: Some("extendedcrafting:advanced_auto_table"),
+            title: None,
+            rect: [100.0, 50.0, 200.0, 200.0],
+            slots: 62,
+            mouse: [0.0, 0.0],
+            partial_tick: 0.0,
+        }
+        .into();
+        let widgets = Craftingtweaks::build_widgets_for_config(&screen, &cfg);
+        assert_eq!(widgets.len(), 3);
+        assert!((widgets[0].rect[1] - (50.0 + 17.0 + 36.0)).abs() < 0.001);
+        assert!(widgets[0].rect[0] > 100.0 + 30.0 + 90.0);
+    }
+
+    #[test]
+    fn clear_stale_screen_state_resets_modifiers_pending_and_hover() {
+        let mod_inst = Craftingtweaks::default();
+        {
+            let mut st = mod_inst.client.lock().unwrap();
+            st.pending.push(PendingAction::Balance);
+            st.shift_held = true;
+            st.ctrl_held = true;
+            st.hovered_slot = Some(12);
+        }
+        mod_inst.clear_stale_screen_state();
+        let st = mod_inst.client.lock().unwrap();
+        assert!(st.pending.is_empty());
+        assert!(!st.shift_held);
+        assert!(!st.ctrl_held);
+        assert_eq!(st.hovered_slot, None);
     }
 }

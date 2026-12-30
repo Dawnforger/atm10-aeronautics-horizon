@@ -184,10 +184,110 @@ mod tests {
     #[test]
     fn preserved_properties_cover_all_shapes() {
         assert_eq!(BlockShape::Block.preserved_properties(), &["axis"]);
-        assert_eq!(BlockShape::Slab.preserved_properties(), &["type"]);
-        assert_eq!(BlockShape::Stairs.preserved_properties(), &["facing", "half", "shape"]);
+        assert_eq!(BlockShape::Slab.preserved_properties(), &["type", "waterlogged"]);
+        assert_eq!(BlockShape::Stairs.preserved_properties(), &["facing", "half", "shape", "waterlogged"]);
         assert_eq!(BlockShape::Block.next(), BlockShape::Slab);
         assert_eq!(BlockShape::Slab.next(), BlockShape::Stairs);
         assert_eq!(BlockShape::Stairs.next(), BlockShape::Block);
+    }
+
+    #[test]
+    fn resolve_id_handles_namespaced_bare_and_brigadier_prefixed_ids() {
+        let idx = RecipeIndex::global();
+        assert_eq!(idx.resolve_id("minecraft:oak_planks"), Some("minecraft:oak_planks"));
+        assert_eq!(idx.resolve_id("rechiseled:oak_planks_bricks"), Some("rechiseled:oak_planks_bricks"));
+        assert_eq!(idx.resolve_id("oak_planks_bricks"), Some("rechiseled:oak_planks_bricks"));
+        assert_eq!(
+            idx.resolve_id("minecraft:oak_planks_bricks"),
+            Some("rechiseled:oak_planks_bricks")
+        );
+        assert_eq!(idx.resolve_id(""), None);
+        assert_eq!(idx.resolve_id("rechiseled:definitely_nonexistent_xyz"), None);
+    }
+
+    #[test]
+    fn partial_consumed_source_prevents_duplication() {
+        // 1 block (1000) -> 2 slabs (500): inserting 32 slabs consumes 16 blocks.
+        assert_eq!(rules::partial_consumed_source(1000, 500, 32), 16);
+        // Inserting 1 slab (500) rounds up to 1 block (1000) so worth is never fabricated.
+        assert_eq!(rules::partial_consumed_source(1000, 500, 1), 1);
+        // 2 slabs (500) -> 1 block (1000): inserting 3 blocks consumes 6 slabs.
+        assert_eq!(rules::partial_consumed_source(500, 1000, 3), 6);
+        // Zero guards.
+        assert_eq!(rules::partial_consumed_source(0, 500, 4), 0);
+        assert_eq!(rules::partial_consumed_source(1000, 0, 4), 0);
+        assert_eq!(rules::partial_consumed_source(1000, 500, 0), 0);
+    }
+
+    #[test]
+    fn all_44_families_have_valid_ids_titles_and_variants() {
+        let idx = RecipeIndex::global();
+        for (fam_idx, fam_id) in idx.family_ids().iter().enumerate() {
+            assert!(rules::is_valid_id(fam_id), "invalid family id: {fam_id}");
+            let fam = idx.family(fam_idx).expect("family");
+            assert!(!fam.title.is_empty(), "empty title for {fam_id}");
+            let blocks = idx.variants(fam_idx, BlockShape::Block, false);
+            assert!(!blocks.is_empty(), "family {fam_id} has no block variants");
+            for v in blocks {
+                assert!(rules::is_valid_id(v.item), "invalid item id: {}", v.item);
+                assert!(idx.lookup(v.item).is_some(), "missing lookup for {}", v.item);
+            }
+        }
+    }
+
+    #[test]
+    fn flood_fill_handles_all_axes_and_edge_cases() {
+        // East/West face (normal = +X): floods YZ plane.
+        let yz = find_chiselable_positions([5, 100, 5], [1, 0, 0], false, 1, 9, |_| true);
+        assert_eq!(yz.len(), 9);
+        assert!(yz.iter().all(|p| p[0] == 5));
+
+        // Zero radius -> single block.
+        assert_eq!(
+            find_chiselable_positions([0, 100, 0], [0, 1, 0], false, 0, 9, |_| true),
+            vec![[0, 100, 0]]
+        );
+        // Zero max_blocks -> empty.
+        assert!(find_chiselable_positions([0, 100, 0], [0, 1, 0], false, 1, 0, |_| true).is_empty());
+        // Non-matching origin -> empty.
+        assert!(find_chiselable_positions([0, 100, 0], [0, 1, 0], false, 1, 9, |_| false).is_empty());
+    }
+
+    #[test]
+    fn chisel_state_decode_handles_malformed_and_clamps_pages() {
+        let def = ChiselState::decode("");
+        assert_eq!(def.family_idx, None);
+        assert_eq!(def.shape, BlockShape::Block);
+        assert!(def.connecting);
+        assert_eq!(def.page, 0);
+
+        let mut st = ChiselState::decode("abc|xyz|stairs|0|99|");
+        assert_eq!(st.family_idx, None);
+        assert_eq!(st.entry_idx, 0);
+        assert_eq!(st.shape, BlockShape::Stairs);
+        assert!(!st.connecting);
+        assert_eq!(st.page_count(0), 1);
+        st.clamp_page(0);
+        assert_eq!(st.page, 0);
+        assert_eq!(st.page_count(46), 2);
+    }
+
+    #[test]
+    fn entry_item_fallback_respects_flag() {
+        let idx = RecipeIndex::global();
+        let oak = idx.family_index_by_id("rechiseled:oak_planks").unwrap();
+        let base_vars = idx.variants(oak, BlockShape::Block, false);
+        let vanilla_idx = base_vars
+            .iter()
+            .find(|v| v.item == "minecraft:oak_planks")
+            .expect("vanilla oak_planks")
+            .entry_idx;
+        assert!(idx.entry_item(oak, vanilla_idx, BlockShape::Block, true, false).is_none());
+        assert_eq!(
+            idx.entry_item(oak, vanilla_idx, BlockShape::Block, true, true)
+                .expect("fallback")
+                .item,
+            "minecraft:oak_planks"
+        );
     }
 }

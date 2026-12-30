@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:decompress/red_sand_5x"
+        "recipes": [
+          "allthecompressed:decompress/red_sand_5x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

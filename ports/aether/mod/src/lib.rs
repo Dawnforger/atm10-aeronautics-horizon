@@ -1028,15 +1028,24 @@ impl Hooks for Aether {
 
     fn entity_place(&self, host: &mut dyn ServerHost, event: &mut EntityPlaceEvent) -> Flow {
         let dim = host.dimension();
-        if dim != portal::DIMENSION_ID {
-            return Flow::Continue;
-        }
         let block_id = game::state_block_id(host, event.state);
-        if rules::is_ultracold_banned_block(block_id) {
-            event.cancelled = true;
-            return Flow::Cancel;
+
+        if dim == portal::DIMENSION_ID {
+            if rules::is_ultracold_banned_block(block_id) {
+                event.cancelled = true;
+                return Flow::Cancel;
+            }
+            if let Some(converted) = rules::ultracold_placement_conversion(block_id) {
+                if let Some(level) = host.level(dim) {
+                    let p = [event.pos.x, event.pos.y, event.pos.z];
+                    game::set_block(host, level, p, converted);
+                    event.cancelled = true;
+                    return Flow::Cancel;
+                }
+            }
         }
-        // Icestone freezes adjacent water -> ice and lava -> obsidian on placement.
+
+        // Icestone freezes adjacent water -> ice and lava -> obsidian in any dimension.
         if block_id == "aether:icestone" {
             if let Some(level) = host.level(dim) {
                 let p = [event.pos.x, event.pos.y, event.pos.z];

@@ -117,9 +117,11 @@ pub fn write_card_config(stack: &mut ItemStack, cfg: &CardConfig) {
     let _ = stack.set(&Nbt(COMP_SELECTED_INVENTORY_SLOTS), Tag::String(slots_encoded.as_str().into()));
 
     let curio_encoded = cfg.encode_curio_slots();
-    if !curio_encoded.is_empty() {
-        let _ = stack.set(&Nbt(COMP_SELECTED_CURIO_SLOTS), Tag::String(curio_encoded.as_str().into()));
-    }
+    // Always write (even when empty) so clearing the last curio slot overwrites stale data.
+    let _ = stack.set(
+        &Nbt(COMP_SELECTED_CURIO_SLOTS),
+        Tag::String(curio_encoded.as_str().into()),
+    );
 
     let _ = stack.set(
         &Nbt(COMP_BLOCK_PICKER_AMOUNT),
@@ -168,9 +170,10 @@ pub fn find_free_main_slot(slots: &[(u32, ItemStack)]) -> Option<u32> {
     (0..rules::PLAYER_MAIN_SLOT_COUNT as u32).find(|i| !slots.iter().any(|(idx, _)| idx == i))
 }
 
-/// Check whether `item_id` already exists in the player's main inventory (`0..36`).
+/// Check whether `item_id` already exists anywhere in the player's inventory (mirrors upstream
+/// `BlockPickerHandler.contains`, scanning all slots including armor and offhand).
 pub fn inventory_contains_item(host: &dyn Host, slots: &[(u32, ItemStack)], item_id: &str) -> bool {
     slots
         .iter()
-        .any(|(idx, st)| *idx < rules::PLAYER_MAIN_SLOT_COUNT as u32 && stack_item_id(host, st) == item_id)
+        .any(|(_, st)| stack_item_id(host, st) == item_id)
 }

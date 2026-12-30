@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:nuggets/enderium"
-    }
+    "a": "#c:nuggets/enderium"
   },
   "result": {
     "id": "alltheores:enderium_ingot",

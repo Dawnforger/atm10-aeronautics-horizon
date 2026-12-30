@@ -1,12 +1,6 @@
 {
   "values": [
-    {
-      "id": "#c:buckets/dye",
-      "required": false
-    },
-    {
-      "id": "#c:buckets/dragon_breath",
-      "required": false
-    }
+    "#c:buckets/dye",
+    "#c:buckets/dragon_breath"
   ]
 }

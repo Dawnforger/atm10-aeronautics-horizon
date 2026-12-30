@@ -80,8 +80,8 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "alltheores:block/constantan_block",
+    "all": "allthecompressed:block/compat/constantan_block",
     "overlay": "allthecompressed:block/layer_5",
-    "particle": "minecraft:block/netherite_block"
+    "particle": "allthecompressed:block/compat/constantan_block"
   }
 }

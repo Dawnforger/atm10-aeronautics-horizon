@@ -774,6 +774,17 @@ mod tests {
         assert!(fusion_out.contains("50.00M OP"));
         assert!(fusion_out.contains("wyvern"));
 
+        let fusion_unqual = cmd(
+            &["de_fusion"],
+            &[(
+                "recipe",
+                CommandArgumentValue::String("minecraft:awakened_core".into()),
+            )],
+        );
+        let fusion_unqual_out = run_command(&state, &fusion_unqual).expect("de_fusion should strip minecraft:");
+        assert!(fusion_unqual_out.contains("1.00M OP"));
+        assert!(fusion_unqual_out.contains("wyvern"));
+
         let bad_fusion = cmd(
             &["de_fusion"],
             &[(

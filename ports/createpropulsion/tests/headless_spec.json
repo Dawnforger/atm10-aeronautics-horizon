@@ -2,100 +2,114 @@
   "mod_id": "createpropulsion",
   "namespaces": [],
   "steps": [
-    {
-      "action": "command",
-      "cmd": "propulsion status"
-    },
-    {
-      "action": "assert_message",
-      "contains": "blocks=30"
-    },
-    {
-      "action": "command",
-      "cmd": "propulsion fuel createpropulsion:turpentine"
-    },
-    {
-      "action": "assert_message",
-      "contains": "thrust=1x"
-    },
-    {
-      "action": "command",
-      "cmd": "propulsion thrust 533.33 15 5"
-    },
-    {
-      "action": "assert_message",
-      "contains": "266.6"
-    },
-    {
-      "action": "command",
-      "cmd": "propulsion coral"
-    },
-    {
-      "action": "assert_message",
-      "contains": "16 FE/mB"
-    },
-    {
-      "action": "command",
-      "cmd": "propulsion solidfuel minecraft:coal"
-    },
-    {
-      "action": "assert_message",
-      "contains": "burn_ticks=4000"
-    },
-    {
-      "action": "command",
-      "cmd": "propulsion atmosphere minecraft:overworld 63"
-    },
-    {
-      "action": "assert_message",
-      "contains": "1.2250"
-    },
-    {
-      "action": "command",
-      "cmd": "give @s createpropulsion:thruster 1"
-    },
-    {
-      "action": "assert_inventory",
-      "item": "createpropulsion:thruster",
-      "min": 1
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 0 100 0 createpropulsion:thruster[facing=north,multi=false]"
-    },
-    {
-      "action": "assert_block",
-      "x": 0,
-      "y": 100,
-      "z": 0,
-      "contains": "createpropulsion:thruster"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 1 100 0 createpropulsion:coral_generator[facing=north]"
-    },
-    {
-      "action": "assert_block",
-      "x": 1,
-      "y": 100,
-      "z": 0,
-      "contains": "createpropulsion:coral_generator"
-    },
-    {
-      "action": "command",
-      "cmd": "setblock 2 100 0 createpropulsion:platinum_ore"
-    },
-    {
-      "action": "assert_block",
-      "x": 2,
-      "y": 100,
-      "z": 0,
-      "contains": "createpropulsion:platinum_ore"
-    }
+    { "action": "command", "cmd": "propulsion status" },
+    { "action": "assert_message", "contains": "blocks=30" },
+    { "action": "command", "cmd": "propulsion fuel createpropulsion:turpentine" },
+    { "action": "assert_message", "contains": "thrust=1x" },
+    { "action": "command", "cmd": "propulsion thrust 533.33 15 5" },
+    { "action": "assert_message", "contains": "266.6" },
+    { "action": "command", "cmd": "propulsion coral" },
+    { "action": "assert_message", "contains": "16 FE/mB" },
+    { "action": "command", "cmd": "propulsion solidfuel minecraft:coal" },
+    { "action": "assert_message", "contains": "burn_ticks=4000" },
+    { "action": "command", "cmd": "propulsion atmosphere minecraft:overworld 63" },
+    { "action": "assert_message", "contains": "1.2250" },
+    { "action": "command", "cmd": "propulsion var test_gain 1.5" },
+    { "action": "assert_message", "contains": "test_gain = 1.5" },
+
+    { "action": "command", "cmd": "fill 0 99 0 29 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "fill 0 100 0 29 100 0 minecraft:air" },
+
+    { "action": "command", "cmd": "setblock 0 100 0 createpropulsion:thruster[facing=north,multi=false]" },
+    { "action": "assert_block", "x": 0, "y": 100, "z": 0, "contains": "createpropulsion:thruster" },
+    { "action": "command", "cmd": "setblock 1 100 0 createpropulsion:creative_thruster[facing=north,multi=false]" },
+    { "action": "assert_block", "x": 1, "y": 100, "z": 0, "contains": "createpropulsion:creative_thruster" },
+    { "action": "command", "cmd": "setblock 2 100 0 createpropulsion:ion_thruster[facing=north,multi=false]" },
+    { "action": "assert_block", "x": 2, "y": 100, "z": 0, "contains": "createpropulsion:ion_thruster" },
+    { "action": "command", "cmd": "setblock 3 100 0 createpropulsion:vector_thruster[facing=north]" },
+    { "action": "assert_block", "x": 3, "y": 100, "z": 0, "contains": "createpropulsion:vector_thruster" },
+    { "action": "command", "cmd": "setblock 4 100 0 createpropulsion:liquid_vector_thruster[facing=north]" },
+    { "action": "assert_block", "x": 4, "y": 100, "z": 0, "contains": "createpropulsion:liquid_vector_thruster" },
+    { "action": "command", "cmd": "setblock 5 100 0 createpropulsion:solid_fuel_thruster[facing=north]" },
+    { "action": "assert_block", "x": 5, "y": 100, "z": 0, "contains": "createpropulsion:solid_fuel_thruster" },
+    { "action": "command", "cmd": "setblock 6 100 0 createpropulsion:creative_vector_thruster[facing=north]" },
+    { "action": "assert_block", "x": 6, "y": 100, "z": 0, "contains": "createpropulsion:creative_vector_thruster" },
+    { "action": "command", "cmd": "setblock 7 100 0 createpropulsion:redstone_converter[facing=north,powered=true]" },
+    { "action": "assert_block", "x": 7, "y": 100, "z": 0, "contains": "createpropulsion:redstone_converter" },
+    { "action": "command", "cmd": "setblock 8 100 0 createpropulsion:redstone_transmission[axis=y,facing=north]" },
+    { "action": "assert_block", "x": 8, "y": 100, "z": 0, "contains": "createpropulsion:redstone_transmission" },
+    { "action": "command", "cmd": "setblock 9 100 0 createpropulsion:solid_burner[facing=north,lit=true]" },
+    { "action": "assert_block", "x": 9, "y": 100, "z": 0, "contains": "createpropulsion:solid_burner" },
+    { "action": "command", "cmd": "setblock 10 100 0 createpropulsion:liquid_burner[facing=north]" },
+    { "action": "assert_block", "x": 10, "y": 100, "z": 0, "contains": "createpropulsion:liquid_burner" },
+    { "action": "command", "cmd": "setblock 11 100 0 createpropulsion:stirling_engine[facing=north]" },
+    { "action": "assert_block", "x": 11, "y": 100, "z": 0, "contains": "createpropulsion:stirling_engine" },
+    { "action": "command", "cmd": "setblock 12 100 0 createpropulsion:tilt_adapter[axis=z,axis_along_first=false,facing=north]" },
+    { "action": "assert_block", "x": 12, "y": 100, "z": 0, "contains": "createpropulsion:tilt_adapter" },
+    { "action": "command", "cmd": "setblock 13 100 0 createpropulsion:advanced_tilt_adapter[axis=z,axis_along_first=false,facing=north]" },
+    { "action": "assert_block", "x": 13, "y": 100, "z": 0, "contains": "createpropulsion:advanced_tilt_adapter" },
+    { "action": "command", "cmd": "setblock 14 100 0 createpropulsion:wing[facing=down]" },
+    { "action": "assert_block", "x": 14, "y": 100, "z": 0, "contains": "createpropulsion:wing" },
+    { "action": "command", "cmd": "setblock 15 100 0 createpropulsion:tempered_wing[facing=down]" },
+    { "action": "assert_block", "x": 15, "y": 100, "z": 0, "contains": "createpropulsion:tempered_wing" },
+    { "action": "command", "cmd": "setblock 16 100 0 createpropulsion:copycat_wing[facing=down]" },
+    { "action": "assert_block", "x": 16, "y": 100, "z": 0, "contains": "createpropulsion:copycat_wing" },
+    { "action": "command", "cmd": "setblock 17 100 0 createpropulsion:copycat_wing_8[facing=down]" },
+    { "action": "assert_block", "x": 17, "y": 100, "z": 0, "contains": "createpropulsion:copycat_wing_8" },
+    { "action": "command", "cmd": "setblock 18 100 0 createpropulsion:copycat_wing_12[facing=down]" },
+    { "action": "assert_block", "x": 18, "y": 100, "z": 0, "contains": "createpropulsion:copycat_wing_12" },
+    { "action": "command", "cmd": "setblock 19 100 0 createpropulsion:platinum_ore" },
+    { "action": "assert_block", "x": 19, "y": 100, "z": 0, "contains": "createpropulsion:platinum_ore" },
+    { "action": "command", "cmd": "setblock 20 100 0 createpropulsion:deepslate_platinum_ore" },
+    { "action": "assert_block", "x": 20, "y": 100, "z": 0, "contains": "createpropulsion:deepslate_platinum_ore" },
+    { "action": "command", "cmd": "setblock 21 100 0 createpropulsion:platinum_block" },
+    { "action": "assert_block", "x": 21, "y": 100, "z": 0, "contains": "createpropulsion:platinum_block" },
+    { "action": "command", "cmd": "setblock 22 100 0 createpropulsion:raw_platinum_block" },
+    { "action": "assert_block", "x": 22, "y": 100, "z": 0, "contains": "createpropulsion:raw_platinum_block" },
+    { "action": "command", "cmd": "setblock 23 100 0 createpropulsion:platinum_casing" },
+    { "action": "assert_block", "x": 23, "y": 100, "z": 0, "contains": "createpropulsion:platinum_casing" },
+    { "action": "command", "cmd": "setblock 24 100 0 createpropulsion:platinum_fluid_tank[bottom=true,shape=window,top=true]" },
+    { "action": "assert_block", "x": 24, "y": 100, "z": 0, "contains": "createpropulsion:platinum_fluid_tank" },
+    { "action": "command", "cmd": "setblock 25 100 0 createpropulsion:platinum_fluid_vessel[axis=x,negative=false,positive=false,shape=window_single]" },
+    { "action": "assert_block", "x": 25, "y": 100, "z": 0, "contains": "createpropulsion:platinum_fluid_vessel" },
+    { "action": "command", "cmd": "setblock 26 100 0 createpropulsion:coral_generator[facing=north]" },
+    { "action": "assert_block", "x": 26, "y": 100, "z": 0, "contains": "createpropulsion:coral_generator" },
+    { "action": "command", "cmd": "setblock 27 100 0 createpropulsion:cable[down=false,east=true,north=true,south=false,up=false,west=false]" },
+    { "action": "assert_block", "x": 27, "y": 100, "z": 0, "contains": "createpropulsion:cable" },
+    { "action": "command", "cmd": "setblock 28 100 0 createpropulsion:cable_hub" },
+    { "action": "assert_block", "x": 28, "y": 100, "z": 0, "contains": "createpropulsion:cable_hub" },
+    { "action": "command", "cmd": "setblock 29 100 0 createpropulsion:cable_relay[powered=true]" },
+    { "action": "assert_block", "x": 29, "y": 100, "z": 0, "contains": "createpropulsion:cable_relay" },
+
+    { "action": "command", "cmd": "propulsion scan 0 100 0" },
+    { "action": "assert_message", "contains": "Scan (0,100,0):" },
+
+    { "action": "command", "cmd": "clear @p createpropulsion:thruster" },
+    { "action": "command", "cmd": "loot give @p mine 0 100 0" },
+    { "action": "assert_inventory", "item": "createpropulsion:thruster", "min": 1 },
+
+    { "action": "command", "cmd": "clear @p createpropulsion:raw_platinum" },
+    { "action": "command", "cmd": "loot give @p mine 19 100 0" },
+    { "action": "assert_inventory", "item": "createpropulsion:raw_platinum", "min": 1 },
+
+    { "action": "command", "cmd": "clear @p createpropulsion:platinum_casing" },
+    { "action": "command", "cmd": "loot give @p mine 23 100 0" },
+    { "action": "assert_inventory", "item": "createpropulsion:platinum_casing", "min": 1 },
+
+    { "action": "command", "cmd": "clear @p createpropulsion:cable" },
+    { "action": "command", "cmd": "loot give @p mine 27 100 0" },
+    { "action": "assert_inventory", "item": "createpropulsion:cable", "min": 1 }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*createpropulsion",
     "panicked at.*createpropulsion",
-    "Unknown sound.*createpropulsion"
+    "Unknown sound.*createpropulsion",
+    "invalid data file.*createpropulsion",
+    "missing texture.*createpropulsion",
+    "Missing texture.*createpropulsion",
+    "Missing model.*createpropulsion",
+    "missing model.*createpropulsion",
+    "blockstate.*createpropulsion",
+    "worldgen.*createpropulsion"
   ]
 }

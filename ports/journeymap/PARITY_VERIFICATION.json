@@ -1,0 +1,19 @@
+{
+  "port_id": "journeymap",
+  "verdict": "APPROVED",
+  "parity_pct": 46,
+  "texture_score_pct": 100,
+  "visual_checked": false,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Fullscreen interactive map GUI screen, pan/zoom/double-click create, and Waypoint Manager/Options GUI screens (upstream uses custom NeoForge screens and ARR themes)",
+    "In-world 3D waypoint beacon beams and floating distance labels (upstream uses custom shaders)",
+    "Embedded HTTP web map server (WebMapProperties / live browser map)",
+    "Entity and player radar sprites on minimap (upstream ships ARR textures including minecraft/quark icon sets)",
+    "Dedicated-server custom-packet waypoint sync (commonnetworking/journeymap CRUD, pending share requests/accept-decline UI, and client permission sync); singleplayer/integrated uses in-process store and multiplayer forwards vanilla locator bar waypoints",
+    "Cave-slice, topographic, and PNG region map tile caching/export (pngj)",
+    "JourneyMap API v2 (journeymap_api) Java plugin compatibility layer and upstream admin config UI"
+  ],
+  "notes": "Verified live on Horizon 0342a42: 32/32 headless steps pass (log_errors=[]), covering jm help, pos, wp add/info/edit rename+color+group/group/export/clear temp/temp here/clear temp/convert (800,-1600->100,-200)/share/admin show/delete. Fixed 2 MutexGuard self-deadlocks, hardcoded minimap origin, chat waypoint suggestion, deathpoint naming collision, and added server admin permissions. 16/16 logic + 9/9 FakeHost SDK tests. texture_audit ok=True (0 declared blocks, arr=0); visual check n/a (0 declared blocks)."
+}

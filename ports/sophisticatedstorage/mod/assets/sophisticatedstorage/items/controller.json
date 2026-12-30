@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sophisticatedstorage:item/controller"
+    "model": "sophisticatedstorage:block/controller"
   }
 }

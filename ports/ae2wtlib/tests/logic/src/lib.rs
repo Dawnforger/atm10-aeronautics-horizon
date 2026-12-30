@@ -298,6 +298,84 @@ mod tests {
     }
 
     #[test]
+    fn charge_rate_upgrade_slots_and_merge_energy_match_upstream() {
+        assert_eq!(DEFAULT_TERMINAL_CHARGE_RATE, 800.0);
+        assert_eq!(UPGRADE_CARD_MAX_STACK, 1);
+
+        let mut wet = TerminalState::new_for_item(ITEM_PATTERN_ENCODING_TERMINAL);
+        assert_eq!(wet.upgrade_slot_count(), 2);
+        assert!((wet.charge_rate(0) - 1_600.0).abs() < 1e-6); // 800 * (1 + 1 + 0)
+        assert!((wet.charge_rate(2) - 3_200.0).abs() < 1e-6); // 800 * (1 + 1 + 2)
+        assert!((wet.max_energy_for_cards(1) - 3_200_000.0).abs() < 1e-6);
+        wet.energy = 0.0;
+
+        let mut wat = TerminalState::new_for_item(ITEM_PATTERN_ACCESS_TERMINAL);
+        wat.energy = 0.0;
+
+        // Combining two empty terminals produces 0 / 3,200,000 AE (never conjures energy).
+        let mut empty_wut = TerminalState::new_for_item(ITEM_UNIVERSAL_TERMINAL);
+        empty_wut.energy = 0.0;
+        empty_wut.max_energy = 0.0;
+        empty_wut.merge_terminal(&wet, TerminalType::PatternEncoding);
+        empty_wut.merge_terminal(&wat, TerminalType::PatternAccess);
+        assert_eq!(empty_wut.energy, 0.0);
+        assert_eq!(empty_wut.max_energy, 3_200_000.0);
+        assert_eq!(empty_wut.upgrade_slot_count(), 4);
+        assert!((empty_wut.charge_rate(0) - 2_400.0).abs() < 1e-6); // 800 * (1 + 2 + 0)
+
+        // Combining two charged terminals sums energy up to scaled max_energy.
+        wet.energy = 1_100_000.0;
+        wat.energy = 900_000.0;
+        let mut charged_wut = TerminalState::new_for_item(ITEM_UNIVERSAL_TERMINAL);
+        charged_wut.energy = 0.0;
+        charged_wut.max_energy = 0.0;
+        charged_wut.merge_terminal(&wet, TerminalType::PatternEncoding);
+        charged_wut.merge_terminal(&wat, TerminalType::PatternAccess);
+        assert!((charged_wut.energy - 2_000_000.0).abs() < 1e-6);
+        assert!((charged_wut.max_energy - 3_200_000.0).abs() < 1e-6);
+
+        // Adding a 3rd terminal scales max_energy to 4,800,000 AE and sums energy.
+        let mut wct = TerminalState::new_for_item(AE2_WIRELESS_CRAFTING_TERMINAL);
+        wct.energy = 1_500_000.0;
+        charged_wut.merge_terminal(&wct, TerminalType::Crafting);
+        assert!((charged_wut.max_energy - 4_800_000.0).abs() < 1e-6);
+        assert!((charged_wut.energy - 3_500_000.0).abs() < 1e-6);
+        assert_eq!(charged_wut.upgrade_slot_count(), 6);
+        assert!((charged_wut.charge_rate(1) - 4_000.0).abs() < 1e-6); // 800 * (1 + 3 + 1)
+    }
+
+    #[test]
+    fn filter_formatting_validation_and_non_quantum_link_status() {
+        let mut st = TerminalState::new_for_item(ITEM_UNIVERSAL_TERMINAL);
+        assert_eq!(st.format_filter_list(true), "Allow ([empty])");
+        assert!(!st.add_filter_item(true, "BAD ID"));
+        assert!(st.add_filter_item(true, "minecraft:stone"));
+        assert!(st.add_filter_item(true, "ae2:certus_quartz_crystal"));
+        assert_eq!(
+            st.format_filter_list(true),
+            "Allow (ae2:certus_quartz_crystal, minecraft:stone)"
+        );
+        st.insert_mode = IncludeExclude::Blacklist;
+        assert_eq!(st.format_filter_list(false), "Deny ([empty])");
+
+        // Non-quantum link status paths.
+        assert_eq!(st.link_status(None, None, true), LinkStatus::NotLinked);
+        assert_eq!(st.link_status(Some(7), None, false), LinkStatus::NotPowered);
+        assert_eq!(st.link_status(Some(7), None, true), LinkStatus::Valid);
+        st.energy = 0.0;
+        assert_eq!(st.link_status(Some(7), None, true), LinkStatus::NotPowered);
+
+        // Quantum link status paths via TerminalState helper.
+        st.energy = 500.0;
+        st.install_upgrade(ITEM_QUANTUM_BRIDGE_CARD);
+        assert_eq!(st.link_status(Some(7), Some(7), true), LinkStatus::NoSingularity);
+        st.singularity_id = Some(99);
+        assert_eq!(st.link_status(Some(7), Some(8), true), LinkStatus::DifferentNetworks);
+        assert_eq!(st.link_status(Some(7), None, true), LinkStatus::BridgeNotFound);
+        assert_eq!(st.link_status(Some(7), Some(7), true), LinkStatus::Valid);
+    }
+
+    #[test]
     fn combine_and_upgrade_recipe_rules() {
         let combine = WutCombineRule {
             terminal_a_item: ITEM_PATTERN_ACCESS_TERMINAL.into(),

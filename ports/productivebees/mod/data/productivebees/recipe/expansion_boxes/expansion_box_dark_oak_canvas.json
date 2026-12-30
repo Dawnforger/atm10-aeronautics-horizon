@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PHP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "H": "productivebees:expansion_box_dark_oak"
+  },
+  "result": {
+    "id": "productivebees:expansion_box_dark_oak_canvas"
+  }
+}

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:name_tag",
-    "minecraft:flint"
+    "minecraft:white_dye"
   ],
   "result": {
     "id": "utilitarian:unname_tag",

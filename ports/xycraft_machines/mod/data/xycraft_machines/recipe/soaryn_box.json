@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "P P",
+    "ICI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:chest",
+    "P": "xycraft_machines:port_item"
+  },
+  "result": {
+    "id": "xycraft_machines:soaryn_box",
+    "count": 2
+  }
+}

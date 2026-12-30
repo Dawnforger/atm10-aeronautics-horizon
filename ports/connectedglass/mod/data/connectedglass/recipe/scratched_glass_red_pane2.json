@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": "connectedglass:scratched_glass_pane",
-    "B": "#c:dyes/red"
+    "B": "minecraft:red_dye"
   },
   "result": {
     "id": "connectedglass:scratched_glass_red_pane",

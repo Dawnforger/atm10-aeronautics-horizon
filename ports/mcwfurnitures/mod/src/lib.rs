@@ -149,7 +149,9 @@ impl BlockPart for SeatPart {
 }
 
 /// Sink interaction part for all 20 kitchen sinks.
-struct SinkPart;
+struct SinkPart {
+    drip_particle: ParticleKey,
+}
 
 #[mod_api::horizon_part]
 impl BlockPart for SinkPart {
@@ -166,7 +168,7 @@ impl BlockPart for SinkPart {
         host: &mut dyn ServerHost,
         event: &mut UseWithoutItemEvent<'_>,
     ) -> Option<InteractionResult> {
-        Some(game::use_sink(host, event.state, event.click))
+        Some(game::use_sink(host, event.state, event.click, self.drip_particle))
     }
 
     fn use_item_on(
@@ -174,7 +176,7 @@ impl BlockPart for SinkPart {
         host: &mut dyn ServerHost,
         event: &mut UseItemOnEvent<'_>,
     ) -> Option<InteractionResult> {
-        Some(game::use_sink(host, event.state, event.click))
+        Some(game::use_sink(host, event.state, event.click, self.drip_particle))
     }
 }
 
@@ -231,13 +233,14 @@ impl Hooks for Mcwfurnitures {
             },
         );
 
+        let drip_particle = r.particle_key(rules::SINK_PARTICLE);
         let container_spec = game::storage_container();
         for spec in &all {
             let key = r.block_key(&spec.id);
             if spec.kind.storage.is_some() {
                 r.block_container(&key, container_spec.clone());
             } else if spec.kind.is_sink {
-                r.block_part(key, SinkPart);
+                r.block_part(key, SinkPart { drip_particle });
             } else if let Some(seat_height) = spec.kind.seat_height {
                 r.block_part(key, SeatPart { seat_height });
             } else {
@@ -424,5 +427,164 @@ mod tests {
         assert_eq!(cmds.len(), 2);
         assert_eq!(cmds[0].usage, "mcwfurnitures info");
         assert_eq!(cmds[1].usage, "mcwfurnitures lookup <id:id>");
+    }
+
+    #[test]
+    fn sink_and_seat_declarations_are_consistent() {
+        let blocks: Vec<Block> = rules::all_blocks()
+            .iter()
+            .map(game::build_block_decl)
+            .collect();
+        let sinks: Vec<&Block> = blocks
+            .iter()
+            .filter(|b| b.id.ends_with("_kitchen_sink"))
+            .collect();
+        assert_eq!(sinks.len(), 20);
+        assert!(sinks.iter().all(|b| b.state_properties.contains_key("water")));
+        assert!(sinks.iter().all(|b| b.state_properties.contains_key("facing")));
+        assert!(sinks.iter().all(|b| b.item));
+
+        let couches: Vec<&Block> = blocks
+            .iter()
+            .filter(|b| b.id.ends_with("_couch"))
+            .collect();
+        assert_eq!(couches.len(), 16);
+        assert!(couches.iter().all(|b| b.state_properties.contains_key("shape")));
+        assert!(couches.iter().all(|b| b.template.ends_with("_wool")));
+
+        let chaises: Vec<&Block> = blocks
+            .iter()
+            .filter(|b| b.id.ends_with("_chaise"))
+            .collect();
+        assert_eq!(chaises.len(), 16);
+        assert!(chaises.iter().all(|b| b.state_properties.is_empty()));
+        assert!(chaises.iter().all(|b| b.template.ends_with("_wool")));
+
+        assert_eq!(
+            rules::CRAFTING_ITEMS,
+            ["cabinet_door", "cabinet_drawer"]
+        );
+    }
+
+    #[test]
+    fn all_schemas_match_expected_property_counts() {
+        let mut counts = std::collections::BTreeMap::<String, usize>::new();
+        for spec in rules::all_blocks() {
+            let decl = game::build_block_decl(&spec);
+            assert_eq!(decl.state_properties.len(), decl.default_state.len());
+            for (k, v) in &decl.default_state {
+                assert!(
+                    decl.state_properties.contains_key(k),
+                    "default key {k} missing from state_properties for {}",
+                    decl.id
+                );
+                assert!(!v.is_empty());
+            }
+            let sig = decl
+                .state_properties
+                .keys()
+                .cloned()
+                .collect::<Vec<_>>()
+                .join(",");
+            *counts.entry(sig).or_insert(0) += 1;
+        }
+        assert_eq!(counts.get("").copied(), Some(36));
+        assert_eq!(counts.get("connection").copied(), Some(20));
+        assert_eq!(counts.get("connection,facing").copied(), Some(240));
+        assert_eq!(counts.get("connection,facing,hinge").copied(), Some(60));
+        assert_eq!(counts.get("east,north,south,west").copied(), Some(60));
+        assert_eq!(counts.get("facing").copied(), Some(160));
+        assert_eq!(counts.get("facing,hinge").copied(), Some(40));
+        assert_eq!(counts.get("facing,shape").copied(), Some(16));
+        assert_eq!(counts.get("facing,water").copied(), Some(20));
+        assert_eq!(counts.values().sum::<usize>(), 652);
+    }
+
+    #[test]
+    fn commands_dispatch_handles_info_lookup_and_ignores_other_mods() {
+        let m = Mcwfurnitures::default();
+        let mut host = FakeHost::new();
+        let src = CommandSource::Console {
+            permission: PermissionLevel::All,
+        };
+        let dim = DimensionKey::OVERWORLD;
+
+        let info_cmd = CommandInvocation::new(
+            vec!["mcwfurnitures".into(), "info".into()],
+            vec![],
+            dim.clone(),
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(
+            m.run_mod_command(
+                &mut host,
+                &mut RunModCommandEvent {
+                    source: &src,
+                    command: &info_cmd,
+                    cancelled: false,
+                },
+            ),
+            Flow::Cancel
+        );
+
+        let lookup_id = CommandInvocation::new(
+            vec!["mcwfurnitures".into(), "lookup".into()],
+            vec![CommandArgument::new(
+                "id".into(),
+                CommandArgumentValue::Id(Identifier::parse("mcwfurnitures:oak_kitchen_sink").unwrap()),
+            )],
+            dim.clone(),
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(
+            m.run_mod_command(
+                &mut host,
+                &mut RunModCommandEvent {
+                    source: &src,
+                    command: &lookup_id,
+                    cancelled: false,
+                },
+            ),
+            Flow::Cancel
+        );
+
+        let lookup_str = CommandInvocation::new(
+            vec!["mcwfurnitures".into(), "lookup".into()],
+            vec![CommandArgument::new(
+                "id".into(),
+                CommandArgumentValue::String("mcwfurnitures:light_gray_couch".into()),
+            )],
+            dim.clone(),
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(
+            m.run_mod_command(
+                &mut host,
+                &mut RunModCommandEvent {
+                    source: &src,
+                    command: &lookup_str,
+                    cancelled: false,
+                },
+            ),
+            Flow::Cancel
+        );
+
+        let other = CommandInvocation::new(
+            vec!["othermod".into(), "info".into()],
+            vec![],
+            dim,
+            [0.0, 100.0, 0.0],
+        );
+        assert_eq!(
+            m.run_mod_command(
+                &mut host,
+                &mut RunModCommandEvent {
+                    source: &src,
+                    command: &other,
+                    cancelled: false,
+                },
+            ),
+            Flow::Continue
+        );
     }
 }

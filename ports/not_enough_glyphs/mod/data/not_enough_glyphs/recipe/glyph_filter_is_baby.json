@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_filter_is_baby",
+    "count": 1
+  }
+}

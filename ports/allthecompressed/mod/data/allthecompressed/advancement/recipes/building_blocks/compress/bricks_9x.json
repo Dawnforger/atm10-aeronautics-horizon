@@ -13,7 +13,9 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "allthecompressed:compress/bricks_9x"
+        "recipes": [
+          "allthecompressed:compress/bricks_9x"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

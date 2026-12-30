@@ -229,13 +229,13 @@ fn read_var_int(data: &[u8], cursor: &mut usize) -> Result<i32, WireError> {
     let mut num_read = 0u32;
     let mut result = 0u32;
     loop {
+        if num_read >= 5 {
+            return Err(WireError::VarIntTooLong);
+        }
         let byte = *data.get(*cursor).ok_or(WireError::UnexpectedEof)?;
         *cursor += 1;
         result |= u32::from(byte & 0x7F) << (7 * num_read);
         num_read += 1;
-        if num_read > 5 {
-            return Err(WireError::VarIntTooLong);
-        }
         if (byte & 0x80) == 0 {
             return Ok(result as i32);
         }
@@ -258,13 +258,13 @@ fn read_var_long(data: &[u8], cursor: &mut usize) -> Result<i64, WireError> {
     let mut num_read = 0u32;
     let mut result = 0u64;
     loop {
+        if num_read >= 10 {
+            return Err(WireError::VarIntTooLong);
+        }
         let byte = *data.get(*cursor).ok_or(WireError::UnexpectedEof)?;
         *cursor += 1;
         result |= u64::from(byte & 0x7F) << (7 * num_read);
         num_read += 1;
-        if num_read > 10 {
-            return Err(WireError::VarIntTooLong);
-        }
         if (byte & 0x80) == 0 {
             return Ok(result as i64);
         }
@@ -905,7 +905,9 @@ pub fn node_tooltip_lines(manager: &NodeManager, node_id: usize, root_output: &S
     };
     let mut lines = vec![node.stack.what.id.clone()];
     let h = node.amount_helper;
-    let kind = if &node.stack.what == root_output {
+    let kind = if manager.root == Some(node_id)
+        || (manager.root.is_none() && node.parent.is_none() && &node.stack.what == root_output)
+    {
         TooltipKind::Root
     } else if node.sub_nodes.is_empty() {
         TooltipKind::Leaf
@@ -1228,6 +1230,7 @@ fn draw_png_node(
         return;
     }
 
+    let mut min_child_x = x;
     let mut max_child_x = x;
     let bus_y = y + center + cell / 2;
     for &child_id in &node.sub_nodes {
@@ -1237,13 +1240,16 @@ fn draw_png_node(
         let y_top = bus_y.min(cy + center);
         let y_bot = bus_y.max(cy + center);
         canvas.fill_rect(cx + center - 2, y_top, 4, y_bot - y_top + 2, line_color);
+        if cx < min_child_x {
+            min_child_x = cx;
+        }
         if cx > max_child_x {
             max_child_x = cx;
         }
         draw_png_node(canvas, manager, child_id, show_count, cell, margin, slot, center);
     }
-    let h_left = x.min(max_child_x) + center - 2;
-    let h_right = x.max(max_child_x) + center + 2;
+    let h_left = min_child_x + center - 2;
+    let h_right = max_child_x + center + 2;
     canvas.fill_rect(h_left, bus_y - 2, h_right - h_left, 4, line_color);
 }
 

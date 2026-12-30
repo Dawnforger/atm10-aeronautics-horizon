@@ -18,6 +18,10 @@ pub const SOUND_CABINET_CLOSE: &str = "mcwfurnitures:block.cabinet_close";
 pub const SOUND_DRAWER_OPEN: &str = "mcwfurnitures:block.drawer_open";
 pub const SOUND_DRAWER_CLOSE: &str = "mcwfurnitures:block.drawer_close";
 
+/// Vanilla particle emitted when turning on a `SinkCounter` faucet.
+pub const SINK_PARTICLE: &str = "minecraft:falling_dripstone_water";
+pub const SINK_PARTICLE_COUNT: i32 = 20;
+
 /// All 10 wood species supported by Macaw's Furniture 3.4.1.
 pub const WOODS: [&str; 10] = [
     "oak", "birch", "spruce", "jungle", "acacia", "dark_oak", "crimson", "warped", "mangrove",
@@ -515,6 +519,7 @@ pub struct SinkAction {
     pub consume_held: bool,
     pub give_item: Option<&'static str>,
     pub give_water_potion: bool,
+    pub emit_particles: bool,
 }
 
 /// Exact `SinkCounter.useItemOn` decision table.
@@ -526,6 +531,7 @@ pub fn sink_interaction(has_water: bool, held_item_id: Option<&str>, is_creative
             consume_held: !is_creative,
             give_item: if is_creative { None } else { Some("minecraft:bucket") },
             give_water_potion: false,
+            emit_particles: false,
         },
         (Some("minecraft:bucket"), true) => SinkAction {
             new_water: false,
@@ -533,6 +539,7 @@ pub fn sink_interaction(has_water: bool, held_item_id: Option<&str>, is_creative
             consume_held: !is_creative,
             give_item: if is_creative { None } else { Some("minecraft:water_bucket") },
             give_water_potion: false,
+            emit_particles: false,
         },
         (Some("minecraft:glass_bottle"), true) => SinkAction {
             new_water: false,
@@ -540,6 +547,7 @@ pub fn sink_interaction(has_water: bool, held_item_id: Option<&str>, is_creative
             consume_held: !is_creative,
             give_item: None,
             give_water_potion: !is_creative,
+            emit_particles: false,
         },
         _ => SinkAction {
             new_water: !has_water,
@@ -547,8 +555,23 @@ pub fn sink_interaction(has_water: bool, held_item_id: Option<&str>, is_creative
             consume_held: false,
             give_item: None,
             give_water_potion: false,
+            emit_particles: !has_water,
         },
     }
+}
+
+/// Faucet spout particle position matching `SinkCounter.useItemOn` offsets.
+pub fn sink_spout_pos(pos: [i32; 3], facing: Dir) -> [f64; 3] {
+    let mut x = f64::from(pos[0]) + 0.5;
+    let y = f64::from(pos[1]) + 1.0;
+    let mut z = f64::from(pos[2]) + 0.5;
+    match facing {
+        Dir::North => z -= 0.1,
+        Dir::South => z += 0.1,
+        Dir::East => x += 0.1,
+        Dir::West => x -= 0.1,
+    }
+    [x, y, z]
 }
 
 /// Seat entity Y coordinate for a block at `block_y`.

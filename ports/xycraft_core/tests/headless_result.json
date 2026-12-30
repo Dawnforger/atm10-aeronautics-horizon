@@ -1,6 +1,6 @@
 {
   "mod_id": "xycraft_core",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6e1e6fe5d40e/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,17 +8,17 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
       "ok": true,
-      "detail": "{\"chat\":[\"[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]\"],\"ok\":true}"
     },
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='[xycraft_core] paradigm=Xynergy' matched=True seen=['[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+      "detail": "needle='[xycraft_core] paradigm=Xynergy' matched=True seen=['[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
     },
     {
       "step": "2:command",
@@ -28,7 +28,7 @@
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle='System xycraft_core:janitor is enabled' matched=True seen=['[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+      "detail": "needle='System xycraft_core:janitor is enabled' matched=True seen=['[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
     },
     {
       "step": "4:command",
@@ -38,7 +38,7 @@
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='frequency set to 5t' matched=True seen=['[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+      "detail": "needle='frequency set to 5t' matched=True seen=['[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
     },
     {
       "step": "6:command",
@@ -48,7 +48,7 @@
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='Gave 1' matched=True seen=['Gave 1 [Errored Item] to Player93151', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+      "detail": "needle='Gave 1' matched=True seen=['Gave 1 [Errored Item] to Player93151', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
     },
     {
       "step": "8:command",
@@ -58,10 +58,130 @@
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle='Energy paradigm set to Neo' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=2 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+      "detail": "needle='Energy paradigm set to Neo' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Errored Fluid Bucket] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] System xycraft_core:cleanup_capability frequency is 1s.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='frequency is' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] System xycraft_core:cleanup_capability is now disabled.\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='is now disabled' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Unknown system: xycraft_core:bogus\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Unknown system' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Energy paradigm is Neo.\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='Energy paradigm is Neo' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Favored color set to #FF00FF.\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='Favored color set to' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Favored color: #FF00FF\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Favored color:' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Unlocked stage xycraft_core:test_stage for 1/1 player(s).\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='Unlocked stage xycraft_core:test_stage for 1/1' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Stages: xycraft_core:test_stage\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_message",
+      "ok": true,
+      "detail": "needle='xycraft_core:test_stage' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Locked stage xycraft_core:test_stage for 1/1 player(s).\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='Locked stage xycraft_core:test_stage for 1/1' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Unlocked all stages for 1 player(s) (1 newly unlocked).\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_message",
+      "ok": true,
+      "detail": "needle='Unlocked all stages' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_core] Locked all stages for 1 player(s) (1 removed).\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Locked all stages' matched=True seen=['[xycraft_core] Energy paradigm set to Neo.', 'Gave 1 [Errored Item] to Player93151', '[xycraft_core] System xycraft_core:janitor frequency set to 5t.', '[xycraft_core] System xycraft_core:janitor is enabled.', '[xycraft_core] paradigm=Xynergy unit=Bucket ticks=13 block_changes=1 volumes(h=0,r=0) systems=[xycraft_core:cleanup_capability(enabled, 1s), xycraft_core:janitor(enabled, 1s)]']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: worldgen data loaded in 383.177639ms\nHorizon: network recipes key: mods=ec191e features=c2e5ef packs=54e094 resources=4b32f2 defaults=6adcbb recipes=b557b6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 543.784415ms\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected",
-  "elapsed_s": 6.71
+  "log_tail": "Horizon: missing block model productivebees:block/nest/sand_nest_vertical: assets/productivebees/models/block/nest/sand_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/obsidian_nest_vertical: assets/productivebees/models/block/nest/obsidian_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/oak_wood_nest: assets/productivebees/models/block/nest/oak_wood_nest.json\nHorizon: missing block model productivebees:block/nest/nether_quartz_nest_vertical: assets/productivebees/models/block/nest/nether_quartz_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/nether_gold_nest_vertical: assets/productivebees/models/block/nest/nether_gold_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/nether_brick_nest_vertical: assets/productivebees/models/block/nest/nether_brick_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/mangrove_wood_nest: assets/productivebees/models/block/nest/mangrove_wood_nest.json\nHorizon: missing block model productivebees:block/nest/jungle_wood_nest: assets/productivebees/models/block/nest/jungle_wood_nest.json\nHorizon: missing block model productivebees:block/nest/gravel_nest_vertical: assets/productivebees/models/block/nest/gravel_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/glowstone_nest_vertical: assets/productivebees/models/block/nest/glowstone_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/end_stone_nest_vertical: assets/productivebees/models/block/nest/end_stone_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/dark_oak_wood_nest: assets/productivebees/models/block/nest/dark_oak_wood_nest.json\nHorizon: missing block model productivebees:block/nest/coarse_dirt_nest_vertical: assets/productivebees/models/block/nest/coarse_dirt_nest_vertical.json\nHorizon: missing block model productivebees:block/nest/cherry_wood_nest: assets/productivebees/models/block/nest/cherry_wood_nest.json\nHorizon: missing block model productivebees:block/nest/bumble_bee_nest: assets/productivebees/models/block/nest/bumble_bee_nest.json\nHorizon: missing block model productivebees:block/nest/birch_wood_nest: assets/productivebees/models/block/nest/birch_wood_nest.json\nHorizon: missing block model productivebees:block/nest/acacia_wood_nest: assets/productivebees/models/block/nest/acacia_wood_nest.json\nHorizon: missing block model productivebees:block/honey_generator: assets/productivebees/models/block/honey_generator.json\nHorizon: missing block model productivebees:block/feeder: assets/productivebees/models/block/feeder.json\nHorizon: missing block model productivebees:block/centrifuge/powered_idle: assets/productivebees/models/block/centrifuge/powered_idle.json\nHorizon: missing block model productivebees:block/centrifuge/idle: assets/productivebees/models/block/centrifuge/idle.json\nHorizon: missing block model productivebees:block/centrifuge/heated_idle: assets/productivebees/models/block/centrifuge/heated_idle.json\nHorizon: missing block model productivebees:block/bottler/empty: assets/productivebees/models/block/bottler/empty.json\nHorizon: missing block model productivebees:block/amber: assets/productivebees/models/block/amber.json\nHorizon: block sprites: 1352 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.46s\nload pack tables: 0.62s\nload items: 0.77s\nHorizon: resources loaded in 0.8s; 39063 block states, 1936 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-xycraft_core-420733-23616.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=be7c6a features=1fe345 packs=86048f resources=7f99f4 defaults=517cec recipes=a0f58a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 363.164037ms\nHorizon: live features ready in 423.587195ms\nHorizon: network recipes key: mods=902eac features=714a51 packs=b639b6 resources=699ef0 defaults=00934b recipes=9e9474\nHorizon: the network recipes are built (330 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.96
 }

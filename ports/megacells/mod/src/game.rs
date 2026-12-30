@@ -90,10 +90,16 @@ pub fn save_bulk_cell(stack: &mut ItemStack, cell: &BulkCell) {
 }
 
 /// Load a `StandardCell` state from an `ItemStack`, or return an empty cell for `tier`.
-pub fn load_standard_cell(stack: &ItemStack, tier: CellTier) -> StandardCell {
+pub fn load_standard_cell(stack: &ItemStack, tier: CellTier, is_fluid: bool) -> StandardCell {
     get_custom_string(stack, CELL_DATA_KEY)
         .and_then(|raw| StandardCell::decode(&raw))
-        .unwrap_or_else(|| StandardCell::new_item(tier))
+        .unwrap_or_else(|| {
+            if is_fluid {
+                StandardCell::new_fluid(tier)
+            } else {
+                StandardCell::new_item(tier)
+            }
+        })
 }
 
 /// Save a `StandardCell` state back onto an `ItemStack`.

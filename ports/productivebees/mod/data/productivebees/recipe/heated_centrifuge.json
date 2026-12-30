@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "UDU",
+    "CGC"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_block",
+    "D": "productivebees:inactive_dragon_egg",
+    "U": "productivebees:upgrade_time",
+    "G": "productivebees:powered_centrifuge"
+  },
+  "result": {
+    "id": "productivebees:heated_centrifuge"
+  }
+}

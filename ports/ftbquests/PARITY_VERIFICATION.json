@@ -1,0 +1,21 @@
+{
+  "port_id": "ftbquests",
+  "verdict": "APPROVED",
+  "parity_pct": 54,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Full client GUI editor/viewer, themes, toasts, images, and edit history (126+ Java client.gui classes) replaced by chat/command quest book interface.",
+    "Per-player team state only; multi-player shared teams require ftbteams cross-mod bridge and custom networking payloads (69 net classes).",
+    "Per-player barrier/stage_barrier collision, camo rendering, teleport data, Task Screen 3D HUD rendering & aux multiblock placement/break propagation not yet wired.",
+    "LootCrateOpener hopper/container I/O and copy_components loot functions for ftbquests:loot_crate_items / ftbquests:task_screen_saved omitted (MC 26.4.1 self-drop loot tables used).",
+    "Task/reward external integrations pending: EnergyTask, FluidTask, CurrencyReward, CustomTask/CustomReward, ObservationTask, BiomeTask, StructureTask, LocationTask live polling.",
+    "Team progress persistence across server restarts (world_save_start disk serialization) and export/import_reward_table_to_chest / generate_chapter / cleanup_stale_translations commands pending.",
+    "Horizon 0342a42 FakeHost leaves BackendMut::player_tell unimplemented (game::tell routes to FakeCommands::feedback under #[cfg(test)]).",
+    "KeyMappingMixin and ServerGamePacketListenerImplMixin skipped (Horizon uses typed hooks, no Mixin bytecode).",
+    "Headless pre-pack load logs benign missing-model lines for clean-room detector/barrier blockstate overrides before [[jar]] mounts; all 9 blocks render cleanly in GUI."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 59/59 headless steps pass (log_errors=[], 17 pack files, 37864 block states), covering 4 standalone items give+assert_inventory, all 9 blocks placed/asserted (white_glazed_terracotta facing=north on 5 screens), loot give @p mine + assert_inventory on all 5 loot-table blocks, open_book/check/claim_all/stage add+list+remove/detector/barrier/stage_barrier/crate starter. texture_audit ok=True (blk=9/9 itm=13/13 mtex=0 arr=0). visual_block_check.py clean (all 9 blocks rendered crisply incl. cyan-striped barriers, red-dot detector, pickaxe loot_crate_opener, dark task screens; texture_warnings=[], 0 checkerboards/fallbacks). Noted benign pre-jar headless detector/barrier missing-model lines. 11/11 logic + 9/9 FakeHost SDK tests."
+}

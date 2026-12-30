@@ -1,0 +1,17 @@
+{
+  "port_id": "cobblegengalore",
+  "verdict": "APPROVED",
+  "parity_pct": 92,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "BlockGenBlockEntityRenderer (miniature result block/item inside glass) not ported; uses clean-room procedural 16x16 cube_bottom_top textures shadowing [[jar]] assets.",
+    "JEI recipe category compat has no Horizon equivalent.",
+    "Config.tickRate TOML file persistence not wired (defaults to 20, configurable live via /cobblegen tickrate).",
+    "Crafting recipes use vanilla minecraft:* items instead of #c:* common tags.",
+    "ARR ja_jp.json and pt_br.json lang files not copied into mod/assets/ (available via local jar layer)."
+  ],
+  "notes": "Independently verified upstream jar SHA-512 (529af287a9cf...68e02) and dist/cobblegengalore.hmod (61,525 B, 95 entries, 0 ARR leaks, portable native library). texture_audit.py passed (100%, blk=7/7, itm=7/7, 0 furnace/fallback/missing textures, 0 raw tab titles, 0 ARR leaks). visual_block_check.py passed with all 7/7 procedural tier blocks (stone, copper, iron, gold, emerald, diamond, netherite) crisp with metallic frames, water/lava windows, and cobble centers. 13/13 logic + 8/8 FakeHost tests. Fixed duplicate BlockGenPart startup refusal; wave_verify.py passed 45/45 steps (11.56s, 0 log errors): live andesite->granite neighbor_changed swap (12x buffer), diamond 32x E/W (64x buffer), stone water consumption to air, negative tickrate rejection, and all 7 tiers showcase row. Honest parity graded 92%."
+}

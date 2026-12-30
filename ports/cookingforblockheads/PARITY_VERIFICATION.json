@@ -1,0 +1,20 @@
+{
+  "port_id": "cookingforblockheads",
+  "verdict": "APPROVED",
+  "parity_pct": 76,
+  "texture_score_pct": 100,
+  "visual_checked": true,
+  "headless_ok": true,
+  "arr_leaks": 0,
+  "remaining_gaps": [
+    "Custom client GUIs/menus (KitchenScreen, OvenScreen, FridgeScreen, CounterScreen, SpiceRackScreen, FruitBasketScreen) and custom block entity renderers (door animations, rendered items in toaster/oven/milk jar/tool rack/cutting board/fruit basket/spice rack) are not ported; interactions use right-click handlers, chat status messages, and /cfb commands.",
+    "Recipe book currently matches a clean-room catalog of 18 core vanilla food recipes (plus oven/toaster rules) instead of dynamically enumerating all loaded RecipeManager recipes across third-party mods.",
+    "Upstream jar only defines cookingforblockheads:toaster recipes for Croptopia and Pam's HarvestCraft 2 toast items; in standalone Horizon the toaster falls back to returning minecraft:bread after 1200 ticks.",
+    "Third-party mod compat layers (JEI, Create brittle tag, Inspirations book tag, FarmersDelight stove/cutting board, ExCompressum compressed cow conversion, BuildersAddition counters) are omitted to avoid foreign namespace collisions and missing dependencies.",
+    "Advancements (154 upstream recipe-unlock advancements) are not yet regenerated into data/cookingforblockheads/advancement/.",
+    "Container automation slots are declared via Registrar::block_container for ovens (20), fridges (27), counters/cabinets (27), fruit basket (27), spice rack (9), tool rack (2), and toaster (2), while full hopper-to-oven processing sync and full item-array NBT serialization remain partial (scalar machine NBT persisted).",
+    "horizon-mod.toml pins the staged ATM10A jar SHA-512 (53ff42b01199...), which matches ~/.local/share/horizon/jars/ and passes texture_audit.py and Horizon runtime loading. Standalone `cargo-horizon-mod check <file>` reports `not found by SHA-512` only because Modrinth hosts a zip-header-different build (bec8bb71b954...).",
+    "Headless pre-pack load logs benign `missing block model cookingforblockheads:block/<color>_oven(_active)` lines for the 16 clean-room oven blockstate overrides before the [[jar]] layer mounts; both white_oven and red_oven render their full 3D Cubik Studio models cleanly in-game."
+  ],
+  "notes": "Verified live on Horizon 0342a42: 58/58 headless steps pass (log_errors=[], 326 pack files, 39908 block states), covering /cfb status/recipes/recipes all hunger/favorite/favorites/craft/milk/oven, 15 diverse kitchen blocks placed at 0..14 100 0, cfb kitchen ('Kitchen: 15 blocks | providers=10 processors=2 slots=141'), and 10 loot give @p mine assertions. texture_audit ok=True (blk=140/140 itm=146/146 mtex=27->0 arr=0 via 10 clean-room placeholder PNGs). visual_block_check.py clean (12 diverse blocks incl. cooking_table, white_oven, red_oven, white_fridge, blue_fridge, sink, toaster, milk_jar, spice_rack, fruit_basket, cow_jar, white_kitchen_floor; texture_warnings=[], 0 checkerboards/fallbacks). Noted benign pre-jar headless missing-model log lines for the 16 oven blockstate overrides (real 3D models render cleanly in GUI). 19/19 logic + 7/7 FakeHost SDK tests."
+}

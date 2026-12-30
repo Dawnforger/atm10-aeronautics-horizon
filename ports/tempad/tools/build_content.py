@@ -34,7 +34,7 @@ BLOCKS = [
     (
         "timedoor_projector",
         "minecraft:iron_block",
-        3.5,
+        3.0,
         6.0,
         0,
         True,
@@ -45,8 +45,8 @@ BLOCKS = [
     (
         "workstation",
         "minecraft:iron_block",
-        3.5,
-        6.0,
+        3.0,
+        1200.0,
         0,
         True,
         False,
@@ -56,15 +56,15 @@ BLOCKS = [
     (
         "workstation_child",
         "minecraft:iron_block",
-        3.5,
-        6.0,
+        3.0,
+        1200.0,
         0,
         False,
         False,
         {"facing": FACING_PROP},
         {"facing": "north"},
     ),
-    ("metronome", "minecraft:iron_block", 4.0, 6.0, 6, True, True, {}, {}),
+    ("metronome", "minecraft:iron_block", 3.0, 1200.0, 0, True, True, {}, {}),
 ]
 
 # (id, template, max_stack_size, rarity)
@@ -166,10 +166,9 @@ def build_loot_tables() -> int:
             "type": "minecraft:block",
             "pools": [
                 {
-                    "rolls": 1.0,
-                    "bonus_rolls": 0.0,
-                    "conditions": [{"condition": "minecraft:survives_explosion"}],
+                    "condition": {"type": "minecraft:survives_explosion"},
                     "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
+                    "rolls": 1,
                 }
             ],
             "random_sequence": f"{NS}:blocks/{bid}",
@@ -179,7 +178,7 @@ def build_loot_tables() -> int:
     return count
 
 
-def build_recipes() -> int:
+def build_recipes() -> tuple[int, dict[str, dict]]:
     recipes = {
         "time_steel_shapeless": shapeless(
             [
@@ -192,12 +191,12 @@ def build_recipes() -> int:
             2,
         ),
         "card_cheap": shapeless(
-            ["minecraft:iron_ingot", "minecraft:paper"],
+            ["minecraft:iron_ingot", "#minecraft:dyes"],
             f"{NS}:location_card",
             4,
         ),
         "card_expensive": shapeless(
-            [f"{NS}:time_steel", "minecraft:paper"],
+            [f"{NS}:time_steel", "#minecraft:dyes"],
             f"{NS}:location_card",
             16,
         ),
@@ -363,7 +362,82 @@ def build_recipes() -> int:
     }
     for name, data in recipes.items():
         write_json(MOD_DIR / "data" / NS / "recipe" / f"{name}.json", data)
-    return len(recipes)
+    return len(recipes), recipes
+
+
+def build_advancements(recipes: dict[str, dict]) -> int:
+    count = 0
+    write_json(
+        MOD_DIR / "data" / NS / "advancement" / "tempad.json",
+        {
+            "parent": "minecraft:nether/summon_wither",
+            "display": {
+                "icon": {"id": f"{NS}:tempad"},
+                "title": "Tempad",
+                "description": "Craft a Tempad to open Timedoors across dimensions.",
+                "frame": "task",
+                "show_toast": True,
+                "announce_to_chat": True,
+                "hidden": False,
+            },
+            "criteria": {
+                "has_tempad": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {
+                        "items": [{"items": f"{NS}:tempad"}],
+                    },
+                }
+            },
+            "requirements": [["has_tempad"]],
+        },
+    )
+    count += 1
+
+    # Recipe unlock advancements using MC 26.4.1 schema (plural "recipes" field).
+    for name, recipe in recipes.items():
+        trigger_item = None
+        if recipe.get("type") == "minecraft:crafting_shaped":
+            key_vals = list(recipe.get("key", {}).values())
+            for v in key_vals:
+                if isinstance(v, str) and v.startswith(f"{NS}:"):
+                    trigger_item = v
+                    break
+            if trigger_item is None and key_vals:
+                trigger_item = key_vals[0]
+        elif recipe.get("type") == "minecraft:crafting_shapeless":
+            ings = recipe.get("ingredients", [])
+            for v in ings:
+                if isinstance(v, str) and v.startswith(f"{NS}:"):
+                    trigger_item = v
+                    break
+            if trigger_item is None and ings:
+                trigger_item = ings[0]
+
+        criteria: dict = {
+            "has_the_recipe": {
+                "trigger": "minecraft:recipe_unlocked",
+                "conditions": {"recipes": f"{NS}:{name}"},
+            }
+        }
+        reqs = ["has_the_recipe"]
+        if trigger_item:
+            criteria["has_ingredient"] = {
+                "trigger": "minecraft:inventory_changed",
+                "conditions": {"items": [{"items": trigger_item}]},
+            }
+            reqs.append("has_ingredient")
+
+        write_json(
+            MOD_DIR / "data" / NS / "advancement" / "recipes" / "misc" / f"{name}.json",
+            {
+                "parent": "minecraft:recipes/root",
+                "criteria": criteria,
+                "requirements": [reqs],
+                "rewards": {"recipes": [f"{NS}:{name}"]},
+            },
+        )
+        count += 1
+    return count
 
 
 def build_tags() -> int:
@@ -399,7 +473,39 @@ def build_tags() -> int:
         MOD_DIR / "data" / NS / "tags" / "item" / "chronon_generators.json",
         {"replace": False, "values": [f"{NS}:chronometer", f"{NS}:chronon_generator"]},
     )
-    return 5
+    write_json(
+        MOD_DIR / "data" / NS / "tags" / "entity_type" / "teleporting_not_supported.json",
+        {
+            "replace": False,
+            "values": [
+                {"id": "#c:bosses", "required": False},
+                {"id": "#c:teleporting_not_supported", "required": False},
+                "minecraft:end_crystal",
+            ],
+        },
+    )
+    return 6
+
+
+def build_atlas() -> int:
+    """Emit clean-room `assets/minecraft/atlases/blocks.json` listing all non-GUI `[[jar]]` textures."""
+    import zipfile
+
+    jar_path = Path("/home/dawn/Desktop/atm10A server files/mods/tempad-1.21.1-3.0.4-all.jar")
+    resources: list[str] = []
+    with zipfile.ZipFile(jar_path) as z:
+        for name in sorted(z.namelist()):
+            if not name.startswith(f"assets/{NS}/textures/") or not name.endswith(".png"):
+                continue
+            rel = name[len(f"assets/{NS}/textures/") : -4]
+            if rel.startswith("gui/") or rel.startswith("widget/"):
+                continue
+            resources.append(f"{NS}:{rel}")
+    write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": [{"type": "minecraft:single", "resource": r} for r in resources]},
+    )
+    return len(resources)
 
 
 def main() -> None:
@@ -408,12 +514,14 @@ def main() -> None:
     n_blocks = build_blocks()
     n_items = build_items()
     n_defs = build_item_defs()
+    n_atlas = build_atlas()
     n_loot = build_loot_tables()
-    n_recipes = build_recipes()
+    n_recipes, recipes = build_recipes()
+    n_adv = build_advancements(recipes)
     n_tags = build_tags()
     print(
         f"[ARR_USE_JAR clean-room] blocks={n_blocks} items={n_items} item_defs={n_defs} "
-        f"loot={n_loot} recipes={n_recipes} tags={n_tags}"
+        f"atlas={n_atlas} loot={n_loot} recipes={n_recipes} advancements={n_adv} tags={n_tags}"
     )
 
 

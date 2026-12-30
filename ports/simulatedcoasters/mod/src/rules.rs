@@ -656,6 +656,55 @@ impl BalloonCascadeQueue {
     }
 }
 
+/// Deterministic per-dimension queue for cascading red balloon pops (3-tick delay within 4.0 blocks).
+#[derive(Debug, Default, Clone)]
+pub struct DimensionCascadeQueue {
+    pending: BTreeMap<(String, BlockPos), u32>,
+}
+
+impl DimensionCascadeQueue {
+    /// Schedule a balloon at `(dimension, pos)` to pop in `BALLOON_CASCADE_DELAY_TICKS` (3) ticks.
+    pub fn schedule(&mut self, dimension: impl Into<String>, pos: BlockPos) -> bool {
+        use std::collections::btree_map::Entry;
+        match self.pending.entry((dimension.into(), pos)) {
+            Entry::Vacant(e) => {
+                e.insert(BALLOON_CASCADE_DELAY_TICKS);
+                true
+            }
+            Entry::Occupied(_) => false,
+        }
+    }
+
+    /// Advance by one server tick and return all `(dimension, pos)` entries ready to pop.
+    pub fn tick(&mut self) -> Vec<(String, BlockPos)> {
+        let mut due = Vec::new();
+        let mut remaining = BTreeMap::new();
+        for (key, ticks) in std::mem::take(&mut self.pending) {
+            if ticks <= 1 {
+                due.push(key);
+            } else {
+                remaining.insert(key, ticks - 1);
+            }
+        }
+        self.pending = remaining;
+        due
+    }
+
+    /// Remove all pending cascade pops in a single dimension.
+    pub fn clear_dimension(&mut self, dimension: &str) {
+        self.pending.retain(|(dim, _), _| dim != dimension);
+    }
+
+    /// Remove all pending cascade pops across all dimensions.
+    pub fn clear(&mut self) {
+        self.pending.clear();
+    }
+
+    pub fn pending_count(&self) -> usize {
+        self.pending.len()
+    }
+}
+
 /// Rejection reason when connecting two coaster anchorpoints with track.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AnchorLinkError {
@@ -676,11 +725,30 @@ pub struct CoasterNetwork {
     pub rivet_angles: BTreeMap<BlockPos, i32>,
     pub balloon_positions: BTreeSet<BlockPos>,
     pub balloon_cascade: BalloonCascadeQueue,
+    pub dim_balloon_cascade: DimensionCascadeQueue,
 }
 
 impl CoasterNetwork {
     fn canonical_edge(a: BlockPos, b: BlockPos) -> (BlockPos, BlockPos) {
         if a <= b { (a, b) } else { (b, a) }
+    }
+
+    /// Clear all runtime links, dyes, selections, rivet angles, and pending balloon pops.
+    pub fn clear_all(&mut self) {
+        self.anchor_edges.clear();
+        self.anchor_edge_dyes.clear();
+        self.selected_anchor.clear();
+        self.selected_cart.clear();
+        self.train_links = TrainLinkGraph::default();
+        self.rivet_angles.clear();
+        self.balloon_positions.clear();
+        self.balloon_cascade = BalloonCascadeQueue::default();
+        self.dim_balloon_cascade.clear();
+    }
+
+    /// Look up the muted dye RGB tint for the edge connecting `a` and `b`, if any.
+    pub fn edge_dye(&self, a: BlockPos, b: BlockPos) -> Option<u32> {
+        self.anchor_edge_dyes.get(&Self::canonical_edge(a, b)).copied()
     }
 
     /// Count how many track spans currently attach to `pos`.
@@ -712,8 +780,10 @@ impl CoasterNetwork {
         Ok(CubicBezier::between_anchors(a, b).arc_length(32))
     }
 
-    /// Disconnect all track spans touching `pos`. Returns the removed peer positions.
+    /// Disconnect all track spans touching `pos` and clear stale player selections.
+    /// Returns the removed peer positions.
     pub fn disconnect_anchor(&mut self, pos: BlockPos) -> Vec<BlockPos> {
+        self.selected_anchor.retain(|_, &mut p| p != pos);
         let mut peers = Vec::new();
         self.anchor_edges.retain(|&(a, b)| {
             if a == pos {
@@ -729,6 +799,12 @@ impl CoasterNetwork {
             }
         });
         peers
+    }
+
+    /// Unlink all train couplings attached to `pos` and clear stale player selections.
+    pub fn unlink_cart(&mut self, pos: BlockPos) -> usize {
+        self.selected_cart.retain(|_, &mut p| p != pos);
+        self.train_links.unlink_all(pos)
     }
 
     /// Tint all track spans attached to `pos` with a muted dye RGB color.
@@ -773,6 +849,16 @@ impl CoasterNetwork {
             .unwrap_or(15);
         self.rivet_angles.insert(pos, next);
         next
+    }
+
+    /// Read a rivet's stored Y rotation angle (defaults to `0`).
+    pub fn rivet_angle(&self, pos: BlockPos) -> i32 {
+        self.rivet_angles.get(&pos).copied().unwrap_or(0)
+    }
+
+    /// Remove a rivet's stored Y rotation angle when broken.
+    pub fn remove_rivet(&mut self, pos: BlockPos) -> bool {
+        self.rivet_angles.remove(&pos).is_some()
     }
 
     /// Record a placed red balloon position.

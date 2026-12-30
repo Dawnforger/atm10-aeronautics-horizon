@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Generate mod/assets and mod/data for Refined Storage - Mekanism Integration from its ATM10A jar.
+"""Generate mod/assets, mod/data, and mod/src/compat_recipes.rs for
+Refined Storage - Mekanism Integration from its ATM10A jar.
 
-Asset policy: PERMISSIVE_EXTRACT (MIT license — upstream attribution preserved in NOTICE and UPSTREAM-*).
+Asset policy: PERMISSIVE_EXTRACT (MIT license — upstream attribution preserved in
+NOTICE and bundled into mod/NOTICE inside the .hmod package).
 """
 from __future__ import annotations
 
@@ -49,6 +51,10 @@ UPGRADE_SOURCES = {
 #   Item.Properties.stacksTo(1).fireResistant()
 FIRE_RESISTANT = {"types": "#minecraft:is_fire"}
 
+STORAGE_COMPONENT_ID = f"{NS}:chemical_storage"
+# MC 26.4.1 sprite format verified from vanilla data/minecraft/advancement/story/root.json
+ADVANCEMENT_ROOT_BG = "minecraft:gui/advancements/backgrounds/stone"
+
 
 def clean_generated_dirs() -> None:
     for sub in ("assets", "data"):
@@ -56,6 +62,22 @@ def clean_generated_dirs() -> None:
         if p.exists():
             shutil.rmtree(p)
         p.mkdir(parents=True, exist_ok=True)
+
+
+def sync_notice_into_mod() -> list[str]:
+    """Ensure upstream MIT attribution NOTICE is bundled inside mod/ (and thus inside .hmod)."""
+    copied: list[str] = []
+    notice = PORT_DIR / "NOTICE"
+    if notice.exists():
+        dst = MOD_DIR / "NOTICE"
+        shutil.copy2(notice, dst)
+        copied.append("NOTICE")
+    for name in ("LICENSE", "LICENSE.txt", "LICENSE.md"):
+        src = PORT_DIR / name
+        if src.exists():
+            shutil.copy2(src, MOD_DIR / name)
+            copied.append(name)
+    return copied
 
 
 def write_horizon_declarations() -> dict[str, int]:
@@ -127,6 +149,41 @@ def write_horizon_declarations() -> dict[str, int]:
     return counts
 
 
+def normalize_model_parents() -> int:
+    """Prefix bare vanilla model parents (e.g. `block/cube_all`, `item/generated`) with `minecraft:`."""
+    models_dir = MOD_DIR / "assets" / NS / "models"
+    if not models_dir.exists():
+        return 0
+    patched = 0
+    for path in sorted(models_dir.rglob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        parent = data.get("parent")
+        if isinstance(parent, str) and ":" not in parent:
+            data["parent"] = f"minecraft:{parent}"
+            cc.write_json(path, data)
+            patched += 1
+    return patched
+
+
+def write_blocks_atlas() -> int:
+    """Register all block and item textures used by models in `assets/minecraft/atlases/blocks.json`."""
+    models_dir = MOD_DIR / "assets" / NS / "models"
+    refs: set[str] = set()
+    for path in sorted(models_dir.rglob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        textures = data.get("textures")
+        if isinstance(textures, dict):
+            for val in textures.values():
+                if isinstance(val, str) and val.startswith(f"{NS}:"):
+                    refs.add(val)
+    sources = [{"type": "minecraft:single", "resource": ref} for ref in sorted(refs)]
+    cc.write_json(
+        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
+        {"sources": sources},
+    )
+    return len(sources)
+
+
 def patch_lang_files() -> None:
     en_us_path = MOD_DIR / "assets" / NS / "lang" / "en_us.json"
     if not en_us_path.exists():
@@ -142,35 +199,46 @@ def patch_lang_files() -> None:
 
 
 def convert_loot_tables() -> int:
-    """Replace foreign `refinedstorage:storage_block` loot function with Horizon-native `copy_components`."""
+    """Write MC 26.4.1 block loot tables using `modifier` `copy_components` and `random_sequence`."""
     loot_dir = MOD_DIR / "data" / NS / "loot_table" / "blocks"
     if not loot_dir.exists():
         return 0
     converted = 0
     for path in sorted(loot_dir.glob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        for pool in data.get("pools", []):
-            for entry in pool.get("entries", []):
-                new_funcs = []
-                for fn in entry.get("functions", []):
-                    if fn.get("function") == "refinedstorage:storage_block":
-                        continue
-                    if fn.get("function") == "minecraft:copy_components":
-                        inc = list(fn.get("include", []))
-                        for comp in ("minecraft:custom_name", "minecraft:custom_data"):
-                            if comp not in inc:
-                                inc.append(comp)
-                        fn = dict(fn)
-                        fn["include"] = inc
-                    new_funcs.append(fn)
-                entry["functions"] = new_funcs
-        cc.write_json(path, data)
+        block_id = path.stem
+        cc.write_json(
+            path,
+            {
+                "type": "minecraft:block",
+                "pools": [
+                    {
+                        "rolls": 1,
+                        "entries": [
+                            {
+                                "type": "minecraft:item",
+                                "modifier": {
+                                    "type": "minecraft:copy_components",
+                                    "include": [
+                                        "minecraft:custom_name",
+                                        "minecraft:custom_data",
+                                        STORAGE_COMPONENT_ID,
+                                    ],
+                                    "source": "block_entity",
+                                },
+                                "name": f"{NS}:{block_id}",
+                            }
+                        ],
+                    }
+                ],
+                "random_sequence": f"{NS}:blocks/{block_id}",
+            },
+        )
         converted += 1
     return converted
 
 
 def convert_advancements() -> int:
-    """Remove absent foreign parent `refinedstorage:drives` so the advancement loads cleanly."""
+    """Remove absent foreign parent `refinedstorage:drives` and provide MC 26.4.1 root background."""
     adv_dir = MOD_DIR / "data" / NS / "advancement"
     if not adv_dir.exists():
         return 0
@@ -180,6 +248,8 @@ def convert_advancements() -> int:
         parent = data.get("parent", "")
         if isinstance(parent, str) and parent.startswith(("refinedstorage:", "mekanism:")):
             data.pop("parent", None)
+        if "parent" not in data and isinstance(data.get("display"), dict):
+            data["display"].setdefault("background", ADVANCEMENT_ROOT_BG)
         cc.write_json(path, data)
         converted += 1
     return converted
@@ -208,12 +278,6 @@ def convert_upgrade_recipes() -> int:
             continue
         kind = "disk" if rtype.endswith("disk_upgrade") else "block"
         sources = UPGRADE_SOURCES[target]
-        # Replace the single custom-serializer recipe with one standard shapeless recipe
-        # referencing our exact lower-tier source container(s) and target storage part.
-        # Note: in MC 1.21+ / 26.4.1, shapeless ingredients accept either a string item ID
-        # or a list of string item IDs (tag/alternative ingredient). We keep the direct
-        # previous-tier recipe at the original filename and emit older-tier aliases so
-        # every valid upgrade path from StorageContainerUpgradeRecipe works out of the box.
         path.unlink(missing_ok=True)
         for src in sources:
             out_path = recipe_dir / f"{target}_chemical_storage_{kind}_upgrade_from_{src}.json"
@@ -247,17 +311,16 @@ def normalize_minecraft_pickaxe_tag() -> None:
     cc.write_json(MOD_DIR / rel, data)
 
 
-def convert_vanilla_recipes() -> dict[str, int]:
-    """Normalize recipe ingredient dicts for MC 26.4.1 format and strip absent-mod-only entries.
+def convert_and_gate_recipes() -> dict[str, int]:
+    """Normalize recipes to MC 26.4.1 flat syntax and gate cross-mod recipes via `data_pack_files`.
 
-    Horizon 26.4.1 uses MC 1.21.2+/26.4.1 flat ingredient syntax (`"K": "item"` / `"K": "#tag"`).
-    All recipes whose ingredients belong exclusively to `refinedstorage_mekanism_integration` or
-    `minecraft` stay runnable directly; recipes that reference absent parent mods (`refinedstorage:*`,
-    `mekanism:*`, or unpopulated `c:*` tags) are still converted cleanly to Horizon format so they
-    work as soon as those mods/tags are present.
+    Standalone Horizon loads only the 12 self-contained upgrade recipes from `mod/data/`, avoiding
+    all `invalid data file` and unresolved `#c:*` tag warnings. The 16 cross-mod recipes requiring
+    `refinedstorage`, `mekanism`, or `#c:*` tags are emitted into `mod/src/compat_recipes.rs` and
+    contributed dynamically in `Hooks::data_pack_files` only when the required mods are present.
     """
     recipe_dir = MOD_DIR / "data" / NS / "recipe"
-    stats = {"normalized": 0}
+    stats = {"standalone": 0, "gated": 0}
     if not recipe_dir.exists():
         return stats
 
@@ -270,17 +333,67 @@ def convert_vanilla_recipes() -> dict[str, int]:
                 return t if t.startswith("#") else f"#{t}"
         return ing
 
+    gated_entries: list[tuple[str, bool, bool, str]] = []
     for path in sorted(recipe_dir.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         rtype = data.get("type")
         if rtype == "minecraft:crafting_shaped" and "key" in data:
             data["key"] = {k: norm_ing(v) for k, v in data["key"].items()}
-            cc.write_json(path, data)
-            stats["normalized"] += 1
         elif rtype == "minecraft:crafting_shapeless" and "ingredients" in data:
             data["ingredients"] = [norm_ing(v) for v in data["ingredients"]]
+
+        compact = json.dumps(data, sort_keys=True, separators=(",", ":"))
+        req_rs = ("refinedstorage:" in compact) or ("#c:silicon" in compact)
+        req_mek = ("mekanism:" in compact) or ("#c:ingots/osmium" in compact)
+        req_c = "#c:" in compact
+
+        if req_rs or req_mek or req_c:
+            # Remove from static mod/data/ so standalone loads cleanly with 0 errors/warnings
+            path.unlink()
+            # Gate `#c:ingots/osmium` on mekanism, `#c:silicon` / `refinedstorage:*` on refinedstorage
+            gated_entries.append((f"recipe/{NS}:{path.stem}", req_rs, req_mek or req_c, compact))
+            stats["gated"] += 1
+        else:
             cc.write_json(path, data)
-            stats["normalized"] += 1
+            stats["standalone"] += 1
+
+    rust_lines = [
+        "//! Generated by `tools/build_content.py` — do not edit by hand.",
+        "//!",
+        "//! Cross-mod recipes referencing `refinedstorage:*`, `mekanism:*`, or `#c:*` tags.",
+        "//! Contributed dynamically via `Hooks::data_pack_files` only when the required",
+        "//! parent mods are present in `host.mods()`, keeping standalone loads error-free.",
+        "",
+        "/// A gated cross-mod recipe emitted via `Hooks::data_pack_files`.",
+        "pub struct CompatRecipe {",
+        "    /// Data pack overlay key (`recipe/<ns>:<path>` without `.json`).",
+        "    pub key: &'static str,",
+        "    /// True when the recipe requires the `refinedstorage` mod (or `#c:silicon`).",
+        "    pub requires_refinedstorage: bool,",
+        "    /// True when the recipe requires the `mekanism` mod (or `#c:*` common tags).",
+        "    pub requires_mekanism: bool,",
+        "    /// Normalized MC 26.4.1 recipe JSON payload.",
+        "    pub json: &'static str,",
+        "}",
+        "",
+        "/// All gated upstream recipes (16 total).",
+        "pub const COMPAT_RECIPES: &[CompatRecipe] = &[",
+    ]
+    for key, req_rs, req_mek, payload in gated_entries:
+        rs_lit = "true" if req_rs else "false"
+        mek_lit = "true" if req_mek else "false"
+        rust_lines.append(
+            f"    CompatRecipe {{\n"
+            f"        key: {json.dumps(key)},\n"
+            f"        requires_refinedstorage: {rs_lit},\n"
+            f"        requires_mekanism: {mek_lit},\n"
+            f"        json: {json.dumps(payload)},\n"
+            f"    }},"
+        )
+    rust_lines.append("];")
+    rust_lines.append("")
+    compat_path = MOD_DIR / "src" / "compat_recipes.rs"
+    compat_path.write_text("\n".join(rust_lines), encoding="utf-8")
     return stats
 
 
@@ -290,17 +403,21 @@ def main() -> None:
     asset_count = cc.extract_assets(JAR_PATH, MOD_DIR, NAMESPACES)
     normalize_minecraft_pickaxe_tag()
     horizon_counts = write_horizon_declarations()
+    models_patched = normalize_model_parents()
+    atlas_sources = write_blocks_atlas()
     patch_lang_files()
     loot_converted = convert_loot_tables()
     adv_converted = convert_advancements()
     upgrade_recipes = convert_upgrade_recipes()
-    recipe_stats = convert_vanilla_recipes()
+    recipe_stats = convert_and_gate_recipes()
     licenses = cc.copy_license_files_from_jar(JAR_PATH, PORT_DIR)
+    bundled_notice = sync_notice_into_mod()
     print(
         f"[PERMISSIVE] data={data_counts} assets={asset_count} "
-        f"horizon={horizon_counts} loot_converted={loot_converted} "
+        f"horizon={horizon_counts} models_patched={models_patched} "
+        f"atlas_sources={atlas_sources} loot_converted={loot_converted} "
         f"adv_converted={adv_converted} upgrade_recipes={upgrade_recipes} "
-        f"recipes={recipe_stats} licenses={licenses}"
+        f"recipes={recipe_stats} licenses={licenses} bundled={bundled_notice}"
     )
 
 

@@ -8,6 +8,14 @@
   "steps": [
     {
       "action": "command",
+      "cmd": "fill -2 99 -2 12 99 4 minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "fill -2 100 -2 12 103 4 minecraft:air"
+    },
+    {
+      "action": "command",
       "cmd": "aero status"
     },
     {
@@ -20,7 +28,23 @@
     },
     {
       "action": "assert_message",
-      "contains": "aeronautics (43 blocks, 4 items)"
+      "contains": "39 vanilla-clean recipes"
+    },
+    {
+      "action": "command",
+      "cmd": "aero config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "burner_max=500"
+    },
+    {
+      "action": "command",
+      "cmd": "aero list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "virtual contraptions"
     },
     {
       "action": "command",
@@ -37,6 +61,14 @@
     {
       "action": "assert_message",
       "contains": "radius=2.00000m"
+    },
+    {
+      "action": "command",
+      "cmd": "aero tire monstrous_tire"
+    },
+    {
+      "action": "assert_message",
+      "contains": "offroad:monstrous_tire"
     },
     {
       "action": "command",
@@ -64,25 +96,130 @@
     },
     {
       "action": "command",
-      "cmd": "give @s aeronautics:adjustable_burner 1"
+      "cmd": "setblock 0 100 0 aeronautics:propeller_bearing"
     },
     {
       "action": "command",
-      "cmd": "give @s offroad:monstrous_tire 1"
+      "cmd": "setblock 1 100 0 aeronautics:adjustable_burner"
     },
     {
       "action": "command",
-      "cmd": "give @s simulated:physics_assembler 1"
+      "cmd": "setblock 2 100 0 aeronautics:white_envelope"
     },
     {
       "action": "command",
-      "cmd": "setblock 0 65 0 aeronautics:propeller_bearing"
+      "cmd": "setblock 3 100 0 aeronautics:levitite"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 0 aeronautics:levitite_blend"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 0 offroad:wheel_mount"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 100 0 offroad:borehead_bearing"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 7 100 0 simulated:physics_assembler"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 100 0 simulated:altitude_sensor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 9 100 0 simulated:throttle_lever"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 10 100 0 simulated:red_symmetric_sail"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 11 100 0 simulated:red_portable_engine"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 2 aeronautics:white_envelope_encased_shaft"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 2 simulated:swivel_bearing_link_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 2 simulated:copper_handle"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 100 2 simulated:white_nameplate"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 100 2 simulated:directional_gearshift"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 100 2 simulated:docking_connector"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeronautics:propeller_bearing",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 0 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "aeronautics:white_envelope",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 10 100 0"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simulated:white_symmetric_sail",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @p mine 1 100 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simulated:swivel_bearing",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p offroad:monstrous_tire 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "offroad:monstrous_tire",
+      "min": 1
     }
   ],
   "forbidden_log_patterns": [
     "failed to load mod.*aeronautics_bundled",
     "panicked at.*aeronautics_bundled",
     "unknown sound",
-    "unknown block.*(aeronautics|offroad|simulated):"
+    "unknown block.*(aeronautics|offroad|simulated):",
+    "missing texture.*(aeronautics|offroad|simulated)",
+    "missing sprite.*(aeronautics|offroad|simulated)",
+    "invalid data file.*(aeronautics|offroad|simulated)",
+    "failed to parse.*(aeronautics|offroad|simulated)"
   ]
 }

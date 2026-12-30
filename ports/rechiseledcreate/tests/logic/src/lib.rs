@@ -189,8 +189,13 @@ mod tests {
         let mut ejected = None;
         for _ in 0..60 {
             match s.tick() {
-                ChiselTickEvent::Applied { output, wood_sound } => {
+                ChiselTickEvent::Applied {
+                    output,
+                    overflow,
+                    wood_sound,
+                } => {
                     assert!(!wood_sound);
+                    assert!(overflow.is_none());
                     applied = Some(output);
                 }
                 ChiselTickEvent::Ejected { output, direction } => {
@@ -249,8 +254,14 @@ mod tests {
         let _ = s.tick(); // Started
         let mut saw_wood = false;
         for _ in 0..80 {
-            if let ChiselTickEvent::Applied { wood_sound, output } = s.tick() {
+            if let ChiselTickEvent::Applied {
+                wood_sound,
+                output,
+                overflow,
+            } = s.tick()
+            {
                 assert!(wood_sound);
+                assert!(overflow.is_none());
                 assert_eq!(output.item, "rechiseledcreate:acacia_window_diagonal");
                 assert_eq!(output.count, 2);
                 saw_wood = true;
@@ -313,5 +324,81 @@ mod tests {
         assert!(summary.contains("242 blocks"));
         assert!(summary.contains("146 windows"));
         assert!(summary.contains("25 chiseling families"));
+    }
+
+    #[test]
+    fn horizontal_direction_from_yaw_and_placement_flipped_match_bytecode() {
+        assert_eq!(rules::horizontal_direction_from_yaw(0.0), Direction::South);
+        assert_eq!(rules::horizontal_direction_from_yaw(90.0), Direction::West);
+        assert_eq!(rules::horizontal_direction_from_yaw(180.0), Direction::North);
+        assert_eq!(rules::horizontal_direction_from_yaw(-90.0), Direction::East);
+        assert_eq!(rules::horizontal_direction_from_yaw(270.0), Direction::East);
+        assert_eq!(rules::horizontal_direction_from_yaw(360.0), Direction::South);
+
+        // Create MechanicalChiselBlock: flipped = axisDirection == POSITIVE (South, East)
+        assert!(rules::placement_flipped(Direction::South));
+        assert!(rules::placement_flipped(Direction::East));
+        assert!(!rules::placement_flipped(Direction::North));
+        assert!(!rules::placement_flipped(Direction::West));
+    }
+
+    #[test]
+    fn overflow_output_splits_cleanly_at_stack_limit() {
+        // 40 full blocks filtered to slabs -> 80 slabs = 64 kept + 16 overflow (zero item loss).
+        let mut s = ChiselState {
+            speed_rpm: 256.0,
+            filter: Some("rechiseledcreate:andesite_cut_polished_slab_connecting".to_string()),
+            ..Default::default()
+        };
+        assert!(s.insert_input("create:cut_andesite", 40));
+        let _ = s.tick(); // Started
+        let mut saw_applied = false;
+        for _ in 0..80 {
+            if let ChiselTickEvent::Applied {
+                output,
+                overflow,
+                wood_sound,
+            } = s.tick()
+            {
+                assert!(!wood_sound);
+                assert_eq!(output.count, rules::MAX_STACK_SIZE);
+                let extra = overflow.expect("expected 16 overflow slabs");
+                assert_eq!(extra.item, output.item);
+                assert_eq!(extra.count, 16);
+                saw_applied = true;
+                break;
+            }
+        }
+        assert!(saw_applied);
+    }
+
+    #[test]
+    fn negative_rpm_reverses_ejection_direction_and_all_decorative_blocks_are_in_families() {
+        let mut s = ChiselState {
+            axis_along_first: true,
+            speed_rpm: -96.0,
+            filter: Some("rechiseledcreate:rose_quartz_squares".to_string()),
+            ..Default::default()
+        };
+        assert!(s.insert_input("rechiseledcreate:rose_quartz_bricks", 1));
+        let _ = s.tick();
+        let mut ejected_dir = None;
+        for _ in 0..40 {
+            if let ChiselTickEvent::Ejected { direction, .. } = s.tick() {
+                ejected_dir = Some(direction);
+                break;
+            }
+        }
+        assert_eq!(ejected_dir, Some(Direction::South));
+
+        for id in catalog::ALL_BLOCKS {
+            if *id == rules::MECHANICAL_CHISEL_ID {
+                continue;
+            }
+            assert!(
+                rules::family_for_item(id).is_some(),
+                "decorative block missing from chiseling families: {id}"
+            );
+        }
     }
 }

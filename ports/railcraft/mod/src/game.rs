@@ -35,11 +35,12 @@ pub fn level_has_adjacent_power(level: &dyn LevelHost, pos: [i32; 3]) -> bool {
                     return true;
                 }
             }
-            "minecraft:lever"
-            | "minecraft:stone_button"
-            | "minecraft:oak_button"
-            | "minecraft:powered_rail"
-            | "minecraft:detector_rail" => {
+            "minecraft:lever" | "minecraft:powered_rail" | "minecraft:detector_rail" => {
+                if level.state_property(st, "powered") == Some("true") {
+                    return true;
+                }
+            }
+            other if other.ends_with("_button") => {
                 if level.state_property(st, "powered") == Some("true") {
                     return true;
                 }

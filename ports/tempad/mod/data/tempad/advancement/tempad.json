@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:nether/summon_wither",
+  "display": {
+    "icon": {
+      "id": "tempad:tempad"
+    },
+    "title": "Tempad",
+    "description": "Craft a Tempad to open Timedoors across dimensions.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_tempad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tempad:tempad"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tempad"
+    ]
+  ]
+}

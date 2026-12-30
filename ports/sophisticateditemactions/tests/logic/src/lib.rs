@@ -303,6 +303,7 @@ mod tests {
         assert_eq!(ClientAction::decode(&ClientAction::Highlight.encode()), Some(ClientAction::Highlight));
         assert_eq!(ClientAction::decode(&ClientAction::Deposit.encode()), Some(ClientAction::Deposit));
         assert_eq!(ClientAction::decode(&ClientAction::Restock.encode()), Some(ClientAction::Restock));
+        assert_eq!(ClientAction::decode(&ClientAction::CloseContainer.encode()), Some(ClientAction::CloseContainer));
         assert_eq!(ClientAction::decode(&[]), None);
         assert_eq!(ClientAction::decode(&[99]), None);
 
@@ -317,5 +318,136 @@ mod tests {
         assert_eq!(HighlightPacket::decode(&encoded), Some(pkt));
         assert_eq!(HighlightPacket::decode(&encoded[..encoded.len() - 1]), None);
         assert_eq!(HighlightPacket::decode(&[0, 1, 2]), None);
+    }
+
+    #[test]
+    fn keybind_defaults_match_atm10a_jar_glfw_codes() {
+        // ClientEventHandler.<clinit>: 59 = semicolon, 39 = apostrophe, 92 = backslash
+        assert_eq!(KEY_HIGHLIGHT_DEFAULT, "key.keyboard.semicolon");
+        assert_eq!(KEY_DEPOSIT_DEFAULT, "key.keyboard.apostrophe");
+        assert_eq!(KEY_RESTOCK_DEFAULT, "key.keyboard.backslash");
+        assert_eq!(HUD_LAYER_DIRECTIONS, "sophisticateditemactions:highlight_directions");
+    }
+
+    #[test]
+    fn deposit_runs_matching_slot_pass_across_all_containers_before_empty_slots() {
+        let mut player = vec![None; 36];
+        player[0] = Some(StackView::new("minecraft:cobblestone", 20, 64));
+
+        let mut containers = vec![
+            // Nearer chest has 1 cobblestone (63 room) AND empty slot 1.
+            ContainerSnapshot::new(
+                [2, 64, 0],
+                vec![Some(StackView::new("minecraft:cobblestone", 63, 64)), None],
+            ),
+            // Farther chest has 50 cobblestone (14 room) AND empty slot 1.
+            ContainerSnapshot::new(
+                [5, 64, 0],
+                vec![Some(StackView::new("minecraft:cobblestone", 50, 64)), None],
+            ),
+        ];
+
+        let summary = plan_deposit(
+            [0.5, 64.5, 0.5],
+            &mut player,
+            InventoryScope::Held.range(0),
+            &mut containers,
+            false,
+        );
+
+        assert_eq!(summary.total_items, 20);
+        assert_eq!(summary.containers_touched, 2);
+        assert!(player[0].is_none());
+        // Pass 1 fills chest A slot 0 (1), then chest B slot 0 (14) BEFORE touching chest A slot 1!
+        assert_eq!(containers[0].slots[0].as_ref().unwrap().count, 64);
+        assert_eq!(containers[1].slots[0].as_ref().unwrap().count, 64);
+        // Only the remaining 5 goes into chest A's empty slot 1!
+        assert_eq!(containers[0].slots[1].as_ref().unwrap().count, 5);
+        assert!(containers[1].slots[1].is_none());
+    }
+
+    #[test]
+    fn deposit_matching_stack_tier_beats_matching_item_tier_even_for_empty_slots() {
+        let plain = StackView::new("minecraft:diamond_sword", 1, 1);
+        let enchanted = StackView::new("minecraft:diamond_sword", 1, 1).with_components("mending");
+        let mut player = vec![None; 36];
+        player[0] = Some(plain.clone());
+
+        let mut containers = vec![
+            // Nearer chest has only item-match (enchanted) + empty slot.
+            ContainerSnapshot::new([2, 64, 0], vec![Some(enchanted), None]),
+            // Farther chest has exact stack match + empty slot.
+            ContainerSnapshot::new([6, 64, 0], vec![Some(plain.clone()), None]),
+        ];
+
+        let summary = plan_deposit(
+            [0.5, 64.5, 0.5],
+            &mut player,
+            InventoryScope::Held.range(0),
+            &mut containers,
+            false,
+        );
+        assert_eq!(summary.total_items, 1);
+        assert_eq!(summary.transfers[0].container_pos, [6, 64, 0]);
+        assert_eq!(summary.transfers[0].container_slot, 1);
+        assert!(containers[0].slots[1].is_none());
+    }
+
+    #[test]
+    fn overlay_fade_and_layout_helpers() {
+        assert_eq!(overlay_alpha(0.0), 0.0);
+        assert_eq!(overlay_alpha(-5.0), 0.0);
+        assert_eq!(overlay_alpha(f32::NAN), 0.0);
+        assert!((overlay_alpha(12.5) - 0.5).abs() < 1e-4);
+        assert_eq!(overlay_alpha(25.0), 1.0);
+        assert_eq!(overlay_alpha(120.0), 1.0);
+
+        assert_eq!(argb_with_alpha(0x4CAF50, 0.0), 0x004CAF50);
+        assert_eq!(argb_with_alpha(0x4CAF50, 1.0), 0xFF4CAF50);
+        assert_eq!(argb_with_alpha(0x4CAF50, 0.5) >> 24, 128);
+
+        let bar = overlay_bar_rect([640.0, 360.0]);
+        assert_eq!(bar, [229.0, 280.0, 182.0, 5.0]);
+        let dot = overlay_dot_rect(bar, 0.0);
+        assert_eq!(dot, [317.5, 280.0, 5.0, 5.0]);
+    }
+
+    #[test]
+    fn recipe_shortfalls_reserve_existing_inventory_without_double_counting() {
+        use std::collections::BTreeMap;
+        let mut inv = BTreeMap::new();
+        inv.insert("minecraft:oak_planks".to_string(), 1);
+        inv.insert("minecraft:stick".to_string(), 4);
+
+        // Two plank slots (alternatives include oak_planks) + one stick slot.
+        let reqs = vec![
+            (
+                vec!["minecraft:oak_planks".into(), "minecraft:spruce_planks".into()],
+                1,
+            ),
+            (
+                vec!["minecraft:oak_planks".into(), "minecraft:spruce_planks".into()],
+                1,
+            ),
+            (vec!["minecraft:stick".into()], 2),
+        ];
+        let missing = compute_recipe_shortfalls(&inv, &reqs);
+        // Only the SECOND plank slot is missing; the single oak plank is not double-counted,
+        // and sticks are already satisfied.
+        assert_eq!(missing.len(), 1);
+        assert_eq!(missing[0].1, 1);
+        assert_eq!(missing[0].0[0], "minecraft:oak_planks");
+    }
+
+    #[test]
+    fn nudge_session_records_both_deposit_and_restock_when_both_occur() {
+        let mut tracker = NudgeTracker::default();
+        tracker.on_container_opened(10, 27);
+        tracker.on_inventory_delta(20); // took items
+        tracker.on_inventory_delta(5);  // deposited items
+        tracker.close_active_session();
+        assert_eq!(tracker.state(NudgeHintType::Restock).manual_actions, 1);
+        assert_eq!(tracker.state(NudgeHintType::Deposit).manual_actions, 1);
+        assert_eq!(tracker.state(NudgeHintType::Highlight).manual_actions, 0);
     }
 }

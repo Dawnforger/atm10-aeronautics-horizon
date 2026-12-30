@@ -1,46 +1,52 @@
 # Testing — Create Aquatic Ambitions (`create_aquatic_ambitions`)
 
+## Deep Audit Summary (Wave 3 #23)
+
+- **Upstream jar:** `create_aquatic_ambitions-1.21.1-2.0.4.jar` (MIT, `PERMISSIVE_EXTRACT`, 81 classes, 230 data, 46 assets)
+- **Declared content:** **3 blocks** (`mechanical_conduit`, `prismarine_alloy_block`, `fake_active_conduit` with `item: false`), **5 standalone items** (`prismarine_alloy`, `prismarine_alloy_rod`, `calcium_rich_powder`, `spiky_shell`, `suspicious_rock`) = **7 item forms** total.
+- **Bytecode parity verified via `javap -c -p`:** `CAAShapes`, `CAAConduitCageConfig`, `MechanicalConduitBlock`, `MechanicalConduitBlockEntity` (`tick`, `write`, `read`, `getConversionRate`, `entityMatchesSelector`, `tickToDuration`), `ChannelingFanProcessingType`, `AddItemModifier`.
+- **Fixes applied:**
+  1. **Texture audit `98% -> 100% ok=True`:** Qualified all unqualified `entity/conduit/*` texture refs in `models/block/**/*.json` with `minecraft:` (`minecraft:entity/conduit/base`, `cage`, `open_eye`, all verified in MC 26.4.1 `assets/minecraft/atlases/blocks.json` and PNG alpha bboxes).
+  2. **In-world Conduit Cage core rendering:** Generated `conduit_core_idle.json` (`[5,7,5]..[11,13,11]`, exact `head` cube from `item.json`) and `conduit_core_awakened.json` (cage `[4,6,4]..[12,14,12]` + crossed `open_eye` quads `[5.5,7.5,8]..[10.5,12.5,8]` / `[8,7.5,5.5]..[8,12.5,10.5]`), and switched `blockstates/mechanical_conduit.json` to `multipart` keyed on `conduit=idle` / `conduit=awakened` (handles `waterlogged=true/false` cleanly).
+  3. **MC 26.4.1 loot table schema fixes:** Converted float `rolls: 1.0` -> integer `rolls: 1` across block loot tables; changed `fake_active_conduit.json` from `minecraft:air` item drop to `"pools": []`.
+  4. **Direct vanilla potion bottle feeding (`minecraft:potion`):** Right-clicking `mechanical_conduit` with a vanilla potion bottle now reads `minecraft:potion_contents` (`potion` id + `custom_effects`), maps all vanilla MC 1.21.1/26.4.1 potions (incl. `long_*`, `strong_*`, `turtle_master`), feeds `250mB` (75s = 1500 ticks at default `potion_conversion_sec = 300s`), and returns `minecraft:glass_bottle` (unless creative).
+  5. **MIT attribution inside `.hmod`:** Copied `NOTICE` into `mod/NOTICE` (verified inside `dist/create_aquatic_ambitions.hmod`).
+  6. **Comment/doc accuracy:** Removed misleading `wall_fan` comment in `rules::silkless_coral_drop` (strictly matches the 20 upstream `*_silkless.json` modifiers).
+
 ## Automated Verification (`bash check.sh`)
 
-- **Stage 1/4 — Pure-Rust logic tests (`tests/logic`):** `12 passed; 0 failed` (0 warnings)
-  - `mod_id_and_config_defaults_match_java`: exact `CAAConduitCageConfig` defaults & clamp bounds (range 32 [4..96], water 20s, potion 300s, fluid 60s, awakened limit 7200s / 144000 ticks, capacity 1000 mB)
-  - `light_levels_and_power_state_match_java`: `idle` = 8, `awakened` = 15
-  - `all_24_conduit_effects_present_and_well_formed`: verifies all 24 `conduit_effect/*.json` definitions & fluid bindings
-  - `conversion_rates_and_fluid_feeding`: water (0.4 ticks/mB), lava/milk (1.2 ticks/mB), potion (6.0 ticks/mB), amplifier non-downgrade
-  - `tick_decay_cap_and_amplifier_reset`: cap clamp, `insertion_forbidden` toggle, tick decay, transition to idle, amplifier reset
-  - `tick_emits_clear_and_fire_actions`: milk (`ClearEffects`) & lava (`SetOnFire`)
-  - `entity_selection_modes_match_java_instanceof`: all 5 modes against player, friendly mob, monster, non-monster enemy, other living; cycle wrap & parse
-  - `entity_type_classification`: vanilla entity type id classification
-  - `range_refresh_and_duration_formatting`: Euclidean `< range`, refresh threshold `< 210` ticks, `∞` / `HH:MM:SS` / `MM:SS` formatting
-  - `bucket_mapping`: water/lava/milk buckets -> fluid + empty bucket
-  - `all_47_channeling_recipes_and_rolls`: all 47 vanilla/CAA channeling recipes & probabilistic roll evaluation
-  - `all_20_silkless_coral_drops`: all 20 vanilla coral/coral fan/dead coral/dead coral fan self-drop rules
-- **Stage 2/4 — Horizon `FakeHost` SDK tests (`mod`):** `5 passed; 0 failed` (0 warnings)
-  - `registers_cleanly_on_fake_host`: `Hooks::register` runs cleanly with `testing::with_mods`
-  - `commands_status_effects_recipes_and_channel`: typed `CommandInvocation` handling for `/caa status`, `/caa effects`, `/caa channel`
-  - `command_feed_and_mode_update_conduit_state`: `/caa feed`, `/caa mode`, `/caa status <pos>`
-  - `nbt_roundtrip_preserves_effects_amplifier_and_mode`: NBT serialization/deserialization parity (`awakenedTimeRemaining`, `ConduitEffects`, `ConduitEffectAmplifiers`, `EntitySelectionMode`)
-  - `bad_feed_or_mode_commands_return_clean_errors`: error handling for unknown fluids, modes, and channeling inputs
-- **Stage 3/4 — Content generation (`tools/build_content.py`):**
-  - `assets`: 39 copied, 7 skipped (3 unreferenced orphan models + 4 Create ponder `.nbt` files), 7 Horizon 26.4.1 item model definitions generated
-  - `data`: 56 recipes (47 channeling + 9 vanilla/CAA crafting), 39 skipped (30 `upgrade_aquatic` compat + 9 Create-dependent), 3 block loot tables converted to 26.4.1 format, 24 conduit effect definitions, 32 tags, 12 recipe advancements skipped
-  - Verified zero remaining `neoforge:conditions` or `block_state_property` references in `mod/data/`
+- **Stage 1/4 — Pure-Rust logic tests (`tests/logic`):** `14 passed; 0 failed` (0 warnings)
+  - All 12 original config/light/effect/conversion/decay/actions/selector/classification/range/bucket/channeling/silkless-coral tests
+  - `potion_bottle_mapping_and_feeding`: `POTION_BOTTLE_MB = 250`, vanilla `strength`/`strong_strength`/`long_night_vision`/`strong_turtle_master`/`water`/`healing`/unknown mapping, multi-effect 1500-tick feeding + amplifier preservation
+  - `all_channeling_recipe_ids_and_effect_ids_unique`: validates all 24 effect IDs and 47 channeling recipe IDs/inputs/outputs/chances
+- **Stage 2/4 — Horizon `FakeHost` SDK tests (`mod`):** `8 passed; 0 failed` (0 warnings)
+  - All 5 original registration/command/feed/mode/NBT/error tests
+  - `command_recipes_and_effect_feed_and_awakened_nbt`: `/caa recipes`, direct effect-name `/caa feed night_vision`, unknown subcommand help, `awakenedTimeRemaining`-only NBT load
+  - `extract_potion_effects_reads_named_and_custom_effects`: `minecraft:potion_contents` compound parsing for both named `potion` IDs and `custom_effects`
+  - `all_commands_use_typed_placeholders`: verifies all 8 `COMMANDS` entries have no leading `/` and use `<name:kind>`
+- **Stage 3/4 — Content build (`tools/build_content.py`):**
+  - `assets`: 39 copied, 7 skipped (3 orphan item models + 4 Create ponder `.nbt`), 2 generated core models (`conduit_core_idle.json`, `conduit_core_awakened.json`), multipart `mechanical_conduit.json`, 7 item defs
+  - `data`: 56 recipes (47 channeling + 9 vanilla/CAA crafting), 39 skipped (30 `upgrade_aquatic` + 9 Create-dependent), 3 loot tables converted to MC 26.4.1 (integer `rolls`, empty `pools` for `fake_active_conduit`), 24 conduit effects, 32 tags, 12 recipe advancements skipped
+  - Verified zero remaining `neoforge:conditions`, `block_state_property`, or unqualified `entity/` texture references inside `.hmod`
 - **Stage 4/4 — Pack & check `.hmod`:**
   - `create_aquatic_ambitions 0.1.0-alpha.1` (`native-mod`, format `native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c`, for `26.4.1`)
-  - Output: `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/create_aquatic_ambitions.hmod` (98,940 bytes, SHA-256 `dea79c6e221a3d868b80a4967a9773c093d3722d24b7da634c2ac861ee5352c6`, Nightly compatibility: portable)
+  - Output: `/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/create_aquatic_ambitions.hmod` (`103,174` bytes, SHA-256 `84bf805f94daf2b1c9e03d4302037968ca633bdf3e5c27298784d0bf0871ab1e`, 180 entries, `NOTICE` bundled, Nightly compatibility: portable)
+
+## Texture Audit (`scaffold/texture_audit.py create_aquatic_ambitions`)
+
+- `tex=100% ok=True blk=3/3 itm=7/7 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0`
 
 ## Headless Live Spec (`tests/headless_spec.json`)
 
-Prepared (not run via `native-build` per orchestrator wave rule). Verifies:
-- `/caa status` reports `24 conduit effects`
-- `/caa channel minecraft:ender_eye` reports `heart_of_the_sea`
-- `/give @p create_aquatic_ambitions:prismarine_alloy 4`
-- `/setblock 0 80 0 create_aquatic_ambitions:mechanical_conduit`
-- `/caa feed 0 80 0 minecraft:water 1000` reports `Fed 1000mB 'minecraft:water'`
-- `/caa mode 0 80 0 monsters` reports `Monsters`
-- `/setblock 1 80 0 create_aquatic_ambitions:prismarine_alloy_block`
-- Zero load/panic/unknown-block/unknown-item log errors.
+Pending live re-verification by `@verifier`:
+- Clears open-air region at `y=100` (`fill -2 99 -2 6 103 4 minecraft:air`)
+- Asserts `/caa status`, `/caa effects`, `/caa recipes`, `/caa channel minecraft:ender_eye`, `/caa channel create_aquatic_ambitions:suspicious_rock`
+- Gives all 5 standalone items
+- Places all 3 declared blocks at `y=100` (`mechanical_conduit`, `prismarine_alloy_block`, `fake_active_conduit`)
+- Asserts `loot give @p mine` drops `1` item for `mechanical_conduit` and `prismarine_alloy_block` (and invokes `loot give @p mine` on `fake_active_conduit`)
+- Feeds `mechanical_conduit` with `1000mB minecraft:water`, sets mode `monsters`, and asserts `/caa status 0 100 0` reports `awakened`
+- Checks zero load/panic/unknown-block/unknown-item/invalid-loot-table log errors.
 
 ## Known Gaps
 
-See `STATUS.json["gaps"]` for exact list (Create fan processing, fluid pipes, Flywheel/Ponder visuals, Create-dependent recipes, and optional `upgrade_aquatic`/JEI/KubeJS compat).
+See `STATUS.json["gaps"]` for exact list.

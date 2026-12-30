@@ -3,15 +3,17 @@
   "pkg_id": "moogs_soaring_structures",
   "mode": "content",
   "asset_policy": "ARR_USE_JAR",
-  "status": "verified",
-  "parity_pct": 97,
-  "tests_summary": "logic: 5/5 passed; check.sh: passed (75274B .hmod, jar mss 2.2.0 verified); headless_test_runner: 11/11 steps passed, 0 log errors; real-worldgen probe: placed & located calcite_house, desert_pyramid, castle_tower, large_tower, volcano, and arena (after size 30->20 clamp)",
+  "status": "ready_for_verify",
+  "parity_pct": 98,
+  "tests_summary": "logic: 8/8 passed; check.sh: passed (75631B .hmod, SHA-256 ebb890e357b1ede1e21e12371abff1d059cba8c4c20cd9f1a23d29c2fc86e6b3, jar mss 2.2.0 verified); texture_audit: 100% ok=True (arr=0, 0 assets); real-overworld probe passed (place jigsaw mss:arena/13_side_pool, place+locate muddy_water_hole/jungle/mushroom/arena, 0 warnings/errors); wave_verify.py 41/41 passed (8.53s, 0 log errors)",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/moogs_soaring_structures.hmod",
   "gaps": [
-    "Horizon 0342a42 enforces vanilla minecraft:jigsaw Codec.intRange(0, 20) on `size` (crates/horizon-world/src/worldgen/structure/start.rs:344-365); mss:arena was clamped from size=30 to size=20 so it generates instead of becoming StructureKind::Unsupported.",
-    "Upstream jar declares LGPL-3.0 in META-INF/neoforge.mods.toml, META-INF/mods.toml, and fabric.mod.json, while port policy remains ARR_USE_JAR; upstream assets/mss (icon.png and ModMenu-only lang/en_us.json) and data/mss/moogs_structures/replace_vanilla.json are excluded.",
-    "Optional foreign biome refs (byg:*, biomesoplenty:*, #c:*) inside data/mss/tags/worldgen/biome/has_structure/*.json are already marked required:false and ignored when those mods are absent.",
-    "Requires the player's local MoogsSoaringStructures-universal-1.21-2.2.0.jar (SHA-512 1460cbb932e8...) staged in <game home>/jars/ for structure/*.nbt, unmodified loot_table/*.json, tags/worldgen/*.json, and trial_spawner/*.json."
+    "Horizon 0342a42 enforces vanilla minecraft:jigsaw Codec.intRange(0, 20) on `size`; mss:arena is clamped from size=30 to size=20 (verified arena jigsaw pool graph has max depth 4, so zero pieces are truncated).",
+    "Upstream jar declares LGPL-3.0 in META-INF/neoforge.mods.toml, META-INF/mods.toml, and fabric.mod.json, while port policy remains ARR_USE_JAR; upstream assets/mss (icon.png and 7 ModMenu-only lang keys) and data/mss/moogs_structures/replace_vanilla.json are excluded.",
+    "swampy_biomes.json override adds minecraft:swamp and minecraft:mangrove_swamp alongside upstream optional byg:* and #c:is_swamp entries because stock Horizon 26.4.1 has no #c:is_swamp tag (verified live: locate structure mss:muddy_water_hole -> [-20192, ~, 11520]).",
+    "Requires the player's local MoogsSoaringStructures-universal-1.21-2.2.0.jar (SHA-512 1460cbb932e8...) staged in <game home>/jars/ for structure/*.nbt, 20 unmodified loot_table/*.json, 14 unmodified tags/worldgen/*.json, and trial_spawner/*.json.",
+    "14 legacy NBTs under 1_21_0/, 1_21_4/, and 1_21_5/ still contain deprecated minecraft:chain, but all 8 active template pools with 1_21_9/ variants resolve to mss:1_21_9/* (using minecraft:iron_chain).",
+    "Horizon --test-terrain fails both modded and vanilla `place jigsaw` / `place structure` (verified with `minecraft:village/plains/town_centers` -> \"An unexpected error occurred\"); `place jigsaw` and `locate`/`place structure` were verified separately on real overworld without --test-terrain."
   ]
 }

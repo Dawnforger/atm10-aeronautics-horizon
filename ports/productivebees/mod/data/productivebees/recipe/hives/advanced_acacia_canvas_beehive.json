@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PHP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "H": "productivebees:advanced_acacia_beehive"
+  },
+  "result": {
+    "id": "productivebees:advanced_acacia_canvas_beehive"
+  }
+}

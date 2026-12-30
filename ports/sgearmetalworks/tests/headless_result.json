@@ -1,6 +1,6 @@
 {
   "mod_id": "sgearmetalworks",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-73206615c70a/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":95,\"creative\":true,\"day_time\":3,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":0"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -43,75 +43,130 @@
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 9 [Uru Metal Nugget] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "7:assert_block",
+      "step": "7:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"sgearmetalworks:uru_metal_block\",\"loaded\":true,\"pos\":[0,65,0],\"state\":\"sgearmetalworks:uru_metal_block\"}"
+      "detail": "sgearmetalworks:uru_metal_nugget count=9 (need>=9) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sgearm"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Ring Cast] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "9:assert_message",
+      "step": "9:assert_inventory",
       "ok": true,
-      "detail": "needle='28 molten fluids' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+      "detail": "sgearmetalworks:ring_cast count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sgearm"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"sgearmetalworks:molten_uru_metal (Molten Uru Metal) | kind=metal | color=#FF0B2037 | temp=3000-30000 C | nugget=10 mB unit=90 mB block=810 mB | infusing_only=true\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Bucket of Molten Crimson Iron] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "11:assert_message",
+      "step": "11:assert_inventory",
       "ok": true,
-      "detail": "needle='3000-30000 C' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+      "detail": "sgearmetalworks:molten_crimson_iron_bucket count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sgearm"
     },
     {
       "step": "12:command",
       "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"sgearmetalworks:uru_metal_block\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"sgearmetalworks:uru_metal_block\"}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Uru Metal Block] from loot table sgearmetalworks:blocks/uru_metal_block\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_inventory",
+      "ok": true,
+      "detail": "sgearmetalworks:uru_metal_block count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sgearm"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='28 molten fluids' matched=True seen=['Gave 1 [Ring Cast] to Player93151', 'Gave 9 [Uru Metal Nugget] to Player93151', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sgearmetalworks:molten_uru_metal (Molten Uru Metal) | kind=metal | color=#FF0B2037 | temp=3000-30000 C | nugget=10 mB unit=90 mB block=810 mB | infusing_only=true\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_message",
+      "ok": true,
+      "detail": "needle='3000-30000 C' matched=True seen=['Gave 1 [Ring Cast] to Player93151', 'Gave 9 [Uru Metal Nugget] to Player93151', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "21:command",
+      "ok": true,
       "detail": "{\"chat\":[\"sgearmetalworks:pickaxe_cast -> silentgear:pickaxe_head | count=3 (270 mB metal / 300 mB gem) | gear=silentgear:tool | part=silentgear:main | consume_cast=false | uru_override=true\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_message",
+      "step": "22:assert_message",
       "ok": true,
-      "detail": "needle='silentgear:pickaxe_head' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+      "detail": "needle='silentgear:pickaxe_head' matched=True seen=['Gave 1 [Ring Cast] to Player93151', 'Gave 9 [Uru Metal Nugget] to Player93151', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
     },
     {
-      "step": "14:command",
+      "step": "23:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sgearmetalworks:ring_cast -> silentgear:ring_shank | count=2 (180 mB metal / 200 mB gem) | gear=silentgear:curio | part=silentgear:main | consume_cast=false | uru_override=true\"],\"ok\":true}"
+    },
+    {
+      "step": "24:assert_message",
+      "ok": true,
+      "detail": "needle='uru_override=true' matched=True seen=['Gave 1 [Ring Cast] to Player93151', 'Gave 9 [Uru Metal Nugget] to Player93151', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "25:command",
       "ok": true,
       "detail": "{\"chat\":[\"molten_tyrian_steel: 90 mB c:molten_crimson_steel + 90 mB c:molten_azure_electrum + 100 mB c:molten_shulker_shell + 100 mB c:molten_ancient_debris -> 360 mB sgearmetalworks:molten_tyrian_steel (speed=1, always)\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_message",
+      "step": "26:assert_message",
       "ok": true,
-      "detail": "needle='360 mB sgearmetalworks:molten_tyrian_steel' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+      "detail": "needle='360 mB sgearmetalworks:molten_tyrian_steel' matched=True seen=['Gave 1 [Ring Cast] to Player93151', 'Gave 9 [Uru Metal Nugget] to Player93151', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
     },
     {
-      "step": "16:command",
+      "step": "27:command",
       "ok": true,
       "detail": "{\"chat\":[\"MATCH: silentgear:sword_blade (consumes 180 mB, 2x units, consume_cast=false)\"],\"ok\":true}"
     },
     {
-      "step": "17:assert_message",
+      "step": "28:assert_message",
       "ok": true,
-      "detail": "needle='MATCH: silentgear:sword_blade' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+      "detail": "needle='MATCH: silentgear:sword_blade' matched=True seen=['Gave 1 [Ring Cast] to Player93151', 'Gave 9 [Uru Metal Nugget] to Player93151', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
     },
     {
-      "step": "18:command",
+      "step": "29:command",
       "ok": true,
       "detail": "{\"chat\":[\"Material sgearmetalworks:uru_metal: category=infusing (requires foundry infusing onto Tyrian Steel cast)\"],\"ok\":true}"
     },
     {
-      "step": "19:assert_message",
+      "step": "30:assert_message",
       "ok": true,
-      "detail": "needle='category=infusing' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+      "detail": "needle='category=infusing' matched=True seen=['Gave 1 [Ring Cast] to Player93151', 'Gave 9 [Uru Metal Nugget] to Player93151', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 930.99975ms\nHorizon: live features ready in 1.084290859s\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 8.09
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 3 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/a0506fef512fe494\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4769 images in 4578 places (191 repeats share one)\nHorizon: using the missing texture for xycraft_world:block/connected/aluminum_trim_single: assets/xycraft_world/textures/block/connected/aluminum_trim_single.png\nHorizon: using the missing texture for xycraft_world:block/connected/aurey_cloud_single: assets/xycraft_world/textures/block/connected/aurey_cloud_single.png\nHorizon: using the missing texture for xycraft_world:block/geyser_side: assets/xycraft_world/textures/block/geyser_side.png\nHorizon: using the missing texture for xycraft_world:block/geyser_chunks: assets/xycraft_world/textures/block/geyser_chunks.png\nHorizon: using the missing texture for xycraft_world:block/geyser_top: assets/xycraft_world/textures/block/geyser_top.png\nHorizon: using the missing texture for xycraft_world:block/connected/glass_viewer_rgb_single: assets/xycraft_world/textures/block/connected/glass_viewer_rgb_single.png\nHorizon: using the missing texture for xycraft_world:block/connected/immortal_aluminum_single: assets/xycraft_world/textures/block/connected/immortal_aluminum_single.png\nHorizon: using the missing texture for xycraft_world:block/connected/immortal_stone_single: assets/xycraft_world/textures/block/connected/immortal_stone_single.png\nHorizon: using the missing texture for xycraft_world:block/connected/kivi_trim_single: assets/xycraft_world/textures/block/connected/kivi_trim_single.png\nHorizon: using the missing texture for xycraft_world:block/lamp_mount: assets/xycraft_world/textures/block/lamp_mount.png\nHorizon: using the missing texture for xycraft_world:block/lamp_cube: assets/xycraft_world/textures/block/lamp_cube.png\nHorizon: using the missing texture for xycraft_world:block/lamp_mount_xl: assets/xycraft_world/textures/block/lamp_mount_xl.png\nHorizon: using the missing texture for xycraft_world:block/lamp_pole_base: assets/xycraft_world/textures/block/lamp_pole_base.png\nHorizon: using the missing texture for xycraft_world:block/connected/lamp_rgb_glowing_single: assets/xycraft_world/textures/block/connected/lamp_rgb_glowing_single.png\nHorizon: using the missing texture for xycraft_world:block/connected/xychorium_storage_single: assets/xycraft_world/textures/block/connected/xychorium_storage_single.png\nHorizon: block sprites: 1393 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.56s\nload pack tables: 0.69s\nload items: 0.87s\nHorizon: resources loaded in 0.9s; 54020 block states, 2077 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sgearmetalworks-245496-16643.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=16626a features=e7007c packs=5185f3 resources=335fe1 defaults=e45444 recipes=110295\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 412.925117ms\nHorizon: live features ready in 492.482094ms\nHorizon: network recipes key: mods=558c70 features=b4bd33 packs=11790b resources=25bd27 defaults=d1ddc4 recipes=60317c\nHorizon: the network recipes are built (585 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 7.32
 }

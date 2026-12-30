@@ -53,6 +53,17 @@ pub fn set_block_at(host: &mut dyn ServerHost, pos: [i32; 3], name: &str) -> boo
         .unwrap_or(false)
 }
 
+/// Replace the block at `pos` with `name`, then preserve its `axis` property when not `"y"`.
+pub fn set_block_with_axis(host: &mut dyn ServerHost, pos: [i32; 3], name: &str, axis: &str) -> bool {
+    if !set_block_at(host, pos, name) {
+        return false;
+    }
+    if axis != "y" {
+        let _ = host.set_block_property(pos, "axis", axis);
+    }
+    true
+}
+
 /// Read the `BlockState` at `pos` inside the current dimension.
 pub fn block_state_at(host: &dyn ServerHost, pos: [i32; 3]) -> Option<BlockState> {
     let dim = host.dimension();

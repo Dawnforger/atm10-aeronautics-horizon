@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mahoutsukai:item/william"
+    "model": "minecraft:item/writable_book"
   }
 }

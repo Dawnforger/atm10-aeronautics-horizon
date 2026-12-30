@@ -1,0 +1,164 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/stonecutter_saw"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/stonecutter_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/stonecutter_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_cooking_pot_gold"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_cooking_pot_grate"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_cooking_pot_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_cooking_pot_spoon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_cooking_pot_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_cooking_pot_tray_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_grill"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:block/wixie_mixer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/_glyph_template_augment"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/_glyph_template_component"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/_glyph_template_form"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/alakarkinos"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/balloon_string"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/blank_parchment"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/builder_hat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/chef_hat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/drygmy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/ds/direction_scroll_down"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/ds/direction_scroll_east"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/ds/direction_scroll_north"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/ds/direction_scroll_south"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/ds/direction_scroll_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/ds/direction_scroll_west"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/fluid_scroll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/fluid_scroll_allow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/fluid_scroll_deny"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/glass_shades"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/miner_hat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/prof_hat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/robin_mask"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/star_battery"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/star_bin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/star_hat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/starbuncle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/whirlisprig"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/whirlisprig_fall"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "starbunclemania:item/wyrm_degree"
+    }
+  ]
+}

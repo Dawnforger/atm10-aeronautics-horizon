@@ -400,7 +400,7 @@ impl Hooks for Dyenamics {
         for id in [
             "minecraft:gunpowder",
             "minecraft:glowstone_dust",
-            "minecraft:diamond_block",
+            "minecraft:diamond",
             "minecraft:fire_charge",
             "minecraft:feather",
             "minecraft:gold_nugget",
@@ -469,12 +469,20 @@ impl Hooks for Dyenamics {
         let Some(tables) = self.tables() else {
             return;
         };
-        let Some(id) = Identifier::parse("minecraft:dyeable").ok() else {
-            return;
-        };
+        // MC 26.4.1 replaced `minecraft:dyeable` with `minecraft:cauldron_can_remove_dye`
+        // (same 6 dyeable armor items: leather_* + wolf_armor). Fall back to `minecraft:dyeable`
+        // if present in older/custom packs.
+        let primary = Identifier::parse("minecraft:cauldron_can_remove_dye").ok();
+        let fallback = Identifier::parse("minecraft:dyeable").ok();
         let tag = match host {
-            HostSide::Server(h) => h.tags().key(&id),
-            HostSide::Client(h) => h.tags().key(&id),
+            HostSide::Server(h) => primary
+                .as_ref()
+                .and_then(|id| h.tags().key(id))
+                .or_else(|| fallback.as_ref().and_then(|id| h.tags().key(id))),
+            HostSide::Client(h) => primary
+                .as_ref()
+                .and_then(|id| h.tags().key(id))
+                .or_else(|| fallback.as_ref().and_then(|id| h.tags().key(id))),
         };
         if let Ok(mut slot) = tables.dyeable_tag.write() {
             *slot = tag;
@@ -616,10 +624,11 @@ impl Hooks for Dyenamics {
             ),
             ["dyenamics", "info"] => {
                 let raw = match event.command.argument("color") {
-                    Some(CommandArgumentValue::String(s)) => s.as_str(),
-                    _ => "peach",
+                    Some(CommandArgumentValue::String(s)) => s.clone(),
+                    Some(CommandArgumentValue::Id(id)) => id.to_string(),
+                    _ => "peach".to_string(),
                 };
-                match rules::color_by_name(raw) {
+                match rules::color_by_name(&raw) {
                     Some(c) => rules::format_color_info(c),
                     None => format!("Unknown Dyenamics color: {raw}"),
                 }
@@ -747,7 +756,7 @@ mod tests {
                 Some("minecraft:gunpowder"),
                 Some("dyenamics:cherenkov_dye"),
                 Some("minecraft:glowstone_dust"),
-                Some("minecraft:diamond_block"),
+                Some("minecraft:diamond"),
                 Some("minecraft:gold_nugget"),
             ])
             .unwrap();
@@ -792,6 +801,69 @@ mod tests {
                 "last pattern should be removed"
             );
             assert!(game::pop_banner_pattern(&twice).is_none());
+        });
+    }
+
+    #[test]
+    fn firework_star_uses_diamond_not_diamond_block() {
+        assert!(rules::match_firework_star(&[
+            Some("minecraft:gunpowder"),
+            Some("dyenamics:peach_dye"),
+            Some("minecraft:diamond"),
+        ])
+        .is_some_and(|p| p.has_trail));
+        assert!(rules::match_firework_star(&[
+            Some("minecraft:gunpowder"),
+            Some("dyenamics:peach_dye"),
+            Some("minecraft:diamond_block"),
+        ])
+        .is_none());
+    }
+
+    #[test]
+    fn command_id_and_all_color_targets_resolve() {
+        for c in DYENAMIC_COLORS {
+            let id = Identifier::parse(&format!("dyenamics:{}", c.name)).unwrap();
+            let info = rules::format_color_info(rules::color_by_name(&id.to_string()).unwrap());
+            assert!(info.contains(&format!("dyenamics:{}", c.name)));
+            assert!(info.contains(&format!("id={}", c.id)));
+            assert!(
+                rules::concrete_solidify_target(&format!("dyenamics:{}_concrete_powder", c.name))
+                    .is_some()
+            );
+            assert!(rules::candle_cake_target(&format!("dyenamics:{}_candle", c.name)).is_some());
+            assert!(
+                rules::color_from_stained_glass(&format!("dyenamics:{}_stained_glass", c.name))
+                    .is_some()
+            );
+            assert!(
+                rules::color_from_stained_glass(&format!(
+                    "dyenamics:{}_stained_glass_pane",
+                    c.name
+                ))
+                .is_some()
+            );
+            assert!(
+                rules::color_from_banner_item(&format!("dyenamics:{}_banner", c.name)).is_some()
+            );
+        }
+    }
+
+    #[test]
+    fn concrete_solidify_and_armor_mix_helpers_cover_edge_cases() {
+        use mod_api::prelude::ItemsHost;
+        let entries = vec![ModEntry::new("dyenamics", Box::new(Dyenamics::default()))];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let chest = Identifier::parse("minecraft:leather_chestplate").unwrap();
+            let _ = host.registries.resolve_items([chest.clone()]);
+            let chest_key = host.item_key(&chest).unwrap();
+            let mut armor = ItemStack::new(chest_key, 1).unwrap();
+            let peach = rules::color_by_name("peach").unwrap().rgb;
+            let cherenkov = rules::color_by_name("cherenkov").unwrap().rgb;
+            let mixed = rules::mix_dye_colors(Some(peach), &[cherenkov]).unwrap();
+            assert!(game::apply_dyed_color(&mut armor, mixed));
+            assert_eq!(game::read_dyed_color(&armor), Some(mixed));
         });
     }
 }

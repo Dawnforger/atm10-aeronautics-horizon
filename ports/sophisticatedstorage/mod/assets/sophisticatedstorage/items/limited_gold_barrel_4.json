@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sophisticatedstorage:item/limited_gold_barrel_4"
+    "model": "sophisticatedstorage:block/limited_gold_barrel_4"
   }
 }

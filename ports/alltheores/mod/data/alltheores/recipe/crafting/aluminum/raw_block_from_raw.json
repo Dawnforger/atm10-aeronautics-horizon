@@ -7,9 +7,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "tag": "c:raw_materials/aluminum"
-    }
+    "a": "#c:raw_materials/aluminum"
   },
   "result": {
     "id": "alltheores:raw_aluminum_block",

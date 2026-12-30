@@ -6,24 +6,19 @@
       },
       "entries": [
         {
-          "modifier": [
-            {
-              "source": "block_entity",
-              "type": "minecraft:copy_name"
-            },
-            {
-              "include": [
-                "minecraft:custom_data"
-              ],
-              "source": "block_entity",
-              "type": "minecraft:copy_components"
-            }
-          ],
+          "modifier": {
+            "include": [
+              "minecraft:custom_name",
+              "minecraft:custom_data"
+            ],
+            "source": "block_entity",
+            "type": "minecraft:copy_components"
+          },
           "name": "solargeneration:solar_panel_redstone",
           "type": "minecraft:item"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "solargeneration:blocks/solar_panel_redstone",

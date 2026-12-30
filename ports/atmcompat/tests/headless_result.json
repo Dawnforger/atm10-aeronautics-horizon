@@ -1,6 +1,6 @@
 {
   "mod_id": "atmcompat",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-63763876b8c0/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-18b89cc6ee9d/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":8,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
     },
     {
       "step": "0:command",
@@ -53,75 +53,185 @@
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 1 [Unobtainium Capacitor] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Modial Capacitor] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "9:assert_inventory",
       "ok": true,
-      "detail": "atmcompat:unobtainium_capacitor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
+      "detail": "atmcompat:allthemodium_capacitor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
     },
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Gave 4 [Allthemodium Grinding Ball] to Player93151\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Vibranic Capacitor] to Player93151\"],\"ok\":true}"
     },
     {
       "step": "11:assert_inventory",
       "ok": true,
-      "detail": "atmcompat:allthemodium_grinding_ball count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
+      "detail": "atmcompat:vibranium_capacitor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
     },
     {
       "step": "12:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 1 [Unobtained Capacitor] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "13:assert_block",
+      "step": "13:assert_inventory",
       "ok": true,
-      "detail": "{\"block\":\"atmcompat:allthemodium_source_jar\",\"loaded\":true,\"pos\":[0,65,0],\"state\":\"atmcompat:allthemodium_source_jar[fill=0]\"}"
+      "detail": "atmcompat:unobtainium_capacitor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
     },
     {
       "step": "14:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Source Jar (0, 65, 0) -> 25000/100000 (25% full, fill=3)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Gave 4 [Modium Grinding Ball] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "15:assert_message",
+      "step": "15:assert_inventory",
       "ok": true,
-      "detail": "needle='25% full' matched=True seen=['Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11', 'ATM: Compat (atmcompat) | blocks=1 items=7 conduits=3 recipes=10 | source_jar_cap=100000 | ns=atmcompat (ARR clean-room)']"
+      "detail": "atmcompat:allthemodium_grinding_ball count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
     },
     {
-      "step": "16:assert_message",
+      "step": "16:command",
       "ok": true,
-      "detail": "needle='fill=3' matched=True seen=['Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11', 'ATM: Compat (atmcompat) | blocks=1 items=7 conduits=3 recipes=10 | source_jar_cap=100000 | ns=atmcompat (ARR clean-room)']"
+      "detail": "{\"chat\":[\"Gave 2 [Vibranium Grinding Ball] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "17:command",
+      "step": "17:assert_inventory",
       "ok": true,
-      "detail": "{\"chat\":[\"Source Jar (0, 65, 0) -> 75000/100000 (75% full, fill=8)\"],\"ok\":true}"
+      "detail": "atmcompat:vibranium_grinding_ball count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
     },
     {
-      "step": "18:assert_message",
+      "step": "18:command",
       "ok": true,
-      "detail": "needle='75% full' matched=True seen=['Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11', 'ATM: Compat (atmcompat) | blocks=1 items=7 conduits=3 recipes=10 | source_jar_cap=100000 | ns=atmcompat (ARR clean-room)']"
+      "detail": "{\"chat\":[\"Gave 2 [Unobtainium Grinding Ball] to Player93151\"],\"ok\":true}"
     },
     {
-      "step": "19:assert_message",
+      "step": "19:assert_inventory",
       "ok": true,
-      "detail": "needle='fill=8' matched=True seen=['Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11', 'ATM: Compat (atmcompat) | blocks=1 items=7 conduits=3 recipes=10 | source_jar_cap=100000 | ns=atmcompat (ARR clean-room)']"
+      "detail": "atmcompat:unobtainium_grinding_ball count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
     },
     {
       "step": "20:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Source Jar (0, 65, 0): 75000/100000 (75% full, fill=8, cmp=11)\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
     },
     {
-      "step": "21:assert_message",
+      "step": "21:assert_block",
       "ok": true,
-      "detail": "needle='75000/100000' matched=True seen=['Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11', 'ATM: Compat (atmcompat) | blocks=1 items=7 conduits=3 recipes=10 | source_jar_cap=100000 | ns=atmcompat (ARR clean-room)']"
+      "detail": "{\"block\":\"atmcompat:allthemodium_source_jar\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"atmcompat:allthemodium_source_jar[fill=0]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No atmcompat:allthemodium_source_jar at (0, 101, 0)\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='No atmcompat:allthemodium_source_jar' matched=True seen=['Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11', 'ATM: Compat (atmcompat) | blocks=1 items=7 conduits=3 recipes=10 | source_jar_cap=100000 | ns=atmcompat (ARR clean-room)']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Source Jar (0, 100, 0) -> 25000/100000 (25% full, fill=3)\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='25% full' matched=True seen=['GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11']"
+    },
+    {
+      "step": "26:assert_message",
+      "ok": true,
+      "detail": "needle='fill=3' matched=True seen=['GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false', 'Source Jar: cap=100000 max_io=100000 fill_levels=0..=11']"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"atmcompat:allthemodium_source_jar\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"atmcompat:allthemodium_source_jar[fill=3]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Source Jar (0, 100, 0) -> 75000/100000 (75% full, fill=8)\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_message",
+      "ok": true,
+      "detail": "needle='75% full' matched=True seen=['GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false']"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='fill=8' matched=True seen=['GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false', 'Capacitor atmcompat:allthemodium_capacitor: base=4.0x rarity=rare glint=false']"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"atmcompat:allthemodium_source_jar\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"atmcompat:allthemodium_source_jar[fill=8]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Source Jar (0, 100, 0): 75000/100000 (75% full, fill=8, cmp=11)\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='75000/100000' matched=True seen=['GrindingBall atmcompat:unobtainium_grinding_ball: out=2.25x bonus=2.10x power=0.50x dur=7500', 'GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false']"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='cmp=11' matched=True seen=['GrindingBall atmcompat:unobtainium_grinding_ball: out=2.25x bonus=2.10x power=0.50x dur=7500', 'GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true', 'Capacitor atmcompat:vibranium_capacitor: base=5.0x rarity=epic glint=false']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Source Jar (0, 100, 0) -> 100000/100000 (100% full, fill=11)\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='100% full' matched=True seen=['Conduit atmcompat:allthemodium_energy_conduit: rate=1000000 FE/t ticks=1', 'GrindingBall atmcompat:unobtainium_grinding_ball: out=2.25x bonus=2.10x power=0.50x dur=7500', 'GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true']"
+    },
+    {
+      "step": "37:assert_message",
+      "ok": true,
+      "detail": "needle='fill=11' matched=True seen=['Conduit atmcompat:allthemodium_energy_conduit: rate=1000000 FE/t ticks=1', 'GrindingBall atmcompat:unobtainium_grinding_ball: out=2.25x bonus=2.10x power=0.50x dur=7500', 'GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500', 'Capacitor atmcompat:unobtainium_capacitor: base=6.0x rarity=epic glint=true']"
+    },
+    {
+      "step": "38:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Source Jar (0, 100, 0) -> 0/100000 (0% full, fill=0)\"],\"ok\":true}"
+    },
+    {
+      "step": "39:assert_message",
+      "ok": true,
+      "detail": "needle='0% full' matched=True seen=['Conduit atmcompat:allthemodium_fluid_conduit: rate=10000 mB/t ticks=1', 'Conduit atmcompat:allthemodium_energy_conduit: rate=1000000 FE/t ticks=1', 'GrindingBall atmcompat:unobtainium_grinding_ball: out=2.25x bonus=2.10x power=0.50x dur=7500', 'GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500']"
+    },
+    {
+      "step": "40:assert_message",
+      "ok": true,
+      "detail": "needle='fill=0' matched=True seen=['Conduit atmcompat:allthemodium_fluid_conduit: rate=10000 mB/t ticks=1', 'Conduit atmcompat:allthemodium_energy_conduit: rate=1000000 FE/t ticks=1', 'GrindingBall atmcompat:unobtainium_grinding_ball: out=2.25x bonus=2.10x power=0.50x dur=7500', 'GrindingBall atmcompat:vibranium_grinding_ball: out=2.00x bonus=1.90x power=0.60x dur=5000', 'GrindingBall atmcompat:allthemodium_grinding_ball: out=1.85x bonus=1.75x power=0.70x dur=2500']"
+    },
+    {
+      "step": "41:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Source Jar (0, 100, 0) -> 50000/100000 (50% full, fill=6)\"],\"ok\":true}"
+    },
+    {
+      "step": "42:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Unobtainium Source Jar] from loot table atmcompat:blocks/allthemodium_source_jar\"],\"ok\":true}"
+    },
+    {
+      "step": "43:assert_inventory",
+      "ok": true,
+      "detail": "atmcompat:allthemodium_source_jar count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"atmcom"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/115ba968e4bfee28\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4846 images in 4649 places (197 repeats share one)\nHorizon: block sprites: 1329 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.54s\nload pack tables: 0.65s\nload items: 0.83s\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: resources loaded in 0.9s; 41832 block states, 2073 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-atmcompat-883050-97129.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 342.155978ms\nHorizon: live features ready in 406.857564ms\nHorizon: network recipes key: mods=8b360d features=9e5aa0 packs=f0b36d resources=6009d0 defaults=74f2df recipes=e7163f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod livingthings: invalid data file data/livingthings/loot_table/entities/seahorse.json skipped: .pools[2].rolls: No key type in minecraft:context_int_provider_type {\"max\":1,\"min\":0}\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: network recipes key: mods=49fc71 features=cb42a7 packs=2fbeb7 resources=8f5673 defaults=093083 recipes=4028af\nHorizon: the network recipes are built (137 pack files, inert packs: false)\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 5.74
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/794b6dd0c46ce1cc\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4721 images in 4530 places (191 repeats share one)\nHorizon: block sprites: 1325 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.37s\nload pack tables: 2.47s\nload items: 2.62s\nHorizon: resources loaded in 2.7s; 37852 block states, 1693 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-atmcompat-461999-17611.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 317.986155ms\nHorizon: network recipes key: mods=35ee00 features=67983b packs=f6a8f9 resources=6a9fb7 defaults=9e4bd2 recipes=0fa288\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 376.725568ms\nHorizon: network recipes key: mods=133297 features=049590 packs=212547 resources=f7a4c3 defaults=61c15f recipes=980236\nHorizon: the network recipes are built (2 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 10.21
 }

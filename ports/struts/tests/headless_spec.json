@@ -22,7 +22,7 @@
     },
     {
       "action": "command",
-      "cmd": "struts validate 0 64 0 10 64 0"
+      "cmd": "struts validate 0 100 0 10 100 0"
     },
     {
       "action": "assert_message",
@@ -30,7 +30,7 @@
     },
     {
       "action": "command",
-      "cmd": "struts validate 0 64 0 0 70 0"
+      "cmd": "struts validate 0 100 0 0 106 0"
     },
     {
       "action": "assert_message",
@@ -38,12 +38,70 @@
     },
     {
       "action": "command",
-      "cmd": "setblock 0 66 0 struts:girder_strut_structure"
+      "cmd": "struts validate 0 100 0 18 124 0 east west"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dist=30.00"
+    },
+    {
+      "action": "command",
+      "cmd": "struts validate 0 100 0 3 103 3 east west"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ThreeAxisDiagonal"
+    },
+    {
+      "action": "command",
+      "cmd": "struts validate 0 100 0 31 100 0 east west"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ExceedsMaxSpan"
+    },
+    {
+      "action": "command",
+      "cmd": "struts validate 0 100 0 5 100 0 west west"
+    },
+    {
+      "action": "assert_message",
+      "contains": "FromAngleExceeded"
+    },
+    {
+      "action": "command",
+      "cmd": "struts validate 0 100 0 5 100 0 sideways west"
+    },
+    {
+      "action": "assert_message",
+      "contains": "invalid face 'sideways'"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 struts:girder_strut_structure"
     },
     {
       "action": "assert_block",
-      "pos": [0, 66, 0],
-      "block": "struts:girder_strut_structure"
+      "pos": [0, 100, 0],
+      "block": "struts:girder_strut_structure[waterlogged=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 struts:girder_strut_structure[waterlogged=true]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "struts:girder_strut_structure[waterlogged=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:air"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "minecraft:air"
     }
   ],
   "forbidden_log_patterns": [

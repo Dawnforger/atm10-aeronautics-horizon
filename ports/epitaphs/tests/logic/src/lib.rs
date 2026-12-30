@@ -91,6 +91,10 @@ mod tests {
             AccessDecision::Owner
         );
         assert_eq!(
+            evaluate_grave_access(owner, 4, owner, "Steve"),
+            AccessDecision::Owner
+        );
+        assert_eq!(
             evaluate_grave_access(other, 2, owner, "Steve"),
             AccessDecision::OpBypass
         );
@@ -103,6 +107,29 @@ mod tests {
             AccessDecision::Denied {
                 owner_name: "Steve".into()
             }
+        );
+    }
+
+    #[test]
+    fn command_link_helpers_match_upstream() {
+        assert_eq!(
+            teleport_command("minecraft:the_nether", [12, 64, -8]),
+            "/execute in minecraft:the_nether run tp @s 12 64 -8"
+        );
+        assert_eq!(highlight_latest_command(), "/epitaphs highlight latest");
+        assert_eq!(
+            recover_command(false, "Steve", 12345),
+            "/epitaphs recover player Steve 12345"
+        );
+        assert_eq!(
+            recover_command(true, "00000000-0000-0000-0000-000000000001", 67890),
+            "/epitaphs recover uuid 00000000-0000-0000-0000-000000000001 67890"
+        );
+        assert_eq!(msg_autofill_command(), "Autofill command");
+        assert_eq!(msg_copy_to_clipboard(), "Copy to clipboard");
+        assert_eq!(
+            msg_grave_op_bypass(),
+            "You have sufficient permission to bypass this grave's access"
         );
     }
 
@@ -227,6 +254,13 @@ mod tests {
         assert_eq!(TrackedLocation::decode(&tracked.encode()), Some(tracked.clone()));
         assert!(tracked.matches("minecraft:overworld", [10, 64, -20]));
         assert!(!tracked.matches("minecraft:the_end", [10, 64, -20]));
+    }
+
+    #[test]
+    fn explosion_filter_retains_non_grave_positions() {
+        let mut blocks = vec![[0, 100, 0], [1, 100, 0], [0, 101, 0]];
+        filter_non_grave_positions(&mut blocks, |pos| pos == [0, 100, 0]);
+        assert_eq!(blocks, vec![[1, 100, 0], [0, 101, 0]]);
     }
 
     #[test]

@@ -9,6 +9,7 @@ mod game;
 
 use mod_api::*;
 use rules::{ClientUiState, PolymorphRegistry, SelectPayload, SyncPayload, WidgetHit, WidgetLayout};
+use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
 const COMMANDS: [&str; 6] = [
@@ -24,6 +25,8 @@ const COMMANDS: [&str; 6] = [
 struct State {
     server: Mutex<PolymorphRegistry>,
     client: Mutex<ClientUiState>,
+    /// Client-side cached result stacks observed from `crafting_recipe_choice` for icon rendering.
+    client_results: Mutex<BTreeMap<String, ItemStack>>,
 }
 
 /// Native Horizon mod entry point for Ars Polymorphia.
@@ -44,6 +47,10 @@ impl IPayloadHandler for ResetCraftingResultHandler {
             .map_err(|e| PayloadHandleError::Failed(format!("no player in payload context: {e:?}")))?;
         let sync = {
             let mut reg = self.0.server.lock().unwrap_or_else(|e| e.into_inner());
+            // Mirror upstream PacketResetCraftingResult.onServerReceived: ignore outside target terminals.
+            if !reg.has_open_target_menu(player.uuid()) {
+                return Ok(());
+            }
             reg.reapply_for(player.uuid())
         };
         let encoded = sync
@@ -274,6 +281,20 @@ impl Hooks for ArsPolymorphia {
         context: &dyn LoopContext,
         event: &mut CraftingRecipeChoiceEvent<'_>,
     ) {
+        if context.side() == LoopSide::Client {
+            let mut cache = self.state.client_results.lock().unwrap_or_else(|e| e.into_inner());
+            if event.recipes.len() <= 1 {
+                cache.clear();
+            } else if !event.results.is_empty() {
+                cache.retain(|id, _| event.recipes.iter().any(|r| r == id));
+                for (recipe_id, stack) in event.recipes.iter().zip(event.results.iter()) {
+                    if cache.len() >= rules::MAX_CLIENT_RESULT_CACHE && !cache.contains_key(recipe_id) {
+                        break;
+                    }
+                    cache.insert(recipe_id.clone(), stack.clone());
+                }
+            }
+        }
         if event.recipes.len() <= 1 {
             if context.side() == LoopSide::Server {
                 if let Some(uuid) = event.player {
@@ -347,7 +368,7 @@ impl Hooks for ArsPolymorphia {
 
     fn screen_render_post(&self, _host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
         let screen_size = Some(event.draw.size());
-        let (popup_open, selected_idx, recipe_count, layout) = {
+        let (popup_open, selected_idx, recipe_ids, layout) = {
             let mut ui = self.state.client.lock().unwrap_or_else(|e| e.into_inner());
             if !rules::is_target_terminal_menu(event.screen.menu) || ui.active_recipes.len() <= 1 {
                 ui.last_layout = None;
@@ -355,11 +376,12 @@ impl Hooks for ArsPolymorphia {
             }
             let layout = WidgetLayout::compute(event.screen.rect, ui.active_recipes.len(), screen_size);
             let sel = ui.selected_index();
-            let count = ui.active_recipes.len();
+            let ids = ui.active_recipes.clone();
             let open = ui.popup_open;
             ui.last_layout = Some(layout.clone());
-            (open, sel, count, layout)
+            (open, sel, ids, layout)
         };
+        let recipe_count = recipe_ids.len();
 
         let hover = layout.hit_test(event.screen.mouse, popup_open);
         let selector_sprite = if hover == WidgetHit::Selector {
@@ -377,9 +399,17 @@ impl Hooks for ArsPolymorphia {
         );
 
         if popup_open {
+            let cached_stacks: Vec<Option<ItemStack>> = {
+                let cache = self.state.client_results.lock().unwrap_or_else(|e| e.into_inner());
+                recipe_ids.iter().map(|id| cache.get(id).cloned()).collect()
+            };
+            let mut hovered_recipe: Option<&str> = None;
             for (idx, rect) in layout.outputs.iter().enumerate() {
                 let is_current = idx == selected_idx;
                 let is_hover = hover == WidgetHit::Output(idx);
+                if is_hover {
+                    hovered_recipe = recipe_ids.get(idx).map(String::as_str);
+                }
                 let sprite = match (is_current, is_hover) {
                     (true, true) => rules::SPRITE_CURRENT_OUTPUT_HOVER,
                     (true, false) => rules::SPRITE_CURRENT_OUTPUT,
@@ -392,9 +422,26 @@ impl Hooks for ArsPolymorphia {
                     (false, false) => (0xFF2D2D3D, 0xFF9090A8),
                 };
                 game::draw_sprite_or_box(event.draw, sprite, rules::OUTPUT_SIZE, *rect, fill, border);
-                let label = format!("{}", idx + 1);
-                let color = if is_current { 0xFFFFEA8A } else { 0xFFFFFFFF };
-                event.draw.text(&label, [rect[0] + 9.0, rect[1] + 8.0], color, true);
+                let icon_rect = rules::item_icon_rect(*rect);
+                let drew_icon = cached_stacks
+                    .get(idx)
+                    .and_then(Option::as_ref)
+                    .is_some_and(|stack| {
+                        let ok = event.draw.item_stack(stack, [icon_rect[0], icon_rect[1]], rules::OUTPUT_ICON_SIZE);
+                        if ok && stack.count() > 1 {
+                            let count_text = format!("{}", stack.count());
+                            event.draw.text(&count_text, [rect[0] + 15.0, rect[1] + 15.0], 0xFFFFFFFF, true);
+                        }
+                        ok
+                    });
+                if !drew_icon {
+                    let label = format!("{}", idx + 1);
+                    let color = if is_current { 0xFFFFEA8A } else { 0xFFFFFFFF };
+                    event.draw.text(&label, [rect[0] + 9.0, rect[1] + 8.0], color, true);
+                }
+            }
+            if let Some(recipe_id) = hovered_recipe {
+                let _ = event.draw.gui_tooltip(&[Text::literal(recipe_id)], event.screen.mouse);
             }
         } else if recipe_count > 1 {
             let badge = format!("{recipe_count}");
@@ -404,6 +451,12 @@ impl Hooks for ArsPolymorphia {
                 0xFFFFF4C2,
                 true,
             );
+            if hover == WidgetHit::Selector {
+                let _ = event.draw.gui_tooltip(
+                    &[Text::literal(rules::format_selector_tooltip(recipe_count))],
+                    event.screen.mouse,
+                );
+            }
         }
     }
 
@@ -804,5 +857,279 @@ mod tests {
         };
         m.crafting_recipe_choice(&cli_ctx, &mut cli_ev);
         assert_eq!(cli_ev.choice, 1);
+    }
+
+    #[test]
+    fn register_commands_and_console_rejections_and_id_select() {
+        let m = ArsPolymorphia::default();
+        let mut host = FakeHost::new();
+        let mut cmds = Vec::new();
+        let mut reg_ev = RegisterCommandsEvent { commands: &mut cmds };
+        m.register_commands(&mut host, &mut reg_ev);
+        assert_eq!(cmds.len(), COMMANDS.len());
+
+        let console = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        for sub in ["reset", "clear", "cycle", "list", "select"] {
+            let cmd = CommandInvocation::new(
+                vec!["ars_polymorphia".into(), sub.into()],
+                Vec::new(),
+                DimensionKey::OVERWORLD,
+                [0.0, 64.0, 0.0],
+            );
+            let out = run_command(&m.state, &mut host, &console, &cmd);
+            assert!(
+                out.as_deref().is_some_and(|s| s.contains("requires a player source")),
+                "expected player-source error for {sub}, got {out:?}"
+            );
+        }
+
+        // Verify CommandArgumentValue::Id path accepted cleanly.
+        let id = Identifier::parse("ars_nouveau:archwood_planks").unwrap();
+        let mut reg = m.state.server.lock().unwrap();
+        reg.resolve_choice(
+            Some(5),
+            None,
+            &[
+                "minecraft:oak_planks".to_owned(),
+                "ars_nouveau:archwood_planks".to_owned(),
+            ],
+        );
+        drop(reg);
+        let cmd_id = CommandInvocation::new(
+            vec!["ars_polymorphia".into(), "select".into()],
+            vec![CommandArgument::new("recipe".into(), CommandArgumentValue::Id(id))],
+            DimensionKey::OVERWORLD,
+            [0.0, 64.0, 0.0],
+        );
+        // Without a Player CommandSource constructor, verify the server logic path directly via status.
+        assert_eq!(
+            run_command(&m.state, &mut host, &console, &cmd_id),
+            Some("ars_polymorphia: select requires a player source".to_owned())
+        );
+    }
+
+    #[test]
+    fn client_caches_result_stacks_and_renders_icons_and_tooltips() {
+        struct MockLoop(LoopSide);
+        impl LoopContext for MockLoop {
+            fn side(&self) -> LoopSide {
+                self.0
+            }
+            fn mod_recipe_property_contains(&self, _: &str, _: ItemKey) -> bool {
+                false
+            }
+            fn registry(&self, _: &str) -> Option<Arc<[String]>> {
+                None
+            }
+            fn setting(&self, _: &str, _: &str) -> Option<String> {
+                None
+            }
+            fn mods(&self) -> LoadedMods {
+                mod_api::__private::loaded_mods()
+            }
+        }
+        struct RecordingUiDraw {
+            item_stacks: Vec<(u32, [f32; 2], f32)>,
+            texts: Vec<String>,
+            tooltips: Vec<String>,
+            allow_item_stack: bool,
+        }
+        impl DrawContext for RecordingUiDraw {
+            fn size(&self) -> [f32; 2] {
+                [480.0, 270.0]
+            }
+            fn sprite(&mut self, _: &str, _: [f32; 4], _: [f32; 4], _: Option<u32>) -> bool {
+                true
+            }
+            fn fill(&mut self, _: [f32; 4], _: u32) {}
+            fn item_stack(&mut self, stack: &ItemStack, at: [f32; 2], size: f32) -> bool {
+                if self.allow_item_stack {
+                    self.item_stacks.push((stack.count(), at, size));
+                    true
+                } else {
+                    false
+                }
+            }
+            fn text(&mut self, text: &str, _: [f32; 2], _: u32, _: bool) {
+                self.texts.push(text.to_owned());
+            }
+            fn gui_tooltip(&mut self, lines: &[Text], _: [f32; 2]) -> Result<(), TextFormError> {
+                for l in lines {
+                    self.tooltips.push(format!("{l:?}"));
+                }
+                Ok(())
+            }
+        }
+
+        let entries = vec![ModEntry::new("ars_polymorphia", Box::new(ArsPolymorphia::default()))];
+        testing::with_mods(entries.into(), || {
+            use mod_api::prelude::ItemsHost;
+            let mut host = FakeHost::new();
+            let oak = Identifier::parse("minecraft:oak_planks").unwrap();
+            let archwood = Identifier::parse("ars_nouveau:archwood_planks").unwrap();
+            host.registries
+                .resolve_items([oak.clone(), archwood.clone()])
+                .unwrap();
+            let s1 = ItemStack::new(host.item_key(&oak).unwrap(), 4).unwrap();
+            let s2 = ItemStack::new(host.item_key(&archwood).unwrap(), 1).unwrap();
+
+            let m = ArsPolymorphia::default();
+            let recipes = vec![
+                "minecraft:oak_planks".to_owned(),
+                "ars_nouveau:archwood_planks".to_owned(),
+            ];
+            let results = vec![s1, s2];
+            let cli_ctx = MockLoop(LoopSide::Client);
+            let mut ev = CraftingRecipeChoiceEvent {
+                player: Some(1),
+                crafter: None,
+                grid: &[],
+                width: 3,
+                recipes: &recipes,
+                results: &results,
+                choice: 0,
+            };
+            m.crafting_recipe_choice(&cli_ctx, &mut ev);
+            assert_eq!(m.state.client_results.lock().unwrap().len(), 2);
+
+            let panel = [100.0, 50.0, 176.0, 166.0];
+            let layout = WidgetLayout::compute(panel, 2, Some([480.0, 270.0]));
+
+            // Collapsed selector hover shows count badge + selector tooltip.
+            let sel_mouse = [layout.selector[0] + 4.0, layout.selector[1] + 4.0];
+            let screen_collapsed = ScreenView::from(mod_api::__private::built::ScreenView {
+                id: "inventory",
+                menu: Some("ars_nouveau:crafting_terminal"),
+                title: None,
+                rect: panel,
+                slots: 45,
+                mouse: sel_mouse,
+                partial_tick: 0.0,
+            });
+            let mut draw_collapsed = RecordingUiDraw {
+                item_stacks: Vec::new(),
+                texts: Vec::new(),
+                tooltips: Vec::new(),
+                allow_item_stack: true,
+            };
+            let mut render_ev = ScreenRenderPostEvent {
+                draw: &mut draw_collapsed,
+                screen: &screen_collapsed,
+            };
+            m.screen_render_post(&host, &mut render_ev);
+            assert_eq!(draw_collapsed.texts, vec!["2"]);
+            assert_eq!(draw_collapsed.tooltips.len(), 1);
+            assert!(draw_collapsed.tooltips[0].contains("2 matching recipes"));
+
+            // Left-click selector toggles popup open and cancels event.
+            let mut click_ev = ScreenMouseButtonPressedPreEvent {
+                screen: &screen_collapsed,
+                button: 0,
+                modifiers: 0,
+                cancelled: false,
+            };
+            assert!(matches!(m.screen_mouse_button_pressed_pre(&host, &mut click_ev), Flow::Cancel));
+            assert!(m.state.client.lock().unwrap().popup_open);
+
+            // Non-left-click continues without changing popup state.
+            let mut right_click = ScreenMouseButtonPressedPreEvent {
+                screen: &screen_collapsed,
+                button: 1,
+                modifiers: 0,
+                cancelled: false,
+            };
+            assert!(matches!(m.screen_mouse_button_pressed_pre(&host, &mut right_click), Flow::Continue));
+            assert!(m.state.client.lock().unwrap().popup_open);
+
+            // Open popup renders real item icons, count "4", and hovered recipe tooltip.
+            let out_mouse = [layout.outputs[1][0] + 10.0, layout.outputs[1][1] + 10.0];
+            let screen_open = ScreenView::from(mod_api::__private::built::ScreenView {
+                id: "inventory",
+                menu: Some("ars_nouveau:crafting_terminal"),
+                title: None,
+                rect: panel,
+                slots: 45,
+                mouse: out_mouse,
+                partial_tick: 0.0,
+            });
+            let mut draw_open = RecordingUiDraw {
+                item_stacks: Vec::new(),
+                texts: Vec::new(),
+                tooltips: Vec::new(),
+                allow_item_stack: true,
+            };
+            let mut render_open = ScreenRenderPostEvent {
+                draw: &mut draw_open,
+                screen: &screen_open,
+            };
+            m.screen_render_post(&host, &mut render_open);
+            assert_eq!(draw_open.item_stacks.len(), 2);
+            assert_eq!(draw_open.item_stacks[0].0, 4);
+            assert_eq!(draw_open.item_stacks[0].2, 16.0);
+            assert_eq!(draw_open.texts, vec!["4"]);
+            assert_eq!(draw_open.tooltips.len(), 1);
+            assert!(draw_open.tooltips[0].contains("ars_nouveau:archwood_planks"));
+
+            // If item_stack returns false, falls back to numbered labels "1", "2".
+            let mut draw_fallback = RecordingUiDraw {
+                item_stacks: Vec::new(),
+                texts: Vec::new(),
+                tooltips: Vec::new(),
+                allow_item_stack: false,
+            };
+            let mut render_fb = ScreenRenderPostEvent {
+                draw: &mut draw_fallback,
+                screen: &screen_open,
+            };
+            m.screen_render_post(&host, &mut render_fb);
+            assert_eq!(draw_fallback.texts, vec!["1", "2"]);
+
+            // Clicking outside popup closes it and returns Flow::Continue.
+            let screen_outside = ScreenView::from(mod_api::__private::built::ScreenView {
+                id: "inventory",
+                menu: Some("ars_nouveau:crafting_terminal"),
+                title: None,
+                rect: panel,
+                slots: 45,
+                mouse: [5.0, 5.0],
+                partial_tick: 0.0,
+            });
+            let mut outside_ev = ScreenMouseButtonPressedPreEvent {
+                screen: &screen_outside,
+                button: 0,
+                modifiers: 0,
+                cancelled: false,
+            };
+            assert!(matches!(m.screen_mouse_button_pressed_pre(&host, &mut outside_ev), Flow::Continue));
+            assert!(!m.state.client.lock().unwrap().popup_open);
+
+            // Selecting output 1 updates client selection state and encodes a valid SelectPayload.
+            {
+                let mut ui = m.state.client.lock().unwrap();
+                ui.popup_open = true;
+                let chosen = ui.select_index(1).unwrap();
+                assert_eq!(chosen, "ars_nouveau:archwood_planks");
+                assert!(!ui.popup_open);
+                assert_eq!(ui.selected_recipe.as_deref(), Some("ars_nouveau:archwood_planks"));
+                let encoded = (SelectPayload { recipe_id: chosen.clone() }).encode().unwrap();
+                assert_eq!(SelectPayload::decode(&encoded).unwrap().recipe_id, chosen);
+            }
+
+            // Dropping to 1 recipe clears cached result stacks.
+            let single = vec!["minecraft:oak_planks".to_owned()];
+            let mut single_ev = CraftingRecipeChoiceEvent {
+                player: Some(1),
+                crafter: None,
+                grid: &[],
+                width: 3,
+                recipes: &single,
+                results: &[],
+                choice: 0,
+            };
+            m.crafting_recipe_choice(&cli_ctx, &mut single_ev);
+            assert!(m.state.client_results.lock().unwrap().is_empty());
+        });
     }
 }

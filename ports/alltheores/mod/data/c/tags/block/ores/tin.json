@@ -1,24 +1,9 @@
 {
   "values": [
-    {
-      "id": "alltheores:deepslate_tin_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:end_tin_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:nether_tin_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:other_tin_ore",
-      "required": false
-    },
-    {
-      "id": "alltheores:tin_ore",
-      "required": false
-    }
+    "alltheores:deepslate_tin_ore",
+    "alltheores:end_tin_ore",
+    "alltheores:nether_tin_ore",
+    "alltheores:other_tin_ore",
+    "alltheores:tin_ore"
   ]
 }

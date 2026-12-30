@@ -1,6 +1,6 @@
 {
   "mod_id": "ftbteams",
-  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cae30a40b9ef/horizon-client",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-618c3e3727b6/horizon-client",
   "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
   "dev_mods": [],
   "ok": true,
@@ -8,7 +8,7 @@
     {
       "step": "wait-ready",
       "ok": true,
-      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
     },
     {
       "step": "0:command",
@@ -18,50 +18,185 @@
     {
       "step": "1:assert_message",
       "ok": true,
-      "detail": "needle='FTB Teams (all):' matched=True seen=[' - Player93151#5b191a99 [player]', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='FTB Teams (all):' matched=True seen=['FTB Teams (all): 1 team(s)', ' - Player93151#5b191a99 [player]', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
     },
     {
       "step": "2:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#f72ac0b3)!\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"FTB Teams (player): 1 team(s)\",\" - Player93151#5b191a99 [player]\"],\"ok\":true}"
     },
     {
       "step": "3:assert_message",
       "ok": true,
-      "detail": "needle=\"Created new server team 'HeadlessTestTeam'\" matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#f72ac0b3)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='FTB Teams (player):' matched=True seen=[' - Player93151#5b191a99 [player]', ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
     },
     {
       "step": "4:command",
       "ok": true,
-      "detail": "{\"chat\":[\"FTB Teams (server): 1 team(s)\",\" - HeadlessTestTeam#f72ac0b3 [server]\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\"],\"ok\":true}"
     },
     {
       "step": "5:assert_message",
       "ok": true,
-      "detail": "needle='HeadlessTestTeam' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#f72ac0b3)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle=\"Created new server team 'HeadlessTestTeam'\" matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
     },
     {
       "step": "6:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Server ID: 00000000-0000-0000-0000-000000000000\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"FTB Teams (server): 1 team(s)\",\" - HeadlessTestTeam#40c57cc9 [server]\"],\"ok\":true}"
     },
     {
       "step": "7:assert_message",
       "ok": true,
-      "detail": "needle='00000000-0000-0000-0000-000000000000' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#f72ac0b3)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='HeadlessTestTeam' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
     },
     {
       "step": "8:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Deleted server team 'HeadlessTestTeam'.\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"== HeadlessTestTeam (server) ==\",\"Long ID: 40c57cc9-df4a-4a7b-b2c4-dec131ccd64a\",\"Short ID: HeadlessTestTeam#40c57cc9\",\"Color: #CB59FF\",\"Free to join: false\"],\"ok\":true}"
     },
     {
       "step": "9:assert_message",
       "ok": true,
-      "detail": "needle=\"Deleted server team 'HeadlessTestTeam'\" matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#f72ac0b3)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+      "detail": "needle='== HeadlessTestTeam (server) ==' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ftbteams:description = Headless description check\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='ftbteams:description = Headless description check' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ftbteams:description = Headless description check\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='ftbteams:description = Headless description check' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Server ID: ff3307f2-d184-470f-b72a-c0b3a43ce82f\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Server ID: ' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deleted server team 'HeadlessTestTeam'.\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle=\"Deleted server team 'HeadlessTestTeam'\" matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Created new party team 'HeadlessParty' (HeadlessParty#ad2fb7d5)!\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle=\"Created new party team 'HeadlessParty'\" matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ftbteams:free_to_join = true\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='ftbteams:free_to_join = true' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Allies: (none)\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Allies: (none)' matched=True seen=[\"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]', 'FTB Teams (all): 1 team(s)']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"FTB Teams (party): 1 team(s)\",\" - HeadlessParty#ad2fb7d5 [party]\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_message",
+      "ok": true,
+      "detail": "needle='HeadlessParty' matched=True seen=['FTB Teams (server): 1 team(s)', \"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]', 'FTB Teams (player): 1 team(s)', ' - Player93151#5b191a99 [player]']"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "27:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Team chat redirection: ON (all chat goes to your team)\"],\"ok\":true}"
+    },
+    {
+      "step": "28:assert_message",
+      "ok": true,
+      "detail": "needle='Team chat redirection: ON' matched=True seen=['== HeadlessTestTeam (server) ==', ' - HeadlessTestTeam#40c57cc9 [server]', 'FTB Teams (server): 1 team(s)', \"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\", ' - Player93151#5b191a99 [player]']"
+    },
+    {
+      "step": "29:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Team chat redirection: OFF (chat is public)\"],\"ok\":true}"
+    },
+    {
+      "step": "30:assert_message",
+      "ok": true,
+      "detail": "needle='Team chat redirection: OFF' matched=True seen=['Long ID: 40c57cc9-df4a-4a7b-b2c4-dec131ccd64a', '== HeadlessTestTeam (server) ==', ' - HeadlessTestTeam#40c57cc9 [server]', 'FTB Teams (server): 1 team(s)', \"Created new server team 'HeadlessTestTeam' (HeadlessTestTeam#40c57cc9)!\"]"
+    },
+    {
+      "step": "31:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ftbteams limited_lives = 3\"],\"ok\":true}"
+    },
+    {
+      "step": "32:assert_message",
+      "ok": true,
+      "detail": "needle='ftbteams limited_lives = 3' matched=True seen=['Short ID: HeadlessTestTeam#40c57cc9', 'Long ID: 40c57cc9-df4a-4a7b-b2c4-dec131ccd64a', '== HeadlessTestTeam (server) ==', ' - HeadlessTestTeam#40c57cc9 [server]', 'FTB Teams (server): 1 team(s)']"
+    },
+    {
+      "step": "33:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ftbteams limited_lives = 0\"],\"ok\":true}"
+    },
+    {
+      "step": "34:assert_message",
+      "ok": true,
+      "detail": "needle='ftbteams limited_lives = 0' matched=True seen=['Color: #CB59FF', 'Short ID: HeadlessTestTeam#40c57cc9', 'Long ID: 40c57cc9-df4a-4a7b-b2c4-dec131ccd64a', '== HeadlessTestTeam (server) ==', ' - HeadlessTestTeam#40c57cc9 [server]']"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Party disbanded.\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_message",
+      "ok": true,
+      "detail": "needle='Party disbanded.' matched=True seen=['Free to join: false', 'Color: #CB59FF', 'Short ID: HeadlessTestTeam#40c57cc9', 'Long ID: 40c57cc9-df4a-4a7b-b2c4-dec131ccd64a', '== HeadlessTestTeam (server) ==']"
     }
   ],
   "log_errors": [],
-  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/9ea7920cd586f5ac\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5218 images in 5027 places (191 repeats share one)\nHorizon: block models incomplete (assets/minecraft/models/block/template_farmland.json); using the missing model\nHorizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json\nHorizon: block sprites: 1471 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.63s\nload items: 0.79s\nHorizon: resources loaded in 0.9s; 40024 block states, 2218 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbteams-1091656-4385.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 125.446718ms\nHorizon: network recipes key: mods=a410dd features=ebdc84 packs=d1c541 resources=d49dd8 defaults=aa23b7 recipes=a8b9c5\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 165.152603ms\nHorizon: network recipes key: mods=5ba875 features=ef4ede packs=7b7cf8 resources=ba8de1 defaults=548915 recipes=c60fd4\nHorizon: the network recipes are built (306 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
-  "elapsed_s": 3.13
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/960c19859e9c8cb0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.74s\nload pack tables: 0.93s\nload items: 1.08s\nHorizon: resources loaded in 1.1s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbteams-376453-85336.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=541cc7 features=5aadd3 packs=e8cc45 resources=64a6da defaults=0e6ccf recipes=bbeadc\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 675.619451ms\nHorizon: live features ready in 736.354329ms\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 5.43
 }

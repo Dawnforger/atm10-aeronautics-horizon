@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "alltheores:lead_block",
-      "required": false
-    }
+    "alltheores:lead_block"
   ]
 }

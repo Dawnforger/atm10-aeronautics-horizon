@@ -5,15 +5,18 @@
 
 pub mod rules;
 mod game;
+mod optional_data;
 
 use game::{facing_from_yaw, give, item_id, living, lock, read_cell, stack, tell, write_cell};
 use mod_api::*;
 use rules::{
     ALL_CELL_ITEMS, ArsengCommand, BLOCK_ME_SOURCE_JAR, BLOCK_SOURCE_ACCEPTOR,
     ITEM_CABLE_SOURCE_ACCEPTOR, ITEM_SOURCE_ACCEPTOR, ITEM_SOURCE_P2P_TUNNEL,
-    ITEM_SPELL_P2P_TUNNEL, SourceCell, WorldState, converter, format_source, jar_connectable_sides,
-    parse_command, spell_p2p_speed, spell_p2p_velocity, swap_converter_form,
+    ITEM_SPELL_P2P_TUNNEL, SPELL_P2P_POWER_DRAIN_PER_TICK, SourceCell, WorldState, converter,
+    format_source, jar_comparator_output, jar_connectable_sides, parse_command, spell_p2p_speed,
+    spell_p2p_velocity, swap_converter_form,
 };
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Horizon command tree usages registered via `Hooks::register_commands`.
@@ -40,6 +43,8 @@ const COMMANDS: &[&str] = &[
 #[derive(Default)]
 pub struct State {
     pub world: Mutex<WorldState>,
+    /// Cached during `Hooks::register` (`ctx.mods()` is unavailable during `Packages` phase).
+    pub ae2_loaded: AtomicBool,
 }
 
 /// Root mod entry point.
@@ -152,8 +157,9 @@ impl BlockPart for JarPart {
                 .map(|j| j.facing)
                 .unwrap_or(rules::Facing::North);
             let sides = jar_connectable_sides(facing);
+            let signal = jar_comparator_output(world.network_source);
             format!(
-                "ME Source Jar: {} / {} Source ({} jars, connectable: {}, {}, {})",
+                "ME Source Jar: {} / {} Source ({} jars, comparator {signal}/15, connectable: {}, {}, {})",
                 format_source(world.network_source),
                 format_source(world.network_capacity()),
                 world.jar_count(),
@@ -247,31 +253,40 @@ impl ItemPart for CellItemPart {
 
         if sneaking && cell.can_disassemble() {
             let items = cell.disassembly_items();
-            let mut returned = Vec::new();
-            let mut pending = Vec::new();
+            let mut resolved = Vec::with_capacity(items.len());
+            let mut missing = Vec::new();
             for (id, count) in items {
                 if let Some(s) = stack(&*host, id, count) {
-                    let _ = give(host, player, s);
-                    returned.push(format!("{count}x {id}"));
+                    resolved.push((id, count, s));
                 } else {
-                    pending.push(format!("{count}x {id}"));
+                    missing.push(format!("{count}x {id}"));
                 }
             }
-            if !returned.is_empty()
-                && let Some(l) = living(&*host, player)
-            {
+            // Do not destroy the cell if external mod components (e.g. `ae2:*`) are absent.
+            if !missing.is_empty() {
+                tell(
+                    host,
+                    player,
+                    format!(
+                        "Cannot disassemble cell without missing mod items: {}",
+                        missing.join(", ")
+                    ),
+                );
+                return Some(InteractionResult::SuccessServer);
+            }
+            let mut returned = Vec::with_capacity(resolved.len());
+            for (id, count, s) in resolved {
+                let _ = give(host, player, s);
+                returned.push(format!("{count}x {id}"));
+            }
+            if let Some(l) = living(&*host, player) {
                 let _ = l.set_hand_item(host, event.hand, None);
             }
-            let msg = if pending.is_empty() {
-                format!("Disassembled cell -> {}", returned.join(", "))
-            } else {
-                format!(
-                    "Disassembled cell -> {} (requires external mod for: {})",
-                    returned.join(", "),
-                    pending.join(", "),
-                )
-            };
-            tell(host, player, msg);
+            tell(
+                host,
+                player,
+                format!("Disassembled cell -> {}", returned.join(", ")),
+            );
             return Some(InteractionResult::SuccessServer);
         }
 
@@ -379,9 +394,10 @@ impl ItemPart for TunnelItemPart {
         } else if id == ITEM_SPELL_P2P_TUNNEL {
             event.lines.push((
                 Text::literal(format!(
-                    "Spell P2P base speed: {:.1} (max {:.1} with Accelerate)",
+                    "Spell P2P base speed: {:.1} (max {:.1} with Accelerate, {:.1} AE/t)",
                     spell_p2p_speed(0, 0),
                     spell_p2p_speed(2, 0),
+                    SPELL_P2P_POWER_DRAIN_PER_TICK,
                 )),
                 0xFF77DDFF,
             ));
@@ -609,10 +625,31 @@ fn edit_held_cell(
     msg
 }
 
+/// Collect AE2-dependent data pack files only when `ae2` is installed.
+pub fn collect_optional_data_pack_files(ae2_loaded: bool) -> Vec<(String, Vec<u8>)> {
+    if !ae2_loaded {
+        return Vec::new();
+    }
+    optional_data::AE2_RECIPES
+        .iter()
+        .chain(optional_data::AE2_ADVANCEMENTS.iter())
+        .map(|(key, body)| ((*key).to_owned(), body.as_bytes().to_vec()))
+        .collect()
+}
+
 #[mod_api::horizon_mod]
 impl Hooks for Arseng {
-    fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
+    fn data_pack_files(&self, _host: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        let ae2_loaded = self.s.ae2_loaded.load(Ordering::Relaxed);
+        event
+            .files
+            .extend(collect_optional_data_pack_files(ae2_loaded));
+    }
+
+    fn register(&self, r: &mut dyn Registrar, ctx: &RegistrationContext) {
         let s = &self.s;
+        s.ae2_loaded
+            .store(ctx.mods().get("ae2").is_some(), Ordering::Relaxed);
 
         // Block entities & block Parts for the two Ars Énergistique blocks.
         let jar_be = r
@@ -825,16 +862,83 @@ mod tests {
             let mut pcell = game::read_cell_with_id("arseng:portable_source_cell_1k", &ps)
                 .expect("valid portable cell");
             assert_eq!(pcell.capacity(), 50_000);
-            pcell.energy_cards = 2;
+            pcell.energy_cards = 3;
             write_cell(&mut ps, &pcell);
             let preloaded = game::read_cell_with_id("arseng:portable_source_cell_1k", &ps)
                 .expect("reloaded portable cell");
+            // Bytecode caps Energy Cards on portable source cells at 2 (240.0 AE/t max).
+            assert_eq!(preloaded.energy_cards, 2);
             assert_eq!(preloaded.charge_rate(), Some(240.0));
 
             assert_eq!(facing_from_yaw(0.0), rules::Facing::North);
             assert_eq!(facing_from_yaw(90.0), rules::Facing::East);
             assert_eq!(facing_from_yaw(180.0), rules::Facing::South);
             assert_eq!(facing_from_yaw(-90.0), rules::Facing::West);
+        });
+    }
+
+    #[test]
+    fn optional_data_pack_files_gate_on_ae2() {
+        assert!(collect_optional_data_pack_files(false).is_empty());
+
+        let gated = collect_optional_data_pack_files(true);
+        assert_eq!(optional_data::AE2_RECIPES.len(), 10);
+        assert_eq!(optional_data::AE2_ADVANCEMENTS.len(), 10);
+        assert_eq!(gated.len(), 20);
+
+        for (key, bytes) in &gated {
+            let body = std::str::from_utf8(bytes).expect("utf8 json");
+            assert!(
+                key.starts_with("recipe/arseng:") || key.starts_with("advancement/arseng:"),
+                "unexpected pack key: {key}"
+            );
+            assert!(body.starts_with('{') && body.ends_with('}'), "bad json: {key}");
+            if key.starts_with("recipe/") {
+                assert!(body.contains("\"type\":\"minecraft:crafting_shapeless\""));
+                assert!(
+                    !body.contains("{\"item\":"),
+                    "recipe {key} must use 26.4.1 flat string ingredients"
+                );
+            } else {
+                assert!(
+                    body.contains("\"recipes\":\"arseng:"),
+                    "advancement {key} must use 26.4.1 plural `recipes` condition"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn data_pack_hook_and_jar_comparator_work_on_fake_host() {
+        let state = Arc::new(State::default());
+        let mod_impl = Arseng::with_state(state.clone());
+        let entries = vec![ModEntry::new(
+            "arseng",
+            Box::new(Arseng::with_state(state.clone())),
+        )];
+        testing::with_mods(entries.into(), || {
+            let mut host = FakeHost::new();
+            let mut files = Vec::new();
+            let mut event = DataPackFilesEvent { files: &mut files };
+            mod_impl.data_pack_files(&mut host, &mut event);
+            assert!(
+                files.is_empty(),
+                "standalone FakeHost without ae2 must emit 0 AE2-dependent data files"
+            );
+
+            let player = 7_u128;
+            host.join(player, 1);
+            let mut w = lock(&state.world);
+            w.place_jar("minecraft:overworld", [0, 100, 0], rules::Facing::North);
+            assert_eq!(w.insert_network_source(5_000), 5_000);
+            assert_eq!(jar_comparator_output(w.network_source), 7);
+            drop(w);
+
+            let status = run_command_text(&state, &mut host, Some(player), "/arseng status");
+            assert!(status.contains("5,000/10,000 Source"), "got: {status}");
+            let cfg_buf =
+                run_command_text(&state, &mut host, Some(player), "/arseng config output_p2p_buffer");
+            assert!(cfg_buf.contains("1000"), "got: {cfg_buf}");
         });
     }
 }

@@ -37,6 +37,9 @@ pub const SPRITE_CURRENT_OUTPUT_HOVER: &str = "ars_polymorphia:current_output_hi
 pub const SELECTOR_SIZE: [f32; 2] = [16.0, 16.0];
 pub const OUTPUT_SIZE: [f32; 2] = [25.0, 25.0];
 
+/// Standard item icon size rendered centered inside each 25x25 output button.
+pub const OUTPUT_ICON_SIZE: f32 = 16.0;
+
 /// Exact Y offset from `CraftingTerminalWidget.getYPos() { return super.getYPos() - 2; }`.
 pub const TERMINAL_Y_OFFSET: f32 = -2.0;
 
@@ -45,6 +48,9 @@ pub const OUTPUT_STEP: f32 = 25.0;
 
 /// Maximum recipes encoded in a single sync payload (guards decoding against abuse).
 pub const MAX_SYNC_RECIPES: usize = 256;
+
+/// Maximum cached client-side result stacks kept for output icon rendering.
+pub const MAX_CLIENT_RESULT_CACHE: usize = 512;
 
 /// Maximum UTF-8 byte length of a single recipe id on the wire.
 pub const MAX_RECIPE_ID_BYTES: usize = 256;
@@ -92,9 +98,10 @@ pub fn sprite_atlas_key(sprite_id: &str) -> String {
 
 /// Filter active recipe completions for `ars_polymorphia select <recipe:id>`.
 ///
-/// Accepts an optional leading `/` and returns matching recipe ids sorted deterministically.
+/// Accepts an optional leading `/` (and leading whitespace) and returns matching recipe ids sorted deterministically.
 pub fn select_tab_completions(command: &str, active_recipes: &[String]) -> Vec<String> {
-    let trimmed = command.strip_prefix('/').unwrap_or(command);
+    let trimmed = command.trim_start();
+    let trimmed = trimmed.strip_prefix('/').unwrap_or(trimmed);
     let prefix = if let Some(rest) = trimmed.strip_prefix("ars_polymorphia select ") {
         if rest.contains(' ') {
             return Vec::new();
@@ -111,6 +118,23 @@ pub fn select_tab_completions(command: &str, active_recipes: &[String]) -> Vec<S
     out.sort_unstable();
     out.dedup();
     out
+}
+
+/// Format tooltip text for the collapsed recipe selector button.
+pub fn format_selector_tooltip(recipe_count: usize) -> String {
+    if recipe_count == 1 {
+        "1 matching recipe".to_owned()
+    } else {
+        format!("{recipe_count} matching recipes")
+    }
+}
+
+/// Compute the centered 16x16 item icon top-left position inside a 25x25 output button rect.
+pub fn item_icon_rect(button_rect: [f32; 4]) -> [f32; 4] {
+    let [x, y, w, h] = button_rect;
+    let ox = x + (w - OUTPUT_ICON_SIZE) * 0.5;
+    let oy = y + (h - OUTPUT_ICON_SIZE) * 0.5;
+    [ox, oy, OUTPUT_ICON_SIZE, OUTPUT_ICON_SIZE]
 }
 
 /// Return whether `menu_id` represents an Ars Nouveau Storage Lectern / Crafting Terminal menu.
@@ -346,6 +370,14 @@ impl PolymorphRegistry {
             data.open_pos = None;
         }
         is_target
+    }
+
+    /// Return whether `player` currently has a target Storage Lectern / Crafting Terminal open.
+    pub fn has_open_target_menu(&self, player: u128) -> bool {
+        self.players
+            .get(&player)
+            .and_then(|d| d.open_menu.as_deref())
+            .is_some_and(|m| is_target_terminal_menu(Some(m)))
     }
 
     /// Record a menu close event.
@@ -652,6 +684,11 @@ impl ClientUiState {
     pub fn has_conflict(&self) -> bool {
         self.active_menu.is_some() && self.active_recipes.len() > 1
     }
+
+    /// Return the recipe id at popup index `idx`, if in bounds.
+    pub fn recipe_at(&self, idx: usize) -> Option<&str> {
+        self.active_recipes.get(idx).map(String::as_str)
+    }
 }
 
 /// Hit-test result for the Polymorph selector widget.
@@ -688,8 +725,9 @@ impl WidgetLayout {
         for i in 0..recipe_count {
             let col = i % MAX_OUTPUTS_PER_ROW;
             let row = i / MAX_OUTPUTS_PER_ROW;
-            let cols_in_row = recipe_count.min(MAX_OUTPUTS_PER_ROW) as f32;
-            let row_width = cols_in_row * OUTPUT_STEP;
+            let row_start = row * MAX_OUTPUTS_PER_ROW;
+            let items_in_row = (recipe_count - row_start).min(MAX_OUTPUTS_PER_ROW) as f32;
+            let row_width = items_in_row * OUTPUT_STEP;
             let mut ox = sx + (SELECTOR_SIZE[0] - row_width) * 0.5 + (col as f32) * OUTPUT_STEP;
             let mut oy = sy - 4.0 - OUTPUT_SIZE[1] - (row as f32) * OUTPUT_STEP;
             if let Some([sw, sh]) = screen_size {

@@ -8,6 +8,7 @@ Asset policy: ARR_USE_JAR
     data/mes/structure
     data/mes/loot_table
     data/mes/tags
+    assets/mes
 - Emits Horizon 26.4.1 converted `data/mes/worldgen/` descriptors matching Horizon's
   `crates/horizon-port-pack/src/worldgen.rs` contract so all 25 structures, 25 structure sets,
   and 60 template pools load and generate cleanly without `moogs_structures` Java code.
@@ -34,6 +35,7 @@ JAR_TAKE_PREFIXES = [
     "data/mes/structure",
     "data/mes/loot_table",
     "data/mes/tags",
+    "assets/mes",
 ]
 
 # Matches horizon-port-pack/src/worldgen.rs MOOGS_SPACING (AdvancedRandomSpread constructor default).
