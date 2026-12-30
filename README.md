@@ -87,21 +87,17 @@ Open `ports/<port_id>/` and review:
 4. `mod/src/` — clean-room Rust implementation.
 
 ### Installing the Prebuilt Release Bundle (`v0.2.0-alpha.1`)
-1. Download the assets from the **`v0.2.0-alpha.1`** GitHub Pre-Release:
-   - `atm10a-horizon-ports-173-hmods-v0.2.0-0342a42.zip` *(or `.tar.gz`)* — all **173** pre-sorted `.hmod` packages (`horizon-native-mods/` + `horizon-mods/` + `SHA256SUMS.txt`)
-   - `registry_mods_v0.2.0.json` — manifest of all **127** companion Horizon registry mods (incl. `mekanism_horizon` `0.6.1`, `create_rs` `0.1.10`, `botanypots_wasm` `0.2.8`, `powah_horizon` `0.1.0`)
-   - `install_registry_mods.py` — stdlib-only downloader & jar stager
-   - `SHA256SUMS.txt`
-2. Extract `atm10a-horizon-ports-173-hmods-v0.2.0-0342a42.zip` straight into your Horizon `26.4.1` instance directory (e.g. `~/.local/share/horizon/instances/atm10a-live/`).
-3. Install the 127 companion registry mods and stage your local ATM10A `.jar` files (`ARR_USE_JAR` visual assets, incl. `create-1.21.1-6.0.10.jar`):
+> **Note:** Horizon Launcher's built-in **Import** (`.mrpack` / `.zip`) intentionally strips `horizon-native-mods/` for security, so use the all-in-one drop-in instance zip below instead.
+
+1. Download **`atm10a-live-instance-v0.2.0.zip`** (`95.7 MiB`, all **301** mods: `173` audited ports + `127` companion registry mods incl. `mekanism_horizon` `0.6.1`, `create_rs` `0.1.10`, `botanypots_wasm` `0.2.8`, `powah_horizon` `0.1.0` + `occultism_horizon` `0.14.0-alpha.1` + configs/options/resource pack; zero saves, logs, account files, or copyrighted `.jar`s).
+2. Extract it and run the bundled cross-platform setup script (or extract the folders straight into your Horizon instance directory):
    ```bash
-   python3 install_registry_mods.py \
-     --instance-dir ~/.local/share/horizon/instances/atm10a-live \
-     --manifest registry_mods_v0.2.0.json \
-     --stage-jars-from /path/to/ATM10A/minecraft/mods
+   python3 setup_atm10a.py --stage-jars-from /path/to/ATM10A/minecraft/mods
    ```
-4. *(Optional)* Add [`occultism_horizon.hmod`](https://github.com/Dawnforger/occultism-horizon) (`0.14.0-alpha.1`) to `horizon-native-mods/`.
-5. Click **Play** on the instance in **Horizon Launcher** (pinned to `nightly-2026-12-25-0342a42`) so it compiles the native mod bundle.
+   *(Stages your local `ARR_USE_JAR` assets including `create-1.21.1-6.0.10.jar` by SHA-512.)*
+3. Open **Horizon Launcher**, select the instance (pinned to `nightly-2026-12-25-0342a42`), and click **Play** so it builds the native mod bundle.
+
+*(Alternative minimal downloads also attached: `atm10a-horizon-ports-173-hmods-v0.2.0-0342a42.zip`/`.tar.gz` for just the 173 ports, plus `registry_mods_v0.2.0.json` and `install_registry_mods.py`.)*
 
 ### Re-running Verification Headlessly
 ```bash
