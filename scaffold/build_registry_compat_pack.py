@@ -6,15 +6,105 @@ mekanismtools, integrateddynamics, functionalstorage, etc.).
 Zero third-party `.hmod` files are modified and zero artwork is copied.
 """
 import json
+import re
 import zipfile
 from pathlib import Path
 
 BASE = Path("/home/dawn/Documents/Claude/atm10a-horizon-ports")
 DIST = BASE / "dist"
 LIVE_DIR = Path.home() / ".local" / "share" / "horizon" / "instances" / "atm10a-live"
+JARS_DIR = Path.home() / ".local" / "share" / "horizon" / "jars"
 OUT_ZIP = DIST / "atm10a_26_4_1_registry_item_models.zip"
 
 HOT_WORDS = ("molten", "lava", "magma", "blazing", "fiery", "blaze", "hell", "pyro", "slag", "plasma")
+
+# Custom non-standard texture subdirectories referenced by installed mods whose
+# packages omit `assets/minecraft/atlases/blocks.json`.
+EXTRA_ATLAS_DIRS = (
+    "aspect",
+    "blocks",
+    "customoverlay",
+    "fluid",
+    "items",
+    "mek_chemical",
+    "mek_liquid",
+    "model",
+    "models",
+    "pipe",
+    "pnc_model",
+)
+
+# Mods whose models reference concrete `<ns>:entity/...` textures that must be
+# registered via targeted `single` atlas entries (never a blanket `entity/` dir).
+ENTITY_REF_MODS = ("mekanism_horizon", "numismatics", "sophisticatedstorage")
+
+# Clean-room item model texture-path typo overrides (zero artwork copied).
+ITEM_MODEL_OVERRIDES = {
+    "assets/securitycraft/models/item/keypad_door.json": {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": "securitycraft:item/keypad_door"},
+    },
+    "assets/regions_unexplored/models/item/brown_wall_mushroom.json": {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": "regions_unexplored:block/brown_wall_mushroom"},
+    },
+    "assets/regions_unexplored/models/item/yellow_wall_bioshroom.json": {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": "regions_unexplored:block/yellow_wall_bioshroom"},
+    },
+}
+
+
+def collect_entity_single_sources() -> list[str]:
+    """Collect verified `<ns>:entity/...` texture IDs referenced by models in ENTITY_REF_MODS."""
+    refs: set[str] = set()
+    available_pngs: set[str] = set()
+    for sub in ("horizon-native-mods", "horizon-mods"):
+        mdir = LIVE_DIR / sub
+        if not mdir.exists():
+            continue
+        for mid in ENTITY_REF_MODS:
+            hp = mdir / f"{mid}.hmod"
+            if not hp.is_file():
+                continue
+            with zipfile.ZipFile(hp) as z:
+                names = set(z.namelist())
+                for n in names:
+                    if n.startswith("assets/") and "/textures/entity/" in n and n.endswith(".png"):
+                        parts = n.split("/textures/", 1)
+                        ns = parts[0].split("/", 1)[1]
+                        available_pngs.add(f"{ns}:{parts[1][:-4]}")
+                mf = next((n for n in ("horizon-mod.toml", "horizon.mod.toml") if n in names), None)
+                if mf:
+                    raw_mf = z.read(mf).decode("utf-8", errors="ignore")
+                    for sha in re.findall(r'sha512\s*=\s*"([0-9a-f]{128})"', raw_mf):
+                        jp = JARS_DIR / f"{sha}.jar"
+                        if jp.is_file():
+                            try:
+                                with zipfile.ZipFile(jp) as jz:
+                                    for jn in jz.namelist():
+                                        if jn.startswith("assets/") and "/textures/entity/" in jn and jn.endswith(".png"):
+                                            parts = jn.split("/textures/", 1)
+                                            ns = parts[0].split("/", 1)[1]
+                                            available_pngs.add(f"{ns}:{parts[1][:-4]}")
+                            except Exception:
+                                pass
+                for n in names:
+                    if "/models/" not in n or not n.endswith(".json"):
+                        continue
+                    try:
+                        j = json.loads(z.read(n).decode("utf-8", errors="replace"))
+                    except Exception:
+                        continue
+                    texs = j.get("textures")
+                    if not isinstance(texs, dict):
+                        continue
+                    for v in texs.values():
+                        if isinstance(v, str) and ":" in v and not v.startswith("#"):
+                            ns, rel = v.split(":", 1)
+                            if ns != "minecraft" and rel.startswith("entity/"):
+                                refs.add(f"{ns}:{rel}")
+    return sorted(refs & available_pngs)
 
 
 def pick_bucket_model(name: str) -> str:
@@ -91,9 +181,18 @@ def main():
                 if mod_added:
                     counts[pid] = mod_added
 
+    entity_singles = collect_entity_single_sources()
+    atlas_sources = [
+        {"type": "directory", "source": d, "prefix": f"{d}/"} for d in EXTRA_ATLAS_DIRS
+    ] + [{"type": "single", "resource": res} for res in entity_singles]
+    added["assets/minecraft/atlases/blocks.json"] = json.dumps({"sources": atlas_sources}, indent=2) + "\n"
+
+    for path_key, payload in ITEM_MODEL_OVERRIDES.items():
+        added[path_key] = json.dumps(payload, indent=2) + "\n"
+
     mcmeta = {
         "pack": {
-            "description": "Clean-room MC 26.4.1 item model pointers for 26.3 Horizon registry mods (ATM10A Live)",
+            "description": "Clean-room MC 26.4.1 item model pointers, atlas sources, and typo overrides (ATM10A Live)",
             "pack_format": 104,
             "min_format": [104, 0],
             "max_format": [104, 0],
@@ -106,7 +205,11 @@ def main():
         for k, v in sorted(added.items()):
             zout.writestr(k, v)
 
-    print(f"Wrote {OUT_ZIP} ({len(added)} item pointers across {len(counts)} registry mods)")
+    print(
+        f"Wrote {OUT_ZIP} ({len(added)} files across {len(counts)} registry mods, "
+        f"{len(EXTRA_ATLAS_DIRS)} atlas dirs, {len(entity_singles)} entity singles, "
+        f"{len(ITEM_MODEL_OVERRIDES)} model overrides)"
+    )
     for k, v in sorted(counts.items(), key=lambda x: -x[1]):
         print(f"  {k:30s}: {v}")
 
