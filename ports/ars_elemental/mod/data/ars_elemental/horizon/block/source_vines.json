@@ -5,5 +5,11 @@
     "light": 7,
     "sounds": "minecraft:vine"
   },
-  "item": true
+  "item": true,
+  "growing_plant": {
+    "head": "ars_elemental:source_vines",
+    "body": "ars_elemental:source_vines_plant",
+    "direction": "down",
+    "kelp": false
+  }
 }

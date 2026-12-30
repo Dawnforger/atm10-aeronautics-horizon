@@ -1,0 +1,13 @@
+{
+  "values": [
+    "coal_block",
+    "chipped:coal_block_bricks",
+    "chipped:coal_block_mini_tiles",
+    "chipped:angry_coal_block",
+    "chipped:blank_coal_block_carving",
+    "chipped:carved_coal_block",
+    "chipped:checkered_coal_block_tiles",
+    "chipped:bordered_coal_block",
+    "chipped:brick_bordered_coal_block"
+  ]
+}

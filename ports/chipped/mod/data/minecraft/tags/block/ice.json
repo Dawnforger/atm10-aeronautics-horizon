@@ -1,0 +1,28 @@
+{
+  "values": [
+    "chipped:angry_ice",
+    "chipped:blank_ice_carving",
+    "chipped:carved_ice",
+    "chipped:checkered_ice_tiles",
+    "chipped:cobbled_ice",
+    "chipped:cracked_disordered_ice_bricks",
+    "chipped:bordered_ice",
+    "chipped:brick_bordered_ice",
+    "chipped:angry_packed_ice",
+    "chipped:blank_packed_ice_carving",
+    "chipped:carved_packed_ice",
+    "chipped:checkered_packed_ice_tiles",
+    "chipped:cobbled_packed_ice",
+    "chipped:cracked_disordered_packed_ice_bricks",
+    "chipped:bordered_packed_ice",
+    "chipped:brick_bordered_packed_ice",
+    "chipped:blue_ice_bricks",
+    "chipped:blue_ice_mini_tiles",
+    "chipped:blue_ice_pillar",
+    "chipped:blue_ice_pillar_top",
+    "chipped:blue_ice_scales",
+    "chipped:angry_blue_ice",
+    "chipped:blank_blue_ice_carving",
+    "chipped:bordered_blue_ice"
+  ]
+}

@@ -10,7 +10,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "6981 blocks"
+      "contains": "2139 blocks"
     },
     {
       "action": "command",

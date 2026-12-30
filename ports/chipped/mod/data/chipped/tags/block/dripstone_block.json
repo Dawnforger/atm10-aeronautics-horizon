@@ -1,0 +1,13 @@
+{
+  "values": [
+    "dripstone_block",
+    "chipped:angry_dripstone_block",
+    "chipped:blank_dripstone_block_carving",
+    "chipped:carved_dripstone_block",
+    "chipped:checkered_dripstone_block_tiles",
+    "chipped:cobbled_dripstone_block",
+    "chipped:cracked_disordered_dripstone_block_bricks",
+    "chipped:bordered_dripstone_block",
+    "chipped:brick_bordered_dripstone_block"
+  ]
+}

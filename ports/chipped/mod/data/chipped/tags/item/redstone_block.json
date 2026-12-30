@@ -1,0 +1,12 @@
+{
+  "values": [
+    "redstone_block",
+    "chipped:angry_redstone_block",
+    "chipped:blank_redstone_block_carving",
+    "chipped:carved_redstone_block",
+    "chipped:checkered_redstone_block_tiles",
+    "chipped:cobbled_redstone_block",
+    "chipped:bordered_redstone_block",
+    "chipped:brick_bordered_redstone_block"
+  ]
+}

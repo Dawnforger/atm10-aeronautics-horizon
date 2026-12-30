@@ -1,0 +1,12 @@
+{
+  "values": [
+    "redstone_lamp",
+    "chipped:edged_redstone_lamp",
+    "chipped:edged_white_redstone_lamp",
+    "chipped:fancy_redstone_lamp",
+    "chipped:fancy_white_redstone_lamp",
+    "chipped:hived_redstone_lamp",
+    "chipped:hived_white_redstone_lamp",
+    "chipped:inlayed_redstone_lamp"
+  ]
+}

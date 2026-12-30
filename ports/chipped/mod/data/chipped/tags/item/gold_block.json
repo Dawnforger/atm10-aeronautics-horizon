@@ -1,0 +1,13 @@
+{
+  "values": [
+    "gold_block",
+    "chipped:gold_block_panels",
+    "chipped:ancient_gold_block",
+    "chipped:chipped_gold_block",
+    "chipped:embossed_gold_block",
+    "chipped:engraved_gold_block",
+    "chipped:layered_gold_block",
+    "chipped:plated_gold_block",
+    "chipped:pressed_gold_block"
+  ]
+}

@@ -18,7 +18,7 @@ mod tests {
         assert_eq!(catalog::WORKBENCHES.len(), 7);
         assert_eq!(catalog::PORTABLE_TOOLS.len(), 6);
         assert_eq!(catalog::PALETTES.len(), 277);
-        assert_eq!(catalog::BLOCKS.len(), 6981);
+        assert_eq!(catalog::BLOCKS.len(), 2139);
         assert_eq!(catalog::BLOCK_COUNT, catalog::BLOCKS.len());
         assert_eq!(catalog::PALETTE_COUNT, catalog::PALETTES.len());
     }
@@ -117,17 +117,17 @@ mod tests {
     #[test]
     fn palette_index_looks_up_variants_and_filters() {
         let index = PaletteIndex::new();
-        assert!(index.indexed_item_count() > 7000);
+        assert!(index.indexed_item_count() > 2000);
         let mason = rules::workbench_index("mason_table").unwrap();
         let all_stone = index.variants_for(mason, "minecraft:stone", "");
-        assert!(all_stone.len() >= 60);
+        assert!(all_stone.len() >= 4);
         assert!(all_stone.contains(&"minecraft:stone"));
         assert!(all_stone.contains(&"chipped:stone_mini_tiles"));
 
         // Case-insensitive substring filter
-        let pillars = index.variants_for(mason, "minecraft:stone", "PILLAR");
-        assert!(!pillars.is_empty());
-        assert!(pillars.iter().all(|v| v.contains("pillar")));
+        let tiles = index.variants_for(mason, "minecraft:stone", "MINI_TILES");
+        assert!(!tiles.is_empty());
+        assert!(tiles.iter().all(|v| v.contains("mini_tiles")));
 
         // Wrong workbench returns empty
         let loom = rules::workbench_index("loom_table").unwrap();
@@ -195,7 +195,7 @@ mod tests {
             .filter(|b| b.props == catalog::PropsKind::Facing)
             .count();
         assert_eq!(workbenches, 7);
-        assert_eq!(facing, 104);
+        assert_eq!(facing, 40);
     }
 
     #[test]

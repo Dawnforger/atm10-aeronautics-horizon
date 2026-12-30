@@ -720,6 +720,13 @@ def main() -> None:
             "properties": props,
             "item": block_id not in NO_ITEM_BLOCKS,
         }
+        if block_id == "source_vines":
+            decl["growing_plant"] = {
+                "head": "ars_elemental:source_vines",
+                "body": "ars_elemental:source_vines_plant",
+                "direction": "down",
+                "kelp": False,
+            }
         cc.write_json(DATA_DIR / "horizon" / "block" / f"{block_id}.json", decl)
 
     for item_id, template in ITEMS:

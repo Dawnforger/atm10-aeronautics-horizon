@@ -1,0 +1,12 @@
+{
+  "values": [
+    "raw_copper_block",
+    "chipped:angry_raw_copper_block",
+    "chipped:blank_raw_copper_block_carving",
+    "chipped:carved_raw_copper_block",
+    "chipped:checkered_raw_copper_block_tiles",
+    "chipped:cobbled_raw_copper_block",
+    "chipped:bordered_raw_copper_block",
+    "chipped:brick_bordered_raw_copper_block"
+  ]
+}

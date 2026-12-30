@@ -22,6 +22,23 @@ DATA_OUT = MOD_DIR / "data" / "botanytrees"
 TREE_DATA_RS = MOD_DIR / "src" / "tree_data.rs"
 ICON_OUT = MOD_DIR / "icon.png"
 
+# Only emit static loot_table JSON files for vanilla + mods currently installed in dist/.
+# All 368 upstream recipes still populate src/tree_data.rs for /botanytrees & dynamic lookup.
+INSTALLED_NAMESPACES = frozenset({
+    "aether",
+    "allthemodium",
+    "ars_elemental",
+    "forbidden_arcanus",
+    "herbsandharvest",
+    "merrymaking",
+    "minecraft",
+})
+
+# `botanypots:block_derived_crop` is not registered by any active Horizon mod
+# (botanypots_wasm is refused on 0342a42), so omit static recipe JSON files to
+# prevent 99+ skipped-recipe warnings during boot.
+EMIT_RECIPES = False
+
 
 def extract_tool_predicate(cond: dict) -> str | None:
     """Detect shears / silk_touch predicates, including upstream find-replace typos."""
@@ -279,21 +296,23 @@ def main() -> None:
                 raw_obj["random_sequence"] = expected_seq
                 fixed_typos += 1
             raw_loots[lname] = raw_obj
-            converted = loot_26(raw_obj)
-            out_path = MOD_DIR / lname
-            cc.write_json(out_path, converted)
-            loots_written += 1
+            loot_ns = rel_loot.split("/", 1)[0]
+            if loot_ns in INSTALLED_NAMESPACES:
+                converted = loot_26(raw_obj)
+                out_path = MOD_DIR / lname
+                cc.write_json(out_path, converted)
+                loots_written += 1
 
         for rname in recipe_names:
             raw_obj = json.loads(z.read(rname).decode("utf-8"))
             cleaned = strip_load_conditions(raw_obj)
-            out_path = MOD_DIR / rname
-            cc.write_json(out_path, cleaned)
-            recipes_written += 1
-
             rel_id = rname.removeprefix("data/botanytrees/recipe/").removesuffix(".json")
             block = cleaned["block"]
             ns = block.split(":", 1)[0]
+            if EMIT_RECIPES and ns in INSTALLED_NAMESPACES:
+                out_path = MOD_DIR / rname
+                cc.write_json(out_path, cleaned)
+                recipes_written += 1
             grow_time = int(cleaned["grow_time"])
             soil_tag = cleaned.get("soil", {}).get("tag") if isinstance(cleaned.get("soil"), dict) else None
             ro = cleaned.get("render_options") or {}

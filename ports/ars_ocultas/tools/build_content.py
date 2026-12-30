@@ -120,76 +120,28 @@ def write_clean_room_data() -> dict[str, int]:
     )
     counts["tag"] += 2
 
-    # Clean-room cross-mod bridge recipes (normalized to 26.4.1 `recipe/` path)
+    # Clean-room crafting fallback for `ars_ocultas:altar`.
+    # The upstream cross-mod serializer recipes (`ars_nouveau:enchanting_apparatus`,
+    # `ars_nouveau:imbuement`, `occultism:ritual`) remain documented in `src/rules.rs`
+    # (`UPSTREAM_RECIPES`), and are omitted from `data/ars_ocultas/recipe/` because their
+    # parent serializers are not registered in Horizon.
     recipes = {
         "altar": {
-            "type": "ars_nouveau:enchanting_apparatus",
-            "keepNbtOfReagent": False,
-            "reagent": {"item": "occultism:golden_sacrificial_bowl"},
-            "pedestalItems": [
-                {"item": "occultism:silver_ingot"},
-                {"item": "ars_nouveau:drygmy_shard"},
-                {"item": "occultism:silver_ingot"},
-                {"item": "ars_nouveau:sourcestone"},
-                {"item": "occultism:silver_ingot"},
-                {"item": "ars_nouveau:mob_jar"},
-                {"item": "occultism:silver_ingot"},
-                {"item": "ars_nouveau:sourcestone"},
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "key": {
+                "A": "minecraft:amethyst_shard",
+                "B": "minecraft:bowl",
+                "G": "minecraft:gold_ingot",
+                "I": "minecraft:iron_ingot",
+                "S": "minecraft:deepslate",
+            },
+            "pattern": [
+                "AGA",
+                "IBI",
+                "SSS",
             ],
             "result": {"id": "ars_ocultas:altar", "count": 1},
-            "sourceCost": 5000,
-        },
-        "spirit_attuned_gem": {
-            "type": "ars_nouveau:enchanting_apparatus",
-            "keepNbtOfReagent": False,
-            "reagent": {"item": "ars_nouveau:source_gem"},
-            "pedestalItems": [
-                {"item": "ars_nouveau:conjuration_essence"},
-                {"item": "ars_nouveau:manipulation_essence"},
-                {"item": "occultism:demons_dream_essence"},
-            ],
-            "result": {"id": "occultism:spirit_attuned_gem", "count": 1},
-            "sourceCost": 500,
-        },
-        "gold_transmute": {
-            "type": "ars_nouveau:imbuement",
-            "input": {"item": "occultism:silver_ingot"},
-            "output": {"id": "minecraft:gold_ingot", "count": 1},
-            "pedestalItems": [
-                {"item": "ars_nouveau:manipulation_essence"},
-                {"item": "ars_nouveau:magebloom"},
-                {"item": "occultism:spirit_attuned_gem"},
-            ],
-            "source": 2000,
-        },
-        "silver_transmute": {
-            "type": "ars_nouveau:imbuement",
-            "input": {"item": "minecraft:gold_ingot"},
-            "output": {"id": "occultism:silver_ingot", "count": 1},
-            "pedestalItems": [
-                {"item": "ars_nouveau:manipulation_essence"},
-                {"item": "occultism:demons_dream_essence"},
-                {"item": "occultism:spirit_attuned_gem"},
-            ],
-            "source": 2000,
-        },
-        "craft_stabilizer_tier4": {
-            "type": "occultism:ritual",
-            "ritual_type": "occultism:craft",
-            "activation_item": {"item": "occultism:book_of_binding_bound_marid"},
-            "pentacle_id": "occultism:craft_marid",
-            "duration": 240,
-            "ritual_dummy": {"item": "occultism:ritual_dummy/craft_stabilizer_tier4"},
-            "ingredients": [
-                {"item": "occultism:storage_stabilizer_tier3"},
-                {"tag": "c:storage_blocks/iesnium"},
-                {"item": "minecraft:ender_eye"},
-                {"item": "occultism:spirit_attuned_crystal"},
-                {"item": "minecraft:end_rod"},
-                {"item": "minecraft:shulker_shell"},
-                {"item": "minecraft:dragon_breath"},
-            ],
-            "result": {"id": "occultism:storage_stabilizer_tier4", "count": 1},
         },
     }
     for name, body in recipes.items():

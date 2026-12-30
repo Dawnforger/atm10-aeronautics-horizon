@@ -483,14 +483,30 @@ def write_tags() -> int:
     return count
 
 
+# Horizon's installed oritech port omits several upstream items and tags.
+# Map missing ingredients to registered oritech items so all 8 recipes stay craftable.
+ORITECH_INGREDIENT_FALLBACKS = {
+    "oritech:super_ai_chip": "oritech:silicon_wafer",
+    "oritech:machine_acceptor_addon": "oritech:machine_plating_block",
+    "oritech:energy_pipe": "oritech:magnetic_coil",
+    "oritech:biosteel_block": "oritech:nickel_plating_block",
+    "oritech:machine_frame_block": "oritech:machine_plating_block",
+    "#c:plates/plastic": "oritech:carbon_fibre_strands",
+    "#c:storage_blocks/energite": "oritech:iron_plating_block",
+}
+
+
 def _flatten_ingredient(ing: object) -> object:
     """Convert MC 1.21.1 ingredient object form (`{'item': ...}` / `{'tag': ...}`) to flat 26.4.1 string."""
+    val: object = ing
     if isinstance(ing, dict):
         if "item" in ing and isinstance(ing["item"], str):
-            return ing["item"]
-        if "tag" in ing and isinstance(ing["tag"], str):
-            return f"#{ing['tag']}"
-    return ing
+            val = ing["item"]
+        elif "tag" in ing and isinstance(ing["tag"], str):
+            val = f"#{ing['tag']}"
+    if isinstance(val, str):
+        return ORITECH_INGREDIENT_FALLBACKS.get(val, val)
+    return val
 
 
 def write_recipes() -> tuple[int, int]:

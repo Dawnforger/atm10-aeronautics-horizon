@@ -1,0 +1,12 @@
+{
+  "values": [
+    "stone",
+    "chipped:stone_mini_tiles",
+    "chipped:angry_stone",
+    "chipped:blank_stone_carving",
+    "chipped:carved_stone",
+    "chipped:checkered_stone_tiles",
+    "chipped:bordered_stone",
+    "chipped:brick_bordered_stone"
+  ]
+}

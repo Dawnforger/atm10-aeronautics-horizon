@@ -157,23 +157,44 @@ mod tests {
         assert!(data_root.join("license/license.txt").is_file(), "missing bundled LGPL license");
         assert!(data_root.join("license/notice.txt").is_file(), "missing bundled NOTICE");
 
+        const INSTALLED_NAMESPACES: &[&str] = &[
+            "aether",
+            "allthemodium",
+            "ars_elemental",
+            "forbidden_arcanus",
+            "herbsandharvest",
+            "merrymaking",
+            "minecraft",
+        ];
+
         let mut recipe_count = 0usize;
         let mut loot_count = 0usize;
 
         for r in rules::all_recipes() {
             let recipe_path = data_root.join("recipe").join(format!("{}.json", r.id));
-            let recipe_txt = fs::read_to_string(&recipe_path)
-                .unwrap_or_else(|e| panic!("missing recipe {}: {e}", recipe_path.display()));
-            assert!(recipe_txt.contains("\"botanypots:block_derived_crop\""), "bad type in {}", r.id);
-            assert!(recipe_txt.contains(&format!("\"block\": \"{}\"", r.block)), "bad block in {}", r.id);
-            assert!(recipe_txt.contains(&format!("\"table_id\": \"{}\"", r.loot_table)), "bad loot ref in {}", r.id);
-            assert!(!recipe_txt.contains("load_conditions"), "leftover load_conditions in {}", r.id);
-            assert!(!recipe_txt.contains("neoforge:conditions"), "leftover neoforge:conditions in {}", r.id);
-            assert!(!recipe_txt.contains("forge:conditions"), "leftover forge:conditions in {}", r.id);
+            assert!(
+                !recipe_path.exists(),
+                "unregistered botanypots:block_derived_crop recipe should be omitted: {}",
+                recipe_path.display()
+            );
             recipe_count += 1;
 
             let loot_rel = r.loot_table.strip_prefix("botanytrees:").expect("botanytrees loot ns");
             let loot_path = data_root.join("loot_table").join(format!("{loot_rel}.json"));
+            let loot_ns = loot_rel
+                .strip_prefix("tree_drops/")
+                .expect("tree_drops prefix")
+                .split('/')
+                .next()
+                .expect("loot namespace");
+            if !INSTALLED_NAMESPACES.contains(&loot_ns) {
+                assert!(
+                    !loot_path.exists(),
+                    "uninstalled-mod loot table should be omitted: {}",
+                    loot_path.display()
+                );
+                continue;
+            }
             let loot_txt = fs::read_to_string(&loot_path)
                 .unwrap_or_else(|e| panic!("missing loot {}: {e}", loot_path.display()));
             assert!(!loot_txt.contains("load_conditions"), "leftover load_conditions in loot {}", r.id);
@@ -210,7 +231,7 @@ mod tests {
         }
 
         assert_eq!(recipe_count, 368);
-        assert_eq!(loot_count, 368);
+        assert_eq!(loot_count, 25);
     }
 
     #[test]

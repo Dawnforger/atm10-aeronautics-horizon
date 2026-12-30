@@ -438,16 +438,25 @@ def extract_and_convert_data(z: zipfile.ZipFile) -> dict[str, int]:
             continue
 
         if folder == "tags":
-            # Filter tag values to keep only vanilla/CAA/c entries (preserving optional entries cleanly)
+            # Filter tag values to keep only vanilla/CAA/c entries (preserving optional entries cleanly).
+            # Deduplicate and mark NeoForge-only vanilla-namespace fluids like minecraft:milk optional.
             vals = obj.get("values", [])
             new_vals = []
+            seen_ids = set()
             for v in vals:
                 vid = v.get("id", "") if isinstance(v, dict) else v
                 if isinstance(vid, str) and ":" in vid:
                     vns = vid.split(":", 1)[0].lstrip("#")
                     if vns not in AVAILABLE_MODS:
                         continue
-                new_vals.append(v)
+                if isinstance(vid, str):
+                    if vid in seen_ids:
+                        continue
+                    seen_ids.add(vid)
+                if vid == "minecraft:milk":
+                    new_vals.append({"id": "minecraft:milk", "required": False})
+                else:
+                    new_vals.append(v)
             obj_out = dict(obj)
             obj_out["values"] = new_vals
             # Skip minecraft:leaves coral override tags only if empty; keep valid tags

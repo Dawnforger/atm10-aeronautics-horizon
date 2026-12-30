@@ -340,13 +340,20 @@ NEOFORGE_TAG_SUBSTITUTES = {
 }
 
 
+OPTIONAL_EXTERNAL_TAG_REFS = {"#minecraft:is_fire"}
+
+
 def optionalize_own_types(values: list) -> list:
     """Horizon resolves damage tags before mod damage types are registered ("damage tag ... has
     unresolved required entries" -> the whole tag, and `minecraft:bypasses_shield` which includes
-    `#minecraft:bypasses_armor`, fails to load). Own damage-type ids are therefore `required: false`."""
+    `#minecraft:bypasses_armor`, fails to load). Own damage-type ids (and `#minecraft:is_fire`,
+    which can fail to resolve if a third-party mod injects a broken fire entry) are therefore
+    `required: false`."""
     out: list = []
     for v in values:
-        if isinstance(v, str) and v.startswith("apothic_attributes:"):
+        if isinstance(v, str) and (
+            v.startswith("apothic_attributes:") or v in OPTIONAL_EXTERNAL_TAG_REFS
+        ):
             out.append({"id": v, "required": False})
         else:
             out.append(v)

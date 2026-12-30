@@ -138,8 +138,10 @@ for tp in tag_files:
     t = load(tp) or {}
     for v in t.get("values", []):
         if isinstance(v, dict):
-            if not str(v.get("id", "")).startswith(f"{NS}:") or v.get("required") is not False:
-                fail(f"{tp.name}: object entry must be an own damage type with required=false: {v}")
+            vid = str(v.get("id", ""))
+            allowed_opt = vid.startswith(f"{NS}:") or vid == "#minecraft:is_fire"
+            if not allowed_opt or v.get("required") is not False:
+                fail(f"{tp.name}: object entry must be an own damage type or optional #minecraft:is_fire with required=false: {v}")
             continue
         if not isinstance(v, str):
             fail(f"{tp.name}: bad tag entry {v!r}")

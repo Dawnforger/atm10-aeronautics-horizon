@@ -1,0 +1,13 @@
+{
+  "values": [
+    "bricks",
+    "chipped:bricks_bricks",
+    "chipped:bricks_mini_tiles",
+    "chipped:bricks_pillar",
+    "chipped:bricks_pillar_top",
+    "chipped:angry_bricks",
+    "chipped:blank_bricks_carving",
+    "chipped:bordered_bricks",
+    "chipped:brick_bordered_bricks"
+  ]
+}

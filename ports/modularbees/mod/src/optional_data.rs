@@ -503,51 +503,6 @@ pub const OPTIONAL_DATA: &[OptionalDataEntry] = &[
         needs_productivelib: false,
     },
     OptionalDataEntry {
-        path: "recipe/modularbees:bottle/dragon_breath",
-        json: r##"{
-  "type": "productivebees:bottler",
-  "fluid": {
-    "amount": 250,
-    "tag": "c:dragon_breath"
-  },
-  "ingredient": {
-    "item": "minecraft:glass_bottle"
-  },
-  "result": {
-    "count": 1,
-    "id": "minecraft:dragon_breath"
-  }
-}"##,
-        needs_productivebees: true,
-        needs_productivelib: false,
-    },
-    OptionalDataEntry {
-        path: "recipe/modularbees:centrifuge/honey_jelly",
-        json: r##"{
-  "type": "productivebees:centrifuge",
-  "fluid": {
-    "amount": 20,
-    "fluid": "minecraft:water"
-  },
-  "ingredient": {
-    "item": "minecraft:honey_block"
-  },
-  "outputs": [
-    {
-      "chance": 0.1,
-      "item": {
-        "item": "modularbees:honey_jelly"
-      },
-      "max": 1,
-      "min": 1
-    }
-  ],
-  "processingTime": 0
-}"##,
-        needs_productivebees: true,
-        needs_productivelib: false,
-    },
-    OptionalDataEntry {
         path: "recipe/modularbees:ender_treat",
         json: r##"{
   "type": "minecraft:crafting_shapeless",
@@ -575,7 +530,19 @@ pub const OPTIONAL_DATA: &[OptionalDataEntry] = &[
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#productivebees:expansion_boxes",
+    [
+      "productivebees:expansion_box_oak",
+      "productivebees:expansion_box_spruce",
+      "productivebees:expansion_box_birch",
+      "productivebees:expansion_box_jungle",
+      "productivebees:expansion_box_acacia",
+      "productivebees:expansion_box_dark_oak",
+      "productivebees:expansion_box_mangrove",
+      "productivebees:expansion_box_cherry",
+      "productivebees:expansion_box_bamboo",
+      "productivebees:expansion_box_crimson",
+      "productivebees:expansion_box_warped"
+    ],
     "modularbees:modular_beehive_part"
   ],
   "result": {

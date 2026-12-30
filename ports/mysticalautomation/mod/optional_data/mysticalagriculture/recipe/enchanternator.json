@@ -8,8 +8,8 @@
   "key": {
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
-    "H": "mysticalagriculture:enchanter",
-    "B": "mysticalagriculture:machine_frame"
+    "H": "minecraft:enchanting_table",
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:enchanternator"

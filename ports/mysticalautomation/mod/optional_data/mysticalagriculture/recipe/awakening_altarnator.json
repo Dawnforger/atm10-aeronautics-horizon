@@ -8,8 +8,8 @@
   "key": {
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
-    "H": "mysticalagriculture:awakening_altar",
-    "B": "mysticalagriculture:machine_frame"
+    "H": "mysticalagriculture:supremium_gemstone",
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:awakening_altarnator"

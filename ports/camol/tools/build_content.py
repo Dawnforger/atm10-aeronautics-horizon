@@ -167,30 +167,15 @@ def build_assets() -> None:
     write_png_rgba(tex_item / "camo_item_tuned.png", 16, 16, make_tuned_overlay())
     write_png_rgba(tex_block / "camo_configurator.png", 16, 16, make_configurator_block_texture())
 
-    # Horizon 26.4.1 item model definitions (tuned component selects corner-bracket overlay model)
+    # Horizon 26.4.1 item model definitions (use plain minecraft:model; custom
+    # component predicates like camol:block are rejected by Horizon 26.4.1).
     write_json(
         MOD_DIR / "assets" / NS / "items" / "camo_item.json",
-        {
-            "model": {
-                "type": "minecraft:condition",
-                "property": "minecraft:has_component",
-                "component": f"{NS}:block",
-                "on_true": {"type": "minecraft:model", "model": f"{NS}:item/camo_item_tuned"},
-                "on_false": {"type": "minecraft:model", "model": f"{NS}:item/camo_item"},
-            }
-        },
+        {"model": {"type": "minecraft:model", "model": f"{NS}:item/camo_item"}},
     )
     write_json(
         MOD_DIR / "assets" / NS / "items" / "solid_camo_item.json",
-        {
-            "model": {
-                "type": "minecraft:condition",
-                "property": "minecraft:has_component",
-                "component": f"{NS}:block",
-                "on_true": {"type": "minecraft:model", "model": f"{NS}:item/solid_camo_item_tuned"},
-                "on_false": {"type": "minecraft:model", "model": f"{NS}:item/solid_camo_item"},
-            }
-        },
+        {"model": {"type": "minecraft:model", "model": f"{NS}:item/solid_camo_item"}},
     )
     write_json(
         MOD_DIR / "assets" / NS / "items" / "camo_configurator.json",

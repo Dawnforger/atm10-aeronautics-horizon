@@ -8,8 +8,8 @@
   "key": {
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
-    "H": "#mysticalagriculture:diamond_sickles",
-    "B": "mysticalagriculture:machine_frame"
+    "H": "minecraft:diamond_hoe",
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:farmer"

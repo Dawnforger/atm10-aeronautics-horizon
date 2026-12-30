@@ -1,10 +1,12 @@
 //! Horizon port of Chipped (`chipped`).
 //!
 //! Clean-room Rust rewrite of Chipped 4.0.2 (asset policy: `ARR_USE_JAR`):
-//! - Registers all 6,981 blocks (7 workbenches, 6,960 palette variants, 14 wall torches)
-//!   and all 6 portable workbench items (`alchemy_book`, `chisel`, `multimeter`, `needles`, `saw`, `watering_can`).
-//! - Wires upstream jar assets/tags via `[[jar]]` in `horizon-mod.toml` (zero upstream textures,
-//!   models, sounds, blockstates, or lang files copied into the mod or `.hmod`).
+//! - Compact Atlas Mode: registers 2,139 blocks (7 workbenches, 2,118 palette variants across
+//!   all 277 palettes, 14 wall torches; <= 2,250 unique block-model sprites) and all 6 portable
+//!   workbench items (`alchemy_book`, `chisel`, `multimeter`, `needles`, `saw`, `watering_can`).
+//! - Wires upstream jar assets via `[[jar]]` (`take = ["assets/chipped"]`) in `horizon-mod.toml`
+//!   and emits filtered `data/chipped/tags` + `data/minecraft/tags` containing only registered IDs
+//!   (zero upstream textures, models, sounds, blockstates, or lang files copied into the `.hmod`).
 //! - Pure rules live in `rules.rs` and generated metadata in `catalog.rs` (zero Horizon types).
 
 pub mod catalog;
@@ -432,7 +434,7 @@ impl State {
     }
 }
 
-/// Build all 6,981 block declarations from `catalog::BLOCKS`.
+/// Build all compact Chipped block declarations from `catalog::BLOCKS`.
 fn build_block_decls() -> Vec<Block> {
     let mut out = Vec::with_capacity(catalog::BLOCKS.len());
     for def in catalog::BLOCKS {
@@ -809,11 +811,12 @@ mod tests {
     }
 
     #[test]
-    fn declares_all_6981_blocks_and_6_portable_tools() {
+    fn declares_compact_blocks_and_6_portable_tools() {
         let blocks = build_block_decls();
         let items = build_item_decls();
 
-        assert_eq!(blocks.len(), 6981);
+        assert_eq!(blocks.len(), catalog::BLOCK_COUNT);
+        assert_eq!(blocks.len(), 2139);
         assert_eq!(items.len(), 6);
 
         let mason = blocks
@@ -889,7 +892,7 @@ mod tests {
             .iter()
             .filter(|b| b.props == catalog::PropsKind::Facing)
             .count();
-        assert_eq!(facing_count, 104);
+        assert_eq!(facing_count, 40);
     }
 
     #[test]
@@ -969,7 +972,7 @@ mod tests {
             .state
             .execute_command(&mut host, &src, &cmd_invocation(&["chipped", "info"], vec![]))
             .expect("info handled");
-        assert!(info.contains("6981 blocks"));
+        assert!(info.contains(&format!("{} blocks", catalog::BLOCK_COUNT)));
         assert!(info.contains("277 palettes"));
 
         let bench = chipped

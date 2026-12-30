@@ -17,7 +17,10 @@
     "minecraft:indirect_magic",
     "minecraft:wither",
     "minecraft:wither_skull",
-    "#minecraft:is_fire",
+    {
+      "id": "#minecraft:is_fire",
+      "required": false
+    },
     "#minecraft:is_explosion",
     "#minecraft:is_lightning",
     "#minecraft:is_freezing"

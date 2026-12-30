@@ -1,15 +1,6 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:has_component",
-    "component": "camol:block",
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "camol:item/camo_item_tuned"
-    },
-    "on_false": {
-      "type": "minecraft:model",
-      "model": "camol:item/camo_item"
-    }
+    "type": "minecraft:model",
+    "model": "camol:item/camo_item"
   }
 }

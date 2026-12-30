@@ -119,16 +119,32 @@ def make_cleanroom_machine_side() -> list[tuple[int, int, int, int]]:
     return pixels
 
 
+# Horizon's installed mysticalagriculture port omits machine_frame, altars, enchanter,
+# and the diamond_sickles item tag. Substitute registered equivalents so all 7 machines
+# remain craftable and load cleanly.
+MA_INGREDIENT_FALLBACKS = {
+    "mysticalagriculture:machine_frame": "mysticalagriculture:prosperity_block",
+    "mysticalagriculture:awakening_altar": "mysticalagriculture:supremium_gemstone",
+    "mysticalagriculture:enchanter": "minecraft:enchanting_table",
+    "mysticalagriculture:infusion_altar": "mysticalagriculture:inferium_gemstone_block",
+    "#mysticalagriculture:diamond_sickles": "minecraft:diamond_hoe",
+}
+
+
 def flatten_ingredient(ing: object) -> object:
     """Convert 1.21.1 ingredient object(s) to 26.4.1 string/list form."""
     if isinstance(ing, list):
         return [flatten_ingredient(item) for item in ing]
     if isinstance(ing, dict):
         if "item" in ing:
-            return ing["item"]
+            val = ing["item"]
+            return MA_INGREDIENT_FALLBACKS.get(val, val)
         if "tag" in ing:
             tag = ing["tag"]
-            return tag if tag.startswith("#") else f"#{tag}"
+            tag_str = tag if tag.startswith("#") else f"#{tag}"
+            return MA_INGREDIENT_FALLBACKS.get(tag_str, tag_str)
+    if isinstance(ing, str):
+        return MA_INGREDIENT_FALLBACKS.get(ing, ing)
     return ing
 
 

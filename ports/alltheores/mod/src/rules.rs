@@ -261,9 +261,9 @@ pub const ORE_HAMMERS: [OreHammerSpec; 5] = [
 
 /// Biome tags receiving all 17 ore placed features (`data/alltheores/neoforge/biome_modifier/*`).
 pub const ORE_BIOME_TAGS: [(&str, &str); 3] = [
-    ("overworld", "#c:is_overworld"),
-    ("nether", "#c:is_nether"),
-    ("end", "#c:is_end"),
+    ("overworld", "#minecraft:is_overworld"),
+    ("nether", "#minecraft:is_nether"),
+    ("end", "#minecraft:is_end"),
 ];
 
 /// Convert a signed 32-bit JVM ARGB int into an unsigned `0xAARRGGBB` color.

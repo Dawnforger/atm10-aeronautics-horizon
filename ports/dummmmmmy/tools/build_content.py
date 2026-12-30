@@ -246,7 +246,7 @@ def generate_data() -> None:
     damage_tags = {
         "is_cold": ["minecraft:freeze"],
         "is_explosion": ["#minecraft:is_explosion"],
-        "is_fire": ["#minecraft:is_fire"],
+        "is_fire": [{"id": "#minecraft:is_fire", "required": False}],
         "is_thorn": [
             "minecraft:thorns",
             "minecraft:cactus",

@@ -752,9 +752,18 @@ mod tests {
         assert!(optional_data::active_files(false, false).is_empty());
 
         let pb_only = optional_data::active_files(true, false);
-        assert!(pb_only.iter().any(|(p, _)| p == "recipe/modularbees:bottle/dragon_breath"));
-        assert!(pb_only.iter().any(|(p, _)| p == "recipe/modularbees:centrifuge/honey_jelly"));
+        assert!(!pb_only.iter().any(|(p, _)| p == "recipe/modularbees:bottle/dragon_breath"));
+        assert!(!pb_only.iter().any(|(p, _)| p == "recipe/modularbees:centrifuge/honey_jelly"));
         assert!(pb_only.iter().any(|(p, _)| p == "recipe/modularbees:scented_plank"));
+        let alveary = pb_only
+            .iter()
+            .find(|(p, _)| p == "recipe/modularbees:modular_alveary")
+            .expect("modular_alveary recipe missing");
+        let alveary_str = std::str::from_utf8(&alveary.1).unwrap();
+        assert!(
+            !alveary_str.contains("#productivebees:expansion_boxes"),
+            "unresolved item tag leaked into modular_alveary: {alveary_str}"
+        );
         assert!(!pb_only.iter().any(|(p, _)| p == "recipe/modularbees:modular_beehive_stacker"));
         assert!(!pb_only.iter().any(|(p, _)| p == "recipe/modularbees:modular_beehive_core"));
 

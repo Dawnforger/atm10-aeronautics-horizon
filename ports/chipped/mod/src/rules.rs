@@ -3,7 +3,7 @@
 //! Mirrors the core behavior of Chipped 4.0.2:
 //! - 7 workbenches with 2-wide horizontal multi-block placement (`facing` + `model=main|side`)
 //! - 6 portable workbench tools (`alchemy_book`, `chisel`, `multimeter`, `needles`, `saw`, `watering_can`)
-//! - 277 conversion palettes across 6,960 variant blocks (6,981 total blocks incl. workbenches & wall torches)
+//! - 277 conversion palettes (Compact Atlas Mode: 2,139 total blocks incl. workbenches & wall torches)
 //! - Workbench recipe matching & case-insensitive filtering (`ChippedRecipe` / `WorkbenchMenu`)
 //! - Single-item & replace-all conversion planning (`ServerboundCraftPacket`)
 //! - `chipped:soul_sand` nether-wart placement rule (`NetherWartBlockMixin`)

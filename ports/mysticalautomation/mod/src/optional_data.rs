@@ -14,8 +14,8 @@ pub const OPTIONAL_MA_RECIPES: [(&str, &str); 13] = [
   "key": {
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
-    "H": "mysticalagriculture:awakening_altar",
-    "B": "mysticalagriculture:machine_frame"
+    "H": "mysticalagriculture:supremium_gemstone",
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:awakening_altarnator"
@@ -36,7 +36,7 @@ pub const OPTIONAL_MA_RECIPES: [(&str, &str); 13] = [
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
     "H": "#c:player_workstations/crafting_tables",
-    "B": "mysticalagriculture:machine_frame"
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:crafter"
@@ -56,8 +56,8 @@ pub const OPTIONAL_MA_RECIPES: [(&str, &str); 13] = [
   "key": {
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
-    "H": "mysticalagriculture:enchanter",
-    "B": "mysticalagriculture:machine_frame"
+    "H": "minecraft:enchanting_table",
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:enchanternator"
@@ -230,8 +230,8 @@ pub const OPTIONAL_MA_RECIPES: [(&str, &str); 13] = [
   "key": {
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
-    "H": "#mysticalagriculture:diamond_sickles",
-    "B": "mysticalagriculture:machine_frame"
+    "H": "minecraft:diamond_hoe",
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:farmer"
@@ -252,7 +252,7 @@ pub const OPTIONAL_MA_RECIPES: [(&str, &str); 13] = [
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
     "H": "minecraft:diamond_hoe",
-    "B": "mysticalagriculture:machine_frame"
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:fertilizer"
@@ -273,7 +273,7 @@ pub const OPTIONAL_MA_RECIPES: [(&str, &str); 13] = [
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
     "H": "#c:gems/diamond",
-    "B": "mysticalagriculture:machine_frame"
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:infuser"
@@ -293,8 +293,8 @@ pub const OPTIONAL_MA_RECIPES: [(&str, &str); 13] = [
   "key": {
     "I": "#c:ingots/iron",
     "S": "mysticalagriculture:soulium_ingot",
-    "H": "mysticalagriculture:infusion_altar",
-    "B": "mysticalagriculture:machine_frame"
+    "H": "mysticalagriculture:inferium_gemstone_block",
+    "B": "mysticalagriculture:prosperity_block"
   },
   "result": {
     "id": "mysticalautomation:infusion_altarnator"

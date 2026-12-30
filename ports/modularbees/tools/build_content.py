@@ -90,10 +90,30 @@ COMPONENT_INGREDIENT_SIMPLIFY = {
     "minecraft:potion": "minecraft:potion",
 }
 
-# Cross-mod recipe serializers preserved in mod/src/optional_data.rs instead of active data/
+# Cross-mod recipe serializers that Horizon's productivebees port does not register.
+# Dropped from both active data/ and optional_data.rs to avoid fatal server-load errors.
 OPTIONAL_GATED_RECIPE_TYPES = {
     "productivebees:bottler",
     "productivebees:centrifuge",
+}
+
+# `productivebees:expansion_boxes` is only registered as a block tag in Horizon's
+# productivebees port (no item tag). Replace it in recipes with the 11 vanilla-wood
+# expansion box items that ARE registered in productivebees.hmod.
+TAG_INGREDIENT_FALLBACKS = {
+    "#productivebees:expansion_boxes": [
+        "productivebees:expansion_box_oak",
+        "productivebees:expansion_box_spruce",
+        "productivebees:expansion_box_birch",
+        "productivebees:expansion_box_jungle",
+        "productivebees:expansion_box_acacia",
+        "productivebees:expansion_box_dark_oak",
+        "productivebees:expansion_box_mangrove",
+        "productivebees:expansion_box_cherry",
+        "productivebees:expansion_box_bamboo",
+        "productivebees:expansion_box_crimson",
+        "productivebees:expansion_box_warped",
+    ],
 }
 
 
@@ -192,7 +212,7 @@ def convert_connect_model(obj: dict) -> dict:
 def flatten_ingredient(ing: object) -> object | None:
     """Convert a MC 1.21.1 ingredient object/list to MC 26.4.1 flat string(s)."""
     if isinstance(ing, str):
-        return ing
+        return TAG_INGREDIENT_FALLBACKS.get(ing, ing)
     if isinstance(ing, list):
         out = []
         for elem in ing:
@@ -213,7 +233,8 @@ def flatten_ingredient(ing: object) -> object | None:
         if isinstance(ing.get("item"), str):
             return ing["item"]
         if isinstance(ing.get("tag"), str):
-            return f"#{ing['tag']}"
+            tag = f"#{ing['tag']}"
+            return TAG_INGREDIENT_FALLBACKS.get(tag, tag)
     return None
 
 
@@ -489,16 +510,11 @@ def process_recipes() -> tuple[dict[str, int], list[tuple[str, str, bool, bool]]
             path.unlink()
             stats["dropped"] += 1
             continue
-        # Preserve custom-serializer productivebees recipes verbatim in optional_data.rs
+        # Drop custom-serializer productivebees recipes: Horizon's productivebees port
+        # does not register productivebees:bottler or productivebees:centrifuge serializers.
         if obj.get("type") in OPTIONAL_GATED_RECIPE_TYPES:
-            clean_obj = dict(obj)
-            clean_obj.pop("neoforge:conditions", None)
-            clean_obj.pop("forge:conditions", None)
-            body = json.dumps(clean_obj, indent=2, ensure_ascii=False)
-            optional_entries.append((f"recipe/{recipe_id}", body, True, False))
-            gated_recipe_mods[recipe_id] = (True, False)
             path.unlink()
-            stats["gated"] += 1
+            stats["dropped"] += 1
             continue
         norm = normalize_recipe(obj)
         if norm is None:
