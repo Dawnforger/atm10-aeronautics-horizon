@@ -2,7 +2,7 @@
   "port_id": "pipez",
   "pkg_id": "pipez",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 78,
   "tests_summary": "15/15 logic + 7/7 FakeHost SDK + texture_audit tex=100% ok=True (arr=0) + wave_verify 42/42 (9.29s, 0 log_errors) + visual PASS 5/5 (pipez_blocks.png); cargo-horizon-mod build/check pass (0 warnings)",

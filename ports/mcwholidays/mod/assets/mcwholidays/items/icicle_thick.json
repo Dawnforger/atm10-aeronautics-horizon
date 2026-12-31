@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/icicle_thick"
+    "model": "mcwholidays:block/icicle_thick"
   }
 }

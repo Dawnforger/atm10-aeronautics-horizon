@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "rechiseledcreate:block/rose_quartz_polished_block"
-    }
-  }
-}
+{"variants":{"":{"model":"rechiseledcreate:block/rose_quartz_polished_block"}}}

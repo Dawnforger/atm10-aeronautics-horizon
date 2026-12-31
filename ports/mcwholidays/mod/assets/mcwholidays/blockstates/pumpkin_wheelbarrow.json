@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/pumpkin_wheelbarrow"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/pumpkin_wheelbarrow",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/pumpkin_wheelbarrow",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/pumpkin_wheelbarrow",
+      "y": 270
+    }
+  }
+}

@@ -1,7 +1,7 @@
 id = "railcraft"
 name = "Railcraft Reborn"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Railcraft Reborn (https://github.com/railcraft-reborn/railcraft/blob/1.21.x/LICENSE.md). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+description = "Unofficial standalone Horizon port of Railcraft Reborn. Clean-room Rust rewrite with 100% original synthesized pixel art assets."
 authors = ["Sm0keySa1m0n, Edivad99", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "railcraft"
-version = "1.2.16"
-sha512 = "4ce5f018d81c286e4470dbef57cbf4ec8cbc11fa49fbc424267184edd8700fa80723e738d6a68c8c9cc470cbf77b240310dc7eef585291098578f64b0d475185"
-take = ["assets/railcraft", "assets/minecraft/atlases"]

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/end_pumpkin"
+    "model": "chipped:block/end_pumpkin"
   }
 }

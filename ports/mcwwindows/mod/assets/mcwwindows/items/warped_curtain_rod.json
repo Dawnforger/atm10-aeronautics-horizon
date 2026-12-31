@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/warped_curtain_rod"
+    "model": "mcwwindows:block/warped_curtain_rod"
   }
 }

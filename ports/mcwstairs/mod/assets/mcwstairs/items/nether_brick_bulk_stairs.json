@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/nether_brick_bulk_stairs"
+    "model": "mcwstairs:block/nether_brick_bulk_stairs"
   }
 }

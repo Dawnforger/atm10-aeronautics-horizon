@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bricky_cherry_planks"
+    "model": "chipped:block/bricky_cherry_planks"
   }
 }

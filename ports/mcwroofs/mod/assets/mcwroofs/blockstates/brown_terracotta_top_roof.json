@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/brown_terracotta_top_roof"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/red_sandstone_balcony"
+    "model": "mcwstairs:block/red_sandstone_balcony"
   }
 }

@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "all": "entangled:blocks/side",
-    "particle": "entangled:blocks/side"
+    "all": "entangled:block/block",
+    "particle": "entangled:block/block"
   },
   "elements": [
     {

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/crossed_oak_planks"
+    "model": "chipped:block/crossed_oak_planks"
   }
 }

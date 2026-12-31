@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/void_stone"
+    "model": "cataclysm:block/void_stone"
   }
 }

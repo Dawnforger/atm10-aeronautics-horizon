@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/cobblestone_arrow_slit"
+    "model": "mcwwindows:block/cobblestone_arrow_slit"
   }
 }

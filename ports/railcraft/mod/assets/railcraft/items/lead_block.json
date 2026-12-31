@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/lead_block"
+    "model": "railcraft:block/lead_block"
   }
 }

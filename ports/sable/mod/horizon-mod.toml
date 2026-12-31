@@ -12,9 +12,3 @@ namespaces = []
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "sable"
-version = "2.0.6"
-sha512 = "76d293ce751a01cb9c095a3659b0a41e03e005480bc9d76dfdc73ec7c2eabf7923740c7b077921d42616673c496cd5143569f2085ddcebe174fd91d81e2a04b8"
-take = ["assets/sable"]

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/happy_soul_sand"
+    "model": "chipped:block/happy_soul_sand"
   }
 }

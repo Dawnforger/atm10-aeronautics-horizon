@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "apotheosis:items/gem_dust"
+    "layer0": "apotheosis:item/gem_dust"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/warped_stem_four_window"
+    "model": "mcwwindows:block/warped_stem_four_window"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/dried_nether_wart_block"
+    "model": "chipped:block/dried_nether_wart_block"
   }
 }

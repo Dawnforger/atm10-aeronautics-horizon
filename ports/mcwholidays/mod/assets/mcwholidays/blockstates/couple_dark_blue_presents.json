@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/couple_dark_blue_presents"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/couple_dark_blue_presents",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/couple_dark_blue_presents",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/couple_dark_blue_presents",
+      "y": 270
+    }
+  }
+}

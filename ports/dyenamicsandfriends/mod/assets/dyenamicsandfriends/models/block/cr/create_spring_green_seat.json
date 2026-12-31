@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/cr_create_seat_top_spring_green",
-    "side": "dyenamicsandfriends:block/cr_create_seat_side_spring_green",
-    "particle": "dyenamicsandfriends:block/cr_create_seat_top_spring_green"
+    "top": "dyenamicsandfriends:block/cr_wool_spring_green",
+    "side": "dyenamicsandfriends:block/cr_wood_spring_green",
+    "particle": "dyenamicsandfriends:block/cr_wool_spring_green"
   },
   "elements": [
     {

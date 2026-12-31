@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "cookingforblockheads:block/purple_connector"
+    "all": "cookingforblockheads:block/trim_purple"
   }
 }

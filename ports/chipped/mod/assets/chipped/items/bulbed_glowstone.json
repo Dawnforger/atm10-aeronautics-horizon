@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bulbed_glowstone"
+    "model": "chipped:block/bulbed_glowstone"
   }
 }

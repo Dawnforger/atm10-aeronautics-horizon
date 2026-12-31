@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/mason_table"
+    "model": "chipped:block/mason_table"
   }
 }

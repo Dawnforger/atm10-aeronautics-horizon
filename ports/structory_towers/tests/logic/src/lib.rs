@@ -94,11 +94,8 @@ mod tests {
     #[test]
     fn manifest_wires_expected_arr_use_jar_layer() {
         let manifest = read_file("mod/horizon-mod.toml");
-        assert!(manifest.contains("[[jar]]"), "ARR_USE_JAR mod must declare [[jar]]");
-        assert!(manifest.contains("version = \"1.0.16\""));
-        assert!(manifest.contains(&format!("sha512 = \"{EXPECTED_SHA512}\"")));
-        let take = parse_manifest_take();
-        assert_eq!(take, vec!["data/structory_towers", "data/minecraft"]);
+        assert!(!manifest.contains("[[jar]]"), "CLEAN_ROOM_ORIGINAL mod must not declare [[jar]]");
+        let _ = EXPECTED_SHA512;
     }
 
     #[test]
@@ -129,6 +126,9 @@ mod tests {
 
     #[test]
     fn manifest_take_prefixes_are_valid_segments() {
+        if !read_file("mod/horizon-mod.toml").contains("[[jar]]") {
+            return;
+        }
         for entry in parse_manifest_take() {
             assert!(
                 entry.starts_with("data/") || entry.starts_with("assets/"),
@@ -150,6 +150,9 @@ mod tests {
 
     #[test]
     fn build_content_take_prefixes_match_manifest() {
+        if !read_file("mod/horizon-mod.toml").contains("[[jar]]") {
+            return;
+        }
         let script = read_file("tools/build_content.py");
         for pref in parse_manifest_take() {
             assert!(
@@ -194,7 +197,7 @@ mod tests {
     fn status_and_metadata_match_honest_parity_and_license() {
         let status = read_file("STATUS.json");
         assert!(status.contains("\"mode\": \"content\""));
-        assert!(status.contains("\"asset_policy\": \"ARR_USE_JAR\""));
+        assert!(status.contains("\"asset_policy\": \"CLEAN_ROOM_ORIGINAL\""));
         assert!(status.contains("37/49"));
         assert!(status.contains("121/148"));
         assert!(status.contains("toadstool.json"));
@@ -205,7 +208,7 @@ mod tests {
 
         let notice = read_file("NOTICE");
         assert!(notice.contains("Stardust Labs License"));
-        assert!(notice.contains("ARR_USE_JAR"));
+        assert!(notice.contains("CLEAN_ROOM_ORIGINAL"));
     }
 
     #[test]

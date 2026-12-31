@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:block/melting_netherrack_0"
+    "model": "cataclysm:block/melting_netherrack"
   }
 }

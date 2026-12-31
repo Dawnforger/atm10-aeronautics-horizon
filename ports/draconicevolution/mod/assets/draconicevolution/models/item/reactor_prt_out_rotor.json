@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "draconicevolution:block/energy_core/energy_core_base"
+    "layer0": "draconicevolution:item/reactor_prt_out_rotor"
   }
 }

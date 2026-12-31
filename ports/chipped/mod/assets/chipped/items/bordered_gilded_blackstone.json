@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bordered_gilded_blackstone"
+    "model": "chipped:block/bordered_gilded_blackstone"
   }
 }

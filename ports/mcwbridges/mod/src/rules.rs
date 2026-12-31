@@ -707,7 +707,7 @@ pub fn placement_blocked_by_below(kind: BlockKind, below_kind: Option<BlockKind>
 /// Helper: format a status summary for `/mcwbridges status`.
 pub fn status_summary(block_count: usize, fuel_count: usize) -> String {
     format!(
-        "Macaw's Bridges (Horizon port): {} blocks, 1 tool (pliers), {} fuel items, ARR jar-layer active.",
+        "Macaw's Bridges (Horizon port): {} blocks, 1 tool (pliers), {} fuel items, clean-room assets.",
         block_count, fuel_count
     )
 }

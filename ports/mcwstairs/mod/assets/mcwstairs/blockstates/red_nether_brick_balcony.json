@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwstairs:block/red_nether_brick_balcony"
+      }
+    }
+  ]
+}

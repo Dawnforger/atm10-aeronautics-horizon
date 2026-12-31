@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/damaged_spruce_log"
+    "model": "chipped:block/damaged_spruce_log"
   }
 }

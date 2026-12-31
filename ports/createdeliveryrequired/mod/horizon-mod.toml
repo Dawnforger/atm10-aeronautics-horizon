@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "createdeliveryrequired"
-version = "1.0.2"
-sha512 = "2a19b78b3f6f12d3e7f60892eefaf853af75e51b68e08f6d3d3067e46ef46e252a975f0e37e55e1834727e17ba1da0f515b397561cbfef8a4c6cfa57bd0c4963"
-take = ["assets/createdeliveryrequired"]

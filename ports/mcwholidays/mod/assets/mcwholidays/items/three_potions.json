@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/three_potions"
+    "model": "mcwholidays:block/three_potions"
   }
 }

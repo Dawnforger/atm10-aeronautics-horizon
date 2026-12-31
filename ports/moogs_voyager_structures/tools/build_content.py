@@ -391,12 +391,7 @@ def main() -> None:
         cc.write_json(dest, {"replace": False, "values": CONVENTION_BIOME_TAGS[tag]})
         counts["c_biome_tags"] += 1
 
-    # Ensure [[jar]] external layer is wired and staged in $HORIZON_HOME/jars.
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if "[[jar]]" not in manifest:
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-
-    print(f"[ARR_USE_JAR] converted worldgen={counts} jar_take={TAKE_PREFIXES}")
+    print(f"[CLEAN_ROOM_ORIGINAL] converted worldgen={counts}")
 
 
 if __name__ == "__main__":

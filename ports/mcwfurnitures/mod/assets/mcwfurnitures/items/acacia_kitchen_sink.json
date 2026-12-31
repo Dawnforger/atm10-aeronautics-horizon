@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/acacia_kitchen_sink"
+    "model": "mcwfurnitures:block/acacia_kitchen_sink"
   }
 }

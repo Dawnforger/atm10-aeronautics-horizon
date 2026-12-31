@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/dark_prismarine_steep_roof"
+    "model": "mcwroofs:block/dark_prismarine_steep_roof"
   }
 }

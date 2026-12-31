@@ -1,9 +1,6 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "particle": "excessive_utilities:block/wireless_fe_battery/side",
-    "bottom": "excessive_utilities:block/wireless_fe_battery/side",
-    "side": "excessive_utilities:block/wireless_fe_battery/side",
-    "top": "excessive_utilities:block/wireless_fe_battery/top"
+    "all": "excessive_utilities:block/mill_solar"
   }
 }

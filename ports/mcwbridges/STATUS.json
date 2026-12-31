@@ -2,7 +2,7 @@
   "port_id": "mcwbridges",
   "pkg_id": "mcwbridges",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 95,
   "tests_summary": "12 logic tests + 6 FakeHost SDK tests passed; cargo-horizon-mod build+check passed (299,969 bytes, 701 entries, jar mcwbridges 3.1.2 verified); texture_audit 100% ok=True arr=0, headless 26/26 passed, visual check PASS 12/12",
@@ -11,5 +11,8 @@
   "gaps": [
     "Custom rotate/mirror overrides on structure placement fall back to template defaults.",
     "Bridge_Torch/Bridge_Lantern animateTick flame/smoke particles are not yet implemented in Rust."
-  ]
+  ],
+  "hmod_sha256": "e334b5ff9fb58c49977b00f7a65d8a9ddfb5af35508f6eee9998c78029feafc7",
+  "hmod_bytes": 448411,
+  "unique_block_pngs": 28
 }

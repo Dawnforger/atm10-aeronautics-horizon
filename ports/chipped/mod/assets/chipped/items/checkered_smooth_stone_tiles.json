@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/checkered_smooth_stone_tiles"
+    "model": "chipped:block/checkered_smooth_stone_tiles"
   }
 }

@@ -2,7 +2,7 @@
   "port_id": "relics",
   "pkg_id": "relics",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 60,
   "tests_summary": "logic: 17/17 passed; FakeHost SDK: 9/9 passed; check.sh: PASS (portable native-1, 67 entries, 52618B, 0 warnings); texture_audit: 100% ok=True blk=0/0 itm=25/25 ldr=0(up:18) mtex=0 arr=0, headless 40/40 passed (9/9 assert_inventory, narrowed [[jar]] take)",

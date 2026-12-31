@@ -23,7 +23,7 @@ TAKE_PREFIXES = [
     "data/structory_towers",
     "data/minecraft",
 ]
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 
 def assert_clean_arr_dirs() -> None:
@@ -57,14 +57,8 @@ def inspect_jar_summary() -> dict[str, int]:
 
 
 def main() -> None:
-    if not JAR_PATH.is_file():
-        raise SystemExit(f"Source jar not found: {JAR_PATH}")
     assert_clean_arr_dirs()
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-    counts = inspect_jar_summary()
-    print(f"[{ASSET_POLICY}] Staged [[jar]] layer for {JAR_PATH.name}")
-    print(f"[{ASSET_POLICY}] take={TAKE_PREFIXES}")
-    print(f"[{ASSET_POLICY}] summary={json.dumps(counts, sort_keys=True)}")
+    print(f"[{ASSET_POLICY}] Standalone clean-room mode (no [[jar]]).")
 
 
 if __name__ == "__main__":

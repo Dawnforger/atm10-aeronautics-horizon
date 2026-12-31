@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "draconicevolution:item/tools/chaotic_bow"
+    "layer0": "draconicevolution:item/chaotic_bow"
   }
 }

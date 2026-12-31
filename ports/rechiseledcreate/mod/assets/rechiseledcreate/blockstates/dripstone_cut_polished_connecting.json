@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "rechiseledcreate:block/dripstone_cut_polished_connecting"
-    }
-  }
-}
+{"variants":{"":{"model":"rechiseledcreate:block/dripstone_cut_polished"}}}

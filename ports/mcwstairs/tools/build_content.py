@@ -270,9 +270,7 @@ def main() -> None:
     if not JAR_PATH.exists():
         raise FileNotFoundError(f"Source jar not found: {JAR_PATH}")
 
-    # 1. Pin exact take prefixes first, then verify [[jar]] via use-jar (idempotent).
-    update_manifest_take_prefixes()
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
+    # 1. CLEAN_ROOM_ORIGINAL: no [[jar]] layer is wired.
 
     # 2. Emit clean-room Horizon 26.4.1 item model definitions (not present in the 1.21.1 jar).
     clean_generated_dirs()

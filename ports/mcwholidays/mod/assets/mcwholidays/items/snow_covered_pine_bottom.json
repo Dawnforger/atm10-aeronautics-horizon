@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/snow_covered_pine_bottom"
+    "model": "mcwholidays:block/snow_covered_pine_bottom"
   }
 }

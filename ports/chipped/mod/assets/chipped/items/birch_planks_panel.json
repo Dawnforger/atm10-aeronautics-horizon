@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/birch_planks_panel"
+    "model": "chipped:block/birch_planks_panel"
   }
 }

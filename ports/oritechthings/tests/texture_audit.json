@@ -1,7 +1,7 @@
 {
   "port_id": "oritechthings",
   "pkg_id": "oritechthings",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "oritechthings"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 111,
+  "mod_asset_file_count": 271,
   "blocks": {
     "total": 52,
     "blockstates_present": 52,
@@ -47,7 +47,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/oritechthings/lang/en_us.json"
+      "mod:assets/oritechthings/lang/en_us.json"
     ],
     "creative_tabs_total": 1,
     "raw_creative_tab_titles": [],

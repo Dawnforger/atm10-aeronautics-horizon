@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "chipped:block/white__striped",
+    "side": "chipped:block/white__striped"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/sandy_gravel"
+    "model": "chipped:block/sandy_gravel"
   }
 }

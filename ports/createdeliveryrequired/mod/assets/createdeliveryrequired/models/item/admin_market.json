@@ -1,0 +1,4 @@
+{
+  "parent": "createdeliveryrequired:block/admin_market",
+  "gui_light": "side"
+}

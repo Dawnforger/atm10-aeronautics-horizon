@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/template_chain",
-  "render_type": "cutout",
+  "parent": "mcwlights:block/tpl_chain",
   "textures": {
-    "texture": "mcwlights:block/copper_chain"
+    "mat": "mcwlights:block/mat_copper",
+    "particle": "mcwlights:block/mat_copper"
   }
 }

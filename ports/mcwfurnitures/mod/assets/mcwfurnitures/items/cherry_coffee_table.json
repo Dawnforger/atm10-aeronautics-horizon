@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/cherry_coffee_table"
+    "model": "mcwfurnitures:block/cherry_coffee_table"
   }
 }

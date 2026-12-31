@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_glass_pane_noside",
   "textures": {
-    "pane": "dyenamicsandfriends:block/cr_cg_clear_navy"
+    "pane": "dyenamicsandfriends:block/cr_glass_navy"
   }
 }

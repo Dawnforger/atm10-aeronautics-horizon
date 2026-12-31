@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/signal_capacitor_box"
+    "model": "railcraft:block/signal_capacitor_box"
   }
 }

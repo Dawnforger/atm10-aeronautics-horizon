@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwstairs:block/spruce_terrace_stairs"
+    },
+    "facing=south": {
+      "model": "mcwstairs:block/spruce_terrace_stairs",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwstairs:block/spruce_terrace_stairs",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwstairs:block/spruce_terrace_stairs",
+      "y": 270
+    }
+  }
+}

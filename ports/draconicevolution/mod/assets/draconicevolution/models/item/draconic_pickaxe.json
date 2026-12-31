@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "draconicevolution:item/tools/draconic_pickaxe"
+    "layer0": "draconicevolution:item/draconic_pickaxe"
   }
 }

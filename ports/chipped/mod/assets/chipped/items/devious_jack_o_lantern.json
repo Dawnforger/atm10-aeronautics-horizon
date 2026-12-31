@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/devious_jack_o_lantern"
+    "model": "chipped:block/devious_jack_o_lantern"
   }
 }

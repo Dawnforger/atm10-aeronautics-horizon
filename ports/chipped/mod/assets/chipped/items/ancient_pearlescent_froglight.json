@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/ancient_pearlescent_froglight"
+    "model": "chipped:block/ancient_pearlescent_froglight"
   }
 }

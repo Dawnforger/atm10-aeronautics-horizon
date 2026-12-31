@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "chipped:block/wood_spruce__carved",
+    "side": "chipped:block/wood_spruce__carved"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/blackstone_waystone"
+    "model": "waystones:block/blackstone_waystone"
   }
 }

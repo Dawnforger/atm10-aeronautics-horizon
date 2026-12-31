@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/brass_block"
+    "model": "railcraft:block/brass_block"
   }
 }

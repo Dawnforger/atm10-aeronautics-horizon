@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/gold_block_panels"
+    "model": "chipped:block/gold_block_panels"
   }
 }

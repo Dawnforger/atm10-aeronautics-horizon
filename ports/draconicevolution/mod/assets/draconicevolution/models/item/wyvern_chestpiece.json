@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "draconicevolution:item/tools/wyvern_chestpiece"
+    "layer0": "draconicevolution:item/wyvern_chestpiece"
   }
 }

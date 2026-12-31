@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "mcwwindows"
-version = "2.4.2"
-sha512 = "7628aa390a689a211013e5856cca1c695729b1faa7e20da16fa1f8a3822d5b569631829e91222caa8f1b27c4a7d28ab49110502551551216de2fb471b6f2549f"
-take = ["assets/mcwwindows", "data/mcwwindows/tags", "data/minecraft/tags"]

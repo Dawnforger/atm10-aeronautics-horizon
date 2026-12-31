@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/brown_striped_awning"
+    "model": "mcwroofs:block/brown_striped_awning"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/azure_seastone_brick_stairs"
+    "model": "cataclysm:block/azure_seastone_brick_stairs"
   }
 }

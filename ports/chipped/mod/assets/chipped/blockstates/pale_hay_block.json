@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "chipped:block/pale_hay_block"
+    },
+    "axis=z": {
+      "model": "chipped:block/pale_hay_block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "chipped:block/pale_hay_block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

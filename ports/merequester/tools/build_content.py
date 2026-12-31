@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Generate 100% clean-room mod/data and procedural mod/assets for ME Requester.
 
-Asset policy: ARR_USE_JAR
-- NEVER extracts or copies textures, models, sounds, lang files, or data from the upstream jar.
-- Emits only clean-room Horizon 26.4.1 declarations, procedural 16x16 PNG textures,
-  clean-room blockstates/models/item definitions/lang, self-drop loot table, and
-  the minecraft:mineable/pickaxe block tag.
+Asset policy: COPY_ASSETS
+- Upstream `merequester-neoforge-1.21.1-1.5.0.jar` is LGPL-3.0-only with no ARR asset restriction.
+- Legally inlined upstream textures, models, and locales live under `mod/assets/merequester/`;
+  no `[[jar]]` section is used in `mod/horizon-mod.toml`.
+- Preserves existing inlined upstream assets while regenerating Horizon 26.4.1 data/overrides,
+  self-drop loot table, and the `minecraft:mineable/pickaxe` block tag.
 - Foreign-namespace items/tags/recipes (ae2, ae2wtlib) are intentionally omitted so
   no cross-mod namespace collisions or broken recipe refs occur.
 """
@@ -174,15 +175,14 @@ def generate_data() -> None:
 
 def generate_assets() -> None:
     assets_dir = MOD_DIR / "assets"
-    if assets_dir.exists():
-        shutil.rmtree(assets_dir)
+    assets_dir.mkdir(parents=True, exist_ok=True)
 
     ns_assets = assets_dir / NS
 
     # Clean-room procedural icon only for requester_terminal (upstream part/requester_terminal.png
     # is a 44-pixel display overlay requiring ae2:item/display_base and not in vanilla atlases).
-    # Real textures for block/requester, animated block/requester_active (+ .mcmeta), and
-    # item/wireless_requester_terminal layer directly from the player's verified [[jar]].
+    # Inlined LGPL-3.0 textures for block/requester, animated block/requester_active (+ .mcmeta),
+    # and item/wireless_requester_terminal live under mod/assets/merequester/ (no [[jar]]).
     write_png(ns_assets / "textures" / "item" / "requester_terminal.png", 16, 16, make_terminal_texture(False))
 
     # Clean-room block models using real [[jar]] face textures + vanilla iron_block housing
@@ -266,22 +266,24 @@ def generate_assets() -> None:
         },
     )
 
-    # Clean-room English lang file (no upstream strings copied)
-    write_json(
-        ns_assets / "lang" / "en_us.json",
-        {
-            "itemGroup.merequester.tab": "ME Requester",
-            "block.merequester.requester": "ME Requester",
-            "item.merequester.requester_terminal": "ME Requester Terminal",
-            "item.merequester.wireless_requester_terminal": "Wireless ME Requester Terminal",
-        },
-    )
+    # Preserve merged upstream LGPL-3.0 en_us.json if already present
+    en_us_path = ns_assets / "lang" / "en_us.json"
+    if not en_us_path.exists():
+        write_json(
+            en_us_path,
+            {
+                "itemGroup.merequester.tab": "ME Requester",
+                "block.merequester.requester": "ME Requester",
+                "item.merequester.requester_terminal": "ME Requester Terminal",
+                "item.merequester.wireless_requester_terminal": "Wireless ME Requester Terminal",
+            },
+        )
 
 
 def main() -> None:
     generate_data()
     generate_assets()
-    print("[ARR/CLEAN-ROOM] Generated clean-room data/ and procedural assets/ for merequester.")
+    print("[COPY_ASSETS] Generated Horizon 26.4.1 data/ and overrides (inlined LGPL-3.0 assets preserved; no [[jar]]).")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/magenta_flower_dark_oak_leaves"
+    "model": "chipped:block/magenta_flower_dark_oak_leaves"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/tank_detector"
+    "model": "railcraft:block/tank_detector"
   }
 }

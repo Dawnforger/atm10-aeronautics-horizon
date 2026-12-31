@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "top": "draconicevolution:block/energy_core/stabilizer_sphere",
-    "bottom": "draconicevolution:block/parts/machine_frame",
-    "side": "draconicevolution:block/energy_core_stabilizer"
+    "all": "draconicevolution:block/reactor_stabilizer"
   }
 }

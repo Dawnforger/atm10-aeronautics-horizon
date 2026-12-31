@@ -1,0 +1,8 @@
+{
+  "parent": "mcwlights:block/tpl_candle_holder",
+  "textures": {
+    "mat": "mcwlights:block/mat_copper",
+    "particle": "mcwlights:block/mat_copper",
+    "glow": "mcwlights:block/mat_glow"
+  }
+}

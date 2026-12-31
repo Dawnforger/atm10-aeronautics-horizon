@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_wall_side",
   "textures": {
-    "wall": "dyenamicsandfriends:block/cr_lum_b_persimmon"
+    "wall": "dyenamicsandfriends:block/cr_glow_persimmon"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "mcwroofs:block/tpl_gutter_tall",
+  "textures": {
+    "mat": "mcwroofs:block/mat_green",
+    "particle": "mcwroofs:block/mat_green"
+  }
+}

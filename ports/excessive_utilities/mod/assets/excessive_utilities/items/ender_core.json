@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/ender_core"
+    "model": "excessive_utilities:block/ender_core"
   }
 }

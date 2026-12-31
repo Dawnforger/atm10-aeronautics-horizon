@@ -1,0 +1,21 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcwwindows:block/stripped_crimson_stem_window"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcwwindows:block/stripped_crimson_stem_window",
+        "y": 90
+      }
+    }
+  ]
+}

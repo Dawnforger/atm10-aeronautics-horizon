@@ -3,4 +3,5 @@ Original mod: Immersive Engineering (immersiveengineering)
 Authors: BluSunrize and Damien A.W. Hazard
 License: Blu's License of Common Sense
 URL: https://minecraft.curseforge.com/projects/immersive-engineering/
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL (100% standalone; zero upstream jar dependencies or assets redistributed).
+All textures, blockstates, models, item definitions, and lang entries in this package are original clean-room assets synthesized procedurally for Horizon 26.4.1.

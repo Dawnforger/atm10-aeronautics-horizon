@@ -1,7 +1,7 @@
 {
   "port_id": "crafting_on_a_stick",
   "pkg_id": "crafting_on_a_stick",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "crafting_on_a_stick"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 29,
+  "mod_asset_file_count": 48,
   "blocks": {
     "total": 0,
     "blockstates_present": 0,
@@ -47,7 +47,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/crafting_on_a_stick/lang/en_us.json",
       "mod:assets/crafting_on_a_stick/lang/en_us.json"
     ],
     "creative_tabs_total": 1,

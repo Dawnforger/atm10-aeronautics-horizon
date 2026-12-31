@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/blackstone_window2"
+    "model": "mcwwindows:block/blackstone_window2"
   }
 }

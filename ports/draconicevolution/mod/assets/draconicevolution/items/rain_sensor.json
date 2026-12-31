@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "draconicevolution:item/rain_sensor"
+    "model": "draconicevolution:block/rain_sensor"
   }
 }

@@ -1,38 +1,39 @@
 {
-  "multipart": [
-    {
-      "when": {
-        "shape": "north_south"
-      },
-      "apply": {
-        "model": "railcraft:block/buffer_stop"
-      }
+  "variants": {
+    "shape=north_south": {
+      "model": "railcraft:block/iron_buffer_stop_track"
     },
-    {
-      "when": {
-        "shape": "east_west"
-      },
-      "apply": {
-        "model": "railcraft:block/buffer_stop",
-        "y": 90
-      }
+    "shape=east_west": {
+      "model": "railcraft:block/iron_buffer_stop_track",
+      "y": 90
     },
-    {
-      "when": {
-        "shape": "north_south"
-      },
-      "apply": {
-        "model": "railcraft:block/rail_outfitted"
-      }
+    "shape=ascending_east": {
+      "model": "railcraft:block/iron_buffer_stop_track",
+      "y": 90
     },
-    {
-      "when": {
-        "shape": "east_west"
-      },
-      "apply": {
-        "model": "railcraft:block/rail_outfitted",
-        "y": 90
-      }
+    "shape=ascending_west": {
+      "model": "railcraft:block/iron_buffer_stop_track",
+      "y": 90
+    },
+    "shape=ascending_north": {
+      "model": "railcraft:block/iron_buffer_stop_track"
+    },
+    "shape=ascending_south": {
+      "model": "railcraft:block/iron_buffer_stop_track"
+    },
+    "shape=south_east": {
+      "model": "railcraft:block/iron_buffer_stop_track"
+    },
+    "shape=south_west": {
+      "model": "railcraft:block/iron_buffer_stop_track",
+      "y": 90
+    },
+    "shape=north_west": {
+      "model": "railcraft:block/iron_buffer_stop_track"
+    },
+    "shape=north_east": {
+      "model": "railcraft:block/iron_buffer_stop_track",
+      "y": 90
     }
-  ]
+  }
 }

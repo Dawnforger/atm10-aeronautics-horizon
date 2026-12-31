@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/warped_rope_bridge_stair"
+    "model": "mcwbridges:block/warped_rope_bridge_stair"
   }
 }

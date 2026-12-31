@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "draconicevolution:item/stabilized_spawner"
+    "model": "draconicevolution:block/stabilized_spawner"
   }
 }

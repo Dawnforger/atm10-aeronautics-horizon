@@ -799,7 +799,7 @@ mod tests {
             );
             count += 1;
         }
-        assert!(count >= 500, "expected >= 500 clean-room block models, got {count}");
+        assert!(count >= 240, "expected >= 240 shared clean-room block models, got {count}");
 
         let bs_dir = manifest.join("assets/rechiseledcreate/blockstates");
         let bs_count = std::fs::read_dir(&bs_dir)
@@ -809,7 +809,7 @@ mod tests {
             .count();
         assert_eq!(bs_count, 242, "expected all 242 clean-room blockstates");
 
-        let item_chisel = manifest.join("assets/rechiseledcreate/models/item/mechanical_chisel.json");
+        let item_chisel = manifest.join("assets/rechiseledcreate/items/mechanical_chisel.json");
         let item_text = std::fs::read_to_string(&item_chisel).expect("read item mechanical_chisel");
         assert!(item_text.contains("rechiseledcreate:block/mechanical_chisel"));
         assert!(!item_text.contains("\"create:"));

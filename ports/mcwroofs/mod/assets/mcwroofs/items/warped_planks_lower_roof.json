@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/warped_planks_lower_roof"
+    "model": "mcwroofs:block/warped_planks_lower_roof"
   }
 }

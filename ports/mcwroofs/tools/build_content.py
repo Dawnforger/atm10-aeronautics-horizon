@@ -301,9 +301,7 @@ def write_clean_item_definitions(blocks: list[dict]) -> int:
 
 
 def ensure_use_jar() -> None:
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if "[[jar]]" not in manifest:
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
+    print("[CLEAN_ROOM_ORIGINAL] Skipping [[jar]] wiring; assets are synthesized clean-room.")
 
 
 def flatten_ingredient(ing: object) -> object:

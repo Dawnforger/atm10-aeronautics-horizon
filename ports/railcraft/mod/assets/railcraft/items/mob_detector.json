@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/mob_detector"
+    "model": "railcraft:block/mob_detector"
   }
 }

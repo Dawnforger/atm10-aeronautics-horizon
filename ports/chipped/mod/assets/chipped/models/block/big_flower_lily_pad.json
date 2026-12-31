@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/lily_pad",
+  "textures": {
+    "texture": "chipped:block/lily_pad",
+    "particle": "chipped:block/lily_pad"
+  }
+}

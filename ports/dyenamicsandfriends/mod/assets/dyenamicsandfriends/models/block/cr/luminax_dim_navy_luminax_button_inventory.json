@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/button_inventory",
   "textures": {
-    "texture": "dyenamicsandfriends:block/cr_lum_d_navy"
+    "texture": "dyenamicsandfriends:block/cr_glow_navy"
   }
 }

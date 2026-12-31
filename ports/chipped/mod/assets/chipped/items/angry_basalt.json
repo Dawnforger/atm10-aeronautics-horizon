@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/angry_basalt"
+    "model": "chipped:block/angry_basalt"
   }
 }

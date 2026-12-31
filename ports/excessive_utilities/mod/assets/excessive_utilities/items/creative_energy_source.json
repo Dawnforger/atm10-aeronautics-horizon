@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/creative_energy_source"
+    "model": "excessive_utilities:block/creative_energy_source"
   }
 }

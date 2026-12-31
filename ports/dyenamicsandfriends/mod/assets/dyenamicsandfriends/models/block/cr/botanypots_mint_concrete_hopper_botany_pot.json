@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_cc_mint",
-    "top": "dyenamicsandfriends:block/cr_bp_top_hopper_mint",
-    "particle": "dyenamicsandfriends:block/cr_bp_cc_mint"
+    "side": "dyenamicsandfriends:block/cr_ceramic_mint",
+    "top": "dyenamicsandfriends:block/cr_ceramic_mint",
+    "particle": "dyenamicsandfriends:block/cr_ceramic_mint"
   },
   "elements": [
     {

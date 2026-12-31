@@ -1,0 +1,21 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcwwindows:block/quartz_window"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcwwindows:block/quartz_window",
+        "y": 90
+      }
+    }
+  ]
+}

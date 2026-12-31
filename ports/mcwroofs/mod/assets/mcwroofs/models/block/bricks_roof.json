@@ -1,0 +1,7 @@
+{
+  "parent": "mcwroofs:block/tpl_roof_slope",
+  "textures": {
+    "mat": "mcwroofs:block/mat_brick",
+    "particle": "mcwroofs:block/mat_brick"
+  }
+}

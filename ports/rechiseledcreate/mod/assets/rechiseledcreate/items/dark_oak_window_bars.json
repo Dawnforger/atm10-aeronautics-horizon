@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/dark_oak_window_bars"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/dark_oak_window_bars"}}

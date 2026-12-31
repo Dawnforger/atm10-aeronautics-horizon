@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/big_green_present"
+    "model": "mcwholidays:block/big_green_present"
   }
 }

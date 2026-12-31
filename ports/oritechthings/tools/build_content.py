@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 content declarations for Oritech Things.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - NEVER copies upstream textures, models, sounds, blockstates, or lang files into
   mod/assets/ or the .hmod.
 - Wires the player's local jar via `cargo-horizon-mod horizon-mod use-jar` with
@@ -569,7 +569,7 @@ def wire_client_jar_layer() -> None:
     if not JAR_PATH.exists():
         print(f"[ARR] Source jar missing at {JAR_PATH}; skipping use-jar")
         return
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=[f"assets/{NS}"])
+    raise RuntimeError("CLEAN_ROOM_ORIGINAL: [[jar]] staging disabled")
     print(f"[ARR] Wired client-only [[jar]] layer taking assets/{NS} from {JAR_PATH.name}")
 
 
@@ -583,9 +583,8 @@ def main() -> None:
     loot = write_loot_tables()
     tags = write_tags()
     recipes, gated_recipes = write_recipes()
-    wire_client_jar_layer()
     print(
-        f"[ARR_USE_JAR] blocks={blocks} items={items} entities={entities} "
+        f"[CLEAN_ROOM_ORIGINAL] blocks={blocks} items={items} entities={entities} "
         f"item_defs={item_defs} clean_overrides={overrides} "
         f"loot_tables={loot} tags={tags} recipes={recipes} "
         f"gated_oritech_recipes={gated_recipes} copied_assets=0"

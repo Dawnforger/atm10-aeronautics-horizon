@@ -27,7 +27,7 @@ EXPECTED_SHA512 = (
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NAMESPACES = ["hellish_trials"]
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 TAKE_PREFIXES = ["data/hellish_trials"]
 
 
@@ -76,21 +76,10 @@ def inspect_jar_counts(jar_path: Path) -> dict[str, int]:
 
 
 def main() -> None:
-    if ASSET_POLICY != "ARR_USE_JAR":
+    if ASSET_POLICY != "CLEAN_ROOM_ORIGINAL":
         raise RuntimeError(f"Unexpected ASSET_POLICY={ASSET_POLICY!r}")
-    if not JAR_PATH.is_file():
-        raise FileNotFoundError(f"Missing source jar: {JAR_PATH}")
-
-    actual = sha512_file(JAR_PATH)
-    if actual != EXPECTED_SHA512:
-        raise RuntimeError(
-            f"Source jar SHA-512 mismatch for {JAR_PATH.name}: got {actual}, expected {EXPECTED_SHA512}"
-        )
-
     ensure_clean_arr_dirs()
-    counts = inspect_jar_counts(JAR_PATH)
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-    print(f"[ARR_USE_JAR] Wired {JAR_PATH.name} with take={TAKE_PREFIXES} counts={counts}")
+    print("[CLEAN_ROOM_ORIGINAL] Standalone clean-room Rust port (no [[jar]]).")
 
 
 if __name__ == "__main__":

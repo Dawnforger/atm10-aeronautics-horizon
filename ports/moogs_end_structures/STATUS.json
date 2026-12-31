@@ -2,7 +2,7 @@
   "port_id": "moogs_end_structures",
   "pkg_id": "moogs_end_structures",
   "mode": "content",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "ready_for_verify",
   "parity_pct": 98,
   "tests_summary": "6/6 logic tests; .hmod check ok (47,256 B, 0 ARR files, 0 .nbt, jar mes 2.1.1 verified incl. assets/mes external layer); texture_audit 100% ok (0 declared blocks, 0 ARR leaks); wave_verify.py 33/33 passed (6.94s, 0 log errors, 7 templates + all 9/9 loot tables dropping items)",

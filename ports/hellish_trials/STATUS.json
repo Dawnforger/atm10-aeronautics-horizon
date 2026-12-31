@@ -2,7 +2,7 @@
   "port_id": "hellish_trials",
   "pkg_id": "hellish_trials",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "ready_for_verify",
   "parity_pct": 97,
   "tests_summary": "logic: 9/9, mod_unit: 7/7, sdk_fakehost: 3/3 (19/19 total); check.sh passed, .hmod built & verified (34629 bytes, SHA-256 7fd72ac182679f6b3aaab61baf31f54b24a2b7a9cf57860d46ae62bb20b475f8, portable, jar hellish_trials 1.0.5 verified); wave_verify.py 42/42 passed (7.13s, 0 log errors, loot_seen=9 loot_upgraded=9, spawners_upgraded=1 then 0 idempotent, vaults damage_resistant/aqua verified, 3/3 loot give dropped items)",

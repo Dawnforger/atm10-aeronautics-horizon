@@ -1,0 +1,21 @@
+THIRD-PARTY NOTICES — ME Requester (merequester) Horizon Port
+====================================================================
+
+Upstream Project: ME Requester (merequester) version 1.21.1-1.5.0
+Original Authors: Almost Reliable
+Upstream License: GNU Lesser General Public License v3.0 (LGPL-3.0-only)
+Upstream Source : https://github.com/AlmostReliable/merequester
+Staged Jar SHA-512: 59df36d4af6248a391463847f24062cb5197837df53eb53e9ba635f1e1d1045301c901103d0d336c416dbac4d0f5afc39679e678756d85cae7b61dfcf98caace
+
+Included Upstream Assets:
+  Files under `assets/merequester/` (textures, models, blockstates, sounds, and
+  translations) were copied from the upstream LGPL-3.0-only distribution
+  with no All Rights Reserved / split asset license restriction found in the
+  jar or upstream repository.
+
+Port Notes:
+  Preserves Horizon 26.4.1 blockstate, AE2-free models, requester_terminal.png icon, items/*.json, and blocks atlas. Merged en_us.json with upstream translations. Skips unused ae2guide docs.
+
+No upstream Java bytecode (.class) is included. All Rust code and Horizon
+26.4.1 data definitions are clean-room reimplementations. See `LICENSE` for
+the full LGPL-3.0-only text.

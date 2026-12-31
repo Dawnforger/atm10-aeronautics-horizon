@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 content data for Akashic Tome.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - Upstream textures, models, sounds, and lang files are NEVER copied into mod/.
 - Player's local AkashicTome-1.8-30.jar is wired via [[jar]] with
   take = ["assets/akashictome"] (client-only external asset layer).
@@ -32,7 +32,7 @@ def ensure_use_jar() -> None:
     if "[[jar]]" in text and 'id = "akashictome"' in text:
         print(f"[ARR] [[jar]] already wired in {MANIFEST.name}.")
         return
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/akashictome"])
+    raise RuntimeError("CLEAN_ROOM_ORIGINAL: [[jar]] staging disabled")
     print(f"[ARR] Wired [[jar]] for {JAR_PATH.name} (take=[assets/akashictome]).")
 
 
@@ -82,7 +82,7 @@ def write_clean_room_content() -> None:
 
 def main() -> None:
     write_clean_room_content()
-    ensure_use_jar()
+    print("[CLEAN_ROOM_ORIGINAL] Standalone clean-room assets only (no [[jar]]).")
 
 
 if __name__ == "__main__":

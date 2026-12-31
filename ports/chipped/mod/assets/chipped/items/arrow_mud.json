@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/arrow_mud"
+    "model": "chipped:block/arrow_mud"
   }
 }

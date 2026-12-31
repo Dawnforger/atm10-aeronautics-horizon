@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/cr_create_seat_top_persimmon",
-    "side": "dyenamicsandfriends:block/cr_create_seat_side_persimmon",
-    "particle": "dyenamicsandfriends:block/cr_create_seat_top_persimmon"
+    "top": "dyenamicsandfriends:block/cr_wool_persimmon",
+    "side": "dyenamicsandfriends:block/cr_wood_persimmon",
+    "particle": "dyenamicsandfriends:block/cr_wool_persimmon"
   },
   "elements": [
     {

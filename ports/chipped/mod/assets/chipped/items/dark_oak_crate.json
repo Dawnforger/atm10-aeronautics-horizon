@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/dark_oak_crate"
+    "model": "chipped:block/dark_oak_crate"
   }
 }

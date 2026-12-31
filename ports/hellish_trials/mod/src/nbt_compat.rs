@@ -1,6 +1,6 @@
 //! Runtime MC 1.21.1 (DataVersion 3955) -> Horizon 26.4.1 block entity NBT normalizer.
 //!
-//! Because `hellish_trials` is `ARR_USE_JAR`, its 47 `.nbt` structure templates load unmodified
+//! Because `hellish_trials` is `CLEAN_ROOM_ORIGINAL`, its 47 `.nbt` structure templates load unmodified
 //! from the player's local jar cache. This module upgrades `hellish_trials`-owned
 //! `minecraft:trial_spawner` and `minecraft:vault` block entity payloads in memory at runtime
 //! without redistributing any upstream bytes.

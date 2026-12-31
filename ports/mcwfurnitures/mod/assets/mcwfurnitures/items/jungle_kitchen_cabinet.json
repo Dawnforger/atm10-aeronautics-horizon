@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/jungle_kitchen_cabinet"
+    "model": "mcwfurnitures:block/jungle_kitchen_cabinet"
   }
 }

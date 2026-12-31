@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_mint",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_mint"
+    "all": "dyenamicsandfriends:block/cr_wool_mint",
+    "particle": "dyenamicsandfriends:block/cr_wool_mint"
   },
   "elements": [
     {

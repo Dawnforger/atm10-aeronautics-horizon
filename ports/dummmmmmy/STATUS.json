@@ -2,7 +2,7 @@
   "port_id": "dummmmmmy",
   "pkg_id": "dummmmmmy",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 78,
   "tests_summary": "14/14 logic unit tests, 10/10 FakeHost SDK tests, clean ARR content build, cargo-horizon-mod build + check passed (portable, 54,795 bytes, jar verified)",

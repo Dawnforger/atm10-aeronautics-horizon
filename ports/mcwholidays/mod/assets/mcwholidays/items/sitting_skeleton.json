@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/sitting_skeleton"
+    "model": "mcwholidays:block/sitting_skeleton"
   }
 }

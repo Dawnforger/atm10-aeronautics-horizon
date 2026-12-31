@@ -6,12 +6,15 @@ Asset policy: CLEAN_ROOM_ORIGINAL
 - NEVER opens, reads, traces, or copies any upstream ARR jar!
 - Reads factual tree colors/fruit specs exclusively from mod/src/catalog.rs and
   block/item declarations from mod/data/productivetrees/horizon/{block,item}/*.json.
-- Uses smart per-species texture sharing via scaffold/cleanroom_art.py so all
-  2,537 blocks + 106 standalone items look rich & distinct while staying super compact:
-    * 163 species x 6 (planks, log, log_top, stripped, leaves, sapling) = 978 block PNGs
-    * 83 fruiting species x 1 (fruit cutout overlay) = 83 block PNGs
+- Uses deterministic perceptual palette clustering via scaffold/cleanroom_art.py so all
+  2,537 blocks + 106 standalone items keep distinct grain/shape textures while staying
+  well under 350 unique block PNGs:
+    * 48 shared plank tones (+ 48 matching stripped log tones) = 96 block PNGs
+    * 36 shared bark log tones + 48 shared (bark, wood) log_top tones = 84 block PNGs
+    * 48 shared leaf tones (+ 48 matching sapling tones) = 96 block PNGs
+    * up to 30 shared ripe fruit cutout overlays = 30 block PNGs
     * 10 non-tree block PNGs (machines, spawner, display, amber puddle, sprout, pollinated leaves)
-    * Total block PNGs = 1,071 (+ 106 item PNGs = 1,177 total PNGs)
+    * Total block PNGs <= 316 (+ 106 item PNGs <= 422 total PNGs)
 """
 from __future__ import annotations
 
@@ -180,6 +183,60 @@ def _draw_spawner(seed: bytes) -> Image.Image:
     return img
 
 
+def _redmean_dist2(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
+    rm = (a[0] + b[0]) * 0.5
+    dr = a[0] - b[0]
+    dg = a[1] - b[1]
+    db = a[2] - b[2]
+    return (2.0 + rm / 256.0) * dr * dr + 4.0 * dg * dg + (2.0 + (255.0 - rm) / 256.0) * db * db
+
+
+def _nd_dist2(a: tuple[int, ...], b: tuple[int, ...]) -> float:
+    """Redmean squared distance over 1 or more concatenated RGB triples."""
+    total = 0.0
+    for i in range(0, len(a), 3):
+        total += _redmean_dist2((a[i], a[i + 1], a[i + 2]), (b[i], b[i + 1], b[i + 2]))
+    return total
+
+
+def _cluster_colors(
+    vectors: list[tuple[int, ...]],
+    k: int,
+) -> tuple[list[tuple[int, ...]], dict[tuple[int, ...], int]]:
+    """Deterministic perceptual k-means with farthest-point init."""
+    uniq = sorted(set(vectors))
+    if len(uniq) <= k:
+        centers = uniq
+    else:
+        ordered = sorted(uniq, key=lambda c: (c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114, c))
+        centers = [ordered[len(ordered) // 2]]
+        while len(centers) < k:
+            best = max(uniq, key=lambda c: (min(_nd_dist2(c, ctr) for ctr in centers), c))
+            centers.append(best)
+    for _ in range(30):
+        groups: list[list[tuple[int, ...]]] = [[] for _ in range(len(centers))]
+        for v in vectors:
+            idx = min(range(len(centers)), key=lambda i: _nd_dist2(v, centers[i]))
+            groups[idx].append(v)
+        new_centers: list[tuple[int, ...]] = []
+        dims = len(centers[0])
+        for i, g in enumerate(groups):
+            if g:
+                new_centers.append(tuple(round(sum(x[j] for x in g) / len(g)) for j in range(dims)))
+            else:
+                new_centers.append(centers[i])
+        if new_centers == centers:
+            break
+        centers = new_centers
+    # Sort centers deterministically so tone indices are stable across runs.
+    centers = sorted(centers)
+    assign = {
+        v: min(range(len(centers)), key=lambda i: _nd_dist2(v, centers[i]))
+        for v in uniq
+    }
+    return centers, assign
+
+
 def clone_bs(vanilla_name: str, repl: dict[str, str]) -> dict[str, Any]:
     raw = (VANILLA_RES / "assets" / "minecraft" / "blockstates" / f"{vanilla_name}.json").read_text(encoding="utf-8")
     for old, new in repl.items():
@@ -284,19 +341,72 @@ def main() -> None:
     wj(mi_dir / "brown_amber_puddle.json", {"parent": f"{NS}:block/brown_amber_puddle_2"})
     wj(it_dir / "brown_amber_puddle.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/brown_amber_puddle_2"}})
 
-    # 2. All 163 tree species with smart texture reuse
-    for tid in sorted(trees.keys()):
-        spec = trees[tid]
-        pcol = spec["plank"]
-        lcol = spec["log"]
-        fcol = spec["leaf"]
+    # 2. All 163 tree species sharing deterministic perceptual palette textures (<= 316 block PNGs total)
+    sorted_tids = sorted(trees.keys())
+    plank_centers, plank_assign = _cluster_colors([trees[t]["plank"] for t in sorted_tids], 48)
+    log_centers, log_assign = _cluster_colors([trees[t]["log"] for t in sorted_tids], 36)
+    log_top_centers, log_top_assign = _cluster_colors(
+        [trees[t]["log"] + trees[t]["plank"] for t in sorted_tids],
+        48,
+    )
+    leaf_centers, leaf_assign = _cluster_colors([trees[t]["leaf"] for t in sorted_tids], 48)
 
-        t_planks = save_btex(f"planks/{tid}", art._block_planks(art._hash_bytes(f"pt:planks:{tid}"), pcol))
-        t_log = save_btex(f"log/{tid}", art._block_log(art._hash_bytes(f"pt:log:{tid}"), lcol))
-        t_log_top = save_btex(f"log_top/{tid}", _draw_log_top(art._hash_bytes(f"pt:logtop:{tid}"), lcol, pcol))
-        t_stripped = save_btex(f"stripped/{tid}", _draw_stripped_log(art._hash_bytes(f"pt:strip:{tid}"), pcol))
-        t_leaves = save_btex(f"leaves/{tid}", art._block_leaves(art._hash_bytes(f"pt:leaves:{tid}"), fcol))
-        t_sapling = save_btex(f"sapling/{tid}", _draw_sapling(art._hash_bytes(f"pt:sapling:{tid}"), fcol, lcol))
+    # Mean bark color per leaf cluster so shared sapling stems match their species group.
+    leaf_bark_groups: list[list[tuple[int, int, int]]] = [[] for _ in range(len(leaf_centers))]
+    for t in sorted_tids:
+        leaf_bark_groups[leaf_assign[trees[t]["leaf"]]].append(trees[t]["log"])
+    leaf_bark_means = [
+        tuple(round(sum(c[j] for c in g) / len(g)) for j in range(3)) if g else (112, 86, 58)
+        for g in leaf_bark_groups
+    ]
+
+    fruit_tids = [t for t in sorted_tids if (DATA_DIR / NS / "horizon" / "block" / f"{t}_fruit.json").is_file()]
+    fruit_colors = {t: (trees[t]["fruit"] or {}).get("ripe", (218, 82, 54)) for t in fruit_tids}
+    fruit_centers, fruit_assign = _cluster_colors([fruit_colors[t] for t in fruit_tids], 30)
+
+    plank_tex = [
+        save_btex(f"planks/tone_{i:02d}", art._block_planks(art._hash_bytes(f"pt:planks:tone_{i:02d}"), c))
+        for i, c in enumerate(plank_centers)
+    ]
+    stripped_tex = [
+        save_btex(f"stripped/tone_{i:02d}", _draw_stripped_log(art._hash_bytes(f"pt:strip:tone_{i:02d}"), c))
+        for i, c in enumerate(plank_centers)
+    ]
+    log_tex = [
+        save_btex(f"log/tone_{i:02d}", art._block_log(art._hash_bytes(f"pt:log:tone_{i:02d}"), c))
+        for i, c in enumerate(log_centers)
+    ]
+    log_top_tex = [
+        save_btex(
+            f"log_top/tone_{i:02d}",
+            _draw_log_top(art._hash_bytes(f"pt:logtop:tone_{i:02d}"), c[:3], c[3:]),
+        )
+        for i, c in enumerate(log_top_centers)
+    ]
+    leaf_tex = [
+        save_btex(f"leaves/tone_{i:02d}", art._block_leaves(art._hash_bytes(f"pt:leaves:tone_{i:02d}"), c))
+        for i, c in enumerate(leaf_centers)
+    ]
+    sapling_tex = [
+        save_btex(
+            f"sapling/tone_{i:02d}",
+            _draw_sapling(art._hash_bytes(f"pt:sapling:tone_{i:02d}"), c, leaf_bark_means[i]),
+        )
+        for i, c in enumerate(leaf_centers)
+    ]
+    fruit_tex = [
+        save_btex(f"fruit/tone_{i:02d}", _draw_fruit_overlay(art._hash_bytes(f"pt:fruit:tone_{i:02d}"), c))
+        for i, c in enumerate(fruit_centers)
+    ]
+
+    for tid in sorted_tids:
+        spec = trees[tid]
+        t_planks = plank_tex[plank_assign[spec["plank"]]]
+        t_stripped = stripped_tex[plank_assign[spec["plank"]]]
+        t_log = log_tex[log_assign[spec["log"]]]
+        t_log_top = log_top_tex[log_top_assign[spec["log"] + spec["plank"]]]
+        t_leaves = leaf_tex[leaf_assign[spec["leaf"]]]
+        t_sapling = sapling_tex[leaf_assign[spec["leaf"]]]
 
         # Log / Wood / Stripped Log / Stripped Wood (reuse t_log, t_log_top, t_stripped)
         for suf, side_t, end_t, vbs in (
@@ -443,10 +553,8 @@ def main() -> None:
         wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}})
 
         # Fruit block (if declared in mod/data)
-        fruit_decl = DATA_DIR / NS / "horizon" / "block" / f"{tid}_fruit.json"
-        if fruit_decl.is_file():
-            ripe_col = (spec["fruit"] or {}).get("ripe", (218, 82, 54))
-            t_fruit = save_btex(f"fruit/{tid}", _draw_fruit_overlay(art._hash_bytes(f"pt:fruit:{tid}"), ripe_col))
+        if tid in fruit_colors:
+            t_fruit = fruit_tex[fruit_assign[fruit_colors[tid]]]
             fname = f"{tid}_fruit"
             wj(mb_dir / f"{fname}.json", {
                 "parent": "minecraft:block/block",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/high_pressure_steam_boiler_tank"
+    "model": "railcraft:block/high_pressure_steam_boiler_tank"
   }
 }

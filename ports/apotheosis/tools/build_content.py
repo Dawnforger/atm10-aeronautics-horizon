@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Generate Horizon 26.4.1 content declarations for Apotheosis.
 
-Asset policy: ARR_USE_JAR
-- NEVER copies upstream textures, models, sounds, shaders, or lang files into mod/assets/.
-- Wires the player's local jar via `[[jar]]` (`use-jar --take assets/apotheosis`) as a client-only
-  passive layer (zero jar bytes inside the `.hmod`).
+Asset policy: CLEAN_ROOM_ORIGINAL
+- 100% original standalone 16x16 pixel-art textures, blockstates, models, item defs,
+  and lang entries live under mod/assets/ with ZERO [[jar]] dependencies.
 - Generates clean-room Horizon 26.4.1 `data/apotheosis/horizon/block/*.json`,
   `data/apotheosis/horizon/item/*.json`, block loot tables, and normalized crafting recipes.
 """
@@ -27,7 +26,7 @@ PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 DATA_DIR = MOD_DIR / "data" / "apotheosis"
 ASSETS_DIR = MOD_DIR / "assets"
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 # Exact Apoth$Blocks declarations (sounds MUST be real vanilla block IDs, never sound-group names).
 BLOCKS = {
@@ -306,60 +305,37 @@ def convert_crafting_recipes() -> tuple[int, int]:
 
 
 def ensure_use_jar() -> None:
-    """Wire upstream jar assets passively via `[[jar]]` without copying any upstream bytes."""
-    manifest = MOD_DIR / "horizon-mod.toml"
-    text = manifest.read_text(encoding="utf-8")
-    if "[[jar]]" in text:
-        return
-    if not JAR_PATH.exists():
-        print(f"[ARR] Source jar not found at {JAR_PATH}; skipping use-jar staging.")
-        return
-    env = os.environ.copy()
-    env["PATH"] = f"{cc.PORTABLE_RUST_BIN}:{env.get('PATH', '')}"
-    env["CARGO_HOME"] = str(cc.SHARED_CARGO_HOME)
-    env.setdefault("HORIZON_HOME", str(PORT_DIR / ".work" / "horizon-home"))
-    cmd = [
-        str(cc.CARGO_HORIZON_MOD),
-        "horizon-mod",
-        "use-jar",
-        str(JAR_PATH),
-        "--take",
-        "assets/apotheosis",
-    ]
-    res = subprocess.run(cmd, cwd=str(MOD_DIR), env=env, text=True, capture_output=True)
-    if res.returncode != 0:
-        print(f"[WARN] use-jar skipped: {res.stderr.strip() or res.stdout.strip()}")
-    else:
-        print("[ARR] Wired client-only [[jar]] take=[\"assets/apotheosis\"] via use-jar.")
+    """No-op under CLEAN_ROOM_ORIGINAL policy (zero [[jar]] dependencies)."""
+    return
 
 
-# Clean-room vanilla-parent overrides for the 10 upstream `neoforge:item_layers` item models.
+# Clean-room vanilla-parent overrides replacing upstream `neoforge:item_layers` item models.
 ITEM_MODEL_OVERRIDES: dict[str, str] = {
-    "gem_dust": "apotheosis:items/gem_dust",
-    "god_fused_pearl": "apotheosis:items/godforged_pearl",
-    "godforged_pearl": "apotheosis:items/godforged_pearl",
-    "sigil_of_enhancement": "apotheosis:items/sigils/enhancement",
-    "sigil_of_malice": "apotheosis:items/sigils/malice",
-    "sigil_of_rebirth": "apotheosis:items/sigils/rebirth",
-    "sigil_of_socketing": "apotheosis:items/sigils/socketing",
-    "sigil_of_supremacy": "apotheosis:items/sigils/supremacy",
-    "sigil_of_unnaming": "apotheosis:items/sigils/unnaming",
-    "sigil_of_withdrawal": "apotheosis:items/sigils/withdrawal",
+    "gem_dust": "apotheosis:item/gem_dust",
+    "god_fused_pearl": "apotheosis:item/god_fused_pearl",
+    "godforged_pearl": "apotheosis:item/godforged_pearl",
+    "sigil_of_enhancement": "apotheosis:item/sigil_of_enhancement",
+    "sigil_of_malice": "apotheosis:item/sigil_of_malice",
+    "sigil_of_rebirth": "apotheosis:item/sigil_of_rebirth",
+    "sigil_of_socketing": "apotheosis:item/sigil_of_socketing",
+    "sigil_of_supremacy": "apotheosis:item/sigil_of_supremacy",
+    "sigil_of_unnaming": "apotheosis:item/sigil_of_unnaming",
+    "sigil_of_withdrawal": "apotheosis:item/sigil_of_withdrawal",
 }
 
 
 def clean_room_gem_case_model(case_texture: str) -> dict[str, object]:
     """Clean-room vanilla-format 3D gem case model replacing upstream `neoforge:composite`.
 
-    References textures passively from the player's local `[[jar]]` layer with zero
-    upstream model bytes, zero custom loaders, and zero `neoforge_data`.
+    Uses flat clean-room `apotheosis:block/*` textures with zero upstream model bytes,
+    zero custom loaders, and zero `[[jar]]` dependencies.
     """
     return {
         "parent": "minecraft:block/block",
         "textures": {
             "case": case_texture,
-            "glass": "apotheosis:blocks/basic_gem_case",
-            "particle": "minecraft:block/dark_oak_planks",
+            "glass": f"{case_texture}_glass",
+            "particle": case_texture,
         },
         "elements": [
             {
@@ -486,11 +462,11 @@ def write_clean_room_assets() -> tuple[int, int, int, int]:
     # 3. Block model overrides replacing neoforge:composite
     cc.write_json(
         apoth_assets / "models" / "block" / "gem_case.json",
-        clean_room_gem_case_model("apotheosis:blocks/basic_gem_case"),
+        clean_room_gem_case_model("apotheosis:block/gem_case"),
     )
     cc.write_json(
         apoth_assets / "models" / "block" / "ender_gem_case.json",
-        clean_room_gem_case_model("apotheosis:blocks/ender_gem_case"),
+        clean_room_gem_case_model("apotheosis:block/ender_gem_case"),
     )
 
     # 4. Item model overrides replacing neoforge:item_layers
@@ -503,25 +479,14 @@ def write_clean_room_assets() -> tuple[int, int, int, int]:
             },
         )
 
-    # 5. Atlas config so MC 26.4.1 / Horizon stitches plural `blocks/` and `items/` jar sprites
-    atlas_sources: list[dict[str, str]] = []
-    if JAR_PATH.exists():
-        with zipfile.ZipFile(JAR_PATH) as z:
-            jar_names = set(z.namelist())
-            referenced: set[str] = set()
-            for n in sorted(jar_names):
-                if (
-                    n.startswith("assets/apotheosis/models/block/")
-                    or n.startswith("assets/apotheosis/models/item/")
-                ) and n.endswith(".json"):
-                    for ref in re.findall(r"apotheosis:(?:blocks|items)/[a-z0-9_./-]+", z.read(n).decode("utf-8", errors="ignore")):
-                        referenced.add(ref)
-            referenced.update(ITEM_MODEL_OVERRIDES.values())
-            referenced.update({"apotheosis:blocks/basic_gem_case", "apotheosis:blocks/ender_gem_case"})
-            for ref in sorted(referenced):
-                rel_png = f"assets/apotheosis/textures/{ref.split(':', 1)[1]}.png"
-                if rel_png in jar_names:
-                    atlas_sources.append({"type": "minecraft:single", "resource": ref})
+    # 5. Clean flat atlas config (no plural blocks/ or items/ jar refs)
+    atlas_sources: list[dict[str, str]] = [
+        {"type": "minecraft:single", "resource": f"apotheosis:block/{bid}"}
+        for bid in sorted(BLOCKS)
+    ] + [
+        {"type": "minecraft:single", "resource": f"apotheosis:item/{iid}"}
+        for iid in sorted(ITEMS)
+    ]
     cc.write_json(
         ASSETS_DIR / "minecraft" / "atlases" / "blocks.json",
         {"sources": atlas_sources},
@@ -575,7 +540,7 @@ def write_tags() -> int:
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
+    assert ASSET_POLICY == "CLEAN_ROOM_ORIGINAL"
     # Strictly forbid any copied upstream assets inside mod/assets/
     if ASSETS_DIR.exists():
         shutil.rmtree(ASSETS_DIR)
@@ -622,11 +587,11 @@ def main() -> None:
     ensure_use_jar()
 
     print(
-        f"[ARR_USE_JAR] blocks={len(BLOCKS)} items={len(ITEMS)} "
+        f"[CLEAN_ROOM_ORIGINAL] blocks={len(BLOCKS)} items={len(ITEMS)} "
         f"loot_tables={len(DROPPABLE_BLOCKS)} tags={tag_count} "
         f"recipes={recipes_ok} (skipped={recipes_skip}) "
         f"item_defs={item_defs} bs_fixed={bs_fixed} model_overrides={model_overrides} "
-        f"atlas_sprites={atlas_count} copied_upstream_assets=0"
+        f"atlas_sprites={atlas_count}"
     )
 
 

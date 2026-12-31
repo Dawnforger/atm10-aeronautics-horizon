@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/veridium_cut_polished_slab_connecting_bottom"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/veridium_cut_polished_slab"}}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/quarried_stone"
+    "model": "railcraft:block/quarried_stone"
   }
 }

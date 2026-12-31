@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/dirty_gravel"
+    "model": "chipped:block/dirty_gravel"
   }
 }

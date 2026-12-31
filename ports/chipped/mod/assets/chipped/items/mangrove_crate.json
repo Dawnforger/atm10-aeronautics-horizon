@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/mangrove_crate"
+    "model": "chipped:block/mangrove_crate"
   }
 }

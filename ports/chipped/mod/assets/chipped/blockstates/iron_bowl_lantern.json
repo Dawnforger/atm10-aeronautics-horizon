@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "chipped:block/iron_bowl_lantern"
+    },
+    "hanging=true": {
+      "model": "chipped:block/iron_bowl_lantern"
+    }
+  }
+}

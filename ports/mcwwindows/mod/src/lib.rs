@@ -15,7 +15,7 @@ const INFO_COMMAND: &str = "mcwwindows info";
 
 fn info_message() -> String {
     format!(
-        "Macaw's Windows (mcwwindows): {} blocks, {} items ({} fuel blocks), ARR_USE_JAR",
+        "Macaw's Windows (mcwwindows): {} blocks, {} items ({} fuel blocks), CLEAN_ROOM_ORIGINAL",
         catalog::BLOCK_COUNT,
         catalog::ITEM_COUNT,
         catalog::FUEL_BLOCK_COUNT,
@@ -122,7 +122,7 @@ mod tests {
             assert!(info_message().contains("310 blocks"));
             assert!(info_message().contains("315 items"));
             assert!(info_message().contains("170 fuel blocks"));
-            assert!(info_message().contains("ARR_USE_JAR"));
+            assert!(info_message().contains("CLEAN_ROOM_ORIGINAL"));
 
             assert_eq!(catalog::BLOCK_COUNT, 310);
             assert_eq!(catalog::ITEM_COUNT, 315);

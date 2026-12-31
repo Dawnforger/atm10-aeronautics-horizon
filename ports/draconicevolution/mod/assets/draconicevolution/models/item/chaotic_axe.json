@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "draconicevolution:item/tools/chaotic_axe"
+    "layer0": "draconicevolution:item/chaotic_axe"
   }
 }

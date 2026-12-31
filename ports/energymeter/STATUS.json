@@ -2,7 +2,7 @@
   "port_id": "energymeter",
   "pkg_id": "energymeter",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 76,
   "tests_summary": "22 logic + 8 FakeHost SDK + texture_audit ok=True tex=100% (blk=2/2 itm=2/2 arr=0) + wave_verify 37/37 (8.68s, 0 log_errors) + visual PASS 2/2 (energymeter_fronts.png); cargo-horizon-mod build+check passed (40358 bytes, portable)",

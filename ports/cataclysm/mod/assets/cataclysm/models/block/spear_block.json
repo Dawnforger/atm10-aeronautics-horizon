@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "cross": "cataclysm:block/poison_spear_block"
+    "all": "cataclysm:block/spear_block"
   }
 }

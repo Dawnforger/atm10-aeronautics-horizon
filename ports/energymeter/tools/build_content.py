@@ -43,61 +43,11 @@ def write_json(path: Path, data: object) -> None:
 
 
 def main() -> None:
-    # Start clean so no stale or disallowed files remain.
-    for sub in ("assets", "data"):
+    # Start clean on data/ only; clean-room assets/ are generated separately.
+    for sub in ("data",):
         target = MOD_DIR / sub
         if target.exists():
             shutil.rmtree(target)
-
-    # Clean-room 26.4.1 item definitions pointing to the [[jar]] layer's block models.
-    write_json(
-        MOD_DIR / "assets" / "energymeter" / "items" / "meter.json",
-        {"model": {"type": "minecraft:model", "model": "energymeter:block/meter"}},
-    )
-    write_json(
-        MOD_DIR / "assets" / "energymeter" / "items" / "monitor.json",
-        {"model": {"type": "minecraft:model", "model": "energymeter:block/normal"}},
-    )
-
-    # Clean-room block atlas manifest registering all 32 jar block textures for Horizon 0342a42.
-    block_textures = [
-        "energymeter:block/corner_d",
-        "energymeter:block/corner_d_front",
-        "energymeter:block/corner_dl",
-        "energymeter:block/corner_dl_front",
-        "energymeter:block/corner_dr",
-        "energymeter:block/corner_dr_front",
-        "energymeter:block/corner_l",
-        "energymeter:block/corner_l_front",
-        "energymeter:block/corner_r",
-        "energymeter:block/corner_r_front",
-        "energymeter:block/corner_u",
-        "energymeter:block/corner_u_front",
-        "energymeter:block/corner_ul",
-        "energymeter:block/corner_ul_front",
-        "energymeter:block/corner_ur",
-        "energymeter:block/corner_ur_front",
-        "energymeter:block/horizontal",
-        "energymeter:block/horizontal_front",
-        "energymeter:block/middle",
-        "energymeter:block/middle_front",
-        "energymeter:block/normal",
-        "energymeter:block/normal_front",
-        "energymeter:block/side_d",
-        "energymeter:block/side_d_front",
-        "energymeter:block/side_l",
-        "energymeter:block/side_l_front",
-        "energymeter:block/side_r",
-        "energymeter:block/side_r_front",
-        "energymeter:block/side_u",
-        "energymeter:block/side_u_front",
-        "energymeter:block/vertical",
-        "energymeter:block/vertical_front",
-    ]
-    write_json(
-        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
-        {"sources": [{"type": "minecraft:single", "resource": res} for res in block_textures]},
-    )
 
     # Horizon 26.4.1 block declarations (matching upstream Registration.registerBlock:
     # strength 2.0f, MapColor.METAL, SoundType.METAL, simple block item).

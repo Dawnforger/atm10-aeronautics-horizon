@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "appmek:item/standalone_chemical_p2p_tunnel"
+    "model": "appmek:item/chemical_p2p_tunnel"
   }
 }

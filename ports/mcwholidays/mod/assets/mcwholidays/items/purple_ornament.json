@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/purple_ornament"
+    "model": "mcwholidays:block/purple_ornament"
   }
 }

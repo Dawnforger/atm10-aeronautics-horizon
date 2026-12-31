@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/dark_oak_blinds"
+    "model": "mcwwindows:block/dark_oak_blinds"
   }
 }

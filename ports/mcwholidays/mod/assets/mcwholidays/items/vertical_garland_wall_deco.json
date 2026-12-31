@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/vertical_garland_wall_deco"
+    "model": "mcwholidays:block/vertical_garland_wall_deco"
   }
 }

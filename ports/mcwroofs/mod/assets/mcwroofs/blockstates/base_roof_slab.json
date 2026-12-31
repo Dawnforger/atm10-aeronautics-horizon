@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/base_roof_slab"
+      }
+    }
+  ]
+}

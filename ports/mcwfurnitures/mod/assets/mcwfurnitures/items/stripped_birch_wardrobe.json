@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_birch_wardrobe"
+    "model": "mcwfurnitures:block/stripped_birch_wardrobe"
   }
 }

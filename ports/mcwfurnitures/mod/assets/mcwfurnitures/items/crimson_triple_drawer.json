@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/crimson_triple_drawer"
+    "model": "mcwfurnitures:block/crimson_triple_drawer"
   }
 }

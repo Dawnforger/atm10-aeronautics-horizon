@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/conveyor_belt"
+    "model": "excessive_utilities:block/conveyor_belt"
   }
 }

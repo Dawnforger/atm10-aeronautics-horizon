@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/granite_upper_lower_roof"
+    "model": "mcwroofs:block/granite_upper_lower_roof"
   }
 }

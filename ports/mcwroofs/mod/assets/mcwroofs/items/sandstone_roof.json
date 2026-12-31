@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/sandstone_roof"
+    "model": "mcwroofs:block/sandstone_roof"
   }
 }

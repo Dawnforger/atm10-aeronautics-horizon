@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate mod/assets and mod/data for Better Advancements from its ATM10A jar.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 """
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ JAR_PATH = Path('/home/dawn/Desktop/atm10A server files/mods/BetterAdvancements-
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NAMESPACES = ['betteradvancements']
-ASSET_POLICY = 'ARR_USE_JAR'
+ASSET_POLICY = 'CLEAN_ROOM_ORIGINAL'
 
 
 def main():

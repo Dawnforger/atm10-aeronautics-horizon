@@ -361,12 +361,8 @@ def convert_advancement_26(obj: dict) -> dict:
 
 
 def ensure_client_jar_layer() -> None:
-    """Ensure horizon-mod.toml declares the client-only [[jar]] layer for ARR assets."""
-    manifest = MOD_DIR / "horizon-mod.toml"
-    text = manifest.read_text(encoding="utf-8")
-    if "[[jar]]" in text:
-        return
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/mcwholidays"])
+    """No-op under CLEAN_ROOM_ORIGINAL; no [[jar]] layer is wired."""
+    return
 
 
 def main() -> None:

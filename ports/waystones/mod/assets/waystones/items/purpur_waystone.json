@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/purpur_waystone"
+    "model": "waystones:block/purpur_waystone"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/fertile_hay_block"
+    "model": "chipped:block/fertile_hay_block"
   }
 }

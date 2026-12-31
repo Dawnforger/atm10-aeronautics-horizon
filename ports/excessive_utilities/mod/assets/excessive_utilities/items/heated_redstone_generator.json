@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/heated_redstone_generator"
+    "model": "excessive_utilities:block/heated_redstone_generator"
   }
 }

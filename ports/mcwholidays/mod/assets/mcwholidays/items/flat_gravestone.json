@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/flat_gravestone"
+    "model": "mcwholidays:block/flat_gravestone"
   }
 }

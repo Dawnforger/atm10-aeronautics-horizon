@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "connectedglass:item/tinted_borderless_glass_magenta"
+    "model": "connectedglass:block/tinted_borderless_glass_magenta"
   }
 }

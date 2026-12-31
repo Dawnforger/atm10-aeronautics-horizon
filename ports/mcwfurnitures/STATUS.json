@@ -2,7 +2,7 @@
   "port_id": "mcwfurnitures",
   "pkg_id": "mcwfurnitures",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 94,
   "declared_blocks": 652,
@@ -10,11 +10,13 @@
   "tests_summary": "logic: 15/15 passed, FakeHost SDK: 8/8 passed, check.sh PASS (0 warnings, portable, jar verified, 668,273 B, 1,981 entries, 654 flat recipes, 11 flat advancements w/ plural conditions.recipes, 652 clean loot tables w/ 2 upstream light_gray bugs fixed, 18 atlas entries, 654 item defs, 0 ARR leaks), texture_audit ok=True arr=0, headless 38/38 passed, visual check PASS 12/12",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwfurnitures.hmod",
-  "hmod_sha256": "39bc2a721055f53f9230286f91a6944cdda2182538520e0023d694e4bbc4ad3d",
+  "hmod_sha256": "2351a16cb334a142742a0ea78c280bd365345e943f2bb60b56f272194434a7e4",
   "gaps": [
     "Per-state multi-box VoxelShapes (shapes/collision_shapes) across 33 block classes are not yet emitted; blocks currently use their template full-cube bounds with occludes=false.",
     "Seating uses tagged invisible marker minecraft:armor_stand entities instead of custom mcwfurnitures:chair/couch entity types (exact seat Y offsets 0.3/0.4/0.7 preserved and cleaned up on dismount).",
     "Custom creative tab (TabInit / itemGroup.mcwfurnitures) is not registered (Horizon 0.2 does not declare new custom creative tabs).",
     "CraftingItem hover tooltip (mcwfurnitures.furnitureitem.desc) on cabinet_door and cabinet_drawer is not yet attached."
-  ]
+  ],
+  "hmod_bytes": 1279859,
+  "unique_block_pngs": 26
 }

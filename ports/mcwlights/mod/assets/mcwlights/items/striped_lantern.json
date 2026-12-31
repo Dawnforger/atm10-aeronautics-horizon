@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/striped_lantern"
+    "model": "mcwlights:block/striped_lantern"
   }
 }

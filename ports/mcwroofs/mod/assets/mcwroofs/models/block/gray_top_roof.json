@@ -1,0 +1,7 @@
+{
+  "parent": "mcwroofs:block/tpl_roof_top",
+  "textures": {
+    "mat": "mcwroofs:block/mat_gray",
+    "particle": "mcwroofs:block/mat_gray"
+  }
+}

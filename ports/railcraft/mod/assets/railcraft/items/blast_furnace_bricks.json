@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/blast_furnace_bricks"
+    "model": "railcraft:block/blast_furnace_bricks"
   }
 }

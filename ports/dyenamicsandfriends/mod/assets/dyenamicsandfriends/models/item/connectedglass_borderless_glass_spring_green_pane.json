@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "dyenamicsandfriends:block/cr_cg_borderless_spring_green"
+    "layer0": "dyenamicsandfriends:block/cr_glass_spring_green"
   }
 }

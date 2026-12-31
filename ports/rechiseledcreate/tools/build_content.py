@@ -1,506 +1,298 @@
 #!/usr/bin/env python3
-"""Generate clean-room Horizon 26.4.1 data/item-defs/lang and Rust catalog for Rechiseled: Create.
+"""Generate 100% clean-room original assets for Rechiseled: Create.
 
-Asset policy: ARR_USE_JAR
-- NEVER copies upstream textures, PNGs, sounds, mcmeta, or lang files into mod/assets/ or the .hmod.
-- Client textures and atlas entries are supplied passively from the player's local jar via [[jar]]
-  in mod/horizon-mod.toml (`take = ["assets/rechiseledcreate", "assets/minecraft/atlases"]`).
-- Emits clean-room vanilla-compatible block models (explicit `elements` with tile-(0,0) UV cropping
-  for Fusion 64x64/128x128 connected-texture sheets, zero `fusion:model` loaders, zero foreign
-  `create:`/`rechiseled:` parent dependencies), normalized blockstates, MC 26.4.1 `items/*.json`,
-  loot tables, tags, recipes, lang, and `mod/src/catalog.rs`.
+Asset policy: CLEAN_ROOM_ORIGINAL
+- NEVER opens, reads, traces, or copies any upstream .jar file.
+- Reads declared blocks directly from `mod/data/rechiseledcreate/horizon/block/*.json`.
+- Synthesizes 107 unique 16x16 RGBA pixel-art block PNGs (6 rose quartz +
+  28 Create/vanilla cut stones + 73 wood windows); slabs, stairs, and
+  connecting variants reuse their base block's PNG to conserve atlas headroom.
+- `mechanical_chisel` uses clean-room models referencing vanilla textures (0 custom PNGs).
+- Emits all 242 blockstates, models, MC 26.4.1 items/*.json, lang/en_us.json,
+  and assets/minecraft/atlases/blocks.json (zero [[jar]] refs).
 """
 from __future__ import annotations
 
 import json
+import re
 import shutil
-import struct
-import zipfile
+import sys
 from pathlib import Path
 
-JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/rechiseledcreate-1.1.1-neoforge-mc1.21.jar")
+from PIL import Image
+
+sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
+import cleanroom_art as ca
+
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 MOD_ID = "rechiseledcreate"
 
-# Exact vanilla templates for stone material families (valid Horizon 26.4.1 block IDs).
-STONE_TEMPLATES = {
-    "andesite": ("minecraft:andesite", "minecraft:andesite_slab", "minecraft:andesite_stairs", "minecraft:andesite"),
-    "diorite": ("minecraft:diorite", "minecraft:diorite_slab", "minecraft:diorite_stairs", "minecraft:diorite"),
-    "granite": ("minecraft:granite", "minecraft:granite_slab", "minecraft:granite_stairs", "minecraft:granite"),
-    "deepslate": ("minecraft:deepslate", "minecraft:cobbled_deepslate_slab", "minecraft:cobbled_deepslate_stairs", "minecraft:deepslate"),
-    "calcite": ("minecraft:calcite", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:calcite"),
-    "tuff": ("minecraft:tuff", "minecraft:tuff_slab", "minecraft:tuff_stairs", "minecraft:tuff"),
-    "dripstone": ("minecraft:dripstone_block", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:dripstone_block"),
-    "asurine": ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone"),
-    "crimsite": ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone"),
-    "limestone": ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone"),
-    "ochrum": ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone"),
-    "scorchia": ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone"),
-    "scoria": ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone"),
-    "veridium": ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone"),
-    "rose_quartz": ("minecraft:amethyst_block", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:amethyst_block"),
+# Authentic Create & vanilla palettes (pure public color names/estimates).
+STONE_COLORS: dict[str, tuple[int, int, int]] = {
+    "andesite": (136, 138, 136),
+    "asurine": (88, 118, 146),
+    "calcite": (224, 224, 218),
+    "crimsite": (152, 72, 72),
+    "deepslate": (78, 78, 84),
+    "diorite": (204, 204, 206),
+    "dripstone": (138, 114, 92),
+    "granite": (156, 108, 92),
+    "limestone": (202, 198, 174),
+    "ochrum": (196, 162, 102),
+    "scorchia": (72, 66, 62),
+    "scoria": (118, 92, 74),
+    "tuff": (116, 118, 108),
+    "veridium": (84, 142, 126),
+    "rose_quartz": (226, 118, 154),
+}
+
+WOOD_COLORS: dict[str, tuple[int, int, int]] = {
+    "acacia": (176, 98, 56),
+    "birch": (198, 182, 136),
+    "crimson": (138, 54, 82),
+    "dark_oak": (76, 52, 32),
+    "jungle": (162, 114, 78),
+    "mangrove": (124, 62, 52),
+    "oak": (166, 132, 84),
+    "spruce": (112, 82, 52),
+    "warped": (52, 134, 128),
 }
 
 
 def write_json(path: Path, data: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def clean_generated_dirs() -> None:
-    for rel in (
-        "data/rechiseledcreate",
-        "data/rechiseled",
-        "data/minecraft",
-        "assets/rechiseledcreate",
-        "assets/minecraft",
-    ):
-        target = MOD_DIR / rel
-        if target.exists():
-            shutil.rmtree(target)
+def base_id_for(bid: str) -> str:
+    s = re.sub(r"_(connecting|slab|stairs)$", "", bid)
+    s = re.sub(r"_(connecting|slab|stairs)$", "", s)
+    return s
 
 
-def pretty_name(block_id: str) -> str:
-    """Clean-room display name derived purely from the block ID string."""
-    if block_id == "mechanical_chisel":
-        return "Mechanical Chisel"
-    connecting = block_id.endswith("_connecting")
-    base = block_id[:-11] if connecting else block_id
-    words = [w.capitalize() for w in base.split("_") if w]
-    label = " ".join(words)
-    return f"{label} (Connecting)" if connecting else label
+def make_window_texture(base: str, wood_rgb: tuple[int, int, int], style: str) -> Image.Image:
+    """Synthesize a crisp 16x16 RGBA wooden framed window with distinct mullion patterns."""
+    img = Image.new("RGBA", (16, 16), (176, 218, 232, 84))
+    px = img.load()
+    frame_mid = ca._tint(wood_rgb, 0.96)
+    frame_hi = ca._tint(wood_rgb, 1.18)
+    frame_lo = ca._tint(wood_rgb, 0.64)
+    glint = (232, 248, 255, 195)
+
+    def put_frame(x: int, y: int) -> None:
+        if x == 0 or y == 0:
+            px[x, y] = frame_hi
+        elif x == 15 or y == 15:
+            px[x, y] = frame_lo
+        else:
+            px[x, y] = frame_mid
+
+    # Outer 1px wooden border
+    for i in range(16):
+        put_frame(i, 0)
+        put_frame(i, 15)
+        put_frame(0, i)
+        put_frame(15, i)
+
+    if style == "bars":
+        for y in range(1, 15):
+            for x in (4, 5, 10, 11):
+                px[x, y] = frame_mid if x in (4, 10) else frame_lo
+    elif style == "covered":
+        for x in range(1, 15):
+            px[x, 1] = frame_lo
+            px[x, 14] = frame_hi
+        for y in range(1, 15):
+            px[1, y] = frame_lo
+            px[14, y] = frame_hi
+        for i in range(2, 14):
+            px[i, 7] = frame_mid
+            px[i, 8] = frame_lo
+    elif style == "diagonal":
+        for i in range(1, 15):
+            px[i, i] = frame_mid
+            px[i, 15 - i] = frame_lo
+    elif style == "large":
+        for x, y in ((2, 3), (3, 2), (3, 3), (4, 2), (12, 13), (13, 12)):
+            px[x, y] = glint
+    elif style == "panes":
+        for i in range(1, 15):
+            px[i, 7] = frame_hi
+            px[i, 8] = frame_lo
+            px[7, i] = frame_hi
+            px[8, i] = frame_lo
+    elif style == "rounded":
+        for x, y in ((1, 1), (2, 1), (1, 2), (14, 1), (13, 1), (14, 2), (1, 14), (2, 14), (1, 13), (14, 14), (13, 14), (14, 13)):
+            px[x, y] = frame_mid
+        for x, y in ((4, 3), (5, 3), (4, 4)):
+            px[x, y] = glint
+    elif style == "slim":
+        for y in range(1, 15):
+            px[7, y] = frame_mid
+            px[8, y] = frame_lo
+        for x in range(1, 15):
+            px[x, 5] = frame_mid
+            px[x, 10] = frame_lo
+    elif style == "swirling":
+        pts = [
+            (3, 3), (4, 3), (5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (10, 9), (11, 10), (12, 11), (12, 12),
+            (11, 3), (10, 4), (9, 5), (8, 6), (6, 8), (5, 9), (4, 10), (3, 11),
+        ]
+        for x, y in pts:
+            px[x, y] = frame_mid
+    elif style == "tiles":
+        for i in range(1, 15):
+            px[i, 5] = frame_lo
+            px[i, 10] = frame_lo
+            px[5, i] = frame_lo
+            px[10, i] = frame_lo
+    # Glint highlights
+    for x, y in ((2, 2), (3, 2)):
+        if px[x, y][3] < 200:
+            px[x, y] = glint
+    return img
 
 
-def stone_family_for(block_id: str) -> tuple[str, str, str, str]:
-    for prefix, tpl in STONE_TEMPLATES.items():
-        if block_id.startswith(prefix + "_"):
-            return tpl
-    return ("minecraft:stone", "minecraft:stone_slab", "minecraft:stone_stairs", "minecraft:stone")
+def make_stone_texture(base: str) -> Image.Image:
+    """Synthesize a crisp 16x16 RGBA Create stone / rose quartz texture."""
+    seed = ca._hash_bytes(f"rc:{base}")
+    if base.startswith("rose_quartz_"):
+        col = STONE_COLORS["rose_quartz"]
+        pat = base[len("rose_quartz_"):]
+        if pat == "bricks":
+            return ca._block_bricks(seed, col)
+        if pat == "polished_block":
+            return ca._block_metal(seed, col)
+        if pat == "chiseled":
+            img = ca._block_stone(seed, col)
+            px = img.load()
+            for i in range(16):
+                px[i, 0] = px[i, 15] = px[0, i] = px[15, i] = ca._tint(col, 0.62)
+                px[i, 3] = px[i, 12] = px[3, i] = px[12, i] = ca._tint(col, 0.72)
+            for y in range(6, 10):
+                for x in range(6, 10):
+                    px[x, y] = ca._tint(col, 1.28)
+            return img
+        if pat == "crushed":
+            img = ca._block_stone(seed, col)
+            px = img.load()
+            for y in range(16):
+                for x in range(16):
+                    if ((x * 3 + y * 5) % 7 == 0) or (ca._noise(seed, x, y) < 0.25):
+                        px[x, y] = ca._tint(col, 0.62)
+                    elif ca._noise(seed, x, y) > 0.78:
+                        px[x, y] = ca._tint(col, 1.28)
+            return img
+        if pat == "squares":
+            img = ca._block_stone(seed, col)
+            px = img.load()
+            for y in range(16):
+                for x in range(16):
+                    if x % 8 in (0, 7) or y % 8 in (0, 7):
+                        px[x, y] = ca._tint(col, 0.60)
+                    elif (x // 8 + y // 8) % 2 == 0:
+                        px[x, y] = ca._tint(col, 1.12)
+            return img
+        # tiles
+        img = ca._block_stone(seed, col)
+        px = img.load()
+        for y in range(16):
+            for x in range(16):
+                if x % 4 == 3 or y % 4 == 3:
+                    px[x, y] = ca._tint(col, 0.58)
+                elif x % 4 == 0 or y % 4 == 0:
+                    px[x, y] = ca._tint(col, 1.18)
+        return img
+
+    # <stone>_cut_polished / <stone>_cut_small_brick
+    for stone, rgb in STONE_COLORS.items():
+        if base.startswith(stone + "_"):
+            if base.endswith("_cut_small_brick"):
+                img = Image.new("RGBA", (16, 16))
+                px = img.load()
+                mortar = ca._tint(rgb, 0.56)
+                for y in range(16):
+                    row = y // 4
+                    off = 0 if row % 2 == 0 else 2
+                    for x in range(16):
+                        if y % 4 == 3 or (x + off) % 4 == 3:
+                            px[x, y] = mortar
+                        else:
+                            n = (ca._noise(seed, x, y) - 0.5) * 0.14
+                            hi = 0.08 if y % 4 == 0 else 0.0
+                            px[x, y] = ca._tint(rgb, 0.96 + n + hi)
+                return img
+            # cut_polished
+            img = ca._block_stone(seed, rgb)
+            px = img.load()
+            for i in range(16):
+                px[i, 0] = ca._tint(rgb, 1.18)
+                px[0, i] = ca._tint(rgb, 1.18)
+                px[i, 15] = ca._tint(rgb, 0.62)
+                px[15, i] = ca._tint(rgb, 0.62)
+            return img
+    return ca._block_stone(seed, (142, 142, 142))
 
 
-def block_decl_for(block_id: str, props: tuple[str, ...]) -> dict:
-    if block_id == "mechanical_chisel":
-        return {
-            "template": "minecraft:stone",
-            "item": True,
-            "state_properties": {
-                "axis_along_first": {"type": "boolean"},
-                "facing": {
-                    "type": "enum",
-                    "values": ["down", "up", "north", "south", "east", "west"],
-                },
-                "flipped": {"type": "boolean"},
-            },
-            "default_state": {
-                "axis_along_first": "false",
-                "facing": "up",
-                "flipped": "false",
-            },
-            "properties": {
-                "hardness": 1.5,
-                "explosion_resistance": 6.0,
-                "sounds": "minecraft:stone",
-                "requires_tool": False,
-            },
-        }
-    if props == ("axis",):
-        # Create-style wooden framed windows: inherit translucency/occlusion from minecraft:glass
-        # and declare axis=x/y/z to match upstream blockstates.
-        return {
-            "template": "minecraft:glass",
-            "item": True,
-            "state_properties": {
-                "axis": {"type": "enum", "values": ["x", "y", "z"]},
-            },
-            "default_state": {"axis": "y"},
-            "properties": {
-                "hardness": 0.3,
-                "explosion_resistance": 0.3,
-                "sounds": "minecraft:glass",
-                "requires_tool": False,
-            },
-        }
-    full_tpl, slab_tpl, stair_tpl, sound_block = stone_family_for(block_id)
-    if props == ("type",):
-        return {
-            "template": slab_tpl,
-            "item": True,
-            "properties": {
-                "hardness": 1.5,
-                "explosion_resistance": 6.0,
-                "sounds": sound_block,
-                "requires_tool": True,
-            },
-        }
-    if props == ("facing", "half", "shape"):
-        return {
-            "template": stair_tpl,
-            "item": True,
-            "properties": {
-                "hardness": 1.5,
-                "explosion_resistance": 6.0,
-                "sounds": sound_block,
-                "requires_tool": True,
-            },
-        }
-    return {
-        "template": full_tpl,
-        "item": True,
-        "properties": {
-            "hardness": 1.5,
-            "explosion_resistance": 6.0,
-            "sounds": sound_block,
-            "requires_tool": True,
-        },
+def make_texture_for_base(base: str) -> Image.Image:
+    for wood, rgb in WOOD_COLORS.items():
+        prefix = f"{wood}_window_"
+        if base.startswith(prefix):
+            return make_window_texture(base, rgb, base[len(prefix):])
+    return make_stone_texture(base)
+
+
+def make_mechanical_chisel_models() -> tuple[dict, dict, dict]:
+    """Keep clean-room Mechanical Chisel models referencing vanilla textures (0 custom PNGs)."""
+    def box(frm: list[int], to: list[int], faces: dict[str, tuple[str, tuple[int, int, int, int], str | None]]) -> dict:
+        out = {}
+        for f, (t, uv, c) in faces.items():
+            e: dict[str, object] = {"uv": list(uv), "texture": t}
+            if c is not None:
+                e["cullface"] = c
+            out[f] = e
+        return {"from": frm, "to": to, "faces": out}
+
+    textures = {
+        "base": "minecraft:block/polished_andesite",
+        "frame": "minecraft:block/stonecutter_side",
+        "top": "minecraft:block/stonecutter_top",
+        "bottom": "minecraft:block/stonecutter_bottom",
+        "plate": "minecraft:block/iron_block",
+        "particle": "minecraft:block/stonecutter_top",
     }
-
-
-def loot_table_for(block_id: str, is_slab: bool) -> dict:
-    full_id = f"{MOD_ID}:{block_id}"
-    if is_slab:
-        return {
-            "type": "minecraft:block",
-            "random_sequence": f"{MOD_ID}:blocks/{block_id}",
-            "pools": [
-                {
-                    "rolls": 1,
-                    "entries": [
-                        {
-                            "type": "minecraft:item",
-                            "name": full_id,
-                            "modifier": [
-                                {
-                                    "type": "minecraft:set_count",
-                                    "count": 2,
-                                    "condition": {
-                                        "type": "minecraft:match_block",
-                                        "blocks": full_id,
-                                        "state": {"type": "double"},
-                                    },
-                                },
-                                {"type": "minecraft:explosion_decay"},
-                            ],
-                        }
-                    ],
-                }
-            ],
-        }
-    return {
-        "type": "minecraft:block",
-        "random_sequence": f"{MOD_ID}:blocks/{block_id}",
-        "pools": [
-            {
-                "rolls": 1,
-                "condition": {"type": "minecraft:survives_explosion"},
-                "entries": [
-                    {
-                        "type": "minecraft:item",
-                        "name": full_id,
-                    }
-                ],
-            }
+    vertical = {
+        "textures": textures,
+        "elements": [
+            box([0, 0, 0], [16, 4, 16], {"down": ("#bottom", (0, 0, 16, 16), "down"), "up": ("#base", (0, 0, 16, 16), None), "north": ("#frame", (0, 12, 16, 16), "north"), "south": ("#frame", (0, 12, 16, 16), "south"), "west": ("#frame", (0, 12, 16, 16), "west"), "east": ("#frame", (0, 12, 16, 16), "east")}),
+            box([0, 4, 0], [16, 12, 16], {"up": ("#top", (0, 0, 16, 16), None), "north": ("#plate", (0, 4, 16, 12), "north"), "south": ("#plate", (0, 4, 16, 12), "south"), "west": ("#frame", (0, 4, 16, 12), "west"), "east": ("#frame", (0, 4, 16, 12), "east")}),
+            box([0, 12, 2], [16, 14, 14], {"up": ("#top", (0, 2, 16, 14), None), "down": ("#plate", (0, 2, 16, 14), None), "north": ("#plate", (0, 12, 16, 14), None), "south": ("#plate", (0, 12, 16, 14), None), "west": ("#plate", (2, 12, 14, 14), "west"), "east": ("#plate", (2, 12, 14, 14), "east")}),
         ],
     }
-
-
-def png_dimensions_from_bytes(data: bytes) -> tuple[int, int]:
-    """Read width/height from a PNG IHDR header in memory (never copies media bytes)."""
-    assert data[:8] == b"\x89PNG\r\n\x1a\n", "invalid PNG header"
-    return struct.unpack(">II", data[16:24])
-
-
-def uv_scale_for(tex_id: str, tex_sizes: dict[str, tuple[int, int]]) -> float:
-    """Return UV scale mapping a full 16x16 logical tile onto tile (0,0) of a Fusion sheet."""
-    w, h = tex_sizes.get(tex_id, (16, 16))
-    if w != h or w not in (16, 64, 128):
-        return 1.0
-    return 16.0 / float(w)
-
-
-def scaled_uv(coords: tuple[float, float, float, float], scale: float) -> list[int | float]:
-    out: list[int | float] = []
-    for v in coords:
-        sv = v * scale
-        out.append(int(sv) if abs(sv - round(sv)) < 1e-6 else round(sv, 4))
-    return out
-
-
-def standard_display_block() -> dict:
-    """Clean-room display transforms matching vanilla block items."""
-    return {
-        "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
-        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
-        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
-        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
-        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
-        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
-    }
-
-
-def make_cube_model(face_textures: dict[str, str], tex_sizes: dict[str, tuple[int, int]]) -> dict:
-    """Clean-room full-cube model referencing [[jar]] textures with Fusion tile-(0,0) UV cropping."""
-    textures: dict[str, str] = {}
-    faces: dict[str, dict] = {}
-    for face in ("down", "up", "north", "south", "west", "east"):
-        tex = face_textures[face]
-        textures[face] = tex
-        s = uv_scale_for(tex, tex_sizes)
-        faces[face] = {
-            "uv": scaled_uv((0, 0, 16, 16), s),
-            "texture": f"#{face}",
-            "cullface": face,
-        }
-    textures["particle"] = face_textures.get("particle", face_textures["north"])
-    return {
-        "display": standard_display_block(),
+    horizontal = {
         "textures": textures,
-        "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces}],
+        "elements": [
+            box([0, 0, 0], [16, 16, 4], {"down": ("#frame", (0, 0, 16, 4), "down"), "up": ("#frame", (0, 0, 16, 4), "up"), "north": ("#bottom", (0, 0, 16, 16), "north"), "south": ("#base", (0, 0, 16, 16), None), "west": ("#frame", (0, 0, 4, 16), "west"), "east": ("#frame", (12, 0, 16, 16), "east")}),
+            box([0, 0, 4], [16, 16, 12], {"down": ("#plate", (0, 4, 16, 12), "down"), "up": ("#plate", (0, 4, 16, 12), "up"), "south": ("#top", (0, 0, 16, 16), None), "west": ("#frame", (4, 0, 12, 16), "west"), "east": ("#frame", (4, 0, 12, 16), "east")}),
+        ],
     }
+    vert = f"{MOD_ID}:block/mechanical_chisel"
+    horiz = f"{MOD_ID}:block/mechanical_chisel_horizontal"
+    variants = {}
+    for aaf in ("false", "true"):
+        for fl in ("false", "true"):
+            variants[f"axis_along_first={aaf},facing=up,flipped={fl}"] = {"model": vert}
+            variants[f"axis_along_first={aaf},facing=down,flipped={fl}"] = {"model": vert, "x": 180}
+            variants[f"axis_along_first={aaf},facing=south,flipped={fl}"] = {"model": horiz}
+            variants[f"axis_along_first={aaf},facing=north,flipped={fl}"] = {"model": horiz, "y": 180}
+            variants[f"axis_along_first={aaf},facing=west,flipped={fl}"] = {"model": horiz, "y": 90}
+            variants[f"axis_along_first={aaf},facing=east,flipped={fl}"] = {"model": horiz, "y": 270}
+    return vertical, horizontal, {"variants": variants}
 
 
-def make_box(
-    frm: list[int],
-    to: list[int],
-    face_specs: dict[str, tuple[str, tuple[float, float, float, float], str | None]],
-    tex_scale: float,
-) -> dict:
-    faces: dict[str, dict] = {}
-    for face, (tex_key, uv, cull) in face_specs.items():
-        entry: dict = {"uv": scaled_uv(uv, tex_scale), "texture": tex_key}
-        if cull is not None:
-            entry["cullface"] = cull
-        faces[face] = entry
-    return {"from": frm, "to": to, "faces": faces}
-
-
-def make_slab_model(
-    tex_id: str,
-    variant: str,
-    tex_sizes: dict[str, tuple[int, int]],
-) -> dict:
-    """Clean-room slab model (`bottom`, `top`, `double`) with UV scaling."""
-    s = uv_scale_for(tex_id, tex_sizes)
-    textures = {"bottom": tex_id, "top": tex_id, "side": tex_id, "particle": tex_id}
-    if variant == "double":
-        return make_cube_model(
-            {
-                "down": tex_id,
-                "up": tex_id,
-                "north": tex_id,
-                "south": tex_id,
-                "west": tex_id,
-                "east": tex_id,
-                "particle": tex_id,
-            },
-            tex_sizes,
-        )
-    if variant == "bottom":
-        el = make_box(
-            [0, 0, 0],
-            [16, 8, 16],
-            {
-                "down": ("#bottom", (0, 0, 16, 16), "down"),
-                "up": ("#top", (0, 0, 16, 16), None),
-                "north": ("#side", (0, 8, 16, 16), "north"),
-                "south": ("#side", (0, 8, 16, 16), "south"),
-                "west": ("#side", (0, 8, 16, 16), "west"),
-                "east": ("#side", (0, 8, 16, 16), "east"),
-            },
-            s,
-        )
-    else:  # top
-        el = make_box(
-            [0, 8, 0],
-            [16, 16, 16],
-            {
-                "down": ("#bottom", (0, 0, 16, 16), None),
-                "up": ("#top", (0, 0, 16, 16), "up"),
-                "north": ("#side", (0, 0, 16, 8), "north"),
-                "south": ("#side", (0, 0, 16, 8), "south"),
-                "west": ("#side", (0, 0, 16, 8), "west"),
-                "east": ("#side", (0, 0, 16, 8), "east"),
-            },
-            s,
-        )
-    return {
-        "display": standard_display_block(),
-        "textures": textures,
-        "elements": [el],
-    }
-
-
-def make_stair_model(
-    tex_id: str,
-    variant: str,
-    tex_sizes: dict[str, tuple[int, int]],
-) -> dict:
-    """Clean-room stair model (`bottom`, `top`, `inner_bottom`, `inner_top`, `outer_bottom`, `outer_top`)."""
-    s = uv_scale_for(tex_id, tex_sizes)
-    textures = {"bottom": tex_id, "top": tex_id, "side": tex_id, "particle": tex_id}
-    is_top = variant.endswith("_top") or variant == "top"
-
-    if not is_top:
-        els = [
-            make_box(
-                [0, 0, 0],
-                [16, 8, 16],
-                {
-                    "down": ("#bottom", (0, 0, 16, 16), "down"),
-                    "up": ("#top", (0, 0, 16, 16), None),
-                    "north": ("#side", (0, 8, 16, 16), "north"),
-                    "south": ("#side", (0, 8, 16, 16), "south"),
-                    "west": ("#side", (0, 8, 16, 16), "west"),
-                    "east": ("#side", (0, 8, 16, 16), "east"),
-                },
-                s,
-            )
-        ]
-        if variant == "bottom":
-            els.append(
-                make_box(
-                    [8, 8, 0],
-                    [16, 16, 16],
-                    {
-                        "up": ("#top", (8, 0, 16, 16), "up"),
-                        "north": ("#side", (0, 0, 8, 8), "north"),
-                        "south": ("#side", (8, 0, 16, 8), "south"),
-                        "west": ("#side", (0, 0, 16, 8), None),
-                        "east": ("#side", (0, 0, 16, 8), "east"),
-                    },
-                    s,
-                )
-            )
-        elif variant == "inner_bottom":
-            els.append(
-                make_box(
-                    [8, 8, 0],
-                    [16, 16, 16],
-                    {
-                        "up": ("#top", (8, 0, 16, 16), "up"),
-                        "north": ("#side", (0, 0, 8, 8), "north"),
-                        "south": ("#side", (8, 0, 16, 8), "south"),
-                        "west": ("#side", (0, 0, 16, 8), None),
-                        "east": ("#side", (0, 0, 16, 8), "east"),
-                    },
-                    s,
-                )
-            )
-            els.append(
-                make_box(
-                    [0, 8, 8],
-                    [8, 16, 16],
-                    {
-                        "up": ("#top", (0, 8, 8, 16), "up"),
-                        "north": ("#side", (8, 0, 16, 8), None),
-                        "south": ("#side", (0, 0, 8, 8), "south"),
-                        "west": ("#side", (8, 0, 16, 8), "west"),
-                    },
-                    s,
-                )
-            )
-        else:  # outer_bottom
-            els.append(
-                make_box(
-                    [8, 8, 8],
-                    [16, 16, 16],
-                    {
-                        "up": ("#top", (8, 8, 16, 16), "up"),
-                        "north": ("#side", (0, 0, 8, 8), None),
-                        "south": ("#side", (8, 0, 16, 8), "south"),
-                        "west": ("#side", (8, 0, 16, 8), None),
-                        "east": ("#side", (0, 0, 8, 8), "east"),
-                    },
-                    s,
-                )
-            )
-    else:
-        els = [
-            make_box(
-                [0, 8, 0],
-                [16, 16, 16],
-                {
-                    "down": ("#bottom", (0, 0, 16, 16), None),
-                    "up": ("#top", (0, 0, 16, 16), "up"),
-                    "north": ("#side", (0, 0, 16, 8), "north"),
-                    "south": ("#side", (0, 0, 16, 8), "south"),
-                    "west": ("#side", (0, 0, 16, 8), "west"),
-                    "east": ("#side", (0, 0, 16, 8), "east"),
-                },
-                s,
-            )
-        ]
-        if variant == "top":
-            els.append(
-                make_box(
-                    [8, 0, 0],
-                    [16, 8, 16],
-                    {
-                        "down": ("#bottom", (8, 0, 16, 16), "down"),
-                        "north": ("#side", (0, 8, 8, 16), "north"),
-                        "south": ("#side", (8, 8, 16, 16), "south"),
-                        "west": ("#side", (0, 8, 16, 16), None),
-                        "east": ("#side", (0, 8, 16, 16), "east"),
-                    },
-                    s,
-                )
-            )
-        elif variant == "inner_top":
-            els.append(
-                make_box(
-                    [8, 0, 0],
-                    [16, 8, 16],
-                    {
-                        "down": ("#bottom", (8, 0, 16, 16), "down"),
-                        "north": ("#side", (0, 8, 8, 16), "north"),
-                        "south": ("#side", (8, 8, 16, 16), "south"),
-                        "west": ("#side", (0, 8, 16, 16), None),
-                        "east": ("#side", (0, 8, 16, 16), "east"),
-                    },
-                    s,
-                )
-            )
-            els.append(
-                make_box(
-                    [0, 0, 8],
-                    [8, 8, 16],
-                    {
-                        "down": ("#bottom", (0, 8, 8, 16), "down"),
-                        "north": ("#side", (8, 8, 16, 16), None),
-                        "south": ("#side", (0, 8, 8, 16), "south"),
-                        "west": ("#side", (8, 8, 16, 16), "west"),
-                    },
-                    s,
-                )
-            )
-        else:  # outer_top
-            els.append(
-                make_box(
-                    [8, 0, 8],
-                    [16, 8, 16],
-                    {
-                        "down": ("#bottom", (8, 8, 16, 16), "down"),
-                        "north": ("#side", (0, 8, 8, 16), None),
-                        "south": ("#side", (8, 8, 16, 16), "south"),
-                        "west": ("#side", (8, 8, 16, 16), None),
-                        "east": ("#side", (0, 8, 8, 16), "east"),
-                    },
-                    s,
-                )
-            )
-
-    return {
-        "display": standard_display_block(),
-        "textures": textures,
-        "elements": els,
-    }
-
-
-def make_stair_blockstate(bid: str) -> dict:
-    """Clean-room stair blockstate with explicit top/bottom models and no uvlock so tile-(0,0) UVs stay intact."""
-    variants: dict[str, dict] = {}
-    base = f"{MOD_ID}:block/{bid}"
-    # Matches vanilla stairs rotation conventions for our +X step base models.
+def make_stair_blockstate(base_ref: str) -> dict:
+    variants: dict[str, dict[str, object]] = {}
     rot_table = {
         ("east", "straight"): ("", None),
         ("east", "inner_left"): ("_inner", 270),
@@ -523,545 +315,117 @@ def make_stair_blockstate(bid: str) -> dict:
         ("west", "outer_left"): ("_outer", 90),
         ("west", "outer_right"): ("_outer", 180),
     }
-    for (facing, shape), (prefix, y_rot) in rot_table.items():
+    for (facing, shape), (sfx, y_rot) in rot_table.items():
         for half in ("bottom", "top"):
-            entry: dict = {"model": f"{base}{prefix}_{half}"}
+            entry: dict[str, object] = {"model": f"{base_ref}{sfx}"}
             if y_rot is not None:
                 entry["y"] = y_rot
+            if half == "top":
+                entry["x"] = 180
             variants[f"facing={facing},half={half},shape={shape}"] = entry
     return {"variants": variants}
 
 
-def make_mechanical_chisel_models() -> tuple[dict, dict, dict]:
-    """Clean-room Mechanical Chisel vertical/horizontal models & normalized blockstate using vanilla textures."""
-    textures = {
-        "base": "minecraft:block/polished_andesite",
-        "frame": "minecraft:block/stonecutter_side",
-        "top": "minecraft:block/stonecutter_top",
-        "bottom": "minecraft:block/stonecutter_bottom",
-        "plate": "minecraft:block/iron_block",
-        "particle": "minecraft:block/stonecutter_top",
-    }
-    vertical = {
-        "display": standard_display_block(),
-        "textures": textures,
-        "elements": [
-            make_box(
-                [0, 0, 0],
-                [16, 4, 16],
-                {
-                    "down": ("#bottom", (0, 0, 16, 16), "down"),
-                    "up": ("#base", (0, 0, 16, 16), None),
-                    "north": ("#frame", (0, 12, 16, 16), "north"),
-                    "south": ("#frame", (0, 12, 16, 16), "south"),
-                    "west": ("#frame", (0, 12, 16, 16), "west"),
-                    "east": ("#frame", (0, 12, 16, 16), "east"),
-                },
-                1.0,
-            ),
-            make_box(
-                [0, 4, 0],
-                [3, 12, 16],
-                {
-                    "up": ("#base", (0, 0, 3, 16), None),
-                    "north": ("#base", (13, 4, 16, 12), "north"),
-                    "south": ("#base", (0, 4, 3, 12), "south"),
-                    "west": ("#frame", (0, 4, 16, 12), "west"),
-                    "east": ("#base", (0, 4, 16, 12), None),
-                },
-                1.0,
-            ),
-            make_box(
-                [13, 4, 0],
-                [16, 12, 16],
-                {
-                    "up": ("#base", (13, 0, 16, 16), None),
-                    "north": ("#base", (0, 4, 3, 12), "north"),
-                    "south": ("#base", (13, 4, 16, 12), "south"),
-                    "west": ("#base", (0, 4, 16, 12), None),
-                    "east": ("#frame", (0, 4, 16, 12), "east"),
-                },
-                1.0,
-            ),
-            make_box(
-                [3, 4, 2],
-                [13, 12, 14],
-                {
-                    "up": ("#top", (3, 2, 13, 14), None),
-                    "north": ("#plate", (3, 4, 13, 12), None),
-                    "south": ("#plate", (3, 4, 13, 12), None),
-                },
-                1.0,
-            ),
-            make_box(
-                [0, 12, 2],
-                [16, 14, 14],
-                {
-                    "up": ("#top", (0, 2, 16, 14), None),
-                    "down": ("#plate", (0, 2, 16, 14), None),
-                    "north": ("#plate", (0, 12, 16, 14), None),
-                    "south": ("#plate", (0, 12, 16, 14), None),
-                    "west": ("#plate", (2, 12, 14, 14), "west"),
-                    "east": ("#plate", (2, 12, 14, 14), "east"),
-                },
-                1.0,
-            ),
-        ],
-    }
-    horizontal = {
-        "display": standard_display_block(),
-        "textures": textures,
-        "elements": [
-            make_box(
-                [0, 0, 0],
-                [16, 16, 4],
-                {
-                    "down": ("#frame", (0, 0, 16, 4), "down"),
-                    "up": ("#frame", (0, 0, 16, 4), "up"),
-                    "north": ("#bottom", (0, 0, 16, 16), "north"),
-                    "south": ("#base", (0, 0, 16, 16), None),
-                    "west": ("#frame", (0, 0, 4, 16), "west"),
-                    "east": ("#frame", (12, 0, 16, 16), "east"),
-                },
-                1.0,
-            ),
-            make_box(
-                [0, 0, 4],
-                [3, 16, 12],
-                {
-                    "down": ("#base", (0, 4, 3, 12), "down"),
-                    "up": ("#base", (0, 4, 3, 12), "up"),
-                    "west": ("#frame", (4, 0, 12, 16), "west"),
-                    "east": ("#base", (4, 0, 12, 16), None),
-                    "south": ("#base", (0, 0, 3, 16), None),
-                },
-                1.0,
-            ),
-            make_box(
-                [13, 0, 4],
-                [16, 16, 12],
-                {
-                    "down": ("#base", (13, 4, 16, 12), "down"),
-                    "up": ("#base", (13, 4, 16, 12), "up"),
-                    "west": ("#base", (4, 0, 12, 16), None),
-                    "east": ("#frame", (4, 0, 12, 16), "east"),
-                    "south": ("#base", (13, 0, 16, 16), None),
-                },
-                1.0,
-            ),
-            make_box(
-                [3, 2, 4],
-                [13, 14, 12],
-                {
-                    "down": ("#plate", (3, 4, 13, 12), None),
-                    "up": ("#plate", (3, 4, 13, 12), None),
-                    "south": ("#top", (3, 2, 13, 14), None),
-                },
-                1.0,
-            ),
-            make_box(
-                [0, 2, 12],
-                [16, 14, 14],
-                {
-                    "down": ("#plate", (0, 12, 16, 14), None),
-                    "up": ("#plate", (0, 12, 16, 14), None),
-                    "south": ("#top", (0, 2, 16, 14), None),
-                    "north": ("#plate", (0, 2, 16, 14), None),
-                    "west": ("#plate", (12, 2, 14, 14), "west"),
-                    "east": ("#plate", (12, 2, 14, 14), "east"),
-                },
-                1.0,
-            ),
-        ],
-    }
-    vert = f"{MOD_ID}:block/mechanical_chisel"
-    horiz = f"{MOD_ID}:block/mechanical_chisel_horizontal"
-    # Normalized rotations (upstream had y=450 -> y=90).
-    blockstate = {
-        "variants": {
-            "axis_along_first=false,facing=down,flipped=false": {"model": vert, "x": 180},
-            "axis_along_first=false,facing=down,flipped=true": {"model": vert, "x": 180, "y": 180},
-            "axis_along_first=false,facing=east,flipped=false": {"model": horiz, "y": 270},
-            "axis_along_first=false,facing=east,flipped=true": {"model": horiz, "y": 270},
-            "axis_along_first=false,facing=north,flipped=false": {"model": horiz, "y": 180},
-            "axis_along_first=false,facing=north,flipped=true": {"model": horiz, "y": 180},
-            "axis_along_first=false,facing=south,flipped=false": {"model": horiz},
-            "axis_along_first=false,facing=south,flipped=true": {"model": horiz},
-            "axis_along_first=false,facing=up,flipped=false": {"model": vert},
-            "axis_along_first=false,facing=up,flipped=true": {"model": vert, "y": 180},
-            "axis_along_first=false,facing=west,flipped=false": {"model": horiz, "y": 90},
-            "axis_along_first=false,facing=west,flipped=true": {"model": horiz, "y": 90},
-            "axis_along_first=true,facing=down,flipped=false": {"model": vert, "x": 180, "y": 270},
-            "axis_along_first=true,facing=down,flipped=true": {"model": vert, "x": 180, "y": 90},
-            "axis_along_first=true,facing=east,flipped=false": {"model": horiz, "y": 270},
-            "axis_along_first=true,facing=east,flipped=true": {"model": horiz, "y": 270},
-            "axis_along_first=true,facing=north,flipped=false": {"model": horiz, "y": 180},
-            "axis_along_first=true,facing=north,flipped=true": {"model": horiz, "y": 180},
-            "axis_along_first=true,facing=south,flipped=false": {"model": horiz},
-            "axis_along_first=true,facing=south,flipped=true": {"model": horiz},
-            "axis_along_first=true,facing=up,flipped=false": {"model": vert, "y": 270},
-            "axis_along_first=true,facing=up,flipped=true": {"model": vert, "y": 90},
-            "axis_along_first=true,facing=west,flipped=false": {"model": horiz, "y": 90},
-            "axis_along_first=true,facing=west,flipped=true": {"model": horiz, "y": 90},
-        }
-    }
-    return vertical, horizontal, blockstate
-
-
-def rust_opt_str(val: str | None) -> str:
-    return f'Some("{val}")' if val else "None"
-
-
-def worth_to_halves(val: object, default: int) -> int:
-    if isinstance(val, (int, float)):
-        return max(1, int(round(val * 2)))
-    return default
-
-
-def parse_chiseling_entry(entry: object) -> dict:
-    if isinstance(entry, str):
-        return {
-            "block": entry,
-            "connecting_block": None,
-            "slab": None,
-            "slab_halves": 1,
-            "connecting_slab": None,
-            "connecting_slab_halves": 1,
-            "stairs": None,
-            "connecting_stairs": None,
-        }
-    assert isinstance(entry, dict)
-    return {
-        "block": entry.get("block"),
-        "connecting_block": entry.get("connecting_block"),
-        "slab": entry.get("slab"),
-        "slab_halves": worth_to_halves(entry.get("slab_worth"), 1),
-        "connecting_slab": entry.get("connecting_slab"),
-        "connecting_slab_halves": worth_to_halves(entry.get("connecting_slab_worth"), 1),
-        "stairs": entry.get("stairs"),
-        "connecting_stairs": entry.get("connecting_stairs"),
-    }
-
-
-def write_catalog_rs(
-    all_blocks: list[str],
-    window_blocks: list[str],
-    full_blocks: list[str],
-    slab_blocks: list[str],
-    stair_blocks: list[str],
-    families: list[tuple[str, list[dict]]],
-) -> None:
-    lines: list[str] = [
-        "// @generated by tools/build_content.py from jar metadata — do not edit manually.",
-        "//! Clean-room block and chiseling recipe catalog for Rechiseled: Create (zero Horizon types).",
-        "",
-        "/// One entry inside a chiseling family.",
-        "#[derive(Debug, Clone, Copy, PartialEq, Eq)]",
-        "pub struct ChiselingEntryDef {",
-        "    pub block: Option<&'static str>,",
-        "    pub connecting_block: Option<&'static str>,",
-        "    pub slab: Option<&'static str>,",
-        "    pub slab_halves: u32,",
-        "    pub connecting_slab: Option<&'static str>,",
-        "    pub connecting_slab_halves: u32,",
-        "    pub stairs: Option<&'static str>,",
-        "    pub connecting_stairs: Option<&'static str>,",
-        "}",
-        "",
-        "/// One named chiseling recipe family.",
-        "#[derive(Debug, Clone, Copy, PartialEq, Eq)]",
-        "pub struct ChiselingFamilyDef {",
-        "    pub id: &'static str,",
-        "    pub entries: &'static [ChiselingEntryDef],",
-        "}",
-        "",
-    ]
-
-    def emit_slice(name: str, items: list[str]) -> None:
-        lines.append(f"pub const {name}: &[&str] = &[")
-        for item in items:
-            lines.append(f'    "{MOD_ID}:{item}",')
-        lines.append("];")
-        lines.append("")
-
-    emit_slice("ALL_BLOCKS", all_blocks)
-    emit_slice("WINDOW_BLOCKS", window_blocks)
-    emit_slice("FULL_BLOCKS", full_blocks)
-    emit_slice("SLAB_BLOCKS", slab_blocks)
-    emit_slice("STAIR_BLOCKS", stair_blocks)
-
-    lines.append("pub const CHISELING_FAMILIES: &[ChiselingFamilyDef] = &[")
-    for fam_id, entries in families:
-        lines.append("    ChiselingFamilyDef {")
-        lines.append(f'        id: "{fam_id}",')
-        lines.append("        entries: &[")
-        for e in entries:
-            lines.append(
-                "            ChiselingEntryDef { "
-                f"block: {rust_opt_str(e['block'])}, "
-                f"connecting_block: {rust_opt_str(e['connecting_block'])}, "
-                f"slab: {rust_opt_str(e['slab'])}, "
-                f"slab_halves: {e['slab_halves']}, "
-                f"connecting_slab: {rust_opt_str(e['connecting_slab'])}, "
-                f"connecting_slab_halves: {e['connecting_slab_halves']}, "
-                f"stairs: {rust_opt_str(e['stairs'])}, "
-                f"connecting_stairs: {rust_opt_str(e['connecting_stairs'])} "
-                "},"
-            )
-        lines.append("        ],")
-        lines.append("    },")
-    lines.append("];")
-    lines.append("")
-
-    out_path = MOD_DIR / "src" / "catalog.rs"
-    out_path.write_text("\n".join(lines), encoding="utf-8")
-
-
 def main() -> None:
-    clean_generated_dirs()
+    assets_dir = MOD_DIR / "assets"
+    if assets_dir.exists():
+        shutil.rmtree(assets_dir)
+    assets_dir.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(JAR_PATH) as z:
-        names = sorted(z.namelist())
-        name_set = set(names)
-        tex_sizes: dict[str, tuple[int, int]] = {}
-        for n in names:
-            if n.startswith("assets/rechiseledcreate/textures/") and n.endswith(".png"):
-                rel = n[len("assets/rechiseledcreate/textures/"):-4]
-                tex_sizes[f"{MOD_ID}:{rel}"] = png_dimensions_from_bytes(z.read(n))
+    block_dir = MOD_DIR / "data" / MOD_ID / "horizon" / "block"
+    block_files = sorted(block_dir.glob("*.json"))
 
-        block_props: dict[str, tuple[str, ...]] = {}
-        block_tex_refs: dict[str, dict[str, str]] = {}
-        for n in names:
-            if n.startswith("assets/rechiseledcreate/blockstates/") and n.endswith(".json"):
-                bid = n.split("/")[-1][:-5]
-                data = json.loads(z.read(n).decode("utf-8"))
-                keys = sorted(data.get("variants", {}).keys())
-                props = tuple(sorted(p.split("=")[0] for p in keys[0].split(",") if "=" in p)) if keys else ()
-                block_props[bid] = props
-                if bid == "mechanical_chisel":
-                    continue
-                if props == ("type",):
-                    mpath = f"assets/rechiseledcreate/models/block/{bid}_bottom.json"
-                elif props == ("facing", "half", "shape"):
-                    mpath = f"assets/rechiseledcreate/models/block/{bid}_bottom.json"
-                else:
-                    mpath = f"assets/rechiseledcreate/models/block/{bid}.json"
-                if mpath in name_set:
-                    mjson = json.loads(z.read(mpath).decode("utf-8"))
-                    block_tex_refs[bid] = {
-                        k: v for k, v in (mjson.get("textures") or {}).items() if isinstance(v, str)
-                    }
+    # Mechanical chisel (vanilla textures only)
+    mc_v, mc_h, mc_bs = make_mechanical_chisel_models()
+    mb = assets_dir / MOD_ID / "models" / "block"
+    bs_dir = assets_dir / MOD_ID / "blockstates"
+    items_dir = assets_dir / MOD_ID / "items"
+    write_json(mb / "mechanical_chisel.json", mc_v)
+    write_json(mb / "mechanical_chisel_horizontal.json", mc_h)
+    write_json(bs_dir / "mechanical_chisel.json", mc_bs)
+    write_json(items_dir / "mechanical_chisel.json", {"model": {"type": "minecraft:model", "model": f"{MOD_ID}:block/mechanical_chisel"}})
 
-        axe_tag = json.loads(z.read("data/minecraft/tags/block/mineable/axe.json").decode("utf-8"))
-        pickaxe_tag = json.loads(z.read("data/minecraft/tags/block/mineable/pickaxe.json").decode("utf-8"))
-
-        families: list[tuple[str, list[dict]]] = []
-        for n in names:
-            if "/chiseling_recipes/" not in n or not n.endswith(".json"):
-                continue
-            parts = n.split("/")
-            ns, fname = parts[1], parts[-1][:-5]
-            fam_id = f"{MOD_ID}:{fname}" if ns == MOD_ID else f"{MOD_ID}:{fname}_create"
-            raw = json.loads(z.read(n).decode("utf-8"))
-            entries = [parse_chiseling_entry(e) for e in raw.get("entries", [])]
-            families.append((fam_id, entries))
-            # Store all chiseling recipe metadata cleanly under our own namespace only.
-            out_name = fname if ns == MOD_ID else f"{fname}_create"
-            write_json(
-                MOD_DIR / "data" / MOD_ID / "chiseling_recipe" / f"{out_name}.json",
-                {
-                    "type": f"{MOD_ID}:chiseling",
-                    "source_family": f"{ns}:{fname}",
-                    "overwrite": bool(raw.get("overwrite", False)),
-                    "entries": entries,
-                },
-            )
-
-    all_blocks = sorted(block_props.keys())
-    window_blocks = [b for b in all_blocks if block_props[b] == ("axis",)]
-    full_blocks = [b for b in all_blocks if block_props[b] == ()]
-    slab_blocks = [b for b in all_blocks if block_props[b] == ("type",)]
-    stair_blocks = [b for b in all_blocks if block_props[b] == ("facing", "half", "shape")]
-
+    generated_bases: set[str] = set()
+    written_models: set[str] = set()
     lang: dict[str, str] = {
         f"itemGroup.{MOD_ID}.main": "Rechiseled: Create",
+        f"block.{MOD_ID}.mechanical_chisel": "Mechanical Chisel",
     }
 
-    models_written = 0
-    blockstates_written = 0
-    atlas_textures: set[str] = set()
-    mc_vert, mc_horiz, mc_bs = make_mechanical_chisel_models()
-    write_json(MOD_DIR / "assets" / MOD_ID / "models" / "block" / "mechanical_chisel.json", mc_vert)
-    write_json(MOD_DIR / "assets" / MOD_ID / "models" / "block" / "mechanical_chisel_horizontal.json", mc_horiz)
+    for bf in block_files:
+        bid = bf.stem
+        if bid == "mechanical_chisel":
+            continue
+        decl = json.loads(bf.read_text(encoding="utf-8"))
+        tmpl = str(decl.get("template", "minecraft:stone"))
+        props = set((decl.get("state_properties") or {}).keys())
+
+        base = base_id_for(bid)
+        tex_ref = f"{MOD_ID}:block/{base}"
+        if base not in generated_bases:
+            ca.save_png(make_texture_for_base(base), assets_dir / MOD_ID / "textures" / "block" / f"{base}.png")
+            generated_bases.add(base)
+            write_json(mb / f"{base}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tex_ref}})
+            written_models.add(base)
+
+        if tmpl.endswith("_slab"):
+            for sfx, parent in (("slab", "minecraft:block/slab"), ("slab_top", "minecraft:block/slab_top")):
+                mname = f"{base}_{sfx}"
+                if mname not in written_models:
+                    write_json(mb / f"{mname}.json", {"parent": parent, "textures": {"bottom": tex_ref, "top": tex_ref, "side": tex_ref}})
+                    written_models.add(mname)
+            write_json(
+                bs_dir / f"{bid}.json",
+                {
+                    "variants": {
+                        "type=bottom": {"model": f"{MOD_ID}:block/{base}_slab"},
+                        "type=top": {"model": f"{MOD_ID}:block/{base}_slab_top"},
+                        "type=double": {"model": f"{MOD_ID}:block/{base}"},
+                    }
+                },
+            )
+            item_model = f"{MOD_ID}:block/{base}_slab"
+        elif tmpl.endswith("_stairs"):
+            for sfx, parent in (
+                ("stairs", "minecraft:block/stairs"),
+                ("stairs_inner", "minecraft:block/inner_stairs"),
+                ("stairs_outer", "minecraft:block/outer_stairs"),
+            ):
+                mname = f"{base}_{sfx}"
+                if mname not in written_models:
+                    write_json(mb / f"{mname}.json", {"parent": parent, "textures": {"bottom": tex_ref, "top": tex_ref, "side": tex_ref}})
+                    written_models.add(mname)
+            write_json(bs_dir / f"{bid}.json", make_stair_blockstate(f"{MOD_ID}:block/{base}_stairs"))
+            item_model = f"{MOD_ID}:block/{base}_stairs"
+        elif "axis" in props:
+            write_json(
+                bs_dir / f"{bid}.json",
+                {
+                    "variants": {
+                        "axis=x": {"model": f"{MOD_ID}:block/{base}", "x": 90, "y": 90},
+                        "axis=y": {"model": f"{MOD_ID}:block/{base}"},
+                        "axis=z": {"model": f"{MOD_ID}:block/{base}", "x": 90},
+                    }
+                },
+            )
+            item_model = f"{MOD_ID}:block/{base}"
+        else:
+            write_json(bs_dir / f"{bid}.json", {"variants": {"": {"model": f"{MOD_ID}:block/{base}"}}})
+            item_model = f"{MOD_ID}:block/{base}"
+
+        write_json(items_dir / f"{bid}.json", {"model": {"type": "minecraft:model", "model": item_model}})
+        label = ca.title_case_id(bid.removesuffix("_connecting"))
+        lang[f"block.{MOD_ID}.{bid}"] = f"{label} (Connecting)" if bid.endswith("_connecting") else label
+
+    write_json(assets_dir / MOD_ID / "lang" / "en_us.json", lang)
     write_json(
-        MOD_DIR / "assets" / MOD_ID / "models" / "item" / "mechanical_chisel.json",
-        {"parent": f"{MOD_ID}:block/mechanical_chisel"},
+        assets_dir / "minecraft" / "atlases" / "blocks.json",
+        {"sources": [{"type": "minecraft:single", "resource": f"{MOD_ID}:block/{b}"} for b in sorted(generated_bases)]},
     )
-    write_json(MOD_DIR / "assets" / MOD_ID / "blockstates" / "mechanical_chisel.json", mc_bs)
-    models_written += 2
-    blockstates_written += 1
-
-    for bid in all_blocks:
-        props = block_props[bid]
-        write_json(
-            MOD_DIR / "data" / MOD_ID / "horizon" / "block" / f"{bid}.json",
-            block_decl_for(bid, props),
-        )
-        write_json(
-            MOD_DIR / "data" / MOD_ID / "loot_table" / "blocks" / f"{bid}.json",
-            loot_table_for(bid, is_slab=(props == ("type",))),
-        )
-
-        # Clean-room block models overriding Fusion loaders & cropping 64x64/128x128 sheets to tile (0,0).
-        if bid != "mechanical_chisel":
-            trefs = block_tex_refs[bid]
-            for tv in trefs.values():
-                if tv.startswith(f"{MOD_ID}:"):
-                    atlas_textures.add(tv)
-            if props == ("axis",):
-                faces = {
-                    f: trefs.get(f, trefs["north"])
-                    for f in ("down", "up", "north", "south", "west", "east")
-                }
-                faces["particle"] = trefs.get("particle", faces["north"])
-                cube = make_cube_model(faces, tex_sizes)
-                write_json(MOD_DIR / "assets" / MOD_ID / "models" / "block" / f"{bid}.json", cube)
-                models_written += 1
-                if bid.endswith("_connecting"):
-                    write_json(
-                        MOD_DIR / "assets" / MOD_ID / "models" / "block" / f"{bid}_horizontal.json",
-                        cube,
-                    )
-                    models_written += 1
-                    horiz_model = f"{MOD_ID}:block/{bid}_horizontal"
-                else:
-                    horiz_model = f"{MOD_ID}:block/{bid}"
-                write_json(
-                    MOD_DIR / "assets" / MOD_ID / "blockstates" / f"{bid}.json",
-                    {
-                        "variants": {
-                            "axis=x": {"model": horiz_model, "x": 90, "y": 90},
-                            "axis=y": {"model": f"{MOD_ID}:block/{bid}"},
-                            "axis=z": {"model": horiz_model, "x": 90},
-                        }
-                    },
-                )
-                blockstates_written += 1
-            elif props == ():
-                tex_id = trefs.get("north") or trefs.get("all") or next(iter(trefs.values()))
-                cube = make_cube_model(
-                    {f: tex_id for f in ("down", "up", "north", "south", "west", "east", "particle")},
-                    tex_sizes,
-                )
-                write_json(MOD_DIR / "assets" / MOD_ID / "models" / "block" / f"{bid}.json", cube)
-                models_written += 1
-                write_json(
-                    MOD_DIR / "assets" / MOD_ID / "blockstates" / f"{bid}.json",
-                    {"variants": {"": {"model": f"{MOD_ID}:block/{bid}"}}},
-                )
-                blockstates_written += 1
-            elif props == ("type",):
-                tex_id = trefs.get("side") or trefs.get("top") or next(iter(trefs.values()))
-                for variant in ("bottom", "top", "double"):
-                    write_json(
-                        MOD_DIR / "assets" / MOD_ID / "models" / "block" / f"{bid}_{variant}.json",
-                        make_slab_model(tex_id, variant, tex_sizes),
-                    )
-                    models_written += 1
-                write_json(
-                    MOD_DIR / "assets" / MOD_ID / "blockstates" / f"{bid}.json",
-                    {
-                        "variants": {
-                            "type=bottom": {"model": f"{MOD_ID}:block/{bid}_bottom"},
-                            "type=double": {"model": f"{MOD_ID}:block/{bid}_double"},
-                            "type=top": {"model": f"{MOD_ID}:block/{bid}_top"},
-                        }
-                    },
-                )
-                blockstates_written += 1
-            elif props == ("facing", "half", "shape"):
-                tex_id = trefs.get("side") or trefs.get("top") or next(iter(trefs.values()))
-                for variant in ("bottom", "top", "inner_bottom", "inner_top", "outer_bottom", "outer_top"):
-                    write_json(
-                        MOD_DIR / "assets" / MOD_ID / "models" / "block" / f"{bid}_{variant}.json",
-                        make_stair_model(tex_id, variant, tex_sizes),
-                    )
-                    models_written += 1
-                write_json(
-                    MOD_DIR / "assets" / MOD_ID / "blockstates" / f"{bid}.json",
-                    make_stair_blockstate(bid),
-                )
-                blockstates_written += 1
-
-        # Clean-room Horizon 26.4.1 item model definition matching actual block model variant.
-        item_model = (
-            f"{MOD_ID}:block/{bid}_bottom"
-            if props in (("type",), ("facing", "half", "shape"))
-            else f"{MOD_ID}:block/{bid}"
-        )
-        write_json(
-            MOD_DIR / "assets" / MOD_ID / "items" / f"{bid}.json",
-            {"model": {"type": "minecraft:model", "model": item_model}},
-        )
-        lang[f"block.{MOD_ID}.{bid}"] = pretty_name(bid)
-
-    # Clean-room blocks atlas registering ALL 180 textures used by our models (upstream jar only
-    # listed 151 and omitted 28 *_cut_* stone textures + rose_quartz_tiles).
-    write_json(
-        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
-        {
-            "sources": [
-                {"type": "minecraft:single", "resource": tex_id}
-                for tex_id in sorted(atlas_textures)
-            ]
-        },
-    )
-
-    write_json(
-        MOD_DIR / "data" / MOD_ID / "horizon" / "creative_tab" / "main.json",
-        {
-            "title": f"itemGroup.{MOD_ID}.main",
-            "icon": f"{MOD_ID}:rose_quartz_polished_block",
-            "items": [f"{MOD_ID}:{b}" for b in all_blocks],
-        },
-    )
-
-    write_json(
-        MOD_DIR / "data" / "minecraft" / "tags" / "block" / "mineable" / "axe.json",
-        {"replace": False, "values": sorted(axe_tag.get("values", []))},
-    )
-    write_json(
-        MOD_DIR / "data" / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json",
-        {"replace": False, "values": sorted(pickaxe_tag.get("values", []))},
-    )
-
-    # Clean-room standalone 26.4.1 crafting recipe for the Mechanical Chisel (Create/Rechiseled
-    # are not present standalone; upstream recipe is create:andesite_casing + rechiseled:chisel).
-    write_json(
-        MOD_DIR / "data" / MOD_ID / "recipe" / "mechanical_chisel.json",
-        {
-            "type": "minecraft:crafting_shaped",
-            "category": "misc",
-            "pattern": [" I ", "ASA", " A "],
-            "key": {
-                "I": "minecraft:iron_ingot",
-                "S": "minecraft:stonecutter",
-                "A": "minecraft:andesite",
-            },
-            "result": {"id": f"{MOD_ID}:mechanical_chisel"},
-        },
-    )
-
-    write_json(MOD_DIR / "assets" / MOD_ID / "lang" / "en_us.json", lang)
-    write_catalog_rs(all_blocks, window_blocks, full_blocks, slab_blocks, stair_blocks, families)
-
     print(
-        f"[ARR_USE_JAR clean-room] blocks={len(all_blocks)} "
-        f"(windows={len(window_blocks)}, full={len(full_blocks)}, "
-        f"slabs={len(slab_blocks)}, stairs={len(stair_blocks)}, "
-        f"machines={len(all_blocks) - len(window_blocks) - len(full_blocks) - len(slab_blocks) - len(stair_blocks)}) "
-        f"families={len(families)} item_defs={len(all_blocks)} "
-        f"models={models_written} blockstates={blockstates_written}"
+        f"[rechiseledcreate CLEAN_ROOM_ORIGINAL] blocks={len(block_files)} "
+        f"unique_block_pngs={len(generated_bases)} shared_models={len(written_models) + 2} "
+        f"lang_keys={len(lang)}"
     )
 
 

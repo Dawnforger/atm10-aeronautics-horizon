@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/big_red_present"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/big_red_present",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/big_red_present",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/big_red_present",
+      "y": 270
+    }
+  }
+}

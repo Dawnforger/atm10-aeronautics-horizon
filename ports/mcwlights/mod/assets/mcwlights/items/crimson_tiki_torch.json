@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/crimson_tiki_torch"
+    "model": "mcwlights:block/crimson_tiki_torch"
   }
 }

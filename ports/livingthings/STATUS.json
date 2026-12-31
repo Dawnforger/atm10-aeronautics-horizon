@@ -2,7 +2,7 @@
   "port_id": "livingthings",
   "pkg_id": "livingthings",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 84,
   "tests_summary": "11/11 logic unit tests, 6/6 FakeHost SDK tests, content build (21 entities, 1 block, 37 items, 18 recipes, 18 recipe advancements, 54 tags, 23 MC 26.4.1 loot tables), texture_audit 100% ok=True arr=0, cargo-horizon-mod build+check PASS (99696 B, portable, ARR jar verified)",

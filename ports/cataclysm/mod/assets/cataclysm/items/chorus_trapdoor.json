@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/chorus_trapdoor"
+    "model": "cataclysm:block/chorus_trapdoor_bottom"
   }
 }

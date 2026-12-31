@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/vine",
+  "textures": {
+    "vine": "chipped:block/vine",
+    "particle": "chipped:block/vine"
+  }
+}

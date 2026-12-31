@@ -17,7 +17,7 @@ JAR_PATH = Path('/home/dawn/Desktop/atm10A server files/mods/Nullscape_1.21.x_v1
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NAMESPACES = ['nullscape']
-ASSET_POLICY = 'ARR_USE_JAR'
+ASSET_POLICY = 'CLEAN_ROOM_ORIGINAL'
 
 # Prefixes from Nullscape_1.21.x_v1.2.14.jar that Horizon 0342a42 loads cleanly
 # without schema errors, silent vanilla regressions, or breaking minecraft:the_end.
@@ -61,12 +61,9 @@ TAKE_PREFIXES = [
 
 
 def main():
-    if ASSET_POLICY != "ARR_USE_JAR":
+    if ASSET_POLICY != "CLEAN_ROOM_ORIGINAL":
         raise SystemExit(f"Unexpected asset policy {ASSET_POLICY!r} for nullscape")
-    if not JAR_PATH.is_file():
-        raise SystemExit(f"Source jar missing: {JAR_PATH}")
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-    print(f"[ARR_USE_JAR] Staged {JAR_PATH.name} with {len(TAKE_PREFIXES)} take prefixes.")
+    print("[CLEAN_ROOM_ORIGINAL] Standalone clean-room mode (no [[jar]]).")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
   "port_id": "itemcollectors",
   "pkg_id": "itemcollectors",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 88,
   "tests_summary": "16/16 logic, 11/11 FakeHost, 39/39 headless (5.57s, 0 log errors; filters=1/9 -> 0/9 via replace_data, 2/2 loot give mine dropped 1), visual_block_check PASS (2/2 crisp collectors, 0 warnings), texture_audit 100% (2/2 blks/itms, 0 ARR leaks), dist/itemcollectors.hmod 44,045 B portable",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/halitosis_generator"
+    "model": "excessive_utilities:block/halitosis_generator"
   }
 }

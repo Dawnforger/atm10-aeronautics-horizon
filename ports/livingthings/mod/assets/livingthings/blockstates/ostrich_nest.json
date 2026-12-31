@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "livingthings:block/ostrich_nest"
+      }
+    }
+  ]
+}

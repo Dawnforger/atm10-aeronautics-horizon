@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/bell_wall_deco_2"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/bell_wall_deco_2",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/bell_wall_deco_2",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/bell_wall_deco_2",
+      "y": 270
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/broken_shroomlight"
+    "model": "chipped:block/broken_shroomlight"
   }
 }

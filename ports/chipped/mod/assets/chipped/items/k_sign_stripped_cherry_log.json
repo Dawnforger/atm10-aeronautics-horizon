@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/k_sign_stripped_cherry_log"
+    "model": "chipped:block/k_sign_stripped_cherry_log"
   }
 }

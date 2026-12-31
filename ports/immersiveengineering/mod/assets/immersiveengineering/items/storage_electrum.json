@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/storage_electrum"
+    "model": "immersiveengineering:block/storage_electrum"
   }
 }

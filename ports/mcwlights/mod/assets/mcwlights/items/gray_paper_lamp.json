@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/gray_paper_lamp"
+    "model": "mcwlights:block/gray_paper_lamp"
   }
 }

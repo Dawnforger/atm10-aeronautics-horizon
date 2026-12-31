@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 registry declarations for Draconic Evolution.
 
-Asset policy: ARR_USE_JAR
-- NEVER copies upstream textures, models, sounds, or lang files into mod/assets/ or .hmod.
-- Client-side assets come strictly from the player's verified local jar via [[jar]]
-  in horizon-mod.toml (client-only take prefixes: assets/draconicevolution, assets/minecraft/atlases).
+Asset policy: CLEAN_ROOM_ORIGINAL
+- 100% original standalone 16x16 pixel-art textures, blockstates, models, item defs,
+  and lang entries live under mod/assets/ with ZERO [[jar]] dependencies.
 - Emits clean-room Horizon 26.4.1 declarations in mod/data/draconicevolution/horizon/
   (blocks, items, creative_tab) and minimal 26.4.1 item model pointer JSONs in
   mod/assets/draconicevolution/items/.
@@ -25,7 +24,7 @@ PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 HORIZON_HOME = PORT_DIR / ".work" / "horizon-home"
 NS = "draconicevolution"
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 # Real block IDs for Horizon 26.4.1 "sounds" property (never sound-group names like "metal"/"wood").
 BLOCK_SPECS: dict[str, dict] = {
@@ -548,35 +547,22 @@ def write_creative_tab() -> None:
 
 
 def ensure_use_jar() -> None:
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if "[[jar]]" in manifest and "draconicevolution" in manifest:
-        return
-    if not JAR_PATH.exists():
-        print(f"[ARR] Source jar not found at {JAR_PATH}; skipping use-jar staging.")
-        return
-    os.environ["HORIZON_HOME"] = str(HORIZON_HOME)
-    HORIZON_HOME.mkdir(parents=True, exist_ok=True)
-    cc.stage_use_jar(
-        MOD_DIR,
-        JAR_PATH,
-        take_prefixes=["assets/draconicevolution", "assets/minecraft/atlases"],
-    )
+    """No-op under CLEAN_ROOM_ORIGINAL policy (zero [[jar]] dependencies)."""
+    return
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
+    assert ASSET_POLICY == "CLEAN_ROOM_ORIGINAL"
     clean_generated_dirs()
-    ensure_use_jar()
     blocks = write_blocks()
     items = write_items()
     bs_ov, bm_ov, im_ov = write_clean_asset_overrides()
     loot_cnt = write_clean_loot_and_tags()
     write_creative_tab()
     print(
-        f"[ARR_USE_JAR] Generated clean-room Horizon 26.4.1 declarations: "
+        f"[CLEAN_ROOM_ORIGINAL] Generated standalone Horizon 26.4.1 declarations: "
         f"blocks={blocks} items={items} loot_tables={loot_cnt} "
-        f"clean_overrides(bs={bs_ov}, block_models={bm_ov}, item_models={im_ov}) "
-        f"(0 upstream binary assets copied)"
+        f"clean_overrides(bs={bs_ov}, block_models={bm_ov}, item_models={im_ov})"
     )
 
 

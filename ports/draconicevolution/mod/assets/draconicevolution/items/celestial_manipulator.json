@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "draconicevolution:item/celestial_manipulator"
+    "model": "draconicevolution:block/celestial_manipulator"
   }
 }

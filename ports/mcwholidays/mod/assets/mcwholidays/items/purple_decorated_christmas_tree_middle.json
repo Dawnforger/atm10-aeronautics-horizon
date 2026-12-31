@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/purple_decorated_christmas_tree_middle"
+    "model": "mcwholidays:block/purple_decorated_christmas_tree_middle"
   }
 }

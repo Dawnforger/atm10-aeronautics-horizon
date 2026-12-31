@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/blank_magma_block_carving"
+    "model": "chipped:block/blank_magma_block_carving"
   }
 }

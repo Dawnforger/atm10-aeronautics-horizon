@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/hanging_cobweb"
+    "model": "mcwholidays:block/hanging_cobweb"
   }
 }

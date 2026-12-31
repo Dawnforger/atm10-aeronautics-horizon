@@ -2,7 +2,7 @@
   "port_id": "merequester",
   "pkg_id": "merequester",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "status": "approved",
   "parity_pct": 68,
   "tests_summary": "12/12 logic + 6/6 FakeHost SDK + texture_audit 100% (blk=1/1, itm=3/3, arr=0) + wave_verify 25/25 (4.17s, 0 log_errors) + visual PASS (merequester_front.png facing=south); cargo-horizon-mod build+check OK (37,805 bytes, SHA-256 9c41b7f34884ace5a92bd489d54760f534d9e8d4c0ad1b9d1781f8ddeba65389, portable, jar verified)",

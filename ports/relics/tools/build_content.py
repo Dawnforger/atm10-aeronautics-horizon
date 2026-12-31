@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Generate clean-room mod/assets and mod/data for Relics (Horizon 26.4.1).
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 STRICT COMPLIANCE: This script NEVER reads or copies textures, models, sounds,
-shaders, or lang files from the upstream Relics jar. Instead, `horizon-mod.toml`
-layers the player's local `relics-1.21.1-0.12.11.jar` via `[[jar]] take = ["assets/relics"]`.
+shaders, or lang files from the upstream Relics jar. All 25 item sprites, models,
+item definitions, and lang entries are standalone clean-room assets.
 This script emits ONLY:
 - Clean-room MC 26.4.1 `assets/relics/items/<id>.json` definitions (25 registered items)
 - `data/relics/horizon/item/*.json` declarations (non-placeable templates + edible food components)
@@ -196,7 +196,7 @@ def main() -> None:
     )
 
     print(
-        f"[ARR_USE_JAR] relics: items={len(all_item_ids)} "
+        f"[CLEAN_ROOM_ORIGINAL] relics: items={len(all_item_ids)} "
         f"(relics={len(RELIC_ITEMS)}, misc={len(MISC_ITEMS)}), "
         f"item_defs={len(all_item_ids)}, creative_tab=1, recipes={len(recipes)}, tags=4"
     )

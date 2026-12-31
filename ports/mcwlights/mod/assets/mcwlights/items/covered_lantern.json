@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/covered_lantern"
+    "model": "mcwlights:block/covered_lantern"
   }
 }

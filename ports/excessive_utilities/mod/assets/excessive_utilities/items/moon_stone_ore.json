@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/moon_stone_ore"
+    "model": "excessive_utilities:block/moon_stone_ore"
   }
 }

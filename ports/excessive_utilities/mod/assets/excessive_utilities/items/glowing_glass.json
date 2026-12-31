@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/glowing_glass"
+    "model": "excessive_utilities:block/glowing_glass"
   }
 }

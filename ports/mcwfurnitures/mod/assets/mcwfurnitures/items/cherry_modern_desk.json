@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/cherry_modern_desk"
+    "model": "mcwfurnitures:block/cherry_modern_desk"
   }
 }

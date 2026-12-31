@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/polished_sandstone"
+    "model": "cataclysm:block/polished_sandstone"
   }
 }

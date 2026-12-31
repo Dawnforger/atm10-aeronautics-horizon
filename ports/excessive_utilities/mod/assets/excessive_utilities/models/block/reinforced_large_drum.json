@@ -1,10 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "excessive_utilities:block/drum/reinforced/top",
-    "top": "excessive_utilities:block/drum/reinforced/top",
-    "side": "excessive_utilities:block/drum/reinforced/center",
-    "band": "excessive_utilities:block/drum/center_colored"
+    "particle": "excessive_utilities:block/drum_reinforced",
+    "side": "excessive_utilities:block/drum_reinforced",
+    "cap": "excessive_utilities:block/drum_cap"
   },
   "elements": [
     {
@@ -32,10 +31,10 @@
           "texture": "#side"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#cap"
         },
         "down": {
-          "texture": "#top"
+          "texture": "#cap"
         }
       }
     },
@@ -64,10 +63,10 @@
           "texture": "#side"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#cap"
         },
         "down": {
-          "texture": "#top"
+          "texture": "#cap"
         }
       }
     },
@@ -84,22 +83,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#band"
+          "texture": "#side"
         },
         "south": {
-          "texture": "#band"
+          "texture": "#side"
         },
         "east": {
-          "texture": "#band"
+          "texture": "#side"
         },
         "west": {
-          "texture": "#band"
+          "texture": "#side"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#cap"
         },
         "down": {
-          "texture": "#top"
+          "texture": "#cap"
         }
       }
     },
@@ -128,10 +127,10 @@
           "texture": "#side"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#cap"
         },
         "down": {
-          "texture": "#top"
+          "texture": "#cap"
         }
       }
     },
@@ -160,10 +159,10 @@
           "texture": "#side"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#cap"
         },
         "down": {
-          "texture": "#top"
+          "texture": "#cap"
         }
       }
     }

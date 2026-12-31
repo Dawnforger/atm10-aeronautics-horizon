@@ -1,10 +1,5 @@
 {
   "parent": "minecraft:block/block",
-  "textures": {
-    "case": "apotheosis:blocks/ender_gem_case",
-    "glass": "apotheosis:blocks/basic_gem_case",
-    "particle": "minecraft:block/dark_oak_planks"
-  },
   "elements": [
     {
       "from": [
@@ -550,5 +545,10 @@
         }
       }
     }
-  ]
+  ],
+  "textures": {
+    "case": "apotheosis:block/ender_gem_case",
+    "glass": "apotheosis:block/ender_gem_case_glass",
+    "particle": "apotheosis:block/ender_gem_case"
+  }
 }

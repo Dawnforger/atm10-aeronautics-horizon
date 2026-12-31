@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "draconicevolution:item/tools/chaotic_chestpiece"
+    "layer0": "draconicevolution:item/chaotic_chestpiece"
   }
 }

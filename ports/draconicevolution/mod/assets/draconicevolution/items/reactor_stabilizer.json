@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "draconicevolution:item/reactor_stabilizer"
+    "model": "draconicevolution:block/reactor_stabilizer"
   }
 }

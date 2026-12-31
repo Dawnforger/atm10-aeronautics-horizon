@@ -1,7 +1,7 @@
 id = "nullscape"
 name = "Nullscape"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon wrapper for Nullscape (Stardust Labs License). Wires the player's unmodified local jar via [[jar]]; no upstream files are bundled."
+description = "Unofficial clean-room Horizon port of Nullscape (Stardust Labs License). Standalone clean-room mod; zero upstream jar assets bundled."
 authors = ["Stardust Labs", "Dawnforger (Horizon port)"]
 license = "Stardust Labs License"
 homepage = "https://www.stardustlabs.net/"
@@ -9,9 +9,3 @@ issues = "https://github.com/Stardust-Labs-MC/Nullscape/issues"
 api = "0.2"
 side = "both"
 capabilities = ["registries"]
-
-[[jar]]
-id = "nullscape"
-version = "1.2.14"
-sha512 = "b35a9dfdc7180ca851aea378ee4687e18b3aae717c16870a7762afc67dc0c77598fb2c4a62cb12d6ed0eacf7c9166520e0a3e7dce20da09817065d27e62c8b44"
-take = ["data/nullscape/tags", "data/nullscape/structure", "data/nullscape/worldgen/structure", "data/nullscape/worldgen/structure_set", "data/nullscape/worldgen/template_pool", "data/nullscape/worldgen/processor_list", "data/nullscape/function", "data/minecraft/tags", "data/minecraft/worldgen/structure_set", "data/c/tags", "data/forge/tags"]

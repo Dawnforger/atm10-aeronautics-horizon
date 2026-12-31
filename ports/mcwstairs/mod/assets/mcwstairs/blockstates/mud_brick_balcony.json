@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwstairs:block/mud_brick_balcony"
+      }
+    }
+  ]
+}

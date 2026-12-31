@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/coal_block_mini_tiles"
+    "model": "chipped:block/coal_block_mini_tiles"
   }
 }

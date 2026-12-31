@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/mangrove_kitchen_sink"
+    "model": "mcwfurnitures:block/mangrove_kitchen_sink"
   }
 }

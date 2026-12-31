@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/fancy_shroomlight_lantern"
+    "model": "chipped:block/fancy_shroomlight_lantern"
   }
 }

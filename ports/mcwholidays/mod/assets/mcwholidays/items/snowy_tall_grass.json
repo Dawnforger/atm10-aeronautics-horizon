@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/snowy_tall_grass"
+    "model": "mcwholidays:block/snowy_tall_grass"
   }
 }

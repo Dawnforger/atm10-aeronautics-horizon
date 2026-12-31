@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/andesite_cut_small_brick_stairs_connecting_bottom"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/andesite_cut_small_brick_stairs"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/mangrove_window_large_connecting"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/mangrove_window_large"}}

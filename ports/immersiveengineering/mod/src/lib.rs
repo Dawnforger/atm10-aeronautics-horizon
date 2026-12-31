@@ -911,7 +911,7 @@ fn run_ie_command(
             format!("[IE Mineral] Set chunk ({cx}, {cz}) depletion to {clamped}")
         }
         ["ie", "clearshaders"] => {
-            "[IE] Shaders cleared (note: IE shader rendering is client-only in ARR jar mode).".to_string()
+            "[IE] Shaders cleared (note: IE shader rendering is not enabled in standalone clean-room mode).".to_string()
         }
         _ => return None,
     };

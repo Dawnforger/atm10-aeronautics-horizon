@@ -1,0 +1,7 @@
+{
+  "parent": "mcwwindows:block/tpl_arrow_slit",
+  "textures": {
+    "mat": "mcwwindows:block/mat_blackstone",
+    "particle": "mcwwindows:block/mat_blackstone"
+  }
+}

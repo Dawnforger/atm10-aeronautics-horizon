@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "livingthings"
-version = "1.21.1-2.3.2"
-sha512 = "05e713f49430488a347a61380da279431dbcc1133754023e071f059e1daf3e53bc9d77dbc274c2257a94d150184316567b0b56752bb32e426728c0ec90f220ff"
-take = ["assets/livingthings/textures", "assets/livingthings/models", "assets/livingthings/blockstates", "assets/livingthings/sounds", "assets/livingthings/sounds.json", "assets/livingthings/lang"]

@@ -193,8 +193,7 @@ def verify_no_arr_leak() -> None:
 
 
 def main() -> None:
-    # 1. Stage external jar layer (no jar bytes copied into mod/ or .hmod).
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=JAR_TAKE_PREFIXES)
+    # 1. Standalone CLEAN_ROOM_ORIGINAL: no [[jar]] staging.
 
     # 2. Regenerate clean Horizon 26.4.1 worldgen descriptors from jar schemas.
     if OUT_WORLDGEN.exists():
@@ -225,7 +224,7 @@ def main() -> None:
 
     # 3. Verify ARR_USE_JAR boundaries.
     verify_no_arr_leak()
-    print(f"[ARR_USE_JAR] staged={JAR_PATH.name} take={JAR_TAKE_PREFIXES} worldgen={counts}")
+    print(f"[CLEAN_ROOM_ORIGINAL] worldgen={counts}")
 
 
 if __name__ == "__main__":

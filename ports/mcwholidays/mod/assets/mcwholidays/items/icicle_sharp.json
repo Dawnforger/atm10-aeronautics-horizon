@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/icicle_sharp"
+    "model": "mcwholidays:block/icicle_sharp"
   }
 }

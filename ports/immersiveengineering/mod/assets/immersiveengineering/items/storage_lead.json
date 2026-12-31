@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/storage_lead"
+    "model": "immersiveengineering:block/storage_lead"
   }
 }

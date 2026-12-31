@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/ignitium_block"
+    "model": "cataclysm:block/ignitium_block"
   }
 }

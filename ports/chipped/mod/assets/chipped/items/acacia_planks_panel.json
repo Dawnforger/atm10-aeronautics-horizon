@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/acacia_planks_panel"
+    "model": "chipped:block/acacia_planks_panel"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "mcwroofs:block/tpl_cube",
+  "textures": {
+    "mat": "mcwroofs:block/mat_white",
+    "particle": "mcwroofs:block/mat_white"
+  }
+}

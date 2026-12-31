@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/copper_chain"
+    "model": "mcwlights:block/copper_chain"
   }
 }

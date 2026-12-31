@@ -2,7 +2,7 @@
   "port_id": "cataclysm",
   "pkg_id": "cataclysm",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 48,
   "tests_summary": "logic: 9/9 pass (0 warn), FakeHost SDK: 4/4 pass (0 warn), content: 138 blocks / 117 standalone items / 251 item defs / 12 mob_effects / 12 entity_types / 251 tab items / 201 recipes / 120 block loot tables / 15 damage types / 26 procedural icons / 318 atlas sources, texture_audit: tex=100% ok=True blk=138/138 itm=251/251 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0, .hmod: 318644B (933 entries, arr=0), check: OK (jar cataclysm 3.33 verified)",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/cursed_earth"
+    "model": "excessive_utilities:block/cursed_earth"
   }
 }

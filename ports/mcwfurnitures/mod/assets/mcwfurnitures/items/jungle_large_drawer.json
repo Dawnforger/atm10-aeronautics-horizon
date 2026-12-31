@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/jungle_large_drawer"
+    "model": "mcwfurnitures:block/jungle_large_drawer"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bordered_deepslate"
+    "model": "chipped:block/bordered_deepslate"
   }
 }

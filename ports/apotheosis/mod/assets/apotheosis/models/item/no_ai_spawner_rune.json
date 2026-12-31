@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "apotheosis:item/no_ai_spawner_rune"
+  }
+}

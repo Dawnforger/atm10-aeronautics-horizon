@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "tempad:item/metronome"
+    "model": "tempad:block/metronome"
   }
 }

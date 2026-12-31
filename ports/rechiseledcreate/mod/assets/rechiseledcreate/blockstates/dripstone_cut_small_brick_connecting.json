@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "rechiseledcreate:block/dripstone_cut_small_brick_connecting"
-    }
-  }
-}
+{"variants":{"":{"model":"rechiseledcreate:block/dripstone_cut_small_brick"}}}

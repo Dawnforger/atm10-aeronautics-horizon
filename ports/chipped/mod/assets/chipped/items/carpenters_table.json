@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/carpenters_table"
+    "model": "chipped:block/carpenters_table"
   }
 }

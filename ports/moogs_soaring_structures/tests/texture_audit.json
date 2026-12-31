@@ -1,7 +1,7 @@
 {
   "port_id": "moogs_soaring_structures",
   "pkg_id": "moogs_soaring_structures",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": false,
   "texture_score_pct": 100,
   "ok": true,

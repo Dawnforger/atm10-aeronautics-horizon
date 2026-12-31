@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/steel_block"
+    "model": "railcraft:block/steel_block"
   }
 }

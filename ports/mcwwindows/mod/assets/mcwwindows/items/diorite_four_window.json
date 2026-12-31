@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/diorite_four_window"
+    "model": "mcwwindows:block/diorite_four_window"
   }
 }

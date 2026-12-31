@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/connector_structural"
+    "model": "immersiveengineering:block/connector_structural"
   }
 }

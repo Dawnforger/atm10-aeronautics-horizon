@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/blocky_purple_wool"
+    "model": "chipped:block/blocky_purple_wool"
   }
 }

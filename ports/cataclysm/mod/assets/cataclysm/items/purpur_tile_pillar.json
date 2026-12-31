@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/purpur_tile_pillar"
+    "model": "cataclysm:block/purpur_tile_pillar"
   }
 }

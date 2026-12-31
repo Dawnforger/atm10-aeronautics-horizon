@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwstairs:block/dark_oak_balcony"
+      }
+    }
+  ]
+}

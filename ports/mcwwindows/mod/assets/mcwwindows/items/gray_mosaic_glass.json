@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/gray_mosaic_glass"
+    "model": "mcwwindows:block/gray_mosaic_glass"
   }
 }

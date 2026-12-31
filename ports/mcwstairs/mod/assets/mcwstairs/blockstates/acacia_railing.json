@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwstairs:block/acacia_railing"
+    },
+    "facing=south": {
+      "model": "mcwstairs:block/acacia_railing",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwstairs:block/acacia_railing",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwstairs:block/acacia_railing",
+      "y": 270
+    }
+  }
+}

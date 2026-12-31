@@ -2,7 +2,7 @@
   "port_id": "structory_towers",
   "pkg_id": "structory_towers",
   "mode": "content",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "pending_reverify",
   "parity_pct": 56,
   "tests_summary": "10/10 logic tests pass (incl. tools/audit_upstream.py full audit of 125 data JSONs, 31 NBTs, 6 overlays, 49 loot tables, 148 container refs); cargo-horizon-mod build+check pass (536 B, verified [[jar]] layer, 0 upstream files bundled); texture_audit ok=True (tex=100%, applicable=false, 0 blocks/items, 0 ARR leaks); wave_verify.py 53/53 passed (7.07s, 0 unexpected log errors; 8/8 templates + assert_block, 12/12 working loot tables incl. 6 potion tables pinned at Uncraftable Potion, fix_pillager ran).",

@@ -1,0 +1,4 @@
+{
+  "parent": "createdeliveryrequired:block/p2p_terminal",
+  "gui_light": "side"
+}

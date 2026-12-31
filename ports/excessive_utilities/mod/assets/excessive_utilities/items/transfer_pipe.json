@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/transfer_pipe"
+    "model": "excessive_utilities:block/pipe_core"
   }
 }

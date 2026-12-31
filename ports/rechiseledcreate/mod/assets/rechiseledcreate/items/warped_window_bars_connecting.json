@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/warped_window_bars_connecting"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/warped_window_bars"}}

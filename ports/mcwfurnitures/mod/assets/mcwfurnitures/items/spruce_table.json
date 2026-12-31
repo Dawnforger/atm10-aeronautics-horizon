@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/spruce_table"
+    "model": "mcwfurnitures:block/spruce_table"
   }
 }

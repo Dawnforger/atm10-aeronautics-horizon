@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/spruce_double_wardrobe"
+    "model": "mcwfurnitures:block/spruce_double_wardrobe"
   }
 }

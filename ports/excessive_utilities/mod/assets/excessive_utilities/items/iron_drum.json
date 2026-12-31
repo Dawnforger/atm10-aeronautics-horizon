@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/iron_drum"
+    "model": "excessive_utilities:block/iron_drum"
   }
 }

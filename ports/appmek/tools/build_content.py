@@ -314,14 +314,9 @@ def main() -> None:
     write_tags()
     entries = build_gated_data_entries()
     recipes, advs = write_gated_data_rs(entries)
-    # Keep ARR policy strict: verify jar exists only for reporting; [[jar]] is already wired
-    # in mod/horizon-mod.toml via `cargo-horizon-mod horizon-mod use-jar`.
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    jar_wired = "[[jar]]" in manifest
     print(
-        f"[ARR_USE_JAR] items={items} standalone_models=11 creative_tabs=1 tags=1 "
-        f"gated_recipes={recipes} gated_advancements={advs} jar_wired={jar_wired} "
-        f"source={JAR_PATH.name}"
+        f"[CLEAN_ROOM_ORIGINAL] items={items} creative_tabs=1 tags=1 "
+        f"gated_recipes={recipes} gated_advancements={advs}"
     )
 
 

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/player_detector"
+    "model": "railcraft:block/player_detector"
   }
 }

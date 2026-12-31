@@ -1,12 +1,13 @@
 //! Horizon port of Chipped (`chipped`).
 //!
-//! Clean-room Rust rewrite of Chipped 4.0.2 (asset policy: `ARR_USE_JAR`):
+//! Clean-room Rust rewrite of Chipped 4.0.2 (asset policy: `CLEAN_ROOM_ORIGINAL`):
 //! - Compact Atlas Mode: registers 2,139 blocks (7 workbenches, 2,118 palette variants across
-//!   all 277 palettes, 14 wall torches; <= 2,250 unique block-model sprites) and all 6 portable
-//!   workbench items (`alchemy_book`, `chisel`, `multimeter`, `needles`, `saw`, `watering_can`).
-//! - Wires upstream jar assets via `[[jar]]` (`take = ["assets/chipped"]`) in `horizon-mod.toml`
-//!   and emits filtered `data/chipped/tags` + `data/minecraft/tags` containing only registered IDs
-//!   (zero upstream textures, models, sounds, blockstates, or lang files copied into the `.hmod`).
+//!   all 277 palettes, 14 wall torches) and all 6 portable workbench items (`alchemy_book`,
+//!   `chisel`, `multimeter`, `needles`, `saw`, `watering_can`).
+//! - Standalone clean-room 16x16 pixel-art textures, blockstates, models, MC 26.4.1 items/*.json,
+//!   and lang/en_us.json synthesized via `tools/generate_cleanroom_assets.py` (zero `[[jar]]`,
+//!   zero upstream assets copied).
+//! - Emits filtered `data/chipped/tags` + `data/minecraft/tags` containing only registered IDs.
 //! - Pure rules live in `rules.rs` and generated metadata in `catalog.rs` (zero Horizon types).
 
 pub mod catalog;

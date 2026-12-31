@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/creeper_deepslate_carving"
+    "model": "chipped:block/creeper_deepslate_carving"
   }
 }

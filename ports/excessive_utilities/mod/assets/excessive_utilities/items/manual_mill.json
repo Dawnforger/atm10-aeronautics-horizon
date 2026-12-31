@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/manual_mill"
+    "model": "excessive_utilities:block/manual_mill"
   }
 }

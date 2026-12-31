@@ -2,7 +2,7 @@
   "port_id": "mcwstairs",
   "pkg_id": "mcwstairs",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 97,
   "tests_summary": "14/14 logic, 9/9 FakeHost SDK, check.sh PASS (0 warnings), 224 MC 26.4.1 flat-string recipes, 23 advancements (224/224 unlocked), 0 ARR byte-identical leaks, headless 32/32 passed, visual check PASS 12/12",
@@ -10,7 +10,9 @@
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwstairs.hmod",
   "gaps": [
     "Upstream onBroken() levelEvent(1029) stub on LoftStairs/StairRailing/StairPlatform is not replicated; standard wood/stone break sounds play.",
-    "Hooks::block_drops receives LevelHost without PlayerRef::is_creative; relies on vanilla skipping block_drops in creative mode when computing 1..=4 balcony side drops.",
-    "[[jar]] entry omits optional CurseForge CDN url (not present in jar metadata); requires exact SHA-512 jar staged in <game home>/jars/."
-  ]
+    "Hooks::block_drops receives LevelHost without PlayerRef::is_creative; relies on vanilla skipping block_drops in creative mode when computing 1..=4 balcony side drops."
+  ],
+  "hmod_sha256": "7a80f44668658b28b06e3f77617bc59035fcda38e74129ee2259a6dce456cf3e",
+  "hmod_bytes": 371499,
+  "unique_block_pngs": 23
 }

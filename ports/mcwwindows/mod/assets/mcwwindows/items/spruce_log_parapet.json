@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/spruce_log_parapet"
+    "model": "mcwwindows:block/spruce_log_parapet"
   }
 }

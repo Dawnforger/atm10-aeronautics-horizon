@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/angry_dirt"
+    "model": "chipped:block/angry_dirt"
   }
 }

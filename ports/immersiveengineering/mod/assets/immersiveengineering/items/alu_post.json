@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/alu_post"
+    "model": "immersiveengineering:block/alu_post"
   }
 }

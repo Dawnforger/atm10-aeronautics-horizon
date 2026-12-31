@@ -1,0 +1,7 @@
+{
+  "parent": "mcwholidays:block/tpl_stairs",
+  "textures": {
+    "mat": "mcwholidays:block/mat_red",
+    "particle": "mcwholidays:block/mat_red"
+  }
+}

@@ -1,7 +1,7 @@
 id = "rechiseledcreate"
 name = "Rechiseled: Create"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Rechiseled: Create (All rights reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+description = "Unofficial Horizon port of Rechiseled: Create (All rights reserved). Clean-room Rust rewrite with 100% original clean-room pixel-art assets."
 authors = ["SuperMartijn642", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "rechiseledcreate"
-version = "1.1.1"
-sha512 = "ca77dea4dd3276105176578855b0ffd9f48256bed58701a86171b05db1116a29592871ca7d6d5acc9a023270a45654feb4ab7153026eb751d567e7bf892ca560"
-take = ["assets/rechiseledcreate/textures"]

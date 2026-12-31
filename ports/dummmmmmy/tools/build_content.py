@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 assets and data for MmmMmmMmmMmm (dummmmmmy).
 
-Asset policy: ARR_USE_JAR (Supplementaries Team License v.1.5)
+Asset policy: CLEAN_ROOM_ORIGINAL (Supplementaries Team License v.1.5)
 - NEVER copies upstream textures, models, sounds, or lang files from the source jar.
 - Generates 100% clean-room procedural textures, 26.4.1 item model definitions,
   English localization, Horizon item/entity declarations, 26.4.1 recipe, damage types,

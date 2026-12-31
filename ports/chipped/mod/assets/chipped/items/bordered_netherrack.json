@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bordered_netherrack"
+    "model": "chipped:block/bordered_netherrack"
   }
 }

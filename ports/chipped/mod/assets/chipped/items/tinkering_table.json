@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/tinkering_table"
+    "model": "chipped:block/tinkering_table"
   }
 }

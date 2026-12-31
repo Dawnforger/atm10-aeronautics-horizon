@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/dark_oak_tiki_torch"
+      }
+    }
+  ]
+}

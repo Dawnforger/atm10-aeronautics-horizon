@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "rechiseledcreate:block/crimsite_cut_small_brick_connecting"
-    }
-  }
-}
+{"variants":{"":{"model":"rechiseledcreate:block/crimsite_cut_small_brick"}}}

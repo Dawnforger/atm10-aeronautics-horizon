@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/garland_red_lights"
+    "model": "mcwholidays:block/garland_red_lights"
   }
 }

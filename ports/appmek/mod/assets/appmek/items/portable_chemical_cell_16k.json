@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "appmek:item/standalone_portable_chemical_cell_16k"
+    "model": "appmek:item/portable_chemical_cell_16k"
   }
 }

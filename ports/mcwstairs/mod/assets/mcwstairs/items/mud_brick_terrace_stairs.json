@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/mud_brick_terrace_stairs"
+    "model": "mcwstairs:block/mud_brick_terrace_stairs"
   }
 }

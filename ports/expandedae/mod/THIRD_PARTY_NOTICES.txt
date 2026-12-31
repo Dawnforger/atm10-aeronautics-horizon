@@ -1,0 +1,21 @@
+THIRD-PARTY NOTICES — Expanded AE (expandedae) Horizon Port
+====================================================================
+
+Upstream Project: Expanded AE (expandedae) version 2.1.1
+Original Authors: Kolja
+Upstream License: GNU Lesser General Public License v3.0 (LGPL-3.0-only)
+Upstream Source : https://github.com/AE2-Unofficial-Extended-Life-Modern/expandedae
+Staged Jar SHA-512: 5d6b0c7430d6f1f2bdb2cb38832ee27d0b28402d16171a9fe746d0275ba54c288405b64b9ad269c010aadd729e82ddeb61b9550c0361c6e1ece2c0bdc77a4b23
+
+Included Upstream Assets:
+  Files under `assets/expandedae/` (textures, models, blockstates, sounds, and
+  translations) were copied from the upstream LGPL-3.0-only distribution
+  with no All Rights Reserved / split asset license restriction found in the
+  jar or upstream repository.
+
+Port Notes:
+  Preserves Horizon 26.4.1 blockstates, colorable_drive models, AE2-free model overrides, items/*.json, and blocks atlas. Skips unused ae2guide docs.
+
+No upstream Java bytecode (.class) is included. All Rust code and Horizon
+26.4.1 data definitions are clean-room reimplementations. See `LICENSE` for
+the full LGPL-3.0-only text.

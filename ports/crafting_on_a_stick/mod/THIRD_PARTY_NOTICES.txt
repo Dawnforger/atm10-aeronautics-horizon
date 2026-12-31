@@ -1,0 +1,21 @@
+THIRD-PARTY NOTICES — Crafting On A Stick (crafting_on_a_stick) Horizon Port
+====================================================================
+
+Upstream Project: Crafting On A Stick (crafting_on_a_stick) version 1.21.0.6
+Original Authors: OfekN
+Upstream License: GNU General Public License v3.0 (GPL-3.0-only)
+Upstream Source : https://github.com/OfekN-mods/crafting-on-a-stick
+Staged Jar SHA-512: cc8c9ab6a3f8ba41787771bbdf3c7610fec7ae4640febb11c5a9b139abbde4e230e19df34543f324e81cb33b4329efac1e7c40dbf467fbd1b51444fb8d681d86
+
+Included Upstream Assets:
+  Files under `assets/crafting_on_a_stick/` (textures, models, blockstates, sounds, and
+  translations) were copied from the upstream GPL-3.0-only distribution
+  with no All Rights Reserved / split asset license restriction found in the
+  jar or upstream repository.
+
+Port Notes:
+  Replaced procedural placeholder item PNGs with authentic GPL-3.0 upstream textures; preserved Horizon 26.4.1 items/*.json, models/item/*.json, and blocks atlas; merged en_us.json with upstream + port keys.
+
+No upstream Java bytecode (.class) is included. All Rust code and Horizon
+26.4.1 data definitions are clean-room reimplementations. See `LICENSE` for
+the full GPL-3.0-only text.

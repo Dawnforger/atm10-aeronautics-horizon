@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/crossed_jungle_planks"
+    "model": "chipped:block/crossed_jungle_planks"
   }
 }

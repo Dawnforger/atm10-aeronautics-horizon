@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/bat_awake"
+    "model": "mcwholidays:block/bat_awake"
   }
 }

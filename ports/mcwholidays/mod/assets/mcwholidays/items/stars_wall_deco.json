@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/stars_wall_deco"
+    "model": "mcwholidays:block/stars_wall_deco"
   }
 }

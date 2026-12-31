@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon metadata/data and MC 26.4.1 item pointer JSONs for AEInfinityBooster.
 
-Asset policy: ARR_USE_JAR
-Upstream textures, models, and all 11 locale files are layered at runtime via `[[jar]]`
-in `mod/horizon-mod.toml` (verified by exact SHA-512). This script NEVER reads, extracts,
-or copies any file from the upstream Java jar.
+Asset policy: COPY_ASSETS
+Upstream LGPL-3.0-only textures, models, and all 11 locale files are legally inlined under
+`mod/assets/aeinfinitybooster/` (zero `[[jar]]` entries in `mod/horizon-mod.toml`).
 
-Only clean-room MC 26.4.1 `assets/aeinfinitybooster/items/*.json` pointer files are emitted
-under `mod/assets/` so the authentic upstream jar textures, models, and translations are not
-shadowed by placeholders.
+This script preserves inlined upstream assets under `mod/assets/` and emits the Horizon 26.4.1
+`items/*.json` pointer files plus creative tab, `dimension_card` recipe, and advancement.
 
 The upstream `infinity_card` shaped recipe (`ERE`/`RSR`/`NNN`, requiring `ae2:wireless_booster`)
 and its unlock advancement are emitted dynamically via `Hooks::data_pack_files` only when `ae2`
@@ -37,7 +35,7 @@ def clean_dir(path: Path) -> None:
 
 def main() -> None:
     data_ns = MOD_DIR / "data" / NS
-    clean_dir(MOD_DIR / "assets")
+    (MOD_DIR / "assets").mkdir(parents=True, exist_ok=True)
     clean_dir(MOD_DIR / "data")
 
     # Clean-room MC 26.4.1 item definitions pointing to upstream [[jar]] models/textures.
@@ -96,10 +94,10 @@ def main() -> None:
     )
 
     print(
-        "[ARR_USE_JAR] generated 2 clean-room MC 26.4.1 items/*.json pointers, "
+        "[COPY_ASSETS] generated 2 MC 26.4.1 items/*.json pointers, "
         "creative_tab/aebooster.json, recipe/dimension_card.json, "
         "advancement/recipes/misc/dimension_card.json "
-        "(upstream textures/models/11 langs layered via [[jar]]; zero jar bytes copied)"
+        "(inlined LGPL-3.0 textures/models/11 langs preserved; no [[jar]])"
     )
 
 

@@ -1,0 +1,4 @@
+{
+  "parent": "createdeliveryrequired:block/market",
+  "gui_light": "side"
+}

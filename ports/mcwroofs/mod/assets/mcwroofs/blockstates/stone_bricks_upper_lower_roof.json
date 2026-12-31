@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "facing=north,half=bottom": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof"
+    },
+    "facing=north,half=top": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof",
+      "x": 180
+    },
+    "facing=east,half=bottom": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof",
+      "y": 90
+    },
+    "facing=east,half=top": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof",
+      "y": 90,
+      "x": 180
+    },
+    "facing=south,half=bottom": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof",
+      "y": 180
+    },
+    "facing=south,half=top": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof",
+      "y": 180,
+      "x": 180
+    },
+    "facing=west,half=bottom": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof",
+      "y": 270
+    },
+    "facing=west,half=top": {
+      "model": "mcwroofs:block/stone_bricks_upper_lower_roof",
+      "y": 270,
+      "x": 180
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/bone_block_side"
+    "all": "cataclysm:block/kobolediator_skull"
   }
 }

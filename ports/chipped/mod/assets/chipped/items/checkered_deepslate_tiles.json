@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/checkered_deepslate_tiles"
+    "model": "chipped:block/checkered_deepslate_tiles"
   }
 }

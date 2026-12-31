@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/prismarine_bricks_bridge"
+    "model": "mcwbridges:block/prismarine_bricks_bridge"
   }
 }

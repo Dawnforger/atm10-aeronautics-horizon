@@ -2,7 +2,7 @@
   "port_id": "rechiseledcreate",
   "pkg_id": "rechiseledcreate",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 85,
   "tests_summary": "19/19 logic, 8/8 FakeHost, 36/36 headless (7.35s, 0 log errors; 8 assert_block + 2 loot give mine dropped 1/2), visual_block_check PASS (18/18 blocks crisp incl. calcite, rose quartz tiles, mechanical chisel, jungle bars, slab, stairs; 0 texture warnings), texture_audit 100% (242/242 blks/itms, 180-entry blocks.json, 0 ARR leaks), dist/rechiseledcreate.hmod 763,258 B portable",

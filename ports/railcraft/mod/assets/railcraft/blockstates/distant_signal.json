@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "railcraft:block/distant_signal_inventory"
+      "model": "railcraft:block/distant_signal"
     }
   }
 }

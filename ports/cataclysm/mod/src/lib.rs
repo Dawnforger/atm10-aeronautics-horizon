@@ -6,9 +6,9 @@
 //!   unit-tested in `tests/logic/`).
 //! - Horizon host glue, hooks, commands, and `FakeHost` integration tests live here.
 //!
-//! Asset policy: `ARR_USE_JAR`. Zero upstream textures/models/sounds/lang files are
-//! bundled in `mod/assets/` or `.hmod`. Client assets are layered from the player's
-//! local Cataclysm jar via `[[jar]]` in `horizon-mod.toml`.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL`. 100% original standalone 16x16 pixel-art
+//! textures, blockstates, models, item defs, and lang entries live in `mod/assets/`.
+//! Zero upstream assets or `[[jar]]` dependencies are used.
 
 pub mod rules;
 mod game;
@@ -304,7 +304,7 @@ pub fn run_command(
             let pending_bless = game::lock(&s.blessings).len();
             let trap_count = game::lock(&s.trap_states).len();
             format!(
-                "Cataclysm 0.1.0-alpha.1 (ARR_USE_JAR) | bosses={} weapons={} effects={} fusions={} traps={} tracked_bosses={} active_blessings={}",
+                "Cataclysm 0.1.0-alpha.1 (CLEAN_ROOM_ORIGINAL) | bosses={} weapons={} effects={} fusions={} traps={} tracked_bosses={} active_blessings={}",
                 rules::BOSS_SPECS.len(),
                 rules::WEAPON_SPECS.len(),
                 rules::EFFECT_SPECS.len(),

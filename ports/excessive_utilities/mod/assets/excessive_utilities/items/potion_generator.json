@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/potion_generator"
+    "model": "excessive_utilities:block/potion_generator"
   }
 }

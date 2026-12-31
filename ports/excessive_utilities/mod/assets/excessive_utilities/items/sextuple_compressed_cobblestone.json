@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/sextuple_compressed_cobblestone"
+    "model": "excessive_utilities:block/sextuple_compressed_cobblestone"
   }
 }

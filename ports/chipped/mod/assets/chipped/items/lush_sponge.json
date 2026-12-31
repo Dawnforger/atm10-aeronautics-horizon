@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/lush_sponge"
+    "model": "chipped:block/lush_sponge"
   }
 }

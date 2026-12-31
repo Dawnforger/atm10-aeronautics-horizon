@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "pylons:item/interdiction_pylon"
+    "model": "pylons:block/interdiction_pylon"
   }
 }

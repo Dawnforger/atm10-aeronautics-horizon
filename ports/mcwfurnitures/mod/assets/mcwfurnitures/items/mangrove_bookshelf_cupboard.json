@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/mangrove_bookshelf_cupboard"
+    "model": "mcwfurnitures:block/mangrove_bookshelf_cupboard"
   }
 }

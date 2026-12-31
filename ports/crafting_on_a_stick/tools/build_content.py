@@ -2,23 +2,21 @@
 """Generate clean-room Horizon 26.4.1 data definitions, recipes, and procedural assets
 for Crafting On A Stick.
 
-Asset policy: ARR_USE_JAR
-- NEVER extracts or copies upstream textures, models, sounds, or lang files into mod/ or .hmod.
-- Generates 100% clean-room 26.4.1 item definitions (`data/crafting_on_a_stick/horizon/item/*.json`),
+Asset policy: COPY_ASSETS
+- Upstream `crafting_on_a_stick-1.21.0.6.jar` is GPL-3.0-only with no ARR asset restriction.
+- Authentic upstream textures and locales under `mod/assets/crafting_on_a_stick/` are legally
+  inlined with zero `[[jar]]` sections in `mod/horizon-mod.toml`.
+- Generates clean-room 26.4.1 item definitions (`data/crafting_on_a_stick/horizon/item/*.json`),
   creative tab (`data/crafting_on_a_stick/horizon/creative_tab/crafting_on_a_stick.json`),
   18 crafting/uncrafting recipes (`data/crafting_on_a_stick/recipe/*.json`),
-  9 clean-room procedural 16x16 PNG icons (`assets/crafting_on_a_stick/textures/item/*.png`),
   9 handheld_rod item models (`assets/crafting_on_a_stick/models/item/*.json`),
   9 26.4.1 item model selectors (`assets/crafting_on_a_stick/items/*.json`),
-  atlas sprite registrations (`assets/minecraft/atlases/blocks.json`),
-  and a clean-room `assets/crafting_on_a_stick/lang/en_us.json`.
+  and atlas sprite registrations (`assets/minecraft/atlases/blocks.json`), preserving inlined
+  GPL-3.0 PNG textures and merged locale files.
 - Emits NO files into shared compat namespaces (e.g. `data/curios/`).
-- Optional `--wire-jar` invokes `cargo-horizon-mod horizon-mod use-jar` to record the player's
-  local jar as a client-only `[[jar]]` layer (`take = ["assets/crafting_on_a_stick"]`).
 """
 from __future__ import annotations
 
-import argparse
 import shutil
 import struct
 import sys
@@ -28,10 +26,10 @@ from pathlib import Path
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
 import content_converter as cc
 
-JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/crafting_on_a_stick-1.21.0.6.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NS = "crafting_on_a_stick"
+ASSET_POLICY = "COPY_ASSETS"
 
 # Clean-room table of the 9 items matching ATM10A Crafting On A Stick 1.21.0.6.
 # Format: (path, vanilla_block, display_name, icon_palette)
@@ -50,10 +48,11 @@ ITEMS = [
 
 
 def clean_generated_dirs() -> None:
-    for sub in (MOD_DIR / "data", MOD_DIR / "assets"):
-        if sub.exists():
-            shutil.rmtree(sub)
-        sub.mkdir(parents=True, exist_ok=True)
+    data_dir = MOD_DIR / "data"
+    if data_dir.exists():
+        shutil.rmtree(data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    (MOD_DIR / "assets").mkdir(parents=True, exist_ok=True)
 
 
 def _png_chunk(tag: bytes, data: bytes) -> bytes:
@@ -185,14 +184,16 @@ def generate_items_and_recipes() -> None:
             },
         )
 
-        # 4) Clean-room procedural 16x16 texture, handheld_rod model (matching upstream), and 26.4.1 item selector.
-        write_procedural_stick_png(
-            MOD_DIR / "assets" / NS / "textures" / "item" / f"{item_path}.png",
-            palette[0],
-            palette[1],
-            palette[2],
-            palette[3],
-        )
+        # 4) Preserve authentic GPL-3.0 texture if already inlined; generate fallback only if absent.
+        tex_path = MOD_DIR / "assets" / NS / "textures" / "item" / f"{item_path}.png"
+        if not tex_path.exists():
+            write_procedural_stick_png(
+                tex_path,
+                palette[0],
+                palette[1],
+                palette[2],
+                palette[3],
+            )
         cc.write_json(
             MOD_DIR / "assets" / NS / "models" / "item" / f"{item_path}.json",
             {
@@ -228,38 +229,21 @@ def generate_items_and_recipes() -> None:
         },
     )
 
-    # Clean-room English lang entries (not copied from upstream jar).
-    cc.write_json(MOD_DIR / "assets" / NS / "lang" / "en_us.json", lang)
+    # Preserve merged upstream GPL-3.0 en_us.json if already present; otherwise write port keys.
+    en_us_path = MOD_DIR / "assets" / NS / "lang" / "en_us.json"
+    if not en_us_path.exists():
+        cc.write_json(en_us_path, lang)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--wire-jar",
-        action="store_true",
-        help="Invoke cargo-horizon-mod use-jar to register client-only [[jar]] layer for assets/crafting_on_a_stick",
-    )
-    args = parser.parse_args()
-
+    assert ASSET_POLICY == "COPY_ASSETS"
     clean_generated_dirs()
     generate_items_and_recipes()
 
-    if args.wire_jar:
-        manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-        if "[[jar]]" not in manifest:
-            cc.stage_use_jar(
-                MOD_DIR,
-                JAR_PATH,
-                take_prefixes=[f"assets/{NS}"],
-            )
-            print(f"[ARR_USE_JAR] Wired [[jar]] passive layer for assets/{NS}")
-        else:
-            print("[ARR_USE_JAR] [[jar]] already present in horizon-mod.toml")
-
     print(
-        f"[ARR_USE_JAR] Generated {len(ITEMS)} items, {len(ITEMS) * 2} recipes, "
-        f"1 creative tab, {len(ITEMS)} procedural icons/handheld_rod models/selectors, "
-        f"blocks.json atlas, and clean-room en_us.json (0 upstream assets copied)."
+        f"[COPY_ASSETS] Generated {len(ITEMS)} items, {len(ITEMS) * 2} recipes, "
+        f"1 creative tab, handheld_rod models/selectors, and blocks.json atlas "
+        f"(inlined GPL-3.0 textures/langs preserved; no [[jar]])."
     )
 
 

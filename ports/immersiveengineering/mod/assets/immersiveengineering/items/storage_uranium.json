@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/storage_uranium"
+    "model": "immersiveengineering:block/storage_uranium"
   }
 }

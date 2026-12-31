@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/fluid_retrieval_node"
+    "model": "excessive_utilities:block/fluid_retrieval_node"
   }
 }

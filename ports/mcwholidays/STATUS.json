@@ -2,7 +2,7 @@
   "port_id": "mcwholidays",
   "pkg_id": "mcwholidays",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 95,
   "tests_summary": "15 logic tests passed, 11 FakeHost SDK tests passed, 43/43 live headless steps passed (log_errors=[]), visual check 12/12 clean (texture_warnings=[]), tex=100% ok=True mtex=0 arr=0",
@@ -11,5 +11,8 @@
   "gaps": [
     "Custom per-block Java VoxelShape selection/collision boxes from individual block classes are not transcribed; non-colliding blocks declare empty collision_shapes and decorative blocks set occludes: false.",
     "Upstream FuelItemBlock (burn time 120 ticks) is unused in ItemInit and documented only as a constant in rules.rs."
-  ]
+  ],
+  "hmod_sha256": "ba8089540c5f8557eeb8002a754d816edf59123448c1a4a470c7930c564e907e",
+  "hmod_bytes": 810420,
+  "unique_block_pngs": 22
 }

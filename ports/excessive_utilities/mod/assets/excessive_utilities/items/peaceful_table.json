@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/peaceful_table"
+    "model": "excessive_utilities:block/peaceful_table"
   }
 }

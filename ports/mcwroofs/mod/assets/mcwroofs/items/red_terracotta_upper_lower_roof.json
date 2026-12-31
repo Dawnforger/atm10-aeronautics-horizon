@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/red_terracotta_upper_lower_roof"
+    "model": "mcwroofs:block/red_terracotta_upper_lower_roof"
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "railcraft:block/signal_inventory"
+      "model": "railcraft:block/block_signal"
     }
   }
 }

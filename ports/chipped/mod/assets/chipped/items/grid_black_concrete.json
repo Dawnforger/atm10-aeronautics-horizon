@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/grid_black_concrete"
+    "model": "chipped:block/grid_black_concrete"
   }
 }

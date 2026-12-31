@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/bricks_window2"
+    "model": "mcwwindows:block/bricks_window2"
   }
 }

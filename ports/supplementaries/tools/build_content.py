@@ -2,22 +2,27 @@
 """Generate clean-room Horizon 26.4.1 registry declarations, recipes, loot tables,
 tags, and clean-room asset overrides for Supplementaries (`supplementaries`).
 
-Asset policy: ARR_USE_JAR
-- Upstream textures, models, sounds, and lang files are NEVER copied into mod/assets/ or .hmod.
-- Client-side visual assets stay in the player's local jar wired via `[[jar]]` in horizon-mod.toml
-  (`take = ["assets/supplementaries", "assets/minecraft/atlases"]`).
-- `assets/supplementaries/items/<id>.json` are minimal clean-room Horizon 26.4.1 item model
-  definition stubs pointing at `supplementaries:item/<id>`.
-- Minimal clean-room JSON overrides under `assets/supplementaries/models/` and `blockstates/`
-  replace upstream custom loaders, missing textures, `builtin/entity` placeholders, and
-  non-string multipart `"when"` values using only parent refs or vanilla textures.
+Asset policy: CLEAN_ROOM_ORIGINAL
+- Synthesizes 100% original 16x16 RGBA pixel art (60 block PNGs + 18 item PNGs)
+  using scaffold/cleanroom_art.py and bespoke clean-room procedural shaders.
+- Emits local clean-room blockstates, models (including rope/rope_up/rope_down/
+  rope_connection/rope_knot and crank_base/crank_handle_0..15), MC 26.4.1
+  items/*.json, lang/en_us.json, and assets/minecraft/atlases/blocks.json.
+- Zero [[jar]] references and zero upstream ARR bytes.
 - Every `"sounds"` field in `horizon/block/*.json` uses a real vanilla block ID.
 """
 from __future__ import annotations
 
 import json
+import math
 import shutil
+import sys
 from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
+import cleanroom_art as ca
 
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
@@ -294,30 +299,476 @@ SHAPELESS_RECIPES: list[tuple[str, list[str], str, int]] = [
     ("soap_from_block", [f"{NS}:soap_block"], f"{NS}:soap", 9),
 ]
 
-# Clean-room JSON model overrides replacing custom loaders, missing textures, and builtin/entity.
-MODEL_OVERRIDES: dict[str, dict[str, object]] = {
-    # 6 block custom loader overrides
-    "block/blackboard": {"parent": f"{NS}:special_models/block/blackboard_frame"},
-    "block/flower_box": {"parent": f"{NS}:block/flower_box_model"},
-    "block/flower_box_ceiling": {"parent": f"{NS}:block/flower_box_ceiling_model"},
-    "block/flower_box_floor": {"parent": f"{NS}:block/flower_box_floor_model"},
-    "block/jar": {"parent": f"{NS}:block/jar_model"},
-    "block/timber_frame_loader": {"parent": f"{NS}:block/timber_frame"},
-    # 3 item custom loader overrides (neoforge:separate_transforms)
-    "item/confetti_popper": {"parent": f"{NS}:special_models/item/confetti_popper_in_hand"},
-    "item/flute": {"parent": f"{NS}:special_models/item/flute_gui"},
-    "item/quiver": {"parent": f"{NS}:item/quiver_gui"},
-    # 2 missing texture item overrides (no PNGs present in upstream 1.21.1-4.0.2 jar)
-    "item/flint_shard": {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/flint"}},
-    "item/speedometer": {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/clock_00"}},
-    # 5 builtin/entity item/block visibility overrides
-    "item/jar": {"parent": f"{NS}:block/jar_model"},
-    "item/cage": {"parent": f"{NS}:block/cage"},
-    "item/blackboard": {"parent": f"{NS}:special_models/block/blackboard_frame"},
-    "item/altimeter": {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/altimeter/altimeter"}},
-    "item/bubble_block": {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/bubble_block"}},
-    "block/bubble_block": {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/bubble_block"}},
+# Curated clean-room palettes & categories for Supplementaries blocks/items.
+BLOCK_ART: dict[str, tuple[tuple[int, int, int], str]] = {
+    "hourglass": ((214, 174, 72), "glass"),
+    "clock_block": ((166, 126, 78), "machine"),
+    "speaker_block": ((142, 104, 62), "machine"),
+    "bellows": ((156, 108, 66), "planks"),
+    "spring_launcher": ((142, 148, 154), "machine"),
+    "turn_table": ((132, 128, 122), "machine"),
+    "pulley_block": ((158, 122, 74), "planks"),
+    "rope": ((176, 146, 92), "wool"),
+    "lock_block": ((152, 158, 166), "metal_block"),
+    "safe": ((68, 72, 82), "metal_block"),
+    "crank": ((152, 118, 78), "planks"),
+    "relayer": ((146, 98, 92), "machine"),
+    "cog_block": ((194, 116, 76), "metal_block"),
+    "redstone_illuminator": ((222, 126, 62), "machine"),
+    "wind_vane": ((104, 112, 124), "metal_block"),
+    "enderman_head": ((32, 24, 42), "stone"),
+    "bamboo_spikes": ((168, 182, 78), "planks"),
+    "sconce": ((228, 168, 68), "metal_block"),
+    "sconce_soul": ((92, 204, 214), "metal_block"),
+    "sconce_glow": ((238, 224, 118), "metal_block"),
+    "sconce_green": ((92, 214, 112), "metal_block"),
+    "sconce_ender": ((178, 92, 224), "metal_block"),
+    "sconce_lever": ((214, 156, 62), "metal_block"),
+    "jar": ((174, 214, 224), "glass"),
+    "cage": ((136, 142, 148), "metal_block"),
+    "globe": ((74, 146, 198), "stone"),
+    "globe_sepia": ((186, 154, 108), "stone"),
+    "pedestal": ((158, 154, 148), "bricks"),
+    "notice_board": ((168, 132, 86), "planks"),
+    "item_shelf": ((162, 122, 76), "planks"),
+    "urn": ((156, 96, 68), "bricks"),
+    "ash": ((138, 136, 134), "stone"),
+    "soap_block": ((238, 212, 228), "wool"),
+    "sugar_cube": ((242, 238, 228), "stone"),
+    "feather_block": ((238, 236, 228), "wool"),
+    "bubble_block": ((154, 222, 244), "glass"),
+    "flax_block": ((188, 168, 86), "wool"),
+    "fodder": ((196, 174, 96), "wool"),
+    "daub": ((214, 196, 156), "stone"),
+    "timber_frame": ((158, 120, 74), "planks"),
+    "stone_tile": ((142, 144, 146), "bricks"),
+    "ash_bricks": ((124, 120, 118), "bricks"),
+    "lapis_bricks": ((58, 86, 184), "bricks"),
+    "blackstone_tile": ((54, 48, 56), "bricks"),
+    "checker_block": ((218, 218, 218), "bricks"),
+    "fine_wood": ((146, 102, 58), "planks"),
+    "gold_bars": ((228, 192, 62), "metal_block"),
+    "gold_door": ((228, 188, 58), "metal_block"),
+    "gold_trapdoor": ((222, 182, 54), "metal_block"),
+    "netherite_door": ((76, 64, 72), "metal_block"),
+    "netherite_trapdoor": ((72, 60, 68), "metal_block"),
+    "iron_gate": ((186, 192, 198), "metal_block"),
+    "gold_gate": ((228, 192, 62), "metal_block"),
+    "planter": ((166, 98, 68), "bricks"),
+    "flower_box": ((158, 112, 68), "planks"),
+    "blackboard": ((46, 52, 56), "stone"),
+    "doormat": ((178, 142, 88), "wool"),
+    "pancake": ((218, 168, 84), "wool"),
+    "sack": ((168, 138, 92), "wool"),
+    "present": ((196, 58, 58), "wool"),
 }
+
+ITEM_ART: dict[str, tuple[tuple[int, int, int], str]] = {
+    "wrench": ((198, 118, 72), "pickaxe"),
+    "soap": ((242, 206, 224), "ingot"),
+    "key": ((234, 198, 68), "rod"),
+    "bomb": ((58, 62, 68), "orb"),
+    "bomb_blue": ((58, 128, 218), "orb"),
+    "flute": ((188, 182, 92), "rod"),
+    "bubble_blower": ((162, 222, 242), "rod"),
+    "confetti_popper": ((224, 92, 148), "rod"),
+    "speedometer": ((198, 78, 62), "orb"),
+    "altimeter": ((218, 182, 68), "orb"),
+    "rope_arrow": ((178, 148, 92), "rod"),
+    "quiver": ((142, 92, 52), "chest"),
+    "slingshot": ((148, 104, 58), "hoe"),
+    "candy": ((238, 128, 168), "food"),
+    "flax": ((148, 184, 78), "sapling"),
+    "flax_seeds": ((132, 152, 68), "dust"),
+    "flint_shard": ((84, 86, 92), "gem"),
+    "antique_ink": ((118, 86, 52), "bottle"),
+}
+
+
+def make_supp_block_texture(bid: str) -> Image.Image:
+    """Synthesize a crisp bespoke clean-room 16x16 RGBA texture for a Supplementaries block."""
+    col, cat = BLOCK_ART.get(bid, ((152, 152, 152), "stone"))
+    img = ca.make_texture(NS, bid, is_block=True, category=cat, color=col)
+    px = img.load()
+    if bid == "checker_block":
+        for y in range(16):
+            for x in range(16):
+                light = ((x // 4) + (y // 4)) % 2 == 0
+                base = (228, 226, 218) if light else (48, 48, 54)
+                n = (ca._noise(ca._hash_bytes(f"chk:{bid}"), x, y) - 0.5) * 0.08
+                px[x, y] = ca._tint(base, 1.0 + n)
+    elif bid == "enderman_head":
+        for y in range(16):
+            for x in range(16):
+                px[x, y] = ca._tint((28, 22, 34), 0.9 + ca._noise(b"em", x, y) * 0.2)
+        for x in (3, 4, 5, 10, 11, 12):
+            px[x, 7] = (206, 122, 242, 255)
+            px[x, 8] = (232, 178, 252, 255)
+        for x in (4, 11):
+            px[x, 7] = (252, 222, 255, 255)
+    elif bid == "globe" or bid == "globe_sepia":
+        water = (62, 134, 198) if bid == "globe" else (196, 168, 122)
+        land = (86, 162, 74) if bid == "globe" else (142, 108, 66)
+        seed = ca._hash_bytes(f"globe:{bid}")
+        for y in range(16):
+            for x in range(16):
+                c = land if ca._noise(seed, x // 2, y // 2) > 0.54 else water
+                px[x, y] = ca._tint(c, 0.9 + (ca._noise(seed, x, y) - 0.5) * 0.16)
+    elif bid == "present":
+        ribbon = (238, 206, 72, 255)
+        for i in range(16):
+            for o in (7, 8):
+                px[i, o] = ribbon
+                px[o, i] = ribbon
+    elif bid == "rope":
+        for y in range(16):
+            for x in range(16):
+                twist = ((x + y * 2) // 2) % 3
+                mul = 0.72 + twist * 0.18 + (ca._noise(b"rope", x, y) - 0.5) * 0.12
+                px[x, y] = ca._tint(col, mul)
+    elif bid == "blackboard":
+        frame = (138, 98, 56, 255)
+        for i in range(16):
+            px[i, 0] = px[i, 15] = px[0, i] = px[15, i] = frame
+        for x in range(3, 12):
+            if x != 7:
+                px[x, 5] = (224, 226, 228, 255)
+        for x in range(3, 10):
+            px[x, 8] = (206, 212, 218, 255)
+    elif bid == "clock_block":
+        d = ImageDraw.Draw(img)
+        d.ellipse([3, 3, 12, 12], fill=(238, 232, 214, 255), outline=(92, 68, 38, 255))
+        d.line([7, 7, 7, 4], fill=(42, 42, 48, 255))
+        d.line([7, 7, 10, 7], fill=(178, 48, 48, 255))
+    elif bid == "bubble_block":
+        img = Image.new("RGBA", (16, 16), (146, 218, 244, 96))
+        px = img.load()
+        rim = (196, 238, 252, 215)
+        for i in range(16):
+            px[i, 0] = px[i, 15] = px[0, i] = px[15, i] = rim
+        for x, y in ((3, 3), (4, 3), (3, 4), (5, 2), (12, 12), (11, 13)):
+            px[x, y] = (242, 252, 255, 230)
+    elif bid in ("gold_bars", "cage"):
+        img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        px = img.load()
+        for i in range(16):
+            for bar in (0, 5, 10, 15):
+                px[bar, i] = ca._tint(col, 0.92 if bar % 2 == 0 else 1.1)
+                if i in (0, 7, 15):
+                    px[i, bar] = ca._tint(col, 0.85)
+    elif bid == "pancake":
+        for y in range(16):
+            for x in range(16):
+                rim = x in (0, 15) or y in (0, 15)
+                px[x, y] = ca._tint((188, 128, 52) if rim else (228, 178, 92), 0.92 + ca._noise(b"pan", x, y) * 0.16)
+        for x in range(6, 10):
+            for y in range(6, 10):
+                px[x, y] = (244, 224, 98, 255)
+    return img
+
+
+def make_supp_item_texture(iid: str) -> Image.Image:
+    col, cat = ITEM_ART.get(iid, ((178, 168, 152), "gem"))
+    return ca.make_texture(NS, iid, is_block=False, category=cat, color=col)
+
+
+def box_el(frm: list[float], to: list[float], tex_ref: str = "#all") -> dict[str, object]:
+    return {
+        "from": frm,
+        "to": to,
+        "faces": {f: {"texture": tex_ref} for f in ("down", "up", "north", "south", "west", "east")},
+    }
+
+
+def write_special_block_models(assets_models: Path) -> None:
+    """Emit all clean-room local block models (rope, crank, jar, cage, blackboard, flower_box, etc.)."""
+    mb = assets_models / "block"
+    # Rope parts (eliminates all upstream rope/rope_up jar-model warnings)
+    rope_tex = {"all": f"{NS}:block/rope", "particle": f"{NS}:block/rope"}
+    write_json(mb / "rope_knot.json", {"textures": rope_tex, "elements": [box_el([5, 5, 5], [11, 11, 11])]})
+    write_json(mb / "rope_connection.json", {"textures": rope_tex, "elements": [box_el([7, 7, 0], [9, 9, 8])]})
+    write_json(mb / "rope_up.json", {"textures": rope_tex, "elements": [box_el([7, 8, 7], [9, 16, 9])]})
+    write_json(mb / "rope_down.json", {"textures": rope_tex, "elements": [box_el([7, 0, 7], [9, 8, 9])]})
+    write_json(mb / "rope.json", {"textures": rope_tex, "elements": [box_el([7, 0, 7], [9, 16, 9])]})
+
+    # Crank parts (base + 16 power handle positions)
+    crank_tex = {"all": f"{NS}:block/crank", "particle": f"{NS}:block/crank"}
+    write_json(
+        mb / "crank" / "crank_base.json",
+        {
+            "textures": crank_tex,
+            "elements": [
+                box_el([4, 4, 14], [12, 12, 16]),
+                box_el([6, 6, 11], [10, 10, 14]),
+            ],
+        },
+    )
+    for power in range(16):
+        ang = (power / 16.0) * math.tau
+        ox = 8.0 + math.cos(ang) * 4.5
+        oy = 8.0 + math.sin(ang) * 4.5
+        x0, x1 = sorted((round(min(8.0, ox) - 1.0, 2), round(max(8.0, ox) + 1.0, 2)))
+        y0, y1 = sorted((round(min(8.0, oy) - 1.0, 2), round(max(8.0, oy) + 1.0, 2)))
+        write_json(
+            mb / "crank" / f"crank_handle_{power}.json",
+            {
+                "textures": crank_tex,
+                "elements": [
+                    box_el([x0, y0, 9], [x1, y1, 11]),
+                    box_el([round(ox - 1.0, 2), round(oy - 1.0, 2), 6], [round(ox + 1.0, 2), round(oy + 1.0, 2), 9]),
+                ],
+            },
+        )
+    write_json(
+        mb / "crank.json",
+        {
+            "textures": crank_tex,
+            "elements": [
+                box_el([4, 4, 14], [12, 12, 16]),
+                box_el([6, 6, 11], [10, 10, 14]),
+                box_el([7, 7, 6], [9, 13, 11]),
+            ],
+        },
+    )
+
+    # Bespoke silhouettes for iconic Supplementaries decor blocks
+    write_json(
+        mb / "jar.json",
+        {
+            "textures": {"all": f"{NS}:block/jar", "particle": f"{NS}:block/jar"},
+            "elements": [
+                box_el([3, 0, 3], [13, 12, 13]),
+                box_el([4, 12, 4], [12, 14, 12]),
+                box_el([5, 14, 5], [11, 16, 11]),
+            ],
+        },
+    )
+    write_json(
+        mb / "cage.json",
+        {
+            "parent": "minecraft:block/cube_all",
+            "textures": {"all": f"{NS}:block/cage"},
+        },
+    )
+    write_json(
+        mb / "pedestal.json",
+        {
+            "textures": {"all": f"{NS}:block/pedestal", "particle": f"{NS}:block/pedestal"},
+            "elements": [
+                box_el([2, 0, 2], [14, 3, 14]),
+                box_el([4, 3, 4], [12, 13, 12]),
+                box_el([2, 13, 2], [14, 16, 14]),
+            ],
+        },
+    )
+    write_json(
+        mb / "blackboard.json",
+        {
+            "textures": {"all": f"{NS}:block/blackboard", "particle": f"{NS}:block/blackboard"},
+            "elements": [box_el([0, 0, 14], [16, 16, 16])],
+        },
+    )
+    write_json(
+        mb / "flower_box.json",
+        {
+            "textures": {"all": f"{NS}:block/flower_box", "particle": f"{NS}:block/flower_box"},
+            "elements": [box_el([1, 2, 10], [15, 8, 16])],
+        },
+    )
+    write_json(
+        mb / "flower_box_floor.json",
+        {
+            "textures": {"all": f"{NS}:block/flower_box", "particle": f"{NS}:block/flower_box"},
+            "elements": [box_el([1, 0, 4], [15, 6, 12])],
+        },
+    )
+    write_json(
+        mb / "flower_box_ceiling.json",
+        {
+            "textures": {"all": f"{NS}:block/flower_box", "particle": f"{NS}:block/flower_box"},
+            "elements": [box_el([1, 10, 4], [15, 16, 12])],
+        },
+    )
+    write_json(
+        mb / "item_shelf.json",
+        {
+            "textures": {"all": f"{NS}:block/item_shelf", "particle": f"{NS}:block/item_shelf"},
+            "elements": [box_el([0, 6, 10], [16, 8, 16])],
+        },
+    )
+    write_json(
+        mb / "doormat.json",
+        {
+            "textures": {"all": f"{NS}:block/doormat", "particle": f"{NS}:block/doormat"},
+            "elements": [box_el([1, 0, 3], [15, 1, 13])],
+        },
+    )
+    write_json(
+        mb / "hourglass.json",
+        {
+            "textures": {"all": f"{NS}:block/hourglass", "particle": f"{NS}:block/hourglass"},
+            "elements": [
+                box_el([4, 0, 4], [12, 2, 12]),
+                box_el([5, 2, 5], [11, 14, 11]),
+                box_el([4, 14, 4], [12, 16, 12]),
+            ],
+        },
+    )
+    write_json(
+        mb / "enderman_head.json",
+        {
+            "textures": {"all": f"{NS}:block/enderman_head", "particle": f"{NS}:block/enderman_head"},
+            "elements": [box_el([4, 0, 4], [12, 8, 12])],
+        },
+    )
+    for g in ("globe", "globe_sepia"):
+        write_json(
+            mb / f"{g}.json",
+            {
+                "textures": {"all": f"{NS}:block/{g}", "particle": f"{NS}:block/{g}"},
+                "elements": [
+                    box_el([4, 0, 4], [12, 2, 12]),
+                    box_el([7, 2, 7], [9, 5, 9]),
+                    box_el([4, 5, 4], [12, 13, 12]),
+                ],
+            },
+        )
+    write_json(
+        mb / "urn.json",
+        {
+            "textures": {"all": f"{NS}:block/urn", "particle": f"{NS}:block/urn"},
+            "elements": [
+                box_el([4, 0, 4], [12, 10, 12]),
+                box_el([5, 10, 5], [11, 14, 11]),
+            ],
+        },
+    )
+    write_json(
+        mb / "sack.json",
+        {
+            "textures": {"all": f"{NS}:block/sack", "particle": f"{NS}:block/sack"},
+            "elements": [
+                box_el([3, 0, 3], [13, 12, 13]),
+                box_el([5, 12, 5], [11, 15, 11]),
+            ],
+        },
+    )
+    write_json(
+        mb / "bamboo_spikes.json",
+        {
+            "textures": {"all": f"{NS}:block/bamboo_spikes", "particle": f"{NS}:block/bamboo_spikes"},
+            "elements": [
+                box_el([0, 0, 0], [16, 4, 16]),
+                box_el([2, 4, 2], [5, 14, 5]),
+                box_el([11, 4, 2], [14, 14, 5]),
+                box_el([2, 4, 11], [5, 14, 14]),
+                box_el([11, 4, 11], [14, 14, 14]),
+            ],
+        },
+    )
+    write_json(
+        mb / "wind_vane.json",
+        {
+            "textures": {"all": f"{NS}:block/wind_vane", "particle": f"{NS}:block/wind_vane"},
+            "elements": [
+                box_el([7, 0, 7], [9, 14, 9]),
+                box_el([7, 10, 2], [9, 13, 14]),
+            ],
+        },
+    )
+    for sc in ("sconce", "sconce_soul", "sconce_glow", "sconce_green", "sconce_ender", "sconce_lever"):
+        write_json(
+            mb / f"{sc}.json",
+            {
+                "textures": {"all": f"{NS}:block/{sc}", "particle": f"{NS}:block/{sc}"},
+                "elements": [
+                    box_el([6, 2, 12], [10, 10, 16]),
+                    box_el([6, 10, 11], [10, 13, 15]),
+                ],
+            },
+        )
+    for layer_blk in ("ash", "fodder", "pancake"):
+        for n in range(1, 9):
+            write_json(
+                mb / f"{layer_blk}_{n}.json",
+                {
+                    "textures": {"all": f"{NS}:block/{layer_blk}", "particle": f"{NS}:block/{layer_blk}"},
+                    "elements": [box_el([2 if layer_blk == "pancake" else 0, 0, 2 if layer_blk == "pancake" else 0], [14 if layer_blk == "pancake" else 16, n * 2, 14 if layer_blk == "pancake" else 16])],
+                },
+            )
+    for door in ("gold_door", "netherite_door"):
+        write_json(
+            mb / f"{door}.json",
+            {
+                "textures": {"all": f"{NS}:block/{door}", "particle": f"{NS}:block/{door}"},
+                "elements": [box_el([0, 0, 0], [16, 16, 3])],
+            },
+        )
+    for td in ("gold_trapdoor", "netherite_trapdoor"):
+        write_json(
+            mb / f"{td}.json",
+            {
+                "textures": {"all": f"{NS}:block/{td}", "particle": f"{NS}:block/{td}"},
+                "elements": [box_el([0, 0, 0], [16, 3, 16])],
+            },
+        )
+    for gate in ("iron_gate", "gold_gate"):
+        write_json(
+            mb / f"{gate}.json",
+            {
+                "textures": {"all": f"{NS}:block/{gate}", "particle": f"{NS}:block/{gate}"},
+                "elements": [box_el([0, 4, 7], [16, 15, 9])],
+            },
+        )
+    write_json(
+        mb / "gold_bars.json",
+        {
+            "textures": {"all": f"{NS}:block/gold_bars", "particle": f"{NS}:block/gold_bars"},
+            "elements": [box_el([7, 0, 0], [9, 16, 16])],
+        },
+    )
+
+
+def build_generic_blockstate(bid: str) -> dict[str, object]:
+    """Emit a valid clean-room blockstate matching `bid`'s declared state_properties."""
+    if bid == "crank":
+        return build_crank_blockstate()
+    if bid == "rope":
+        return build_rope_blockstate()
+    if bid in ("ash", "fodder"):
+        return {"variants": {f"layers={n}": {"model": f"{NS}:block/{bid}_{n}"} for n in range(1, 9)}}
+    if bid == "pancake":
+        variants: dict[str, dict[str, object]] = {}
+        for n in range(1, 9):
+            for t in TOPPING_5:
+                variants[f"pancakes={n},topping={t}"] = {"model": f"{NS}:block/pancake_{n}"}
+        return {"variants": variants}
+    if bid == "flower_box":
+        rot = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}}
+        variants = {}
+        for f, r in rot.items():
+            variants[f"face=wall,facing={f}"] = {"model": f"{NS}:block/flower_box", **r}
+            variants[f"face=floor,facing={f}"] = {"model": f"{NS}:block/flower_box_floor", **r}
+            variants[f"face=ceiling,facing={f}"] = {"model": f"{NS}:block/flower_box_ceiling", **r}
+        return {"variants": variants}
+    if bid in BLOCK_STATE_DEFS:
+        state_props, _ = BLOCK_STATE_DEFS[bid]
+        if "facing" in state_props:
+            vals = state_props["facing"]["values"]
+            parts = []
+            for f in vals:
+                rot = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {}, "down": {"x": 180}}.get(f, {})
+                parts.append({"when": {"facing": f}, "apply": {"model": f"{NS}:block/{bid}", **rot}})
+            return {"multipart": parts}
+        if "axis" in state_props:
+            return {
+                "variants": {
+                    "axis=x": {"model": f"{NS}:block/{bid}", "x": 90, "y": 90},
+                    "axis=y": {"model": f"{NS}:block/{bid}"},
+                    "axis=z": {"model": f"{NS}:block/{bid}", "x": 90},
+                }
+            }
+    return {"variants": {"": {"model": f"{NS}:block/{bid}"}}}
 
 
 def build_crank_blockstate() -> dict[str, object]:
@@ -438,32 +889,57 @@ def main() -> None:
                 data_ns / "loot_table" / "blocks" / f"{bid}.json",
                 {"type": "minecraft:block", "pools": [], "random_sequence": f"{NS}:blocks/{bid}"},
             )
-        # Minimal clean-room Horizon 26.4.1 item model wiring stub referencing [[jar]] / override layer
+        # 100% clean-room 16x16 block texture + default cube_all model (overridden below for special silhouettes)
+        tex_img = make_supp_block_texture(bid)
+        ca.save_png(tex_img, assets_ns / "textures" / "block" / f"{bid}.png")
+        write_json(
+            assets_models / "block" / f"{bid}.json",
+            {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{bid}"}},
+        )
+        item_parent = f"{NS}:block/{bid}_1" if bid in ("ash", "fodder", "pancake") else f"{NS}:block/{bid}"
+        write_json(assets_models / "item" / f"{bid}.json", {"parent": item_parent})
         write_json(
             assets_items / f"{bid}.json",
             {"model": {"type": "minecraft:model", "model": f"{NS}:item/{bid}"}},
         )
 
-    # 2. Items (data/supplementaries/horizon/item/<id>.json) + item model stub
+    # 2. Items (data/supplementaries/horizon/item/<id>.json) + clean-room item PNG + model
     for iid, template, max_stack in ITEMS:
         decl = {"template": template}
         if max_stack != 64:
             decl["max_stack_size"] = max_stack
         write_json(data_ns / "horizon" / "item" / f"{iid}.json", decl)
+        tex_img = make_supp_item_texture(iid)
+        ca.save_png(tex_img, assets_ns / "textures" / "item" / f"{iid}.png")
+        write_json(
+            assets_models / "item" / f"{iid}.json",
+            {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{iid}"}},
+        )
         write_json(
             assets_items / f"{iid}.json",
             {"model": {"type": "minecraft:model", "model": f"{NS}:item/{iid}"}},
         )
 
-    # 3. Clean-room model & blockstate overrides (eliminating custom loaders, missing textures, non-string when)
-    for rel_model, body in MODEL_OVERRIDES.items():
-        write_json(assets_models / f"{rel_model}.json", body)
-    write_json(assets_blockstates / "crank.json", build_crank_blockstate())
-    write_json(assets_blockstates / "rope.json", build_rope_blockstate())
-    write_json(
-        assets_blockstates / "bubble_block.json",
-        {"variants": {"": {"model": f"{NS}:block/bubble_block"}}},
-    )
+    # 3. Clean-room special block models (rope/rope_up/crank/jar/cage/blackboard/flower_box/etc.) & all 60 blockstates
+    write_special_block_models(assets_models)
+    for bid, *_ in BLOCKS:
+        write_json(assets_blockstates / f"{bid}.json", build_generic_blockstate(bid))
+
+    # 3b. Clean-room en_us.json + blocks.json atlas
+    lang: dict[str, str] = {
+        "tab.supplementaries.supplementaries": "Supplementaries",
+        f"itemGroup.{NS}": "Supplementaries",
+        f"itemGroup.{NS}.{NS}": "Supplementaries",
+    }
+    atlas_sources: list[dict[str, str]] = []
+    for bid, *_ in BLOCKS:
+        lang[f"block.{NS}.{bid}"] = ca.title_case_id(bid)
+        atlas_sources.append({"type": "minecraft:single", "resource": f"{NS}:block/{bid}"})
+    for iid, *_ in ITEMS:
+        lang[f"item.{NS}.{iid}"] = ca.title_case_id(iid)
+        atlas_sources.append({"type": "minecraft:single", "resource": f"{NS}:item/{iid}"})
+    write_json(assets_ns / "lang" / "en_us.json", lang)
+    write_json(MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json", {"sources": sorted(atlas_sources, key=lambda s: s["resource"])})
 
     # 4. Creative tab (uses real upstream lang key `tab.supplementaries.supplementaries`)
     all_tab_items = [f"{NS}:{b[0]}" for b in BLOCKS] + [f"{NS}:{i[0]}" for i in ITEMS]
@@ -529,9 +1005,10 @@ def main() -> None:
     )
 
     print(
-        f"[ARR_USE_JAR clean-room] blocks={len(BLOCKS)} items={len(ITEMS)} "
+        f"[supplementaries CLEAN_ROOM_ORIGINAL] blocks={len(BLOCKS)} items={len(ITEMS)} "
+        f"block_pngs={len(BLOCKS)} item_pngs={len(ITEMS)} "
         f"recipes={len(SHAPED_RECIPES) + len(SHAPELESS_RECIPES)} loot={len(BLOCKS) - 1} "
-        f"item_stubs={len(BLOCKS) + len(ITEMS)} model_overrides={len(MODEL_OVERRIDES)} blockstate_overrides=3"
+        f"blockstates={len(BLOCKS)} item_defs={len(BLOCKS) + len(ITEMS)} lang_keys={len(lang)}"
     )
 
 

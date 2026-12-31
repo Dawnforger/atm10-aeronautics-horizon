@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/crimson_pane_window"
+    "model": "mcwwindows:block/crimson_pane_window"
   }
 }

@@ -2,7 +2,7 @@
   "port_id": "craftingtweaks",
   "pkg_id": "craftingtweaks",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 93,
   "tests_summary": "20/20 logic + 13/13 FakeHost/SDK + build+check OK (0 warnings, portable native-1, 40521B, SHA-256 e1a2b80f..., jar SHA-512 verified), headless 28/28 passed",

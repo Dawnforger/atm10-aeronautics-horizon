@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/acacia_compact_stairs"
+    "model": "mcwstairs:block/acacia_compact_stairs"
   }
 }

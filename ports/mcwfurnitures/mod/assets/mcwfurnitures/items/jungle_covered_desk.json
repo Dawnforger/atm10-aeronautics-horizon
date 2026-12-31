@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/jungle_covered_desk"
+    "model": "mcwfurnitures:block/jungle_covered_desk"
   }
 }

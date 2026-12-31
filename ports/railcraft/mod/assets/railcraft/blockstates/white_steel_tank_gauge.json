@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "railcraft:block/white_steel_tank_gauge_single"
+      "model": "railcraft:block/white_steel_tank_gauge"
     }
   }
 }

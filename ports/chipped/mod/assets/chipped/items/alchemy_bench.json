@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/alchemy_bench"
+    "model": "chipped:block/alchemy_bench"
   }
 }

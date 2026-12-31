@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/sandstone_top_roof"
+      }
+    }
+  ]
+}

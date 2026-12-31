@@ -1,0 +1,7 @@
+{
+  "parent": "mcwwindows:block/tpl_curtain",
+  "textures": {
+    "mat": "mcwwindows:block/mat_lime",
+    "particle": "mcwwindows:block/mat_lime"
+  }
+}

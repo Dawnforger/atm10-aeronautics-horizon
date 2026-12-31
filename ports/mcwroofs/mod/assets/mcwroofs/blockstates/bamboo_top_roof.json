@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/bamboo_top_roof"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/unmeltable_snow"
+    "model": "mcwholidays:block/unmeltable_snow"
   }
 }

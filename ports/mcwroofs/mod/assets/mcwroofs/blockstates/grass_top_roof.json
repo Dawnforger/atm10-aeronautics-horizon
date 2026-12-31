@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/grass_top_roof"
+      }
+    }
+  ]
+}

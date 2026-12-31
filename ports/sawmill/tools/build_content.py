@@ -338,44 +338,9 @@ def write_carpenter_trades() -> None:
         )
 
 
-def wire_use_jar() -> None:
-    """Register the client-only [[jar]] passive layer in horizon-mod.toml if not yet present."""
-    if not JAR_PATH.is_file():
-        print(f"[ARR] Source jar not found at {JAR_PATH}; skipping use-jar.")
-        return
-
-    text = MANIFEST.read_text(encoding="utf-8")
-    if "[[jar]]" in text:
-        print("[ARR] [[jar]] layer already declared in horizon-mod.toml.")
-        return
-
-    env = os.environ.copy()
-    env["PATH"] = f"{cc.PORTABLE_RUST_BIN}:{env.get('PATH', '')}"
-    env["CARGO_HOME"] = str(cc.SHARED_CARGO_HOME)
-    # Stage inside port .work/horizon-home to keep host ~/.local/share/horizon untouched.
-    local_home = PORT_DIR / ".work" / "horizon-home"
-    local_home.mkdir(parents=True, exist_ok=True)
-    env["HORIZON_HOME"] = str(local_home)
-
-    cmd = [
-        str(cc.CARGO_HORIZON_MOD),
-        "horizon-mod",
-        "use-jar",
-        str(JAR_PATH),
-        "--take",
-        "assets/sawmill",
-    ]
-    res = subprocess.run(cmd, cwd=str(MOD_DIR), env=env, text=True, capture_output=True)
-    if res.returncode != 0:
-        raise RuntimeError(f"use-jar failed: {res.stderr or res.stdout}")
-    print(f"[ARR] Wired client-only [[jar]] layer (--take assets/sawmill): {JAR_PATH.name}")
-
-
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
     write_clean_data()
-    wire_use_jar()
-    print("[ARR] Clean-room data generated (no upstream ARR assets copied into mod/ or .hmod).")
+    print("[CLEAN_ROOM_ORIGINAL] Clean-room data generated (no [[jar]] dependency).")
 
 
 if __name__ == "__main__":

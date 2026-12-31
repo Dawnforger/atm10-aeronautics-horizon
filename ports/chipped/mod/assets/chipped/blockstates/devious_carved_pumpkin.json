@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chipped:block/devious_carved_pumpkin",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "chipped:block/devious_carved_pumpkin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chipped:block/devious_carved_pumpkin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chipped:block/devious_carved_pumpkin",
+      "y": 270
+    }
+  }
+}

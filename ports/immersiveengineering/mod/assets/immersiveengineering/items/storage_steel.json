@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/storage_steel"
+    "model": "immersiveengineering:block/storage_steel"
   }
 }

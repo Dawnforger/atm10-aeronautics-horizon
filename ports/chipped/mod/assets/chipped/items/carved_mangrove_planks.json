@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/carved_mangrove_planks"
+    "model": "chipped:block/carved_mangrove_planks"
   }
 }

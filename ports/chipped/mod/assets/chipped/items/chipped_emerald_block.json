@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/chipped_emerald_block"
+    "model": "chipped:block/chipped_emerald_block"
   }
 }

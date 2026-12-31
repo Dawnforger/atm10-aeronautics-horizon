@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/mangrove_log_bridge_stair"
+    "model": "mcwbridges:block/mangrove_log_bridge_stair"
   }
 }

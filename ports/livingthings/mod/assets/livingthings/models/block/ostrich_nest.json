@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "livingthings:block/ostrich_nest_top",
+    "bottom": "livingthings:block/ostrich_nest_side",
+    "side": "livingthings:block/ostrich_nest_side"
+  }
+}

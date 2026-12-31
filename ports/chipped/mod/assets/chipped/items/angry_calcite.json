@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/angry_calcite"
+    "model": "chipped:block/angry_calcite"
   }
 }

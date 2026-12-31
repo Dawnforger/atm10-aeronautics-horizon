@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/capacitor_hv"
+    "model": "immersiveengineering:block/capacitor_hv"
   }
 }

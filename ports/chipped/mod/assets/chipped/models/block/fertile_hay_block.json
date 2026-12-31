@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "chipped:block/amber__tiles",
+    "side": "chipped:block/amber__tiles"
+  }
+}

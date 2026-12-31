@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/nickel_block"
+    "model": "railcraft:block/nickel_block"
   }
 }

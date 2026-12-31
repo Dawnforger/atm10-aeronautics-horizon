@@ -2,7 +2,7 @@
   "port_id": "appmek",
   "pkg_id": "appmek",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 66,
   "tests_summary": "logic 14/14 + FakeHost SDK 8/8 + texture_audit 100% ok=True arr=0 + wave_verify 35/35 (8.08s, 0 log_errors); cargo-horizon-mod build+check passed (37,164 B, jar appmek 1.6.3 verified, portable)",

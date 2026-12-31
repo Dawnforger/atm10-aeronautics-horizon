@@ -1,0 +1,7 @@
+{
+  "parent": "mcwroofs:block/tpl_gutter_horiz",
+  "textures": {
+    "mat": "mcwroofs:block/mat_cyan",
+    "particle": "mcwroofs:block/mat_cyan"
+  }
+}

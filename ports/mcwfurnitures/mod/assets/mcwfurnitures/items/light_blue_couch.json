@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/light_blue_couch"
+    "model": "mcwfurnitures:block/light_blue_couch"
   }
 }

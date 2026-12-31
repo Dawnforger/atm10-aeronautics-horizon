@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/dark_oak_top_roof"
+      }
+    }
+  ]
+}

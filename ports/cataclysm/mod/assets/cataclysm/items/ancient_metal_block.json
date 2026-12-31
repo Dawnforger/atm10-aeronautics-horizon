@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/ancient_metal_block"
+    "model": "cataclysm:block/ancient_metal_block"
   }
 }

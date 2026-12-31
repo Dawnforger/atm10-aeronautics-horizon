@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/loom_table"
+    "model": "chipped:block/loom_table"
   }
 }

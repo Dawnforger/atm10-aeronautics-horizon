@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/rought_gravel"
+    "model": "chipped:block/rought_gravel"
   }
 }

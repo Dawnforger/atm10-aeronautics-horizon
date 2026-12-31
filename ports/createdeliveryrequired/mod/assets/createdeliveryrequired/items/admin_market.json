@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "createdeliveryrequired:item/admin_market"
+    "model": "createdeliveryrequired:block/admin_market"
   }
 }

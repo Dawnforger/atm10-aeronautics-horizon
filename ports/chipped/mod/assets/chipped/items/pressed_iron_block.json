@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/pressed_iron_block"
+    "model": "chipped:block/pressed_iron_block"
   }
 }

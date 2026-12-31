@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/item_retrieval_node"
+    "model": "excessive_utilities:block/item_retrieval_node"
   }
 }

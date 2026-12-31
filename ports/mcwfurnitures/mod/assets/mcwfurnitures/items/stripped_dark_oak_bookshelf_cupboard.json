@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_dark_oak_bookshelf_cupboard"
+    "model": "mcwfurnitures:block/stripped_dark_oak_bookshelf_cupboard"
   }
 }

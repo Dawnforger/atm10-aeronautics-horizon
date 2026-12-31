@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/lit_smile_pumpkin"
+    "model": "mcwholidays:block/lit_smile_pumpkin"
   }
 }

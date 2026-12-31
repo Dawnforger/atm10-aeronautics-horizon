@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "bottom": "dyenamicsandfriends:block/cr_cfb_top_conifer",
-    "top": "dyenamicsandfriends:block/cr_cfb_cooking_table_conifer",
-    "side": "dyenamicsandfriends:block/cr_cfb_cooking_table_conifer"
+    "bottom": "dyenamicsandfriends:block/cr_ceramic_conifer",
+    "top": "dyenamicsandfriends:block/cr_ceramic_conifer",
+    "side": "dyenamicsandfriends:block/cr_ceramic_conifer"
   }
 }

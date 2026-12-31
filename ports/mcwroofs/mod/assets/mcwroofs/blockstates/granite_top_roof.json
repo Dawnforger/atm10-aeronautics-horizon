@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/granite_top_roof"
+      }
+    }
+  ]
+}

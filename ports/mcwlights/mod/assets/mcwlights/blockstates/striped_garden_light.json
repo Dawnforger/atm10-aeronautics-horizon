@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/striped_garden_light"
+      }
+    }
+  ]
+}

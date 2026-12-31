@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/oak_end_table"
+    "model": "mcwfurnitures:block/oak_end_table"
   }
 }

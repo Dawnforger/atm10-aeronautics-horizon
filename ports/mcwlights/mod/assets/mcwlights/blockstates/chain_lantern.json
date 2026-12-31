@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mcwlights:block/chain_lantern"
+    }
+  }
+}

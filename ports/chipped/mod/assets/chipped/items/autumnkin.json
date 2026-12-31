@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/autumnkin"
+    "model": "chipped:block/autumnkin"
   }
 }

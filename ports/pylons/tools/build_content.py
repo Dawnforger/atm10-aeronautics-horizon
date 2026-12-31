@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 data and item-model pointers for Pylons.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - Upstream textures, models, sounds, and lang files are NEVER copied into mod/assets/.
 - Client assets are wired via [[jar]] in mod/horizon-mod.toml taking only ["assets/pylons"].
 - All data/ declarations, recipes, loot tables, tags, and item-model pointers are generated clean-room.
@@ -324,7 +324,7 @@ def main() -> None:
     write_advancements()
     write_tags()
     print(
-        f"[ARR_USE_JAR] Generated clean-room data: "
+        f"[CLEAN_ROOM_ORIGINAL] Generated clean-room data: "
         f"{len(PYLON_BLOCKS)} blocks, {len(FILTER_ITEMS)} items, "
         f"1 creative_tab, {len(SHAPED_RECIPES) + len(CLEAR_RECIPES)} crafting recipes, "
         f"{len(HARVESTING_RECIPES)} harvesting recipes, {len(RECIPE_ADVANCEMENTS)} advancements, "

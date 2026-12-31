@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/chiseled_azure_seastone_pillar"
+    "model": "cataclysm:block/chiseled_azure_seastone_pillar"
   }
 }

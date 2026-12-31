@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "apotheosis:item/redstone_control_spawner_rune"
+  }
+}

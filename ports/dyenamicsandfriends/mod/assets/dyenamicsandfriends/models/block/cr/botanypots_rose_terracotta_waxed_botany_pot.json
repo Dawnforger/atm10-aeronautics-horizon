@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tc_rose",
-    "top": "dyenamicsandfriends:block/cr_bp_top_rose",
-    "particle": "dyenamicsandfriends:block/cr_bp_tc_rose"
+    "side": "dyenamicsandfriends:block/cr_ceramic_rose",
+    "top": "dyenamicsandfriends:block/cr_ceramic_rose",
+    "particle": "dyenamicsandfriends:block/cr_ceramic_rose"
   },
   "elements": [
     {

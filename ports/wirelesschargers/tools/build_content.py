@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate 100% clean-room Horizon 26.4.1 data and procedural assets for Wireless Chargers.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - NEVER reads, copies, or extracts textures, models, sounds, lang, or JSON bytes from the upstream jar.
 - Procedurally synthesizes crisp 16x16 PNG textures, blockstates, models, 26.4.1 item definitions,
   en_us.json, Horizon block declarations, 26.4.1 recipes, 26.4.1 loot tables, advancements, and

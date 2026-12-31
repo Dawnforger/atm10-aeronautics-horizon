@@ -1,0 +1,8 @@
+{
+  "parent": "mcwwindows:block/tpl_window",
+  "textures": {
+    "mat": "mcwwindows:block/mat_deepslate",
+    "particle": "mcwwindows:block/mat_deepslate",
+    "glass": "mcwwindows:block/mat_glass"
+  }
+}

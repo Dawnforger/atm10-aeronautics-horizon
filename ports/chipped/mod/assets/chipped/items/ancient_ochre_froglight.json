@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/ancient_ochre_froglight"
+    "model": "chipped:block/ancient_ochre_froglight"
   }
 }

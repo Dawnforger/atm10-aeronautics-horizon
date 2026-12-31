@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/magmatic_generator"
+    "model": "excessive_utilities:block/magmatic_generator"
   }
 }

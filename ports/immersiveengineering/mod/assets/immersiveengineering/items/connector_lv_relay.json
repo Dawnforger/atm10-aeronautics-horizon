@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/connector_lv_relay"
+    "model": "immersiveengineering:block/connector_lv_relay"
   }
 }

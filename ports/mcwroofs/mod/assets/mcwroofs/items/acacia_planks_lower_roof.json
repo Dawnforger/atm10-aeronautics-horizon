@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/acacia_planks_lower_roof"
+    "model": "mcwroofs:block/acacia_planks_lower_roof"
   }
 }

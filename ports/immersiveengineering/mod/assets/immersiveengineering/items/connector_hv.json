@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/connector_hv"
+    "model": "immersiveengineering:block/connector_hv"
   }
 }

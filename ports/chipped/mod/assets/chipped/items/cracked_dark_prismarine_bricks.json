@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/cracked_dark_prismarine_bricks"
+    "model": "chipped:block/cracked_dark_prismarine_bricks"
   }
 }

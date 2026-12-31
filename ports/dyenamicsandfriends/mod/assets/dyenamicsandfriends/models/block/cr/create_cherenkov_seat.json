@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/cr_create_seat_top_cherenkov",
-    "side": "dyenamicsandfriends:block/cr_create_seat_side_cherenkov",
-    "particle": "dyenamicsandfriends:block/cr_create_seat_top_cherenkov"
+    "top": "dyenamicsandfriends:block/cr_wool_cherenkov",
+    "side": "dyenamicsandfriends:block/cr_wood_cherenkov",
+    "particle": "dyenamicsandfriends:block/cr_wool_cherenkov"
   },
   "elements": [
     {

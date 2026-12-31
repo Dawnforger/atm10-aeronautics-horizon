@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/ore_uranium"
+    "model": "immersiveengineering:block/ore_uranium"
   }
 }

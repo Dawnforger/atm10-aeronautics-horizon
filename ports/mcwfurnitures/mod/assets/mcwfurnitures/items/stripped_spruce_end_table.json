@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_spruce_end_table"
+    "model": "mcwfurnitures:block/stripped_spruce_end_table"
   }
 }

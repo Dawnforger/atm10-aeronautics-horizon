@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/crumbled_warped_wart_block"
+    "model": "chipped:block/crumbled_warped_wart_block"
   }
 }

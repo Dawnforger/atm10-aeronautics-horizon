@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "trashcans:item/energy_trash_can"
+    "model": "trashcans:block/energy_trash_can"
   }
 }

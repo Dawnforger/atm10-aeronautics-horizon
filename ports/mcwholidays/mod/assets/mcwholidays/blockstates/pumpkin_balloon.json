@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/pumpkin_balloon"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/pumpkin_balloon",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/pumpkin_balloon",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/pumpkin_balloon",
+      "y": 270
+    }
+  }
+}

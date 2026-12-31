@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/jungle_log_bridge_middle"
+    "model": "mcwbridges:block/jungle_log_bridge_middle"
   }
 }

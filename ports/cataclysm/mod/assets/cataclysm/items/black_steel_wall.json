@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/black_steel_wall"
+    "model": "cataclysm:block/black_steel_wall_inventory"
   }
 }

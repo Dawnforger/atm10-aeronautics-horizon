@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/cr_create_seat_top_lavender",
-    "side": "dyenamicsandfriends:block/cr_create_seat_side_lavender",
-    "particle": "dyenamicsandfriends:block/cr_create_seat_top_lavender"
+    "top": "dyenamicsandfriends:block/cr_wool_lavender",
+    "side": "dyenamicsandfriends:block/cr_wood_lavender",
+    "particle": "dyenamicsandfriends:block/cr_wool_lavender"
   },
   "elements": [
     {

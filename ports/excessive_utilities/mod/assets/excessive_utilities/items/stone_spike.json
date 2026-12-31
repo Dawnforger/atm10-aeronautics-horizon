@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/stone_spike"
+    "model": "excessive_utilities:block/stone_spike"
   }
 }

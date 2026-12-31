@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/round_garden_light"
+    "model": "mcwlights:block/round_garden_light"
   }
 }

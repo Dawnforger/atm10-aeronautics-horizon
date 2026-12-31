@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/red_oak_leaves_carpet"
+    "model": "mcwholidays:block/red_oak_leaves_carpet"
   }
 }

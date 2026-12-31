@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_oak_drawer_counter"
+    "model": "mcwfurnitures:block/stripped_oak_drawer_counter"
   }
 }

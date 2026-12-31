@@ -2,10 +2,10 @@
   "port_id": "immersiveengineering",
   "pkg_id": "immersiveengineering",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 34,
-  "tests_summary": "10 logic + 8 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (118 blocks, 39 with state_properties & 0 variant mismatches, 166 standalone items / 284 total items, 28 damage types, 118 MC 26.4.1 block loot tables, 117 clean-room model overrides, mod/NOTICE bundled, 1 creative tab); texture_audit tex=100% ok=True blk=118/118 itm=284/284 furn=0 fb=0 ldr=0(up:280) mtex=0 arr=0",
+  "tests_summary": "10/10 logic + 8/8 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (portable, has_jar=False, mod/NOTICE bundled); 118 blocks (39 stateful exact match), 166 standalone items (284 total), 28 damage types, 118 loot tables, 1 creative tab, 86 unique block PNGs + 166 item PNGs (252 total 16x16 RGBA), 124 block models, 118 blockstates, 286 lang keys; texture_audit tex=100% ok=True blk=118/118 itm=284/284 furn=0 fb=0 ldr=0(up:280) mtex=0 arr=0",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/immersiveengineering.hmod",
   "gaps": [
@@ -16,5 +16,7 @@
     "Wire network/capacitor/machine/core-drill state is in-memory only; BlockEntity NBT save/load persistence across restarts not yet wired",
     "Full 1,268-recipe datapack set, worldgen ore features, structures, advancements, and fluid world blocks not yet emitted under ARR_USE_JAR (20 custom recipe types registered as raw JSON serializers)",
     "Weapon firing (revolver/railgun/chemthrower), skyhook zipline physics, conveyor belt transport, armor trims, and JEI/Curios/ComputerCraft compat not yet ported"
-  ]
+  ],
+  "hmod_size_bytes": 544994,
+  "hmod_sha256": "d6c2ee74f9ca1e7b5e2f54f05e196a6b9ebd5ac1937e7351d413f387e7cc3b95"
 }

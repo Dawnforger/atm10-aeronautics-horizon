@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/polished_end_stone_slab"
+    "model": "cataclysm:block/polished_end_stone_slab"
   }
 }

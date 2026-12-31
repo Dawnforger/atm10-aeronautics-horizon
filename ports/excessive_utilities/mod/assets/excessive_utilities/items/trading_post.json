@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/trading_post"
+    "model": "excessive_utilities:block/trading_post"
   }
 }

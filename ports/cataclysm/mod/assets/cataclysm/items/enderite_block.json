@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/enderite_block"
+    "model": "cataclysm:block/enderite_block"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "chipped:block/door_crimson_door__panel",
+    "top": "chipped:block/door_crimson_door__panel"
+  }
+}

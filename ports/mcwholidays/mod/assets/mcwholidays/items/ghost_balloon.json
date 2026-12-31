@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/ghost_balloon"
+    "model": "mcwholidays:block/ghost_balloon"
   }
 }

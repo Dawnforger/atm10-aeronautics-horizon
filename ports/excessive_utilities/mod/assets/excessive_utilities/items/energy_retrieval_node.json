@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/energy_retrieval_node"
+    "model": "excessive_utilities:block/energy_retrieval_node"
   }
 }

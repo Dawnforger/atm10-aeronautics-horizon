@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/mangrove_planks_roof"
+    "model": "mcwroofs:block/mangrove_planks_roof"
   }
 }

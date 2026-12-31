@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/depths_portal"
+    "model": "excessive_utilities:block/depths_portal"
   }
 }

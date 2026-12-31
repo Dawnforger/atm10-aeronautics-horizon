@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/slimy_generator"
+    "model": "excessive_utilities:block/slimy_generator"
   }
 }

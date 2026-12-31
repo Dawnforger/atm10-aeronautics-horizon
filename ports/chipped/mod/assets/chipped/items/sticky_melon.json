@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/sticky_melon"
+    "model": "chipped:block/sticky_melon"
   }
 }

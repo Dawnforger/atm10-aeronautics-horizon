@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/glass_bridge"
+    "model": "mcwbridges:block/glass_bridge"
   }
 }

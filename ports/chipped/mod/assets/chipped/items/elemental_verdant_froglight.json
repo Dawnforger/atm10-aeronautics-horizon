@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/elemental_verdant_froglight"
+    "model": "chipped:block/elemental_verdant_froglight"
   }
 }

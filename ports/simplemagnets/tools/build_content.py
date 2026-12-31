@@ -185,10 +185,8 @@ def write_clean_room_declarations() -> None:
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR", f"Unexpected policy: {ASSET_POLICY}"
     write_clean_room_declarations()
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-    print(f"[ARR_USE_JAR] Generated clean-room Horizon declarations ({len(ALL_ITEMS)} items, 2 blocks, 1 tab) and wired [[jar]] from {JAR_PATH.name}.")
+    print(f"[CLEAN_ROOM_ORIGINAL] Generated clean-room Horizon declarations ({len(ALL_ITEMS)} items, 2 blocks, 1 tab).")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/red_portstone"
+    "model": "waystones:block/red_portstone"
   }
 }

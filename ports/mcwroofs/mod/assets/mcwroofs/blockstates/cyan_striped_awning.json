@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwroofs:block/cyan_striped_awning"
+    },
+    "facing=east": {
+      "model": "mcwroofs:block/cyan_striped_awning",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mcwroofs:block/cyan_striped_awning",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mcwroofs:block/cyan_striped_awning",
+      "y": 270
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "dyenamicsandfriends:block/cr_lum_b_cherenkov"
+    "wall": "dyenamicsandfriends:block/cr_glow_cherenkov"
   }
 }

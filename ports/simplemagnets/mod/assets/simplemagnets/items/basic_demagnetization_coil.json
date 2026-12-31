@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "simplemagnets:item/basic_demagnetization_coil"
+    "model": "simplemagnets:block/basic_demagnetization_coil"
   }
 }

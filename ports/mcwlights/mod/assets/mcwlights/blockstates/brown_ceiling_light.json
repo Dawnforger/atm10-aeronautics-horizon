@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/brown_ceiling_light"
+      }
+    }
+  ]
+}

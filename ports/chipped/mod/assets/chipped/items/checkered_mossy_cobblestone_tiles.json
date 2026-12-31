@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/checkered_mossy_cobblestone_tiles"
+    "model": "chipped:block/checkered_mossy_cobblestone_tiles"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/barred_cherry_trapdoor"
+    "model": "chipped:block/barred_cherry_trapdoor_bottom"
   }
 }

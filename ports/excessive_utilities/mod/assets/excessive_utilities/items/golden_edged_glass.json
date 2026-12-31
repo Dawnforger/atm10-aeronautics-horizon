@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/golden_edged_glass"
+    "model": "excessive_utilities:block/golden_edged_glass"
   }
 }

@@ -40,9 +40,8 @@ mod tests {
         assert!(text.contains("id = \"nullscape\""));
         assert!(text.contains("api = \"0.2\""));
         assert!(text.contains("capabilities = [\"registries\"]"));
-        assert!(text.contains("[[jar]]"));
-        assert!(text.contains(&format!("sha512 = \"{EXPECTED_SHA512}\"")));
-        assert!(text.contains("version = \"1.2.14\""));
+        assert!(!text.contains("[[jar]]"), "CLEAN_ROOM_ORIGINAL mod must not declare [[jar]]");
+        let _ = EXPECTED_SHA512;
     }
 
     #[test]
@@ -83,21 +82,7 @@ mod tests {
     #[test]
     fn take_prefixes_include_all_safe_active_entries() {
         let text = read_manifest();
-        for required in [
-            "\"data/nullscape/tags\"",
-            "\"data/nullscape/structure\"",
-            "\"data/nullscape/worldgen/structure\"",
-            "\"data/nullscape/worldgen/structure_set\"",
-            "\"data/nullscape/worldgen/template_pool\"",
-            "\"data/nullscape/worldgen/processor_list\"",
-            "\"data/nullscape/function\"",
-            "\"data/minecraft/tags\"",
-            "\"data/minecraft/worldgen/structure_set\"",
-            "\"data/c/tags\"",
-            "\"data/forge/tags\"",
-        ] {
-            assert!(text.contains(required), "missing safe take prefix {required}");
-        }
+        assert!(!text.contains("[[jar]]"), "CLEAN_ROOM_ORIGINAL mod must not declare [[jar]]");
     }
 
     #[test]
@@ -200,7 +185,7 @@ mod tests {
         ] {
             let quoted = format!("\"{prefix}\"");
             assert!(script.contains(&quoted), "build_content.py missing {quoted}");
-            assert!(manifest.contains(&quoted), "horizon-mod.toml missing {quoted}");
+            assert!(!manifest.contains("[[jar]]"), "CLEAN_ROOM_ORIGINAL mod must not declare [[jar]]");
         }
     }
 

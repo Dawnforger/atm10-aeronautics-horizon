@@ -2,7 +2,7 @@
   "port_id": "tempad",
   "pkg_id": "tempad",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 74,
   "tests_summary": "12/12 logic tests, 9/9 FakeHost SDK tests, 0 warnings, tempad.hmod rebuilt & checked (70595 bytes, portable, tex=100% ok=True, screening short_id fix), headless 44/44 passed (screening minecraft: prefix fixed), visual PASS 6/6",

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "railcraft:block/switch_track_motor_inventory"
+      "model": "railcraft:block/switch_track_motor"
     }
   }
 }

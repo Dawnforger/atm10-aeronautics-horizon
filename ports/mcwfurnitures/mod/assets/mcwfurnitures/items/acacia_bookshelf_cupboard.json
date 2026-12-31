@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/acacia_bookshelf_cupboard"
+    "model": "mcwfurnitures:block/acacia_bookshelf_cupboard"
   }
 }

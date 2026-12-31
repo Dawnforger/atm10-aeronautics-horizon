@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_cherry_glass_kitchen_cabinet"
+    "model": "mcwfurnitures:block/stripped_cherry_glass_kitchen_cabinet"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "mcwholidays:block/tpl_wreath",
+  "textures": {
+    "mat": "mcwholidays:block/mat_pumpkin",
+    "particle": "mcwholidays:block/mat_pumpkin"
+  }
+}

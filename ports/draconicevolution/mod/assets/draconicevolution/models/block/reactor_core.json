@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "draconicevolution:block/reactor/reactor_core_texture"
+    "top": "draconicevolution:block/reactor_core_top",
+    "bottom": "draconicevolution:block/reactor_core_bottom",
+    "side": "draconicevolution:block/reactor_core"
   }
 }

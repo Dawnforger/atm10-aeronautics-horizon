@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/dark_prismarine_parapet"
+    "model": "mcwwindows:block/dark_prismarine_parapet"
   }
 }

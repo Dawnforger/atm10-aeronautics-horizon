@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/reinforced_large_drum"
+    "model": "excessive_utilities:block/reinforced_large_drum"
   }
 }

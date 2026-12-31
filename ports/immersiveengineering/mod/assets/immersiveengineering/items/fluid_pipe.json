@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/fluid_pipe"
+    "model": "immersiveengineering:block/fluid_pipe"
   }
 }

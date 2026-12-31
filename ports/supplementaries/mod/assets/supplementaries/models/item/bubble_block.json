@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "supplementaries:block/bubble_block"
-  }
+  "parent": "supplementaries:block/bubble_block"
 }

@@ -1,7 +1,7 @@
 id = "relics"
 name = "Relics"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Relics (All Rights Reserved). Clean-room Rust rewrite with procedural assets matching ATM10 Aeronautics behavior."
+description = "Unofficial Horizon port of Relics. Clean-room Rust rewrite with 100% original standalone clean-room assets matching ATM10 Aeronautics behavior."
 authors = ["SSKirillSS", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
@@ -12,9 +12,3 @@ namespaces = []
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "relics"
-version = "0.12.11"
-sha512 = "79be8b34655ae5590494120641dfcc48ecee886c210214348d0895725d1a634109e2440da72d6e04e478e657d0e6a47a7286856643205c79cc6bf446ca65474f"
-take = ["assets/relics/textures/item", "assets/relics/models/item", "assets/relics/lang", "assets/relics/sounds", "assets/relics/sounds.json"]

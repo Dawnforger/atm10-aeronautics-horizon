@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/haunting_ghost"
+    "model": "mcwholidays:block/haunting_ghost"
   }
 }

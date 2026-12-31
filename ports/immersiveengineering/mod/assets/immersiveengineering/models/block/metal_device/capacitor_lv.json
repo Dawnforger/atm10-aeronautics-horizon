@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "immersiveengineering:block/metal_device/capacitor_lv_down_none",
-    "top": "immersiveengineering:block/metal_device/capacitor_lv_up_none",
-    "side": "immersiveengineering:block/metal_device/capacitor_lv_side_none"
-  }
-}

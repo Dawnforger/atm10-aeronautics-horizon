@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/sock_doormat"
+    "model": "mcwholidays:block/sock_doormat"
   }
 }

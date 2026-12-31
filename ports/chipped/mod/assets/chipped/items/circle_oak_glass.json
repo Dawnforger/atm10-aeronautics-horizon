@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/circle_oak_glass"
+    "model": "chipped:block/circle_oak_glass"
   }
 }

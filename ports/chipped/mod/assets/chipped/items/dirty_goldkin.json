@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/dirty_goldkin"
+    "model": "chipped:block/dirty_goldkin"
   }
 }

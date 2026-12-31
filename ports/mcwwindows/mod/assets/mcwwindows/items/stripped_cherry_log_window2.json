@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/stripped_cherry_log_window2"
+    "model": "mcwwindows:block/stripped_cherry_log_window2"
   }
 }

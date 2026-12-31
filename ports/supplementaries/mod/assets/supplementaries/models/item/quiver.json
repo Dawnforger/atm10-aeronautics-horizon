@@ -1,3 +1,6 @@
 {
-  "parent": "supplementaries:item/quiver_gui"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "supplementaries:item/quiver"
+  }
 }

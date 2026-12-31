@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/witch_cauldron"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/witch_cauldron",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/witch_cauldron",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/witch_cauldron",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "chipped:block/edge_cut_spruce_log"
+    },
+    "axis=z": {
+      "model": "chipped:block/edge_cut_spruce_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "chipped:block/edge_cut_spruce_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/carved_end_stone"
+    "model": "chipped:block/carved_end_stone"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/base_lower_roof"
+    "model": "mcwroofs:block/base_lower_roof"
   }
 }

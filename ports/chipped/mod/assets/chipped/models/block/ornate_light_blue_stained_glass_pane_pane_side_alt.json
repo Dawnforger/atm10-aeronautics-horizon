@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/template_glass_pane_side_alt",
   "textures": {
-    "edge": "minecraft:block/glass_pane_top",
-    "pane": "chipped:block/light_blue_stained_glass/ornate_light_blue_stained_glass"
+    "edge": "chipped:block/glass_light_blue_glass__ornate",
+    "pane": "chipped:block/glass_light_blue_glass__ornate"
   }
 }

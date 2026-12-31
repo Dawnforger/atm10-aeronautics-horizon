@@ -1,0 +1,7 @@
+{
+  "parent": "mcwholidays:block/tpl_garland",
+  "textures": {
+    "mat": "mcwholidays:block/mat_yellow",
+    "particle": "mcwholidays:block/mat_yellow"
+  }
+}

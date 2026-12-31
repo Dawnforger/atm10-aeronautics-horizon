@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/template_glass_pane_side",
   "textures": {
-    "pane": "dyenamicsandfriends:block/cr_cg_clear_ultramarine",
-    "edge": "dyenamicsandfriends:block/cr_cg_clear_ultramarine"
+    "pane": "dyenamicsandfriends:block/cr_glass_ultramarine",
+    "edge": "dyenamicsandfriends:block/cr_glass_ultramarine"
   }
 }

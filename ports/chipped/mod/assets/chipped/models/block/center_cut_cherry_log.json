@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "chipped:block/pink__smooth",
+    "side": "chipped:block/pink__smooth"
+  }
+}

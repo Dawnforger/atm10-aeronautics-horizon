@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/creeper_green_concrete"
+    "model": "chipped:block/creeper_green_concrete"
   }
 }

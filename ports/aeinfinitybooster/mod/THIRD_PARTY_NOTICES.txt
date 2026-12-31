@@ -1,0 +1,21 @@
+THIRD-PARTY NOTICES — AEInfinityBooster (aeinfinitybooster) Horizon Port
+====================================================================
+
+Upstream Project: AEInfinityBooster (aeinfinitybooster) version 1.21.1-1.0.0.58
+Original Authors: Hexeption
+Upstream License: GNU Lesser General Public License v3.0 (LGPL-3.0-only)
+Upstream Source : https://github.com/Hexeption/AEInfinityBooster
+Staged Jar SHA-512: 3e09e02562d4764829f9bd106367e550b847407e1edadb9f88cb7f1bf62c3cb2c19ded43aaf3f67a8dfd833b44eb80e34ca06c0d7871e9a9ad1d67ea608057ce
+
+Included Upstream Assets:
+  Files under `assets/aeinfinitybooster/` (textures, models, blockstates, sounds, and
+  translations) were copied from the upstream LGPL-3.0-only distribution
+  with no All Rights Reserved / split asset license restriction found in the
+  jar or upstream repository.
+
+Port Notes:
+  Inlined all upstream lang (11 locales), models (2), and textures (2); preserves Horizon 26.4.1 items/*.json.
+
+No upstream Java bytecode (.class) is included. All Rust code and Horizon
+26.4.1 data definitions are clean-room reimplementations. See `LICENSE` for
+the full LGPL-3.0-only text.

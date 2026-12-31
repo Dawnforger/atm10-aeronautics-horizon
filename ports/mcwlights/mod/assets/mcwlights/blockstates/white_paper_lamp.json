@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/white_paper_lamp"
+      }
+    }
+  ]
+}

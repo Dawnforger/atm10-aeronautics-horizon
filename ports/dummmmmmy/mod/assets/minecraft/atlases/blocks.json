@@ -1,7 +1,7 @@
 {
   "sources": [
     {
-      "type": "single",
+      "type": "minecraft:single",
       "resource": "dummmmmmy:item/target_dummy"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/prismarine_terrace_stairs"
+    "model": "mcwstairs:block/prismarine_terrace_stairs"
   }
 }

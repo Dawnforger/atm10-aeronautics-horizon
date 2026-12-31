@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "oritechthings:item/addon_block_speed_tier_8"
+    "model": "oritechthings:block/addon_block_speed_tier_8"
   }
 }

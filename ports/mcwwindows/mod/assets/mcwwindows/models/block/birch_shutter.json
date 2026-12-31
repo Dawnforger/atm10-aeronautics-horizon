@@ -1,0 +1,7 @@
+{
+  "parent": "mcwwindows:block/tpl_shutter",
+  "textures": {
+    "mat": "mcwwindows:block/mat_birch",
+    "particle": "mcwwindows:block/mat_birch"
+  }
+}

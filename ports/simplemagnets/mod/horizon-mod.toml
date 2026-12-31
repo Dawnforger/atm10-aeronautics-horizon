@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "simplemagnets"
-version = "1.1.12+c"
-sha512 = "8bf6f1928aef3ccbd0289f24397655b38c4e07f1d261a4e6d94057ef982705227df947b021981e26249d21d1f734507a792c94270a3ee065530d598a5d261c00"
-take = ["assets/simplemagnets", "assets/minecraft/atlases", "data/minecraft/tags/block/mineable/pickaxe.json"]

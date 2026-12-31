@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/square_wall_lamp"
+    "model": "mcwlights:block/square_wall_lamp"
   }
 }

@@ -1,7 +1,7 @@
 {
   "port_id": "aeinfinitybooster",
   "pkg_id": "aeinfinitybooster",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "aeinfinitybooster"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 2,
+  "mod_asset_file_count": 17,
   "blocks": {
     "total": 0,
     "blockstates_present": 0,
@@ -47,7 +47,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/aeinfinitybooster/lang/en_us.json"
+      "mod:assets/aeinfinitybooster/lang/en_us.json"
     ],
     "creative_tabs_total": 1,
     "raw_creative_tab_titles": [],

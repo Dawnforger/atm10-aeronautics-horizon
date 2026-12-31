@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/lime_glazed_terracotta_pillar_sides"
+    "model": "chipped:block/lime_glazed_terracotta_pillar_sides"
   }
 }

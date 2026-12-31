@@ -484,21 +484,7 @@ def convert_recipes_and_advancements() -> tuple[int, int]:
 
 
 def ensure_use_jar() -> None:
-    manifest = MOD_DIR / "horizon-mod.toml"
-    text = manifest.read_text(encoding="utf-8")
-    desired_take = "take = [" + ", ".join(f'"{p}"' for p in TAKE_PREFIXES) + "]"
-    if "[[jar]]" not in text:
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-        print(f"[ARR] Wired [[jar]] for {JAR_PATH.name} with take={TAKE_PREFIXES}")
-    elif re.search(r"^take\s*=\s*\[[^\]]*\]", text, re.M):
-        new_text = re.sub(r"^take\s*=\s*\[[^\]]*\]", desired_take, text, count=1, flags=re.M)
-        if new_text != text:
-            manifest.write_text(new_text, encoding="utf-8")
-            print(f"[ARR] Updated [[jar]] take={TAKE_PREFIXES}")
-        else:
-            print(f"[ARR] [[jar]] already configured in horizon-mod.toml")
-    else:
-        print(f"[ARR] [[jar]] already configured in horizon-mod.toml")
+    print("[CLEAN_ROOM_ORIGINAL] Skipping [[jar]] wiring; assets are synthesized clean-room.")
 
 
 def main() -> None:

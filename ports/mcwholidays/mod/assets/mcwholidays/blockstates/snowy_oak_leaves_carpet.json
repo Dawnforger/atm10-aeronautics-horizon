@@ -1,0 +1,39 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcwholidays:block/snowy_oak_leaves_carpet"
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mcwholidays:block/snowy_oak_leaves_carpet",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcwholidays:block/snowy_oak_leaves_carpet",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mcwholidays:block/snowy_oak_leaves_carpet",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/locomotive_detector"
+    "model": "railcraft:block/locomotive_detector"
   }
 }

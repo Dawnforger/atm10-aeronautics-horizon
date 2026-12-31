@@ -7,7 +7,7 @@
   "parity_pct": 85,
   "declared_blocks": 936,
   "declared_items": 18,
-  "tests_summary": "10/10 logic tests, 4/4 FakeHost SDK tests, CLEAN_ROOM_ORIGINAL standalone (630 16x16 RGBA PNGs: 612 block + 18 item, 0 unused, 936 blockstates, 1602 models, 954 items/*.json, 956 lang keys, 451 recipes, 936 loot tables, 19 tags, 0 [[jar]]), cargo-horizon-mod build + check PASS (2,196,882 B, SHA-256 fe85ed10...), texture_audit tex=100% ok=True arr=0 furn=0 fb=0 mtex=0, deep Rust-registry audit 0 errors",
+  "tests_summary": "10/10 logic tests, 4/4 FakeHost SDK tests, CLEAN_ROOM_ORIGINAL standalone (126 16x16 RGBA PNGs: 108 block [18 colors x 6 shared surface styles] + 18 item, 0 unused, 936 blockstates, 1602 models, 954 items/*.json, 956 lang keys, 451 recipes, 936 loot tables, 19 tags, 0 [[jar]]), cargo-horizon-mod build + check PASS (1,976,822 B, SHA-256 273cab64...), texture_audit tex=100% ok=True arr=0 furn=0 fb=0 mtex=0, deep Rust-registry audit 0 errors",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/dyenamicsandfriends.hmod",
   "gaps": [

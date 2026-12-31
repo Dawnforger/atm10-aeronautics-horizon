@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "oritechthings:item/particle_accelerator_speed_sensor"
+    "model": "oritechthings:block/particle_accelerator_speed_sensor"
   }
 }

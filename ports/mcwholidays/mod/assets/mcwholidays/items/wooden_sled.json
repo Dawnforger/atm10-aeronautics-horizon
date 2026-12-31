@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/wooden_sled"
+    "model": "mcwholidays:block/wooden_sled"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/stripped_birch_log_window"
+    "model": "mcwwindows:block/stripped_birch_log_window"
   }
 }

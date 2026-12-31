@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/spruce_louvered_shutter"
+    "model": "mcwwindows:block/spruce_louvered_shutter"
   }
 }

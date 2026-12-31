@@ -7,9 +7,8 @@ Asset policy: CLEAN_ROOM_ORIGINAL
 - Generates 100% clean-room 16x16 RGBA pixel-art PNGs (via `scaffold/cleanroom_art.py`),
   blockstates, models, MC 26.4.1 items/*.json, and complete lang/en_us.json covering all
   936 blocks and 18 standalone items across all 12 active compat modules.
-- Reuses textures smartly across matching variants (botanypots waxed/unwaxed, regions_unexplored
-  planks/stairs/slab, luminax bright/dim shapes, connectedglass block/pane) to keep the
-  combined atlas compact (612 block PNGs + 18 item PNGs).
+- Reuses 18 colors × 6 clean-room surface styles (wool, sail, wood, glass, ceramic, glow)
+  across all 936 blocks to keep the GPU texture atlas compact (108 block PNGs + 18 item PNGs).
 - Preserves clean-room self-contained recipes under mod/data/dyenamicsandfriends/recipe/
   and regenerates 936 loot tables + 19 minecraft tags without touching any upstream jar.
 """
@@ -249,6 +248,27 @@ def make_petrified_honey(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
                 px[x, y] = hi
             else:
                 px[x, y] = ca._tint(rgb, 0.96 + n)
+    return img
+
+
+def make_ceramic_tile(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
+    """Glazed ceramic block with crisp bevel border and subtle kiln mottling."""
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            n = (ca._noise(seed, x, y) - 0.5) * 0.10
+            if x in (0, 15) or y in (0, 15):
+                mul = 0.72 + n * 0.5
+            elif x == 1 or y == 1:
+                mul = 1.14 + n * 0.5
+            elif x == 14 or y == 14:
+                mul = 0.84 + n * 0.5
+            elif (x + y) in (4, 5) and 2 <= x <= 5 and 2 <= y <= 5:
+                mul = 1.20
+            else:
+                mul = 0.96 + n
+            px[x, y] = ca._tint(rgb, mul)
     return img
 
 
@@ -893,24 +913,24 @@ def generate_clean_room_assets() -> dict[str, int]:
     for c in COLORS:
         rgb = COLOR_PALETTE[c]
 
-        # --- 1. Botany Pots (162 blocks; waxed shares base side texture -> 90 PNGs total) ---
-        pot_top_norm = emit_tex(f"cr_bp_top_{c}", make_pot_top(rgb, False))
-        pot_top_hop = emit_tex(f"cr_bp_top_hopper_{c}", make_pot_top(rgb, True))
-        side_cache = {
-            "terracotta": emit_tex(f"cr_bp_tc_{c}", make_pot_side(rgb, "terracotta", False)),
-            "concrete": emit_tex(f"cr_bp_cc_{c}", make_pot_side(rgb, "concrete", False)),
-            "glazed_terracotta": emit_tex(f"cr_bp_gt_{c}", make_pot_side(rgb, "glazed", False)),
-        }
+        # Shared 6 clean-room surface styles per color (18 * 6 = 108 block PNGs total).
+        wool_tex = emit_img(f"cr_wool_{c}", make_hc_cushion(rgb, ca._hash_bytes(f"df:wool:{c}")))
+        sail_tex = emit_img(f"cr_sail_{c}", make_create_sail(rgb, ca._hash_bytes(f"df:sail:{c}")))
+        wood_tex = emit_img(
+            f"cr_wood_{c}",
+            ca.make_texture("dyenamicsandfriends", f"{c}_painted_planks", is_block=True, category="planks", color=rgb),
+        )
+        glass_tex = emit_tex(f"cr_glass_{c}", make_glass(rgb, "clear"))
+        ceramic_tex = emit_img(f"cr_ceramic_{c}", make_ceramic_tile(rgb, ca._hash_bytes(f"df:ceramic:{c}")))
+        glow_tex = emit_tex(f"cr_glow_{c}", make_luminax(rgb, True))
+
+        # --- 1. Botany Pots (162 blocks; shares ceramic surface) ---
         for v in BOTANY_VARIANTS:
-            base = "glazed_terracotta" if v.startswith("glazed_terracotta") else ("concrete" if v.startswith("concrete") else "terracotta")
-            hopper = "_hopper_" in v
-            stex = side_cache[base]
-            ttex = pot_top_hop if hopper else pot_top_norm
             bpath = f"botanypots_{c}_{v}"
             mref = emit_mb(
                 bpath,
                 {
-                    "textures": {"side": stex, "top": ttex, "particle": stex},
+                    "textures": {"side": ceramic_tex, "top": ceramic_tex, "particle": ceramic_tex},
                     "elements": [
                         {
                             "from": [2, 0, 2],
@@ -942,8 +962,7 @@ def generate_clean_room_assets() -> dict[str, int]:
             emit_bs(bpath, bs_simple(mref))
             emit_item(bpath, mref)
 
-        # --- 2. Comforts (36 blocks; 100% clean-room pad model & item def) ---
-        wool_tex = emit_tex(f"cr_wool_{c}", make_wool_pad(rgb))
+        # --- 2. Comforts (36 blocks; shares wool surface) ---
         for kind, h in (("hammock", 2), ("sleeping_bag", 2)):
             bpath = f"comforts_{c}_{kind}"
             mref = emit_mb(
@@ -969,60 +988,47 @@ def generate_clean_room_assets() -> dict[str, int]:
             emit_bs(bpath, bs_simple(mref))
             emit_item(bpath, mref)
 
-        # --- 3. Connected Glass (126 blocks; 72 PNGs) ---
-        cg_tex = {
-            "borderless_glass": emit_tex(f"cr_cg_borderless_{c}", make_glass(rgb, "borderless")),
-            "clear_glass": emit_tex(f"cr_cg_clear_{c}", make_glass(rgb, "clear")),
-            "scratched_glass": emit_tex(f"cr_cg_scratched_{c}", make_glass(rgb, "scratched")),
-            "tinted_borderless_glass": emit_tex(f"cr_cg_tinted_{c}", make_glass(rgb, "tinted")),
-        }
+        # --- 3. Connected Glass (126 blocks; shares glass surface) ---
         for _, gtype, _, is_pane in CG_VARIANTS:
-            tex = cg_tex[gtype]
             if not is_pane:
                 bpath = f"connectedglass_{gtype}_{c}"
-                mref = emit_mb(bpath, {"parent": "minecraft:block/cube_all", "textures": {"all": tex}})
+                mref = emit_mb(bpath, {"parent": "minecraft:block/cube_all", "textures": {"all": glass_tex}})
                 emit_bs(bpath, bs_simple(mref))
                 emit_item(bpath, mref)
             else:
                 bpath = f"connectedglass_{gtype}_{c}_pane"
-                pane_tex = {"pane": tex, "edge": tex}
+                pane_tex = {"pane": glass_tex, "edge": glass_tex}
                 m_post = emit_mb(f"{bpath}_post", {"parent": "minecraft:block/template_glass_pane_post", "textures": pane_tex})
                 m_side = emit_mb(f"{bpath}_side", {"parent": "minecraft:block/template_glass_pane_side", "textures": pane_tex})
                 m_side_alt = emit_mb(f"{bpath}_side_alt", {"parent": "minecraft:block/template_glass_pane_side_alt", "textures": pane_tex})
-                m_noside = emit_mb(f"{bpath}_noside", {"parent": "minecraft:block/template_glass_pane_noside", "textures": {"pane": tex}})
-                m_noside_alt = emit_mb(f"{bpath}_noside_alt", {"parent": "minecraft:block/template_glass_pane_noside_alt", "textures": {"pane": tex}})
+                m_noside = emit_mb(f"{bpath}_noside", {"parent": "minecraft:block/template_glass_pane_noside", "textures": {"pane": glass_tex}})
+                m_noside_alt = emit_mb(f"{bpath}_noside_alt", {"parent": "minecraft:block/template_glass_pane_noside_alt", "textures": {"pane": glass_tex}})
                 emit_bs(bpath, bs_pane(m_post, m_side, m_side_alt, m_noside, m_noside_alt))
-                im_ref = emit_mi(bpath, {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
+                im_ref = emit_mi(bpath, {"parent": "minecraft:item/generated", "textures": {"layer0": glass_tex}})
                 emit_item(bpath, im_ref)
 
-        # --- 4. Cooking for Blockheads (144 blocks; 162 PNGs) ---
-        cfb_top = emit_tex(f"cr_cfb_top_{c}", make_cfb_texture(rgb, "connector"))
+        # --- 4. Cooking for Blockheads (144 blocks; shares ceramic surface) ---
         for v in CFB_VARIANTS:
-            ftex = emit_tex(f"cr_cfb_{v}_{c}", make_cfb_texture(rgb, v))
             bpath = f"cookingforblockheads_{c}_{v}"
             if v == "kitchen_floor":
-                mref = emit_mb(bpath, {"parent": "minecraft:block/cube_all", "textures": {"all": ftex}})
+                mref = emit_mb(bpath, {"parent": "minecraft:block/cube_all", "textures": {"all": ceramic_tex}})
             else:
                 mref = emit_mb(
                     bpath,
                     {
                         "parent": "minecraft:block/cube_bottom_top",
-                        "textures": {"bottom": cfb_top, "top": ftex if v in ("sink", "cooking_table", "counter") else cfb_top, "side": ftex},
+                        "textures": {"bottom": ceramic_tex, "top": ceramic_tex, "side": ceramic_tex},
                     },
                 )
             emit_bs(bpath, bs_simple(mref))
             emit_item(bpath, mref)
 
-        # --- 5. Create (36 blocks; 100% clean-room seat & sail textures -> 54 PNGs) ---
-        seat_top_tex = emit_img(f"cr_create_seat_top_{c}", make_create_seat_top(rgb, ca._hash_bytes(f"df:seat_top:{c}")))
-        seat_side_tex = emit_img(f"cr_create_seat_side_{c}", make_create_seat_side(rgb, ca._hash_bytes(f"df:seat_side:{c}")))
-        sail_tex = emit_img(f"cr_create_sail_{c}", make_create_sail(rgb, ca._hash_bytes(f"df:sail:{c}")))
-
+        # --- 5. Create (36 blocks; seat uses wool top + wood side, sail uses sail canvas) ---
         seat_path = f"create_{c}_seat"
         seat_m = emit_mb(
             seat_path,
             {
-                "textures": {"top": seat_top_tex, "side": seat_side_tex, "particle": seat_top_tex},
+                "textures": {"top": wool_tex, "side": wood_tex, "particle": wool_tex},
                 "elements": [
                     {
                         "from": [0, 0, 0],
@@ -1050,20 +1056,18 @@ def generate_clean_room_assets() -> dict[str, int]:
         emit_bs(sail_path, bs_simple(sail_m))
         emit_item(sail_path, sail_m)
 
-        # --- 6. ElevatorID (18 blocks; 100% clean-room elevator pad -> 18 PNGs) ---
-        elev_tex = emit_img(f"cr_elevator_{c}", make_elevator(rgb, ca._hash_bytes(f"df:elevator:{c}")))
+        # --- 6. ElevatorID (18 blocks; shares glow surface) ---
         elev_path = f"elevatorid_{c}_elevator"
-        elev_m = emit_mb(elev_path, {"parent": "minecraft:block/cube_all", "textures": {"all": elev_tex}})
+        elev_m = emit_mb(elev_path, {"parent": "minecraft:block/cube_all", "textures": {"all": glow_tex}})
         emit_bs(elev_path, bs_simple(elev_m))
         emit_item(elev_path, elev_m)
 
-        # --- 7. Handcrafted (18 blocks + 18 items; 18 block PNGs + 18 item PNGs) ---
-        cush_tex = emit_img(f"cr_hc_cushion_{c}", make_hc_cushion(rgb, ca._hash_bytes(f"df:cushion:{c}")))
+        # --- 7. Handcrafted (18 blocks + 18 items; cushion shares wool surface, 18 item PNGs) ---
         cush_path = f"handcrafted_{c}_cushion"
         cush_m = emit_mb(
             cush_path,
             {
-                "textures": {"all": cush_tex, "particle": cush_tex},
+                "textures": {"all": wool_tex, "particle": wool_tex},
                 "elements": [
                     {
                         "from": [1, 0, 1],
@@ -1088,13 +1092,12 @@ def generate_clean_room_assets() -> dict[str, int]:
         sheet_im = emit_mi(sheet_path, {"parent": "minecraft:item/generated", "textures": {"layer0": sheet_tex}})
         emit_item(sheet_path, sheet_im, is_standalone_item=True)
 
-        # --- 8. Luminax (216 blocks; 36 PNGs) ---
-        for bright, prefix in ((True, f"luminax_{c}"), (False, f"luminax_dim_{c}")):
-            tex = emit_tex(f"cr_lum_{'b' if bright else 'd'}_{c}", make_luminax(rgb, bright))
-            t_all = {"all": tex}
-            t_bst = {"bottom": tex, "top": tex, "side": tex}
-            t_wall = {"wall": tex}
-            t_tex = {"texture": tex}
+        # --- 8. Luminax (216 blocks; shares glow surface) ---
+        for _bright, prefix in ((True, f"luminax_{c}"), (False, f"luminax_dim_{c}")):
+            t_all = {"all": glow_tex}
+            t_bst = {"bottom": glow_tex, "top": glow_tex, "side": glow_tex}
+            t_wall = {"wall": glow_tex}
+            t_tex = {"texture": glow_tex}
 
             b_m = emit_mb(f"{prefix}_luminax_block", {"parent": "minecraft:block/cube_all", "textures": t_all})
             emit_bs(f"{prefix}_luminax_block", bs_simple(b_m))
@@ -1129,29 +1132,24 @@ def generate_clean_room_assets() -> dict[str, int]:
             emit_bs(f"{prefix}_luminax_button", bs_button(bt_u, bt_p))
             emit_item(f"{prefix}_luminax_button", bt_inv)
 
-        # --- 9. Productive Bees (18 blocks; template=bone_block needs axis=x/y/z -> 18 PNGs) ---
-        pb_tex = emit_img(f"cr_pb_petrified_honey_{c}", make_petrified_honey(rgb, ca._hash_bytes(f"df:pb_honey:{c}")))
+        # --- 9. Productive Bees (18 blocks; template=bone_block needs axis=x/y/z; shares ceramic surface) ---
         pb_path = f"productivebees_{c}_petrified_honey"
-        pb_m = emit_mb(pb_path, {"parent": "minecraft:block/cube_all", "textures": {"all": pb_tex}})
+        pb_m = emit_mb(pb_path, {"parent": "minecraft:block/cube_all", "textures": {"all": ceramic_tex}})
         emit_bs(pb_path, bs_axis(pb_m))
         emit_item(pb_path, pb_m)
 
-        # --- 10. Productive Metalworks (108 blocks; 108 PNGs) ---
+        # --- 10. Productive Metalworks (108 blocks; foundry_window shares glass, others share ceramic) ---
         for v in PMW_VARIANTS:
-            tex = emit_tex(f"cr_pmw_{v}_{c}", make_pmw_texture(rgb, v))
+            tex = glass_tex if v == "foundry_window" else ceramic_tex
             bpath = f"productivemetalworks_{c}_{v}"
             mref = emit_mb(bpath, {"parent": "minecraft:block/cube_all", "textures": {"all": tex}})
             emit_bs(bpath, bs_simple(mref))
             emit_item(bpath, mref)
 
-        # --- 11. Regions Unexplored (54 blocks; shared painted planks texture -> 18 PNGs) ---
-        ru_tex = emit_img(
-            f"cr_ru_planks_{c}",
-            ca.make_texture("dyenamicsandfriends", f"{c}_painted_planks", is_block=True, category="planks", color=rgb),
-        )
-        ru_bst = {"bottom": ru_tex, "top": ru_tex, "side": ru_tex}
+        # --- 11. Regions Unexplored (54 blocks; shares wood surface) ---
+        ru_bst = {"bottom": wood_tex, "top": wood_tex, "side": wood_tex}
         pl_path = f"regions_unexplored_{c}_painted_planks"
-        pl_m = emit_mb(pl_path, {"parent": "minecraft:block/cube_all", "textures": {"all": ru_tex}})
+        pl_m = emit_mb(pl_path, {"parent": "minecraft:block/cube_all", "textures": {"all": wood_tex}})
         emit_bs(pl_path, bs_simple(pl_m))
         emit_item(pl_path, pl_m)
 

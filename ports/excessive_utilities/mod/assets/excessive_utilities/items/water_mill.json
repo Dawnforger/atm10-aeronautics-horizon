@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/water_mill"
+    "model": "excessive_utilities:block/water_mill"
   }
 }

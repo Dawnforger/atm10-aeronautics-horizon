@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/ore_silver"
+    "model": "immersiveengineering:block/ore_silver"
   }
 }

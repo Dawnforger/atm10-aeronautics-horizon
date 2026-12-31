@@ -2,7 +2,7 @@
   "port_id": "betteradvancements",
   "pkg_id": "betteradvancements",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 78,
   "tests_summary": "16/16 logic tests, 11/11 FakeHost SDK tests, 30/30 headless (5.2s, 0 log errors), texture_audit 100% (0 blocks, 0 ARR leaks), dist/betteradvancements.hmod 42,202 B portable",

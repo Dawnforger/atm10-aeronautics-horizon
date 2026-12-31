@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/damaged_oak_log"
+    "model": "chipped:block/damaged_oak_log"
   }
 }

@@ -1,7 +1,6 @@
 //! Horizon port of Hellish Trials (`hellish_trials`).
 //!
-//! Asset policy: `ARR_USE_JAR`. No upstream assets or data bytes are bundled into the `.hmod`;
-//! `horizon-mod.toml` declares a `[[jar]]` layer with `take = ["data/hellish_trials"]`.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL`. Standalone clean-room Rust port with zero `[[jar]]` layers.
 //! Pure rules live in `rules.rs` (zero Horizon types); 1.21.1 -> 26.4.1 loot normalization lives
 //! in `loot_compat.rs`; in-memory block entity NBT normalization lives in `nbt_compat.rs`;
 //! Horizon host glue lives here and in `game.rs`.

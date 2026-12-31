@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/calcite_pillar_top"
+    "model": "chipped:block/calcite_pillar_top"
   }
 }

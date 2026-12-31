@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/angry_nether_bricks"
+    "model": "chipped:block/angry_nether_bricks"
   }
 }

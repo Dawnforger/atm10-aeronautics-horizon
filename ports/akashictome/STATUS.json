@@ -2,7 +2,7 @@
   "port_id": "akashictome",
   "pkg_id": "akashictome",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 90,
   "tests_summary": "18/18 logic tests, 7/7 FakeHost SDK tests, 17/17 headless (5.53s, 0 log errors), texture_audit 100% (0 blocks, 1/1 item, 0 ARR leaks), dist/akashictome.hmod 39,613 B portable",

@@ -2,7 +2,7 @@
   "port_id": "journeymap",
   "pkg_id": "journeymap",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 46,
   "tests_summary": "16/16 logic + 9/9 FakeHost SDK tests; 32/32 live headless steps passed (log_errors=[]); texture_audit ok=True arr=0; visual n/a (0 declared blocks)",

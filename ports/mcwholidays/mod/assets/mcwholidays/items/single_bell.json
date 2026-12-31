@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/single_bell"
+    "model": "mcwholidays:block/single_bell"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/raw_block_nickel"
+    "model": "immersiveengineering:block/raw_block_nickel"
   }
 }

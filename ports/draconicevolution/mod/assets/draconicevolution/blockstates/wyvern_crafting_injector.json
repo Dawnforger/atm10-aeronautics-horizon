@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "draconicevolution:block/crafting/crafting_injector_wyvern"
+      "model": "draconicevolution:block/wyvern_crafting_injector"
     }
   }
 }

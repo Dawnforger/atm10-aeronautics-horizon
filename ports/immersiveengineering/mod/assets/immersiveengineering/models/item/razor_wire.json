@@ -1,3 +1,6 @@
 {
-  "parent": "immersiveengineering:block/razor_wire"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "immersiveengineering:block/razor_wire"
+  }
 }

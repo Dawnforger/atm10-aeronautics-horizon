@@ -1,9 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "excessive_utilities:block/spike/netherite/base",
-    "base": "excessive_utilities:block/spike/netherite/base",
-    "side": "excessive_utilities:block/spike/netherite/side"
+    "particle": "excessive_utilities:block/spike_netherite",
+    "t": "excessive_utilities:block/spike_netherite"
   },
   "elements": [
     {
@@ -19,22 +18,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "south": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "east": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "west": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "up": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "down": {
-          "texture": "#base",
+          "texture": "#t",
           "cullface": "down"
         }
       }
@@ -52,19 +51,19 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "south": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "east": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "west": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "up": {
-          "texture": "#side"
+          "texture": "#t"
         }
       }
     },
@@ -81,19 +80,19 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "south": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "east": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "west": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "up": {
-          "texture": "#side"
+          "texture": "#t"
         }
       }
     },
@@ -110,19 +109,19 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "south": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "east": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "west": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "up": {
-          "texture": "#side"
+          "texture": "#t"
         }
       }
     },
@@ -139,19 +138,19 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "south": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "east": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "west": {
-          "texture": "#side"
+          "texture": "#t"
         },
         "up": {
-          "texture": "#side"
+          "texture": "#t"
         }
       }
     }

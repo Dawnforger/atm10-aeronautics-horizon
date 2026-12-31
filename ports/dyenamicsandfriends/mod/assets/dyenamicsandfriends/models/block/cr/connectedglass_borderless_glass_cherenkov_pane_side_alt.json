@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/template_glass_pane_side_alt",
   "textures": {
-    "pane": "dyenamicsandfriends:block/cr_cg_borderless_cherenkov",
-    "edge": "dyenamicsandfriends:block/cr_cg_borderless_cherenkov"
+    "pane": "dyenamicsandfriends:block/cr_glass_cherenkov",
+    "edge": "dyenamicsandfriends:block/cr_glass_cherenkov"
   }
 }

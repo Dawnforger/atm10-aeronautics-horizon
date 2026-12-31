@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/saltpeter_ore"
+    "model": "railcraft:block/saltpeter_ore"
   }
 }

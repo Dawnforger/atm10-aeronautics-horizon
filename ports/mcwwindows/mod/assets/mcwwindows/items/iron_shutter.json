@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/iron_shutter"
+    "model": "mcwwindows:block/iron_shutter"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/dark_oak_log_bridge_stair"
+    "model": "mcwbridges:block/dark_oak_log_bridge_stair"
   }
 }

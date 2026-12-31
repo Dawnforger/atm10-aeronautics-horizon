@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/coil_lv"
+    "model": "immersiveengineering:block/coil_lv"
   }
 }

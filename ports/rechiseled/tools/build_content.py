@@ -1,374 +1,366 @@
 #!/usr/bin/env python3
-"""Generate Horizon 26.4.1 data, item defs, and static recipe table for Rechiseled.
+"""Generate 100% clean-room original procedural pixel-art assets for Rechiseled.
 
-Asset policy: ARR_USE_JAR
-- Upstream textures, models, sounds, blockstates, lang, and atlases are NEVER copied into
-  mod/assets/ or the .hmod. Instead, the player's local jar is wired via `[[jar]]` using
-  `use-jar --take assets/rechiseled --take assets/minecraft/atlases` (client-only layer).
-- Generates:
-  - `mod/data/rechiseled/horizon/block/*.json` (3,627 blocks across 44 material families)
-  - `mod/data/rechiseled/horizon/item/chisel.json`
-  - `mod/data/rechiseled/horizon/creative_tab/rechiseled.json`
-  - `mod/data/rechiseled/recipe/chisel.json` (Horizon 26.4.1 string ingredients)
-  - `mod/data/rechiseled/loot_table/blocks/*.json` (Horizon 26.4.1 match_block + modifier)
-  - `mod/data/rechiseled/tags/block/*.json` and `mod/data/minecraft/tags/block/*.json`
-  - `mod/data/rechiseled/chiseling_recipes/*.json`
-  - `mod/assets/rechiseled/items/*.json` (clean-room 26.4.1 item model pointer JSONs)
-  - `mod/src/recipes_data.rs` (compact static table of all 44 families / 708 entries)
+Asset policy: CLEAN_ROOM_ORIGINAL
+- NEVER opens, reads, traces, or copies any upstream .jar file.
+- Reads declared blocks directly from `mod/data/rechiseled/horizon/block/*.json`
+  (preserving `mod/data/` and `mod/src/recipes_data.rs` completely intact).
+- Uses a 16-pattern procedural filter bank (bricks, small_bricks, tiles,
+  small_tiles, mosaic, carved, pillar, border, stripes, checker, smooth,
+  cobbled, diagonal, diamond, ornate, herringbone).
+- Maps all 45 material families (44 chiseling families + mossy_cobblestone) to
+  at most 10 canonical patterns per material so total unique block PNGs stay
+  <= 450 (saving atlas headroom; slabs, stairs, pillars, and connecting variants
+  reuse their shared `(material, pattern)` PNG and shared block models).
+- Emits all 3,627 compact blockstates, shared models, 3,628 MC 26.4.1
+  items/*.json, lang/en_us.json, chisel item PNG, and compact blocks.json atlas.
 """
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
-import zipfile
 from pathlib import Path
 
-sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
-import content_converter as cc
+from PIL import Image
 
-JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/rechiseled-1.2.6-neoforge-mc1.21.jar")
+sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
+import cleanroom_art as ca
+
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
-SRC_DIR = MOD_DIR / "src"
-DATA_DIR = MOD_DIR / "data"
 ASSETS_DIR = MOD_DIR / "assets"
-TAKE_PREFIXES = ["assets/rechiseled", "assets/minecraft/atlases"]
+DATA_DIR = MOD_DIR / "data"
+NS = "rechiseled"
 
-# (full_template, slab_template, stairs_template, pillar_template, properties)
-FAMILY_SPECS: dict[str, tuple[str, str, str, str, dict]] = {}
+AXIS_TEMPLATES = {
+    "minecraft:basalt",
+    "minecraft:bone_block",
+    "minecraft:quartz_pillar",
+    "minecraft:oak_log",
+    "minecraft:purpur_pillar",
+}
+
+# 45 cohesive material palettes (rgb, material_class in {"wood", "stone", "metal_gem"})
+MATERIALS: dict[str, tuple[tuple[int, int, int], str]] = {
+    "acacia_planks": ((176, 98, 56), "wood"),
+    "bamboo_planks": ((194, 178, 86), "wood"),
+    "birch_planks": ((198, 182, 136), "wood"),
+    "cherry_planks": ((224, 174, 178), "wood"),
+    "crimson_planks": ((138, 54, 82), "wood"),
+    "dark_oak_planks": ((76, 52, 32), "wood"),
+    "jungle_planks": ((162, 114, 78), "wood"),
+    "mangrove_planks": ((124, 62, 52), "wood"),
+    "oak_planks": ((166, 132, 84), "wood"),
+    "spruce_planks": ((112, 82, 52), "wood"),
+    "warped_planks": ((52, 134, 128), "wood"),
+    "andesite": ((136, 138, 136), "stone"),
+    "basalt": ((82, 82, 88), "stone"),
+    "blackstone": ((54, 48, 56), "stone"),
+    "bone_block": ((222, 218, 198), "stone"),
+    "cobbled_deepslate": ((78, 78, 84), "stone"),
+    "cobblestone": ((128, 128, 128), "stone"),
+    "mossy_cobblestone": ((104, 126, 94), "stone"),
+    "dark_prismarine": ((56, 98, 88), "stone"),
+    "diorite": ((204, 204, 206), "stone"),
+    "dirt": ((134, 96, 68), "stone"),
+    "end_stone": ((218, 218, 162), "stone"),
+    "granite": ((156, 108, 92), "stone"),
+    "nether_bricks": ((58, 32, 38), "stone"),
+    "netherrack": ((116, 56, 56), "stone"),
+    "obsidian": ((44, 34, 62), "stone"),
+    "prismarine_bricks": ((98, 174, 164), "stone"),
+    "purpur_block": ((172, 126, 174), "stone"),
+    "quartz_block": ((236, 232, 224), "stone"),
+    "red_nether_bricks": ((84, 28, 34), "stone"),
+    "red_sandstone": ((188, 104, 48), "stone"),
+    "sandstone": ((218, 204, 154), "stone"),
+    "stone": ((134, 136, 138), "stone"),
+    "amethyst_block": ((142, 98, 204), "metal_gem"),
+    "blue_ice": ((118, 172, 238), "metal_gem"),
+    "coal_block": ((42, 42, 46), "metal_gem"),
+    "copper_block": ((198, 116, 78), "metal_gem"),
+    "diamond_block": ((92, 222, 214), "metal_gem"),
+    "emerald_block": ((56, 198, 102), "metal_gem"),
+    "glowstone": ((234, 196, 98), "metal_gem"),
+    "gold_block": ((236, 198, 62), "metal_gem"),
+    "iron_block": ((196, 200, 204), "metal_gem"),
+    "lapis_block": ((52, 84, 178), "metal_gem"),
+    "netherite_block": ((68, 60, 64), "metal_gem"),
+    "redstone_block": ((182, 42, 34), "metal_gem"),
+}
+
+# 16-pattern procedural bank, with 10 canonical buckets per material class.
+CLASS_CANONICAL_PATTERNS: dict[str, tuple[str, ...]] = {
+    "wood": (
+        "herringbone", "stripes", "checker", "border", "diagonal",
+        "tiles", "bricks", "small_tiles", "carved", "smooth",
+    ),
+    "stone": (
+        "bricks", "small_bricks", "tiles", "small_tiles", "cobbled",
+        "mosaic", "pillar", "border", "carved", "diagonal",
+    ),
+    "metal_gem": (
+        "smooth", "ornate", "diamond", "carved", "pillar",
+        "border", "tiles", "mosaic", "checker", "small_tiles",
+    ),
+}
+
+MAT_PREFIXES = sorted(list(MATERIALS.keys()) + ["purpur"], key=len, reverse=True)
 
 
-def _planks(wood: str, *, ignited: bool = True) -> None:
-    FAMILY_SPECS[f"{wood}_planks"] = (
-        f"minecraft:{wood}_planks",
-        f"minecraft:{wood}_slab",
-        f"minecraft:{wood}_stairs",
-        "minecraft:oak_log",
-        {
-            "hardness": 2.0,
-            "explosion_resistance": 3.0,
-            "sounds": f"minecraft:{wood}_planks",
-            "requires_tool": False,
-            "ignited_by_lava": ignited,
-        },
-    )
+def split_material_pattern(base_name: str) -> tuple[str, str]:
+    for pref in MAT_PREFIXES:
+        if base_name == pref or base_name.startswith(pref + "_"):
+            mat = "purpur_block" if pref == "purpur" else pref
+            pat = base_name[len(pref) + 1:] if base_name != pref else "base"
+            return mat, pat
+    return "stone", base_name
 
 
-for _w in ("acacia", "bamboo", "birch", "cherry", "dark_oak", "jungle", "mangrove", "oak", "spruce"):
-    _planks(_w, ignited=True)
-for _w in ("crimson", "warped"):
-    _planks(_w, ignited=False)
+def canonical_pattern(raw_pat: str, mat_class: str) -> str:
+    """Deterministically map any raw Rechiseled pattern name into one of 10 canonical patterns per class."""
+    allowed = CLASS_CANONICAL_PATTERNS[mat_class]
+    p = raw_pat.lower()
 
-FAMILY_SPECS.update(
-    {
-        "amethyst_block": (
-            "minecraft:amethyst_block",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 1.5, "explosion_resistance": 1.5, "sounds": "minecraft:amethyst_block", "requires_tool": True},
-        ),
-        "andesite": (
-            "minecraft:andesite",
-            "minecraft:andesite_slab",
-            "minecraft:andesite_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "basalt": (
-            "minecraft:smooth_basalt",
-            "minecraft:blackstone_slab",
-            "minecraft:blackstone_stairs",
-            "minecraft:basalt",
-            {"hardness": 1.25, "explosion_resistance": 4.2, "sounds": "minecraft:basalt", "requires_tool": True},
-        ),
-        "blackstone": (
-            "minecraft:blackstone",
-            "minecraft:blackstone_slab",
-            "minecraft:blackstone_stairs",
-            "minecraft:basalt",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "blue_ice": (
-            "minecraft:blue_ice",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 2.8, "explosion_resistance": 2.8, "sounds": "minecraft:glass", "friction": 0.989, "requires_tool": False},
-        ),
-        "bone_block": (
-            "minecraft:bone_block",
-            "minecraft:quartz_slab",
-            "minecraft:quartz_stairs",
-            "minecraft:bone_block",
-            {"hardness": 2.0, "explosion_resistance": 2.0, "sounds": "minecraft:bone_block", "requires_tool": True},
-        ),
-        "coal_block": (
-            "minecraft:coal_block",
-            "minecraft:blackstone_slab",
-            "minecraft:blackstone_stairs",
-            "minecraft:basalt",
-            {"hardness": 5.0, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "cobbled_deepslate": (
-            "minecraft:cobbled_deepslate",
-            "minecraft:cobbled_deepslate_slab",
-            "minecraft:cobbled_deepslate_stairs",
-            "minecraft:basalt",
-            {"hardness": 3.5, "explosion_resistance": 6.0, "sounds": "minecraft:deepslate", "requires_tool": True},
-        ),
-        "cobblestone": (
-            "minecraft:cobblestone",
-            "minecraft:cobblestone_slab",
-            "minecraft:cobblestone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 2.0, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "copper_block": (
-            "minecraft:copper_block",
-            "minecraft:cut_copper_slab",
-            "minecraft:cut_copper_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 3.0, "explosion_resistance": 6.0, "sounds": "minecraft:copper_block", "requires_tool": True},
-        ),
-        "dark_prismarine": (
-            "minecraft:dark_prismarine",
-            "minecraft:dark_prismarine_slab",
-            "minecraft:dark_prismarine_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "diamond_block": (
-            "minecraft:diamond_block",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 5.0, "explosion_resistance": 6.0, "sounds": "minecraft:iron_block", "requires_tool": True},
-        ),
-        "diorite": (
-            "minecraft:diorite",
-            "minecraft:diorite_slab",
-            "minecraft:diorite_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "dirt": (
-            "minecraft:dirt",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 0.5, "explosion_resistance": 0.5, "sounds": "minecraft:dirt", "requires_tool": False},
-        ),
-        "emerald_block": (
-            "minecraft:emerald_block",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 5.0, "explosion_resistance": 6.0, "sounds": "minecraft:iron_block", "requires_tool": True},
-        ),
-        "end_stone": (
-            "minecraft:end_stone",
-            "minecraft:end_stone_brick_slab",
-            "minecraft:end_stone_brick_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 3.0, "explosion_resistance": 9.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "glowstone": (
-            "minecraft:glowstone",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 0.3, "explosion_resistance": 0.3, "sounds": "minecraft:glass", "light": 15, "requires_tool": False},
-        ),
-        "gold_block": (
-            "minecraft:gold_block",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 3.0, "explosion_resistance": 6.0, "sounds": "minecraft:iron_block", "requires_tool": True},
-        ),
-        "granite": (
-            "minecraft:granite",
-            "minecraft:granite_slab",
-            "minecraft:granite_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "iron_block": (
-            "minecraft:iron_block",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 5.0, "explosion_resistance": 6.0, "sounds": "minecraft:iron_block", "requires_tool": True},
-        ),
-        "lapis_block": (
-            "minecraft:lapis_block",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 3.0, "explosion_resistance": 3.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "nether_bricks": (
-            "minecraft:nether_bricks",
-            "minecraft:nether_brick_slab",
-            "minecraft:nether_brick_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 2.0, "explosion_resistance": 6.0, "sounds": "minecraft:nether_bricks", "requires_tool": True},
-        ),
-        "netherite_block": (
-            "minecraft:netherite_block",
-            "minecraft:blackstone_slab",
-            "minecraft:blackstone_stairs",
-            "minecraft:basalt",
-            {"hardness": 50.0, "explosion_resistance": 1200.0, "sounds": "minecraft:netherite_block", "requires_tool": True},
-        ),
-        "netherrack": (
-            "minecraft:netherrack",
-            "minecraft:nether_brick_slab",
-            "minecraft:nether_brick_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 0.4, "explosion_resistance": 0.4, "sounds": "minecraft:netherrack", "requires_tool": True},
-        ),
-        "obsidian": (
-            "minecraft:obsidian",
-            "minecraft:blackstone_slab",
-            "minecraft:blackstone_stairs",
-            "minecraft:basalt",
-            {"hardness": 50.0, "explosion_resistance": 1200.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "prismarine_bricks": (
-            "minecraft:prismarine_bricks",
-            "minecraft:prismarine_brick_slab",
-            "minecraft:prismarine_brick_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "purpur_block": (
-            "minecraft:purpur_block",
-            "minecraft:purpur_slab",
-            "minecraft:purpur_stairs",
-            "minecraft:purpur_pillar",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "quartz_block": (
-            "minecraft:quartz_block",
-            "minecraft:quartz_slab",
-            "minecraft:quartz_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 0.8, "explosion_resistance": 0.8, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "red_nether_bricks": (
-            "minecraft:red_nether_bricks",
-            "minecraft:red_nether_brick_slab",
-            "minecraft:red_nether_brick_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 2.0, "explosion_resistance": 6.0, "sounds": "minecraft:nether_bricks", "requires_tool": True},
-        ),
-        "red_sandstone": (
-            "minecraft:red_sandstone",
-            "minecraft:red_sandstone_slab",
-            "minecraft:red_sandstone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 0.8, "explosion_resistance": 0.8, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "redstone_block": (
-            "minecraft:redstone_block",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 5.0, "explosion_resistance": 6.0, "sounds": "minecraft:iron_block", "requires_tool": True},
-        ),
-        "sandstone": (
-            "minecraft:sandstone",
-            "minecraft:sandstone_slab",
-            "minecraft:sandstone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 0.8, "explosion_resistance": 0.8, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
-        "stone": (
-            "minecraft:stone",
-            "minecraft:stone_slab",
-            "minecraft:stone_stairs",
-            "minecraft:quartz_pillar",
-            {"hardness": 1.5, "explosion_resistance": 6.0, "sounds": "minecraft:stone", "requires_tool": True},
-        ),
+    if any(k in p for k in ("herring", "woven", "wavy", "fabric", "spiral")):
+        cand = "herringbone"
+    elif any(k in p for k in ("small_brick", "mini_brick", "rotated_brick")):
+        cand = "small_bricks"
+    elif any(k in p for k in ("brick", "paving", "beams", "crate")):
+        cand = "bricks"
+    elif any(k in p for k in ("small_tile", "mini_tile", "slanted_tile", "grid", "scales")):
+        cand = "small_tiles"
+    elif any(k in p for k in ("diamond", "rhomb", "jewel", "clover", "cross", "crystal")):
+        cand = "diamond"
+    elif any(k in p for k in ("diagonal", "chevron", "jagged")):
+        cand = "diagonal"
+    elif any(k in p for k in ("ornate", "decorated", "gear", "circle", "swirl", "skull", "rib", "cone", "shaft")):
+        cand = "ornate"
+    elif any(k in p for k in ("pillar", "fluted", "column")):
+        cand = "pillar"
+    elif any(k in p for k in ("border", "frame", "dented")):
+        cand = "border"
+    elif any(k in p for k in ("stripe", "line", "row", "flooring", "bar")):
+        cand = "stripes"
+    elif any(k in p for k in ("checker", "square", "inverted")):
+        cand = "checker"
+    elif any(k in p for k in ("mosaic", "pattern", "organic", "dot")):
+        cand = "mosaic"
+    elif any(k in p for k in ("cobbl", "crush", "pulver", "crack", "rough")):
+        cand = "cobbled"
+    elif any(k in p for k in ("chisel", "carv", "plated", "plating", "bundled")):
+        cand = "carved"
+    elif any(k in p for k in ("tile", "large_tile")):
+        cand = "tiles"
+    else:
+        cand = "smooth"
+
+    if cand in allowed:
+        return cand
+    # Clean semantic fallback within the material's 10 allowed patterns
+    fallbacks = {
+        "small_bricks": "bricks",
+        "bricks": "tiles",
+        "cobbled": "small_tiles",
+        "herringbone": "diagonal",
+        "diagonal": "stripes",
+        "stripes": "border",
+        "ornate": "carved",
+        "diamond": "mosaic",
+        "pillar": "carved",
+        "checker": "tiles",
+        "smooth": "border",
+        "mosaic": "small_tiles",
+        "carved": "border",
+        "border": "tiles",
+        "tiles": "small_tiles",
+        "small_tiles": "tiles",
     }
-)
+    for _ in range(6):
+        cand = fallbacks.get(cand, allowed[0])
+        if cand in allowed:
+            return cand
+    # Deterministic hash fallback into allowed tuple
+    return allowed[ca._hash_bytes(f"fb:{mat_class}:{raw_pat}")[0] % len(allowed)]
 
 
-def loot_condition_26(condition: dict) -> dict:
-    kind = condition.get("condition")
-    if kind == "minecraft:block_state_property":
-        return {
-            "type": "minecraft:match_block",
-            "blocks": condition["block"],
-            "state": condition.get("properties", {}),
-        }
-    out: dict = {"type": kind}
-    for key, value in condition.items():
-        if key == "term":
-            out[key] = loot_condition_26(value)
-        elif key == "terms":
-            out[key] = [loot_condition_26(c) for c in value]
-        elif key != "condition":
-            out[key] = loot_26(value)
-    return out
+def render_pattern(mat: str, pat: str, rgb: tuple[int, int, int]) -> Image.Image:
+    """Render one crisp 16x16 RGBA texture from our 16-pattern procedural bank."""
+    seed = ca._hash_bytes(f"rech:{mat}:{pat}")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
 
+    def n(x: int, y: int) -> float:
+        return (ca._noise(seed, x, y) - 0.5) * 0.14
 
-def _coerce_int(v):
-    if isinstance(v, float) and v.is_integer():
-        return int(v)
-    return v
-
-
-def loot_26(node):
-    """Convert a 1.21.1 loot table node into Horizon 26.4.1 format.
-
-    - Pool-level singular `condition` (`{"type": ...}`).
-    - Integer `rolls` / `count` when whole numbers, omit zero `bonus_rolls`.
-    - Move pool-level `functions` onto each entry as `modifier: [...]`.
-    """
-    if isinstance(node, list):
-        return [loot_26(n) for n in node]
-    if not isinstance(node, dict):
-        return node
-    out: dict = {}
-    pool_mods: list[dict] = []
-    has_entries = "entries" in node and isinstance(node["entries"], list)
-    for key, value in node.items():
-        if key == "conditions":
-            conds = [loot_condition_26(c) for c in value]
-            out["condition"] = conds[0] if len(conds) == 1 else {"type": "minecraft:all_of", "terms": conds}
-        elif key == "functions":
-            mods = [
-                loot_26({("type" if k == "function" else k): v for k, v in f.items()})
-                for f in value
-            ]
-            if has_entries:
-                pool_mods.extend(mods)
+    if pat == "bricks":
+        return ca._block_bricks(seed, rgb)
+    if pat == "small_bricks":
+        mortar = ca._tint(rgb, 0.52)
+        for y in range(16):
+            row = y // 2
+            off = 0 if row % 2 == 0 else 2
+            for x in range(16):
+                if y % 2 == 1 or (x + off) % 4 == 3:
+                    px[x, y] = mortar
+                else:
+                    hi = 0.10 if (x + off) % 4 == 0 else 0.0
+                    px[x, y] = ca._tint(rgb, 0.94 + n(x, y) + hi)
+        return img
+    if pat == "tiles":
+        for y in range(16):
+            for x in range(16):
+                lx, ly = x % 8, y % 8
+                if lx == 7 or ly == 7:
+                    px[x, y] = ca._tint(rgb, 0.54)
+                elif lx == 0 or ly == 0:
+                    px[x, y] = ca._tint(rgb, 1.18 + n(x, y))
+                else:
+                    px[x, y] = ca._tint(rgb, 0.95 + n(x, y))
+        return img
+    if pat == "small_tiles":
+        for y in range(16):
+            for x in range(16):
+                lx, ly = x % 4, y % 4
+                if lx == 3 or ly == 3:
+                    px[x, y] = ca._tint(rgb, 0.52)
+                elif lx == 0 or ly == 0:
+                    px[x, y] = ca._tint(rgb, 1.20 + n(x, y))
+                else:
+                    px[x, y] = ca._tint(rgb, 0.96 + n(x, y))
+        return img
+    if pat == "mosaic":
+        for y in range(16):
+            for x in range(16):
+                cell = (x // 2) + (y // 2) * 3
+                mul = (0.76, 0.96, 1.16)[cell % 3] + n(x, y)
+                if (x % 2 == 0 and y % 2 == 0) and (x in (0, 8) or y in (0, 8)):
+                    mul *= 0.65
+                px[x, y] = ca._tint(rgb, mul)
+        return img
+    if pat == "carved":
+        for y in range(16):
+            for x in range(16):
+                d = max(abs(x - 7.5), abs(y - 7.5))
+                if d > 6.8:
+                    mul = 0.62
+                elif 4.8 < d <= 5.8:
+                    mul = 0.56
+                elif 2.5 < d <= 3.6:
+                    mul = 1.24
+                elif d <= 1.6:
+                    mul = 0.72
+                else:
+                    mul = 0.96
+                px[x, y] = ca._tint(rgb, mul + n(x, y))
+        return img
+    if pat == "pillar":
+        for y in range(16):
+            for x in range(16):
+                if y in (0, 15):
+                    mul = 0.60
+                elif y in (1, 14):
+                    mul = 1.18
+                else:
+                    flute = x % 4
+                    mul = (0.62, 1.18, 0.98, 0.80)[flute]
+                px[x, y] = ca._tint(rgb, mul + n(x, y) * 0.6)
+        return img
+    if pat == "border":
+        for y in range(16):
+            for x in range(16):
+                if x in (0, 15) or y in (0, 15):
+                    mul = 0.54
+                elif x in (1, 14) or y in (1, 14):
+                    mul = 1.22 if (x == 1 or y == 1) else 0.72
+                elif x in (2, 13) or y in (2, 13):
+                    mul = 0.64
+                else:
+                    mul = 0.98 + n(x, y)
+                px[x, y] = ca._tint(rgb, mul)
+        return img
+    if pat == "stripes":
+        for y in range(16):
+            band = y % 4
+            bm = (0.62, 1.16, 0.96, 0.82)[band]
+            for x in range(16):
+                px[x, y] = ca._tint(rgb, bm + n(x, y))
+        return img
+    if pat == "checker":
+        for y in range(16):
+            for x in range(16):
+                light = ((x // 4) + (y // 4)) % 2 == 0
+                edge = (x % 4 == 0 or y % 4 == 0)
+                mul = (1.16 if light else 0.68) * (0.86 if edge else 1.0)
+                px[x, y] = ca._tint(rgb, mul + n(x, y) * 0.6)
+        return img
+    if pat == "smooth":
+        return ca._block_metal(seed, rgb)
+    if pat == "cobbled":
+        for y in range(16):
+            for x in range(16):
+                cx = (x // 4) * 4 + 2
+                cy = (y // 4) * 4 + 2
+                d = abs(x - cx) + abs(y - cy)
+                if d >= 3:
+                    px[x, y] = ca._tint(rgb, 0.54)
+                else:
+                    bv = (ca._noise(seed, cx, cy) - 0.5) * 0.24
+                    hi = 0.14 if (x < cx and y < cy) else 0.0
+                    px[x, y] = ca._tint(rgb, 0.96 + bv + hi + n(x, y) * 0.5)
+        return img
+    if pat == "diagonal":
+        for y in range(16):
+            for x in range(16):
+                m = (x + y) % 4
+                mul = (0.58, 1.18, 0.98, 0.84)[m]
+                px[x, y] = ca._tint(rgb, mul + n(x, y) * 0.7)
+        return img
+    if pat == "diamond":
+        for y in range(16):
+            for x in range(16):
+                d = abs(x - 7.5) + abs(y - 7.5)
+                if abs(d - 6.0) < 0.8:
+                    mul = 0.55
+                elif d < 3.0:
+                    mul = 1.24
+                elif d < 5.5:
+                    mul = 0.84
+                else:
+                    mul = 0.98
+                px[x, y] = ca._tint(rgb, mul + n(x, y))
+        return img
+    if pat == "ornate":
+        for y in range(16):
+            for x in range(16):
+                if x in (0, 15) or y in (0, 15):
+                    mul = 0.52
+                elif (x in (2, 13) and 2 <= y <= 13) or (y in (2, 13) and 2 <= x <= 13):
+                    mul = 1.22
+                elif abs(x - 7.5) + abs(y - 7.5) <= 2.5:
+                    mul = 1.28
+                elif (x in (1, 14) or y in (1, 14)):
+                    mul = 0.80
+                else:
+                    mul = 0.70 if (x + y) % 2 == 0 else 0.92
+                px[x, y] = ca._tint(rgb, mul + n(x, y) * 0.5)
+        return img
+    # herringbone
+    for y in range(16):
+        for x in range(16):
+            blk = ((x // 4) + (y // 4)) % 2
+            seam = (y % 4 == 3) if blk == 0 else (x % 4 == 3)
+            hi = (y % 4 == 0) if blk == 0 else (x % 4 == 0)
+            if seam:
+                mul = 0.56
+            elif hi:
+                mul = 1.18
             else:
-                out["modifier"] = mods
-        elif key == "bonus_rolls" and not value:
-            continue
-        elif key == "add" and value is False:
-            continue
-        elif key in ("rolls", "count"):
-            out[key] = _coerce_int(loot_26(value))
-        else:
-            out[key] = loot_26(value)
-    if pool_mods and "entries" in out:
-        new_entries = []
-        for entry in out["entries"]:
-            if isinstance(entry, dict):
-                e = dict(entry)
-                existing = list(e.get("modifier", []))
-                e["modifier"] = existing + pool_mods
-                new_entries.append(e)
-            else:
-                new_entries.append(entry)
-        out["entries"] = new_entries
-    return out
+                mul = 0.92 if blk == 0 else 1.04
+            px[x, y] = ca._tint(rgb, mul + n(x, y) * 0.6)
+    return img
 
 
 def write_json_compact(path: Path, data: object) -> None:
@@ -376,30 +368,39 @@ def write_json_compact(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def ensure_use_jar() -> None:
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if '[[jar]]' in manifest and 'id = "rechiseled"' in manifest:
-        return
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-
-
-def rs_opt_str(s: str | None) -> str:
-    if s is None:
-        return "None"
-    return f'Some("{s}")'
-
-
-def rs_opt_item(item: str | None, worth_milli: int | None) -> str:
-    if item is None:
-        return "None"
-    w = 1000 if worth_milli is None else worth_milli
-    return f'Some(("{item}", {w}))'
-
-
-def worth_to_milli(val: object) -> int:
-    if val is None:
-        return 1000
-    return max(1, round(float(val) * 1000.0))
+def make_stair_blockstate(base_ref: str) -> dict:
+    variants: dict[str, dict[str, object]] = {}
+    rot_table = {
+        ("east", "straight"): ("", None),
+        ("east", "inner_left"): ("_inner", 270),
+        ("east", "inner_right"): ("_inner", None),
+        ("east", "outer_left"): ("_outer", 270),
+        ("east", "outer_right"): ("_outer", None),
+        ("north", "straight"): ("", 270),
+        ("north", "inner_left"): ("_inner", 180),
+        ("north", "inner_right"): ("_inner", 270),
+        ("north", "outer_left"): ("_outer", 180),
+        ("north", "outer_right"): ("_outer", 270),
+        ("south", "straight"): ("", 90),
+        ("south", "inner_left"): ("_inner", None),
+        ("south", "inner_right"): ("_inner", 90),
+        ("south", "outer_left"): ("_outer", None),
+        ("south", "outer_right"): ("_outer", 90),
+        ("west", "straight"): ("", 180),
+        ("west", "inner_left"): ("_inner", 90),
+        ("west", "inner_right"): ("_inner", 180),
+        ("west", "outer_left"): ("_outer", 90),
+        ("west", "outer_right"): ("_outer", 180),
+    }
+    for (facing, shape), (sfx, y_rot) in rot_table.items():
+        for half in ("bottom", "top"):
+            entry: dict[str, object] = {"model": f"{base_ref}{sfx}"}
+            if y_rot is not None:
+                entry["y"] = y_rot
+            if half == "top":
+                entry["x"] = 180
+            variants[f"facing={facing},half={half},shape={shape}"] = entry
+    return {"variants": variants}
 
 
 def human_title(slug: str) -> str:
@@ -410,301 +411,110 @@ def human_title(slug: str) -> str:
 
 
 def main() -> None:
-    ensure_use_jar()
-
-    # Clean generated output dirs so stale files never linger.
-    if DATA_DIR.exists():
-        shutil.rmtree(DATA_DIR)
     if ASSETS_DIR.exists():
         shutil.rmtree(ASSETS_DIR)
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(JAR_PATH) as z:
-        names = set(z.namelist())
+    tex_block_dir = ASSETS_DIR / NS / "textures" / "block"
+    tex_item_dir = ASSETS_DIR / NS / "textures" / "item"
+    mb_dir = ASSETS_DIR / NS / "models" / "block"
+    mi_dir = ASSETS_DIR / NS / "models" / "item"
+    bs_dir = ASSETS_DIR / NS / "blockstates"
+    items_dir = ASSETS_DIR / NS / "items"
 
-        # 1. Read all 44 chiseling recipes & map every rechiseled block to its family.
-        recipe_files = sorted(
-            n for n in names if n.startswith("data/rechiseled/chiseling_recipes/") and n.endswith(".json")
-        )
-        block_to_family: dict[str, str] = {}
-        families_data: list[tuple[str, list[dict]]] = []
+    # Chisel item clean-room asset
+    ca.save_png(ca.make_texture(NS, "chisel", is_block=False, category="pickaxe", color=(196, 200, 208)), tex_item_dir / "chisel.png")
+    write_json_compact(mi_dir / "chisel.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/chisel"}})
+    write_json_compact(items_dir / "chisel.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/chisel"}})
 
-        for rf in recipe_files:
-            fam = Path(rf).stem
-            if fam not in FAMILY_SPECS:
-                raise RuntimeError(f"Missing FAMILY_SPECS entry for recipe family '{fam}'")
-            raw_obj = json.loads(z.read(rf).decode("utf-8"))
-            write_json_compact(MOD_DIR / rf, raw_obj)
+    lang_entries: dict[str, str] = {
+        "item.rechiseled.chisel": "Chisel",
+        "itemGroup.rechiseled.rechiseled": "Rechiseled",
+        "rechiseled.item_group": "Rechiseled",
+        "rechiseled.advancement.recipes/misc/chisel.title": "Rechiseled Chisel",
+        "rechiseled.advancement.recipes/misc/chisel.description": "Craft a chisel to swap between decorative block variants.",
+    }
 
-            parsed_entries: list[dict] = []
-            for e in raw_obj.get("entries", []):
-                if isinstance(e, str):
-                    parsed_entries.append(
-                        {
-                            "block": (e, 1000),
-                            "connecting_block": None,
-                            "slab": None,
-                            "connecting_slab": None,
-                            "stairs": None,
-                            "connecting_stairs": None,
-                        }
-                    )
-                    if e.startswith("rechiseled:"):
-                        block_to_family[e.split(":", 1)[1]] = fam
-                elif isinstance(e, dict):
-                    def pick(key: str, worth_key: str | None = None):
-                        v = e.get(key)
-                        if not isinstance(v, str):
-                            return None
-                        if v.startswith("rechiseled:"):
-                            block_to_family[v.split(":", 1)[1]] = fam
-                        w = worth_to_milli(e.get(worth_key)) if worth_key else 1000
-                        return (v, w)
+    generated_pngs: set[str] = set()
+    written_models: set[str] = set()
+    block_files = sorted((DATA_DIR / NS / "horizon" / "block").glob("*.json"))
 
-                    parsed_entries.append(
-                        {
-                            "block": pick("block"),
-                            "connecting_block": pick("connecting_block"),
-                            "slab": pick("slab", "slab_worth"),
-                            "connecting_slab": pick("connecting_slab", "connecting_slab_worth"),
-                            "stairs": pick("stairs"),
-                            "connecting_stairs": pick("connecting_stairs"),
-                        }
-                    )
-            families_data.append((fam, parsed_entries))
+    for bf in block_files:
+        bid = bf.stem
+        decl = json.loads(bf.read_text(encoding="utf-8"))
+        tmpl = str(decl.get("template", "minecraft:stone"))
 
-        # 2. Detect block shape from jar blockstates & emit Horizon block declarations.
-        bs_files = sorted(
-            n for n in names if n.startswith("assets/rechiseled/blockstates/") and n.endswith(".json")
-        )
-        shape_counts = {"full": 0, "pillar": 0, "slab": 0, "stairs": 0}
-        all_items: list[str] = ["rechiseled:chisel"]
-        lang_entries: dict[str, str] = {
-            "item.rechiseled.chisel": "Chisel",
-            "itemGroup.rechiseled.rechiseled": "Rechiseled",
-            "rechiseled.item_group": "Rechiseled",
-            "rechiseled.advancement.recipes/misc/chisel.title": "Rechiseled Chisel",
-            "rechiseled.advancement.recipes/misc/chisel.description": "Craft a chisel to swap between decorative block variants.",
-        }
+        base = re.sub(r"_(connecting|slab|stairs)$", "", bid)
+        base = re.sub(r"_(connecting|slab|stairs)$", "", base)
+        mat, raw_pat = split_material_pattern(base)
+        rgb, mat_class = MATERIALS[mat]
+        cpat = canonical_pattern(raw_pat, mat_class)
+        key = f"{mat}_{cpat}"
+        tex_ref = f"{NS}:block/{key}"
 
-        for bsf in bs_files:
-            name = Path(bsf).stem
-            fam = block_to_family.get(name)
-            if fam is None:
-                raise RuntimeError(f"Block rechiseled:{name} did not match any chiseling recipe family")
-            full_t, slab_t, stairs_t, pillar_t, props = FAMILY_SPECS[fam]
-            bs = json.loads(z.read(bsf).decode("utf-8"))
-            variants = bs.get("variants", {})
-            keys = tuple(sorted({p.split("=")[0] for v in variants if v for p in v.split(",")}))
-            if keys == ():
-                template = full_t
-                shape_counts["full"] += 1
-            elif keys == ("axis",):
-                template = pillar_t
-                shape_counts["pillar"] += 1
-            elif keys == ("type",):
-                template = slab_t
-                shape_counts["slab"] += 1
-            elif keys == ("facing", "half", "shape"):
-                template = stairs_t
-                shape_counts["stairs"] += 1
-            else:
-                raise RuntimeError(f"Unexpected blockstate properties {keys} for rechiseled:{name}")
+        if key not in generated_pngs:
+            ca.save_png(render_pattern(mat, cpat, rgb), tex_block_dir / f"{key}.png")
+            generated_pngs.add(key)
+            write_json_compact(mb_dir / f"{key}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tex_ref}})
+            written_models.add(key)
 
-            decl = {"template": template, "item": True, "properties": props}
-            write_json_compact(DATA_DIR / "rechiseled" / "horizon" / "block" / f"{name}.json", decl)
-
-            # Clean-room 26.4.1 item model pointer JSON (zero upstream assets copied).
+        if tmpl.endswith("_slab"):
+            for sfx, parent in (("slab", "minecraft:block/slab"), ("slab_top", "minecraft:block/slab_top")):
+                mname = f"{key}_{sfx}"
+                if mname not in written_models:
+                    write_json_compact(mb_dir / f"{mname}.json", {"parent": parent, "textures": {"bottom": tex_ref, "top": tex_ref, "side": tex_ref}})
+                    written_models.add(mname)
             write_json_compact(
-                ASSETS_DIR / "rechiseled" / "items" / f"{name}.json",
-                {"model": {"type": "minecraft:model", "model": f"rechiseled:item/{name}"}},
+                bs_dir / f"{bid}.json",
+                {
+                    "variants": {
+                        "type=bottom": {"model": f"{NS}:block/{key}_slab"},
+                        "type=top": {"model": f"{NS}:block/{key}_slab_top"},
+                        "type=double": {"model": f"{NS}:block/{key}"},
+                    }
+                },
             )
-            # Clean-room English lang entry derived purely from the block ID (zero upstream strings copied).
-            lang_entries[f"block.rechiseled.{name}"] = human_title(name)
-            all_items.append(f"rechiseled:{name}")
-
-        # 3. Declare chisel item & clean-room item model pointer.
-        write_json_compact(
-            DATA_DIR / "rechiseled" / "horizon" / "item" / "chisel.json",
-            {"template": "minecraft:stick", "max_stack_size": 1},
-        )
-        write_json_compact(
-            ASSETS_DIR / "rechiseled" / "items" / "chisel.json",
-            {"model": {"type": "minecraft:model", "model": "rechiseled:item/chisel"}},
-        )
-
-        # 3b. Emit clean-room en_us.json covering all 3,627 block.rechiseled.* + item.rechiseled.chisel.
-        write_json_compact(ASSETS_DIR / "rechiseled" / "lang" / "en_us.json", lang_entries)
-
-        # 3c. Emit clean-room blocks.json atlas listing ALL referenced rechiseled:block/* and item/* sprites
-        #     (upstream's blocks.json omits 13 textures referenced by fusion:model connecting blocks).
-        referenced_sprites: set[str] = {"rechiseled:item/chisel"}
-        for n in names:
-            if n.startswith("assets/rechiseled/models/") and n.endswith(".json"):
-                m = json.loads(z.read(n).decode("utf-8"))
-                for v in m.get("textures", {}).values():
-                    if isinstance(v, str) and v.startswith("rechiseled:") and not v.startswith("#"):
-                        referenced_sprites.add(v)
-        atlas_sources = [{"type": "minecraft:single", "resource": r} for r in sorted(referenced_sprites)]
-        write_json_compact(
-            ASSETS_DIR / "minecraft" / "atlases" / "blocks.json",
-            {"sources": atlas_sources},
-        )
-
-        # 4. Declare creative tab with chisel + all 3,627 blocks.
-        write_json_compact(
-            DATA_DIR / "rechiseled" / "horizon" / "creative_tab" / "rechiseled.json",
-            {
-                "title": "Rechiseled",
-                "icon": "rechiseled:chisel",
-                "items": all_items,
-            },
-        )
-
-        # 5. Convert chisel crafting recipe to Horizon 26.4.1 format (flat vanilla item IDs, no unresolved #c: tags).
-        write_json_compact(
-            DATA_DIR / "rechiseled" / "recipe" / "chisel.json",
-            {
-                "type": "minecraft:crafting_shaped",
-                "category": "equipment",
-                "pattern": [" A", "B "],
-                "key": {"A": "minecraft:iron_ingot", "B": "minecraft:stick"},
-                "result": {"id": "rechiseled:chisel"},
-            },
-        )
-
-        # 5b. Clean-room recipe-unlock advancement in Horizon 26.4.1 format (plural "recipes", no #c: tags).
-        write_json_compact(
-            DATA_DIR / "rechiseled" / "advancement" / "recipes" / "misc" / "chisel.json",
-            {
-                "parent": "minecraft:recipes/root",
-                "display": {
-                    "icon": {"id": "rechiseled:chisel"},
-                    "title": {"translate": "rechiseled.advancement.recipes/misc/chisel.title"},
-                    "description": {"translate": "rechiseled.advancement.recipes/misc/chisel.description"},
-                    "frame": "task",
-                    "show_toast": False,
-                    "announce_to_chat": False,
-                    "hidden": False,
-                },
-                "criteria": {
-                    "has_the_recipe": {
-                        "trigger": "minecraft:recipe_unlocked",
-                        "conditions": {"recipes": "rechiseled:chisel"},
-                    },
-                    "has_iron_ingot": {
-                        "trigger": "minecraft:inventory_changed",
-                        "conditions": {"items": [{"items": "minecraft:iron_ingot"}]},
-                    },
-                },
-                "requirements": [["has_the_recipe", "has_iron_ingot"]],
-                "rewards": {"recipes": ["rechiseled:chisel"]},
-            },
-        )
-
-        # 6. Convert all 3,627 loot tables to Horizon 26.4.1 format.
-        lt_files = sorted(
-            n for n in names if n.startswith("data/rechiseled/loot_table/blocks/") and n.endswith(".json")
-        )
-        for ltf in lt_files:
-            name = Path(ltf).stem
-            raw_lt = json.loads(z.read(ltf).decode("utf-8"))
-            conv = loot_26(raw_lt)
-            conv.setdefault("type", "minecraft:block")
-            conv.setdefault("random_sequence", f"rechiseled:blocks/{name}")
-            write_json_compact(MOD_DIR / ltf, conv)
-
-        # 7. Copy minecraft & rechiseled block tags (functional IDs only, no upstream assets).
-        tag_count = 0
-        for tf in sorted(names):
-            if not tf.endswith(".json"):
-                continue
-            if (
-                tf.startswith("data/minecraft/tags/block/")
-                or tf.startswith("data/rechiseled/tags/block/")
-                or tf.startswith("data/rechiseled/tags/item/")
+            item_model = f"{NS}:block/{key}_slab"
+        elif tmpl.endswith("_stairs"):
+            for sfx, parent in (
+                ("stairs", "minecraft:block/stairs"),
+                ("stairs_inner", "minecraft:block/inner_stairs"),
+                ("stairs_outer", "minecraft:block/outer_stairs"),
             ):
-                obj = json.loads(z.read(tf).decode("utf-8"))
-                obj.pop("neoforge:conditions", None)
-                write_json_compact(MOD_DIR / tf, obj)
-                tag_count += 1
-
-    # 8. Generate static Rust catalog `mod/src/recipes_data.rs`.
-    lines: list[str] = [
-        "// @generated by tools/build_content.py from Rechiseled chiseling_recipes/*.json.",
-        "// Do not edit by hand.",
-        "",
-        "/// Raw chiseling entry: `(item_id, worth_milli)` per shape and connecting variant.",
-        "#[derive(Debug, Clone, Copy)]",
-        "pub struct RawEntry {",
-        "    pub block: Option<(&'static str, u32)>,",
-        "    pub connecting_block: Option<(&'static str, u32)>,",
-        "    pub slab: Option<(&'static str, u32)>,",
-        "    pub connecting_slab: Option<(&'static str, u32)>,",
-        "    pub stairs: Option<(&'static str, u32)>,",
-        "    pub connecting_stairs: Option<(&'static str, u32)>,",
-        "}",
-        "",
-        "/// Raw chiseling recipe family.",
-        "#[derive(Debug, Clone, Copy)]",
-        "pub struct RawFamily {",
-        "    pub id: &'static str,",
-        "    pub title: &'static str,",
-        "    pub entries: &'static [RawEntry],",
-        "}",
-        "",
-    ]
-
-    total_entries = 0
-    for fam, entries in families_data:
-        const_name = fam.upper()
-        lines.append(f"const FAMILY_{const_name}: &[RawEntry] = &[")
-        for e in entries:
-            total_entries += 1
-            b = rs_opt_item(*e["block"]) if e["block"] else "None"
-            cb = rs_opt_item(*e["connecting_block"]) if e["connecting_block"] else "None"
-            s = rs_opt_item(*e["slab"]) if e["slab"] else "None"
-            cs = rs_opt_item(*e["connecting_slab"]) if e["connecting_slab"] else "None"
-            st = rs_opt_item(*e["stairs"]) if e["stairs"] else "None"
-            cst = rs_opt_item(*e["connecting_stairs"]) if e["connecting_stairs"] else "None"
-            lines.append(
-                f"    RawEntry {{ block: {b}, connecting_block: {cb}, slab: {s}, connecting_slab: {cs}, stairs: {st}, connecting_stairs: {cst} }},"
+                mname = f"{key}_{sfx}"
+                if mname not in written_models:
+                    write_json_compact(mb_dir / f"{mname}.json", {"parent": parent, "textures": {"bottom": tex_ref, "top": tex_ref, "side": tex_ref}})
+                    written_models.add(mname)
+            write_json_compact(bs_dir / f"{bid}.json", make_stair_blockstate(f"{NS}:block/{key}_stairs"))
+            item_model = f"{NS}:block/{key}_stairs"
+        elif tmpl in AXIS_TEMPLATES:
+            write_json_compact(
+                bs_dir / f"{bid}.json",
+                {
+                    "variants": {
+                        "axis=x": {"model": f"{NS}:block/{key}", "x": 90, "y": 90},
+                        "axis=y": {"model": f"{NS}:block/{key}"},
+                        "axis=z": {"model": f"{NS}:block/{key}", "x": 90},
+                    }
+                },
             )
-        lines.append("];")
+            item_model = f"{NS}:block/{key}"
+        else:
+            write_json_compact(bs_dir / f"{bid}.json", {"variants": {"": {"model": f"{NS}:block/{key}"}}})
+            item_model = f"{NS}:block/{key}"
 
-    lines.append("")
-    lines.append("/// All 44 Rechiseled chiseling families from ATM10 Aeronautics.")
-    lines.append("pub const FAMILIES: &[RawFamily] = &[")
-    for fam, _ in families_data:
-        const_name = fam.upper()
-        lines.append(
-            f'    RawFamily {{ id: "rechiseled:{fam}", title: "{human_title(fam)}", entries: FAMILY_{const_name} }},'
-        )
-    lines.append("];")
-    lines.append("")
-    (SRC_DIR / "recipes_data.rs").write_text("\n".join(lines), encoding="utf-8")
+        write_json_compact(items_dir / f"{bid}.json", {"model": {"type": "minecraft:model", "model": item_model}})
+        lang_entries[f"block.{NS}.{bid}"] = human_title(bid)
 
-    # 9. Validate generated data invariants (no unresolved #c:/neoforge:/forge:, integer rolls, entry-level modifiers).
-    for p in DATA_DIR.rglob("*.json"):
-        txt = p.read_text(encoding="utf-8")
-        if "#c:" in txt or "neoforge:" in txt or "forge:" in txt:
-            raise RuntimeError(f"Unresolved foreign ref in {p}")
-    for p in (DATA_DIR / "rechiseled" / "loot_table" / "blocks").glob("*.json"):
-        lt = json.loads(p.read_text(encoding="utf-8"))
-        for pool in lt.get("pools", []):
-            if not isinstance(pool.get("rolls"), int):
-                raise RuntimeError(f"Non-integer rolls in {p}: {pool.get('rolls')!r}")
-            if "modifier" in pool:
-                raise RuntimeError(f"Pool-level modifier left in {p}")
-            if "bonus_rolls" in pool:
-                raise RuntimeError(f"bonus_rolls left in {p}")
+    write_json_compact(ASSETS_DIR / NS / "lang" / "en_us.json", lang_entries)
+    atlas_sources = [{"type": "minecraft:single", "resource": f"{NS}:item/chisel"}]
+    atlas_sources.extend({"type": "minecraft:single", "resource": f"{NS}:block/{k}"} for k in sorted(generated_pngs))
+    write_json_compact(ASSETS_DIR / "minecraft" / "atlases" / "blocks.json", {"sources": atlas_sources})
 
     print(
-        f"[ARR_USE_JAR] families={len(families_data)} entries={total_entries} "
-        f"blocks={len(bs_files)} shapes={shape_counts} loot_tables={len(lt_files)} "
-        f"tags={tag_count} item_defs={len(all_items)} lang_keys={len(lang_entries)} "
-        f"atlas_sprites={len(atlas_sources)}"
+        f"[rechiseled CLEAN_ROOM_ORIGINAL] blocks={len(block_files)} "
+        f"unique_block_pngs={len(generated_pngs)} item_pngs=1 "
+        f"shared_models={len(written_models)} lang_keys={len(lang_entries)}"
     )
 
 

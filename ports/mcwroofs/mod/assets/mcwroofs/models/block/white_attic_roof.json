@@ -1,0 +1,8 @@
+{
+  "parent": "mcwroofs:block/tpl_roof_attic",
+  "textures": {
+    "mat": "mcwroofs:block/mat_white",
+    "particle": "mcwroofs:block/mat_white",
+    "glass": "mcwroofs:block/mat_glass"
+  }
+}

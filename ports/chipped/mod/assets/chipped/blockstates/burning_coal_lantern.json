@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "chipped:block/burning_coal_lantern"
+    },
+    "hanging=true": {
+      "model": "chipped:block/burning_coal_lantern"
+    }
+  }
+}

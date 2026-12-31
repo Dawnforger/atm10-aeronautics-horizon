@@ -1,6 +1,6 @@
 # ATM10 Aeronautics → Horizon Parity & Texture Report
 
-Updated: `2026-12-31 00:38 UTC` · Target: Horizon Nightly `nightly-2026-12-25-0342a42` (MC `26.4.1`).
+Updated: `2026-12-31 01:10 UTC` · Target: Horizon Nightly `nightly-2026-12-25-0342a42` (MC `26.4.1`).
 
 ## Combined Summary (All 173 Ported Mods)
 

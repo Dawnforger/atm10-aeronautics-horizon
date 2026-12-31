@@ -1,7 +1,7 @@
 id = "rechiseled_chipped"
 name = "Rechiseled: Chipped"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon clean-room port of Rechiseled: Chipped (All Rights Reserved). Integrates Chipped palette blocks into Rechiseled chiseling groups via an external [[jar]] data layer and clean-room Rust rules/commands."
+description = "Unofficial Horizon clean-room port of Rechiseled: Chipped (All Rights Reserved). Integrates Chipped palette blocks into Rechiseled chiseling groups via clean-room Rust rules/commands."
 authors = ["iwolfking", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "rechiseled_chipped"
-version = "1.3"
-sha512 = "4cd04802d016f1751e5388f878954ad278a3f453e54b09354efc306ded7bbd99002f3db88fcf470d57c5e918e1486426a9014e7c9ed99ff4187276567615d4d0"
-take = ["data/rechiseled_chipped/chiseling_recipes", "assets/rechiseled_chipped"]

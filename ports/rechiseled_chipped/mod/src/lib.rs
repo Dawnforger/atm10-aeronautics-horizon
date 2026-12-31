@@ -3,8 +3,8 @@
 //! Pure domain rules live in `rules.rs` (zero Horizon types, tested in `tests/logic`).
 //! Horizon host glue, reload listener, and commands live here and in `game.rs`.
 //!
-//! Asset policy: `ARR_USE_JAR`. No upstream files are copied into `mod/` or `.hmod`.
-//! `horizon-mod.toml` declares an external `[[jar]]` passive data layer taking
+//! Asset policy: `CLEAN_ROOM_ORIGINAL`. Standalone clean-room Rust port with zero `[[jar]]` layers;
+//! runtime reload listener handles any loaded `chiseling_recipes` data packs:
 //! `data/rechiseled_chipped/chiseling_recipes` (275 `rechiseled:chiseling` JSON files)
 //! and `assets/rechiseled_chipped` (empty `en_us.json` `{}`).
 

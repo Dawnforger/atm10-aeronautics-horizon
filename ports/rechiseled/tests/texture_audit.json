@@ -1,7 +1,7 @@
 {
   "port_id": "rechiseled",
   "pkg_id": "rechiseled",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "rechiseled"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 3630,
+  "mod_asset_file_count": 9275,
   "blocks": {
     "total": 3627,
     "blockstates_present": 3627,
@@ -47,7 +47,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/rechiseled/lang/en_us.json",
       "mod:assets/rechiseled/lang/en_us.json"
     ],
     "creative_tabs_total": 1,

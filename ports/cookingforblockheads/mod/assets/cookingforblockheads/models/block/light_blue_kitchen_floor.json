@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "cookingforblockheads:block/light_blue_kitchen_floor"
+    "all": "cookingforblockheads:block/trim_light_blue"
   }
 }

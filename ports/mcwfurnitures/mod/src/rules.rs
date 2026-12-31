@@ -12,11 +12,11 @@ pub const STORAGE_SLOTS: usize = 27;
 pub const FURNITURE_HARDNESS: f32 = 2.0;
 pub const FURNITURE_RESISTANCE: f32 = 2.3;
 
-/// Sound events declared by the upstream jar's `sounds.json`.
-pub const SOUND_CABINET_OPEN: &str = "mcwfurnitures:block.cabinet_open";
-pub const SOUND_CABINET_CLOSE: &str = "mcwfurnitures:block.cabinet_close";
-pub const SOUND_DRAWER_OPEN: &str = "mcwfurnitures:block.drawer_open";
-pub const SOUND_DRAWER_CLOSE: &str = "mcwfurnitures:block.drawer_close";
+/// Vanilla sound events used for opening/closing storage furniture blocks.
+pub const SOUND_CABINET_OPEN: &str = "minecraft:block.barrel.open";
+pub const SOUND_CABINET_CLOSE: &str = "minecraft:block.barrel.close";
+pub const SOUND_DRAWER_OPEN: &str = "minecraft:block.chest.open";
+pub const SOUND_DRAWER_CLOSE: &str = "minecraft:block.chest.close";
 
 /// Vanilla particle emitted when turning on a `SinkCounter` faucet.
 pub const SINK_PARTICLE: &str = "minecraft:falling_dripstone_water";

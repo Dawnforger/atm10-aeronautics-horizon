@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/inner_stairs",
   "textures": {
-    "bottom": "dyenamicsandfriends:block/cr_ru_planks_conifer",
-    "top": "dyenamicsandfriends:block/cr_ru_planks_conifer",
-    "side": "dyenamicsandfriends:block/cr_ru_planks_conifer"
+    "bottom": "dyenamicsandfriends:block/cr_wood_conifer",
+    "top": "dyenamicsandfriends:block/cr_wood_conifer",
+    "side": "dyenamicsandfriends:block/cr_wood_conifer"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/stripped_mangrove_log_four_window"
+    "model": "mcwwindows:block/stripped_mangrove_log_four_window"
   }
 }

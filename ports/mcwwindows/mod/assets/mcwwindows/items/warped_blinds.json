@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/warped_blinds"
+    "model": "mcwwindows:block/warped_blinds"
   }
 }

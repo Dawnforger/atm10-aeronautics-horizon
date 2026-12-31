@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_pmw_fire_bricks_bubblegum"
+    "all": "dyenamicsandfriends:block/cr_ceramic_bubblegum"
   }
 }

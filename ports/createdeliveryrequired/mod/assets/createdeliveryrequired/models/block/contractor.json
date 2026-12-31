@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createdeliveryrequired:block/copper_casing",
+    "front": "createdeliveryrequired:block/contractor_front",
+    "side": "createdeliveryrequired:block/copper_casing"
+  }
+}

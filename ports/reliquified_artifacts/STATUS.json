@@ -2,7 +2,7 @@
   "port_id": "reliquified_artifacts",
   "pkg_id": "reliquified_artifacts",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "declared_blocks": 0,
   "parity_pct": 52,

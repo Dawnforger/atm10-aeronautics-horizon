@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/coarse_sand"
+    "model": "chipped:block/coarse_sand"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/light_gray_concrete_panel"
+    "model": "chipped:block/light_gray_concrete_panel"
   }
 }

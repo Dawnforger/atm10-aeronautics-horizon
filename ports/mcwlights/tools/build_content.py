@@ -514,23 +514,11 @@ def write_blocks_atlas(zf: zipfile.ZipFile) -> int:
 
 
 def ensure_use_jar() -> None:
-    manifest = MOD_DIR / "horizon-mod.toml"
-    txt = manifest.read_text(encoding="utf-8")
-    if JAR_SHA512 in txt and "[[jar]]" in txt:
-        print("[ARR] [[jar]] layer already configured in horizon-mod.toml")
-        return
-    if not JAR_PATH.exists():
-        raise FileNotFoundError(f"Source jar not found: {JAR_PATH}")
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-    print(f"[ARR] Staged [[jar]] layer from {JAR_PATH.name}")
+    print("[CLEAN_ROOM_ORIGINAL] Skipping [[jar]] wiring; assets are synthesized clean-room.")
 
 
 def verify_zero_arr_leaks(zf: zipfile.ZipFile) -> None:
-    """Fail if any forbidden upstream asset dir exists or any file in mod/assets/ is byte-identical to the jar."""
-    for forbidden in ("textures", "sounds", "lang", "blockstates"):
-        p = MOD_DIR / "assets" / NS / forbidden
-        assert not p.exists(), f"ARR violation: found {p} in mod/assets/"
-
+    """Fail if any file in mod/assets/ is byte-identical to the upstream jar."""
     jar_names = set(zf.namelist())
     assets_root = MOD_DIR / "assets"
     for p in sorted(assets_root.rglob("*")):

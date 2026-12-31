@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/thatch_top_roof"
+      }
+    }
+  ]
+}

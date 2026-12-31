@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "connectedglass:item/clear_glass"
+    "model": "connectedglass:block/clear_glass"
   }
 }

@@ -1,7 +1,7 @@
 id = "reliquified_artifacts"
 name = "Reliquified Artifacts"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Reliquified Artifacts (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior with procedural assets."
+description = "Unofficial Horizon port of Reliquified Artifacts. Clean-room Rust rewrite with 100% original standalone clean-room assets matching ATM10 Aeronautics behavior."
 authors = ["Octo-Studios", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "reliquified_artifacts"
-version = "1.0.9"
-sha512 = "8797ce1a64d483f74fccc380fbaa64821d04505e930b199c1300bbb6c1acfaa40ee2268b926802f3592915320ff500dd509a00308bfd7b69dd0f8c9e8f3172fb"
-take = ["assets/reliquified_artifacts"]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate 100% clean-room mod/assets overrides and mod/data for Item Collectors.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - Upstream textures, 13-element hollow pedestal models, blockstates, and
   assets/minecraft/atlases/blocks.json are layered passively via [[jar]] in
   horizon-mod.toml (verified SHA-512).
@@ -267,7 +267,7 @@ def main() -> None:
         },
     )
 
-    print("[ARR_USE_JAR] Generated clean-room overlays (2 items/*.json, 1 item model fix, en_us.json) and data (2 blocks w/ 13-box shapes, 2 recipes, 2 loot tables, 2 advancements, 1 pickaxe tag).")
+    print("[CLEAN_ROOM_ORIGINAL] Generated clean-room overlays (2 items/*.json, 1 item model fix, en_us.json) and data (2 blocks w/ 13-box shapes, 2 recipes, 2 loot tables, 2 advancements, 1 pickaxe tag).")
 
 
 if __name__ == "__main__":

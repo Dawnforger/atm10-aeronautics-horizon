@@ -82,23 +82,10 @@ mod tests {
         assert!(manifest.contains("id = \"moogs_soaring_structures\""));
         assert!(manifest.contains("capabilities = [\"registries\"]"));
         assert!(manifest.contains("namespaces = [\"mss\"]"));
-        assert!(manifest.contains("[[jar]]"));
-        assert!(manifest.contains("id = \"mss\""));
-        assert!(manifest.contains("version = \"2.2.0\""));
-        assert!(manifest.contains(
-            "sha512 = \"1460cbb932e8f39c00bc7f980322696107c965094e00b9a05aa6b4ce6bc9babff5c3444b2135b8a6e7b88285dabbe3426cc4780fd1e3a8b64cc1b2cd8adb9dca\""
-        ));
-        for prefix in [
-            "data/mss/structure",
-            "data/mss/loot_table",
-            "data/mss/tags/worldgen",
-            "data/mss/trial_spawner",
-        ] {
-            assert!(
-                manifest.contains(prefix),
-                "manifest [[jar]].take missing {prefix}"
-            );
-        }
+        assert!(
+            !manifest.contains("[[jar]]"),
+            "CLEAN_ROOM_ORIGINAL mod must not declare [[jar]]"
+        );
         assert!(
             !manifest.contains("assets/mss"),
             "ARR policy: must not take upstream assets/mss"
@@ -138,12 +125,12 @@ mod tests {
             );
         }
 
-        // Only the 1 biome tag override (swampy_biomes.json) should live in mod/data/mss/tags/.
+        // All 12 clean-room biome tags (swampy_biomes.json + 11 vanilla biome tags) live in mod/data/mss/tags/.
         let tag_overrides = count_json(&mod_dir.join("data/mss/tags"));
         assert_eq!(
             tag_overrides.len(),
-            1,
-            "expected only swampy_biomes.json tag override, found: {tag_overrides:?}"
+            12,
+            "expected 12 clean-room biome tags, found: {tag_overrides:?}"
         );
 
         // Only the 8 loot tables that needed explicit `"type": "minecraft:uniform"`

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/horrified_carved_pumpkin"
+    "model": "chipped:block/horrified_carved_pumpkin"
   }
 }

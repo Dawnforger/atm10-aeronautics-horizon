@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/apple_acacia_leaves"
+    "model": "chipped:block/apple_acacia_leaves"
   }
 }

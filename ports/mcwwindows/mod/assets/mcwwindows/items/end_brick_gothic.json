@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/end_brick_gothic"
+    "model": "mcwwindows:block/end_brick_gothic"
   }
 }

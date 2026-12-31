@@ -1,9 +1,8 @@
 {
   "itemGroup.simplemagnets": "Simple Magnets",
-  "item.simplemagnets.basicmagnet": "Magnet",
-  "item.simplemagnets.advancedmagnet": "Advanced Magnet",
-  "block.simplemagnets.basic_demagnetization_coil": "Demagnetization Coil",
+  "itemGroup.simplemagnets.simplemagnets": "Simple Magnets",
+  "block.simplemagnets.basic_demagnetization_coil": "Basic Demagnetization Coil",
   "block.simplemagnets.advanced_demagnetization_coil": "Advanced Demagnetization Coil",
-  "simplemagnets.keys.category": "Simple Magnets",
-  "simplemagnets.keys.toggle": "Toggle Magnet"
+  "item.simplemagnets.basicmagnet": "Basic Magnet",
+  "item.simplemagnets.advancedmagnet": "Advanced Magnet"
 }

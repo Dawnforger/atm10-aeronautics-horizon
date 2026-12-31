@@ -23,7 +23,7 @@ import content_converter as cc
 JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/trashcans-1.1.2-neoforge-mc1.21.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 TAKE_PREFIXES = ["assets/trashcans", "assets/minecraft/atlases"]
 
 # Clean-room voxel geometry matching Trash Cans' 3-box silhouette (base, lid, upper lid).
@@ -304,6 +304,7 @@ def wire_jar_layer() -> None:
     env["PATH"] = f"{cc.PORTABLE_RUST_BIN}:{env.get('PATH', '')}"
     env["CARGO_HOME"] = str(cc.SHARED_CARGO_HOME)
     env["HORIZON_HOME"] = str(PORT_DIR / ".work" / "horizon-home")
+    raise RuntimeError("CLEAN_ROOM_ORIGINAL: [[jar]] staging disabled")
     cmd = [str(cc.CARGO_HORIZON_MOD), "horizon-mod", "use-jar", str(JAR_PATH)]
     for pref in TAKE_PREFIXES:
         cmd.extend(["--take", pref])
@@ -314,8 +315,7 @@ def wire_jar_layer() -> None:
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR", f"Unexpected policy: {ASSET_POLICY}"
-    # Regenerate clean-room data/ and minimal item pointers only (never copy ARR assets).
+    assert ASSET_POLICY == "CLEAN_ROOM_ORIGINAL", f"Unexpected policy: {ASSET_POLICY}"
     clean_dir(MOD_DIR / "data")
     clean_dir(MOD_DIR / "assets")
     write_blocks()
@@ -326,7 +326,6 @@ def main() -> None:
     write_tags()
     write_lang()
     write_item_definition_pointers()
-    wire_jar_layer()
     print(
         f"[ARR] Generated clean-room data for {len(BLOCKS)} blocks, 1 creative tab, "
         f"{len(BLOCKS)} loot tables, 4 recipes, 6 advancements, pickaxe + 5 c: item tags, "

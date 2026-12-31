@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/slab_top",
   "textures": {
-    "bottom": "dyenamicsandfriends:block/cr_ru_planks_mint",
-    "top": "dyenamicsandfriends:block/cr_ru_planks_mint",
-    "side": "dyenamicsandfriends:block/cr_ru_planks_mint"
+    "bottom": "dyenamicsandfriends:block/cr_wood_mint",
+    "top": "dyenamicsandfriends:block/cr_wood_mint",
+    "side": "dyenamicsandfriends:block/cr_wood_mint"
   }
 }

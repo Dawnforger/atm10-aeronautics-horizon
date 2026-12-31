@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "draconicevolution:block/crafting/injector_core_chaotic"
+    "layer0": "draconicevolution:item/large_chaos_frag"
   }
 }

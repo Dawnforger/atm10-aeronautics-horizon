@@ -2,7 +2,7 @@
   "port_id": "aeinfinitybooster",
   "pkg_id": "aeinfinitybooster",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "status": "verified",
   "parity_pct": 48,
   "tests_summary": "10/10 pure-Rust logic tests passed; 7/7 FakeHost SDK tests passed; ARR_USE_JAR content build passed (2 clean-room items/*.json pointers + [[jar]] verified); cargo-horizon-mod build + check passed (0 warnings, portable); wave_verify.py 34/34 passed (6.59s, 0 log errors, recipe unlocked + both cards inventoried)",

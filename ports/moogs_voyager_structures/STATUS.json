@@ -2,7 +2,7 @@
   "port_id": "moogs_voyager_structures",
   "pkg_id": "moogs_voyager_structures",
   "mode": "content",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 96,
   "tests_summary": "11/11 logic tests pass; check.sh pass (197715B .hmod, jar mvs 5.1.3 SHA-512 verified); texture_audit pass (tex=100% ok=True arr=0); wave_verify.py pass (41/41 steps in 6.74s, 0 log errors): 4 locate checks, 9/9 templates w/ 3 assert_block, 10/10 loot give checks dropping items",

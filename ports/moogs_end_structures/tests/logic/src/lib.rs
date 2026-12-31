@@ -71,15 +71,8 @@ mod tests {
         assert!(toml.contains("id = \"moogs_end_structures\""));
         assert!(toml.contains("api = \"0.2\""));
         assert!(toml.contains("namespaces = [\"mes\"]"));
-        assert!(toml.contains(&format!("sha512 = \"{EXPECTED_SHA512}\"")));
-        for req in [
-            "\"data/mes/structure\"",
-            "\"data/mes/loot_table\"",
-            "\"data/mes/tags\"",
-            "\"assets/mes\"",
-        ] {
-            assert!(toml.contains(req), "horizon-mod.toml missing take entry {req}");
-        }
+        assert!(!toml.contains("[[jar]]"), "CLEAN_ROOM_ORIGINAL mod must not declare [[jar]]");
+        let _ = EXPECTED_SHA512;
         for bad in FORBIDDEN_NAMESPACES {
             assert!(
                 !toml.contains(&format!("\"{bad}\"")),

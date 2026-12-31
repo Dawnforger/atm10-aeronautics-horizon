@@ -19,10 +19,10 @@ use rfd::{FileDialog, MessageButtons, MessageDialog, MessageDialogResult, Messag
 use sha2::{Digest, Sha256, Sha512};
 use zip::ZipArchive;
 
-const DEFAULT_ZIP_NAME: &str = "atm10a-tester-instance-v0.3.0.zip";
+const DEFAULT_ZIP_NAME: &str = "atm10a-tester-instance-v0.4.0.zip";
 const DEFAULT_ZIP_URL: &str =
-    "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.3.0-alpha.1/atm10a-tester-instance-v0.3.0.zip";
-const DEFAULT_ZIP_SHA256: &str = "bd2f726286921df126641a1f42c90b589a50e81fd41c39bc293044aa102fe113";
+    "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.4.0-alpha.1/atm10a-tester-instance-v0.4.0.zip";
+const DEFAULT_ZIP_SHA256: &str = "81026a4713a6e4cc7edb26021cdbcdd95c820f7cb11b733f4358e4738e21cf12";
 const COMPAT_PACK_ENTRY: &str = "file/atm10a_26_4_1_registry_item_models.zip";
 const HORIZON_TARGET_VERSION: &str = "nightly-2026-12-25-0342a42";
 const INSTALLER_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -581,7 +581,7 @@ fn run() -> io::Result<()> {
         )
     } else {
         format!(
-            "0 CurseForge jars required — no ATM10A install needed!\nHorizon Launcher 0.2.168+ downloads all {} remaining Modrinth jars automatically in 1 click when you press Play.",
+            "173/173 custom ports are 100% standalone — 0 CurseForge jars required!\nHorizon Launcher 0.2.168+ downloads only {} remaining Modrinth jar(s) (Create & Towns and Towers) in 1 click when you press Play.",
             needed.len()
         )
     };

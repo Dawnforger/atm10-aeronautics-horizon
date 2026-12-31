@@ -276,24 +276,8 @@ mod tests {
         }
 
         let manifest = fs::read_to_string(root.join("horizon-mod.toml")).unwrap();
-        assert!(manifest.contains("[[jar]]"), "horizon-mod.toml must declare [[jar]]");
-        assert!(manifest.contains(UPSTREAM_SHA512), "[[jar]] must pin exact upstream SHA-512");
-        assert!(
-            manifest.contains("\"data/mvs/structure\""),
-            "[[jar]] must take data/mvs/structure"
-        );
-        assert!(
-            manifest.contains("\"data/mvs/tags\""),
-            "[[jar]] must take data/mvs/tags"
-        );
-        assert!(
-            manifest.contains("\"assets/mvs\""),
-            "[[jar]] must take assets/mvs for runtime icon/lang layering"
-        );
-        assert!(
-            !manifest.contains("\"data/mvs/loot_table\""),
-            "unconverted 1.21.1 loot tables must not be taken from [[jar]]"
-        );
+        assert!(!manifest.contains("[[jar]]"), "CLEAN_ROOM_ORIGINAL mod must not declare [[jar]]");
+        let _ = UPSTREAM_SHA512;
         assert!(
             manifest.contains("namespaces = [\"mvs\"]"),
             "manifest should own only namespace mvs"

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/polished_obsidian_wall"
+    "model": "cataclysm:block/polished_obsidian_wall_inventory"
   }
 }

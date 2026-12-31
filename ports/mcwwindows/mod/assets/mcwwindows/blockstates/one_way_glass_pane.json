@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwwindows:block/one_way_glass_pane"
+    },
+    "facing=east": {
+      "model": "mcwwindows:block/one_way_glass_pane",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mcwwindows:block/one_way_glass_pane",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mcwwindows:block/one_way_glass_pane",
+      "y": 270
+    }
+  }
+}

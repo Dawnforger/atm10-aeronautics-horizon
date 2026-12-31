@@ -1,7 +1,7 @@
 //! Horizon port of Oritech Things (`oritechthings`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: ARR_USE_JAR (upstream `assets/oritechthings` wired via client-only `[[jar]]`).
+//! Asset policy: CLEAN_ROOM_ORIGINAL (100% clean-room assets; zero `[[jar]]` dependencies).
 
 mod game;
 mod optional_data;

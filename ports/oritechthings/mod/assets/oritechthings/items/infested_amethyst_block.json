@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "oritechthings:item/infested_amethyst_block"
+    "model": "oritechthings:block/infested_amethyst_block"
   }
 }

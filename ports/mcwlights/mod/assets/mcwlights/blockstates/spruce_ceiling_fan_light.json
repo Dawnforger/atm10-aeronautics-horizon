@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/spruce_ceiling_fan_light"
+      }
+    }
+  ]
+}

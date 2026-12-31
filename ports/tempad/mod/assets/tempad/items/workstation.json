@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "tempad:item/workstation"
+    "model": "tempad:block/workstation"
   }
 }

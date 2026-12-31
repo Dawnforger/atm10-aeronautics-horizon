@@ -1,0 +1,9 @@
+{
+  "block.createdeliveryrequired.market": "Market",
+  "block.createdeliveryrequired.admin_market": "Admin Market",
+  "block.createdeliveryrequired.contractor": "Contractor",
+  "block.createdeliveryrequired.p2p_link": "P2P Link",
+  "block.createdeliveryrequired.p2p_terminal": "P2P Terminal",
+  "item.createdeliveryrequired.delivery_marker": "Delivery Marker",
+  "item.createdeliveryrequired.numismatics_monocle": "Numismatics Monocle"
+}

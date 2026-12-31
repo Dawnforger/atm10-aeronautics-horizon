@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "waystones:block/warp_plate"
+      }
+    }
+  ]
+}

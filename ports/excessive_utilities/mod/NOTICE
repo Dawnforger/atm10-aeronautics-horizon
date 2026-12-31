@@ -2,6 +2,6 @@ Excessive Utilities Horizon Port
 Original mod: Excessive Utilities (excessive_utilities)
 Authors: aaronhowser1
 Upstream license (META-INF/neoforge.mods.toml): LGPL-3.0-only
-Asset policy: ARR_USE_JAR (zero upstream textures/models/sounds/lang bundled inside .hmod;
-client-side assets are layered from the player's local jar via [[jar]] SHA-512 verification).
+Asset policy: CLEAN_ROOM_ORIGINAL (100% standalone; zero upstream jar dependencies or assets redistributed).
+All textures, blockstates, models, item definitions, and lang entries in this package are original clean-room assets synthesized procedurally for Horizon 26.4.1.
 Port code: Clean-room Rust rewrite targeting Horizon nightly-2026-12-25-0342a42 (MC 26.4.1).

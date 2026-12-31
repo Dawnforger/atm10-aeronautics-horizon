@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "rechiseledcreate:block/calcite_cut_polished_connecting"
-    }
-  }
-}
+{"variants":{"":{"model":"rechiseledcreate:block/calcite_cut_polished"}}}

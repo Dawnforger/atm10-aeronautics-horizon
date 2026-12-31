@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/dragon_egg_mill"
+    "model": "excessive_utilities:block/dragon_egg_mill"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_acacia_coffee_table"
+    "model": "mcwfurnitures:block/stripped_acacia_coffee_table"
   }
 }

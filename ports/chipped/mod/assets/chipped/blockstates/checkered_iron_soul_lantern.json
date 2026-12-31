@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "chipped:block/checkered_iron_soul_lantern"
+    },
+    "hanging=true": {
+      "model": "chipped:block/checkered_iron_soul_lantern"
+    }
+  }
+}

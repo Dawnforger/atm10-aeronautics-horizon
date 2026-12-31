@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/standing_broomstick"
+    "model": "mcwholidays:block/standing_broomstick"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "immersiveengineering:item/revolvers/revolver"
+    "layer0": "immersiveengineering:item/revolver"
   }
 }

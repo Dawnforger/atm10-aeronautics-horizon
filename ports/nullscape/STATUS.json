@@ -2,7 +2,7 @@
   "port_id": "nullscape",
   "pkg_id": "nullscape",
   "mode": "content",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 15,
   "tests_summary": "10/10 logic tests, cargo-horizon-mod check ok, texture_audit ok (0 ARR leaks, 0 mod assets), wave_verify.py 39/39 passed (6.58s, 0 log errors)",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/angry_ancient_debris"
+    "model": "chipped:block/angry_ancient_debris"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/cherry_window"
+    "model": "mcwwindows:block/cherry_window"
   }
 }

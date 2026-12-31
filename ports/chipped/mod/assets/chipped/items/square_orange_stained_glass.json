@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/square_orange_stained_glass"
+    "model": "chipped:block/square_orange_stained_glass"
   }
 }

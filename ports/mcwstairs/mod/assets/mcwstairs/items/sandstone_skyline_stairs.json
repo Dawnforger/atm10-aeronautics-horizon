@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/sandstone_skyline_stairs"
+    "model": "mcwstairs:block/sandstone_skyline_stairs"
   }
 }

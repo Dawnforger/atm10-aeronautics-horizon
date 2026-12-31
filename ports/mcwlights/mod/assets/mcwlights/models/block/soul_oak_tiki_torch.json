@@ -1,0 +1,8 @@
+{
+  "parent": "mcwlights:block/tpl_tiki_torch",
+  "textures": {
+    "mat": "mcwlights:block/mat_oak",
+    "particle": "mcwlights:block/mat_oak",
+    "glow": "mcwlights:block/mat_glow"
+  }
+}

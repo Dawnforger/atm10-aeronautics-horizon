@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/oak_lower_bookshelf_drawer"
+    "model": "mcwfurnitures:block/oak_lower_bookshelf_drawer"
   }
 }

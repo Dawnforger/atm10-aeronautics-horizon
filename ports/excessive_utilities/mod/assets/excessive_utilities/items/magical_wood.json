@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/magical_wood"
+    "model": "excessive_utilities:block/magical_wood"
   }
 }

@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/andesite_top_roof"
+      }
+    }
+  ]
+}

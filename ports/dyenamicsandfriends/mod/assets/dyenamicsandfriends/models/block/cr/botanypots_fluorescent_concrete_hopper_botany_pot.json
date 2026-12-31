@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_cc_fluorescent",
-    "top": "dyenamicsandfriends:block/cr_bp_top_hopper_fluorescent",
-    "particle": "dyenamicsandfriends:block/cr_bp_cc_fluorescent"
+    "side": "dyenamicsandfriends:block/cr_ceramic_fluorescent",
+    "top": "dyenamicsandfriends:block/cr_ceramic_fluorescent",
+    "particle": "dyenamicsandfriends:block/cr_ceramic_fluorescent"
   },
   "elements": [
     {

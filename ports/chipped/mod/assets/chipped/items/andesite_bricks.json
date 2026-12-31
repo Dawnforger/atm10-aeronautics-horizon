@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/andesite_bricks"
+    "model": "chipped:block/andesite_bricks"
   }
 }

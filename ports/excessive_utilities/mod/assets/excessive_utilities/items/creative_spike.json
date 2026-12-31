@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/creative_spike"
+    "model": "excessive_utilities:block/creative_spike"
   }
 }

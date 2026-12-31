@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/hived_redstone_lamp"
+    "model": "chipped:block/hived_redstone_lamp"
   }
 }

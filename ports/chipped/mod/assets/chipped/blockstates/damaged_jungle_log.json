@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "chipped:block/damaged_jungle_log"
+    },
+    "axis=z": {
+      "model": "chipped:block/damaged_jungle_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "chipped:block/damaged_jungle_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 content data for Easy Villagers.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - NEVER extracts textures, models, sounds, or lang files from the source jar.
 - Client-side visual/lang/sound assets come from the player's local jar via
   `[[jar]]` (`take = ["assets/easy_villagers"]`) in `mod/horizon-mod.toml`.
@@ -129,10 +129,7 @@ def ensure_clean_dir(path: Path) -> None:
 
 
 def main() -> None:
-    # Ensure external [[jar]] reference is wired for client-only ARR assets.
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if "[[jar]]" not in manifest and JAR_PATH.exists():
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=[f"assets/{NS}"])
+    # Standalone CLEAN_ROOM_ORIGINAL: no external [[jar]] wiring.
 
     # Reset generated clean-room directories (never touch upstream assets).
     ensure_clean_dir(MOD_DIR / "data")

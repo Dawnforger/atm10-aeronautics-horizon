@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/red_nether_bricks_top_roof"
+      }
+    }
+  ]
+}

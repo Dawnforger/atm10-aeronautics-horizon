@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/flowering_acacia_log"
+    "model": "chipped:block/flowering_acacia_log"
   }
 }

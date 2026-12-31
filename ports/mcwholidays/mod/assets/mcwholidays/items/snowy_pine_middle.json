@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/snowy_pine_middle"
+    "model": "mcwholidays:block/snowy_pine_middle"
   }
 }

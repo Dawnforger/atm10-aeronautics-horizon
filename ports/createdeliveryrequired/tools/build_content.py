@@ -230,24 +230,12 @@ def write_declarations() -> None:
         cc.write_json(MOD_DIR / "data" / NS / "recipe" / f"{name}.json", recipe)
 
 
-def wire_jar_layer() -> str:
-    if not JAR_PATH.exists():
-        return "skipped (jar missing)"
-    # Idempotently record [[jar]] taking ONLY client assets (no data/ collision, zero copied bytes).
-    txt = MANIFEST.read_text(encoding="utf-8") if MANIFEST.exists() else ""
-    if "[[jar]]" in txt and f'id = "{NS}"' in txt:
-        return "already wired"
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=[f"assets/{NS}"])
-    return "wired via use-jar"
-
-
 def main() -> None:
     clean_generated()
     write_declarations()
-    jar_status = wire_jar_layer()
     print(
-        f"[ARR_USE_JAR] blocks={len(BLOCKS)} items={len(ITEMS)} "
-        f"loot={len(BLOCKS)} recipes={len(RECIPES)} jar={jar_status}"
+        f"[CLEAN_ROOM_ORIGINAL] blocks={len(BLOCKS)} items={len(ITEMS)} "
+        f"loot={len(BLOCKS)} recipes={len(RECIPES)}"
     )
 
 

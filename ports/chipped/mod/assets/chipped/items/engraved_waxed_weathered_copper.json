@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/engraved_waxed_weathered_copper"
+    "model": "chipped:block/engraved_waxed_weathered_copper"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/survivalist_generator"
+    "model": "excessive_utilities:block/survivalist_generator"
   }
 }

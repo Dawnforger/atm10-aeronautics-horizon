@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/basalt_pillar_top"
+    "model": "chipped:block/basalt_pillar_top"
   }
 }

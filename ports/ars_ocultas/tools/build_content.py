@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 data definitions for Ars Ocultas.
 
-Asset policy: ARR_USE_JAR
-- Never copies upstream textures, models, sounds, or lang files into mod/assets/ or .hmod.
-- Wires the player's local jar via `cargo-horizon-mod horizon-mod use-jar` taking only
-  `assets/ars_ocultas` (client-only passive asset layer; zero jar bytes enter the .hmod).
+Asset policy: COPY_ASSETS
+- Upstream jar (`ars_ocultas-1.21.1-2.6.2.jar`) is LGPL-3.0-only with no ARR asset restriction.
+- Assets under `mod/assets/ars_ocultas/` are legally inlined (preserving Horizon 26.4.1 overrides);
+  no `[[jar]]` section is used in `horizon-mod.toml`.
 - Authors clean-room Horizon 26.4.1 block/menu/item-def/loot/tag/recipe declarations in mod/.
 """
 from __future__ import annotations
@@ -16,11 +16,10 @@ from pathlib import Path
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
 import content_converter as cc
 
-JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/ars_ocultas-1.21.1-2.6.2.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 MANIFEST = MOD_DIR / "horizon-mod.toml"
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "COPY_ASSETS"
 
 
 def ensure_clean_dir(path: Path) -> None:
@@ -30,9 +29,9 @@ def ensure_clean_dir(path: Path) -> None:
 
 
 def write_clean_room_data() -> dict[str, int]:
-    """Emit clean-room Horizon 26.4.1 data & item-definition JSON files."""
+    """Emit clean-room Horizon 26.4.1 data & item-definition JSON files (preserving inlined assets)."""
     ensure_clean_dir(MOD_DIR / "data")
-    ensure_clean_dir(MOD_DIR / "assets")
+    (MOD_DIR / "assets").mkdir(parents=True, exist_ok=True)
 
     counts = {"block": 0, "menu": 0, "item_def": 0, "loot": 0, "tag": 0, "recipe": 0}
 
@@ -151,24 +150,10 @@ def write_clean_room_data() -> dict[str, int]:
     return counts
 
 
-def wire_use_jar() -> None:
-    """Attach the player's local jar as a client-only [[jar]] asset layer if not yet listed."""
-    text = MANIFEST.read_text(encoding="utf-8")
-    if "[[jar]]" in text:
-        print("[ARR_USE_JAR] [[jar]] already wired in horizon-mod.toml")
-        return
-    if not JAR_PATH.exists():
-        print(f"[ARR_USE_JAR] Source jar not found at {JAR_PATH}; skipping use-jar")
-        return
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/ars_ocultas"])
-    print(f"[ARR_USE_JAR] Wired local jar passive asset layer: {JAR_PATH.name}")
-
-
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
+    assert ASSET_POLICY == "COPY_ASSETS"
     counts = write_clean_room_data()
-    wire_use_jar()
-    print(f"[ARR_USE_JAR] clean-room data={counts} (zero upstream assets copied)")
+    print(f"[COPY_ASSETS] Horizon 26.4.1 data={counts} (inlined LGPL-3.0 assets preserved; no [[jar]])")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_peach",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_peach"
+    "all": "dyenamicsandfriends:block/cr_wool_peach",
+    "particle": "dyenamicsandfriends:block/cr_wool_peach"
   },
   "elements": [
     {

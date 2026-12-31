@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/oak_bulk_stairs"
+    "model": "mcwstairs:block/oak_bulk_stairs"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "mcwwindows:block/tpl_parapet",
+  "textures": {
+    "mat": "mcwwindows:block/mat_diorite",
+    "particle": "mcwwindows:block/mat_diorite"
+  }
+}

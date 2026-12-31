@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/brick_bordered_raw_copper_block"
+    "model": "chipped:block/brick_bordered_raw_copper_block"
   }
 }

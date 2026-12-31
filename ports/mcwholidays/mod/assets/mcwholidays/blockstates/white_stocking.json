@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/white_stocking"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/white_stocking",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/white_stocking",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/white_stocking",
+      "y": 270
+    }
+  }
+}

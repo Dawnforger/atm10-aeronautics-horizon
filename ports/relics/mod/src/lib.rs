@@ -2,9 +2,9 @@
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
 //!
-//! Asset policy: `ARR_USE_JAR`. Zero upstream textures/models/sounds/lang files are bundled;
-//! `horizon-mod.toml` layers the player's local `relics-1.21.1-0.12.11.jar` via `[[jar]]`,
-//! and `tools/build_content.py` emits only clean-room `items/*.json` and `data/` definitions.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL`. 100% original standalone 16x16 pixel-art
+//! textures, models, item defs, and lang entries live in `mod/assets/`.
+//! Zero upstream assets or `[[jar]]` dependencies are used.
 //!
 //! Curios slot note: Horizon 0342a42 exposes `mod_slot_changed` / `mod_slot_will_change` hooks
 //! for accessory events, but does not provide a built-in Curios equipment screen or registry.

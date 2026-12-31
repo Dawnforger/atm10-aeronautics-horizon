@@ -1,7 +1,7 @@
 //! Horizon port of Macaw's Lights and Lamps (`mcwlights`).
 //!
 //! Pure domain rules live in [`rules`] (zero Horizon types); Horizon host glue lives here and in `game.rs`.
-//! Asset policy: `ARR_USE_JAR` — zero upstream textures, models, sounds, or lang files are bundled.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` — 100% original clean-room synthesized textures, models, blockstates, and lang.
 
 mod game;
 pub mod rules;

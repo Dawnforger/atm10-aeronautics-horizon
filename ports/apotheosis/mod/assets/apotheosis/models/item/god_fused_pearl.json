@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "apotheosis:items/godforged_pearl"
+    "layer0": "apotheosis:item/god_fused_pearl"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "mcwwindows:block/tpl_window_pane",
+  "textures": {
+    "mat": "mcwwindows:block/mat_birch",
+    "particle": "mcwwindows:block/mat_birch",
+    "glass": "mcwwindows:block/mat_glass"
+  }
+}

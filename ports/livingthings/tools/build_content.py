@@ -890,13 +890,9 @@ def main() -> None:
     n_tag = write_tags()
     n_loot = write_loot_tables()
 
-    # Wire player's local jar for client-only ARR assets via [[jar]] layer (never copies asset bytes into mod/).
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=USE_JAR_PREFIXES)
-
     print(
-        f"[ARR_USE_JAR] Generated clean-room data: entities={n_ent} blocks={n_blk} "
-        f"items={len(items)} recipes={n_rec} advancements={n_adv} tags={n_tag} loot={n_loot}; "
-        f"staged [[jar]] prefixes={USE_JAR_PREFIXES}"
+        f"[CLEAN_ROOM_ORIGINAL] Generated clean-room data: entities={n_ent} blocks={n_blk} "
+        f"items={len(items)} recipes={n_rec} advancements={n_adv} tags={n_tag} loot={n_loot}"
     )
 
 

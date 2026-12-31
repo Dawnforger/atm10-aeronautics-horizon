@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwstairs:block/blackstone_bulk_stairs"
+    },
+    "facing=south": {
+      "model": "mcwstairs:block/blackstone_bulk_stairs",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwstairs:block/blackstone_bulk_stairs",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwstairs:block/blackstone_bulk_stairs",
+      "y": 270
+    }
+  }
+}

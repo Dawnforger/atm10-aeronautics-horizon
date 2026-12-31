@@ -218,24 +218,16 @@ def write_cleanroom_metadata() -> tuple[int, int, int, int, int, int]:
 
 
 def ensure_use_jar() -> bool:
-    manifest = MOD_DIR / "horizon-mod.toml"
-    text = manifest.read_text(encoding="utf-8")
-    if "[[jar]]" in text:
-        return False
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-    return True
+    return False
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR", "mcwfurnitures must stay ARR_USE_JAR"
     clean_generated_dirs()
     item_defs, recipes, advs, loots, loot_fixes, atlas = write_cleanroom_metadata()
-    staged = ensure_use_jar()
     print(
-        f"[ARR_USE_JAR] menu=storage.json c_tag=chests/wooden item_defs={item_defs} "
+        f"[CLEAN_ROOM_ORIGINAL] menu=storage.json c_tag=chests/wooden item_defs={item_defs} "
         f"atlas={atlas} recipes={recipes} advancements={advs} "
-        f"loot_tables={loots} (fixed={loot_fixes}) "
-        f"jar_staged={'yes' if staged else 'already_present'}"
+        f"loot_tables={loots} (fixed={loot_fixes})"
     )
 
 

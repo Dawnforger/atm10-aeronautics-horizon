@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/snowman"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/snowman",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/snowman",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/snowman",
+      "y": 270
+    }
+  }
+}

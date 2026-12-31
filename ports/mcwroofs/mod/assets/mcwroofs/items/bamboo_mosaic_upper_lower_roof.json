@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/bamboo_mosaic_upper_lower_roof"
+    "model": "mcwroofs:block/bamboo_mosaic_upper_lower_roof"
   }
 }

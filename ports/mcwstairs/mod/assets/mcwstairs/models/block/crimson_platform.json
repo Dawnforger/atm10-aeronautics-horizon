@@ -1,0 +1,7 @@
+{
+  "parent": "mcwstairs:block/tpl_platform",
+  "textures": {
+    "mat": "mcwstairs:block/mat_crimson",
+    "particle": "mcwstairs:block/mat_crimson"
+  }
+}

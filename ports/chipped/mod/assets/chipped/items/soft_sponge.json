@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/soft_sponge"
+    "model": "chipped:block/soft_sponge"
   }
 }

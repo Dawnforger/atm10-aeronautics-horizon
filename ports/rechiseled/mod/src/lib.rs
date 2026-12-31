@@ -1,8 +1,8 @@
 //! Horizon port of Rechiseled (`rechiseled`).
 //!
 //! Pure rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: `ARR_USE_JAR` — textures, models (including `fusion:connecting`),
-//! blockstates, lang, and atlases come from the player's local jar via `[[jar]]`.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` — 100% original procedural pixel-art textures,
+//! shared models, blockstates, lang, and atlas bundled inside `.hmod` (no `[[jar]]` layer).
 
 pub mod rules;
 mod game;

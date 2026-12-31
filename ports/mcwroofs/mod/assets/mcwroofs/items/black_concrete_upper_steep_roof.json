@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/black_concrete_upper_steep_roof"
+    "model": "mcwroofs:block/black_concrete_upper_steep_roof"
   }
 }

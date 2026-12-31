@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_cherenkov",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_cherenkov"
+    "all": "dyenamicsandfriends:block/cr_wool_cherenkov",
+    "particle": "dyenamicsandfriends:block/cr_wool_cherenkov"
   },
   "elements": [
     {

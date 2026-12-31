@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/warped_top_roof"
+      }
+    }
+  ]
+}

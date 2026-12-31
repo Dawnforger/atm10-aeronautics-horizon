@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bordered_borderless_bricks"
+    "model": "chipped:block/bordered_borderless_bricks"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/white_curtain"
+    "model": "mcwwindows:block/white_curtain"
   }
 }

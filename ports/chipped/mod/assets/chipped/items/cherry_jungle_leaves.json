@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/cherry_jungle_leaves"
+    "model": "chipped:block/cherry_jungle_leaves"
   }
 }

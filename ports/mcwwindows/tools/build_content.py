@@ -734,13 +734,8 @@ def main() -> None:
     # 5. Generate pure-Rust catalog
     write_rust_catalog(catalog_blocks, standalone_items)
 
-    # 6. Wire player's local jar via [[jar]] external layer (NO upstream assets copied!)
-    manifest_text = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if "[[jar]]" not in manifest_text:
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-        print(f"[ARR_USE_JAR] Wired [[jar]] with take={TAKE_PREFIXES}")
-    else:
-        print("[ARR_USE_JAR] Verified existing [[jar]] entry")
+    # 6. CLEAN_ROOM_ORIGINAL: no [[jar]] layer is wired.
+    print("[CLEAN_ROOM_ORIGINAL] Skipping [[jar]] wiring; assets are synthesized clean-room.")
 
     print(
         f"DONE: {len(catalog_blocks)} blocks, {len(standalone_items)} items, "

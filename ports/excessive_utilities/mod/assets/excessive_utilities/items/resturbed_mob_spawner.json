@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/resturbed_mob_spawner"
+    "model": "excessive_utilities:block/resturbed_mob_spawner"
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "draconicevolution:block/crafting/crafting_injector_chaotic"
+      "model": "draconicevolution:block/chaotic_crafting_injector"
     }
   }
 }

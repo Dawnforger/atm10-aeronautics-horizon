@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/jungle_window_bars"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/jungle_window_bars"}}

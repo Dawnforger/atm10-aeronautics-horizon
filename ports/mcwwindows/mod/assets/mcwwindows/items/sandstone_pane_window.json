@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/sandstone_pane_window"
+    "model": "mcwwindows:block/sandstone_pane_window"
   }
 }

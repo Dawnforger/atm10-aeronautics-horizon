@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "dyenamicsandfriends:block/cr_cg_scratched_lavender"
+    "layer0": "dyenamicsandfriends:block/cr_glass_lavender"
   }
 }

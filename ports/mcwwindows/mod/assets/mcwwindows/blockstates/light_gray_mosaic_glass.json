@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwwindows:block/light_gray_mosaic_glass"
+      }
+    }
+  ]
+}

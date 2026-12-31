@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_glass_pane_noside",
   "textures": {
-    "pane": "chipped:block/yellow_stained_glass/small_yellow_stained_glass"
+    "pane": "chipped:block/glass_yellow_glass__leaded"
   }
 }

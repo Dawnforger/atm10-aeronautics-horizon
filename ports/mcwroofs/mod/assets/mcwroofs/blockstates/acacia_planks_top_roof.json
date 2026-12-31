@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/acacia_planks_top_roof"
+      }
+    }
+  ]
+}

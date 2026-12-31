@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 data & asset definitions for Expanded AE (`expandedae`).
 
-Asset policy: ARR_USE_JAR
-- NEVER copies textures, models, sounds, or lang files byte-identically from the upstream jar
-  into `mod/assets/`.
+Asset policy: COPY_ASSETS
+- Upstream `expandedae-2.1.1.jar` is LGPL-3.0-only (only IDEAs/TODO docs are ARR; no ARR asset restriction).
+- Legally inlined upstream textures, models, and locales live under `mod/assets/expandedae/`;
+  no `[[jar]]` section is used in `mod/horizon-mod.toml`.
 - Generates clean-room Horizon block/item/creative_tab declarations, MC 26.4.1 self-drop block
   loot tables (`condition: {type}`, integer `rolls`), 21 self-contained upstream crafting recipes
   (MC 26.4.1 flat string ingredients) + 21 clean-room recipe advancements (`recipes` field).
 - Stages 14 cross-mod standard crafting recipes (referencing `ae2`/`extendedae`/`megacells`/
   `ae2wtlib`) directly into `mod/src/optional_data.rs` for runtime gating via `Hooks::data_pack_files`
   (zero `include_bytes!("../...")` escapes outside `src/`).
-- Emits clean-room `assets/expandedae/` overrides (`blockstates/*.json`, `items/*.json`,
+- Emits Horizon 26.4.1 `assets/expandedae/` overrides (`blockstates/*.json`, `items/*.json`,
   `colorable_drive` model, and AE2-parent-free replacements for `exp_io_port_on`,
   `exp_pattern_provider_oriented`, `exp_encoding_terminal`, and `exp_pattern_provider_part`)
-  plus `assets/minecraft/atlases/blocks.json` (`block/` + `part/` sources). All referenced
-  textures are layered cleanly from the player's local `expandedae-2.1.1.jar` via `[[jar]]`.
+  plus `assets/minecraft/atlases/blocks.json` (`block/` + `part/` sources), preserving inlined
+  LGPL-3.0 textures, models, and locales.
 """
 from __future__ import annotations
 
@@ -31,7 +32,7 @@ JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/expandedae-2.1.1.ja
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NS = "expandedae"
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "COPY_ASSETS"
 
 # (block_path, template, hardness, blast_resistance)
 BLOCKS: list[tuple[str, str, float, float]] = [
@@ -98,7 +99,7 @@ OPTIONAL_RECIPES: list[tuple[str, list[str], list[str]]] = [
 
 
 def clean_generated() -> None:
-    for rel in ("data/expandedae", "assets/expandedae", "assets/minecraft", "optional_data"):
+    for rel in ("data/expandedae", "optional_data"):
         p = MOD_DIR / rel
         if p.exists():
             shutil.rmtree(p)
@@ -488,21 +489,8 @@ def write_clean_room_assets() -> int:
     return written
 
 
-def ensure_use_jar() -> None:
-    manifest = MOD_DIR / "horizon-mod.toml"
-    text = manifest.read_text(encoding="utf-8")
-    if "[[jar]]" in text:
-        print("[ARR_USE_JAR] [[jar]] already configured in horizon-mod.toml")
-        return
-    if JAR_PATH.exists():
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/expandedae"])
-        print(f"[ARR_USE_JAR] Wired client-only assets/expandedae from {JAR_PATH.name}")
-    else:
-        print(f"[ARR_USE_JAR] Source jar not found at {JAR_PATH}; skipping use-jar")
-
-
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
+    assert ASSET_POLICY == "COPY_ASSETS"
     clean_generated()
     n_blocks = write_blocks()
     n_items = write_items()
@@ -510,11 +498,10 @@ def main() -> None:
     n_recipes, n_advs = write_self_contained_recipes()
     n_opt = stage_optional_cross_mod_recipes()
     n_assets = write_clean_room_assets()
-    ensure_use_jar()
     print(
-        f"[ARR_USE_JAR] Generated clean-room content: blocks={n_blocks}, items={n_items}, "
+        f"[COPY_ASSETS] Generated content: blocks={n_blocks}, items={n_items}, "
         f"loot_tables={n_blocks}, recipes={n_recipes}, advancements={n_advs}, "
-        f"optional_recipes={n_opt}, clean_room_assets={n_assets}, upstream_bytes_copied=0"
+        f"optional_recipes={n_opt}, override_assets={n_assets} (inlined LGPL-3.0 assets preserved; no [[jar]])"
     )
 
 

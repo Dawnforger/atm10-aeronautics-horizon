@@ -1,7 +1,7 @@
 {
   "port_id": "trashcans",
   "pkg_id": "trashcans",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -10,7 +10,7 @@
     "trashcans"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 5,
+  "mod_asset_file_count": 21,
   "blocks": {
     "total": 4,
     "blockstates_present": 4,
@@ -48,7 +48,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/trashcans/lang/en_us.json",
       "mod:assets/trashcans/lang/en_us.json"
     ],
     "creative_tabs_total": 1,

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/magenta_chaise"
+    "model": "mcwfurnitures:block/magenta_chaise"
   }
 }

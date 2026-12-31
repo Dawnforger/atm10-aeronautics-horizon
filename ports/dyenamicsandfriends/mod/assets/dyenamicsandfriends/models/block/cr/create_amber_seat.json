@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/cr_create_seat_top_amber",
-    "side": "dyenamicsandfriends:block/cr_create_seat_side_amber",
-    "particle": "dyenamicsandfriends:block/cr_create_seat_top_amber"
+    "top": "dyenamicsandfriends:block/cr_wool_amber",
+    "side": "dyenamicsandfriends:block/cr_wood_amber",
+    "particle": "dyenamicsandfriends:block/cr_wool_amber"
   },
   "elements": [
     {

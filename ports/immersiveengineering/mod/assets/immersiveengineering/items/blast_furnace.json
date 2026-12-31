@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/blast_furnace"
+    "model": "immersiveengineering:block/blast_furnace"
   }
 }

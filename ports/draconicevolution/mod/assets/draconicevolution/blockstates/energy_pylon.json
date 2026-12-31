@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "draconicevolution:block/energy_pylon_input"
+      "model": "draconicevolution:block/energy_pylon"
     }
   }
 }

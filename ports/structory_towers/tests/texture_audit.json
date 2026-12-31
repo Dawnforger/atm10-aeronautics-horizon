@@ -1,7 +1,7 @@
 {
   "port_id": "structory_towers",
   "pkg_id": "structory_towers",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": false,
   "texture_score_pct": 100,
   "ok": true,

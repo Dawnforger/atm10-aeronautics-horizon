@@ -2,7 +2,7 @@
   "port_id": "mcwlights",
   "pkg_id": "mcwlights",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 94,
   "declared_blocks": 140,
@@ -10,11 +10,12 @@
   "tests_summary": "17/17 logic + 7/7 FakeHost + cargo-horizon-mod build/check OK (portable, 225336 bytes, 0 ARR leaks, 0 warnings) + texture_audit tex=100% ok=True, headless 48/48 passed, visual check PASS 12/12",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwlights.hmod",
-  "hmod_sha256": "30a253df55654fa70a591c20c3689d82a273987da824679df060249bb61ff816",
+  "hmod_sha256": "76124f7dce3850e28f10c829ed381bb2b1c9a23f40419558fb8567c7cda86e4f",
   "gaps": [
     "Client ambient flame/smoke particles (Block.animateTick) on TikiTorch, TorchObject, and candles not yet wired to hook:block_animate_tick.",
     "Exact per-part Java VoxelShape outlines (shapes) are not yet emitted; lanterns, slabs, and chains inherit vanilla templates, torches use empty collision, and custom lights use occludes=false.",
-    "Redstone-triggered toggle click sound (LightBaseShort.neighborChanged) is not played in TickBlockEvent because LevelWriteHost does not expose play_sound directly.",
-    "ARR_USE_JAR: upstream textures, remaining models, sounds, blockstates, lang, and tags require the player's local mcw-lights-1.1.5-mc1.21.1neoforge.jar (SHA-512 verified via [[jar]])."
-  ]
+    "Redstone-triggered toggle click sound (LightBaseShort.neighborChanged) is not played in TickBlockEvent because LevelWriteHost does not expose play_sound directly."
+  ],
+  "hmod_bytes": 365404,
+  "unique_block_pngs": 32
 }

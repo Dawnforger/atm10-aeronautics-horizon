@@ -2,7 +2,7 @@
   "port_id": "sable",
   "pkg_id": "sable",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 40,
   "tests_summary": "13/13 logic tests, 8/8 SDK/WorldOps tests, ARR clean-room content check (0 staged, arr=0), cargo-horizon-mod build+check OK (43826 bytes, portable)",

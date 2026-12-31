@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "chipped:block/blue_tube_soul_lantern"
+    },
+    "hanging=true": {
+      "model": "chipped:block/blue_tube_soul_lantern"
+    }
+  }
+}

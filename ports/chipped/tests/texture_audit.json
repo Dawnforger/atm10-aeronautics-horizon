@@ -1,7 +1,7 @@
 {
   "port_id": "chipped",
   "pkg_id": "chipped",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": false,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "chipped"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 2635,
+  "mod_asset_file_count": 10197,
   "blocks": {
     "total": 0,
     "blockstates_present": 0,
@@ -47,7 +47,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/chipped/lang/en_us.json"
+      "mod:assets/chipped/lang/en_us.json"
     ],
     "creative_tabs_total": 0,
     "raw_creative_tab_titles": [],

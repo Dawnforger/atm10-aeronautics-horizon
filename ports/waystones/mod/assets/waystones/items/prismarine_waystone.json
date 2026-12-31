@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/prismarine_waystone"
+    "model": "waystones:block/prismarine_waystone"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/gutter_middle_cyan"
+    "model": "mcwroofs:block/gutter_middle_cyan"
   }
 }

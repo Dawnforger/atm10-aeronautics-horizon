@@ -284,8 +284,7 @@ def main() -> None:
     if not JAR_PATH.is_file():
         raise FileNotFoundError(f"Source jar not found: {JAR_PATH}")
 
-    # 1. Stage external jar layers (idempotent; leaves horizon-mod.toml unchanged if already present).
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
+    # 1. Standalone CLEAN_ROOM_ORIGINAL: no [[jar]] staging.
 
     # 2. Regenerate normalized Horizon 26.4.1 worldgen JSONs and fixed loot tables under mod/data/mss/.
     worldgen_out = MOD_DIR / "data" / "mss" / "worldgen"
@@ -355,7 +354,7 @@ def main() -> None:
     if assets_dir.exists() and any(p.is_file() for p in assets_dir.rglob("*")):
         raise RuntimeError("ARR policy violation: mod/assets/ must not contain files")
 
-    print(f"[ARR_USE_JAR] staged={TAKE_PREFIXES}")
+    print("[CLEAN_ROOM_ORIGINAL] standalone (no [[jar]])")
     print(f"[WORLDGEN] converted={counts} total={sum(counts.values())}")
     print(f"[LOOT_FIX] normalized={loot_fixed} loot tables with explicit minecraft:uniform type")
     print(f"[TAG_FIX] overridden={tags_fixed} biome tags (swampy_biomes vanilla fallback)")

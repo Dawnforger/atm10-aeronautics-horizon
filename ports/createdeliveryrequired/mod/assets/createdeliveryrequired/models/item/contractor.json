@@ -1,0 +1,4 @@
+{
+  "parent": "createdeliveryrequired:block/contractor",
+  "gui_light": "side"
+}

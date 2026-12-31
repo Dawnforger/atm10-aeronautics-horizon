@@ -487,41 +487,17 @@ def build_tags() -> int:
     return 6
 
 
-def build_atlas() -> int:
-    """Emit clean-room `assets/minecraft/atlases/blocks.json` listing all non-GUI `[[jar]]` textures."""
-    import zipfile
-
-    jar_path = Path("/home/dawn/Desktop/atm10A server files/mods/tempad-1.21.1-3.0.4-all.jar")
-    resources: list[str] = []
-    with zipfile.ZipFile(jar_path) as z:
-        for name in sorted(z.namelist()):
-            if not name.startswith(f"assets/{NS}/textures/") or not name.endswith(".png"):
-                continue
-            rel = name[len(f"assets/{NS}/textures/") : -4]
-            if rel.startswith("gui/") or rel.startswith("widget/"):
-                continue
-            resources.append(f"{NS}:{rel}")
-    write_json(
-        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
-        {"sources": [{"type": "minecraft:single", "resource": r} for r in resources]},
-    )
-    return len(resources)
-
-
 def main() -> None:
     clean_dir(MOD_DIR / "data")
-    clean_dir(MOD_DIR / "assets")
     n_blocks = build_blocks()
     n_items = build_items()
-    n_defs = build_item_defs()
-    n_atlas = build_atlas()
     n_loot = build_loot_tables()
     n_recipes, recipes = build_recipes()
     n_adv = build_advancements(recipes)
     n_tags = build_tags()
     print(
-        f"[ARR_USE_JAR clean-room] blocks={n_blocks} items={n_items} item_defs={n_defs} "
-        f"atlas={n_atlas} loot={n_loot} recipes={n_recipes} advancements={n_adv} tags={n_tags}"
+        f"[CLEAN_ROOM_ORIGINAL] blocks={n_blocks} items={n_items} "
+        f"loot={n_loot} recipes={n_recipes} advancements={n_adv} tags={n_tags}"
     )
 
 

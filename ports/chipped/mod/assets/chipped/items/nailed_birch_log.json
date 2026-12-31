@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/nailed_birch_log"
+    "model": "chipped:block/nailed_birch_log"
   }
 }

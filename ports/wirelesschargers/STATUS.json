@@ -2,7 +2,7 @@
   "port_id": "wirelesschargers",
   "pkg_id": "wirelesschargers",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 86,
   "declared_blocks": 4,

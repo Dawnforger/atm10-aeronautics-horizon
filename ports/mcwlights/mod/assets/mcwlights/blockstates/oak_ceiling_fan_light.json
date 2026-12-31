@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/oak_ceiling_fan_light"
+      }
+    }
+  ]
+}

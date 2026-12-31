@@ -1,0 +1,21 @@
+THIRD-PARTY NOTICES — Ars Ocultas (ars_ocultas) Horizon Port
+====================================================================
+
+Upstream Project: Ars Ocultas (ars_ocultas) version 2.6.2
+Original Authors: mystchonky
+Upstream License: GNU Lesser General Public License v3.0 (LGPL-3.0-only)
+Upstream Source : https://github.com/dphaldes/Ars-Ocultas
+Staged Jar SHA-512: 4a673096a2d0b9a5a83aca2747a8a08211205ed40875b4c22061f774146d9d4fff9c872e2c1b6b59e5fef2d1bf3b3a08732f22743ade4e0a82ba08636dc701a5
+
+Included Upstream Assets:
+  Files under `assets/ars_ocultas/` (textures, models, blockstates, sounds, and
+  translations) were copied from the upstream LGPL-3.0-only distribution
+  with no All Rights Reserved / split asset license restriction found in the
+  jar or upstream repository.
+
+Port Notes:
+  Preserves Horizon 26.4.1 altar block model override (cube_bottom_top), items/altar.json, blocks atlas, and vanilla shaped altar.json fallback recipe.
+
+No upstream Java bytecode (.class) is included. All Rust code and Horizon
+26.4.1 data definitions are clean-room reimplementations. See `LICENSE` for
+the full LGPL-3.0-only text.

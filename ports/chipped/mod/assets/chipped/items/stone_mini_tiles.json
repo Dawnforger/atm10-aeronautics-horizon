@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/stone_mini_tiles"
+    "model": "chipped:block/stone_mini_tiles"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/barky_cyan_carpet"
+    "model": "chipped:block/barky_cyan_carpet"
   }
 }

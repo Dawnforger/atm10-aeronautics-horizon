@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/blackstone_pillar"
+    "model": "cataclysm:block/blackstone_pillar"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/cherry_railing"
+    "model": "mcwstairs:block/cherry_railing"
   }
 }

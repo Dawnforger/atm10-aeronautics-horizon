@@ -2,7 +2,7 @@
   "port_id": "supplementaries",
   "pkg_id": "supplementaries",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 31,
   "tests_summary": "13 logic tests passed; 6 FakeHost SDK tests passed; build_content (60 blocks, 18 items, 74 recipes, 59 loot tables, 78 item stubs, 17 clean-room model overrides, 3 blockstate overrides); texture_audit 100% ok=True (blk=60/60 itm=78/78 furn=0 fb=0 ldr=0(up:32) mtex=0 arr=0); cargo-horizon-mod build + check passed (ARR_USE_JAR verified, 0 media/ARR leaks, portable native .hmod, libsupplementaries.so built)",

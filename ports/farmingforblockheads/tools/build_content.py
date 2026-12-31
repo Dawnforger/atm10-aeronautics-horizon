@@ -664,7 +664,7 @@ def generate_data() -> dict[str, int]:
 def main() -> None:
     assets = generate_assets()
     data = generate_data()
-    print(f"[ARR clean-room] assets={assets} data={data}")
+    print(f"[CLEAN_ROOM_ORIGINAL] assets={assets} data={data}")
 
 
 if __name__ == "__main__":

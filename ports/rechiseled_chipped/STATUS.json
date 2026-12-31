@@ -2,7 +2,7 @@
   "port_id": "rechiseled_chipped",
   "pkg_id": "rechiseled_chipped",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "ready_for_verification",
   "parity_pct": 85,
   "tests_summary": "12/12 logic tests + 5/5 FakeHost SDK tests passed; cargo-horizon-mod build & check passed (portable, jar verified, 0 ARR bytes copied); texture_audit 100% ok=True arr=0; wave_verify.py 17/17 passed (5.2s, 0 log errors, reload_applied=yes reload_seen=275 reload_invalid=0)",

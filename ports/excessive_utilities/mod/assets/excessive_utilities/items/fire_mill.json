@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/fire_mill"
+    "model": "excessive_utilities:block/fire_mill"
   }
 }

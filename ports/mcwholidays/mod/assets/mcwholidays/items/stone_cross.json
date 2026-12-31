@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/stone_cross"
+    "model": "mcwholidays:block/stone_cross"
   }
 }

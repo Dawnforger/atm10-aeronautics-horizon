@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/lime_sharestone"
+    "model": "waystones:block/lime_sharestone"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/warped_log_bridge_middle"
+    "model": "mcwbridges:block/warped_log_bridge_middle"
   }
 }

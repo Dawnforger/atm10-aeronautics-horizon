@@ -1,7 +1,7 @@
 id = "moogs_voyager_structures"
 name = "Moog's Voyager Structures"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Moog's Voyager Structures (mvs 5.1.3). 130 structures with Horizon 26.4.1 worldgen descriptors and templates/loot loaded from the local jar."
+description = "Unofficial Horizon port of Moog's Voyager Structures (mvs 5.1.3). 130 structures with Horizon 26.4.1 worldgen descriptors and standalone clean-room biome tags."
 authors = ["FinnDog", "Dawnforger (Horizon port)"]
 credits = "Built by Phantax"
 license = "LGPL-3.0-only"
@@ -11,9 +11,3 @@ api = "0.2"
 side = "both"
 capabilities = ["registries"]
 namespaces = ["mvs"]
-
-[[jar]]
-id = "mvs"
-version = "5.1.3"
-sha512 = "80e9e4a6543e8fc7d24d7e1fb4d4245d1d30f9aaf02ae2ba1098956106bea411a4502ce1d4b8fa97b935c9421a0eebf42226a46c8172cbbf621cc8ca16a50457"
-take = ["data/mvs/structure", "data/mvs/tags", "assets/mvs"]

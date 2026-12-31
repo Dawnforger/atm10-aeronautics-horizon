@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/checkered_prismarine_tiles"
+    "model": "chipped:block/checkered_prismarine_tiles"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/asian_red_bridge_pier"
+    "model": "mcwbridges:block/asian_red_bridge_pier"
   }
 }

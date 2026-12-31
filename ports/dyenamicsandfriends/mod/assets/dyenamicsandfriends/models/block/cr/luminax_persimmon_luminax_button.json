@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/button",
   "textures": {
-    "texture": "dyenamicsandfriends:block/cr_lum_b_persimmon"
+    "texture": "dyenamicsandfriends:block/cr_glow_persimmon"
   }
 }

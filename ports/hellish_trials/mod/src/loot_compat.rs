@@ -1,6 +1,6 @@
 //! Runtime MC 1.21.1 -> Horizon 26.4.1 loot table JSON normalizer.
 //!
-//! Because `hellish_trials` is `ARR_USE_JAR`, its loot tables load unmodified from the
+//! Because `hellish_trials` is `CLEAN_ROOM_ORIGINAL`, its loot tables load unmodified from the
 //! player's local jar cache. This module upgrades `hellish_trials:*` loot table JSON in
 //! memory during Horizon's `loot_table_load` hook without redistributing any upstream bytes.
 

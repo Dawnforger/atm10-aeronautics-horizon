@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_icy_blue",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_icy_blue"
+    "all": "dyenamicsandfriends:block/cr_wool_icy_blue",
+    "particle": "dyenamicsandfriends:block/cr_wool_icy_blue"
   },
   "elements": [
     {

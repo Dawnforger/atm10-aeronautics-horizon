@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/treated_wood_packaged"
+    "model": "immersiveengineering:block/treated_wood_packaged"
   }
 }

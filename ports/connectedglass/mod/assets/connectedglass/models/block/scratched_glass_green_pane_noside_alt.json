@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside_alt",
+  "textures": {
+    "edge": "connectedglass:block/scratched_glass_green",
+    "pane": "connectedglass:block/scratched_glass_green"
+  }
+}

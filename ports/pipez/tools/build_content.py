@@ -352,37 +352,20 @@ def write_tags() -> None:
     )
 
 
-def ensure_use_jar() -> None:
-    manifest = MOD_DIR / "horizon-mod.toml"
-    text = manifest.read_text(encoding="utf-8")
-    if "[[jar]]" in text and 'take = ["assets/pipez"]' in text:
-        print("[ARR_USE_JAR] [[jar]] layer already wired in horizon-mod.toml")
-        return
-    if not JAR_PATH.exists():
-        print(f"[ARR_USE_JAR] Warning: jar not found at {JAR_PATH}")
-        return
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/pipez"])
-    print("[ARR_USE_JAR] Wired [[jar]] client-only asset layer: take=['assets/pipez']")
-
-
 def main() -> None:
-    for d in (MOD_DIR / "data", MOD_DIR / "assets"):
+    for d in (MOD_DIR / "data",):
         if d.exists():
             shutil.rmtree(d)
     write_blocks()
     write_items()
-    write_model_overrides()
-    write_item_definitions()
     write_creative_tab()
     write_loot_tables()
     write_recipes()
     write_tags()
-    ensure_use_jar()
     print(
-        f"[ARR_USE_JAR] Generated clean-room data: "
+        f"[CLEAN_ROOM_ORIGINAL] Generated clean-room data: "
         f"{len(PIPE_BLOCKS)} blocks, {len(STANDALONE_ITEMS)} items, "
-        f"10 shaped recipes, 5 loot tables, 5 tags, {len(ALL_ITEMS)} item defs, "
-        f"{3 + len(UPGRADE_ITEMS) + 1} clean-room model parent overrides."
+        f"10 shaped recipes, 5 loot tables, 5 tags."
     )
 
 

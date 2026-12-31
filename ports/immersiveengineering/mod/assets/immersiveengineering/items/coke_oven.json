@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/coke_oven"
+    "model": "immersiveengineering:block/coke_oven"
   }
 }

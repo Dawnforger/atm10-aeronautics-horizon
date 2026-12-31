@@ -1,0 +1,7 @@
+{
+  "parent": "mcwwindows:block/tpl_curtain_rod",
+  "textures": {
+    "mat": "mcwwindows:block/mat_cherry",
+    "particle": "mcwwindows:block/mat_cherry"
+  }
+}

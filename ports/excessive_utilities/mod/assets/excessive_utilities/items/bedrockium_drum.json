@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/bedrockium_drum"
+    "model": "excessive_utilities:block/bedrockium_drum"
   }
 }

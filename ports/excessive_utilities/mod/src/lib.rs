@@ -3,9 +3,9 @@
 //! Pure domain rules, formulas, and state machines live in `rules.rs` (zero Horizon types,
 //! unit-tested in `tests/logic`). Horizon host glue, Parts, Hooks, and commands live here.
 //!
-//! Asset policy: `ARR_USE_JAR`. No upstream textures, models, sounds, or lang files are bundled
-//! inside this mod or `.hmod`; the player's local jar is wired as a passive client-only `[[jar]]`
-//! asset layer via `horizon-mod use-jar`.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL`. 100% standalone with zero `[[jar]]` dependencies;
+//! all textures, models, blockstates, item definitions, and lang entries are original
+//! clean-room assets synthesized procedurally.
 
 pub mod rules;
 mod game;

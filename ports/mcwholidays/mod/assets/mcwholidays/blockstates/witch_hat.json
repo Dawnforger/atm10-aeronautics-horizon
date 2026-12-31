@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/witch_hat"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/witch_hat",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/witch_hat",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/witch_hat",
+      "y": 270
+    }
+  }
+}

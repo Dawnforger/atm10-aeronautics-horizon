@@ -1,15 +1,9 @@
 id = "moogs_end_structures"
 name = "MoogsEndStructures"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Moog's End Structures (mes 2.1.1). Converts moogs_structures worldgen definitions to Horizon 26.4.1 format and layers structure NBT templates, loot tables, and biome tags from the player's local jar."
+description = "Unofficial Horizon port of Moog's End Structures (mes 2.1.1). Converts moogs_structures worldgen definitions to Horizon 26.4.1 format with standalone clean-room biome tags."
 authors = ["FinnDog", "Phantax", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
 capabilities = ["registries"]
 namespaces = ["mes"]
-
-[[jar]]
-id = "mes"
-version = "2.1.1"
-sha512 = "5732c98bf3d1e6aa3c76cf23db77301065dd96f060fb9bf85e8af00769bc6a93e213aad7ff79a3116b3cfd5015fe98437bdadf9fdc0dd829eae1759e3c1fee96"
-take = ["data/mes/structure", "data/mes/loot_table", "data/mes/tags", "assets/mes"]

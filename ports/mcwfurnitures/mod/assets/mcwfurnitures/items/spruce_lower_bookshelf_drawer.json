@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/spruce_lower_bookshelf_drawer"
+    "model": "mcwfurnitures:block/spruce_lower_bookshelf_drawer"
   }
 }

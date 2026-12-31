@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/red_nether_brick_loft_stairs"
+    "model": "mcwstairs:block/red_nether_brick_loft_stairs"
   }
 }

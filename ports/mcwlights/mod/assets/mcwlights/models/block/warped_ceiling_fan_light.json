@@ -1,0 +1,8 @@
+{
+  "parent": "mcwlights:block/tpl_ceiling_fan",
+  "textures": {
+    "mat": "mcwlights:block/mat_warped",
+    "particle": "mcwlights:block/mat_warped",
+    "glow": "mcwlights:block/mat_glow"
+  }
+}

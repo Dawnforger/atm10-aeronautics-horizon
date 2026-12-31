@@ -333,7 +333,7 @@ fn run_command(host: &mut dyn ServerHost, command: &CommandInvocation) -> Option
     }
     match command.literals.get(1).map(String::as_str) {
         Some("info") => Some(format!(
-            "mcwholidays 1.1.2 (ARR_USE_JAR): {} blocks, {} items, {} recipes, {} loot tables, {} advancements (Halloween: {}, Christmas: {})",
+            "mcwholidays 1.1.2 (CLEAN_ROOM_ORIGINAL): {} blocks, {} items, {} recipes, {} loot tables, {} advancements (Halloween: {}, Christmas: {})",
             rules::BLOCK_COUNT,
             rules::ITEM_COUNT,
             rules::RECIPE_COUNT,

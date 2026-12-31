@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/cyan_terracotta_steep_roof"
+    "model": "mcwroofs:block/cyan_terracotta_steep_roof"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:block/force_track"
+    "model": "railcraft:item/force_track"
   }
 }

@@ -1,7 +1,7 @@
 {
   "port_id": "energymeter",
   "pkg_id": "energymeter",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -10,7 +10,7 @@
     "energymeter"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 3,
+  "mod_asset_file_count": 12,
   "blocks": {
     "total": 2,
     "blockstates_present": 2,
@@ -48,7 +48,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/energymeter/lang/en_us.json"
+      "mod:assets/energymeter/lang/en_us.json"
     ],
     "creative_tabs_total": 0,
     "raw_creative_tab_titles": [],

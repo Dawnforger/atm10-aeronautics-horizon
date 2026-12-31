@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tc_lavender",
-    "top": "dyenamicsandfriends:block/cr_bp_top_hopper_lavender",
-    "particle": "dyenamicsandfriends:block/cr_bp_tc_lavender"
+    "side": "dyenamicsandfriends:block/cr_ceramic_lavender",
+    "top": "dyenamicsandfriends:block/cr_ceramic_lavender",
+    "particle": "dyenamicsandfriends:block/cr_ceramic_lavender"
   },
   "elements": [
     {

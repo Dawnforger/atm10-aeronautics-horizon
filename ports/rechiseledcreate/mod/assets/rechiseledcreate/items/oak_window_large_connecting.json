@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/oak_window_large_connecting"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/oak_window_large"}}

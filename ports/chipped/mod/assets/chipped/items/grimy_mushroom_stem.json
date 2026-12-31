@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/grimy_mushroom_stem"
+    "model": "chipped:block/grimy_mushroom_stem"
   }
 }

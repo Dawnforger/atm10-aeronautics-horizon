@@ -1,0 +1,7 @@
+{
+  "parent": "mcwstairs:block/tpl_railing",
+  "textures": {
+    "mat": "mcwstairs:block/mat_prismarine",
+    "particle": "mcwstairs:block/mat_prismarine"
+  }
+}

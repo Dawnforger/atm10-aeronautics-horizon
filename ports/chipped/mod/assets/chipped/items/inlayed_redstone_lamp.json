@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/inlayed_redstone_lamp"
+    "model": "chipped:block/inlayed_redstone_lamp"
   }
 }

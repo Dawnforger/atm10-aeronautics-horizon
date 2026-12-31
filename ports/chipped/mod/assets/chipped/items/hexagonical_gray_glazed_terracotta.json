@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/hexagonical_gray_glazed_terracotta"
+    "model": "chipped:block/hexagonical_gray_glazed_terracotta"
   }
 }

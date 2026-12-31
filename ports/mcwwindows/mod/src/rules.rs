@@ -20,12 +20,12 @@ pub const FLOWER_POTS_TAG: &str = "minecraft:flower_pots";
 pub const WOODEN_BURN_TICKS: i32 = 300;
 
 /// Sound events played by Macaw's Windows blocks.
-pub const SOUND_WINDOW_OPEN: &str = "mcwwindows:block.window_open";
-pub const SOUND_WINDOW_CLOSE: &str = "mcwwindows:block.window_close";
-pub const SOUND_BLINDS_OPEN: &str = "mcwwindows:block.blinds_open";
-pub const SOUND_BLINDS_CLOSE: &str = "mcwwindows:block.blinds_close";
-pub const SOUND_BARS_OPEN: &str = "mcwwindows:block.bars_open";
-pub const SOUND_BARS_CLOSE: &str = "mcwwindows:block.bars_close";
+pub const SOUND_WINDOW_OPEN: &str = "minecraft:block.wooden_trapdoor.open";
+pub const SOUND_WINDOW_CLOSE: &str = "minecraft:block.wooden_trapdoor.close";
+pub const SOUND_BLINDS_OPEN: &str = "minecraft:block.wooden_trapdoor.open";
+pub const SOUND_BLINDS_CLOSE: &str = "minecraft:block.wooden_trapdoor.close";
+pub const SOUND_BARS_OPEN: &str = "minecraft:block.iron_trapdoor.open";
+pub const SOUND_BARS_CLOSE: &str = "minecraft:block.iron_trapdoor.close";
 pub const SOUND_LOCK_TOGGLE: &str = "minecraft:block.iron_trapdoor.close";
 
 /// Standard block interaction sound volume used across Macaw's Windows.

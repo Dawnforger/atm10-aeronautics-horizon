@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/crimson_log_bridge_stair"
+    "model": "mcwbridges:block/crimson_log_bridge_stair"
   }
 }

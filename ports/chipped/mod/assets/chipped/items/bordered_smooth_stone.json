@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bordered_smooth_stone"
+    "model": "chipped:block/bordered_smooth_stone"
   }
 }

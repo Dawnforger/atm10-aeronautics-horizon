@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bright_melon"
+    "model": "chipped:block/bright_melon"
   }
 }

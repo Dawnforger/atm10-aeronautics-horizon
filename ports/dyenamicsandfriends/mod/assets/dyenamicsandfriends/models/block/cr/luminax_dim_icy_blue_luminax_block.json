@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_lum_d_icy_blue"
+    "all": "dyenamicsandfriends:block/cr_glow_icy_blue"
   }
 }

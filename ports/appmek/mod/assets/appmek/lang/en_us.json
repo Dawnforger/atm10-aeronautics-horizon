@@ -1,0 +1,17 @@
+{
+  "text.appmek.creative_tab": "Applied Mekanistics",
+  "itemGroup.appmek": "Applied Mekanistics",
+  "itemGroup.appmek.appmek": "Applied Mekanistics",
+  "item.appmek.chemical_cell_housing": "Chemical Cell Housing",
+  "item.appmek.chemical_p2p_tunnel": "Chemical P2P Tunnel",
+  "item.appmek.chemical_storage_cell_16k": "Chemical Storage Cell 16k",
+  "item.appmek.chemical_storage_cell_1k": "Chemical Storage Cell 1k",
+  "item.appmek.chemical_storage_cell_256k": "Chemical Storage Cell 256k",
+  "item.appmek.chemical_storage_cell_4k": "Chemical Storage Cell 4k",
+  "item.appmek.chemical_storage_cell_64k": "Chemical Storage Cell 64k",
+  "item.appmek.portable_chemical_cell_16k": "Portable Chemical Cell 16k",
+  "item.appmek.portable_chemical_cell_1k": "Portable Chemical Cell 1k",
+  "item.appmek.portable_chemical_cell_256k": "Portable Chemical Cell 256k",
+  "item.appmek.portable_chemical_cell_4k": "Portable Chemical Cell 4k",
+  "item.appmek.portable_chemical_cell_64k": "Portable Chemical Cell 64k"
+}

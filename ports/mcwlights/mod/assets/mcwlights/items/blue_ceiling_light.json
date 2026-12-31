@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/blue_ceiling_light"
+    "model": "mcwlights:block/blue_ceiling_light"
   }
 }

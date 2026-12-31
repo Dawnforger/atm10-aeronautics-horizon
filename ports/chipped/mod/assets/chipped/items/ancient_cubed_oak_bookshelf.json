@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/ancient_cubed_oak_bookshelf"
+    "model": "chipped:block/ancient_cubed_oak_bookshelf"
   }
 }

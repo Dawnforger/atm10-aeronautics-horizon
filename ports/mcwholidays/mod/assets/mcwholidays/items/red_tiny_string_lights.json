@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/red_tiny_string_lights"
+    "model": "mcwholidays:block/red_tiny_string_lights"
   }
 }

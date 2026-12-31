@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/mangrove_double_wardrobe"
+    "model": "mcwfurnitures:block/mangrove_double_wardrobe"
   }
 }

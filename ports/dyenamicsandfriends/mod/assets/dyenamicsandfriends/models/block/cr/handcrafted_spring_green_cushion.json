@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_spring_green",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_spring_green"
+    "all": "dyenamicsandfriends:block/cr_wool_spring_green",
+    "particle": "dyenamicsandfriends:block/cr_wool_spring_green"
   },
   "elements": [
     {

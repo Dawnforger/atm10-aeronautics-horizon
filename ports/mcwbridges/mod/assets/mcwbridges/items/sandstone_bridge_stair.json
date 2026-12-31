@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/sandstone_bridge_stair"
+    "model": "mcwbridges:block/sandstone_bridge_stair"
   }
 }

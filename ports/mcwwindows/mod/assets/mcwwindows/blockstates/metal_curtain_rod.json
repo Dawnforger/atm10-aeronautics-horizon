@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwwindows:block/metal_curtain_rod"
+    },
+    "facing=east": {
+      "model": "mcwwindows:block/metal_curtain_rod",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mcwwindows:block/metal_curtain_rod",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mcwwindows:block/metal_curtain_rod",
+      "y": 270
+    }
+  }
+}

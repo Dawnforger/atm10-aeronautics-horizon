@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/crimson_blinds"
+    "model": "mcwwindows:block/crimson_blinds"
   }
 }

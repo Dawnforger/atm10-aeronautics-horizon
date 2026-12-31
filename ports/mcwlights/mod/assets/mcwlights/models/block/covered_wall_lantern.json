@@ -1,10 +1,8 @@
 {
-  "parent": "mcwlights:block/parent/wall_lantern",
+  "parent": "mcwlights:block/tpl_wall_lantern",
   "textures": {
-    "0": "mcwlights:block/covered_lantern",
-    "1": "minecraft:block/iron_chain",
-    "2": "minecraft:block/anvil",
-    "3": "minecraft:block/stripped_spruce_log",
-    "particle": "mcwlights:block/covered_lantern"
+    "mat": "mcwlights:block/mat_red",
+    "particle": "mcwlights:block/mat_red",
+    "glow": "mcwlights:block/mat_glow"
   }
 }

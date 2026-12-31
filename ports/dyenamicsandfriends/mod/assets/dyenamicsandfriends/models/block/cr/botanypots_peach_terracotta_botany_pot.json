@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tc_peach",
-    "top": "dyenamicsandfriends:block/cr_bp_top_peach",
-    "particle": "dyenamicsandfriends:block/cr_bp_tc_peach"
+    "side": "dyenamicsandfriends:block/cr_ceramic_peach",
+    "top": "dyenamicsandfriends:block/cr_ceramic_peach",
+    "particle": "dyenamicsandfriends:block/cr_ceramic_peach"
   },
   "elements": [
     {

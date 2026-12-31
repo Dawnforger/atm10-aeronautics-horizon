@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwstairs:block/mossy_cobblestone_balcony"
+      }
+    }
+  ]
+}

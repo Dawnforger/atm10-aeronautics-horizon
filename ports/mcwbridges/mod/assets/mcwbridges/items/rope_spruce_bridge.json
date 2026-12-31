@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/rope_spruce_bridge"
+    "model": "mcwbridges:block/rope_spruce_bridge"
   }
 }

@@ -1,7 +1,7 @@
 {
   "port_id": "rechiseledcreate",
   "pkg_id": "rechiseledcreate",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "rechiseledcreate"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 999,
+  "mod_asset_file_count": 842,
   "blocks": {
     "total": 242,
     "blockstates_present": 242,

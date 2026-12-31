@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 declarations & wire external jar for Entangled.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - NEVER copies upstream textures, models, sounds, or lang files into mod/assets/ or .hmod.
 - Writes clean-room Horizon 26.4.1 block/item declarations, item model definitions,
   and 26.4.1-format recipes.
@@ -284,6 +284,7 @@ def ensure_use_jar() -> None:
     env["HORIZON_HOME"] = str(HORIZON_HOME)
     env["PATH"] = f"{cc.PORTABLE_RUST_BIN}:{env.get('PATH', '')}"
     env["CARGO_HOME"] = str(cc.SHARED_CARGO_HOME)
+    raise RuntimeError("CLEAN_ROOM_ORIGINAL: [[jar]] staging disabled")
     cmd = [str(cc.CARGO_HORIZON_MOD), "horizon-mod", "use-jar", str(JAR_PATH)]
     for pref in TAKE_PREFIXES:
         cmd.extend(["--take", pref])
@@ -299,8 +300,7 @@ def main() -> None:
     write_clean_room_assets()
     write_clean_room_loot_and_advancements()
     write_clean_room_recipes()
-    ensure_use_jar()
-    print("[ARR] Clean-room declarations, models/lang, 26.4.1 loot/advancements/recipes, and external [[jar]] layer ready.")
+    print("[CLEAN_ROOM_ORIGINAL] Standalone clean-room declarations, assets, tags, loot, advancements, and recipes ready.")
 
 
 if __name__ == "__main__":

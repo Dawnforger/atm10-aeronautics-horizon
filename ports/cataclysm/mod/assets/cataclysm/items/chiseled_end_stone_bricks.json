@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/chiseled_end_stone_bricks"
+    "model": "cataclysm:block/chiseled_end_stone_bricks"
   }
 }

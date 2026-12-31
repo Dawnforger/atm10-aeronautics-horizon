@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/cracked_disordered_lapis_block_bricks"
+    "model": "chipped:block/cracked_disordered_lapis_block_bricks"
   }
 }

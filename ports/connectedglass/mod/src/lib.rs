@@ -6,8 +6,8 @@
 //! - All 119 blocks/items (borderless, clear, scratched, tinted_borderless × colorless + 16 dyes,
 //!   plus panes for the 3 non-tinted families) are declared via `data/connectedglass/horizon/block/*.json`
 //!   copying the matching vanilla glass / stained glass / pane / tinted glass template.
-//! - Connected-texture visuals (Fusion `fusion:connecting` + `pieced` layout) and lang/models/textures
-//!   come from the player's local jar via `[[jar]]` (client-only external layer; zero ARR assets in `.hmod`).
+//! - Visuals, blockstates, models, and lang use 100% original clean-room assets bundled inside `.hmod`
+//!   (no `[[jar]]` layer; panes reuse full-block clean-room PNGs to save atlas headroom).
 //! - Colored blocks and panes implement `BlockPart::beacon_color_multiplier` because Horizon's built-in
 //!   `beam_color()` only matches `minecraft:`-prefixed stained glass IDs.
 //! - The `/connectedglass` command exposes catalog info, type list, and per-block inspection.

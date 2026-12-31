@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "all": "immersiveengineering:block/metal_decoration/lantern",
-    "particle": "immersiveengineering:block/metal_decoration/lantern"
+    "all": "immersiveengineering:block/lantern_on",
+    "particle": "immersiveengineering:block/lantern_on"
   },
   "elements": [
     {

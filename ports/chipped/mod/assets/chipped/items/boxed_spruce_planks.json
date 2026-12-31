@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/boxed_spruce_planks"
+    "model": "chipped:block/boxed_spruce_planks"
   }
 }

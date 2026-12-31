@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "chipped:block/fractured_bone_block"
+    },
+    "axis=z": {
+      "model": "chipped:block/fractured_bone_block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "chipped:block/fractured_bone_block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

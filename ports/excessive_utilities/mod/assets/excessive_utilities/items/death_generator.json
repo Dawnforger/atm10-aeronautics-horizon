@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/death_generator"
+    "model": "excessive_utilities:block/death_generator"
   }
 }

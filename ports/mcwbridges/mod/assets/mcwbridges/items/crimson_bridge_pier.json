@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/crimson_bridge_pier"
+    "model": "mcwbridges:block/crimson_bridge_pier"
   }
 }

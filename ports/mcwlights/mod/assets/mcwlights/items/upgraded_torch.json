@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/upgraded_torch"
+    "model": "mcwlights:block/upgraded_torch"
   }
 }

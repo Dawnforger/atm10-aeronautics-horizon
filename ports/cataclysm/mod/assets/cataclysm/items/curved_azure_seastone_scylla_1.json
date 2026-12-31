@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/curved_azure_seastone_scylla_1"
+    "model": "cataclysm:block/curved_azure_seastone_scylla_1"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/blue_decorated_christmas_tree_bottom"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/blue_decorated_christmas_tree_bottom",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/blue_decorated_christmas_tree_bottom",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/blue_decorated_christmas_tree_bottom",
+      "y": 270
+    }
+  }
+}

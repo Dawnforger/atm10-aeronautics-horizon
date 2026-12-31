@@ -1,7 +1,7 @@
 {
   "port_id": "merequester",
   "pkg_id": "merequester",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "merequester"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 12,
+  "mod_asset_file_count": 36,
   "blocks": {
     "total": 1,
     "blockstates_present": 1,
@@ -47,7 +47,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/merequester/lang/en_us.json",
       "mod:assets/merequester/lang/en_us.json"
     ],
     "creative_tabs_total": 0,

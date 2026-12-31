@@ -1,0 +1,8 @@
+{
+  "parent": "mcwlights:block/tpl_lantern",
+  "textures": {
+    "mat": "mcwlights:block/mat_lime",
+    "particle": "mcwlights:block/mat_lime",
+    "glow": "mcwlights:block/mat_glow"
+  }
+}

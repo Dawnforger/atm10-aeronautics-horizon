@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/spruce_modern_chair"
+    "model": "mcwfurnitures:block/spruce_modern_chair"
   }
 }

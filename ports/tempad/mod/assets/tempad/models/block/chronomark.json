@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "tempad:block/chrono_casing",
+    "front": "tempad:block/chronomark_front",
+    "side": "tempad:block/chrono_casing"
+  }
+}

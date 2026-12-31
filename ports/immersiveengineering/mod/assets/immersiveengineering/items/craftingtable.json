@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/craftingtable"
+    "model": "immersiveengineering:block/craftingtable"
   }
 }

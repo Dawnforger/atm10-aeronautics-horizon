@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcwholidays:block/stone_cross"
+    },
+    "facing=south": {
+      "model": "mcwholidays:block/stone_cross",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcwholidays:block/stone_cross",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mcwholidays:block/stone_cross",
+      "y": 270
+    }
+  }
+}

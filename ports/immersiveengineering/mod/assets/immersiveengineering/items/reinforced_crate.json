@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/reinforced_crate"
+    "model": "immersiveengineering:block/reinforced_crate"
   }
 }

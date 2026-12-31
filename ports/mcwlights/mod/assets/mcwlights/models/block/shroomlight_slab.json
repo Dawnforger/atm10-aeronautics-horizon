@@ -1,0 +1,7 @@
+{
+  "parent": "mcwlights:block/tpl_slab",
+  "textures": {
+    "mat": "mcwlights:block/mat_stone",
+    "particle": "mcwlights:block/mat_stone"
+  }
+}

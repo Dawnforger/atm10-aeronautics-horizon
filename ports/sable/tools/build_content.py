@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Content preparation script for Sable (`sable`).
 
-Asset policy: ARR_USE_JAR (PolyForm Shield License 1.0.0)
+Asset policy: CLEAN_ROOM_ORIGINAL (PolyForm Shield License 1.0.0)
 Upstream Sable contains 0 block/item textures, 0 blockstates, 0 item models, and 0 sounds
-(only Flywheel/Veil GLSL shaders and assets/sable/lang/en_us.json). Under ARR_USE_JAR we
+(only Flywheel/Veil GLSL shaders and assets/sable/lang/en_us.json). Under CLEAN_ROOM_ORIGINAL we
 MUST NOT copy upstream assets, shaders, lang files, or data files into mod/assets/ or mod/data/.
 All physics definitions, material tables, and command logic live in clean-room Rust code.
 """
@@ -13,7 +13,7 @@ JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/sable-neoforge-1.21
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NAMESPACES = ["sable"]
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
         )
 
     print(
-        f"[ARR_USE_JAR] {JAR_PATH.name}: 0 files staged (clean-room Rust port; "
+        f"[CLEAN_ROOM_ORIGINAL] {JAR_PATH.name}: 0 files staged (clean-room Rust port; "
         f"no textures/models/sounds in upstream jar)."
     )
 

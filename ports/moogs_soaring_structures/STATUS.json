@@ -2,7 +2,7 @@
   "port_id": "moogs_soaring_structures",
   "pkg_id": "moogs_soaring_structures",
   "mode": "content",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "ready_for_verify",
   "parity_pct": 98,
   "tests_summary": "logic: 8/8 passed; check.sh: passed (75631B .hmod, SHA-256 ebb890e357b1ede1e21e12371abff1d059cba8c4c20cd9f1a23d29c2fc86e6b3, jar mss 2.2.0 verified); texture_audit: 100% ok=True (arr=0, 0 assets); real-overworld probe passed (place jigsaw mss:arena/13_side_pool, place+locate muddy_water_hole/jungle/mushroom/arena, 0 warnings/errors); wave_verify.py 41/41 passed (8.53s, 0 log errors)",

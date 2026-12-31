@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "top": "draconicevolution:block/parts/machine_top",
-    "bottom": "draconicevolution:block/parts/black",
-    "side": "draconicevolution:block/parts/machine_frame"
+    "all": "draconicevolution:block/grinder"
   }
 }

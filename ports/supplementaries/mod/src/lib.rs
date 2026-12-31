@@ -2,7 +2,7 @@
 //!
 //! Clean-room Rust implementation matching ATM10 Aeronautics behavior (`1.21.1-4.0.2`).
 //! Pure rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here and in `game.rs`.
-//! Asset policy: `ARR_USE_JAR` (client visual assets stay in the player's local jar via `[[jar]]`).
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` (100% original clean-room assets bundled inside `.hmod`).
 
 pub mod rules;
 mod game;
@@ -1257,7 +1257,7 @@ fn execute_command(state: &State, host: &mut dyn ServerHost, command: &CommandIn
             let hg = lock(&state.hourglasses).len();
             let bb = lock(&state.bubble_expiry).len();
             Some(Text::literal(format!(
-                "Supplementaries {} (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed={:#x} | hourglasses={} | bubbles={} | flute_songs={}",
+                "Supplementaries {} (Horizon 26.4.1 clean-room port | CLEAN_ROOM_ORIGINAL) | globe_seed={:#x} | hourglasses={} | bubbles={} | flute_songs={}",
                 rules::PORT_VERSION,
                 state.current_seed(),
                 hg,

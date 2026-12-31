@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/crimson_plank_parapet"
+    "model": "mcwwindows:block/crimson_plank_parapet"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/oak_chair"
+    "model": "mcwfurnitures:block/oak_chair"
   }
 }

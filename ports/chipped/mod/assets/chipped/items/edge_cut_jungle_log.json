@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/edge_cut_jungle_log"
+    "model": "chipped:block/edge_cut_jungle_log"
   }
 }

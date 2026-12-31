@@ -521,47 +521,20 @@ def build_recipe_advancements() -> int:
     return count
 
 
-def wire_use_jar() -> None:
-    """Wire the local jar as a client-only [[jar]] asset layer (never touching ~/.local/share/horizon/)."""
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if "[[jar]]" in manifest and "assets/waystones" in manifest:
-        print("[ARR] [[jar]] layer already configured in horizon-mod.toml")
-        return
-    if not JAR_PATH.exists():
-        print(f"[ARR] Jar not found at {JAR_PATH}; skipping use-jar staging")
-        return
-    horizon_home = PORT_DIR / ".work" / "horizon-home"
-    horizon_home.mkdir(parents=True, exist_ok=True)
-    env = os.environ.copy()
-    env["PATH"] = f"{cc.PORTABLE_RUST_BIN}:{env.get('PATH', '')}"
-    env["CARGO_HOME"] = str(cc.SHARED_CARGO_HOME)
-    env["HORIZON_HOME"] = str(horizon_home)
-    cmd = [str(cc.CARGO_HORIZON_MOD), "horizon-mod", "use-jar", str(JAR_PATH), "--take", "assets/waystones"]
-    res = subprocess.run(cmd, cwd=str(MOD_DIR), env=env, text=True, capture_output=True)
-    if res.returncode != 0:
-        raise RuntimeError(f"use-jar failed: {res.stderr or res.stdout}")
-    print(f"[ARR] Wired client-only [[jar]] layer (assets/waystones) via HORIZON_HOME={horizon_home}")
-
-
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
     clean_generated()
     waystones, sharestones, portstones, all_mineable = build_blocks()
     build_items()
     recipe_count = build_recipes()
     build_tags(waystones, sharestones, portstones, all_mineable)
-    build_block_atlas()
     adv_count = build_recipe_advancements()
-    wire_use_jar()
     print(
-        f"[ARR] Generated clean-room content: "
+        f"[CLEAN_ROOM_ORIGINAL] Generated clean-room content: "
         f"blocks={len(waystones) + len(sharestones) + len(portstones) + 3}, "
         f"standalone_items={len(STANDALONE_ITEMS)}, "
         f"recipes={recipe_count}, "
         f"advancements={adv_count}, "
-        f"atlas_textures={len(BLOCK_ATLAS_TEXTURES)}, "
-        f"loot_tables={len(waystones) + len(sharestones) + len(portstones) + 1}, "
-        f"item_model_pointers={len(waystones) + len(sharestones) + len(portstones) + 1 + len(STANDALONE_ITEMS)}"
+        f"loot_tables={len(waystones) + len(sharestones) + len(portstones) + 1}"
     )
 
 

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/clear_leaded_glass"
+    "model": "chipped:block/clear_leaded_glass"
   }
 }

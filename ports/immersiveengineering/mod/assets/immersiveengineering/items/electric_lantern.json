@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/electric_lantern"
+    "model": "immersiveengineering:block/electric_lantern"
   }
 }

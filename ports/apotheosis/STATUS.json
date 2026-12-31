@@ -2,7 +2,7 @@
   "port_id": "apotheosis",
   "pkg_id": "apotheosis",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 64,
   "tests_summary": "logic 14/14, FakeHost SDK 7/7, texture_audit 100% ok=True (blk 8/8, itm 50/50, ldr=0, mtex=0, arr=0), hmod check PASS (portable native-1, 80919B, 150 entries, NOTICE bundled, 0 binary assets)",

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_cg_borderless_conifer"
+    "all": "dyenamicsandfriends:block/cr_glass_conifer"
   }
 }

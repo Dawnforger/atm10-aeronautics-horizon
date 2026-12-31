@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/diorite_bulk_stairs"
+    "model": "mcwstairs:block/diorite_bulk_stairs"
   }
 }

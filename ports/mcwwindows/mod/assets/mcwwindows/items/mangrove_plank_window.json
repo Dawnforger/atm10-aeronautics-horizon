@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/mangrove_plank_window"
+    "model": "mcwwindows:block/mangrove_plank_window"
   }
 }

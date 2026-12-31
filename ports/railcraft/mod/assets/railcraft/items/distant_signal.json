@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/distant_signal"
+    "model": "railcraft:block/distant_signal"
   }
 }

@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_conifer",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_conifer"
+    "all": "dyenamicsandfriends:block/cr_wool_conifer",
+    "particle": "dyenamicsandfriends:block/cr_wool_conifer"
   },
   "elements": [
     {

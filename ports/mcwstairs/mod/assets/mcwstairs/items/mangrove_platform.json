@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/mangrove_platform"
+    "model": "mcwstairs:block/mangrove_platform"
   }
 }

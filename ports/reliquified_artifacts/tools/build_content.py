@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room mod/assets and mod/data for reliquified_artifacts.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 Strictly NO textures, models, sounds, or lang files are copied from the upstream jar.
 Instead, this script generates:
   - Horizon 26.4.1 item declaration for `reliquified_artifacts:mimi_dust`

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/azure_seastone_wall"
+    "model": "cataclysm:block/azure_seastone_wall_inventory"
   }
 }

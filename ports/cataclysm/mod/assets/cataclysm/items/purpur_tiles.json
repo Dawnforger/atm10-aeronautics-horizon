@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/purpur_tiles"
+    "model": "cataclysm:block/purpur_tiles"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/tank"
+    "model": "immersiveengineering:block/tank"
   }
 }

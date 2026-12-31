@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/cracked_sea_lantern"
+    "model": "chipped:block/cracked_sea_lantern"
   }
 }

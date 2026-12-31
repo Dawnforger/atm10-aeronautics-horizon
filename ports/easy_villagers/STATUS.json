@@ -2,7 +2,7 @@
   "port_id": "easy_villagers",
   "pkg_id": "easy_villagers",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 78,
   "tests_summary": "19/19 logic + 9/9 FakeHost SDK tests; 38/38 live headless steps passed (log_errors=[]); visual check 8/8 clean (texture_warnings=[]); tex=100% ok=True mtex=0 arr=0",

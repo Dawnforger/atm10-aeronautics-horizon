@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/warped_plank_pane_window"
+    "model": "mcwwindows:block/warped_plank_pane_window"
   }
 }

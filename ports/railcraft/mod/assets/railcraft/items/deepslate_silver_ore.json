@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "railcraft:item/deepslate_silver_ore"
+    "model": "railcraft:block/deepslate_silver_ore"
   }
 }

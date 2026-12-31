@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/thin_garden_light"
+      }
+    }
+  ]
+}

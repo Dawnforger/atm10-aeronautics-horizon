@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/chiseled_stripped_mangrove_log"
+    "model": "chipped:block/chiseled_stripped_mangrove_log"
   }
 }

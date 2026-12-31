@@ -1,0 +1,8 @@
+{
+  "parent": "mcwholidays:block/tpl_string_lights",
+  "textures": {
+    "mat": "mcwholidays:block/mat_blue",
+    "particle": "mcwholidays:block/mat_blue",
+    "glow": "mcwholidays:block/mat_glow"
+  }
+}

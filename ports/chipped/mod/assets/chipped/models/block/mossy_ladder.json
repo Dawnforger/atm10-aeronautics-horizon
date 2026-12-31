@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/ladder",
+  "textures": {
+    "texture": "chipped:block/ladder",
+    "particle": "chipped:block/ladder"
+  }
+}

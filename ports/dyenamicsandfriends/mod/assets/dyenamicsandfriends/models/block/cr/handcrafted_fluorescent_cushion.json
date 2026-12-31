@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_fluorescent",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_fluorescent"
+    "all": "dyenamicsandfriends:block/cr_wool_fluorescent",
+    "particle": "dyenamicsandfriends:block/cr_wool_fluorescent"
   },
   "elements": [
     {

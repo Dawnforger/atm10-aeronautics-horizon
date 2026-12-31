@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "belt": "immersiveengineering:block/conveyor/conveyor",
-    "side": "immersiveengineering:block/conveyor/casing_side",
-    "particle": "immersiveengineering:block/conveyor/conveyor"
+    "belt": "immersiveengineering:block/conveyor_basic",
+    "side": "immersiveengineering:block/sheetmetal_steel",
+    "particle": "immersiveengineering:block/conveyor_basic"
   },
   "elements": [
     {

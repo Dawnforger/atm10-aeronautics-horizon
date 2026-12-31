@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/andesite_pane_window"
+    "model": "mcwwindows:block/andesite_pane_window"
   }
 }

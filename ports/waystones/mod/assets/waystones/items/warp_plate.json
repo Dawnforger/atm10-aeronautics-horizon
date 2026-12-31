@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/warp_plate"
+    "model": "waystones:block/warp_plate"
   }
 }

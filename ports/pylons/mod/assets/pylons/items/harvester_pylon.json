@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "pylons:item/harvester_pylon"
+    "model": "pylons:block/harvester_pylon"
   }
 }

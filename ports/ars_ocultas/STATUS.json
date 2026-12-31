@@ -2,7 +2,7 @@
   "port_id": "ars_ocultas",
   "pkg_id": "ars_ocultas",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "status": "approved",
   "parity_pct": 80,
   "declared_blocks": 1,

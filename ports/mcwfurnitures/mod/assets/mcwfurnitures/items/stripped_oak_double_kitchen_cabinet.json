@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_oak_double_kitchen_cabinet"
+    "model": "mcwfurnitures:block/stripped_oak_double_kitchen_cabinet"
   }
 }

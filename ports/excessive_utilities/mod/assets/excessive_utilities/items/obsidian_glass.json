@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/obsidian_glass"
+    "model": "excessive_utilities:block/obsidian_glass"
   }
 }

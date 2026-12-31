@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/ancient_diamond_block"
+    "model": "chipped:block/ancient_diamond_block"
   }
 }

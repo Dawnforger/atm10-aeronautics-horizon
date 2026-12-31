@@ -1,0 +1,7 @@
+{
+  "parent": "mcwwindows:block/tpl_blinds",
+  "textures": {
+    "mat": "mcwwindows:block/mat_acacia",
+    "particle": "mcwwindows:block/mat_acacia"
+  }
+}

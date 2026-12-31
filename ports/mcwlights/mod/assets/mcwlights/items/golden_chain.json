@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/golden_chain"
+    "model": "mcwlights:block/golden_chain"
   }
 }

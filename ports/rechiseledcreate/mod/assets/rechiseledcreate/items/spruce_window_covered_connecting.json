@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "rechiseledcreate:block/spruce_window_covered_connecting"
-  }
-}
+{"model":{"type":"minecraft:model","model":"rechiseledcreate:block/spruce_window_covered"}}

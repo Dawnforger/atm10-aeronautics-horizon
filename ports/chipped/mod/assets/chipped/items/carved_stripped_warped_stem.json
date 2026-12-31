@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/carved_stripped_warped_stem"
+    "model": "chipped:block/carved_stripped_warped_stem"
   }
 }

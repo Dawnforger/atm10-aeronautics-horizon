@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "facing=up,open=false": {
+      "model": "chipped:block/acacia_crate"
+    },
+    "facing=down,open=false": {
+      "model": "chipped:block/acacia_crate",
+      "x": 180
+    },
+    "facing=north,open=false": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 0
+    },
+    "facing=east,open=false": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,open=true": {
+      "model": "chipped:block/acacia_crate"
+    },
+    "facing=down,open=true": {
+      "model": "chipped:block/acacia_crate",
+      "x": 180
+    },
+    "facing=north,open=true": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 0
+    },
+    "facing=east,open=true": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,open=true": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,open=true": {
+      "model": "chipped:block/acacia_crate",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "mcwholidays:block/tpl_deco",
+  "textures": {
+    "mat": "mcwholidays:block/mat_gold",
+    "particle": "mcwholidays:block/mat_gold"
+  }
+}

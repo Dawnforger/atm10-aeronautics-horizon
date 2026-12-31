@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/wireless_fe_battery"
+    "model": "excessive_utilities:block/wireless_fe_battery"
   }
 }

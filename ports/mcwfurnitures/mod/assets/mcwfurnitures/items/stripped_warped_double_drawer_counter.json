@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/stripped_warped_double_drawer_counter"
+    "model": "mcwfurnitures:block/stripped_warped_double_drawer_counter"
   }
 }

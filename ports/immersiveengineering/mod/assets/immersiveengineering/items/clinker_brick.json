@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/clinker_brick"
+    "model": "immersiveengineering:block/clinker_brick"
   }
 }

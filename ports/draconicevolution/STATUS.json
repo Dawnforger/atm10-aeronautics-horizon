@@ -2,7 +2,7 @@
   "port_id": "draconicevolution",
   "pkg_id": "draconicevolution",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 42,
   "tests_summary": "9/9 logic + 7/7 FakeHost SDK tests; 133/133 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[]); tex=100% ok=True furn=0 ldr=0 arr=0",

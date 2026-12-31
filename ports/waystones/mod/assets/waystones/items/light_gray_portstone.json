@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/light_gray_portstone"
+    "model": "waystones:block/light_gray_portstone"
   }
 }

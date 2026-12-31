@@ -2,7 +2,7 @@
   "port_id": "simplemagnets",
   "pkg_id": "simplemagnets",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 86,
   "texture_score_pct": 100,

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/end_stone_bricks_bridge"
+    "model": "mcwbridges:block/end_stone_bricks_bridge"
   }
 }

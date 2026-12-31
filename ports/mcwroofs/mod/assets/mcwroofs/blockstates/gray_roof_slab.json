@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/gray_roof_slab"
+      }
+    }
+  ]
+}

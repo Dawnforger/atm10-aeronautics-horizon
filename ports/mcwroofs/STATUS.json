@@ -2,7 +2,7 @@
   "port_id": "mcwroofs",
   "pkg_id": "mcwroofs",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 95,
   "declared_blocks": 605,
@@ -14,5 +14,8 @@
     "Custom creative tab grouping (itemGroup.mcwroofs / TabInit) not registered; Horizon 0342a42 supports editing existing tabs via edit_creative_mode_tab_contents rather than declaring new custom tabs.",
     "Sloped RoofBlock/Steep/SteepRoof (312 blocks) inherit minecraft:oak_stairs outline/collision shapes rather than Steep's bespoke stair-box table (Lower 78, RoofTopNew 78, RoofGlass 78 outline+collision, Awning 15, RainGutter 17, and GutterTall 17 all declare exact extracted shapes).",
     "RoofGlass toggle sound uses fixed pitch 1.0 instead of upstream 1.0 + rand*0.1."
-  ]
+  ],
+  "hmod_sha256": "17dccb56819eeb5285bd79b71b5ff899a3998e9c3eb278c564c225dcde4c8fff",
+  "hmod_bytes": 973580,
+  "unique_block_pngs": 43
 }

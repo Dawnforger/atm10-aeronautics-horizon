@@ -1,0 +1,14 @@
+{
+  "itemGroup.pylons": "Pylons",
+  "itemGroup.pylons.pylons": "Pylons",
+  "block.pylons.expulsion_pylon": "Expulsion Pylon",
+  "block.pylons.harvester_pylon": "Harvester Pylon",
+  "block.pylons.infusion_pylon": "Infusion Pylon",
+  "block.pylons.interdiction_pylon": "Interdiction Pylon",
+  "block.pylons.protection_pylon": "Protection Pylon",
+  "item.pylons.block_filter": "Block Filter",
+  "item.pylons.lifeless_filter": "Lifeless Filter",
+  "item.pylons.mob_filter": "Mob Filter",
+  "item.pylons.player_filter": "Player Filter",
+  "item.pylons.potion_filter": "Potion Filter"
+}

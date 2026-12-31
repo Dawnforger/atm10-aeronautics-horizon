@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/bordered_ice"
+    "model": "chipped:block/bordered_ice"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "chipped:block/bundled_crimson_stem"
+    },
+    "axis=z": {
+      "model": "chipped:block/bundled_crimson_stem",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "chipped:block/bundled_crimson_stem",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

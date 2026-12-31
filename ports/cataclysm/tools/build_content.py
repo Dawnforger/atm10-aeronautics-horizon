@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 registry declarations, data, and asset overrides for L_Ender's Cataclysm (`cataclysm`).
 
-Asset policy: ARR_USE_JAR
-- NEVER copies upstream textures, models, sounds, or lang files into mod/assets/ or .hmod.
-- Wires the player's local Cataclysm jar via `cargo-horizon-mod horizon-mod use-jar`
-  with `--take assets/cataclysm --take assets/minecraft/atlases` (client-only passive layer).
+Asset policy: CLEAN_ROOM_ORIGINAL
+- 100% original standalone 16x16 pixel-art textures, blockstates, models, item defs,
+  and lang entries live under mod/assets/ with ZERO [[jar]] dependencies.
 - Generates clean-room Horizon registry JSONs under mod/data/cataclysm/horizon/:
     block/         (all 138 blocks mapped to exact state-property templates, furn=0, occludes=false on non-full-cubes)
     item/          (all 117 non-block non-egg items mapped to vanilla templates)
@@ -967,15 +966,8 @@ def convert_block_loot(bid: str, d: dict[str, Any]) -> dict[str, Any]:
 
 
 def ensure_use_jar() -> None:
-    """Wire the player's local Cataclysm jar via [[jar]] (client-only assets)."""
-    if not MANIFEST.exists():
-        raise FileNotFoundError(f"Missing manifest: {MANIFEST}")
-    text = MANIFEST.read_text(encoding="utf-8")
-    if "[[jar]]" in text and 'id = "cataclysm"' in text:
-        print(f"[ARR] [[jar]] already wired in {MANIFEST.name}.")
-        return
-    cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=TAKE_PREFIXES)
-    print(f"[ARR] Wired [[jar]] for {JAR_PATH.name} (take={TAKE_PREFIXES}).")
+    """No-op under CLEAN_ROOM_ORIGINAL policy (zero [[jar]] dependencies)."""
+    return
 
 
 def main() -> None:

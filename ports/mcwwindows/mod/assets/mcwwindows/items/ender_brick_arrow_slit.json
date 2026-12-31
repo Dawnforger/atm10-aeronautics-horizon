@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/ender_brick_arrow_slit"
+    "model": "mcwwindows:block/ender_brick_arrow_slit"
   }
 }

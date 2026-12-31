@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwroofs:item/diorite_attic_roof"
+    "model": "mcwroofs:block/diorite_attic_roof"
   }
 }

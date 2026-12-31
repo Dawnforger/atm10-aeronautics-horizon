@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/template_glass_pane_post",
   "textures": {
-    "pane": "dyenamicsandfriends:block/cr_cg_clear_wine",
-    "edge": "dyenamicsandfriends:block/cr_cg_clear_wine"
+    "pane": "dyenamicsandfriends:block/cr_glass_wine",
+    "edge": "dyenamicsandfriends:block/cr_glass_wine"
   }
 }

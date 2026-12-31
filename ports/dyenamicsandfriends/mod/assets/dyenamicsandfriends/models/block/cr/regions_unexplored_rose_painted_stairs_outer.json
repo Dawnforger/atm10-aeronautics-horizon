@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/outer_stairs",
   "textures": {
-    "bottom": "dyenamicsandfriends:block/cr_ru_planks_rose",
-    "top": "dyenamicsandfriends:block/cr_ru_planks_rose",
-    "side": "dyenamicsandfriends:block/cr_ru_planks_rose"
+    "bottom": "dyenamicsandfriends:block/cr_wood_rose",
+    "top": "dyenamicsandfriends:block/cr_wood_rose",
+    "side": "dyenamicsandfriends:block/cr_wood_rose"
   }
 }

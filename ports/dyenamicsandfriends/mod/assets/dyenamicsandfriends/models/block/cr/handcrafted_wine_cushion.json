@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/cr_hc_cushion_wine",
-    "particle": "dyenamicsandfriends:block/cr_hc_cushion_wine"
+    "all": "dyenamicsandfriends:block/cr_wool_wine",
+    "particle": "dyenamicsandfriends:block/cr_wool_wine"
   },
   "elements": [
     {

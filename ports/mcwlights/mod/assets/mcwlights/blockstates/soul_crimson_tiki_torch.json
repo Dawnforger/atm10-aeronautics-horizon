@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/soul_crimson_tiki_torch"
+      }
+    }
+  ]
+}

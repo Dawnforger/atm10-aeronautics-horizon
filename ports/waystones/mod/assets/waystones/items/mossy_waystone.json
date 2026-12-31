@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "waystones:item/mossy_waystone"
+    "model": "waystones:block/mossy_waystone"
   }
 }

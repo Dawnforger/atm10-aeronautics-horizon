@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwbridges:item/bamboo_bridge_pier"
+    "model": "mcwbridges:block/bamboo_bridge_pier"
   }
 }

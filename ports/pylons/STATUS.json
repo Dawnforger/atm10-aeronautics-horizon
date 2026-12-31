@@ -2,7 +2,7 @@
   "port_id": "pylons",
   "pkg_id": "pylons",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "declared_blocks": 5,
   "status": "approved",
   "parity_pct": 93,

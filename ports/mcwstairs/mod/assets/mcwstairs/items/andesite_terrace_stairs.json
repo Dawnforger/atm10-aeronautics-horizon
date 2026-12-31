@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwstairs:item/andesite_terrace_stairs"
+    "model": "mcwstairs:block/andesite_terrace_stairs"
   }
 }

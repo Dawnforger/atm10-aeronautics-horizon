@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cataclysm:item/azure_seastone_mural_harvest"
+    "model": "cataclysm:block/azure_seastone_mural_harvest"
   }
 }

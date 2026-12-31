@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/soul_mangrove_tiki_torch"
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/cr_create_seat_top_honey",
-    "side": "dyenamicsandfriends:block/cr_create_seat_side_honey",
-    "particle": "dyenamicsandfriends:block/cr_create_seat_top_honey"
+    "top": "dyenamicsandfriends:block/cr_wool_honey",
+    "side": "dyenamicsandfriends:block/cr_wood_honey",
+    "particle": "dyenamicsandfriends:block/cr_wool_honey"
   },
   "elements": [
     {

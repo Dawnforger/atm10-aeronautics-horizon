@@ -1,7 +1,7 @@
 {
   "port_id": "cataclysm",
   "pkg_id": "cataclysm",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "cataclysm"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 310,
+  "mod_asset_file_count": 1155,
   "blocks": {
     "total": 138,
     "blockstates_present": 138,
@@ -47,12 +47,12 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/cataclysm/lang/en_us.json"
+      "mod:assets/cataclysm/lang/en_us.json"
     ],
     "creative_tabs_total": 1,
     "raw_creative_tab_titles": [],
-    "missing_block_keys": 3,
-    "missing_item_keys": 6
+    "missing_block_keys": 0,
+    "missing_item_keys": 0
   },
   "arr_leaks": {
     "count": 0,

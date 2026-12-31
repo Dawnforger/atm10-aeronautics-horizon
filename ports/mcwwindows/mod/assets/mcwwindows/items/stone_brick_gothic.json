@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/stone_brick_gothic"
+    "model": "mcwwindows:block/stone_brick_gothic"
   }
 }

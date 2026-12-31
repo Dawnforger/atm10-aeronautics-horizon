@@ -2,7 +2,7 @@
   "port_id": "farmingforblockheads",
   "pkg_id": "farmingforblockheads",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 91,
   "tests_summary": "11/11 logic tests passed; 7/7 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (86822 B, 117 entries, portable); texture_audit tex=100% ok=True arr=0; static audit PASS, headless 39/39 passed, visual check PASS 8/8",

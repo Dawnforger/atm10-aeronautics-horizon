@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/dewkin"
+    "model": "chipped:block/dewkin"
   }
 }

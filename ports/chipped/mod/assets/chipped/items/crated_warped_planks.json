@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/crated_warped_planks"
+    "model": "chipped:block/crated_warped_planks"
   }
 }

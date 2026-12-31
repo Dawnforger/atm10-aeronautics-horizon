@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "chipped:block/plant_brown_mushroom__plant"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwlights:block/soul_bamboo_tiki_torch"
+      }
+    }
+  ]
+}

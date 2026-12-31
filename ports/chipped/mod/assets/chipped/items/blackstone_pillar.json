@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/blackstone_pillar"
+    "model": "chipped:block/blackstone_pillar"
   }
 }

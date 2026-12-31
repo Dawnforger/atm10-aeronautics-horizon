@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwholidays:item/snowman_bottom"
+    "model": "mcwholidays:block/snowman_bottom"
   }
 }

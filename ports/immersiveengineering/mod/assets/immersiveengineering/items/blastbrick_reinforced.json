@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "immersiveengineering:item/blastbrick_reinforced"
+    "model": "immersiveengineering:block/blastbrick_reinforced"
   }
 }

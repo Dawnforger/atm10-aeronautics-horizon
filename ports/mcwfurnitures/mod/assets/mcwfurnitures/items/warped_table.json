@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwfurnitures:item/warped_table"
+    "model": "mcwfurnitures:block/warped_table"
   }
 }

@@ -1,30 +1,8 @@
 {
   "sources": [
     {
-      "type": "minecraft:directory",
-      "source": "block",
-      "prefix": "block/"
-    },
-    {
-      "type": "minecraft:directory",
-      "source": "entity/conduit",
-      "prefix": "entity/conduit/"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "minecraft:entity/bell/bell_body"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "minecraft:entity/enchantment/enchanting_table_book"
-    },
-    {
       "type": "minecraft:single",
       "resource": "cataclysm:block/abyssal_egg"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/abyssal_egg_layer"
     },
     {
       "type": "minecraft:single",
@@ -32,75 +10,35 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/altar_of_abyss_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/altar_of_abyss_top"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/altar_of_amethyst"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_0"
+      "resource": "cataclysm:block/altar_of_amethyst_bottom"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_1"
+      "resource": "cataclysm:block/altar_of_amethyst_top"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_2"
+      "resource": "cataclysm:block/altar_of_fire"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_3"
+      "resource": "cataclysm:block/altar_of_fire_bottom"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_4"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_5"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_6"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_fire_7"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altar_of_fire"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_0"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_1"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_2"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_3"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_4"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_5"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_6"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/altar_of_fire/altarfire_7"
+      "resource": "cataclysm:block/altar_of_fire_top"
     },
     {
       "type": "minecraft:single",
@@ -108,7 +46,23 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/altar_of_void_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/altar_of_void_top"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/ancient_metal_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/aptrgangr_head"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/aptrgangr_wall_head"
     },
     {
       "type": "minecraft:single",
@@ -116,47 +70,67 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_brick_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_brick_stairs"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_brick_wall"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/azure_seastone_bricks"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/cindaria"
+      "resource": "cataclysm:block/azure_seastone_fence"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/clawdian"
+      "resource": "cataclysm:block/azure_seastone_mural_cindaria"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/harvest"
+      "resource": "cataclysm:block/azure_seastone_mural_clawdian"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/hippocamtus"
+      "resource": "cataclysm:block/azure_seastone_mural_empty"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/sea"
+      "resource": "cataclysm:block/azure_seastone_mural_harvest"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/smithing"
+      "resource": "cataclysm:block/azure_seastone_mural_hippocamtus"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/thunder"
+      "resource": "cataclysm:block/azure_seastone_mural_sea"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/underworld"
+      "resource": "cataclysm:block/azure_seastone_mural_smithing"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/urchinkin"
+      "resource": "cataclysm:block/azure_seastone_mural_thunder"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/azure_seastone_ink_mural/wisdom"
+      "resource": "cataclysm:block/azure_seastone_mural_underworld"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_mural_urchinkin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_mural_wisdom"
     },
     {
       "type": "minecraft:single",
@@ -168,11 +142,35 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_pillar_wall"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_stairs"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/azure_seastone_tiles"
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/azure_seastone_wall"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/black_steel_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/black_steel_fence"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/black_steel_wall"
     },
     {
       "type": "minecraft:single",
@@ -196,15 +194,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/chiseled_azure_seastone_pillar_mid"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/chiseled_azure_seastone_pillar_reverse"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/chiseled_azure_seastone_pillar_top"
+      "resource": "cataclysm:block/chiseled_azure_seastone_pillar_wall"
     },
     {
       "type": "minecraft:single",
@@ -228,7 +218,19 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/chorus_fence"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/chorus_planks"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/chorus_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/chorus_stairs"
     },
     {
       "type": "minecraft:single",
@@ -236,15 +238,15 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/chorus_stem_top"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/chorus_trapdoor"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/cursed_tombstone_off"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/cursed_tombstone_on"
+      "resource": "cataclysm:block/cursed_tombstone"
     },
     {
       "type": "minecraft:single",
@@ -252,95 +254,107 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/cindaria_1"
+      "resource": "cataclysm:block/curved_azure_seastone_cindaria_1"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/cindaria_2"
+      "resource": "cataclysm:block/curved_azure_seastone_cindaria_2"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/cindaria_3"
+      "resource": "cataclysm:block/curved_azure_seastone_cindaria_3"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/cindaria_4"
+      "resource": "cataclysm:block/curved_azure_seastone_cindaria_4"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/clawdian_1"
+      "resource": "cataclysm:block/curved_azure_seastone_clawdian_1"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/clawdian_2"
+      "resource": "cataclysm:block/curved_azure_seastone_clawdian_2"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/clawdian_3"
+      "resource": "cataclysm:block/curved_azure_seastone_clawdian_3"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/clawdian_4"
+      "resource": "cataclysm:block/curved_azure_seastone_clawdian_4"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/hippocamtus_1"
+      "resource": "cataclysm:block/curved_azure_seastone_hippocamtus_1"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/hippocamtus_2"
+      "resource": "cataclysm:block/curved_azure_seastone_hippocamtus_2"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/hippocamtus_3"
+      "resource": "cataclysm:block/curved_azure_seastone_hippocamtus_3"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/hippocamtus_4"
+      "resource": "cataclysm:block/curved_azure_seastone_hippocamtus_4"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_1"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_1"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_2"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_2"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_3"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_3"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_4"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_4"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_5"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_5"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_6"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_6"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_7"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_7"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_8"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_8"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/scylla_9"
+      "resource": "cataclysm:block/curved_azure_seastone_scylla_9"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/curved_seastone/urchinkin"
+      "resource": "cataclysm:block/curved_azure_seastone_urchinkin"
     },
     {
       "type": "minecraft:single",
       "resource": "cataclysm:block/door_of_seal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/door_of_seal_part"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/draugr_head"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/draugr_wall_head"
     },
     {
       "type": "minecraft:single",
@@ -360,7 +374,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/end_stone_teleport_trap_bricks_off"
+      "resource": "cataclysm:block/end_stone_teleport_trap_bricks"
     },
     {
       "type": "minecraft:single",
@@ -372,11 +386,19 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/frosted_stone_bricks"
+      "resource": "cataclysm:block/frosted_stone_brick_slab"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/frosted_stone_bricks_top"
+      "resource": "cataclysm:block/frosted_stone_brick_stairs"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/frosted_stone_brick_wall"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/frosted_stone_bricks"
     },
     {
       "type": "minecraft:single",
@@ -388,27 +410,39 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/kobolediator_skull"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/kobolediator_wall_skull"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/mechanical_fusion_anvil"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/mechanical_fusion_anvil_layer"
+      "resource": "cataclysm:block/mechanical_fusion_anvil_bottom"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/melting_netherrack_0"
+      "resource": "cataclysm:block/mechanical_fusion_anvil_top"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/melting_netherrack_1"
+      "resource": "cataclysm:block/melting_netherrack"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/melting_netherrack_2"
+      "resource": "cataclysm:block/obsidian_brick_slab"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/melting_netherrack_3"
+      "resource": "cataclysm:block/obsidian_brick_stairs"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/obsidian_brick_wall"
     },
     {
       "type": "minecraft:single",
@@ -416,11 +450,15 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/obsidian_explosion_trap_bricks_off"
+      "resource": "cataclysm:block/obsidian_explosion_trap_bricks"
     },
     {
       "type": "minecraft:single",
       "resource": "cataclysm:block/obsidian_explosion_trap_bricks_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/obsidian_fence"
     },
     {
       "type": "minecraft:single",
@@ -432,47 +470,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_down_base"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_down_frustum"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_down_middle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_down_tip"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_down_tip_merge"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_up_base"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_up_frustum"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_up_middle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_up_tip"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/pointed_icicle_up_tip_merge"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/poison_spear_block"
+      "resource": "cataclysm:block/pointed_icicle"
     },
     {
       "type": "minecraft:single",
@@ -480,7 +478,27 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_azure_seastone_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_azure_seastone_stairs"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_azure_seastone_wall"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/polished_end_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_end_stone_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_end_stone_stairs"
     },
     {
       "type": "minecraft:single",
@@ -488,7 +506,27 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_obsidian_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_obsidian_stairs"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/polished_obsidian_wall"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/polished_sandstone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/prismarine_brick_fence"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/prismarine_brick_wall"
     },
     {
       "type": "minecraft:single",
@@ -500,11 +538,23 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/purpur_tile_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/purpur_tile_stairs"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/purpur_tile_wall"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/purpur_tiles"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/purpur_void_rune_trap_block_off"
+      "resource": "cataclysm:block/purpur_void_rune_trap_block"
     },
     {
       "type": "minecraft:single",
@@ -512,39 +562,35 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "cataclysm:block/purpur_wall"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/quartz_brick_wall"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "cataclysm:block/sandstone_falling_trap"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_ignite_trap_top_off"
+      "resource": "cataclysm:block/sandstone_ignite_trap"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_ignite_trap_top_on"
+      "resource": "cataclysm:block/sandstone_ignite_trap_on"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_poison_dart_trap_front_off"
+      "resource": "cataclysm:block/sandstone_poison_dart_trap"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_poison_dart_trap_front_on"
+      "resource": "cataclysm:block/sandstone_spear_trap"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_poison_dart_trap_off_left"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_poison_dart_trap_off_right"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_poison_dart_trap_on_left"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/sandstone_poison_dart_trap_on_right"
+      "resource": "cataclysm:block/spear_block"
     },
     {
       "type": "minecraft:single",
@@ -553,6 +599,18 @@
     {
       "type": "minecraft:single",
       "resource": "cataclysm:block/stone_pillar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/stone_tile_slab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/stone_tile_stairs"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:block/stone_tile_wall"
     },
     {
       "type": "minecraft:single",
@@ -565,10 +623,6 @@
     {
       "type": "minecraft:single",
       "resource": "cataclysm:block/void_infused_end_stone_bricks"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:block/void_infused_end_stone_bricks_top"
     },
     {
       "type": "minecraft:single",
@@ -612,19 +666,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/ancient_spear"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/astrape"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/athame"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/azure_sea_shield"
     },
     {
       "type": "minecraft:single",
@@ -668,15 +710,15 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/black_steel_targe"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/blazing_bone"
     },
     {
       "type": "minecraft:single",
       "resource": "cataclysm:item/blazing_grips"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cataclysm:item/blessed_amethyst_crab_meat"
     },
     {
       "type": "minecraft:single",
@@ -696,27 +738,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/brontes"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/brontes_layer"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/bulwark_of_the_flame"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/burning_ashes"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/ceraunus"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/ceraunus_chain"
     },
     {
       "type": "minecraft:single",
@@ -728,19 +750,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/coral_chunk_blue"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/coral_chunk_red"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/coral_chunk_yellow"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/coral_spear"
+      "resource": "cataclysm:item/coral_chunk"
     },
     {
       "type": "minecraft:single",
@@ -752,19 +762,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/cursed_bow"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/cursed_bow_ghost"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/cursed_eye"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/cursed_tombstone"
     },
     {
       "type": "minecraft:single",
@@ -796,23 +794,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/door_of_seal"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/dying_ember"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/empty_ring_slot"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/empty_talisman_slot"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/empty_waist_slot"
     },
     {
       "type": "minecraft:single",
@@ -829,30 +811,6 @@
     {
       "type": "minecraft:single",
       "resource": "cataclysm:item/flame_eye"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/gauntlet_of_bulwark"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/gauntlet_of_bulwark_layer"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/gauntlet_of_guard"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/gauntlet_of_guard_layer"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/gauntlet_of_maelstrom"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/gauntlet_of_maelstrom_layer"
     },
     {
       "type": "minecraft:single",
@@ -988,14 +946,6 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/infernal_forge"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/infernal_forge_layer"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/khopesh"
     },
     {
@@ -1008,14 +958,6 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/laser_gatling"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/laser_gatling_layer"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/lava_power_cell"
     },
     {
@@ -1025,14 +967,6 @@
     {
       "type": "minecraft:single",
       "resource": "cataclysm:item/lionfish_spike"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/meat_shredder"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/meat_shredder_layer"
     },
     {
       "type": "minecraft:single",
@@ -1096,43 +1030,11 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/necklace_of_tide"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/netherforge"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/netherite_effigy"
     },
     {
       "type": "minecraft:single",
       "resource": "cataclysm:item/netherite_ministrosity_bucket"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/new_gauntlet_of_bulwark"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/new_gauntlet_of_bulwark_layer"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/new_gauntlet_of_guard"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/new_gauntlet_of_guard_layer"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/overgrown_geode"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/pointed_icicle"
     },
     {
       "type": "minecraft:single",
@@ -1145,14 +1047,6 @@
     {
       "type": "minecraft:single",
       "resource": "cataclysm:item/sandstorm_in_a_bottle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/soul_render"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/soul_render_ghost"
     },
     {
       "type": "minecraft:single",
@@ -1172,31 +1066,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/the_annihilator"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/the_annihilator_ghost"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/the_baby_leviathan_bucket"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/the_immolator"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/the_immolator_ghost"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/the_incinerator"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/tidal_claws"
     },
     {
       "type": "minecraft:single",
@@ -1212,27 +1082,11 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/void_assualt_shoulder_weapon"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/void_assualt_shoulder_weapon_layer"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/void_core"
     },
     {
       "type": "minecraft:single",
       "resource": "cataclysm:item/void_eye"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/void_forge"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/void_forge_layer"
     },
     {
       "type": "minecraft:single",
@@ -1248,43 +1102,11 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/wither_assualt_shoulder_weapon"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/wither_assualt_shoulder_weapon_layer"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/witherite_ingot"
     },
     {
       "type": "minecraft:single",
-      "resource": "cataclysm:item/wrath_of_desert"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "cataclysm:item/wrath_of_desert_ghost"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "cataclysm:item/zweiender"
-    },
-    {
-      "type": "paletted_permutations",
-      "textures": [
-        "trims/items/leggings_trim",
-        "trims/items/chestplate_trim",
-        "trims/items/helmet_trim",
-        "trims/items/boots_trim"
-      ],
-      "palette_key": "trims/color_palettes/trim_palette",
-      "permutations": {
-        "witherite": "cataclysm:trims/color_palettes/witherite",
-        "ignitium": "cataclysm:trims/color_palettes/ignitium",
-        "ancient_metal": "cataclysm:trims/color_palettes/ancient_metal",
-        "cursium": "cataclysm:trims/color_palettes/cursium"
-      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "excessive_utilities:item/filing_cabinet"
+    "model": "excessive_utilities:block/filing_cabinet"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "chipped:item/brick_bond_bamboo_planks"
+    "model": "chipped:block/brick_bond_bamboo_planks"
   }
 }

@@ -1,7 +1,7 @@
 {
   "port_id": "easy_villagers",
   "pkg_id": "easy_villagers",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "easy_villagers"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 10,
+  "mod_asset_file_count": 45,
   "blocks": {
     "total": 8,
     "blockstates_present": 8,
@@ -47,7 +47,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/easy_villagers/lang/en_us.json"
+      "mod:assets/easy_villagers/lang/en_us.json"
     ],
     "creative_tabs_total": 1,
     "raw_creative_tab_titles": [],

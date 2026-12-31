@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mcwroofs:block/light_blue_concrete_top_roof"
+      }
+    }
+  ]
+}

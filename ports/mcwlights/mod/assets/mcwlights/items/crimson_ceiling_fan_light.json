@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwlights:item/crimson_ceiling_fan_light"
+    "model": "mcwlights:block/crimson_ceiling_fan_light"
   }
 }

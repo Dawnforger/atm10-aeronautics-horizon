@@ -1,0 +1,7 @@
+{
+  "parent": "mcwstairs:block/tpl_balcony",
+  "textures": {
+    "mat": "mcwstairs:block/mat_quartz",
+    "particle": "mcwstairs:block/mat_quartz"
+  }
+}

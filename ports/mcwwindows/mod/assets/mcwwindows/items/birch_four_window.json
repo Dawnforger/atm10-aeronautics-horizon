@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mcwwindows:item/birch_four_window"
+    "model": "mcwwindows:block/birch_four_window"
   }
 }
