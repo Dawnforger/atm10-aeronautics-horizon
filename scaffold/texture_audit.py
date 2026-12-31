@@ -324,7 +324,7 @@ def audit_model_chain(
 
 
 def check_arr_leaks(mod_dir: Path, asset_policy: str, upstream_jar: Path | None) -> list[dict[str, str]]:
-    if asset_policy != "ARR_USE_JAR" or upstream_jar is None or not upstream_jar.is_file():
+    if asset_policy not in ("ARR_USE_JAR", "CLEAN_ROOM_ORIGINAL") or upstream_jar is None or not upstream_jar.is_file():
         return []
     assets_root = mod_dir / "assets"
     if not assets_root.is_dir():
